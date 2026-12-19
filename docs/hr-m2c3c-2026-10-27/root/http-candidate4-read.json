@@ -1,0 +1,23 @@
+{
+  "candidate": "candidate4",
+  "scope": "Final Web-only correction deployment, authenticated read-only smoke against prior real HTTP fixture; not a repeat of 15 mutation cases",
+  "scriptSha256": "cfaaba877ad381cc09dac445004111f4bc85a8768230784df841a3611c2c8af5",
+  "results": [
+    {
+      "name": "R01 final candidate still rejects unauthenticated reads",
+      "passed": true
+    },
+    {
+      "name": "R02 employee frozen projection and exact published record remain readable",
+      "passed": true
+    },
+    {
+      "name": "R03 manager retains published status and immutable complete counts",
+      "passed": true
+    },
+    {
+      "name": "R04 restricted supervisor still cannot open the old exact source path",
+      "passed": true
+    }
+  ]
+}

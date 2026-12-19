@@ -1,0 +1,1287 @@
+{
+  "auditDate": "2026-10-26",
+  "baseline": "0fab8b4",
+  "scope": "S01-S11",
+  "mode": "只读代码与原始截图审计；未启动模拟器、未操作浏览器、未更改业务代码",
+  "method": "每张原始PNG分别调用view_image(detail=original)并实际目视，再查当前源码和181检查点；11张SHA256均与manifest一致。未以旧矩阵代替看图。",
+  "worktreeNote": "审计时存在并行的银行工资导出未提交改动；本报告不把这些变更视为已验收。行号为审计时工作树位置，结论以对应字段和函数为准。",
+  "privacy": "不复制截图中的个人姓名、公司名、地址、账号或财务明细；仅记录字段/功能及符号化数值关系。",
+  "summary": {
+    "images": 11,
+    "partial": 7,
+    "notImplemented": 4,
+    "fullyMatched": 0,
+    "runtimeBugsReproduced": 0,
+    "importantSemanticGaps": [
+      "假期申请≠余额台账/月历",
+      "预支≠报销额度与收据流程",
+      "工资汇总≠员工可分享打印的逐项工资条",
+      "工地派工≠班次排班",
+      "工时单≠原始多次打卡与修正对照",
+      "登记工时总量≠已批准结算工时",
+      "截图正常工时可能为计划值，不能直接映射normalMinutes"
+    ]
+  },
+  "records": [
+    {
+      "id": "S01",
+      "title": "员工假期日历与余额入口",
+      "implementation_status": "partial",
+      "direct_evidence": "图上‘假期日历’为深色选中标签，旁边是‘剩余假期’；月格有两种不同颜色边框，下方直接写‘今日无人休假’。",
+      "visible_fields": [
+        "‘剩余假期’/‘假期日历’两个标签；当前停留日历",
+        "Company 公司下拉与旁边筛选图标",
+        "月份年份标题、周日到周六列、逐日日期格",
+        "底部休假人员空态文案"
+      ],
+      "visible_actions": [
+        "切换余额/日历入口",
+        "选择公司、打开筛选；日期格形似可点，但单张图不能证明点击后的行为"
+      ],
+      "visible_states": [
+        "日历标签已选中",
+        "多数日期为浅灰底，部分日期蓝色边框、一日橙色边框",
+        "今日无人休假"
+      ],
+      "numeric_relationships": [
+        "日期在周日到周六的月格中排列；不显示任何余额数值，所以不能由此计算应获/预占/可用额度。",
+        "多个颜色边框同时存在，不能仅凭颜色确定今日、选中日或批准/待批事件。"
+      ],
+      "unconfirmed_rules": [
+        "‘今日’空态跟随系统日期还是选中日期？",
+        "谁能看同事休假、能否看病因；筛选项具体是什么？",
+        "余额资格、结转、比例、过期、半天/小时、占额与撤回规则均不可从此图确认。"
+      ],
+      "current_mapping": {
+        "web": "/hr-leave 是本人/审批请假列表及完整日期申请表，有公司/状态切换；没有团队月历或余额页。",
+        "android": "LeaveScreen 提供申请、撤回、按权限审核及历史列表；MainWorkspace 有公司切换。无月历/余额入口。",
+        "api": "GET/POST /api/hr/mobile/leave，mine/review 范围，annual/sick/unpaid/other，pending/approved/rejected/cancelled。",
+        "entities": [
+          "已有 hrLeaveRequest（日期范围申请，不是余额流水）",
+          "缺少 LeavePolicy/LeaveEntitlement/LeaveBalanceLedger/公司假期日历（建议实体，尚未实现）"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "LEV-003",
+          "basis": "日历、公司/类别筛选直接对应；团队权限规则超出图证"
+        },
+        {
+          "id": "LEV-002",
+          "basis": "图仅有‘剩余假期’入口，不证明余额台账"
+        },
+        {
+          "id": "LEV-001",
+          "basis": "假期类型/资格是该模块所需扩展，图未展示"
+        },
+        {
+          "id": "LEV-004",
+          "basis": "半天/小时/班次及占额规则图中未确认"
+        },
+        {
+          "id": "LEV-005",
+          "basis": "申请生命周期与额度联动图中未确认"
+        },
+        {
+          "id": "LEV-008",
+          "basis": "余额与工资单口径需联查S04，图不证明历史审批"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/blocks/hr/leave-workspace.tsx",
+          "line": 118,
+          "finding": "现有页面状态为scope/status/page与起止日期表单"
+        },
+        {
+          "file": "src/modules/hr/leave.ts",
+          "line": 32,
+          "finding": "提交字段只有类型、完整日期、原因、幂等键"
+        },
+        {
+          "file": "src/modules/hr/leave.ts",
+          "line": 158,
+          "finding": "本人和审批范围列表"
+        },
+        {
+          "file": "src/config/db/hr-leave-schema.ts",
+          "line": 12,
+          "finding": "明确日期不是计薪扣减或假余额"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveScreen.kt",
+          "line": 25,
+          "finding": "列表和申请/审批操作，没有团队月历"
+        }
+      ],
+      "logic_gaps": [
+        "申请批准不等于已扣减余额；当前无余额实体，不能显示虚构剩余天数。",
+        "一个通用review列表不能直接开放为员工团队日历，否则可能泄露同事请假原因。",
+        "需要定义日历日期口径与空态、颜色图例；截图空态不能直接解释为所选日期无事件。"
+      ],
+      "source": {
+        "id": "S01",
+        "filename": "微信图片_20261026102352_27_2.png",
+        "width": 491,
+        "height": 823,
+        "sha256": "303511032320a7283a9013ed0d61bcff9c908d1d251b7bc9a99e188271da9926",
+        "groups": "LEV",
+        "actualSha256": "303511032320a7283a9013ed0d61bcff9c908d1d251b7bc9a99e188271da9926",
+        "path": "materials/competitor-screenshots/微信图片_20261026102352_27_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S02",
+      "title": "报销资格、年度/月度额度与近期历史",
+      "implementation_status": "not_implemented",
+      "direct_evidence": "选中‘享有资格’，另外两个标签是‘近期报销’与‘报销记录’；每类卡片同时显示年度和月度‘享有/已使用/剩余’，且出现‘不限’与‘Prorated/NO LIMIT’。",
+      "visible_fields": [
+        "报销分类页标题与返回箭头",
+        "资格/近期报销/报销记录标签",
+        "年度起止区间、月度起止区间",
+        "医药津贴、手机费用、里程津贴等类别卡",
+        "每次限制、每年享有/已用/剩余、Prorated、每月享有/已用/剩余"
+      ],
+      "visible_actions": ["返回", "切换三个标签", "卡片右侧箭头进入分类内容"],
+      "visible_states": [
+        "资格标签选中",
+        "有限额类与不限额类并列",
+        "同一类别可同时‘年度有限额、月度不限’；本月已用为零不代表全年未用"
+      ],
+      "numeric_relationships": [
+        "有限额类别中，图示年度剩余等于年度享有减年度已用；不复述具体金额。",
+        "每次限制、年度限额、月度限额、比例额度为不同维度，不能压成单一balance。",
+        "不限额不是数值零；Prorated可能与年度享有相等，但单例不能证明永远相等。"
+      ],
+      "unconfirmed_rules": [
+        "年度按日历年还是雇佣周年；跨年单据归属哪一年？",
+        "待审批/已批准/已支付分别何时占额？比例额度如何产生？",
+        "里程费率单位、币种、类别资格及重复单据校验未展示。"
+      ],
+      "current_mapping": {
+        "web": "无报销资格、额度、近期/历史页面。财务区预支不是报销。",
+        "android": "导航和模型无报销模块；没有资格卡或报销列表。",
+        "api": "无claim/expense/reimbursement类别、资格或申请API；现有advance操作是预支发放/抵扣。",
+        "entities": [
+          "报销类别、年度/月度资格、额度流水、报销申请均缺失",
+          "hrAdvance/hrAllocation 是不同业务，不能视为报销实现"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "CLM-001",
+          "basis": "年/月/单次及不限标志直接可见"
+        },
+        {
+          "id": "CLM-002",
+          "basis": "Prorated和已用可见；占额/支付归属规则未可见"
+        },
+        {
+          "id": "CLM-006",
+          "basis": "资格/近期/历史入口直接可见"
+        },
+        {
+          "id": "CLM-009",
+          "basis": "里程类别可见，费率/外币计算规则未展示"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/modules/hr/operations/commands.ts",
+          "line": 67,
+          "finding": "操作注册表有advance/payroll/payment而无报销操作"
+        },
+        {
+          "file": "src/config/db/hr-operations-schema.ts",
+          "line": 97,
+          "finding": "财务模型是工资及预支抵扣体系，非额度台账"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+          "line": 19,
+          "finding": "Destination不含报销"
+        },
+        {
+          "file": "src/blocks/hr/workspace/finance.tsx",
+          "line": 121,
+          "finding": "财务分栏为工资/预支/分配/付款"
+        }
+      ],
+      "logic_gaps": [
+        "必须新增有限额/不限/未配置的显式状态；用0或null同时表达多个含义会导致超额或错误阻止。",
+        "需独立记录资格额度、预占、批准使用与实付，保证同一申请不重复占用。",
+        "当前所有报销检查点均不能标成已完成；预支和工资备注无法替代额度业务。"
+      ],
+      "source": {
+        "id": "S02",
+        "filename": "微信图片_20261026102634_28_2.png",
+        "width": 510,
+        "height": 970,
+        "sha256": "0d77f8b36e428a7b064c4f54aa703b1c6534c12a06f802d0179ebca89cca2086",
+        "groups": "CLM",
+        "actualSha256": "0d77f8b36e428a7b064c4f54aa703b1c6534c12a06f802d0179ebca89cca2086",
+        "path": "materials/competitor-screenshots/微信图片_20261026102634_28_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S03",
+      "title": "报销两步申请与收据扫描入口",
+      "implementation_status": "not_implemented",
+      "direct_evidence": "顶部两步条为‘选择报销种类’与‘输入详情’；底部大按钮明确写‘保存’，底栏另有‘草稿’和带数量徽标的‘批准’。",
+      "visible_fields": [
+        "申请标题、返回箭头、两步进度条",
+        "扫描报销收据图标与文字",
+        "报销模板名称；报销分类名称*、报销名称*下拉",
+        "单据号码*；单据日期*标签仅露出部分，下方表单被截断",
+        "保存按钮；总结/申请/草稿/批准底栏"
+      ],
+      "visible_actions": [
+        "返回上一步/上一页",
+        "扫描收据入口",
+        "选择分类与名称",
+        "保存；底部切换总结、申请、草稿、批准"
+      ],
+      "visible_states": [
+        "第二步输入详情突出显示",
+        "申请底栏选中；批准入口有待办计数徽标",
+        "必填星号可见；日期输入值、金额和附件区域不完整"
+      ],
+      "numeric_relationships": [
+        "向导为两个阶段；批准徽标是待办数量，不是报销金额。",
+        "图未显示数量×单价、税额、币种或总额，所以不可确认任何报销计算公式。"
+      ],
+      "unconfirmed_rules": [
+        "‘保存’是存草稿、创建申请还是正式送审？图无操作后状态。",
+        "扫描是否OCR、是否保留原收据、置信度与人工核对方式？",
+        "金额/税额/附件数量、重复票据、代申请、审批层级和拒绝原因均未显示。"
+      ],
+      "current_mapping": {
+        "web": "无报销申请/草稿/批准页面。IPA建档向导即使有OCR，也不是收据或报销流程。",
+        "android": "没有两步报销向导、票据扫描或报销审批；现有LeaveEditor不能替代报销单。",
+        "api": "无报销保存/提交/审核API；通用command仅含现有业务操作。",
+        "entities": [
+          "缺少 ClaimRequest/ClaimLine/ReceiptAttachment/ClaimReview/ClaimTemplate（建议实体）"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "CLM-003",
+          "basis": "两步、必填、草稿入口可见；保存后状态须另验"
+        },
+        {
+          "id": "CLM-004",
+          "basis": "扫描入口可见，不等于OCR自动识别已确认"
+        },
+        {
+          "id": "CLM-005",
+          "basis": "重复票据校验为扩展验收，图不能证明"
+        },
+        {
+          "id": "CLM-006",
+          "basis": "草稿、批准及计数入口可见"
+        },
+        {
+          "id": "CLM-007",
+          "basis": "批准驳回状态机与额度联动未在图中展示"
+        },
+        {
+          "id": "CLM-009",
+          "basis": "里程类别可见，但单位与费率未显示"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/modules/hr/operations/commands.ts",
+          "line": 67,
+          "finding": "当前没有报销保存/提交/审核处理器"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+          "line": 19,
+          "finding": "原生目的地集合无报销"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveScreen.kt",
+          "line": 68,
+          "finding": "现有申请表为请假日期/原因，业务字段不符"
+        }
+      ],
+      "logic_gaps": [
+        "需要清楚区分保存草稿与正式提交，保存前后状态、幂等键及额度预占不可混用。",
+        "收据图像/OCR结果只是证据与建议值，不能由扫描成功直接认定报销批准。",
+        "报销需自己的金额/类别/附件/审批模型，不应复用借款预支来伪装实现。"
+      ],
+      "source": {
+        "id": "S03",
+        "filename": "微信图片_20261026102658_29_2.png",
+        "width": 514,
+        "height": 1048,
+        "sha256": "704c363965b04437b21bc5f915d4129bbe3d71d6c8bc8456bb9fc81d1008ed5d",
+        "groups": "CLM",
+        "actualSha256": "704c363965b04437b21bc5f915d4129bbe3d71d6c8bc8456bb9fc81d1008ed5d",
+        "path": "materials/competitor-screenshots/微信图片_20261026102658_29_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S04",
+      "title": "员工电子工资条、分期抵扣与汇总",
+      "implementation_status": "partial",
+      "direct_evidence": "图上收入/扣减逐项排列，预支扣减行带分期序号；下方同时有净工资、工资总额、员工/雇主公积金相关汇总、假期剩余与银行收款信息；顶栏是分享和打印图标。",
+      "visible_fields": [
+        "工资结算期标题；部门、职称、公司、工资期",
+        "基本工资、交通津贴、预支分期扣减、员工CPF",
+        "净工资、工资总额、公积金工资、雇主公积金、总公积金",
+        "年假/病假剩余、薪水进账方式、银行账号",
+        "系统生成无需签名说明"
+      ],
+      "visible_actions": ["返回", "分享图标", "打印图标"],
+      "visible_states": [
+        "展示一张已生成工资条；图中没有草稿/批准/发布/已付状态标签",
+        "预支扣减有当前期/总期分期标记；扣减金额为负显示"
+      ],
+      "numeric_relationships": [
+        "图中净工资=基本工资+津贴−预支本期抵扣−员工CPF，关系相符；不复述金额。",
+        "总CPF=员工CPF+雇主CPF；雇主CPF不应再作为员工净薪扣减。",
+        "工资总额与净额不同；银行信息出现不证明已付款。"
+      ],
+      "unconfirmed_rules": [
+        "CPF适用身份、规则版本、舍入和工资类别；截图比例不能当默认规则。",
+        "工资条何时发布、员工能见哪个版本、撤回和访问过期策略？",
+        "分期计划如何生成，假余额是期末快照还是当前值？分享/打印的格式、授权和脱敏规则？"
+      ],
+      "current_mapping": {
+        "web": "员工EmployeeWorkspace可查本人已批准工资汇总；财务管理端/api/hr/payslip输出可打印HTML明细/抵扣/付款冲正。该接口要求finance.read，普通employee不具有截图同等的明细分享/打印入口。",
+        "android": "PayrollScreen仅显示应发/合计扣款/净额/已付/待付，不显示逐项收入/分期/CPF/假额/银行及分享打印。",
+        "api": "GET /api/hr/mobile/payrolls仅返回approved；employee强制本人，管理角色另需finance.read；GET /api/hr/payslip为财务授权HTML；payroll.approve保存金额和来源快照。",
+        "entities": [
+          "已有hrPayroll.linesJson/snapshotJson、hrAllocation、hrAdvance、hrPayment",
+          "缺少员工工资条发布版本、分期计划序号、CPF规则/雇主成本分账与假余额快照"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "PAY-002",
+          "basis": "预支分期抵扣关联直接相关，但期数计划未由截图证明生成机制"
+        },
+        {
+          "id": "PAY-005",
+          "basis": "逐项收入扣款直接可见"
+        },
+        {
+          "id": "PAY-011",
+          "basis": "截图不证明实付；需保持结算与付款分开"
+        },
+        {
+          "id": "PAY-015",
+          "basis": "工资条字段直接相关；完整合规条件不能凭图确认"
+        },
+        {
+          "id": "PAY-017",
+          "basis": "分期标记、假余额、账号和分享打印直接可见"
+        },
+        {
+          "id": "PAY-019",
+          "basis": "CPF展示可见，适用与计算规则未确认"
+        },
+        {
+          "id": "PAY-025",
+          "basis": "计算来源可追溯属于扩展验收"
+        },
+        {
+          "id": "LEV-008",
+          "basis": "工资条假余额需与休假模块对账"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+          "line": 272,
+          "finding": "原生工资卡只有汇总金额"
+        },
+        {
+          "file": "src/blocks/hr/employee-workspace.tsx",
+          "line": 223,
+          "finding": "网页员工工资同为汇总卡"
+        },
+        {
+          "file": "src/modules/hr/mobile.ts",
+          "line": 321,
+          "finding": "本人approved工资窄API"
+        },
+        {
+          "file": "src/modules/hr/mobile.ts",
+          "line": 365,
+          "finding": "netCents优先审批快照，未付=净额−已付"
+        },
+        {
+          "file": "src/routes/api/hr/payslip.ts",
+          "line": 20,
+          "finding": "打印工资明细要求finance.read"
+        },
+        {
+          "file": "src/server/hr/payslip.ts",
+          "line": 121,
+          "finding": "财务HTML明细与window.print"
+        },
+        {
+          "file": "src/modules/hr/operations/payroll-commands.ts",
+          "line": 387,
+          "finding": "批准快照有person/company/lines/allocations/net"
+        }
+      ],
+      "logic_gaps": [
+        "员工看到‘工资单’汇总不等于拥有截图中的逐项电子工资条；应按PAY-015/017标部分。",
+        "已批准直接进入mobile/payrolls，尚无独立发布/撤回生命周期。",
+        "预支已支持金额分配，不代表已支持固定N期偿还计划或本期/总期展示。",
+        "不得把员工CPF与雇主成本混进同一个扣款总额；现有自定义行不是法定计算引擎。"
+      ],
+      "source": {
+        "id": "S04",
+        "filename": "微信图片_20261026102829_30_2.png",
+        "width": 523,
+        "height": 1080,
+        "sha256": "cb741f3aafd51478ca644f2eb8544d718be5a281267444a208aef7d9b29ec4dd",
+        "groups": "PAY",
+        "actualSha256": "cb741f3aafd51478ca644f2eb8544d718be5a281267444a208aef7d9b29ec4dd",
+        "path": "materials/competitor-screenshots/微信图片_20261026102829_30_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S05",
+      "title": "中文考勤总览与班次菜单",
+      "implementation_status": "partial",
+      "direct_evidence": "‘班次设置’下拉展开，逐项有班次主数据、自动排班、值勤表、分支设置、员工排班、组排班；背景为按日期的班次/排班人数堆叠图。",
+      "visible_fields": [
+        "日期控件、两个‘无筛选条件’下拉",
+        "每日班次/排班员工出勤状态图：员工人数纵轴、班次/时段横轴、多色图例",
+        "下方类别员工出勤情况与考勤频率概览图，底部被截断",
+        "顶部主数据/津贴/班次/考勤/休假/工具/报表/管理等菜单与公司、语言、通知、帮助、账号图标"
+      ],
+      "visible_actions": [
+        "打开班次主数据、自动排班、值勤表、分支设置、员工排班、组排班入口",
+        "日期/筛选切换",
+        "图表下载及放大图标"
+      ],
+      "visible_states": [
+        "班次设置菜单展开",
+        "只看到部分下方图表；图例含缺勤和迟到，绿色文字清晰度不足，保留待核"
+      ],
+      "numeric_relationships": [
+        "堆叠图把同班次员工划成若干出勤类别，但截图未给分母/互斥口径，不能据此推导缺勤率或班次总人数。",
+        "日期筛选应与图表统计周期一致；图上不证明自动排班约束或算法。"
+      ],
+      "unconfirmed_rules": [
+        "两组筛选是部门、岗位还是工地？",
+        "迟到/缺勤以排班、请假和原始打卡哪一版本判定？是否将待复核算缺勤？",
+        "自动排班的人数/技能/休息约束、冲突优先级、复制与生效规则均不可见。"
+      ],
+      "current_mapping": {
+        "web": "Overview有人员/进行中申请/待审工时/到期提醒；工头页有日期、工地与记录状态过滤。没有班次考勤分类图、排班菜单及自动排班。",
+        "android": "HomeScreen为本人打卡、月度登记工时、请假/通知待办及模块入口；没有班次图或排班管理。",
+        "api": "mobileBootstrap返回month/timeCount/normalMinutes/otMinutes/pendingTimesheets；assignment.save只保存人员工地起止日期授权。",
+        "entities": [
+          "已有hrSite/hrAssignment/hrTimesheet",
+          "缺少Shift/ShiftVersion/Roster/AttendanceClassification（建议实体）"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "SHR-001",
+          "basis": "班次主数据入口直接可见，版本生效机制不可见"
+        },
+        {
+          "id": "SHR-009",
+          "basis": "员工/组/分支排班入口可见，规则待确认"
+        },
+        {
+          "id": "SHR-010",
+          "basis": "自动排班菜单仅证明入口"
+        },
+        {
+          "id": "ATT-008",
+          "basis": "出勤异常汇总相关，触发规则未可见"
+        },
+        {
+          "id": "UX-006",
+          "basis": "中文界面与语言入口可见"
+        },
+        {
+          "id": "UX-007",
+          "basis": "日期/筛选上下文可见，交互后效果未验证"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/blocks/hr/workspace/overview.tsx",
+          "line": 50,
+          "finding": "总览指标为人员、申请、待审工时、到期"
+        },
+        {
+          "file": "src/blocks/hr/foreman-workspace.tsx",
+          "line": 81,
+          "finding": "日期/状态记录过滤，不是班次出勤计算"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+          "line": 145,
+          "finding": "移动工作台月度工时与待办"
+        },
+        {
+          "file": "src/modules/hr/mobile.ts",
+          "line": 134,
+          "finding": "月度汇总统计非void工时，包含未批/退回"
+        },
+        {
+          "file": "src/config/db/hr-core-schema.ts",
+          "line": 125,
+          "finding": "派工只有人员、工地、工头和日期区间"
+        }
+      ],
+      "logic_gaps": [
+        "派工范围不包含周几时段/休息/假期规则，不能作为排班已实现的证据。",
+        "当前月度‘普通/加班工时’包含draft/submitted/rejected，应明确是登记总量，不能当作批准可结算总量或出勤率。",
+        "要做截图统计需先定义应出勤分母、请假豁免、缺卡待复核及异常类别互斥性。"
+      ],
+      "source": {
+        "id": "S05",
+        "filename": "微信图片_20261026103407_31_2.png",
+        "width": 1805,
+        "height": 846,
+        "sha256": "44a326211537e30a33f08e7f3d46ba20f3a45dcfcf81437626da4c88435d90e4",
+        "groups": "ATT SHR UX",
+        "actualSha256": "44a326211537e30a33f08e7f3d46ba20f3a45dcfcf81437626da4c88435d90e4",
+        "path": "materials/competitor-screenshots/微信图片_20261026103407_31_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S06",
+      "title": "英文考勤总览与全局导航",
+      "implementation_status": "partial",
+      "direct_evidence": "同一考勤页面显示English，主菜单为Home/Master/Allowance Settings/Shift Settings/Transaction/Leave Management/Utility/Reports/Administration等；图标题为每日班次/排班员工出勤状态。",
+      "visible_fields": [
+        "English语言显示、公司名称、应用网格/公司/通知徽标/帮助/退出/头像图标",
+        "日期选择、两个No Filter下拉",
+        "班次及时间段横轴，No. of Employee count纵轴",
+        "主菜单包含考勤、津贴、排班、休假、报表及管理分工"
+      ],
+      "visible_actions": [
+        "语言/公司/应用切换图标入口",
+        "主菜单跳转、日期及筛选、图表下载/全屏"
+      ],
+      "visible_states": [
+        "英文界面；Home为选中菜单",
+        "通知有计数徽标；仅上半图表可见"
+      ],
+      "numeric_relationships": [
+        "人数图显示班次维度计数，不是工时小时数；不能把当前normalMinutes直接用于同一图。",
+        "单截图不能验证切换语言后日期/金额格式与保存上下文。"
+      ],
+      "unconfirmed_rules": [
+        "语言是否完整覆盖验证错误、空态与报表？",
+        "通知来源、全局入口模块权限和公司切换后的缓存隔离？",
+        "出勤计数口径及图表导出范围不明。"
+      ],
+      "current_mapping": {
+        "web": "Workspace有公司选择、通知入口和中英切换；具体总览仍是业务待办，不是截图班次图。",
+        "android": "有中文/英文资源、角色导航、公司切换与Inbox；随系统locale选择，无截图那样独立产品应用切换器。",
+        "api": "会话+公司权限控制，X-Hr-Locale中英请求头；mobileBootstrap当前汇总是工时量。",
+        "entities": [
+          "已有hrCompany/hrMembership、通知投影、hrTimesheet",
+          "没有出勤类别/排班图所需的独立统计模型"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "UX-006",
+          "basis": "中英菜单、格式、错误完整性直接相关但不能仅凭两截图验收全部"
+        },
+        {
+          "id": "UX-007",
+          "basis": "筛选/加载/失败上下文为页面延伸验收"
+        },
+        {
+          "id": "ATT-008",
+          "basis": "出勤异常概览相关"
+        },
+        {
+          "id": "ACC-006",
+          "basis": "按角色可见模块及数据范围为导航对应的权限扩展"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/blocks/hr/workspace.tsx",
+          "line": 236,
+          "finding": "公司选择"
+        },
+        {
+          "file": "src/blocks/hr/workspace.tsx",
+          "line": 274,
+          "finding": "中英文切换"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+          "line": 99,
+          "finding": "按角色构造导航与公司切换"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/data/WorkPassApi.kt",
+          "line": 59,
+          "finding": "Accept-Language与X-Hr-Locale"
+        },
+        {
+          "file": "src/modules/hr/mobile.ts",
+          "line": 177,
+          "finding": "汇总month及工时指标"
+        }
+      ],
+      "logic_gaps": [
+        "可复用全局语言/公司/权限能力；不能因导航结构类似就把津贴、排班、报表视为已实现。",
+        "截图纵轴是人数；本系统月度工时总量与该图语义不同，需要独立指标契约。",
+        "当前通知计数是授权站内待办，不能承诺与竞品所有通知渠道一一一致。"
+      ],
+      "source": {
+        "id": "S06",
+        "filename": "微信图片_20261026103440_32_2.png",
+        "width": 1827,
+        "height": 657,
+        "sha256": "9e64c95d40994073acd97fba45a835766e3807e1d303b2f3e443c44746b71c04",
+        "groups": "ATT UX",
+        "actualSha256": "9e64c95d40994073acd97fba45a835766e3807e1d303b2f3e443c44746b71c04",
+        "path": "materials/competitor-screenshots/微信图片_20261026103440_32_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S07",
+      "title": "每日原始打卡详情、位置差异与照片",
+      "implementation_status": "partial",
+      "direct_evidence": "表格分开列出‘已选择职位’与‘实际位置’，前者的行值实际为地点地址；实际位置栏另有红色DIFF公里偏差，照片单独成列。",
+      "visible_fields": [
+        "开始日期*、结束日期*、选择部门*、按员工选择*、按职位选择*",
+        "显示照片下拉、查看‘行视图’下拉",
+        "员工代码、员工姓名、已选择职位、日期、时间、实际位置、照片、备注",
+        "页面大小、跳页输入/前往、页码范围、总数"
+      ],
+      "visible_actions": [
+        "日期及组织/员工/地点筛选",
+        "照片显示开关、行视图切换",
+        "分页大小与跳页"
+      ],
+      "visible_states": [
+        "照片开关为是；一条示例原始事件可见",
+        "实际位置偏差被红色突出；备注单元格为空"
+      ],
+      "numeric_relationships": [
+        "所选地点与实际位置应是两种独立证据；DIFF单位为公里，但截图不证明计算方式、围栏阈值或定位精度。",
+        "时间字段精确到秒；分页总数是打卡记录数，不能当人数。"
+      ],
+      "unconfirmed_rules": [
+        "‘职位’标签下的地址究竟是工地/位置还是岗位映射？需要核对源语义。",
+        "照片是否做1:1比对或活体，不能凭头像证明。",
+        "位置权限/精度/设备时间与服务器接收时间/离线、照片保留期及定位超距处理均未显示。"
+      ],
+      "current_mapping": {
+        "web": "FaceWorkspace有登记审核与open/closed/cancelled会话列表，非该图的原始打卡日表。原始个人recentPunches通过API可读，但没有GPS/逐笔照片/部门筛选表。",
+        "android": "CameraX采集+服务端登记/核验+选工地签到签退；FaceAttendanceCard展示当前状态。TimesheetsScreen显示工时单，不是原始punch照片位置表。",
+        "api": "GET/POST /api/hr/face，hrFacePunch保存唯一验证会话/动作/服务端时间/工地/匹配分/活体结果。GET本人最近30条仅投影id/siteId/action/occurredAt/livenessStatus。",
+        "entities": [
+          "已有hrFaceProfile/hrFaceSession/hrFacePunch/hrClockSession/hrSite",
+          "缺少GPS坐标/精度/围栏版本/设备采集时间/逐笔位置证据；未持久化每次打卡自拍图"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "ATT-003",
+          "basis": "唯一原始打卡事件直接相关；设备/双时间戳是扩展要求"
+        },
+        {
+          "id": "ATT-015",
+          "basis": "日期人员地点、照片、备注、分页直接可见"
+        },
+        {
+          "id": "ATT-007",
+          "basis": "原始证据应独立于修正工时，需联查S08"
+        },
+        {
+          "id": "BIO-001",
+          "basis": "登记身份绑定为对应实现规则，不由头像证明"
+        },
+        {
+          "id": "BIO-003",
+          "basis": "1:1及活体为产品要求，截图不证明竞品使用"
+        },
+        {
+          "id": "BIO-007",
+          "basis": "权限拒绝/失败路径为扩展验收"
+        },
+        {
+          "id": "BIO-008",
+          "basis": "位置与偏差可见，精度/围栏版本未显示"
+        },
+        {
+          "id": "BIO-011",
+          "basis": "照片权限和保留需要独立确定"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/config/db/hr-face-schema.ts",
+          "line": 87,
+          "finding": "原始punch字段有服务端时间/score/liveness/model，无GPS/设备采集时间"
+        },
+        {
+          "file": "src/modules/hr/face/service.ts",
+          "line": 122,
+          "finding": "本人最近30条投影无照片/备注/定位"
+        },
+        {
+          "file": "src/modules/hr/face/clock.ts",
+          "line": 128,
+          "finding": "创建punch并关联clockSession"
+        },
+        {
+          "file": "src/blocks/hr/face-workspace.tsx",
+          "line": 468,
+          "finding": "网页会话状态过滤及分页"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+          "line": 177,
+          "finding": "移动人脸卡片不是原始打卡明细表"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/FaceCaptureScreen.kt",
+          "line": 51,
+          "finding": "原生相机权限/拍照流程"
+        }
+      ],
+      "logic_gaps": [
+        "现场自拍、地点选择和1:1验证是三个不同证据；目前验证能力不能填补GPS围栏缺失。",
+        "‘职位’含地址应先澄清，不直接写入employment.jobTitle。",
+        "若要补原始打卡明细，应读不可变punch；不能把可编辑工时单当原始打卡。",
+        "员工API有recentPunches但Android未展示逐笔列表；该功能需明确单独入口和授权。"
+      ],
+      "source": {
+        "id": "S07",
+        "filename": "微信图片_20261026103500_33_2.png",
+        "width": 1823,
+        "height": 609,
+        "sha256": "2d815d3d4bb5a801599e3cb6af953d8096ff068418e3f67f1c1ea5278a29cca1",
+        "groups": "ATT BIO",
+        "actualSha256": "2d815d3d4bb5a801599e3cb6af953d8096ff068418e3f67f1c1ea5278a29cca1",
+        "path": "materials/competitor-screenshots/微信图片_20261026103500_33_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S08",
+      "title": "个人月度工时修正与原始打卡宽表",
+      "implementation_status": "partial",
+      "direct_evidence": "同一行同时出现Clk1N–Clk4N原始列与带颜色的签到/签退列；顶部可勾最多显示8次打卡、迟到、工时不足、缺勤、打卡记录不足，并有‘创建缺失日期’。",
+      "visible_fields": [
+        "员工下拉、前/后员工箭头、起止日期、查询图标",
+        "最多显示8次打卡、迟到/工时不足/缺勤/打卡不足复选框",
+        "修改签到/签退、迟到与不足、加班、津贴颜色图例",
+        "日期、星期、Clk1N–Clk4N、签到、签退、SHIFT、一列PH/ABS/RES代码、Lock",
+        "正常工时、实际、工时不足、迟到、加班10/15/20/30、固定及后续津贴列",
+        "水平/垂直滚动条，表头过滤图标；底边仅露出Updated提示"
+      ],
+      "visible_actions": [
+        "查员工及前后切换、选日期并查询",
+        "过滤异常、切换最多8次打卡",
+        "编辑部分网格时间/班次/代码、勾Lock、创建缺失日期",
+        "宽表内部滚动与列筛选"
+      ],
+      "visible_states": [
+        "大量原始或计算格为零；部分修正格有红色边框和不同底色",
+        "有PH/ABS/RES等代码但图未提供定义",
+        "底部裁切，不能确认保存/送审按钮或审核结果"
+      ],
+      "numeric_relationships": [
+        "原始Clk与修正签到可不同，必须保留两者而不是覆盖证据。",
+        "图中某些行‘正常工时’与‘实际’不能按正常+OT简单等同，说明可能含计划工时/上限等不同口径，不能直接映射normalMinutes。",
+        "未打卡的零值、缺失值、缺勤结论必须区分，批量补日期不应制造已出勤。"
+      ],
+      "unconfirmed_rules": [
+        "Clk顺序/休息配对和最多8次是显示上限还是数据上限？",
+        "跨夜归属、PH/ABS/RES、正常/实际/不足的计算口径和规则版本？",
+        "修正原因/附件/审批/审计及Lock权限，补建撤回规则，图中均未证明。"
+      ],
+      "current_mapping": {
+        "web": "工头页可按日期/工地录多段工时，HR工时页审核/退回；没有整月逐日网格、原始Clk并排或迟到缺卡规则过滤。",
+        "android": "TimeEditor原生起止/休息/正常/OT录入；TimesheetsScreen按月/状态列表，有保存/提交/审核/退回。",
+        "api": "POST /api/hr/command time.save/submit/approve/reject/void；带区间时要求normal+OT=end-start-break，同日，跨夜人工拆两日。face clock原始事件独立并按日生成draft。",
+        "entities": [
+          "已有hrTimesheet含source、版本、审核状态；hrFacePunch/hrClockSession为原始事件",
+          "缺少独立CorrectionRequest/原始→修正对照/考勤异常分类/补建占位/ShiftSnapshot"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "ATT-001",
+          "basis": "人工工时入口与截图修正相关"
+        },
+        {
+          "id": "ATT-004",
+          "basis": "多段工时/不重叠为相关现有模型约束"
+        },
+        {
+          "id": "ATT-005",
+          "basis": "跨日需明确，截图本身不证明归属算法"
+        },
+        {
+          "id": "ATT-006",
+          "basis": "最多8次打卡、原始列直接可见；配对处理未确认"
+        },
+        {
+          "id": "ATT-007",
+          "basis": "原始与修正分列直接证据"
+        },
+        {
+          "id": "ATT-008",
+          "basis": "异常筛选直接可见"
+        },
+        {
+          "id": "ATT-009",
+          "basis": "创建缺失日期直接可见，生成什么状态未知"
+        },
+        {
+          "id": "ATT-013",
+          "basis": "Lock可见，但锁定/批准/作废规则未证明"
+        },
+        {
+          "id": "ATT-014",
+          "basis": "工资引用具体批准版本为跨模块扩展"
+        },
+        {
+          "id": "SHR-002",
+          "basis": "SHIFT与跨日相关，需联查S10/S11"
+        },
+        {
+          "id": "UX-007",
+          "basis": "筛选/滚动/状态上下文"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/config/db/hr-operations-schema.ts",
+          "line": 20,
+          "finding": "工时字段只有一组起止、break、normal、ot及状态/source"
+        },
+        {
+          "file": "src/modules/hr/operations/time-commands.ts",
+          "line": 104,
+          "finding": "同日区间与分钟守恒校验"
+        },
+        {
+          "file": "src/modules/hr/operations/time-commands.ts",
+          "line": 268,
+          "finding": "draft→submitted→approved/rejected状态机"
+        },
+        {
+          "file": "src/modules/hr/face/clock.ts",
+          "line": 52,
+          "finding": "原始服务端时间单独保留、跨日生成完整分钟草稿"
+        },
+        {
+          "file": "src/modules/hr/face/clock.ts",
+          "line": 158,
+          "finding": "已有人工/其他工时时保留原始打卡而不重复生成"
+        },
+        {
+          "file": "src/blocks/hr/foreman-workspace.tsx",
+          "line": 81,
+          "finding": "工头日视图过滤"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/TimeEditor.kt",
+          "line": 36,
+          "finding": "单条工时编辑，不是月度原始/修正网格"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+          "line": 212,
+          "finding": "移动按月/审批状态列表"
+        }
+      ],
+      "logic_gaps": [
+        "当前normalMinutes表示录入的正常分钟，不能无规则直接导入截图‘正常工时’列（可能是计划值）。",
+        "单条起止/休息不能表达原始多次打卡配对；需保留punch链与计算解释。",
+        "同日已有工时后再次人脸签退会保留raw但不自动另建draft；当前需HR对账，尚无完整异常待办/修正申请界面。",
+        "批准工时的不可覆盖与截图Lock不是同一状态，不能把审批锁定当作任意日网格锁定。"
+      ],
+      "source": {
+        "id": "S08",
+        "filename": "微信图片_20261026103622_34_2.png",
+        "width": 1784,
+        "height": 980,
+        "sha256": "efa9b034fb283b0b495ec25eab4ce92a7072005f5b35657776a86f8c0162b064",
+        "groups": "ATT SHR",
+        "actualSha256": "efa9b034fb283b0b495ec25eab4ce92a7072005f5b35657776a86f8c0162b064",
+        "path": "materials/competitor-screenshots/微信图片_20261026103622_34_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S09",
+      "title": "月度加班档位和津贴列",
+      "implementation_status": "partial",
+      "direct_evidence": "宽表右侧明确有加班10、15、20、30、固定，以及公共假期/休、考勤、SHIFT、MEAL、TRAN、HEALTH、OTH1、OTH2，各列使用时间或小数格式。",
+      "visible_fields": [
+        "日期、星期、Lock、正常工时、实际、工时不足、迟到",
+        "加班10/15/20/30、固定",
+        "公共假期/休、考勤、SHIFT/MEAL/TRAN/HEALTH/OTH1/OTH2津贴",
+        "表头筛选图标，底部横向滚动"
+      ],
+      "visible_actions": ["网格编辑和锁定勾选", "按列筛选、横向查看后续津贴列"],
+      "visible_states": [
+        "非零OT/公共假期格以粉色突出；津贴区另有浅色背景",
+        "普通日期行大量零值，不代表已核验或计算完成"
+      ],
+      "numeric_relationships": [
+        "OT列为HH:mm格式，津贴列为小数格式；单位不一致，不能直接求和。",
+        "部分行的实际时长与计划正常时长/OT档位不满足单一守恒式，需要先定义‘正常’的计划/实际语义。",
+        "标题10/15/20/30可以关联倍率配置需求，但仅凭标题不能证明具体倍率适用条件和计算依据。"
+      ],
+      "unconfirmed_rules": [
+        "公共假期/休列的小数是次数、天数、倍率还是金额？津贴币种/单位？",
+        "加班档位排他还是可重叠、固定列表示时长还是固定价？",
+        "这些列如何传入工资，规则何时生效、重算与已付历史如何隔离？"
+      ],
+      "current_mapping": {
+        "web": "工时只有normal/ot总分钟；工资编辑允许手动earning/deduction金额行。没有按倍率/休息日/公共假期/津贴来源自动分列。",
+        "android": "TimeEditor只一项otMinutes，工资卡只汇总，不显示OT档位与津贴明细。",
+        "api": "time.save接受一个otMinutes；payrollLines仅type/label/amountCents，没有费率/单位/来源工时版本。",
+        "entities": [
+          "已有hrTimesheet.otMinutes、hrPayroll.linesJson",
+          "缺少OvertimeBand/AllowanceRule/AllowanceAccrual/PayrollSourceLink（建议实体）"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "SHR-006",
+          "basis": "多档加班/公共假期列直接可见，适用规则不能凭列名推断"
+        },
+        {
+          "id": "SHR-011",
+          "basis": "多类津贴列直接可见"
+        },
+        {
+          "id": "PAY-005",
+          "basis": "金额分项相关，现有仅手工行"
+        },
+        {
+          "id": "PAY-008",
+          "basis": "从考勤生成工资的规则/来源未在图中证明"
+        },
+        {
+          "id": "PAY-025",
+          "basis": "可追溯计算解释属于跨模块必要扩展"
+        },
+        {
+          "id": "ATT-014",
+          "basis": "已批准工时版本引用，当前缺失完整链"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/modules/hr/operations/time-commands.ts",
+          "line": 92,
+          "finding": "normalMinutes/otMinutes单一字段"
+        },
+        {
+          "file": "src/modules/hr/operations/shared.ts",
+          "line": 65,
+          "finding": "工资行仅earning/deduction、label、amountCents"
+        },
+        {
+          "file": "src/modules/hr/operations/payroll-commands.ts",
+          "line": 397,
+          "finding": "审批快照保存金额行，但无逐档工时费率规则"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/TimeEditor.kt",
+          "line": 59,
+          "finding": "只有正常分钟和加班分钟两个输入"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+          "line": 272,
+          "finding": "原生工资仅汇总"
+        }
+      ],
+      "logic_gaps": [
+        "人工填一条‘加班费/餐费’工资行不等于实现截图加班/津贴计算。",
+        "应先定义单位、适用条件、互斥/叠加及规则版本，再将考勤计算结果绑定到工资来源。",
+        "严禁按截图列名或样例值直接设为所有员工默认工资倍率。"
+      ],
+      "source": {
+        "id": "S09",
+        "filename": "微信图片_20261026103725_35_2.png",
+        "width": 1570,
+        "height": 651,
+        "sha256": "cd9b9876d28a3153703a4ff7d1078d24f96d28c3164333e201b9f577dfb328a7",
+        "groups": "ATT SHR PAY",
+        "actualSha256": "cd9b9876d28a3153703a4ff7d1078d24f96d28c3164333e201b9f577dfb328a7",
+        "path": "materials/competitor-screenshots/微信图片_20261026103725_35_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S10",
+      "title": "班次主数据、迟到早退与加班计算参数",
+      "implementation_status": "not_implemented",
+      "direct_evidence": "班次代码/名称为必填，启用勾选；同页有‘高级班次设置’‘复制班次’。迟到、早退、普通/提前加班、餐次打卡配对、半天设置分别成区。",
+      "visible_fields": [
+        "班次代码*、班次名称*、启用复选框",
+        "迟到：宽限分钟、每隔分钟、扣除分钟、排除宽限、迟到抵消加班",
+        "早退：宽限、每隔、扣除分钟",
+        "普通加班：向上/下取整、取整单位、最短加班时长",
+        "提前加班开关及独立取整/最短参数；未启用时控件灰显",
+        "午餐/晚餐迟到的打卡2/3、4/5、6/7配对选项",
+        "每周半天勾选；下方同日跨日、抵消公共假期、批量更新排除星期、添加津贴",
+        "周规则表仅部分行在此图露出"
+      ],
+      "visible_actions": [
+        "启用、复制班次、高级班次设置",
+        "配置宽限、扣除、取整、最短门槛和配对",
+        "勾选半天/批量排除日期、添加津贴",
+        "右下悬浮‘提交工单’不能仅凭此图归属为班次保存或工时提交"
+      ],
+      "visible_states": [
+        "普通迟到抵消OT开启；提前加班未启用",
+        "部分参数/单选灰显；半天设置未勾选",
+        "班次名称含文字时间描述，但表中不同星期实际时段并不完全一致"
+      ],
+      "numeric_relationships": [
+        "迟到宽限、计量间隔、每间隔扣除是不同单位参数；不能直接相减当工资金额。",
+        "加班取整单位与最短时长是不同门槛，先取整还是先判断会改变边界结果，截图无法确定顺序。",
+        "班次名称不是规则本身，应以逐日结构化时段为准。"
+      ],
+      "unconfirmed_rules": [
+        "‘排除宽限’是排除计算还是超过门槛后补算？扣除是分钟还是工资处理来源？",
+        "迟到抵消OT、公共假期抵消的合法适用范围和启用审批？",
+        "跨日切换字段的业务日截止含义、提前加班授权、餐卡缺失与重复扣休息规则？",
+        "复制是否生成独立版本、生效日期、停用及批量影响预览均未展示。"
+      ],
+      "current_mapping": {
+        "web": "没有班次主数据/参数编辑页；团队派工只是日期区间关联工地和工头。",
+        "android": "只录实际工时/休息分钟，没有迟到、早退、取整、配对或班次规则配置。",
+        "api": "没有shift/rule/roster API或版本化规则实体；time.save只验证实际分钟与区间一致。",
+        "entities": [
+          "hrAssignment不能替代班次规则",
+          "缺少ShiftPolicy、ShiftVersion、OvertimeRule、BreakPairRule、RuleCalculationTrace（建议实体）"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "SHR-001",
+          "basis": "代码/名称/启用/复制直接可见；版本/生效未显示"
+        },
+        {
+          "id": "SHR-002",
+          "basis": "半天/跨日/周规则见S11"
+        },
+        {
+          "id": "SHR-003",
+          "basis": "宽限/间隔/扣除参数直接可见"
+        },
+        {
+          "id": "SHR-004",
+          "basis": "普通与提前OT的取整/最短门槛直接可见"
+        },
+        {
+          "id": "SHR-005",
+          "basis": "餐次打卡配对直接可见"
+        },
+        {
+          "id": "SHR-007",
+          "basis": "迟到与公共假期抵消开关直接可见，适用性未确认"
+        },
+        {
+          "id": "SHR-012",
+          "basis": "批量更新排除星期直接可见，锁定影响与预览不明"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/config/db/hr-core-schema.ts",
+          "line": 125,
+          "finding": "派工模型仅person/site/foreman/start/end"
+        },
+        {
+          "file": "src/modules/hr/core/schemas.ts",
+          "line": 145,
+          "finding": "assignmentSchema不含班次时段/参数"
+        },
+        {
+          "file": "src/modules/hr/operations/time-commands.ts",
+          "line": 104,
+          "finding": "只校验已录区间，未计算迟到或OT"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/TimeEditor.kt",
+          "line": 44,
+          "finding": "起止时间与break/normal/ot输入，不是规则配置"
+        },
+        {
+          "file": "src/modules/hr/operations/commands.ts",
+          "line": 67,
+          "finding": "操作集合无shift规则处理"
+        }
+      ],
+      "logic_gaps": [
+        "应先实现独立、可版本化且可解释的规则引擎；现有manual工时不是自动班次计算。",
+        "需给取整前后、最短门槛前后、宽限边界和餐次缺卡提供样例计算与单元测试。",
+        "班次名称描述与逐日设置可不同，不能解析名称反推规则。",
+        "不能将悬浮‘提交工单’误读成班次业务提交入口。"
+      ],
+      "source": {
+        "id": "S10",
+        "filename": "微信图片_20261026103932_36_2.png",
+        "width": 1781,
+        "height": 914,
+        "sha256": "ba6a39119fb8d63bd842eff9cc0933c1d025f2136ba0450ca47bbbf59031d27b",
+        "groups": "SHR",
+        "actualSha256": "ba6a39119fb8d63bd842eff9cc0933c1d025f2136ba0450ca47bbbf59031d27b",
+        "path": "materials/competitor-screenshots/微信图片_20261026103932_36_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    },
+    {
+      "id": "S11",
+      "title": "周日到周六的班次时段、休息和公共假期规则",
+      "implementation_status": "not_implemented",
+      "direct_evidence": "整张周表逐日列出签到/签退、跨日切换、午餐签退/签入、正常工时；休息日勾选的行仍保留时段，但正常工时为零。底部可见‘更新’和‘关闭’。",
+      "visible_fields": [
+        "同日跨日、抵消公共假期、按星期排除批量更新",
+        "周日–周六每行签到/签退、跨日切换、午餐签退/签入、正常工时",
+        "休息(RES)、加班档位、额外开关、加班费率、最大小时数",
+        "午餐迟到、晚餐迟到1/2、公共假期、PH上限、PH延长",
+        "加班扣减分档字段（右侧仍有内容被水平裁切）",
+        "添加津贴、更新、关闭、必填星号说明"
+      ],
+      "visible_actions": [
+        "逐日编辑时间/规则，勾休息、额外、餐迟到",
+        "批量勾选星期、添加津贴",
+        "更新、关闭、横向滚动"
+      ],
+      "visible_states": [
+        "工作日与休息日分别配置；休息日仍有时段并且正常工时为零",
+        "有些费率控件灰显，额外开关会影响可用性；图只显示当前状态，未验证切换行为"
+      ],
+      "numeric_relationships": [
+        "工作日部分行正常工时可由在岗区间减午餐解释；休息日不能按同一式自动生成普通工时。",
+        "加班倍率/费率、最大小时、PH上限/延长、扣减门槛应各有单位；‘0’不能未经定义就当不限。",
+        "跨日切换是时间点格式，不能直接当持续小时数；右侧分档不完整，无法重建全部计算。"
+      ],
+      "unconfirmed_rules": [
+        "休息日发生工作后如何分普通/加班、额外费率和公共假期叠加优先级？",
+        "午餐固定扣除还是按打卡配对，两种同时开启如何防重复？",
+        "上限是阻止保存、截断计薪还是待审核；更新能否影响锁定/已结算历史？",
+        "跨日切换、PH延长、加班扣减各字段精确含义与计算顺序须另定义。"
+      ],
+      "current_mapping": {
+        "web": "无周班次规则编辑与预览；工头日工时表及派工表不覆盖。",
+        "android": "无周规则页面；manual工时同日、跨夜分两日，face clock按公司时区拆日，均不决定休息日/公共假期工资。",
+        "api": "没有周班次与规则版本API；splitClockInterval按日分割原始时段，不是计薪规则引擎。",
+        "entities": [
+          "现有hrTimesheet只是录入结果，hrAssignment只提供日期范围",
+          "缺少ShiftDayRule/BreakRule/HolidayCalendar/OvertimeBand/RuleEffectiveVersion（建议实体）"
+        ]
+      },
+      "checkpoints": [
+        {
+          "id": "SHR-002",
+          "basis": "逐周时段/跨日/休息直接可见"
+        },
+        {
+          "id": "SHR-005",
+          "basis": "午餐与餐次迟到直接可见，扣休息算法不明"
+        },
+        {
+          "id": "SHR-006",
+          "basis": "加班档位/公共假期参数直接可见"
+        },
+        {
+          "id": "SHR-008",
+          "basis": "最大小时/上限/扣减直接可见，单位和行为不明"
+        },
+        {
+          "id": "SHR-011",
+          "basis": "添加津贴入口直接可见，计算规则不明"
+        },
+        {
+          "id": "SHR-012",
+          "basis": "按星期批量排除可见，影响范围需另验"
+        },
+        {
+          "id": "ATT-005",
+          "basis": "跨夜与业务日归属为规则联动"
+        }
+      ],
+      "code_evidence": [
+        {
+          "file": "src/config/db/hr-core-schema.ts",
+          "line": 125,
+          "finding": "派工无周几时段结构"
+        },
+        {
+          "file": "src/modules/hr/core/schemas.ts",
+          "line": 145,
+          "finding": "派工日期区间校验"
+        },
+        {
+          "file": "src/modules/hr/operations/time-commands.ts",
+          "line": 107,
+          "finding": "手动跨夜必须拆两日"
+        },
+        {
+          "file": "src/modules/hr/face/clock.ts",
+          "line": 54,
+          "finding": "按本地日期拆分钟，不识别休息日/PH"
+        },
+        {
+          "file": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+          "line": 301,
+          "finding": "客户端只校验人工区间/分钟一致性"
+        }
+      ],
+      "logic_gaps": [
+        "截图中的计划正常工时为零可与休息日在岗时段并存，不能用当前normalMinutes直接表示计划额度。",
+        "应将原始时段、休息扣除、日类型、OT档位、计薪结果分层并保存规则版本，历史不得被更新覆盖。",
+        "未实现该模块；同日工时验证和跨日拆段只是基础约束，不能标成周班次规则已完成。"
+      ],
+      "source": {
+        "id": "S11",
+        "filename": "微信图片_20261026104010_37_2.png",
+        "width": 1776,
+        "height": 719,
+        "sha256": "0437186c286bfb5ddd032f3c97c0b03b5cbe165f70e9489dea58598fd64d3c2c",
+        "groups": "SHR",
+        "actualSha256": "0437186c286bfb5ddd032f3c97c0b03b5cbe165f70e9489dea58598fd64d3c2c",
+        "path": "materials/competitor-screenshots/微信图片_20261026104010_37_2.png",
+        "viewedWith": "view_image original",
+        "hashVerified": true
+      }
+    }
+  ],
+  "baselineCommit": "0fab8b471771d6f56a6d6e4e954d36057c5bfe14",
+  "currentHeadCommit": "0fab8b471771d6f56a6d6e4e954d36057c5bfe14"
+}

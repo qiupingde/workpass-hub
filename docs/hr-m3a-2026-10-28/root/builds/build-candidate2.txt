@@ -1,0 +1,649 @@
+
+> shipany-tanstack@0.1.0 prebuild C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub
+> node scripts/db-setup.mjs && node scripts/prepare-ocr.mjs
+
+db-setup: schema.ts ← schema.sqlite.ts (DATABASE_PROVIDER=sqlite)
+Browser OCR worker, WASM and language files prepared locally.
+
+> shipany-tanstack@0.1.0 build C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub
+> vite build
+
+vite v8.0.16 building client environment for production...
+√ [paraglide-js] Compilation complete (message-modules)
+[2K
+transforming...✓ 8199 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2             10.25 kB
+.output/public/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2              11.23 kB
+.output/public/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2               18.74 kB
+.output/public/assets/inter-greek-wght-normal-CkhJZR-_.woff2                  18.99 kB
+.output/public/assets/libre-baskerville-latin-400-normal-C42RasBZ.woff2       20.10 kB
+.output/public/assets/libre-baskerville-latin-700-normal-CLGq6Yj4.woff2       20.43 kB
+.output/public/assets/libre-baskerville-latin-ext-400-normal-DehDhP4C.woff2   21.27 kB
+.output/public/assets/libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2       21.56 kB
+.output/public/assets/libre-baskerville-latin-ext-700-normal-URU-TBJY.woff2   21.70 kB
+.output/public/assets/libre-baskerville-latin-ext-400-italic-BgvGgHFw.woff2   23.03 kB
+.output/public/assets/libre-baskerville-latin-400-normal-B6A5kCEq.woff        24.75 kB
+.output/public/assets/libre-baskerville-latin-700-normal-DFRs2Bxw.woff        25.40 kB
+.output/public/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2           25.96 kB
+.output/public/assets/libre-baskerville-latin-400-italic-BDjkfMIE.woff        26.95 kB
+.output/public/assets/libre-baskerville-latin-ext-400-normal-Dm_CMUlS.woff    27.90 kB
+.output/public/assets/libre-baskerville-latin-ext-700-normal-CwmVKpN0.woff    28.25 kB
+.output/public/assets/libre-baskerville-latin-ext-400-italic-C64zF-fj.woff    30.20 kB
+.output/public/assets/inter-latin-wght-normal-Dx4kXJAl.woff2                  48.25 kB
+.output/public/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2              85.06 kB
+.output/public/assets/hr-CvA5KoVj.css                                          3.37 kB │ gzip:   1.34 kB
+.output/public/assets/index-_vN7W_aR.css                                     152.79 kB │ gzip:  24.47 kB
+.output/public/assets/useRender-C10WnprK.js                                    0.10 kB │ gzip:   0.12 kB
+.output/public/assets/dynamic-CKrX6k2q.js                                      0.11 kB │ gzip:   0.12 kB
+.output/public/assets/minus-CcjyNwtN.js                                        0.11 kB │ gzip:   0.13 kB
+.output/public/assets/chevron-down-NCqRSXCK.js                                 0.12 kB │ gzip:   0.14 kB
+.output/public/assets/chevron-left-PR6AFI4F.js                                 0.13 kB │ gzip:   0.14 kB
+.output/public/assets/chevron-right-DdkKdVJF.js                                0.13 kB │ gzip:   0.14 kB
+.output/public/assets/arrow-left-1nCS3l2v.js                                   0.16 kB │ gzip:   0.16 kB
+.output/public/assets/message-square-bivUJyp_.js                               0.17 kB │ gzip:   0.16 kB
+.output/public/assets/clock-3-DmrZpzmZ.js                                      0.18 kB │ gzip:   0.17 kB
+.output/public/assets/use-user-permissions-D_Tmwez_.js                         0.19 kB │ gzip:   0.17 kB
+.output/public/assets/circle-x-Dj_NyB8X.js                                     0.20 kB │ gzip:   0.17 kB
+.output/public/assets/credit-card-D9Lqt9mq.js                                  0.20 kB │ gzip:   0.18 kB
+.output/public/assets/mail-7Xo2-OPG.js                                         0.21 kB │ gzip:   0.20 kB
+.output/public/assets/time-rvEkvbfN.js                                         0.22 kB │ gzip:   0.18 kB
+.output/public/assets/log-out-P0rRbFIg.js                                      0.23 kB │ gzip:   0.19 kB
+.output/public/assets/upload-CfEgvkOf.js                                       0.23 kB │ gzip:   0.19 kB
+.output/public/assets/activity-BDrh-zyG.js                                     0.23 kB │ gzip:   0.20 kB
+.output/public/assets/copy-V601yIzn.js                                         0.23 kB │ gzip:   0.21 kB
+.output/public/assets/skeleton-DqCaBb9m.js                                     0.23 kB │ gzip:   0.20 kB
+.output/public/assets/external-link-DK-bpxnC.js                                0.25 kB │ gzip:   0.20 kB
+.output/public/assets/key-Cs29OH-Y.js                                          0.26 kB │ gzip:   0.22 kB
+.output/public/assets/image-DrKR2WrK.js                                        0.26 kB │ gzip:   0.22 kB
+.output/public/assets/shield-iUbhA7W5.js                                       0.27 kB │ gzip:   0.22 kB
+.output/public/assets/pencil-FdFNI7H7.js                                       0.27 kB │ gzip:   0.22 kB
+.output/public/assets/coins-tjMydUwY.js                                        0.27 kB │ gzip:   0.22 kB
+.output/public/assets/folder-open-BQrkxOSN.js                                  0.29 kB │ gzip:   0.22 kB
+.output/public/assets/menu-T05LQYfs.js                                         0.30 kB │ gzip:   0.21 kB
+.output/public/assets/users-BTFnjG_z.js                                        0.30 kB │ gzip:   0.22 kB
+.output/public/assets/refresh-cw-DrdvP33c.js                                   0.32 kB │ gzip:   0.22 kB
+.output/public/assets/save-B-Rex3Wt.js                                         0.32 kB │ gzip:   0.22 kB
+.output/public/assets/Separator-BmJ_SJ48.js                                    0.33 kB │ gzip:   0.25 kB
+.output/public/assets/key-round-BqN4uEXc.js                                    0.35 kB │ gzip:   0.26 kB
+.output/public/assets/trash-2-By3X79My.js                                      0.35 kB │ gzip:   0.24 kB
+.output/public/assets/CompositeItem-2DxE8P1p.js                                0.37 kB │ gzip:   0.26 kB
+.output/public/assets/life-buoy-C3gqhDrE.js                                    0.38 kB │ gzip:   0.23 kB
+.output/public/assets/calendar-clock-jqxBUiuF.js                               0.38 kB │ gzip:   0.25 kB
+.output/public/assets/clipboard-list-CZh8eQcx.js                               0.41 kB │ gzip:   0.26 kB
+.output/public/assets/eye-DzAW-g7j.js                                          0.42 kB │ gzip:   0.25 kB
+.output/public/assets/separator-C353PjDI.js                                    0.45 kB │ gzip:   0.27 kB
+.output/public/assets/label-DOXHb8Ag.js                                        0.46 kB │ gzip:   0.30 kB
+.output/public/assets/calendar-days-BOv7EeBu.js                                0.49 kB │ gzip:   0.26 kB
+.output/public/assets/clamp-CZS7VE7c.js                                        0.51 kB │ gzip:   0.35 kB
+.output/public/assets/calculator-25HvqJjv.js                                   0.53 kB │ gzip:   0.28 kB
+.output/public/assets/useCompositeItem-VyFd5wz6.js                             0.59 kB │ gzip:   0.40 kB
+.output/public/assets/useAriaLabelledBy-D2CPYVsW.js                            0.60 kB │ gzip:   0.39 kB
+.output/public/assets/-copy-button-CFCyx290.js                                 0.68 kB │ gzip:   0.44 kB
+.output/public/assets/settings-BfysJI7L.js                                     0.72 kB │ gzip:   0.34 kB
+.output/public/assets/route-DETp4Qq4.js                                        0.75 kB │ gzip:   0.40 kB
+.output/public/assets/user-cell-GVEVfslp.js                                    0.78 kB │ gzip:   0.46 kB
+.output/public/assets/matchContext-D7gZhV5a.js                                 0.80 kB │ gzip:   0.46 kB
+.output/public/assets/file-check-2-ChtSrJ69.js                                 0.81 kB │ gzip:   0.39 kB
+.output/public/assets/locale-DDeAK1TZ.js                                       0.85 kB │ gzip:   0.43 kB
+.output/public/assets/use-leave-management-LkDJPDmi.js                         1.04 kB │ gzip:   0.58 kB
+.output/public/assets/chunk-CMxvf4Kt.js                                        1.21 kB │ gzip:   0.67 kB
+.output/public/assets/createLucideIcon-CSVD4R4L.js                             1.21 kB │ gzip:   0.70 kB
+.output/public/assets/table-pD8mk6ba.js                                        1.26 kB │ gzip:   0.51 kB
+.output/public/assets/source-summary-MR8yAt-m.js                               1.32 kB │ gzip:   0.56 kB
+.output/public/assets/auth-callback-CoUZHSjq.js                                1.35 kB │ gzip:   0.71 kB
+.output/public/assets/validation-qvazqmAE.js                                   1.41 kB │ gzip:   0.74 kB
+.output/public/assets/badge-DsjuRRQF.js                                        1.42 kB │ gzip:   0.65 kB
+.output/public/assets/mdx-components-BtRn4QoM.js                               1.56 kB │ gzip:   0.48 kB
+.output/public/assets/with-selector-BEt3xSue.js                                1.66 kB │ gzip:   0.74 kB
+.output/public/assets/card-BD2IHhCv.js                                         1.68 kB │ gzip:   0.62 kB
+.output/public/assets/route-CZ4199MM.js                                        1.73 kB │ gzip:   0.77 kB
+.output/public/assets/_slug-uRAb1DYa.js                                        2.03 kB │ gzip:   0.85 kB
+.output/public/assets/blog-DEQ9UMKw.js                                         2.33 kB │ gzip:   0.94 kB
+.output/public/assets/profile-CgtWq3oL.js                                      2.38 kB │ gzip:   1.09 kB
+.output/public/assets/avatar-CdJmyaHW.js                                       2.66 kB │ gzip:   1.21 kB
+.output/public/assets/forgot-password-CzwT8rKG.js                              2.68 kB │ gzip:   1.11 kB
+.output/public/assets/redeem-invite-DAbftbO7.js                                2.71 kB │ gzip:   1.18 kB
+.output/public/assets/credits-Bt7ZeycF.js                                      2.89 kB │ gzip:   1.30 kB
+.output/public/assets/reset-password-ByPi06zD.js                               2.91 kB │ gzip:   1.18 kB
+.output/public/assets/ToolbarRootContext-BQkFlsBX.js                           2.94 kB │ gzip:   1.31 kB
+.output/public/assets/common-DlPs6EWb.js                                       2.94 kB │ gzip:   1.24 kB
+.output/public/assets/subscriptions-D7mvjjzJ.js                                3.12 kB │ gzip:   1.45 kB
+.output/public/assets/useField-CkCYcAtK.js                                     3.15 kB │ gzip:   1.43 kB
+.output/public/assets/sheet-B4FyZVbx.js                                        3.17 kB │ gzip:   1.06 kB
+.output/public/assets/payments-kBYzDqE0.js                                     3.21 kB │ gzip:   1.50 kB
+.output/public/assets/hr-work-limits-Cg92JU9d.js                               3.23 kB │ gzip:   1.52 kB
+.output/public/assets/settings-Cd0ehDiU.js                                     3.29 kB │ gzip:   0.96 kB
+.output/public/assets/useOpenChangeComplete-j_QXvw5N.js                        3.40 kB │ gzip:   1.43 kB
+.output/public/assets/day-explanation-BjYbX-hJ.js                              3.46 kB │ gzip:   1.36 kB
+.output/public/assets/credits-B5AaKB_7.js                                      3.54 kB │ gzip:   1.49 kB
+.output/public/assets/react-dom-BGGKB5yC.js                                    3.57 kB │ gzip:   1.35 kB
+.output/public/assets/owner-BZpmc9Er.js                                        3.60 kB │ gzip:   1.63 kB
+.output/public/assets/verify-email-BsrC1sZ8.js                                 4.01 kB │ gzip:   1.71 kB
+.output/public/assets/route-8tJHUHLz.js                                        4.22 kB │ gzip:   1.81 kB
+.output/public/assets/request-card-DHPS4_pq.js                                 4.58 kB │ gzip:   1.66 kB
+.output/public/assets/route-CxN5QCaV.js                                        4.78 kB │ gzip:   1.42 kB
+.output/public/assets/apikeys-dUbTAw19.js                                      5.21 kB │ gzip:   1.91 kB
+.output/public/assets/permissions-DN6Oz5T2.js                                  5.71 kB │ gzip:   1.91 kB
+.output/public/assets/sign-in-BXZPOwq_.js                                      5.72 kB │ gzip:   2.65 kB
+.output/public/assets/checkbox-VKErDsiq.js                                     5.79 kB │ gzip:   2.69 kB
+.output/public/assets/categories-nTgUDHbp.js                                   5.91 kB │ gzip:   1.92 kB
+.output/public/assets/sign-up-C54cV22w.js                                      5.93 kB │ gzip:   2.62 kB
+.output/public/assets/invite-codes-4zu8oXOU.js                                 6.88 kB │ gzip:   2.34 kB
+.output/public/assets/tickets-BoYMT72a.js                                      7.01 kB │ gzip:   2.73 kB
+.output/public/assets/source-record-Bc7uRRP6.js                                7.09 kB │ gzip:   2.55 kB
+.output/public/assets/roles-DxV9vsgO.js                                        7.34 kB │ gzip:   2.27 kB
+.output/public/assets/tickets-DY_r1ZAG.js                                      7.44 kB │ gzip:   2.71 kB
+.output/public/assets/sources-0KIKwiTe.js                                      7.75 kB │ gzip:   2.88 kB
+.output/public/assets/conflict-viewer-B9B55oXf.js                              7.85 kB │ gzip:   2.50 kB
+.output/public/assets/billing-BbHmymfx.js                                      7.99 kB │ gzip:   2.71 kB
+.output/public/assets/preview-result-8VCmNuTj.js                               8.16 kB │ gzip:   3.00 kB
+.output/public/assets/image-uploader-8hxNwHOf.js                               8.40 kB │ gzip:   2.92 kB
+.output/public/assets/admin-BYMRORVz.js                                        8.63 kB │ gzip:   3.09 kB
+.output/public/assets/hr-face-qpsINRYR.js                                      9.14 kB │ gzip:   2.85 kB
+.output/public/assets/payments-CcwBhtKw.js                                     9.55 kB │ gzip:   3.29 kB
+.output/public/assets/users-CBA6jekQ.js                                        9.78 kB │ gzip:   3.21 kB
+.output/public/assets/pricing-CQpFGo7I.js                                     10.73 kB │ gzip:   3.81 kB
+.output/public/assets/header-CuTvT-B0.js                                      10.80 kB │ gzip:   3.68 kB
+.output/public/assets/button-L7RGEsJ7.js                                      12.46 kB │ gzip:   4.97 kB
+.output/public/assets/tabs-NgsnB4lV.js                                        13.43 kB │ gzip:   5.01 kB
+.output/public/assets/posts-C52PqJuV.js                                       14.55 kB │ gzip:   4.98 kB
+.output/public/assets/agent-C26MLeqV.js                                       16.19 kB │ gzip:   5.06 kB
+.output/public/assets/users_._id-BFQbBhGm.js                                  17.19 kB │ gzip:   5.30 kB
+.output/public/assets/src-Qm_Y4mi8.js                                         17.23 kB │ gzip:   7.31 kB
+.output/public/assets/hr-leave-entitlements-CM9hC5yZ.js                       21.15 kB │ gzip:   6.06 kB
+.output/public/assets/link-BwOCRcqF.js                                        21.81 kB │ gzip:   8.17 kB
+.output/public/assets/accounts-B7v3rVyL.js                                    22.80 kB │ gzip:   6.21 kB
+.output/public/assets/browser-Cq6Nr4ps.js                                     23.46 kB │ gzip:   8.85 kB
+.output/public/assets/hr-holiday-observances-DyDYp4q-.js                      26.36 kB │ gzip:   7.36 kB
+.output/public/assets/utils-DXalBF5w.js                                       26.41 kB │ gzip:   8.43 kB
+.output/public/assets/hr-scheduling-BFl4TMhP.js                               28.27 kB │ gzip:   7.37 kB
+.output/public/assets/api-client-W7VS3rJr.js                                  28.81 kB │ gzip:   9.84 kB
+.output/public/assets/hr-time-batches-Cml-rRuk.js                             29.91 kB │ gzip:   8.07 kB
+.output/public/assets/select-B5u3Z6cL.js                                      30.81 kB │ gzip:  10.88 kB
+.output/public/assets/app-layout-Dg-sgZGk.js                                  32.16 kB │ gzip:  10.34 kB
+.output/public/assets/settings-_ckAhfRP.js                                    34.77 kB │ gzip:   9.90 kB
+.output/public/assets/getDisabledMountTransitionStyles-D0Tz824Q.js            35.22 kB │ gzip:  13.24 kB
+.output/public/assets/dropdown-menu-D49iKZRv.js                               38.73 kB │ gzip:  12.50 kB
+.output/public/assets/hr-leave-dZTzu16M.js                                    39.93 kB │ gzip:  10.13 kB
+.output/public/assets/bank-exports-BRFgotvL.js                                42.31 kB │ gzip:   9.84 kB
+.output/public/assets/hr-roster-CAMGtLsp.js                                   46.00 kB │ gzip:  10.92 kB
+.output/public/assets/hr-roster-planning-smB_BZL1.js                          48.26 kB │ gzip:  11.66 kB
+.output/public/assets/hr-work-quantities-Dc7aN5Wy.js                          48.26 kB │ gzip:  11.41 kB
+.output/public/assets/data-table-D97Uw03a.js                                  48.91 kB │ gzip:  13.03 kB
+.output/public/assets/useOpenInteractionType-DvgUpVst.js                      51.40 kB │ gzip:  17.68 kB
+.output/public/assets/hr-attendance-CM_o1QEh.js                               52.20 kB │ gzip:  12.82 kB
+.output/public/assets/hr-payroll-settlement-DST_XRk_.js                       58.14 kB │ gzip:  14.49 kB
+.output/public/assets/markdown-content-C52CEEnQ.js                           104.57 kB │ gzip:  46.66 kB
+.output/public/assets/hr-BOHndHmK.js                                         268.89 kB │ gzip:  74.98 kB
+.output/public/assets/posts-Dcdpk9Yd.js                                      407.66 kB │ gzip: 128.38 kB
+.output/public/assets/index-k-ZSi-bi.js                                      666.71 kB │ gzip: 200.00 kB
+.output/public/assets/messages-CBxk9OkB.js                                   943.49 kB │ gzip: 258.73 kB
+
+[PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection (75%)
+  - @mdx-js/rollup (22%)
+  - tanstack-start-core:import-protection-transform-cache (2%)
+See https://rolldown.rs/options/checks#plugintimings for more details.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 12.01s
+vite v8.0.16 building ssr environment for production...
+√ [paraglide-js] Compilation complete (message-modules)
+[2K
+transforming...✓ 6952 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2               10.25 kB
+node_modules/.nitro/vite/services/ssr/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2                11.23 kB
+node_modules/.nitro/vite/services/ssr/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2                 18.74 kB
+node_modules/.nitro/vite/services/ssr/assets/inter-greek-wght-normal-CkhJZR-_.woff2                    18.99 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-400-normal-C42RasBZ.woff2         20.10 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-700-normal-CLGq6Yj4.woff2         20.43 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-ext-400-normal-DehDhP4C.woff2     21.27 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2         21.56 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-ext-700-normal-URU-TBJY.woff2     21.70 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-ext-400-italic-BgvGgHFw.woff2     23.03 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-400-normal-B6A5kCEq.woff          24.75 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-700-normal-DFRs2Bxw.woff          25.40 kB
+node_modules/.nitro/vite/services/ssr/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2             25.96 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-400-italic-BDjkfMIE.woff          26.95 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-ext-400-normal-Dm_CMUlS.woff      27.90 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-ext-700-normal-CwmVKpN0.woff      28.25 kB
+node_modules/.nitro/vite/services/ssr/assets/libre-baskerville-latin-ext-400-italic-C64zF-fj.woff      30.20 kB
+node_modules/.nitro/vite/services/ssr/assets/inter-latin-wght-normal-Dx4kXJAl.woff2                    48.25 kB
+node_modules/.nitro/vite/services/ssr/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2                85.06 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-CvA5KoVj.css                                            3.37 kB │ gzip:   1.34 kB
+node_modules/.nitro/vite/services/ssr/assets/globals-_vN7W_aR.css                                     152.79 kB │ gzip:  24.47 kB
+node_modules/.nitro/vite/services/ssr/assets/read-model-ixBwAJnE.js                                     0.08 kB │ gzip:   0.08 kB
+node_modules/.nitro/vite/services/ssr/assets/calculations-BM-_u1YR.js                                   0.09 kB │ gzip:   0.09 kB
+node_modules/.nitro/vite/services/ssr/assets/period-D0NiEGZH.js                                         0.10 kB │ gzip:   0.09 kB
+node_modules/.nitro/vite/services/ssr/assets/kysely-adapter-DZcz6o3g.js                                 0.13 kB │ gzip:   0.10 kB
+node_modules/.nitro/vite/services/ssr/assets/locale-ByAIRG7C.js                                         0.13 kB │ gzip:   0.13 kB
+node_modules/.nitro/vite/services/ssr/assets/utils-C_uf36nf.js                                          0.18 kB │ gzip:   0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/start-CCvXG5Hg.js                                          0.22 kB │ gzip:   0.17 kB
+node_modules/.nitro/vite/services/ssr/assets/dynamic-CwfJ318x.js                                        0.24 kB │ gzip:   0.19 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-ez7vGi4J.js                          0.30 kB │ gzip:   0.20 kB
+node_modules/.nitro/vite/services/ssr/assets/skeleton-D74_vLAD.js                                       0.36 kB │ gzip:   0.26 kB
+node_modules/.nitro/vite/services/ssr/assets/use-public-config-DQj6ZbTz.js                              0.36 kB │ gzip:   0.26 kB
+node_modules/.nitro/vite/services/ssr/assets/time-CeCxR6Sp.js                                           0.37 kB │ gzip:   0.24 kB
+node_modules/.nitro/vite/services/ssr/assets/use-user-permissions-B-P8ROcl.js                           0.38 kB │ gzip:   0.26 kB
+node_modules/.nitro/vite/services/ssr/assets/compiled-query-BceYCev2.js                                 0.44 kB │ gzip:   0.30 kB
+node_modules/.nitro/vite/services/ssr/assets/credits-DAEyQS-4.js                                        0.45 kB │ gzip:   0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/payments-CGgJQWIl.js                                       0.46 kB │ gzip:   0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/createServerRpc-Bzs5hwVl.js                                0.46 kB │ gzip:   0.31 kB
+node_modules/.nitro/vite/services/ssr/assets/subscriptions-DFef62cQ.js                                  0.47 kB │ gzip:   0.28 kB
+node_modules/.nitro/vite/services/ssr/assets/tickets-7O9K8s7k.js                                        0.52 kB │ gzip:   0.32 kB
+node_modules/.nitro/vite/services/ssr/assets/label-Dzpc0zKw.js                                          0.54 kB │ gzip:   0.35 kB
+node_modules/.nitro/vite/services/ssr/assets/users-Cck0retb.js                                          0.58 kB │ gzip:   0.31 kB
+node_modules/.nitro/vite/services/ssr/assets/separator-CAzkyqHq.js                                      0.60 kB │ gzip:   0.33 kB
+node_modules/.nitro/vite/services/ssr/assets/string-BDcxw6LC.js                                         0.63 kB │ gzip:   0.40 kB
+node_modules/.nitro/vite/services/ssr/assets/agent-CSloRdjR.js                                          0.69 kB │ gzip:   0.43 kB
+node_modules/.nitro/vite/services/ssr/assets/users_._id-Y--IUyaI.js                                     0.82 kB │ gzip:   0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/textarea-kLCUgc24.js                                       0.88 kB │ gzip:   0.47 kB
+node_modules/.nitro/vite/services/ssr/assets/input-B6v4Jp25.js                                          1.04 kB │ gzip:   0.53 kB
+node_modules/.nitro/vite/services/ssr/assets/-copy-button-Bte5xgDu.js                                   1.04 kB │ gzip:   0.54 kB
+node_modules/.nitro/vite/services/ssr/assets/_slug-CKjLC4O4.js                                          1.10 kB │ gzip:   0.56 kB
+node_modules/.nitro/vite/services/ssr/assets/common-CLVLvOXF.js                                         1.10 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/navigation-D5t9xqBf.js                                     1.17 kB │ gzip:   0.57 kB
+node_modules/.nitro/vite/services/ssr/assets/blog-pp7Ktvif.js                                           1.21 kB │ gzip:   0.59 kB
+node_modules/.nitro/vite/services/ssr/assets/route-Co1Bhxa5.js                                          1.24 kB │ gzip:   0.58 kB
+node_modules/.nitro/vite/services/ssr/assets/avatar-ClZeTlv2.js                                         1.25 kB │ gzip:   0.54 kB
+node_modules/.nitro/vite/services/ssr/assets/form-field-CSJeWZgU.js                                     1.26 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/user-cell-3tLGsjRq.js                                      1.28 kB │ gzip:   0.65 kB
+node_modules/.nitro/vite/services/ssr/assets/checkbox-Br-oXbkf.js                                       1.34 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/server-DFYAUTmf.js                                         1.36 kB │ gzip:   0.76 kB
+node_modules/.nitro/vite/services/ssr/assets/chunk-B-1-B7_t.js                                          1.40 kB │ gzip:   0.66 kB
+node_modules/.nitro/vite/services/ssr/assets/globals-DVofJUwA.js                                        1.55 kB │ gzip:   0.62 kB
+node_modules/.nitro/vite/services/ssr/assets/recovery-BWOiUnpP.js                                       1.62 kB │ gzip:   0.71 kB
+node_modules/.nitro/vite/services/ssr/assets/recovery-CgOZB2ld.js                                       1.63 kB │ gzip:   0.72 kB
+node_modules/.nitro/vite/services/ssr/assets/recovery-Cz0MBNBM.js                                       1.67 kB │ gzip:   0.77 kB
+node_modules/.nitro/vite/services/ssr/assets/badge-DVIKFGgX.js                                          1.70 kB │ gzip:   0.76 kB
+node_modules/.nitro/vite/services/ssr/assets/table-DttRVowy.js                                          1.71 kB │ gzip:   0.60 kB
+node_modules/.nitro/vite/services/ssr/assets/use-leave-management-BFGEBFXF.js                           1.82 kB │ gzip:   0.79 kB
+node_modules/.nitro/vite/services/ssr/assets/__root-C9lOKirA.js                                         1.84 kB │ gzip:   0.72 kB
+node_modules/.nitro/vite/services/ssr/assets/recovery-DSyi5uvy.js                                       1.92 kB │ gzip:   0.86 kB
+node_modules/.nitro/vite/services/ssr/assets/recovery-CUoiHJGF.js                                       1.98 kB │ gzip:   0.86 kB
+node_modules/.nitro/vite/services/ssr/assets/recovery-Cv-xYCjD.js                                       2.06 kB │ gzip:   0.92 kB
+node_modules/.nitro/vite/services/ssr/assets/source-summary-CwhN0YC0.js                                 2.06 kB │ gzip:   0.73 kB
+node_modules/.nitro/vite/services/ssr/assets/helpers-uMUmzAT9.js                                        2.07 kB │ gzip:   0.96 kB
+node_modules/.nitro/vite/services/ssr/assets/card-CJS2GQq6.js                                           2.13 kB │ gzip:   0.69 kB
+node_modules/.nitro/vite/services/ssr/assets/mdx-components-BtAxwlPH.js                                 2.18 kB │ gzip:   0.55 kB
+node_modules/.nitro/vite/services/ssr/assets/sqlite-adapter-G2Nxb-Z_.js                                 2.22 kB │ gzip:   0.86 kB
+node_modules/.nitro/vite/services/ssr/assets/validation-n7baFQwa.js                                     2.37 kB │ gzip:   1.05 kB
+node_modules/.nitro/vite/services/ssr/assets/server-D7frtl7L.js                                         2.70 kB │ gzip:   0.97 kB
+node_modules/.nitro/vite/services/ssr/assets/route-DWgn8QM4.js                                          2.76 kB │ gzip:   0.84 kB
+node_modules/.nitro/vite/services/ssr/assets/markdown-content-DAIMZpSI.js                               2.87 kB │ gzip:   1.15 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-deadlines-DzeG3ac1.js                                   2.98 kB │ gzip:   1.07 kB
+node_modules/.nitro/vite/services/ssr/assets/button-Bdphyhbu.js                                         3.02 kB │ gzip:   1.04 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-callback-BLRxWy94.js                                  3.12 kB │ gzip:   1.36 kB
+node_modules/.nitro/vite/services/ssr/assets/recovery-Bpbjdv2u.js                                       3.15 kB │ gzip:   1.18 kB
+node_modules/.nitro/vite/services/ssr/assets/bun-sqlite-dialect-DoOVo4ja-ComEs1Ce.js                    3.18 kB │ gzip:   1.13 kB
+node_modules/.nitro/vite/services/ssr/assets/node-sqlite-dialect-Dxb0P5oJ.js                            3.18 kB │ gzip:   1.12 kB
+node_modules/.nitro/vite/services/ssr/assets/bank-export-CZqh_eWG.js                                    3.20 kB │ gzip:   1.10 kB
+node_modules/.nitro/vite/services/ssr/assets/tabs-BCIRnNH_.js                                           3.22 kB │ gzip:   1.07 kB
+node_modules/.nitro/vite/services/ssr/assets/field-BZh9EFVs.js                                          3.29 kB │ gzip:   1.12 kB
+node_modules/.nitro/vite/services/ssr/assets/_slug-DfP-zngH.js                                          3.31 kB │ gzip:   1.16 kB
+node_modules/.nitro/vite/services/ssr/assets/dialog-LzpNTte6.js                                         3.39 kB │ gzip:   1.05 kB
+node_modules/.nitro/vite/services/ssr/assets/redirect-iO2kTEiP.js                                       3.59 kB │ gzip:   1.66 kB
+node_modules/.nitro/vite/services/ssr/assets/types-C9A1OVHN.js                                          3.60 kB │ gzip:   0.90 kB
+node_modules/.nitro/vite/services/ssr/assets/settings-test-specs-D2FFgoks.js                            3.62 kB │ gzip:   0.76 kB
+node_modules/.nitro/vite/services/ssr/assets/sheet-Bsftc0du.js                                          3.64 kB │ gzip:   1.03 kB
+node_modules/.nitro/vite/services/ssr/assets/embed-ids-CInU28EV.js                                      3.71 kB │ gzip:   1.73 kB
+node_modules/.nitro/vite/services/ssr/assets/blog-RS-EHp5x.js                                           3.72 kB │ gzip:   1.30 kB
+node_modules/.nitro/vite/services/ssr/assets/common-BlEAvjOZ.js                                         4.68 kB │ gzip:   1.59 kB
+node_modules/.nitro/vite/services/ssr/assets/profile-CjKVscFP.js                                        4.84 kB │ gzip:   1.61 kB
+node_modules/.nitro/vite/services/ssr/assets/credits-F3l9SekY.js                                        5.04 kB │ gzip:   1.71 kB
+node_modules/.nitro/vite/services/ssr/assets/dropdown-menu-7WHFSjMx.js                                  5.11 kB │ gzip:   1.31 kB
+node_modules/.nitro/vite/services/ssr/assets/redeem-invite-CddSfDV-.js                                  5.19 kB │ gzip:   1.71 kB
+node_modules/.nitro/vite/services/ssr/assets/d1-sqlite-dialect-Cru74LbR-By47Lcp0.js                     5.20 kB │ gzip:   1.76 kB
+node_modules/.nitro/vite/services/ssr/assets/data-table-CpFovr6L.js                                     5.26 kB │ gzip:   1.67 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-work-limits-DUTlX683.js                                 5.38 kB │ gzip:   1.95 kB
+node_modules/.nitro/vite/services/ssr/assets/payments-Dhh1MpQ2.js                                       5.48 kB │ gzip:   1.93 kB
+node_modules/.nitro/vite/services/ssr/assets/day-explanation-BN0zJJBZ.js                                5.49 kB │ gzip:   1.86 kB
+node_modules/.nitro/vite/services/ssr/assets/forgot-password-BiD3U7NP.js                                5.57 kB │ gzip:   1.71 kB
+node_modules/.nitro/vite/services/ssr/assets/settings-YHPaCaLd.js                                       5.65 kB │ gzip:   1.22 kB
+node_modules/.nitro/vite/services/ssr/assets/subscriptions-cwyUKHVh.js                                  5.70 kB │ gzip:   1.93 kB
+node_modules/.nitro/vite/services/ssr/assets/reset-password-C8AcVHe9.js                                 5.95 kB │ gzip:   1.76 kB
+node_modules/.nitro/vite/services/ssr/assets/select-D8V5MTA2.js                                         5.99 kB │ gzip:   1.96 kB
+node_modules/.nitro/vite/services/ssr/assets/credits-Du_c2AQl.js                                        6.10 kB │ gzip:   1.97 kB
+node_modules/.nitro/vite/services/ssr/assets/common-BZU3HIBj.js                                         6.19 kB │ gzip:   2.13 kB
+node_modules/.nitro/vite/services/ssr/assets/request-card-Bdevin-R.js                                   7.28 kB │ gzip:   2.08 kB
+node_modules/.nitro/vite/services/ssr/assets/route-B999eP54.js                                          8.02 kB │ gzip:   2.50 kB
+node_modules/.nitro/vite/services/ssr/assets/verify-email-CWb3vrNK.js                                   8.59 kB │ gzip:   2.57 kB
+node_modules/.nitro/vite/services/ssr/assets/service-C0Y9U3TF.js                                        8.73 kB │ gzip:   2.81 kB
+node_modules/.nitro/vite/services/ssr/assets/api-client-a3V5iD3l.js                                     8.99 kB │ gzip:   3.05 kB
+node_modules/.nitro/vite/services/ssr/assets/env-impl-CDD09WND.js                                      10.24 kB │ gzip:   3.73 kB
+node_modules/.nitro/vite/services/ssr/assets/apikeys-DX_nfChH.js                                       10.51 kB │ gzip:   2.70 kB
+node_modules/.nitro/vite/services/ssr/assets/sign-in-DR2ETpOH.js                                       10.60 kB │ gzip:   3.60 kB
+node_modules/.nitro/vite/services/ssr/assets/sign-up-BfX4oVYh.js                                       11.48 kB │ gzip:   3.54 kB
+node_modules/.nitro/vite/services/ssr/assets/permissions-CQQZ9fqc.js                                   11.83 kB │ gzip:   2.75 kB
+node_modules/.nitro/vite/services/ssr/assets/categories-C9KdcIyp.js                                    12.22 kB │ gzip:   2.80 kB
+node_modules/.nitro/vite/services/ssr/assets/source-record-CS9zMeys.js                                 12.38 kB │ gzip:   3.46 kB
+node_modules/.nitro/vite/services/ssr/assets/conflict-viewer-B-GbABaF.js                               12.95 kB │ gzip:   3.24 kB
+node_modules/.nitro/vite/services/ssr/assets/tickets-xCCn09AN.js                                       13.03 kB │ gzip:   3.78 kB
+node_modules/.nitro/vite/services/ssr/assets/invite-codes-By2hNLZ1.js                                  13.38 kB │ gzip:   3.25 kB
+node_modules/.nitro/vite/services/ssr/assets/preview-result-D1BFCtVf.js                                13.55 kB │ gzip:   3.89 kB
+node_modules/.nitro/vite/services/ssr/assets/sources-BLI9EHir.js                                       13.55 kB │ gzip:   3.98 kB
+node_modules/.nitro/vite/services/ssr/assets/image-uploader-DyLebKjE.js                                14.31 kB │ gzip:   3.80 kB
+node_modules/.nitro/vite/services/ssr/assets/admin-BB25rN_p.js                                         14.32 kB │ gzip:   3.77 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-face-CJL_Nzos.js                                       14.77 kB │ gzip:   3.53 kB
+node_modules/.nitro/vite/services/ssr/assets/roles-BxgffNPA.js                                         14.83 kB │ gzip:   3.31 kB
+node_modules/.nitro/vite/services/ssr/assets/dist-CahULIrj.js                                          14.86 kB │ gzip:   4.13 kB
+node_modules/.nitro/vite/services/ssr/assets/tickets-BR7CCTwy.js                                       14.88 kB │ gzip:   3.87 kB
+node_modules/.nitro/vite/services/ssr/assets/billing-umi8hoZ3.js                                       14.96 kB │ gzip:   3.68 kB
+node_modules/.nitro/vite/services/ssr/assets/shared-DknVkDSq.js                                        15.54 kB │ gzip:   4.64 kB
+node_modules/.nitro/vite/services/ssr/assets/pricing-BVsoNaL3.js                                       17.24 kB │ gzip:   4.50 kB
+node_modules/.nitro/vite/services/ssr/assets/header-DDoQTE20.js                                        17.29 kB │ gzip:   4.72 kB
+node_modules/.nitro/vite/services/ssr/assets/payments-B7XhBJg0.js                                      18.14 kB │ gzip:   4.42 kB
+node_modules/.nitro/vite/services/ssr/assets/users-BiWrlY7W.js                                         19.09 kB │ gzip:   4.47 kB
+node_modules/.nitro/vite/services/ssr/assets/posts-yWN6yn4y.js                                         19.91 kB │ gzip:   5.85 kB
+node_modules/.nitro/vite/services/ssr/assets/settings-CYeAWhzw.js                                      22.29 kB │ gzip:   5.88 kB
+node_modules/.nitro/vite/services/ssr/assets/posts-CODACU9V.js                                         23.52 kB │ gzip:   5.66 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-Bk00T71G.js                    24.05 kB │ gzip:   3.87 kB
+node_modules/.nitro/vite/services/ssr/assets/users_._id-_kUfVKY9.js                                    27.20 kB │ gzip:   6.10 kB
+node_modules/.nitro/vite/services/ssr/assets/agent-Bjn73KzS.js                                         30.76 kB │ gzip:   7.50 kB
+node_modules/.nitro/vite/services/ssr/assets/app-layout-zGhW_fjj.js                                    30.90 kB │ gzip:   7.41 kB
+node_modules/.nitro/vite/services/ssr/assets/service-23k8HNvA.js                                       34.40 kB │ gzip:   8.69 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-leave-entitlements-BjkiUyBT.js                         36.98 kB │ gzip:   7.91 kB
+node_modules/.nitro/vite/services/ssr/assets/accounts-jBAGsP3M.js                                      38.92 kB │ gzip:   8.55 kB
+node_modules/.nitro/vite/services/ssr/assets/core-CtIGJ_54.js                                          45.30 kB │ gzip:  11.20 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-holiday-observances-H1yR76FZ.js                        45.70 kB │ gzip:  10.04 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-scheduling-CqNj8qUT.js                                 49.37 kB │ gzip:   9.97 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-time-batches-QBfRtL0u.js                               52.77 kB │ gzip:  11.11 kB
+node_modules/.nitro/vite/services/ssr/assets/src-CIAEMOg1.js                                           65.88 kB │ gzip:  12.32 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-leave-C_Lvq2Uv.js                                      70.18 kB │ gzip:  14.12 kB
+node_modules/.nitro/vite/services/ssr/assets/bank-exports-DDnT1rlT.js                                  75.27 kB │ gzip:  12.93 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-roster-planning-CoW3QjMl.js                            82.43 kB │ gzip:  16.23 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-roster-CJL11U2P.js                                     82.58 kB │ gzip:  15.40 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-work-quantities-DwfPYQuj.js                            84.39 kB │ gzip:  15.88 kB
+node_modules/.nitro/vite/services/ssr/assets/client-5XWLQIk2.js                                        85.01 kB │ gzip:  22.50 kB
+node_modules/.nitro/vite/services/ssr/assets/gateway-Dr0p72TB.js                                       89.69 kB │ gzip:  20.13 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-attendance-D4TNL8-y.js                                 90.14 kB │ gzip:  17.47 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-payroll-settlement-CcFu9pGe.js                         95.42 kB │ gzip:  19.48 kB
+node_modules/.nitro/vite/services/ssr/assets/schema-CwzZs8QX.js                                       139.83 kB │ gzip:  22.37 kB
+node_modules/.nitro/vite/services/ssr/assets/dist-CIthsSBL.js                                         223.49 kB │ gzip:  39.89 kB
+node_modules/.nitro/vite/services/ssr/index.js                                                        286.72 kB │ gzip:  67.83 kB
+node_modules/.nitro/vite/services/ssr/assets/sqlite-introspector-DSCAP82F-LB7x_9Wh.js                 287.40 kB │ gzip:  47.66 kB
+node_modules/.nitro/vite/services/ssr/assets/hr-DezOG7gm.js                                           352.47 kB │ gzip:  74.91 kB
+node_modules/.nitro/vite/services/ssr/assets/factory-BaloVocP.js                                      393.68 kB │ gzip:  68.99 kB
+node_modules/.nitro/vite/services/ssr/assets/router-DaX-PX7g.js                                     3,292.27 kB │ gzip: 784.63 kB
+node_modules/.nitro/vite/services/ssr/assets/messages-BOYHrdpG.js                                   4,535.22 kB │ gzip: 459.46 kB
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/modules/hr/attendance/calculations.ts is dynamically imported by src/modules/hr/attendance/reads.ts but also statically imported by src/modules/hr/attendance/index.ts, src/modules/hr/work-limits/intent.ts, dynamic import will not move module into another chunk.
+
+[INEFFECTIVE_DYNAMIC_IMPORT] src/modules/hr/payroll-settlement/read-model.ts is dynamically imported by src/modules/hr/payroll-settlement/reads.ts but also statically imported by src/modules/hr/payroll-settlement/access.ts, src/modules/hr/payroll-settlement/read-payrolls.ts, src/modules/hr/payroll-settlement/read-sections.ts, dynamic import will not move module into another chunk.
+
+[PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection (60%)
+  - @mdx-js/rollup (23%)
+  - tanstack-start-core:import-protection-transform-cache (14%)
+See https://rolldown.rs/options/checks#plugintimings for more details.
+
+✓ built in 12.18s
+[nitro] o Building [Nitro] (preset: node-server, compatibility: 2026-10-28)
+[nitro] √ Generated public .output/public
+vite v8.0.16 building nitro environment for production...
+√ [paraglide-js] Compilation complete (message-modules)
+[2K
+transforming...✓ 3431 modules transformed.
+i Tracing dependencies:
+- libsql (0.4.7)
+- detect-libc (2.0.2)
+- @neon-rs/load (0.0.4)
+- @libsql/win32-x64-msvc (0.4.7)
+√ Traced 4 dependencies (9 files) in 112ms.
+i Ensure your production environment matches the builder OS and architecture (win32-x64) to avoid native module issues.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/read-model-ixBwAJnE.mjs                           0.08 kB │ gzip:   0.08 kB
+.output/server/_ssr/calculations-BM-_u1YR.mjs                         0.09 kB │ gzip:   0.09 kB
+.output/server/_ssr/period-D0NiEGZH.mjs                               0.11 kB │ gzip:   0.10 kB
+.output/server/_ssr/kysely-adapter-DZcz6o3g.mjs                       0.13 kB │ gzip:   0.10 kB
+.output/server/_ssr/start-CCvXG5Hg.mjs                                0.14 kB │ gzip:   0.13 kB
+.output/server/_ssr/locale-ByAIRG7C.mjs                               0.16 kB │ gzip:   0.16 kB
+.output/server/_ssr/empty-plugin-adapters-ez7vGi4J.mjs                0.23 kB │ gzip:   0.16 kB
+.output/server/_ssr/dynamic-CwfJ318x.mjs                              0.28 kB │ gzip:   0.22 kB
+.output/server/_ssr/utils-C_uf36nf.mjs                                0.29 kB │ gzip:   0.21 kB
+.output/server/_ssr/createServerRpc-Bzs5hwVl.mjs                      0.38 kB │ gzip:   0.26 kB
+.output/server/_ssr/time-CeCxR6Sp.mjs                                 0.42 kB │ gzip:   0.27 kB
+.output/server/_ssr/compiled-query-BceYCev2.mjs                       0.42 kB │ gzip:   0.29 kB
+.output/server/_ssr/use-public-config-DQj6ZbTz.mjs                    0.42 kB │ gzip:   0.30 kB
+.output/server/_libs/tiptap__extension-text.mjs                       0.42 kB │ gzip:   0.29 kB
+.output/server/_libs/tiptap__extension-document.mjs                   0.43 kB │ gzip:   0.31 kB
+.output/server/_ssr/use-user-permissions-B-P8ROcl.mjs                 0.45 kB │ gzip:   0.30 kB
+.output/server/_ssr/skeleton-D74_vLAD.mjs                             0.50 kB │ gzip:   0.33 kB
+.output/server/_ssr/credits-DAEyQS-4.mjs                              0.52 kB │ gzip:   0.32 kB
+.output/server/_ssr/payments-CGgJQWIl.mjs                             0.52 kB │ gzip:   0.32 kB
+.output/server/_ssr/subscriptions-DFef62cQ.mjs                        0.54 kB │ gzip:   0.33 kB
+.output/server/_ssr/string-BDcxw6LC.mjs                               0.56 kB │ gzip:   0.35 kB
+.output/server/_ssr/tickets-7O9K8s7k.mjs                              0.59 kB │ gzip:   0.38 kB
+.output/server/_libs/react-email__html.mjs                            0.62 kB │ gzip:   0.36 kB
+.output/server/_libs/react-email__hr.mjs                              0.64 kB │ gzip:   0.38 kB
+.output/server/_ssr/users-Cck0retb.mjs                                0.65 kB │ gzip:   0.36 kB
+.output/server/_ssr/label-Dzpc0zKw.mjs                                0.66 kB │ gzip:   0.38 kB
+.output/server/_libs/react-email__link.mjs                            0.69 kB │ gzip:   0.41 kB
+.output/server/_ssr/separator-CAzkyqHq.mjs                            0.70 kB │ gzip:   0.40 kB
+.output/server/_libs/react-email__img.mjs                             0.72 kB │ gzip:   0.42 kB
+.output/server/_ssr/agent-CSloRdjR.mjs                                0.75 kB │ gzip:   0.48 kB
+.output/server/_chunks/ssr-renderer.mjs                               0.76 kB │ gzip:   0.42 kB
+.output/server/_libs/react-email__head.mjs                            0.83 kB │ gzip:   0.45 kB
+.output/server/_ssr/users_._id-Y--IUyaI.mjs                           0.84 kB │ gzip:   0.50 kB
+.output/server/_libs/react-email__section.mjs                         0.94 kB │ gzip:   0.45 kB
+.output/server/_ssr/textarea-kLCUgc24.mjs                             1.00 kB │ gzip:   0.51 kB
+.output/server/_libs/react-email__container.mjs                       1.03 kB │ gzip:   0.48 kB
+.output/server/_libs/is-url.mjs                                       1.06 kB │ gzip:   0.55 kB
+.output/server/_ssr/input-B6v4Jp25.mjs                                1.13 kB │ gzip:   0.56 kB
+.output/server/_slug-CKjLC4O4.mjs                                     1.18 kB │ gzip:   0.61 kB
+.output/server/_libs/react-email__preview.mjs                         1.21 kB │ gzip:   0.64 kB
+.output/server/_ssr/server-DFYAUTmf.mjs                               1.22 kB │ gzip:   0.70 kB
+.output/server/_ssr/blog-pp7Ktvif.mjs                                 1.28 kB │ gzip:   0.64 kB
+.output/server/_ssr/common-CLVLvOXF.mjs                               1.33 kB │ gzip:   0.66 kB
+.output/server/_ssr/navigation-D5t9xqBf.mjs                           1.38 kB │ gzip:   0.65 kB
+.output/server/_ssr/-copy-button-Bte5xgDu.mjs                         1.40 kB │ gzip:   0.66 kB
+.output/server/_ssr/avatar-ClZeTlv2.mjs                               1.43 kB │ gzip:   0.58 kB
+.output/server/_ssr/chunk-B-1-B7_t.mjs                                1.44 kB │ gzip:   0.69 kB
+.output/server/_ssr/form-field-CSJeWZgU.mjs                           1.48 kB │ gzip:   0.70 kB
+.output/server/_ssr/checkbox-Br-oXbkf.mjs                             1.53 kB │ gzip:   0.69 kB
+.output/server/_libs/react-email__heading.mjs                         1.53 kB │ gzip:   0.69 kB
+.output/server/_ssr/route-Co1Bhxa5.mjs                                1.56 kB │ gzip:   0.65 kB
+.output/server/_ssr/globals-DVofJUwA.mjs                              1.59 kB │ gzip:   0.65 kB
+.output/server/_ssr/user-cell-3tLGsjRq.mjs                            1.59 kB │ gzip:   0.73 kB
+.output/server/_ssr/recovery-BWOiUnpP.mjs                             1.62 kB │ gzip:   0.73 kB
+.output/server/_ssr/recovery-CgOZB2ld.mjs                             1.64 kB │ gzip:   0.74 kB
+.output/server/_ssr/recovery-Cz0MBNBM.mjs                             1.67 kB │ gzip:   0.79 kB
+.output/server/_libs/mdx-js__react.mjs                                1.68 kB │ gzip:   0.69 kB
+.output/server/_libs/tiptap__extension-strike.mjs                     1.70 kB │ gzip:   0.75 kB
+.output/server/_libs/react-email__body.mjs                            1.71 kB │ gzip:   0.68 kB
+.output/server/_ssr/badge-DVIKFGgX.mjs                                1.73 kB │ gzip:   0.80 kB
+.output/server/_libs/tiptap__extension-hard-break.mjs                 1.74 kB │ gzip:   0.79 kB
+.output/server/_libs/tiptap__extension-underline.mjs                  1.75 kB │ gzip:   0.77 kB
+.output/server/_runtime.mjs                                           1.79 kB │ gzip:   0.81 kB
+.output/server/__root-C9lOKirA.mjs                                    1.91 kB │ gzip:   0.75 kB
+.output/server/_ssr/recovery-DSyi5uvy.mjs                             1.91 kB │ gzip:   0.87 kB
+.output/server/_ssr/sqlite-adapter-G2Nxb-Z_.mjs                       1.97 kB │ gzip:   0.83 kB
+.output/server/_ssr/table-DttRVowy.mjs                                1.98 kB │ gzip:   0.63 kB
+.output/server/_ssr/recovery-CUoiHJGF.mjs                             1.98 kB │ gzip:   0.88 kB
+.output/server/_libs/tiptap__extension-blockquote.mjs                 2.00 kB │ gzip:   0.89 kB
+.output/server/_ssr/recovery-Cv-xYCjD.mjs                             2.05 kB │ gzip:   0.94 kB
+.output/server/_libs/uuid.mjs                                         2.06 kB │ gzip:   0.73 kB
+.output/server/_ssr/use-leave-management-BFGEBFXF.mjs                 2.06 kB │ gzip:   0.89 kB
+.output/server/_libs/tiptap__extension-code.mjs                       2.06 kB │ gzip:   0.87 kB
+.output/server/_libs/tiptap__extension-paragraph.mjs                  2.10 kB │ gzip:   0.85 kB
+.output/server/_ssr/helpers-uMUmzAT9.mjs                              2.10 kB │ gzip:   0.98 kB
+.output/server/_libs/tiptap__extension-italic.mjs                     2.18 kB │ gzip:   0.85 kB
+.output/server/_libs/ufo.mjs                                          2.21 kB │ gzip:   0.72 kB
+.output/server/_libs/tiptap__extension-heading.mjs                    2.22 kB │ gzip:   0.94 kB
+.output/server/_libs/@tiptap/extension-horizontal-rule+[...].mjs      2.23 kB │ gzip:   0.94 kB
+.output/server/_ssr/validation-n7baFQwa.mjs                           2.33 kB │ gzip:   1.07 kB
+.output/server/_libs/tiptap__extension-bold.mjs                       2.34 kB │ gzip:   0.94 kB
+.output/server/_ssr/card-CJS2GQq6.mjs                                 2.37 kB │ gzip:   0.72 kB
+.output/server/_ssr/source-summary-CwhN0YC0.mjs                       2.52 kB │ gzip:   0.80 kB
+.output/server/_ssr/mdx-components-BtAxwlPH.mjs                       2.59 kB │ gzip:   0.63 kB
+.output/server/_ssr/server-D7frtl7L.mjs                               2.72 kB │ gzip:   0.99 kB
+.output/server/_libs/react-email__text.mjs                            2.96 kB │ gzip:   1.03 kB
+.output/server/_ssr/route-DWgn8QM4.mjs                                2.99 kB │ gzip:   0.92 kB
+.output/server/_ssr/markdown-content-DAIMZpSI.mjs                     3.06 kB │ gzip:   1.24 kB
+.output/server/_ssr/bun-sqlite-dialect-DoOVo4ja-ComEs1Ce.mjs          3.11 kB │ gzip:   1.10 kB
+.output/server/_ssr/node-sqlite-dialect-Dxb0P5oJ.mjs                  3.11 kB │ gzip:   1.09 kB
+.output/server/_ssr/recovery-Bpbjdv2u.mjs                             3.14 kB │ gzip:   1.20 kB
+.output/server/_ssr/button-Bdphyhbu.mjs                               3.15 kB │ gzip:   1.10 kB
+.output/server/_ssr/bank-export-CZqh_eWG.mjs                          3.24 kB │ gzip:   1.13 kB
+.output/server/_libs/class-variance-authority+clsx.mjs                3.25 kB │ gzip:   1.27 kB
+.output/server/_ssr/tabs-BCIRnNH_.mjs                                 3.48 kB │ gzip:   1.16 kB
+.output/server/_ssr/auth-callback-BLRxWy94.mjs                        3.51 kB │ gzip:   1.46 kB
+.output/server/_ssr/field-BZh9EFVs.mjs                                3.57 kB │ gzip:   1.16 kB
+.output/server/_ssr/redirect-iO2kTEiP.mjs                             3.63 kB │ gzip:   1.69 kB
+.output/server/_ssr/settings-test-specs-D2FFgoks.mjs                  3.66 kB │ gzip:   0.78 kB
+.output/server/_libs/tiptap__extension-image.mjs                      3.71 kB │ gzip:   1.51 kB
+.output/server/_libs/tiptap__starter-kit.mjs                          3.72 kB │ gzip:   0.82 kB
+.output/server/_libs/dijkstrajs.mjs                                   3.74 kB │ gzip:   1.55 kB
+.output/server/_ssr/embed-ids-CInU28EV.mjs                            3.76 kB │ gzip:   1.76 kB
+.output/server/_slug-DfP-zngH.mjs                                     3.96 kB │ gzip:   1.24 kB
+.output/server/_ssr/dialog-LzpNTte6.mjs                               4.02 kB │ gzip:   1.14 kB
+.output/server/_ssr/sheet-Bsftc0du.mjs                                4.19 kB │ gzip:   1.11 kB
+.output/server/_ssr/blog-RS-EHp5x.mjs                                 4.31 kB │ gzip:   1.36 kB
+.output/server/_libs/call-bind-apply-helpers+[...].mjs                4.63 kB │ gzip:   1.28 kB
+.output/server/_libs/next-themes.mjs                                  4.66 kB │ gzip:   1.93 kB
+.output/server/_libs/react-email__button.mjs                          5.06 kB │ gzip:   1.72 kB
+.output/server/_ssr/d1-sqlite-dialect-Cru74LbR-By47Lcp0.mjs           5.13 kB │ gzip:   1.72 kB
+.output/server/_ssr/common-BlEAvjOZ.mjs                               5.38 kB │ gzip:   1.66 kB
+.output/server/_ssr/dropdown-menu-7WHFSjMx.mjs                        5.63 kB │ gzip:   1.40 kB
+.output/server/_ssr/profile-CjKVscFP.mjs                              5.66 kB │ gzip:   1.77 kB
+.output/server/_ssr/credits-F3l9SekY.mjs                              5.77 kB │ gzip:   1.84 kB
+.output/server/_ssr/redeem-invite-CddSfDV-.mjs                        5.95 kB │ gzip:   1.81 kB
+.output/server/_ssr/hr-work-limits-DUTlX683.mjs                       6.10 kB │ gzip:   2.05 kB
+.output/server/_ssr/day-explanation-BN0zJJBZ.mjs                      6.25 kB │ gzip:   1.93 kB
+.output/server/_ssr/data-table-CpFovr6L.mjs                           6.28 kB │ gzip:   1.84 kB
+.output/server/_ssr/payments-Dhh1MpQ2.mjs                             6.30 kB │ gzip:   2.05 kB
+.output/server/_ssr/subscriptions-cwyUKHVh.mjs                        6.43 kB │ gzip:   2.04 kB
+.output/server/_ssr/forgot-password-BiD3U7NP.mjs                      6.59 kB │ gzip:   1.84 kB
+.output/server/_ssr/hr-deadlines-DzeG3ac1.mjs                         6.61 kB │ gzip:   1.85 kB
+.output/server/_libs/@tanstack/devtools-event-client+[...].mjs        6.76 kB │ gzip:   1.72 kB
+.output/server/_ssr/settings-YHPaCaLd.mjs                             6.76 kB │ gzip:   1.31 kB
+.output/server/_ssr/common-BZU3HIBj.mjs                               6.89 kB │ gzip:   2.20 kB
+.output/server/_ssr/select-D8V5MTA2.mjs                               6.93 kB │ gzip:   2.14 kB
+.output/server/_ssr/reset-password-C8AcVHe9.mjs                       7.00 kB │ gzip:   1.90 kB
+.output/server/_ssr/credits-Du_c2AQl.mjs                              7.07 kB │ gzip:   2.10 kB
+.output/server/_libs/tanstack__react-query.mjs                        8.12 kB │ gzip:   2.00 kB
+.output/server/_libs/tiptap__extension-code-block.mjs                 8.37 kB │ gzip:   2.52 kB
+.output/server/_ssr/request-card-Bdevin-R.mjs                         8.49 kB │ gzip:   2.19 kB
+.output/server/_libs/simple-flakeid.mjs                               8.63 kB │ gzip:   2.34 kB
+.output/server/_ssr/service-C0Y9U3TF.mjs                              8.86 kB │ gzip:   2.87 kB
+.output/server/_ssr/api-client-a3V5iD3l.mjs                           8.98 kB │ gzip:   3.08 kB
+.output/server/_ssr/route-B999eP54.mjs                                9.16 kB │ gzip:   2.63 kB
+.output/server/_ssr/verify-email-CWb3vrNK.mjs                         9.45 kB │ gzip:   2.68 kB
+.output/server/_ssr/env-impl-CDD09WND.mjs                             9.59 kB │ gzip:   3.61 kB
+.output/server/_libs/tanstack__history.mjs                           10.71 kB │ gzip:   3.13 kB
+.output/server/_libs/aws4fetch.mjs                                   10.82 kB │ gzip:   3.65 kB
+.output/server/_libs/@tanstack/react-form+[...].mjs                  11.80 kB │ gzip:   2.43 kB
+.output/server/_libs/denque.mjs                                      11.82 kB │ gzip:   2.69 kB
+.output/server/_ssr/sign-in-DR2ETpOH.mjs                             11.87 kB │ gzip:   3.74 kB
+.output/server/_ssr/apikeys-DX_nfChH.mjs                             12.27 kB │ gzip:   2.86 kB
+.output/server/_ssr/sign-up-BfX4oVYh.mjs                             12.76 kB │ gzip:   3.68 kB
+.output/server/_ssr/source-record-CS9zMeys.mjs                       13.26 kB │ gzip:   3.55 kB
+.output/server/_ssr/permissions-CQQZ9fqc.mjs                         13.73 kB │ gzip:   2.91 kB
+.output/server/_libs/resend.mjs                                      13.84 kB │ gzip:   2.83 kB
+.output/server/_ssr/categories-C9KdcIyp.mjs                          14.23 kB │ gzip:   2.98 kB
+.output/server/_libs/regenerator-runtime.mjs                         14.63 kB │ gzip:   3.78 kB
+.output/server/_ssr/dist-CahULIrj.mjs                                14.78 kB │ gzip:   4.09 kB
+.output/server/_ssr/tickets-xCCn09AN.mjs                             14.84 kB │ gzip:   3.94 kB
+.output/server/_ssr/sources-BLI9EHir.mjs                             15.08 kB │ gzip:   4.07 kB
+.output/server/_ssr/conflict-viewer-B-GbABaF.mjs                     15.22 kB │ gzip:   3.38 kB
+.output/server/_ssr/preview-result-D1BFCtVf.mjs                      15.34 kB │ gzip:   4.00 kB
+.output/server/_ssr/invite-codes-By2hNLZ1.mjs                        15.44 kB │ gzip:   3.45 kB
+.output/server/_ssr/image-uploader-DyLebKjE.mjs                      15.48 kB │ gzip:   3.92 kB
+.output/server/_libs/object-inspect.mjs                              16.37 kB │ gzip:   4.42 kB
+.output/server/_ssr/admin-BB25rN_p.mjs                               16.41 kB │ gzip:   3.94 kB
+.output/server/_ssr/tickets-BR7CCTwy.mjs                             17.02 kB │ gzip:   4.03 kB
+.output/server/_ssr/hr-face-CJL_Nzos.mjs                             17.03 kB │ gzip:   3.66 kB
+.output/server/_ssr/billing-umi8hoZ3.mjs                             17.14 kB │ gzip:   3.84 kB
+.output/server/_ssr/roles-BxgffNPA.mjs                               17.30 kB │ gzip:   3.52 kB
+.output/server/_ssr/pricing-BVsoNaL3.mjs                             18.41 kB │ gzip:   4.63 kB
+.output/server/_ssr/header-DDoQTE20.mjs                              19.59 kB │ gzip:   4.85 kB
+.output/server/_ssr/payments-B7XhBJg0.mjs                            20.62 kB │ gzip:   4.61 kB
+.output/server/_libs/tesseract.js.mjs                                21.64 kB │ gzip:   5.94 kB
+.output/server/_ssr/users-BiWrlY7W.mjs                               21.73 kB │ gzip:   4.67 kB
+.output/server/_libs/turndown.mjs                                    22.36 kB │ gzip:   6.66 kB
+.output/server/_ssr/posts-yWN6yn4y.mjs                               23.25 kB │ gzip:   5.95 kB
+.output/server/_libs/call-bound+[...].mjs                            23.84 kB │ gzip:   5.12 kB
+.output/server/_tanstack-start-manifest_v-Bk00T71G.mjs               24.11 kB │ gzip:   3.90 kB
+.output/server/_libs/@inlang/paraglide-js+[...].mjs                  24.11 kB │ gzip:   6.87 kB
+.output/server/_libs/linkify-it+uc.micro.mjs                         24.27 kB │ gzip:   8.36 kB
+.output/server/_ssr/settings-CYeAWhzw.mjs                            24.82 kB │ gzip:   6.04 kB
+.output/server/_ssr/posts-CODACU9V.mjs                               27.31 kB │ gzip:   5.95 kB
+.output/server/_libs/fast-equals+tiptap__react.mjs                   30.73 kB │ gzip:   7.60 kB
+.output/server/_ssr/users_._id-_kUfVKY9.mjs                          31.18 kB │ gzip:   6.31 kB
+.output/server/_libs/tiptap__extension-list.mjs                      31.44 kB │ gzip:   7.20 kB
+.output/server/_ssr/app-layout-zGhW_fjj.mjs                          34.30 kB │ gzip:   7.58 kB
+.output/server/_ssr/service-23k8HNvA.mjs                             34.36 kB │ gzip:   8.70 kB
+.output/server/_ssr/agent-Bjn73KzS.mjs                               35.47 kB │ gzip:   7.69 kB
+.output/server/_libs/qs+[...].mjs                                    37.89 kB │ gzip:   8.49 kB
+.output/server/_libs/h3+rou3+srvx.mjs                                40.56 kB │ gzip:  10.98 kB
+.output/server/_ssr/hr-leave-entitlements-BjkiUyBT.mjs               42.32 kB │ gzip:   8.08 kB
+.output/server/_ssr/accounts-jBAGsP3M.mjs                            44.19 kB │ gzip:   8.76 kB
+.output/server/_libs/cn.mjs                                          44.52 kB │ gzip:  13.78 kB
+.output/server/_libs/@tiptap/extension-placeholder+[...].mjs         44.99 kB │ gzip:  12.16 kB
+.output/server/_ssr/hr-holiday-observances-H1yR76FZ.mjs              51.72 kB │ gzip:  10.23 kB
+.output/server/_libs/sonner.mjs                                      51.98 kB │ gzip:  11.80 kB
+.output/server/index.mjs                                             55.77 kB │ gzip:  13.89 kB
+.output/server/_ssr/hr-scheduling-CqNj8qUT.mjs                       56.07 kB │ gzip:  10.27 kB
+.output/server/_libs/pngjs.mjs                                       56.79 kB │ gzip:  11.69 kB
+.output/server/_libs/lucide-react.mjs                                57.86 kB │ gzip:  10.52 kB
+.output/server/_ssr/hr-time-batches-QBfRtL0u.mjs                     59.72 kB │ gzip:  11.32 kB
+.output/server/_ssr/src-CIAEMOg1.mjs                                 60.20 kB │ gzip:  12.03 kB
+.output/server/_libs/@tiptap/extension-link+[...].mjs                60.57 kB │ gzip:  20.59 kB
+.output/server/_libs/replicate.mjs                                   64.25 kB │ gzip:  14.37 kB
+.output/server/_libs/tanstack__query-core.mjs                        68.92 kB │ gzip:  14.32 kB
+.output/server/_ssr/hr-leave-C_Lvq2Uv.mjs                            78.81 kB │ gzip:  14.42 kB
+.output/server/_libs/qrcode.mjs                                      79.44 kB │ gzip:  18.92 kB
+.output/server/_ssr/client-5XWLQIk2.mjs                              81.67 kB │ gzip:  22.15 kB
+.output/server/_ssr/bank-exports-DDnT1rlT.mjs                        84.05 kB │ gzip:  13.28 kB
+.output/server/_libs/tailwind-merge.mjs                              85.69 kB │ gzip:  15.23 kB
+.output/server/_ssr/hr-roster-planning-CoW3QjMl.mjs                  94.16 kB │ gzip:  16.63 kB
+.output/server/_ssr/hr-work-quantities-DwfPYQuj.mjs                  95.18 kB │ gzip:  16.21 kB
+.output/server/_ssr/hr-roster-CJL11U2P.mjs                           95.19 kB │ gzip:  15.74 kB
+.output/server/_ssr/gateway-Dr0p72TB.mjs                             99.91 kB │ gzip:  20.59 kB
+.output/server/_libs/@tanstack/react-table+[...].mjs                100.96 kB │ gzip:  19.69 kB
+.output/server/_ssr/hr-attendance-D4TNL8-y.mjs                      101.58 kB │ gzip:  17.92 kB
+.output/server/_ssr/hr-payroll-settlement-CcFu9pGe.mjs              107.16 kB │ gzip:  19.83 kB
+.output/server/_libs/@tanstack/form-core+[...].mjs                  111.97 kB │ gzip:  20.79 kB
+.output/server/_libs/markdown-it+mdurl+punycode.js.mjs              139.76 kB │ gzip:  32.76 kB
+.output/server/_ssr/schema-CwzZs8QX.mjs                             141.98 kB │ gzip:  23.29 kB
+.output/server/_libs/stripe.mjs                                     172.58 kB │ gzip:  32.11 kB
+.output/server/_libs/aws-ssl-profiles.mjs                           185.59 kB │ gzip:  85.55 kB
+.output/server/_ssr/dist-CIthsSBL.mjs                               212.16 kB │ gzip:  38.88 kB
+.output/server/_libs/@libsql/client.mjs                             252.57 kB │ gzip:  53.14 kB
+.output/server/_libs/modelcontextprotocol__core+zod.mjs             263.22 kB │ gzip:  55.68 kB
+.output/server/_ssr/sqlite-introspector-DSCAP82F-LB7x_9Wh.mjs       272.18 kB │ gzip:  46.41 kB
+.output/server/_ssr/ssr.mjs                                         280.08 kB │ gzip:  67.03 kB
+.output/server/_libs/node-fetch.mjs                                 366.35 kB │ gzip:  85.20 kB
+.output/server/_ssr/hr-DezOG7gm.mjs                                 385.72 kB │ gzip:  75.99 kB
+.output/server/_ssr/factory-BaloVocP.mjs                            389.13 kB │ gzip:  68.48 kB
+.output/server/_libs/mixmark-io__domino.mjs                         410.35 kB │ gzip:  82.65 kB
+.output/server/_libs/@react-email/render+[...].mjs                  517.39 kB │ gzip: 153.38 kB
+.output/server/_libs/@tiptap/core+[...].mjs                         580.36 kB │ gzip: 142.29 kB
+.output/server/_libs/@base-ui/react+[...].mjs                       647.83 kB │ gzip: 134.24 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs               663.11 kB │ gzip: 137.80 kB
+.output/server/_libs/modelcontextprotocol__server.mjs               706.68 kB │ gzip: 164.22 kB
+.output/server/_libs/drizzle-orm+[...].mjs                        1,239.03 kB │ gzip: 353.17 kB
+.output/server/_libs/unpdf.mjs                                    2,109.45 kB │ gzip: 555.14 kB
+.output/server/_ssr/router-DaX-PX7g.mjs                           3,304.09 kB │ gzip: 792.14 kB
+.output/server/_ssr/messages-BOYHrdpG.mjs                         4,132.96 kB │ gzip: 430.73 kB
+
+[PLUGIN_TIMINGS] Your build spent significant time in plugins. Here is a breakdown:
+  - replace (35%)
+  - @mdx-js/rollup (14%)
+  - fullstack:assets (7%)
+  - vite:css-post (7%)
+  - vite:asset (7%)
+See https://rolldown.rs/options/checks#plugintimings for more details.
+
+✓ built in 8.18s
+i Generated .output/nitro.json
+[nitro] √ You can preview this build using npx vite preview

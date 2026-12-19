@@ -1,0 +1,53 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveTimeBatchQaTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveTimeBatchQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(com.workpasshub.android.LiveTimeBatchQaTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.QaUi.waitFor(QaUi.kt:28)
+	at com.workpasshub.android.QaUi.logout(QaUi.kt:62)
+	at com.workpasshub.android.LiveTimeBatchQaTest.finish(LiveTimeBatchQaTest.kt:186)
+	at com.workpasshub.android.LiveTimeBatchQaTest.resume(LiveTimeBatchQaTest.kt:160)
+	at com.workpasshub.android.LiveTimeBatchQaTest.serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(LiveTimeBatchQaTest.kt:191)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveTimeBatchQaTest
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.QaUi.waitFor(QaUi.kt:28)
+	at com.workpasshub.android.QaUi.logout(QaUi.kt:62)
+	at com.workpasshub.android.LiveTimeBatchQaTest.finish(LiveTimeBatchQaTest.kt:186)
+	at com.workpasshub.android.LiveTimeBatchQaTest.resume(LiveTimeBatchQaTest.kt:160)
+	at com.workpasshub.android.LiveTimeBatchQaTest.serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(LiveTimeBatchQaTest.kt:191)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 76.142
+There was 1 failure:
+1) serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(com.workpasshub.android.LiveTimeBatchQaTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.QaUi.waitFor(QaUi.kt:28)
+	at com.workpasshub.android.QaUi.logout(QaUi.kt:62)
+	at com.workpasshub.android.LiveTimeBatchQaTest.finish(LiveTimeBatchQaTest.kt:186)
+	at com.workpasshub.android.LiveTimeBatchQaTest.resume(LiveTimeBatchQaTest.kt:160)
+	at com.workpasshub.android.LiveTimeBatchQaTest.serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(LiveTimeBatchQaTest.kt:191)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

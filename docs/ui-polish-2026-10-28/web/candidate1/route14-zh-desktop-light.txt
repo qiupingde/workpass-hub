@@ -1,0 +1,115 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - heading "工资银行批量导出" [level=1]:
+    - text: 工资银行批量导出
+  - paragraph: 准备工资付款文件、保留导出历史并登记银行结果。银行授权与资金划转在企业银行渠道完成。
+  - button "刷新":
+    - text: 刷新
+  - paragraph: 导出或登记上传不会向员工付款。本系统不向银行上传文件，也不授权转账。只有逐项核实银行完成证据后，才能登记实际付款。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - paragraph:
+    - strong: 1 · 工资已批准
+    - generic: 工资金额已审核
+  - paragraph:
+    - strong: 2 · 文件已导出
+    - generic: 付款指令文件已生成
+  - paragraph:
+    - strong: 3 · 银行提交已登记
+    - generic: 银行授权与处理另行确认
+  - paragraph:
+    - strong: 4 · 实付已登记
+    - generic: 仅凭银行完成证据登记
+  - generic "7家银行的规范与配置状态"
+  - tablist "工资银行批量导出":
+    - tab "创建付款批次"
+    - tab "批次历史与银行结果"
+    - tab "账户及付款规范" [selected]
+  - tabpanel "账户及付款规范":
+    - heading "付款账户与规范" [level=2]
+    - paragraph: 银行门户支持工资付款，不代表已配置可上传文件。付款账户、已开通产品和规范版本须逐一核对；编辑保存会建立不可变的新版本。
+    - text: 选择付款规范配置
+    - combobox "选择付款规范配置":
+      - option "新建付款配置" [selected]
+    - text: 付款银行
+    - combobox "付款银行":
+      - option "DBS / POSB IDEAL" [selected]
+      - option "OCBC Velocity"
+      - option "UOB Infinity"
+      - option "Standard Chartered Straight2Bank"
+      - option "HSBC HSBCnet"
+      - option "Maybank Singapore APS+"
+      - option "CIMB BizChannel"
+    - generic: 配置名称
+    - textbox "配置名称"
+    - generic: 付款户名
+    - textbox "付款户名"
+    - generic: 付款银行 BIC
+    - textbox "付款银行 BIC"
+    - generic: 付款账号
+    - textbox "付款账号":
+      - /placeholder: ""
+    - generic: 银行组织或发起人编号（按规范填写）
+    - textbox "银行组织或发起人编号（按规范填写）"
+    - paragraph: 已有账号仅显示尾号。替换账号留空会沿用加密保存的旧值，不会将完整旧账号回填表单。
+    - text: 文件格式模式
+    - combobox "文件格式模式":
+      - option "公司银行规范 JSON" [selected]
+    - text: 公司核准的银行规范 JSON
+    - textbox "公司核准的银行规范 JSON":
+      - /placeholder: 粘贴本公司经银行确认的当前规范配置；系统不提供未经证实的银行布局。
+    - generic "付款规范配置说明"
+    - generic: 公司确认记录编号（必填）
+    - textbox "公司确认记录编号（必填）"
+    - checkbox "我确认本公司已核对付款账户、已开通服务、当前银行规范、代码表、日期规则及测试接收证据。这是本公司声明，不代表本软件获得银行认证。"
+    - generic: 我确认本公司已核对付款账户、已开通服务、当前银行规范、代码表、日期规则及测试接收证据。这是本公司声明，不代表本软件获得银行认证。
+    - checkbox "启用此经本公司确认的导出配置"
+    - generic: 启用此经本公司确认的导出配置
+    - button "保存付款配置"
+    - heading "员工收款账户" [level=2]
+    - paragraph: 已有账号仅显示尾号。替换账号留空会沿用加密保存的旧值，不会将完整旧账号回填表单。
+    - text: 员工
+    - combobox "员工":
+      - option "选择员工" [selected]
+      - option "M3B2 Web employee · M3B2W-primary"
+- region "Notifications alt+T"

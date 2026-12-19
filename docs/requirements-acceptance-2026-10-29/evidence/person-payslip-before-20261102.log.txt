@@ -1,0 +1,28 @@
+✖ self payslip policy survives member recreation and remains attached to the person (1036.9551ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10136.7572
+
+✖ failing tests:
+
+test at tests\hr-payroll-legacy-access.test.ts:1:5085
+✖ self payslip policy survives member recreation and remains attached to the person (1036.9551ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-legacy-access.test.ts:225:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

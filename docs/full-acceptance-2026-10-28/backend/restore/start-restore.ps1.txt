@@ -1,0 +1,25 @@
+$ErrorActionPreference = 'Stop'
+$repoPath = (Get-Location).Path
+$restoreRoot = Join-Path $repoPath 'work/full-acceptance-2026-10-28/restore-01'
+$runtimePath = (Resolve-Path -LiteralPath (Join-Path $restoreRoot 'runtime')).Path
+$restoredDatabase = (Resolve-Path -LiteralPath (Join-Path $runtimePath 'restored.db')).Path
+$envPath = (Resolve-Path -LiteralPath '.env.development').Path
+$entryPath = (Resolve-Path -LiteralPath 'work/m3b2/build-candidate3/server/index.mjs').Path
+$stdoutPath = Join-Path $restoreRoot 'server-restore.txt'
+$stderrPath = Join-Path $restoreRoot 'server-restore-error.txt'
+$processPath = Join-Path $restoreRoot 'server-process.json'
+if (Test-Path -LiteralPath $processPath) { throw 'Restore process evidence already exists; do not start a duplicate.' }
+if (Get-NetTCPConnection -LocalPort 3238 -State Listen -ErrorAction SilentlyContinue) { throw 'Port3238 occupied; no service will be stopped.' }
+if (-not $restoredDatabase.StartsWith($restoreRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'Restored DB must remain inside restore-01.' }
+$env:DATABASE_PROVIDER = 'sqlite'
+$env:DATABASE_URL = 'file:' + $restoredDatabase.Replace('\','/')
+$env:AUTH_URL = 'http://localhost:3238'
+$env:AUTH_TRUSTED_ORIGINS = 'http://localhost:3238,http://127.0.0.1:3238'
+$env:PORT = '3238'
+$env:NITRO_PORT = '3238'
+$env:HOST = '127.0.0.1'
+$env:NITRO_HOST = '127.0.0.1'
+$restoreProcess = Start-Process -FilePath (Get-Command node).Source -ArgumentList @("--env-file=$envPath",$entryPath) -WorkingDirectory $runtimePath -WindowStyle Hidden -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath -PassThru
+$record = @{ pid=$restoreProcess.Id; port=3238; runtime=$runtimePath; database=$restoredDatabase; sourceBuild='C3'; entry=$entryPath; envFile=$envPath; sourceDatabaseModified=$false; existingServicesStopped=$false; privateFilesCwdIsIsolated=$true }
+$record | ConvertTo-Json | Set-Content -LiteralPath $processPath -Encoding utf8
+@{pid=$restoreProcess.Id;port=3238;sourceBuild='C3';privateFilesCwdIsIsolated=$true;existingServicesStopped=$false} | ConvertTo-Json -Compress

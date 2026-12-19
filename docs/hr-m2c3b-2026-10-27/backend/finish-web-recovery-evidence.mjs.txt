@@ -1,0 +1,51 @@
+import { readFile, writeFile, copyFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { createClient } from '@libsql/client';
+import assert from 'node:assert/strict';
+
+const base = 'work/m2c3b', out = 'docs/hr-m2c3b-2026-10-27/backend';
+const proof = JSON.parse(await readFile(`${base}/web-recovery-proof.json`, 'utf8'));
+const hash = (v) => createHash('sha256').update(v).digest('hex');
+const db = createClient({ url: 'file:data/local.db' });
+try {
+  await db.execute('PRAGMA query_only = ON');
+  const args = ['06ba02d8-a61b-468e-9287-51192870d539', proof.statementId];
+  const [state, receipt, audit, claims] = await Promise.all([
+    db.execute({ sql: 'select status,version,confirmed_at,replaced_by_id from hr_work_quantity_statement where company_id=? and id=?', args }),
+    db.execute({ sql: "select count(*) as n from hr_operation_receipt where company_id=? and action='work_quantity.statement.confirm' and json_extract(result_json,'$.id')=?", args }),
+    db.execute({ sql: "select count(*) as n from hr_audit_log where company_id=? and entity_id=? and action='work_quantity.statement.confirm'", args }),
+    db.execute({ sql: 'select count(*) as n, sum(active) as active_n from hr_work_quantity_claim where company_id=? and statement_id=?', args }),
+  ]);
+  assert.equal(Number(receipt.rows[0].n), 1);
+  assert.equal(Number(audit.rows[0].n), 1);
+  assert.equal(Number(state.rows[0].confirmed_at), proof.database.confirmedAt);
+  proof.followupObservation = {
+    observedAt: new Date().toISOString(),
+    reason: 'After the first successful verification, the Web agent continued the separately authorized replacement UI scenario. Re-running the original confirmed-state assertion then correctly reported superseded. The original verifiedAt/database snapshot above is preserved, not rewritten.',
+    status: state.rows[0].status,
+    version: Number(state.rows[0].version),
+    replacementPresent: Boolean(state.rows[0].replaced_by_id),
+    confirmationReceiptCount: Number(receipt.rows[0].n),
+    confirmationAuditCount: Number(audit.rows[0].n),
+    confirmedAtUnchanged: true,
+    retainedClaimCount: Number(claims.rows[0].n),
+    activeClaimCount: Number(claims.rows[0].active_n),
+  };
+  proof.proxyStopped = { pid: 51020, port: 3116, processAbsent: true, portNoLongerListening: true, mechanism: 'owned exec session interrupt after Web agent completion' };
+  const entries = [
+    ['web-recovery-forward-proxy.cjs', 'web-recovery-forward-proxy.cjs.txt'],
+    ['web-recovery-proxy.ndjson', 'web-recovery-proxy.ndjson'],
+    ['web-recovery-proxy-note.md', 'web-recovery-proxy-note.md'],
+    ['verify-web-recovery.mjs', 'verify-web-recovery.mjs.txt'],
+    ['web-recovery-verification.txt', 'web-recovery-followup-state-assertion.txt'],
+    ['finish-web-recovery-evidence.mjs', 'finish-web-recovery-evidence.mjs.txt'],
+  ];
+  proof.sources = [];
+  for (const [source, target] of entries) {
+    await copyFile(`${base}/${source}`, `${out}/${target}`);
+    proof.sources.push({ path: `${out}/${target}`, sha256: hash(await readFile(`${out}/${target}`)) });
+  }
+  await writeFile(`${out}/web-recovery-proof.json`, JSON.stringify(proof, null, 2) + '\n');
+  await writeFile(`${base}/web-recovery-proof.json`, JSON.stringify(proof, null, 2) + '\n');
+  console.log(JSON.stringify({ firstVerification: proof.database, followup: proof.followupObservation, proxyStopped: proof.proxyStopped }, null, 2));
+} finally { db.close(); }

@@ -1,0 +1,161 @@
+✖ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (6466.8029ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7059.7199
+
+✖ failing tests:
+
+test at tests\hr-db-push.test.ts:1:516
+✖ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (6466.8029ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No changes detected/. Input:
+  
+  '[⣷] Pulling schema from database...\n' +
+    '\x1B[2K\x1B[1G[✓] Pulling schema from database...\n' +
+    '\n' +
+    ' Warning  You are about to execute current statements:\n' +
+    '\n' +
+    'CREATE TABLE `hr_payroll_adjustment` (\n' +
+    '\t`id` text PRIMARY KEY NOT NULL,\n' +
+    '\t`company_id` text NOT NULL,\n' +
+    '\t`person_id` text NOT NULL,\n' +
+    '\t`original_payroll_id` text NOT NULL,\n' +
+    '\t`lineage_id` text,\n' +
+    "\t`kind` text DEFAULT 'revaluation' NOT NULL,\n" +
+    "\t`status` text DEFAULT 'draft' NOT NULL,\n" +
+    '\t`posting_month` text NOT NULL,\n' +
+    '\t`scheduled_pay_on` text NOT NULL,\n' +
+    '\t`current_calculation_id` text,\n' +
+    '\t`approved_at` integer,\n' +
+    '\t`approved_by` text,\n' +
+    '\t`cancelled_at` integer,\n' +
+    '\t`cancel_reason` text,\n' +
+    '\t`version` integer DEFAULT 1 NOT NULL,\n' +
+    '\t`created_at` integer NOT NULL,\n' +
+    '\t`updated_at` integer NOT NULL,\n' +
+    '\t`created_by` text NOT NULL,\n' +
+    '\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`original_payroll_id`) REFERENCES `hr_payroll`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`lineage_id`) REFERENCES `hr_payroll_lineage`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`current_calculation_id`) REFERENCES `hr_payroll_adjustment_calculation`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    `\tCONSTRAINT "hr_payroll_adjustment_kind" CHECK("hr_payroll_adjustment"."kind"='revaluation'),\n` +
+    `\tCONSTRAINT "hr_payroll_adjustment_status" CHECK(("hr_payroll_adjustment"."status"='draft' and "hr_payroll_adjustment"."approved_at" is null and "hr_payroll_adjustment"."lineage_id" is null and "hr_payroll_adjustment"."cancelled_at" is null) or ("hr_payroll_adjustment"."status"='approved' and "hr_payroll_adjustment"."approved_at" is not null and "hr_payroll_adjustment"."approved_by" is not null and "hr_payroll_adjustment"."lineage_id" is not null and "hr_payroll_adjustment"."cancelled_at" is null) or ("hr_payroll_adjustment"."status"='cancelled' and "hr_payroll_adjustment"."approved_at" is null and "hr_payroll_adjustment"."lineage_id" is null and "hr_payroll_adjustment"."cancelled_at" is not null and length("hr_payroll_adjustment"."cancel_reason")>0)),\n` +
+    `\tCONSTRAINT "hr_payroll_adjustment_dates" CHECK(length("hr_payroll_adjustment"."posting_month")=7 and "hr_payroll_adjustment"."posting_month">='2000-01' and "hr_payroll_adjustment"."posting_month"<='2199-12' and date("hr_payroll_adjustment"."posting_month"||'-01','+0 days') is not null and strftime('%Y-%m',date("hr_payroll_adjustment"."posting_month"||'-01'))="hr_payroll_adjustment"."posting_month" and length("hr_payroll_adjustment"."scheduled_pay_on")=10 and "hr_payroll_adjustment"."scheduled_pay_on">='2000-01-01' and "hr_payroll_adjustment"."scheduled_pay_on"<='2199-12-31' and date("hr_payroll_adjustment"."scheduled_pay_on",'+0 days') is not null and date("hr_payroll_adjustment"."scheduled_pay_on",'+0 days')="hr_payroll_adjustment"."scheduled_pay_on")\n` +
+    ');\n' +
+    '\n' +
+    'CREATE INDEX `hr_payroll_adjustment_person` ON `hr_payroll_adjustment` (`company_id`,`person_id`,`posting_month`);\n' +
+    'CREATE INDEX `hr_payroll_adjustment_original` ON `hr_payroll_adjustment` (`company_id`,`original_payroll_id`,`status`);\n' +
+    'CREATE TABLE `hr_payroll_adjustment_acknowledgement` (\n' +
+    '\t`id` text PRIMARY KEY NOT NULL,\n' +
+    '\t`company_id` text NOT NULL,\n' +
+    '\t`person_id` text NOT NULL,\n' +
+    '\t`case_id` text NOT NULL,\n' +
+    '\t`publication_id` text NOT NULL,\n' +
+    '\t`publication_version` integer NOT NULL,\n' +
+    '\t`content_version` text NOT NULL,\n' +
+    '\t`user_id` text NOT NULL,\n' +
+    '\t`membership_id` text NOT NULL,\n' +
+    '\t`acknowledged_at` integer NOT NULL,\n' +
+    '\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`publication_id`) REFERENCES `hr_payroll_adjustment_publication`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tCONSTRAINT "hr_payroll_adjustment_ack_meta" CHECK("hr_payroll_adjustment_acknowledgement"."publication_version">0 and length("hr_payroll_adjustment_acknowledgement"."content_version")=64)\n' +
+    ');\n' +
+    '\n' +
+    'CREATE UNIQUE INDEX `hr_payroll_adjustment_ack_once` ON `hr_payroll_adjustment_acknowledgement` (`company_id`,`publication_id`,`person_id`);\n' +
+    'CREATE TABLE `hr_payroll_adjustment_calculation` (\n' +
+    '\t`id` text PRIMARY KEY NOT NULL,\n' +
+    '\t`company_id` text NOT NULL,\n' +
+    '\t`person_id` text NOT NULL,\n' +
+    '\t`case_id` text NOT NULL,\n' +
+    '\t`revision` integer NOT NULL,\n' +
+    '\t`source_fingerprint` text NOT NULL,\n' +
+    '\t`intent_fingerprint` text NOT NULL,\n' +
+    '\t`input_json` text NOT NULL,\n' +
+    '\t`result_json` text NOT NULL,\n' +
+    '\t`valuation_json` text NOT NULL,\n' +
+    '\t`created_at` integer NOT NULL,\n' +
+    '\t`created_by` text NOT NULL,\n' +
+    '\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tCONSTRAINT "hr_payroll_adjustment_calc_json" CHECK(json_valid("hr_payroll_adjustment_calculation"."input_json") and json_valid("hr_payroll_adjustment_calculation"."result_json") and json_valid("hr_payroll_adjustment_calculation"."valuation_json")),\n' +
+    '\tCONSTRAINT "hr_payroll_adjustment_calc_meta" CHECK("hr_payroll_adjustment_calculation"."revision">0 and length("hr_payroll_adjustment_calculation"."source_fingerprint")=64 and length("hr_payroll_adjustment_calculation"."intent_fingerprint")=64)\n' +
+    ');\n' +
+    '\n' +
+    'CREATE UNIQUE INDEX `hr_payroll_adjustment_calc_revision` ON `hr_payroll_adjustment_calculation` (`company_id`,`case_id`,`revision`);\n' +
+    'CREATE TABLE `hr_payroll_adjustment_publication` (\n' +
+    '\t`id` text PRIMARY KEY NOT NULL,\n' +
+    '\t`company_id` text NOT NULL,\n' +
+    '\t`person_id` text NOT NULL,\n' +
+    '\t`case_id` text NOT NULL,\n' +
+    '\t`calculation_id` text NOT NULL,\n' +
+    '\t`revision` integer NOT NULL,\n' +
+    '\t`content_version` text NOT NULL,\n' +
+    "\t`status` text DEFAULT 'published' NOT NULL,\n" +
+    '\t`published_at` integer NOT NULL,\n' +
+    '\t`withdrawn_at` integer,\n' +
+    '\t`withdrawn_by` text,\n' +
+    '\t`withdrawal_reason` text,\n' +
+    '\t`version` integer DEFAULT 1 NOT NULL,\n' +
+    '\t`created_at` integer NOT NULL,\n' +
+    '\t`updated_at` integer NOT NULL,\n' +
+    '\t`created_by` text NOT NULL,\n' +
+    '\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`calculation_id`) REFERENCES `hr_payroll_adjustment_calculation`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    `\tCONSTRAINT "hr_payroll_adjustment_pub_state" CHECK(("hr_payroll_adjustment_publication"."status"='published' and "hr_payroll_adjustment_publication"."withdrawn_at" is null) or ("hr_payroll_adjustment_publication"."status"='withdrawn' and "hr_payroll_adjustment_publication"."withdrawn_at" is not null and "hr_payroll_adjustment_publication"."withdrawn_by" is not null)),\n` +
+    '\tCONSTRAINT "hr_payroll_adjustment_pub_meta" CHECK("hr_payroll_adjustment_publication"."revision">0 and "hr_payroll_adjustment_publication"."version">0 and length("hr_payroll_adjustment_publication"."content_version")=64)\n' +
+    ');\n' +
+    '\n' +
+    'CREATE UNIQUE INDEX `hr_payroll_adjustment_pub_revision` ON `hr_payroll_adjustment_publication` (`company_id`,`case_id`,`revision`);\n' +
+    'CREATE UNIQUE INDEX `hr_payroll_adjustment_pub_active` ON `hr_payroll_adjustment_publication` (`company_id`,`case_id`) WHERE "hr_payroll_adjustment_publication"."status"=\'published\';\n' +
+    'CREATE TABLE `hr_payroll_cash_return` (\n' +
+    '\t`id` text PRIMARY KEY NOT NULL,\n' +
+    '\t`company_id` text NOT NULL,\n' +
+    '\t`person_id` text NOT NULL,\n' +
+    '\t`lineage_id` text NOT NULL,\n' +
+    '\t`case_id` text NOT NULL,\n' +
+    '\t`kind` text NOT NULL,\n' +
+    '\t`amount_cents` integer NOT NULL,\n' +
+    '\t`occurred_on` text NOT NULL,\n' +
+    '\t`method` text NOT NULL,\n' +
+    '\t`reference` text NOT NULL,\n' +
+    '\t`reason` text NOT NULL,\n' +
+    "\t`status` text DEFAULT 'posted' NOT NULL,\n" +
+    '\t`reverses_id` text,\n' +
+    '\t`version` integer DEFAULT 1 NOT NULL,\n' +
+    '\t`created_at` integer NOT NULL,\n' +
+    '\t`updated_at` integer NOT NULL,\n' +
+    '\t`created_by` text NOT NULL,\n' +
+    '\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`lineage_id`) REFERENCES `hr_payroll_lineage`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`reverses_id`) REFERENCES `hr_payroll_cash_return`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    `\tCONSTRAINT "hr_payroll_cash_return_details" CHECK(length("hr_payroll_cash_return"."occurred_on")=10 and "hr_payroll_cash_return"."occurred_on">='2000-01-01' and "hr_payroll_cash_return"."occurred_on"<='2199-12-31' and date("hr_payroll_cash_return"."occurred_on",'+0 days') is not null and date("hr_payroll_cash_return"."occurred_on",'+0 days')="hr_payroll_cash_return"."occurred_on" and "hr_payroll_cash_return"."method" in ('cash','bank_transfer','other') and length(trim("hr_payroll_cash_return"."reason")) between 1 and 2000),\n` +
+    '\tCONSTRAINT "hr_payroll_cash_return_amount" CHECK("hr_payroll_cash_return"."amount_cents">0 and "hr_payroll_cash_return"."amount_cents"<=100000000 and "hr_payroll_cash_return"."version">0),\n' +
+    `\tCONSTRAINT "hr_payroll_cash_return_kind" CHECK(("hr_payroll_cash_return"."kind"='cash_return' and "hr_payroll_cash_return"."reverses_id" is null and "hr_payroll_cash_return"."status" in ('posted','reversed')) or ("hr_payroll_cash_return"."kind"='cash_return_reversal' and "hr_payroll_cash_return"."reverses_id" is not null and "hr_payroll_cash_return"."reverses_id"<>"hr_payroll_cash_return"."id" and "hr_payroll_cash_return"."status"='posted'))\n` +
+    ');\n' +
+    '\n' +
+    'CREATE UNIQUE INDEX `hr_payroll_cash_return_reversal` ON `hr_payroll_cash_return` (`company_id`,`reverses_id`);\n' +
+    'CREATE INDEX `hr_payroll_cash_return_lineage` ON `hr_payroll_cash_return` (`company_id`,`lineage_id`,`created_at`);\n' +
+    'CREA'... 6361 more characters
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-db-push.test.ts:276:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[⣷] Pulling schema from database...\n\x1B[2K\x1B[1G[✓] Pulling schema from database...\n\n Warning  You are about to execute current statements:\n\nCREATE TABLE `hr_payroll_adjustment` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`company_id` text NOT NULL,\n\t`person_id` text NOT NULL,\n\t`original_payroll_id` text NOT NULL,\n\t`lineage_id` text,\n\t`kind` text DEFAULT \'revaluation\' NOT NULL,\n\t`status` text DEFAULT \'draft\' NOT NULL,\n\t`posting_month` text NOT NULL,\n\t`scheduled_pay_on` text NOT NULL,\n\t`current_calculation_id` text,\n\t`approved_at` integer,\n\t`approved_by` text,\n\t`cancelled_at` integer,\n\t`cancel_reason` text,\n\t`version` integer DEFAULT 1 NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`created_by` text NOT NULL,\n\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`original_payroll_id`) REFERENCES `hr_payroll`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`lineage_id`) REFERENCES `hr_payroll_lineage`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`current_calculation_id`) REFERENCES `hr_payroll_adjustment_calculation`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT "hr_payroll_adjustment_kind" CHECK("hr_payroll_adjustment"."kind"=\'revaluation\'),\n\tCONSTRAINT "hr_payroll_adjustment_status" CHECK(("hr_payroll_adjustment"."status"=\'draft\' and "hr_payroll_adjustment"."approved_at" is null and "hr_payroll_adjustment"."lineage_id" is null and "hr_payroll_adjustment"."cancelled_at" is null) or ("hr_payroll_adjustment"."status"=\'approved\' and "hr_payroll_adjustment"."approved_at" is not null and "hr_payroll_adjustment"."approved_by" is not null and "hr_payroll_adjustment"."lineage_id" is not null and "hr_payroll_adjustment"."cancelled_at" is null) or ("hr_payroll_adjustment"."status"=\'cancelled\' and "hr_payroll_adjustment"."approved_at" is null and "hr_payroll_adjustment"."lineage_id" is null and "hr_payroll_adjustment"."cancelled_at" is not null and length("hr_payroll_adjustment"."cancel_reason")>0)),\n\tCONSTRAINT "hr_payroll_adjustment_dates" CHECK(length("hr_payroll_adjustment"."posting_month")=7 and "hr_payroll_adjustment"."posting_month">=\'2000-01\' and "hr_payroll_adjustment"."posting_month"<=\'2199-12\' and date("hr_payroll_adjustment"."posting_month"||\'-01\',\'+0 days\') is not null and strftime(\'%Y-%m\',date("hr_payroll_adjustment"."posting_month"||\'-01\'))="hr_payroll_adjustment"."posting_month" and length("hr_payroll_adjustment"."scheduled_pay_on")=10 and "hr_payroll_adjustment"."scheduled_pay_on">=\'2000-01-01\' and "hr_payroll_adjustment"."scheduled_pay_on"<=\'2199-12-31\' and date("hr_payroll_adjustment"."scheduled_pay_on",\'+0 days\') is not null and date("hr_payroll_adjustment"."scheduled_pay_on",\'+0 days\')="hr_payroll_adjustment"."scheduled_pay_on")\n);\n\nCREATE INDEX `hr_payroll_adjustment_person` ON `hr_payroll_adjustment` (`company_id`,`person_id`,`posting_month`);\nCREATE INDEX `hr_payroll_adjustment_original` ON `hr_payroll_adjustment` (`company_id`,`original_payroll_id`,`status`);\nCREATE TABLE `hr_payroll_adjustment_acknowledgement` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`company_id` text NOT NULL,\n\t`person_id` text NOT NULL,\n\t`case_id` text NOT NULL,\n\t`publication_id` text NOT NULL,\n\t`publication_version` integer NOT NULL,\n\t`content_version` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`membership_id` text NOT NULL,\n\t`acknowledged_at` integer NOT NULL,\n\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`publication_id`) REFERENCES `hr_payroll_adjustment_publication`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT "hr_payroll_adjustment_ack_meta" CHECK("hr_payroll_adjustment_acknowledgement"."publication_version">0 and length("hr_payroll_adjustment_acknowledgement"."content_version")=64)\n);\n\nCREATE UNIQUE INDEX `hr_payroll_adjustment_ack_once` ON `hr_payroll_adjustment_acknowledgement` (`company_id`,`publication_id`,`person_id`);\nCREATE TABLE `hr_payroll_adjustment_calculation` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`company_id` text NOT NULL,\n\t`person_id` text NOT NULL,\n\t`case_id` text NOT NULL,\n\t`revision` integer NOT NULL,\n\t`source_fingerprint` text NOT NULL,\n\t`intent_fingerprint` text NOT NULL,\n\t`input_json` text NOT NULL,\n\t`result_json` text NOT NULL,\n\t`valuation_json` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`created_by` text NOT NULL,\n\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT "hr_payroll_adjustment_calc_json" CHECK(json_valid("hr_payroll_adjustment_calculation"."input_json") and json_valid("hr_payroll_adjustment_calculation"."result_json") and json_valid("hr_payroll_adjustment_calculation"."valuation_json")),\n\tCONSTRAINT "hr_payroll_adjustment_calc_meta" CHECK("hr_payroll_adjustment_calculation"."revision">0 and length("hr_payroll_adjustment_calculation"."source_fingerprint")=64 and length("hr_payroll_adjustment_calculation"."intent_fingerprint")=64)\n);\n\nCREATE UNIQUE INDEX `hr_payroll_adjustment_calc_revision` ON `hr_payroll_adjustment_calculation` (`company_id`,`case_id`,`revision`);\nCREATE TABLE `hr_payroll_adjustment_publication` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`company_id` text NOT NULL,\n\t`person_id` text NOT NULL,\n\t`case_id` text NOT NULL,\n\t`calculation_id` text NOT NULL,\n\t`revision` integer NOT NULL,\n\t`content_version` text NOT NULL,\n\t`status` text DEFAULT \'published\' NOT NULL,\n\t`published_at` integer NOT NULL,\n\t`withdrawn_at` integer,\n\t`withdrawn_by` text,\n\t`withdrawal_reason` text,\n\t`version` integer DEFAULT 1 NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`created_by` text NOT NULL,\n\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`calculation_id`) REFERENCES `hr_payroll_adjustment_calculation`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT "hr_payroll_adjustment_pub_state" CHECK(("hr_payroll_adjustment_publication"."status"=\'published\' and "hr_payroll_adjustment_publication"."withdrawn_at" is null) or ("hr_payroll_adjustment_publication"."status"=\'withdrawn\' and "hr_payroll_adjustment_publication"."withdrawn_at" is not null and "hr_payroll_adjustment_publication"."withdrawn_by" is not null)),\n\tCONSTRAINT "hr_payroll_adjustment_pub_meta" CHECK("hr_payroll_adjustment_publication"."revision">0 and "hr_payroll_adjustment_publication"."version">0 and length("hr_payroll_adjustment_publication"."content_version")=64)\n);\n\nCREATE UNIQUE INDEX `hr_payroll_adjustment_pub_revision` ON `hr_payroll_adjustment_publication` (`company_id`,`case_id`,`revision`);\nCREATE UNIQUE INDEX `hr_payroll_adjustment_pub_active` ON `hr_payroll_adjustment_publication` (`company_id`,`case_id`) WHERE "hr_payroll_adjustment_publication"."status"=\'published\';\nCREATE TABLE `hr_payroll_cash_return` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`company_id` text NOT NULL,\n\t`person_id` text NOT NULL,\n\t`lineage_id` text NOT NULL,\n\t`case_id` text NOT NULL,\n\t`kind` text NOT NULL,\n\t`amount_cents` integer NOT NULL,\n\t`occurred_on` text NOT NULL,\n\t`method` text NOT NULL,\n\t`reference` text NOT NULL,\n\t`reason` text NOT NULL,\n\t`status` text DEFAULT \'posted\' NOT NULL,\n\t`reverses_id` text,\n\t`version` integer DEFAULT 1 NOT NULL,\n\t`created_at` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`created_by` text NOT NULL,\n\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`lineage_id`) REFERENCES `hr_payroll_lineage`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`case_id`) REFERENCES `hr_payroll_adjustment`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`reverses_id`) REFERENCES `hr_payroll_cash_return`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT "hr_payroll_cash_return_details" CHECK(length("hr_payroll_cash_return"."occurred_on")=10 and "hr_payroll_cash_return"."occurred_on">=\'2000-01-01\' and "hr_payroll_cash_return"."occurred_on"<=\'2199-12-31\' and date("hr_payroll_cash_return"."occurred_on",\'+0 days\') is not null and date("hr_payroll_cash_return"."occurred_on",\'+0 days\')="hr_payroll_cash_return"."occurred_on" and "hr_payroll_cash_return"."method" in (\'cash\',\'bank_transfer\',\'other\') and length(trim("hr_payroll_cash_return"."reason")) between 1 and 2000),\n\tCONSTRAINT "hr_payroll_cash_return_amount" CHECK("hr_payroll_cash_return"."amount_cents">0 and "hr_payroll_cash_return"."amount_cents"<=100000000 and "hr_payroll_cash_return"."version">0),\n\tCONSTRAINT "hr_payroll_cash_return_kind" CHECK(("hr_payroll_cash_return"."kind"=\'cash_return\' and "hr_payroll_cash_return"."reverses_id" is null and "hr_payroll_cash_return"."status" in (\'posted\',\'reversed\')) or ("hr_payroll_cash_return"."kind"=\'cash_return_reversal\' and "hr_payroll_cash_return"."reverses_id" is not null and "hr_payroll_cash_return"."reverses_id"<>"hr_payroll_cash_return"."id" and "hr_payroll_cash_return"."status"=\'posted\'))\n);\n\nCREATE UNIQUE INDEX `hr_payroll_cash_return_reversal` ON `hr_payroll_cash_return` (`company_id`,`reverses_id`);\nCREATE INDEX `hr_payroll_cash_return_lineage` ON `hr_payroll_cash_return` (`company_id`,`lineage_id`,`created_at`);\nCREA'... 6361 more characters,
+    expected: /No changes detected/,
+    operator: 'match',
+    diff: 'simple'
+  }

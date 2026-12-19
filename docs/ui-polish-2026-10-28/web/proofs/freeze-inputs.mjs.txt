@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+
+const [mode, candidate, name, scope] = process.argv.slice(2);
+assert.ok(['before','after'].includes(mode));
+assert.match(candidate ?? '', /^candidate[1-9][0-9]*$/);
+assert.match(name ?? '', /^[a-z0-9-]+$/);
+assert.ok(['production','tests'].includes(scope));
+const directory = `work/ui-polish/web/${candidate}`;
+mkdirSync(directory, { recursive:true });
+const roots = ['src','messages','migrations','patches','scripts','public'];
+if(scope === 'tests') roots.push('tests');
+const tracked = execFileSync('git',['ls-files','--cached','--others','--exclude-standard',...roots],{encoding:'utf8'}).trim().split(/\r?\n/);
+const paths=[...new Set([...tracked,'package.json','pnpm-lock.yaml','vite.config.ts','tsconfig.json','project.inlang/settings.json','src/config/db/schema.ts'])].filter(p=>p&&existsSync(p)).sort();
+const sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const files=paths.map(path=>({path,sha256:sha(path)}));
+const before=`${directory}/${name}-inputs-before.json`, after=`${directory}/${name}-inputs-verified.json`;
+if(mode==='before') {
+  assert.ok(!existsSync(before));
+  writeFileSync(before,JSON.stringify({scope,baseCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),capturedAt:new Date().toISOString(),files},null,2)+'\n');
+} else {
+  assert.ok(!existsSync(after));
+  const previous=JSON.parse(readFileSync(before,'utf8'));
+  assert.equal(scope,previous.scope); assert.deepEqual(files,previous.files,'Execution inputs changed');
+  writeFileSync(after,JSON.stringify({passed:true,scope,fileCount:files.length,manifestSha256:sha(before),verifiedAt:new Date().toISOString()},null,2)+'\n');
+}
+console.log(JSON.stringify({mode,candidate,name,scope,fileCount:files.length}));

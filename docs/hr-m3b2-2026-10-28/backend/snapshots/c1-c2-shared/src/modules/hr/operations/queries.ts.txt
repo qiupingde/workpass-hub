@@ -1,0 +1,232 @@
+import {
+  and,
+  desc,
+  eq,
+  getTableColumns,
+  inArray,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
+import { z } from 'zod';
+
+import { db } from '@/core/db';
+import { atomic, guard, type AtomicStep } from '@/core/db/atomic';
+import {
+  hrAssignment,
+  hrAuditLog,
+  hrCompany,
+  hrPerson,
+  hrTimeline,
+} from '@/config/db/hr-core-schema';
+import {
+  hrAdvance,
+  hrAllocation,
+  hrOperationReceipt,
+  hrPayment,
+  hrPayroll,
+  hrTimesheet,
+} from '@/config/db/hr-operations-schema';
+import { hrPayrollWindow } from '@/config/db/hr-payroll-window-schema';
+import type { HrContext } from '@/config/hr/types';
+import { getUuid } from '@/lib/hash';
+
+import {
+  assertPermission,
+  auditEvent,
+  auditLogValues,
+  permissionGuard,
+  requirePerson,
+  validateAssignment,
+} from '../core';
+import { payrollSnapshot } from '../payroll-settlement/read-model';
+import { current, HrError, period } from '../payroll-settlement/shared';
+import { requireV3Collection, adjustmentPayablePeriod } from '../payroll-adjustments/compatibility';
+import { currentObligation } from '../payroll-adjustments/financial';
+import { hrPayrollObligation } from '@/config/db/hr-payroll-adjustment-schema';
+import { requireV1PayrollCollection } from '../payroll-windows/compatibility';
+
+export async function getOperations(
+  ctx: HrContext,
+  options: {
+    time?: boolean;
+    finance?: boolean;
+    personId?: string;
+    payrollRepresentation?: 'windows_v2';
+    settlementRepresentation?: 'adjustments_v3';
+  } = {}
+) {
+  const timeScope =
+    ctx.role === 'foreman'
+      ? sql`exists (select 1 from ${hrAssignment} where ${hrAssignment.companyId} = ${ctx.companyId} and ${hrAssignment.personId} = ${hrTimesheet.personId} and ${hrAssignment.siteId} = ${hrTimesheet.siteId} and ${hrAssignment.foremanUserId} = ${ctx.userId} and ${hrAssignment.startOn} <= ${hrTimesheet.date} and (${hrAssignment.endOn} is null or ${hrAssignment.endOn} >= ${hrTimesheet.date}))`
+      : undefined;
+  const timesheets =
+    ctx.permissions.includes('time.read') && options.time !== false
+      ? await db()
+          .select()
+          .from(hrTimesheet)
+          .where(
+            and(
+              eq(hrTimesheet.companyId, ctx.companyId),
+              timeScope,
+              options.personId
+                ? eq(hrTimesheet.personId, options.personId)
+                : undefined
+            )
+          )
+          .orderBy(desc(hrTimesheet.date))
+      : [];
+  if (!ctx.permissions.includes('finance.read') || options.finance === false)
+    return {
+      timesheets,
+      advances: [],
+      payrolls: [],
+      allocations: [],
+      payments: [],
+    };
+  const payrollWhere = and(
+    eq(hrPayroll.companyId, ctx.companyId),
+    options.personId ? eq(hrPayroll.personId, options.personId) : undefined
+  )!;
+  if (!options.payrollRepresentation)
+    await requireV1PayrollCollection(ctx, payrollWhere);
+  await requireV3Collection(ctx,payrollWhere,options.settlementRepresentation);
+  const [advances, payrolls, allocations, payments] = await Promise.all([
+    db()
+      .select()
+      .from(hrAdvance)
+      .where(
+        and(
+          eq(hrAdvance.companyId, ctx.companyId),
+          options.personId
+            ? eq(hrAdvance.personId, options.personId)
+            : undefined
+        )
+      )
+      .orderBy(desc(hrAdvance.createdAt)),
+    db()
+      .select()
+      .from(hrPayroll)
+      .where(
+        and(
+          eq(hrPayroll.companyId, ctx.companyId),
+          options.personId
+            ? eq(hrPayroll.personId, options.personId)
+            : undefined
+        )
+      )
+      .orderBy(desc(hrPayroll.period)),
+    db()
+      .select()
+      .from(hrAllocation)
+      .where(
+        and(
+          eq(hrAllocation.companyId, ctx.companyId),
+          options.personId
+            ? eq(hrAllocation.personId, options.personId)
+            : undefined
+        )
+      )
+      .orderBy(desc(hrAllocation.createdAt)),
+    db()
+      .select()
+      .from(hrPayment)
+      .where(
+        and(
+          eq(hrPayment.companyId, ctx.companyId),
+          options.personId
+            ? eq(hrPayment.personId, options.personId)
+            : undefined
+        )
+      )
+      .orderBy(desc(hrPayment.paidOn)),
+  ]);
+  const windows: Array<typeof hrPayrollWindow.$inferSelect> =
+    options.payrollRepresentation
+      ? await db()
+          .select()
+          .from(hrPayrollWindow)
+          .where(
+            sql`${hrPayrollWindow.companyId}=${ctx.companyId} and ${hrPayrollWindow.id} in(select value from json_each(${JSON.stringify(payrolls.flatMap((p: typeof hrPayroll.$inferSelect) => (p.windowId ? [p.windowId] : [])))}))`
+          )
+      : [];
+  if (!options.payrollRepresentation)
+    await requireV1PayrollCollection(ctx, payrollWhere);
+  const adoptedRows: Array<typeof hrPayrollObligation.$inferSelect> = await db().select().from(hrPayrollObligation).where(eq(hrPayrollObligation.companyId,ctx.companyId));
+  const balances = new Map<string,number>();
+  for(const p of payrolls as Array<typeof hrPayroll.$inferSelect>) if(p.adjustmentCaseId || adoptedRows.some(o=>o.payrollId===p.id)) {
+    if(balances.has(p.id))continue;const captured=await currentObligation(ctx,p);for(const o of captured.settlement?.obligations??[])balances.set(o.payrollId,o.balanceCents);
+  }
+  const payablePeriods = new Map<string, Awaited<ReturnType<typeof adjustmentPayablePeriod>>>();
+  for(const p of payrolls as Array<typeof hrPayroll.$inferSelect>) if(p.adjustmentCaseId)payablePeriods.set(p.id,await adjustmentPayablePeriod(ctx,p));
+  await current(ctx);
+  return {
+    timesheets,
+    advances: advances.map((a: typeof hrAdvance.$inferSelect) => {
+      const related = allocations.filter(
+        (item: typeof hrAllocation.$inferSelect) => item.advanceId === a.id
+      );
+      const sum = (status: string) =>
+        related
+          .filter(
+            (item: typeof hrAllocation.$inferSelect) => item.status === status
+          )
+          .reduce(
+            (total: number, item: typeof hrAllocation.$inferSelect) =>
+              total + item.amountCents,
+            0
+          );
+      const settledCents = sum('settled'),
+        reservedCents = sum('reserved');
+      const availableCents =
+        a.status === 'disbursed'
+          ? a.amountCents - a.refundedCents - a.allocatedCents
+          : 0;
+      return {
+        ...a,
+        settledCents,
+        reservedCents,
+        availableCents,
+        remainingCents: availableCents,
+        outstandingCents:
+          a.status === 'disbursed'
+            ? a.amountCents - a.refundedCents - settledCents
+            : 0,
+      };
+    }),
+    payrolls: payrolls.map((p: typeof hrPayroll.$inferSelect) => {
+      const snapshot = p.windowId
+        ? payrollSnapshot(p)
+        : p.snapshotJson
+          ? JSON.parse(p.snapshotJson)
+          : null;
+      const window = windows.find((w) => w.id === p.windowId);
+      if (p.windowId && !window)
+        throw new HrError('Payroll window not found.', 409);
+      const monthly = period(p.period, 'UTC');
+      const netCents =
+        snapshot?.netCents ??
+        p.grossCents - p.otherDeductionsCents - p.allocatedCents;
+      return {
+        ...p,
+        ...(options.payrollRepresentation
+          ? {
+              settlementKind: p.adjustmentCaseId ? 'adjustment_payable' : window
+                ? 'regular_window'
+                : p.mode === 'source'
+                  ? 'source_month'
+                  : 'legacy_month',
+              actualStartOn: payablePeriods.get(p.id)?.startOn ?? window?.startOn ?? monthly.startOn,
+              actualEndOn: payablePeriods.get(p.id)?.endOn ?? window?.endOn ?? monthly.endOn,
+              postingMonth: p.period,
+              scheduledPayOn: payablePeriods.get(p.id)?.scheduledPayOn ?? window?.scheduledPayOn ?? null,
+            }
+          : {}),
+        netCents,
+        historicalAllocatedCents: snapshot?.allocatedCents ?? p.allocatedCents,
+        unpaidCents: p.status === 'approved' ? balances.get(p.id) ?? netCents - p.paidCents : 0,
+      };
+    }),
+    allocations,
+    payments,
+  };
+}

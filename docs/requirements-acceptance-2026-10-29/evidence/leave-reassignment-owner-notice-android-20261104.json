@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "device": "Android 8 API 26 emulator",
+  "service": "test-gated local Vite and isolated SQLite",
+  "journey": "applicant reads in-app reassignment notice, opens exact request and views reassignment reason",
+  "requestStatus": "pending",
+  "noticeMarkedRead": true,
+  "reservedMinutes": 480,
+  "usedMinutes": 0,
+  "instrumentationTests": 1,
+  "failures": 0,
+  "limitations": [
+    "first attempt failed at company search while service was cold; retry passed after warmup",
+    "single tenant and fixed single-stage request, reassignment preseeded",
+    "up to 200 owner candidates; no web notice, push, email, physical phone or production deployment",
+    "translations and other languages not visually reviewed"
+  ]
+}

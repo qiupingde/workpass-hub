@@ -1,0 +1,181 @@
+✖ AS01 minute canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (520.9384ms)
+✖ AS01 hour canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (261.5204ms)
+✖ AS02 source_month monthly salary, approved unpaid leave and explicit absence all preserve frozen coverage (277.7669ms)
+✖ AS03 confirmed rich adjustment monthly deduction and late premium reconstruct actual source minutes (1368.718ms)
+✖ AS04 ordinary same-month approval and tail void share revalued B1 head without duplicate rounding (251.2212ms)
+✖ AS05 stale calculation paging and tampered saved financial projection fail closed (497.7921ms)
+✖ AS06 corrupt immutable financial journal prevents further cash or disclosure (653.2438ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13266.0369
+
+✖ failing tests:
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:6158
+✖ AS01 minute canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (520.9384ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async policy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:122:3)
+      at async base (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:110:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:247:15)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:6158
+✖ AS01 hour canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (261.5204ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async policy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:122:3)
+      at async base (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:110:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:247:15)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:7412
+✖ AS02 source_month monthly salary, approved unpaid leave and explicit absence all preserve frozen coverage (277.7669ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async policy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:122:3)
+      at async base (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:110:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:289:13)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:9817
+✖ AS03 confirmed rich adjustment monthly deduction and late premium reconstruct actual source minutes (1368.718ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async policy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:122:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:411:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:11383
+✖ AS04 ordinary same-month approval and tail void share revalued B1 head without duplicate rounding (251.2212ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async policy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:122:3)
+      at async base (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:110:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:426:13)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:12577
+✖ AS05 stale calculation paging and tampered saved financial projection fail closed (497.7921ms)
+  ZodError: [
+    {
+      "expected": "number",
+      "code": "invalid_type",
+      "path": [
+        "intent",
+        "rateChanges",
+        0,
+        "rate",
+        "minorUnits"
+      ],
+      "message": "Invalid input: expected number, received object"
+    }
+  ]
+      at payrollAdjustmentCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\index.ts:49:8)
+      at async Object.draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:222:22)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:471:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:13393
+✖ AS06 corrupt immutable financial journal prevents further cash or disclosure (653.2438ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /cannot be verified/. Input:
+  
+  '[\n' +
+    '  {\n' +
+    '    "expected": "string",\n' +
+    '    "code": "invalid_type",\n' +
+    '    "path": [],\n' +
+    '    "message": "Invalid input: expected string, received undefined"\n' +
+    '  }\n' +
+    ']'
+  
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:515:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ZodError: [
+      {
+        "expected": "string",
+        "code": "invalid_type",
+        "path": [],
+        "message": "Invalid input: expected string, received undefined"
+      }
+    ]
+        at requireCaseRead (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\access.ts:37:39)
+        at async readCase (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:151:29)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:515:3)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7),
+    expected: /cannot be verified/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

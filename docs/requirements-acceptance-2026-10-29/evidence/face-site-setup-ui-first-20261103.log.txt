@@ -1,0 +1,29 @@
+
+com.workpasshub.android.FaceSitePickerTest:....
+Error in missingBoundaryExplainsHowToMakeAnAllowedSiteUsable(com.workpasshub.android.FaceSitePickerTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'face-site-unfenced-fence-setup-help')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.FaceSitePickerTest.missingBoundaryExplainsHowToMakeAnAllowedSiteUsable(FaceSitePickerTest.kt:66)
+....
+
+Time: 6.326
+There was 1 failure:
+1) missingBoundaryExplainsHowToMakeAnAllowedSiteUsable(com.workpasshub.android.FaceSitePickerTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'face-site-unfenced-fence-setup-help')
+However, the unmerged tree contains '1' node that matches. Are you missing `useUnmergedNode = true` in your finder?
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.FaceSitePickerTest.missingBoundaryExplainsHowToMakeAnAllowedSiteUsable(FaceSitePickerTest.kt:66)
+
+FAILURES!!!
+Tests run: 9,  Failures: 1

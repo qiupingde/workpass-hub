@@ -1,0 +1,26 @@
+✔ HE01 legacy dates remain read-only and semantic identity survives occurrence materialization (216.85ms)
+✔ HE02 missing personal day revision zero is guarded against a concurrent first change (172.2279ms)
+✔ HE03 calendar removal and re-addition retain the original occurrence identity (211.2766ms)
+✔ HE04 confirmation, replacement, cancellation and replay preserve independent authorized history (333.3492ms)
+✖ HE05 all managed leave requires the seen preview after personal changes, even after cancellation (375.3218ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9043.8562
+
+✖ failing tests:
+
+test at tests\hr-holiday-observances.test.ts:1:7425
+✖ HE05 all managed leave requires the seen preview after personal changes, even after cancellation (375.3218ms)
+  Error [HrError]: Insufficient leave balance.
+      at managedSubmit (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-management\requests.ts:73:34)
+      at async leaveCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave.ts:222:21)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-holiday-observances.test.ts:117:21)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 400
+  }

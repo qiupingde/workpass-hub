@@ -1,0 +1,98 @@
+from pathlib import Path
+import hashlib
+import json
+import shutil
+
+ROOT = Path(__file__).resolve().parents[2]
+WORK = ROOT / 'work/m2c3e'
+OUT = ROOT / 'docs/hr-m2c3e-2026-10-28/backend'
+OUT.mkdir(parents=True, exist_ok=True)
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+logs = [
+ 'service-sqlite-optimized2.txt', 'service-d1-optimized2.txt',
+ 'affected-d1-second.txt', 'migration-chain-second.txt',
+ 'service-sqlite-second.txt', 'service-sqlite-optimized.txt',
+ 'service-d1-optimized.txt', 'affected-d1-first.txt',
+ 'typecheck-progress6.txt', 'typecheck-progress7.txt',
+]
+for name in logs:
+    shutil.copyfile(WORK / name, OUT / name)
+sources = {
+ 'service-test.ts.txt': 'tests/hr-holiday-observances.test.ts',
+ 'migration-chain-test.ts.txt': 'tests/hr-db-push.test.ts',
+ '0012_holiday_observances.sql.txt': 'migrations/d1/0012_holiday_observances.sql',
+}
+for target, source in sources.items():
+    shutil.copyfile(ROOT / source, OUT / target)
+shutil.copyfile(WORK / 'backend-security-review.md', OUT / 'backend-security-review.md')
+shutil.copyfile(WORK / 'backend-review-sources.json', OUT / 'reviewed-sources.json')
+
+payload = {
+ 'batch': 'M2-C3E',
+ 'baseline': '6dda84d',
+ 'status': 'Owned backend sources frozen; root final integration acceptance is separate.',
+ 'databaseIsolation': 'OS-temporary SQLite or real local workerd D1; fixture validates database URL/provider before service imports or writes.',
+ 'suiteResults': [
+  {'id':'service-sqlite','tests':14,'passed':14,'failed':0,'skipped':0,'log':'service-sqlite-optimized2.txt'},
+  {'id':'service-d1','tests':14,'passed':14,'failed':0,'skipped':0,'log':'service-d1-optimized2.txt'},
+  {'id':'affected-d1','tests':12,'passed':12,'failed':0,'skipped':0,'log':'affected-d1-second.txt'},
+  {'id':'migration-chain-sqlite','tests':3,'passed':3,'failed':0,'skipped':0,'log':'migration-chain-second.txt'},
+ ],
+ 'counting': 'The same 14 service cases ran on two backends; they are not 28 distinct cases. Selected old regressions and root independent tests are separate.',
+ 'cases': [
+  {'id':'HE01','scope':'Legacy read-only date, later occurrence materialization preserves semantic identity and invalidates old CAS'},
+  {'id':'HE02','scope':'Missing day revision zero rejects a concurrent first revision'},
+  {'id':'HE03','scope':'Calendar retire/reactivate preserves stable occurrence identity'},
+  {'id':'HE04','scope':'Confirm/replace/cancel/replay and authorized independent historical detail'},
+  {'id':'HE05','scope':'Managed preview fingerprint changes even when charge remains equal; cancel does not erase revision; original success key recovers'},
+  {'id':'HE06','scope':'Concurrent confirmations cannot select twice; stale prepared atomic guard rolls back'},
+  {'id':'HE07','scope':'Tenant/person/manager boundaries and current privilege checks for receipt replay'},
+  {'id':'HE08','scope':'25-row real pagination; changed draft, new phantom and stale page/fingerprint rejected'},
+  {'id':'HE09','scope':'Configured component mutual exclusion including old PH claim with no new election row'},
+  {'id':'HE10','scope':'Unconfigured component preserves original-date claim across move and return'},
+  {'id':'HE11','scope':'Real overnight approved whole evidence on observed PH date yields 360 PH/120 normal; modified linked time is rejected'},
+  {'id':'HE12','scope':'Same/other PH/working override conflicts; ordinary unassigned target remains explicit'},
+  {'id':'HE13','scope':'Database rejects malformed date and null replacement/cancellation lifecycle bypasses'},
+  {'id':'HE14','scope':'Legacy component omission preserves value; deliberate null clear; repeated holiday dates create one anchor'},
+ ],
+ 'retainedFailures': [
+  {'log':'service-sqlite-second.txt','boundary':'Early HE05 fixture had insufficient synthetic future annual balance; fixture changed to explicit manual allowance for the fingerprint test.'},
+  {'logs':['service-sqlite-optimized.txt','service-d1-optimized.txt','typecheck-progress6.txt'],'boundary':'Duplicate optimization parameter name caused module-loading failure, before cases; renamed readOptions and reran full 14 cases.'},
+  {'log':'affected-d1-first.txt','tests':12,'passed':10,'failed':2,'boundary':'Day-only saved calendars exposed unconditional next-day kernel requirement; root fixed the actual-span requirement; identical selected assertions subsequently passed.'},
+ ],
+ 'sourceHashMeaning': 'Current reviewed files and archived final test source are captured after successful final targeted runs. Earlier failed-run source was not independently snapshotted and is not reconstructed.',
+ 'currentReviewedFiles': json.loads((WORK / 'backend-review-sources.json').read_text(encoding='utf-8')),
+ 'archivedTestSources': [dict(path=k, original=v, sha256=sha(OUT/k)) for k,v in sources.items()],
+ 'limits': [
+  'More than 5000 relevant impact rows explicitly rejects; authorized SQL page totals are distinct from generic dependency counts.',
+  'No legal qualification, attendance generation, fund grant or payroll generation is implied by holiday classification.',
+  'No historical snapshots are rewritten. Legacy unmaterialized company dates retain null occurrence identity until a real calendar transition/migration creates anchors.',
+  'Root owns independent capacity/migration, whole-HR regression, final build/HTTP/UI and production decision; local D1 measurements are not production CPU guarantees.',
+ ],
+}
+(OUT / 'backend-results.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n',encoding='utf-8')
+report = '''# C3E backend results
+
+The owned backend implementation is frozen after **14/14 SQLite and 14/14 real local D1 service cases**, **12/12 selected old-feature D1 regressions**, and **3/3 SQLite migration/canonical-schema checks**. The two service runs exercise the same 14 cases. Root's whole-suite, independent migration/capacity, HTTP and UI results are separate evidence.
+
+| Verification | Result | Evidence |
+| --- | --- | --- |
+| HE01–HE14, isolated SQLite | 14 passed | [Log](service-sqlite-optimized2.txt) |
+| HE01–HE14, real local workerd D1 | 14 passed | [Log](service-d1-optimized2.txt) |
+| M1/C3B/C3D affected paths, real local D1 | 12 passed | [Log](affected-d1-second.txt) |
+| Incremental migration chain and canonical no-change | 3 passed | [Log](migration-chain-second.txt) |
+
+The service cases cover immutable historical entries, personal day revision zero-to-one races, stable holiday identity, confirmation/replacement/cancellation and exact receipt recovery, the general managed-leave preview fingerprint, component conflict in both directions, legacy date claims, true SQL impact pagination and source guards, whole approved overnight PH evidence, and direct database constraint bypass attempts. [The JSON report](backend-results.json) maps each case and the current file hashes. [Manual security coverage](backend-security-review.md) covers all 29 owned source/migration/test files.
+
+The final general fingerprint does not replace the separate funding fingerprint. An old managed client without the general fingerprint is accepted only on dates without personal revision history. Successful original-key replay is checked before current preview recomputation. Current reads require current identity/scope; employee history is independent of the active calendar and excludes never-confirmed drafts.
+
+First failures are retained: [fixture balance failure](service-sqlite-second.txt), optimization [SQLite](service-sqlite-optimized.txt)/[D1](service-d1-optimized.txt) module-load failures and [compiler diagnosis](typecheck-progress6.txt), and [10-pass/2-fail old-feature regression](affected-d1-first.txt). The latter exposed day-only saved calendars being rejected by the old unconditional next-day kernel requirement; root fixed the required actual date set, and the same regression assertions passed. Final owned type checks had only the new routes pending normal generated route-tree build ([prebuild log](typecheck-progress7.txt)).
+
+Root's independent 5000-row capacity test records both the earlier slow correlated JSON guard and the optimized EXCEPT tuple guard. It separately verifies unchanged sets, same-count identity/status/version changes and a 5001st phantom; its measurements must not be read as production performance guarantees. More than 5000 related impacts remains an explicit rejection. No prior JSON or canonical attendance/minute/funding record is rewritten by the classification command, and no payroll/legal entitlement is inferred.
+
+The archived [service test](service-test.ts.txt), [migration-chain test](migration-chain-test.ts.txt) and [0012 SQL](0012_holiday_observances.sql.txt) preserve final bytes as text. Test/log hashes for earlier runs are not invented. These results were obtained in isolated fixtures; main-database migration and candidate services were managed by the root task.
+'''
+(OUT / 'backend-results.md').write_text(report,encoding='utf-8')
+print(json.dumps({'directory':str(OUT),'reviewedFiles':len(payload['currentReviewedFiles'])}))

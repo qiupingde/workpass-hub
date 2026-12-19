@@ -1,0 +1,84 @@
+{
+  "version": "0.12.0",
+  "versionCode": 13,
+  "capturedAt": "2026-10-27T21:41:50.043319+00:00",
+  "phase": "candidate01-not-yet-live-service-accepted",
+  "artifacts": [
+    {
+      "kind": "debug",
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 16985567,
+      "sha256": "e2425bac89dcf426648e052a922d62f555bff838f6eb3eb18589db083b427fc3",
+      "candidateArchive": "work/m3a/android/candidate01/app-debug.apk"
+    },
+    {
+      "kind": "release-unsigned",
+      "path": "mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 3789066,
+      "sha256": "f4fe32848cf21045a6d753197635353dc6854a4909c2921630ac12ed43ffeecc",
+      "candidateArchive": "work/m3a/android/candidate01/app-release-unsigned.apk"
+    },
+    {
+      "kind": "instrumentation",
+      "path": "mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1878158,
+      "sha256": "f135276c9a7bb97ca1a77dbbb42e69449afa6bb06ebf151d875035b8fe6c2fe7",
+      "candidateArchive": "work/m3a/android/candidate01/app-debug-androidTest.apk"
+    }
+  ],
+  "jvm": {
+    "debug": {
+      "tests": 286,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "release": {
+      "tests": 286,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "lint": {
+    "debug": {
+      "severities": {
+        "Warning": 35
+      },
+      "ids": {
+        "AndroidGradlePluginVersion": 1,
+        "GradleDependency": 11,
+        "NewerVersionAvailable": 4,
+        "PluralsCandidate": 1,
+        "UnusedResources": 12,
+        "UseKtx": 6
+      }
+    },
+    "release": {
+      "severities": {
+        "Warning": 36
+      },
+      "ids": {
+        "AndroidGradlePluginVersion": 1,
+        "GradleDependency": 11,
+        "NewerVersionAvailable": 4,
+        "PluralsCandidate": 1,
+        "UnusedResources": 13,
+        "UseKtx": 6
+      }
+    }
+  },
+  "keystoreTests": {
+    "tests": 4,
+    "passed": 4,
+    "device": "Android 36 x86_64 emulator",
+    "log": "keystore.txt"
+  },
+  "lintStatus": "both completed successfully in this invocation",
+  "compiledInputsVerifiedAfterBuild": {
+    "runtime": 102,
+    "jvm": 20,
+    "instrumentation": 31
+  },
+  "completedAt": "2026-10-27T21:42:22.922584+00:00"
+}

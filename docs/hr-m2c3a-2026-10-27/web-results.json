@@ -1,0 +1,314 @@
+{
+  "baselineCommit": "60f51e711a30238ed2dda8a1d866c6165e16e0d4",
+  "date": "2026-10-27",
+  "executor": "product_audit via actual Chrome cua_repl UI, root authorized exclusive tab",
+  "environment": "Local loopback production builds; isolated synthetic Web company; no production deployment",
+  "finalCandidate": "candidate4",
+  "counts": {
+    "distinctScenarioGroups": 13,
+    "recordedAttempts": 14,
+    "finalPassed": 12,
+    "finalPassedWithObservation": 1,
+    "retainedFailedAttempts": 1,
+    "screenshots": 33
+  },
+  "candidates": {
+    "candidate1": "W01 and first failed W02; not configured and save button discovery.",
+    "candidate2": "Main Chinese/English policy, manual and C1 exceptions, warning, usage and pagination chains W02–W10.",
+    "candidate3": "Compile-only after late historic-label correction; no real UI acceptance claim.",
+    "candidate4": "Final69 runtime manifest; W11–W13 permission revocation/restoration, old-policy label, precise usage route and true truncated-response recovery."
+  },
+  "cases": [
+    {
+      "recordedAt": "2026-10-27T11:42:45.848Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W01",
+      "attempt": 1,
+      "candidate": "candidate1",
+      "locale": "zh",
+      "actor": "hr",
+      "status": "passed",
+      "assertions": [
+        "Logged in through the visible sign-in form",
+        "Selected Web QA company retained in URL",
+        "Not-configured notice and Asia/Singapore shown",
+        "No policy versions existed"
+      ],
+      "evidence": [
+        "web/01-not-configured-zh.txt",
+        "web/01-not-configured-zh.png"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T11:44:56.294Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W02",
+      "attempt": 2,
+      "candidate": "candidate2",
+      "locale": "zh",
+      "actor": "hr",
+      "status": "passed",
+      "assertions": [
+        "Clicked the fixed Save draft button and the persisted version appeared",
+        "Published via explicit confirmation checkbox",
+        "Current revision1 is submit stage/Monday/work_minutes/week450/block",
+        "Published page explains submitted+approved, zero/decrease and existing history"
+      ],
+      "evidence": [
+        "web/03-policy-published-zh.txt",
+        "web/03-policy-published-zh.png"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T11:46:26.202Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W03",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "zh",
+      "actor": "foreman",
+      "status": "passed",
+      "assertions": [
+        "Original Submit was blocked and opened exact-input assistance",
+        "Preview displayed previous420/delta60/proposed480/max450/over30 for 2026-10-26 through11-01",
+        "Only aggregate information from the restricted other worksite appeared",
+        "Explicit create evaluation then explicit reason/request created a pending exception",
+        "Requester had Cancel only; no approve or execute"
+      ],
+      "evaluationId": "e95c4ec1-6cb9-49e3-81c7-39ed0507b71f",
+      "evidence": [
+        "web/04-foreman-blocked-420-plus60.txt",
+        "web/04-foreman-blocked-420-plus60.png",
+        "web/05-request-pending-no-self-review.txt",
+        "web/05-request-pending-no-self-review.png"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T11:47:59.939Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W04",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "zh",
+      "actor": "hr",
+      "status": "passed",
+      "assertions": [
+        "Review scope + pending filter listed the saved Summary, not reason or automatic freshness",
+        "Opened precise exception detail and approved with a reason",
+        "Approved awaiting execution with consumedAt empty; HR had no execute button"
+      ],
+      "exceptionId": "2a70d870-d1ec-4dff-9329-212d816d8352",
+      "evidence": [
+        "web/06-summary-review-filter-zh.txt",
+        "web/06-summary-review-filter-zh.png",
+        "web/07-hr-approved-not-executed.txt",
+        "web/07-hr-approved-not-executed.png"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T11:53:04.080Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W05",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "zh",
+      "role": "foreman",
+      "status": "passed",
+      "assertions": [
+        "Approved exception remained unexecuted until original requester confirmed retry",
+        "Explicit retry consumed authorization once",
+        "Exact target status submitted, normal 60, OT 0, break 0, not approved"
+      ],
+      "evidence": [
+        "web/08-exception-consumed-zh.txt",
+        "web/09-exact-submitted-60-zh.txt"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T11:54:42.715Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W06",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "zh",
+      "role": "foreman",
+      "status": "passed",
+      "assertions": [
+        "Pasted exact authorized timesheet ID and clicked Read",
+        "Current weekly aggregate480/limit450/over30",
+        "No restricted-site timesheet IDs or remarks exposed"
+      ],
+      "evidence": ["web/10-current-usage-480-zh.txt"]
+    },
+    {
+      "recordedAt": "2026-10-27T11:59:55.516Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W07",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "zh",
+      "role": "foreman+HR",
+      "status": "passed_with_observation",
+      "assertions": [
+        "Initial whole-unit submit blocked all10;0submitted and10saved retained",
+        "Closed gateway; refresh existing hours restored limit-check action",
+        "Fixed10-target evaluation shows worker1 480+60=540 over450 by90 and9 allowed targets",
+        "HR approved without execution; originalforeman confirmed retry; reopenedbatch10submitted0errors"
+      ],
+      "finding": "Closed blocked gateway lacked explicit recovery explanation; minimal guidance added for candidate3",
+      "evidence": [
+        "web/11-c1-blocked-closed-no-limit-action.txt",
+        "web/12-c1-refresh-restored-limit-action.txt",
+        "web/13-c1-pending-full-ten-targets.txt",
+        "web/14b-c1-hr-approved-settled.txt",
+        "web/15-c1-exception-consumed.txt",
+        "web/16-c1-ten-submitted-not-approved.txt"
+      ],
+      "observation": "Full blocked→close→refresh→evaluate→independent review→submit chain passed on candidate2. Explicit recovery guidance is included in candidate4 and statically checked; no new blocked unit was created solely to repeat that text."
+    },
+    {
+      "recordedAt": "2026-10-27T12:03:31.073Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W08",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "en",
+      "role": "foreman+HR",
+      "status": "passed",
+      "assertions": [
+        "English blocked assessment420+60=480/450",
+        "Requester no self-review",
+        "HR review does not execute",
+        "Originalrequester explicitly executes; exacttarget60submitted notapproved"
+      ],
+      "evidence": [
+        "web/17-english-request-pending.txt",
+        "web/18-english-approved-no-execution.txt",
+        "web/19-english-consumed-submitted.txt"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T12:06:48.914Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W09",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "en",
+      "role": "HR",
+      "status": "passed",
+      "assertions": [
+        "Publishedv1 copied to revision2draft withwarn;v1current until explicitpublish",
+        "v2current/v1retained",
+        "HR submit10saved unit succeeds with frozen480->540 limit450 over90 warning",
+        "Noexception requested; unit10submitted0errors"
+      ],
+      "evidence": [
+        "web/20-english-v2-draft-v1-still-current.txt",
+        "web/21-english-warning-v2-published-v1-retained.txt",
+        "web/22-english-executed-warning-540.txt",
+        "web/23-english-warn-unit-ten-submitted.txt"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T12:07:57.219Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W10",
+      "attempt": 1,
+      "candidate": "candidate2",
+      "locale": "en",
+      "role": "foreman",
+      "status": "passed",
+      "fixturePreparation": "Root HTTP seeded21nonexecuting evaluations; realUI paging24total20+4",
+      "assertions": [
+        "20 summaries page1 and4page2,total24",
+        "List says freshnessmustbechecked inexactdetail",
+        "Secondpage exactold evaluation stillv1blocked420+60/450 afterv2warnpublished; stale noexecute"
+      ],
+      "evidence": [
+        "web/24-summary-page1-of2.txt",
+        "web/25-summary-page2-of2.txt",
+        "web/26-exact-old-evaluation-v1-after-v2.txt"
+      ]
+    },
+    {
+      "recordedAt": "2026-10-27T12:13:38.382Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W11",
+      "candidate": "candidate4",
+      "status": "passed",
+      "assertions": [
+        "Root API suspended original reviewer membership; refresh displayed Company access denied and removed old assessment/identity/totals/actions.",
+        "Root restored same membership/role/person; exact old assessment became readable but stale, no execute action.",
+        "Frozen v1 policy now labelled Published version rather than current v2."
+      ],
+      "evidence": [
+        "web/27-final-membership-revoked-cleared.txt",
+        "web/28-final-restored-old-policy-published-not-current.txt"
+      ],
+      "preparation": "Root API membership suspend/restore, logged separately."
+    },
+    {
+      "recordedAt": "2026-10-27T12:14:07.670Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W12",
+      "candidate": "candidate4",
+      "status": "passed",
+      "assertions": [
+        "Clicked precise timesheet from old exception then View usage, same-route navigation now loads the intended exact timesheet usage.",
+        "Current policy v2 warn, week total540 vs450, warning aggregate only."
+      ],
+      "evidence": ["web/29-final-exact-timesheet-usage-link.txt"]
+    },
+    {
+      "recordedAt": "2026-10-27T12:16:16.903Z",
+      "browser": "Chrome extension via cua_repl",
+      "company": "web synthetic QA",
+      "id": "C3-W13",
+      "candidate": "candidate4",
+      "status": "passed",
+      "assertions": [
+        "UI created evaluation through local3139 proxy; upstream valid200 commit then truncated response caused unknown status, no automatic resend.",
+        "Reload and reopen Work limits retained recovery; explicit Retry unchanged request returned same evaluation.",
+        "Proxy compared first/replay requestKeyHash, forwardedBodyHash, confirmedResultHash, targetIdHash: all identical. No timesheet was saved by evaluation.create."
+      ],
+      "evidence": [
+        "web/30-final-unknown-after-upstream-commit.txt",
+        "web/31-final-unknown-recovered-after-reload.txt",
+        "web/32-final-same-request-recovered.txt",
+        "web/proxy-recovery.ndjson"
+      ],
+      "preparation": "Isolated synthetic company-only local proxy; after first drop restarted forwarding-only instrumented copy to record replay hashes. No browser storage read."
+    }
+  ],
+  "auxiliaryPreparation": [
+    "Initial two-worksite420approved+60draft fixtures and ten-row saved C1 units were prepared by root HTTP, not through browser.",
+    "21 nonexecuting evaluation records were root HTTP seeded; actual Web paging was20+4.",
+    "Membership active true→false→true used root API, followed by real browser reads.",
+    "Fault proxy only evaluation.create on synthetic Web company, not arbitrary user traffic."
+  ],
+  "limits": [
+    "UI covered submit/week/work_minutes450; all day/month/overtime/save/approve combinations remain separately verified in backend cases, not all through UI.",
+    "Policy deactivate/reject/cancel/C1 save exception and attendance-derived exception were not repeated through this Web tab.",
+    "Final explicit C1 recovery guidance was statically checked, not a new candidate4 blocked-unit cycle.",
+    "No browser A→B→A in-flight fault injection or malformed409 actual-network trial; helper/response tests cover these bounded client conditions.",
+    "14 first approval PNG captured an earlier frame; use14b settled capture for approved-state proof.",
+    "Screenshots and attempt counts are not product completion percentages."
+  ],
+  "privacy": {
+    "privateFixtureTextMatches": 0,
+    "rawSecretsPublished": false
+  },
+  "recoveryProof": "web-recovery-proof.json"
+}

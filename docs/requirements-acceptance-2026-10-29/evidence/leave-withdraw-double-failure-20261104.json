@@ -1,0 +1,34 @@
+{
+  "synthetic": true,
+  "environment": "Android 8 API 26 emulator, isolated SQLite and localhost fault proxy",
+  "events": [
+    "successful cancellation response dropped",
+    "first exact refresh returned 503",
+    "second exact refresh status 200",
+    "second exact refresh status 200"
+  ],
+  "test": "com.workpasshub.android.LiveLeaveWithdrawalLossQaTest",
+  "tests": 1,
+  "failures": 0,
+  "skipped": 0,
+  "requestStatus": "cancelled",
+  "requestVersion": 2,
+  "ledger": [
+    {
+      "kind": "reserve",
+      "minutes": 480
+    },
+    {
+      "kind": "release",
+      "minutes": 480
+    }
+  ],
+  "appSha256": "60d563b378b504bbc9dac6d9d49b70fd2939a74abc14371d5cdd9487fa46d234",
+  "testApkSha256": "06c6ee044ddcae057b2fdc6016d694e0b8bd07f16c70efc69c566768a6106af4",
+  "limitations": [
+    "first retry was simulated HTTP 503, not physical offline",
+    "no process restart or real device",
+    "single tenant and synthetic request",
+    "authorization revocation race not verified"
+  ]
+}

@@ -1,0 +1,55 @@
+import hashlib
+import json
+import pathlib
+import sqlite3
+import sys
+
+root = pathlib.Path.cwd().resolve()
+base = root / 'work' / 'm3b1'
+source = base / 'database-candidate1.db'
+target = base / 'database-candidate2.db'
+report = base / 'migration-candidate2.json'
+assert len(sys.argv) == 2 and sys.argv[1] == 'copy-final-fixtures'
+assert source.is_file() and not target.exists() and not report.exists()
+assert source.resolve().parent == base.resolve() and target.resolve().parent == base.resolve()
+
+def signature(connection):
+    result = {}
+    names = [r[0] for r in connection.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+    for name in names:
+        quoted = '"' + name.replace('"', '""') + '"'
+        rows = list(connection.execute('SELECT * FROM ' + quoted))
+        encoded = sorted(json.dumps(row, ensure_ascii=False, separators=(',', ':'), default=lambda value: {'bytes': value.hex()}) for row in rows)
+        result[name] = {'count': len(rows), 'sha256': hashlib.sha256('\n'.join(encoded).encode('utf8')).hexdigest()}
+    return result
+
+with sqlite3.connect(source.as_uri() + '?mode=ro', uri=True) as original:
+    original.execute('PRAGMA query_only=ON')
+    original.execute('BEGIN')
+    before = signature(original)
+    with sqlite3.connect(target) as copy:
+        original.backup(copy)
+        assert signature(copy) == before
+        assert copy.execute('PRAGMA integrity_check').fetchone() == ('ok',)
+        assert list(copy.execute('PRAGMA foreign_key_check')) == []
+    copy.close()
+    original.rollback()
+original.close()
+previous = json.loads((base / 'migration-candidate1.json').read_text(encoding='utf8'))
+result = {
+    'status': 'passed',
+    'mode': 'Online read-only snapshot of already migrated candidate1 with completed synthetic fixtures; migration not rerun',
+    'target': str(target.relative_to(root)).replace('\\', '/'),
+    'sourceCandidate': 'candidate1',
+    'sourceMigrationReportSha256': hashlib.sha256((base / 'migration-candidate1.json').read_bytes()).hexdigest(),
+    'migrationSha256': previous['migrationSha256'],
+    'allApplicationTablesUnchangedInSnapshot': True,
+    'tableCount': len(before),
+    'integrity': 'ok',
+    'foreignKeyViolations': 0,
+    'snapshotSha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+    'productionDeployment': False,
+    'privateTableSignatures': before,
+}
+report.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+print(json.dumps({key: value for key, value in result.items() if key not in ('privateTableSignatures', 'target')}))

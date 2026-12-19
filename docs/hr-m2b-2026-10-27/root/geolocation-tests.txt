@@ -1,0 +1,33 @@
+✔ available accurate fresh evidence inside fence does not assert identity (1.5349ms)
+✔ distance handles longitude date line, poles, antipodes and symmetry (0.1832ms)
+✔ uncertainty crossing the boundary requires manual review (0.1403ms)
+✔ outside uncertainty circle differs from ambiguous boundary (0.0886ms)
+✔ geometric classification uses unrounded distance (0.0962ms)
+✔ zero latitude, longitude, accuracy and exact center boundary are valid values (0.0889ms)
+✔ missing coordinate is unknown rather than a zero substitute (0.0798ms)
+✔ missing accuracy does not imply perfectly precise location (0.0765ms)
+✔ missing capture time cannot be inferred from receipt time (0.0856ms)
+✔ denied preserves explicit cause and ignores leftover coordinates (0.1563ms)
+✔ unavailable preserves explicit cause and ignores leftover coordinates (0.0839ms)
+✔ not_requested preserves explicit cause and ignores leftover coordinates (0.6717ms)
+✔ location age equality accepted and one millisecond older rejected (0.1349ms)
+✔ future fix equality accepted and one millisecond beyond flagged (0.1026ms)
+✔ offline upload delay is not the age of the captured fix (0.1653ms)
+✔ offline evidence can still have a stale fix at capture time (0.0745ms)
+✔ accuracy threshold equality allowed while poorer fix needs review (0.0628ms)
+✔ mock signal is recorded and cannot be cleared by a face source label (0.0881ms)
+✔ advisory policy keeps flags without claiming a successful verified fix (0.0639ms)
+✔ an unconfigured fence has no distance, version or fabricated pass (0.0581ms)
+✔ stale cached version cannot silently validate against a newer policy (0.0444ms)
+✔ all simultaneous evidence flags are retained instead of masking causes (0.1201ms)
+✔ invalid coordinates, nonfinite values and invalid policy fail closed (0.3731ms)
+✔ invalid timestamps are not accepted as evidence (0.1607ms)
+✔ evaluation does not mutate raw evidence or frozen fence (0.081ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1589.4143

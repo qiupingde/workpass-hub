@@ -1,0 +1,216 @@
+{
+  "version": "0.4.0",
+  "versionCode": 5,
+  "device": "Android 36 x86_64 headless emulator",
+  "selectedFinalPhases": [
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "prepare-next",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T14:37:32.2516340+08:00",
+      "durationSeconds": 6.55,
+      "log": "logs/LiveAttendanceQaTest-prepare-next-zh-CN-143732.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "old protocol-invalid records remain BLOCKED without rewriting their payload",
+        "baseline excludes prior failed IDs from new-round assertions",
+        "server has no open clock"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "offline-start",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T14:37:58.8424542+08:00",
+      "durationSeconds": 8.22,
+      "log": "logs/LiveAttendanceQaTest-offline-start-zh-CN-143758.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "real emulator networking disabled and adb reverse removed",
+        "offline cached own context opens",
+        "clock_in/break_start created from UI with denied GPS",
+        "both PENDING offline mode",
+        "fixed ID/capture time/payload hash saved"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "offline-restart",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T14:38:07.4545574+08:00",
+      "durationSeconds": 9.36,
+      "log": "logs/LiveAttendanceQaTest-offline-restart-zh-CN-143807.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "app force-stopped between runner invocations",
+        "two original records retain ID/time/hash",
+        "on-break local projection restored",
+        "break_end/clock_out recorded from UI",
+        "four records PENDING, no local open clock"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "recover",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T14:38:17.1893065+08:00",
+      "durationSeconds": 14.77,
+      "log": "logs/LiveAttendanceQaTest-recover-zh-CN-143817.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "network restored and identity revalidated",
+        "four new records all RECEIVED with eventId",
+        "IDs/capture times/payload hashes unchanged",
+        "real exact server reads source=offline_manual, faceVerified=false, location.status=denied",
+        "accepted/review_required receipt remains distinct from transport receipt",
+        "open original/effective detail",
+        "company switch clears controller/identity scope",
+        "return restores own queue only",
+        "logout clears restorable identity cache"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "corrections",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T14:48:26.6109539+08:00",
+      "durationSeconds": 59.84,
+      "log": "logs/LiveAttendanceQaTest-corrections-zh-CN-144826.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "employee submits four changes on isolated date",
+        "employee cannot review and can withdraw pending",
+        "withdrawn request reads cancelled",
+        "second request chooses synthetic PNG through native DocumentsUI",
+        "independent HR reviews with reason",
+        "approved and cancelled records read back by ID",
+        "authorized attachment bytes SHA256 matches metadata",
+        "calculation is attendance_evidence/ready, normalMinutes=480, 4 effective event IDs and approved correction ID",
+        "employee sees approved history and cannot cancel it"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "prepare-language",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T14:56:08.6442545+08:00",
+      "durationSeconds": 27.55,
+      "log": "logs/LiveAttendanceQaTest-prepare-language-en-US-145607.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "new login and company selection",
+        "prior RECEIVED/BLOCKED records remain in same encrypted database",
+        "new-round baseline is empty, no open clock"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "offline-start",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T14:56:37.1046132+08:00",
+      "durationSeconds": 13.89,
+      "log": "logs/LiveAttendanceQaTest-offline-start-en-US-145636.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "real emulator networking disabled and adb reverse removed",
+        "offline cached own context opens",
+        "clock_in/break_start created from UI with denied GPS",
+        "both PENDING offline mode",
+        "fixed ID/capture time/payload hash saved"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "offline-restart",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T14:56:51.8217363+08:00",
+      "durationSeconds": 14.83,
+      "log": "logs/LiveAttendanceQaTest-offline-restart-en-US-145651.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "app force-stopped between runner invocations",
+        "two original records retain ID/time/hash",
+        "on-break local projection restored",
+        "break_end/clock_out recorded from UI",
+        "four records PENDING, no local open clock"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "recover",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T14:57:07.1619555+08:00",
+      "durationSeconds": 21.64,
+      "log": "logs/LiveAttendanceQaTest-recover-en-US-145706.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "network restored and identity revalidated",
+        "four new records all RECEIVED with eventId",
+        "IDs/capture times/payload hashes unchanged",
+        "real exact server reads source=offline_manual, faceVerified=false, location.status=denied",
+        "accepted/review_required receipt remains distinct from transport receipt",
+        "open original/effective detail",
+        "company switch clears controller/identity scope",
+        "return restores own queue only",
+        "logout clears restorable identity cache"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "corrections",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T15:00:36.2079311+08:00",
+      "durationSeconds": 61.15,
+      "log": "logs/LiveAttendanceQaTest-corrections-en-US-150036.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "employee submits four changes on isolated date",
+        "employee cannot review and can withdraw pending",
+        "withdrawn request reads cancelled",
+        "second request chooses synthetic PNG through native DocumentsUI",
+        "independent HR reviews with reason",
+        "approved and cancelled records read back by ID",
+        "authorized attachment bytes SHA256 matches metadata",
+        "calculation is attendance_evidence/ready, normalMinutes=480, 4 effective event IDs and approved correction ID",
+        "employee sees approved history and cannot cancel it",
+        "saved metadata sourceCurrent=true displayed explicitly",
+        "generated exactly one 480-minute timesheet, status=draft, not approved"
+      ]
+    },
+    {
+      "scenario": "LiveAttendanceQaTest",
+      "phase": "gps",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T15:01:37.9940357+08:00",
+      "durationSeconds": 28.17,
+      "log": "logs/LiveAttendanceQaTest-gps-en-US-150137.txt",
+      "device": "Android 36 x86_64 headless emulator",
+      "assertions": [
+        "isolated qemu emulator only",
+        "synthetic Android GPS test provider 1.3/103.8, 5m accuracy",
+        "real foreground UI captures available location and mockReported=true",
+        "exact original location/time equal immutable outbox payload",
+        "source live_manual and faceVerified=false",
+        "server-received timestamp distinct from device timestamp",
+        "location_mock_reported retained despite advisory accepted disposition",
+        "precise detail shown, normal clock_out closes accepted clock",
+        "test provider removed and shell mock appop restored; logout"
+      ]
+    }
+  ],
+  "allAttempts": 19,
+  "allAttemptPasses": 14,
+  "allAttemptFailures": 5,
+  "note": "Chinese final phases used build-verified; English final phases used build-acceptance. Earlier failed and intermediate attempts remain separate."
+}

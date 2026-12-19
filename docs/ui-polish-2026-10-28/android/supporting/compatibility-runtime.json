@@ -1,0 +1,46 @@
+{
+  "minSdk": 26,
+  "compileSdk": 36,
+  "targetSdk": 36,
+  "physicalDevicesFound": 0,
+  "executedAbis": [
+    "x86_64"
+  ],
+  "packagedAbis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "nativeLibraries": 12,
+  "images": [
+    "system-images;android-26;google_apis;x86_64",
+    "system-images;android-29;google_apis;x86_64"
+  ],
+  "emulatorVersion": "37.2.12.0",
+  "camera": {
+    "originalFront": "none",
+    "previewDevice": "emulator-5558",
+    "restartOwnedAvd": "WorkPassCompat26",
+    "explicitStartArguments": [
+      "-camera-front",
+      "emulated"
+    ],
+    "main04PreviewCaptured": true,
+    "photoUploaded": false,
+    "original5554NotRestarted": true
+  },
+  "api26OfflineSetup": {
+    "initialShellWifiDisableDidNotDisconnect": true,
+    "failedTestRetained": true,
+    "isolatedEmulatorAdbRootThenSvcWifiAndDataDisable": true,
+    "actualNetworkUnavailableAsserted": true,
+    "wifiAndReverseRestored": true
+  },
+  "remaining": [
+    "ARM physical device",
+    "OEM background policies",
+    "real GPS",
+    "human camera recognition and PAD attacks"
+  ]
+}

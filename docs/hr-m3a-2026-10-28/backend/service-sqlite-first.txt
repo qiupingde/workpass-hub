@@ -1,0 +1,26 @@
+✔ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (1775.7255ms)
+✔ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (522.8097ms)
+✔ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (546.4893ms)
+✔ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (792.6945ms)
+✔ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (867.7528ms)
+✖ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (483.3832ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16524.8707
+
+✖ failing tests:
+
+test at tests\hr-payroll-settlement.test.ts:1:9742
+✖ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (483.3832ms)
+  Error [HrError]: Select the current published payroll policy or an existing draft for this employee.
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:262:13)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-settlement.test.ts:76:116)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }

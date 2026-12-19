@@ -1,0 +1,50 @@
+✔ explicit company membership; a company administrator cannot access another tenant (16.7704ms)
+✔ foreman reads only assigned minimal personnel and cannot grant roles or read payroll (40.1597ms)
+✔ foreman personnel scope ends with the dated assignment on web and API reads (49.5097ms)
+✔ last active administrator is protected, including concurrent demotions (73.7808ms)
+✔ submitted application preserves a snapshot and status cannot be edited through generic save (71.3674ms)
+✔ optimistic concurrent edits commit once and timeline is in the same atomic batch (27.2273ms)
+✔ documents and medical histories are role-filtered; storage keys never enter workspace DTOs (60.0319ms)
+✔ IPA extensions and permit renewal issuance produce distinct dated events (57.425ms)
+✔ closing an assignment preserves recorded responsibilities, including a concurrent time entry (537.3933ms)
+✔ dedicated audit rows reconstruct edits, identify actors and respect sensitive scopes (80.4534ms)
+✔ HR and caseworkers can maintain application salary terms without payroll privileges (63.7132ms)
+✔ company-defined categories allow many per worker and retain archived assignment history (219.63ms)
+✔ category mutations enforce company, role and optimistic concurrency boundaries (92.21ms)
+✔ application stage dates must follow the reached stage and each other (97.2352ms)
+✔ an ended employment requires its end date and history uses that date (19.5998ms)
+✔ salary terms details are bounded on the server like onboarding (58.2507ms)
+✔ new date-consistency errors are localized in every catalog (1176.4902ms)
+✔ private documents enforce tenant and role checks; client responses never contain storage keys (23.0376ms)
+✔ finance can attach receipts only, and source links must match both person and company (28.1192ms)
+✔ medical attachments and cross-person versions stay private (22.2722ms)
+✔ document replacement is a linear atomic chain even for concurrent uploads (51.6179ms)
+✔ a renewed passport document updates the profile expiry the deadline list reads (85.4861ms)
+✔ multipart inputs reject wrong signatures, oversized bodies and multiple attachments (3.5754ms)
+✔ saved draft keeps private original across resume; replacement resets review and conflicts clean up (67.796ms)
+✔ unclassified IPA stays unclassified and remains available for manual review (27.2695ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ reclassification uses retained PDF content, guards versions and preserves originals (127.1179ms)
+✔ incomplete onboarding persists without a person and resumes across requests with authoritative readiness (24.0262ms)
+✔ draft save enforces company and role isolation, field whitelist and optimistic concurrency (38.7784ms)
+✔ explicit deferred fields produce follow-up tasks; missing or pending checklist cannot bypass commit (63.7601ms)
+✔ atomic commit and concurrent repeat create exactly one complete passport-first record set (36.619ms)
+✔ IPA commit archives staged original and frozen salary snapshot without inventing a reference (51.1111ms)
+✔ duplicate imports race safely and failed commits leave their draft intact without partial application data (44.6717ms)
+✔ source integrity, assignee scope and revoked roles are validated before committing (46.7991ms)
+✔ onboarding readiness blocks contradictory salary totals and accepts a 5.5-day week (25.4467ms)
+✔ personnel codes are unique per company before any login is issued (116.9196ms)
+✔ an assignment of a foreman who has left can still be ended (204.9887ms)
+✔ changing the site foreman hands open assignments over from the effective date (248.2619ms)
+✔ a foreman handover racing a new assignment never leaves it with the old foreman (92.4123ms)
+✔ declared salary terms details are typed integer cents consistent with the amount (75.8171ms)
+✔ accommodation periods of one worker cannot overlap (124.5953ms)
+✔ new personnel errors are localized in every catalog (1.157ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59150.1623

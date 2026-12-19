@@ -1,0 +1,22 @@
+✔ WB01 explicit window draft/approval/publication/employee safe rounding and original acknowledgement receipt (765.719ms)
+✖ WB02 two halves share one monthly component; stale draft rejects, refresh allocates remainder and inverse order is mandatory (684.9473ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19142.0964
+
+✖ failing tests:
+
+test at tests\hr-payroll-windows.test.ts:1:7358
+✖ WB02 two halves share one monthly component; stale draft rejects, refresh allocates remainder and inverse order is mandatory (684.9473ms)
+  Error [HrError]: The payroll creator and beneficiary cannot approve this payroll.
+      at approvePayroll (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\approval.ts:46:11)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-windows.test.ts:54:163)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 403
+  }

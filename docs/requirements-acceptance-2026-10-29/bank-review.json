@@ -1,0 +1,336 @@
+{
+  "BNK-001": {
+    "status": "部分验证",
+    "note": "有按公司保存并审核格式配置；七家银行默认需确认，真实渠道版本及银行接受未验。 2026-11-05 HTTP 公司付款配置、员工收款账户新增修改和独立确认加入会话及角色版本事务守卫；合成 SQLite/D1 受控交错测试验证撤权时原资料及审计不变，重新登录同键重试仅执行一次。真实账户、银行和其他未列写入未因此验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-002": {
+    "status": "部分验证",
+    "note": "更新原账户需另一用户确认、账号保留前导零且批次冻结；独立账户生效日期及历史迁移全情形待验。更正旧报告中双人复核未实现的过期结论。 银行导出完整回归在隔离 SQLite 与 D1 各 55 项通过、8 项默认关闭试验测试跳过；单独启用测试开关后所选试验测试各 10 项通过，不代表真实银行或开放试验功能。 2026-11-05 HTTP 公司付款配置、员工收款账户新增修改和独立确认加入会话及角色版本事务守卫；合成 SQLite/D1 受控交错测试验证撤权时原资料及审计不变，重新登录同键重试仅执行一次。真实账户、银行和其他未列写入未因此验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:1247",
+      "tests/hr-bank-formats.test.ts:194",
+      "docs/requirements-acceptance-2026-10-29/split-plan-history-pagination.md",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-003": {
+    "status": "部分验证",
+    "note": "隔离服务实测仅批准 SGD 工资、预留余额及禁止人工付款超付；建批、核销、拒付、退回和更正在读取及事务中核验 SGD，异常历史币种失败关闭。真实银行结算和多币种付款未验。 2026-11-05 工资拆分规则保存、方案草稿及取消 HTTP 操作增加事务内会话检查；SQLite/D1 合成测试覆盖写入和同键回执读取前会话撤销、有效会话重试，失败时无相关配置、审计、回执或付款变动。2026-11-09 网页组件合成测试覆盖同一用户切换会话重新取数、规则重新加载遭拒时隐藏并清理旧比例和日期，以及恢复后须重新选择规则；并非真实浏览器或完整权限撤销验收。拆分草稿不是银行付款，未证明真实银行结算或全部付款流程。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "docs/requirements-acceptance-2026-10-29/bank-currency-integrity.md",
+      "tests/hr-bank-export.test.ts:392",
+      "tests/hr-bank-export.test.ts:465",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export-session-isolation.test.tsx",
+      "tests/hr-split-rule-editor-access-refresh.test.tsx"
+    ]
+  },
+  "BNK-004": {
+    "status": "部分验证",
+    "note": "批次可冻结已选工资；人员/工地/类别组合筛选、跨页选择与大规模完整行为未验证。 2026-11-04 HTTP 完整及部分建批增加提交事务内会话与角色版本检查；受控交错下撤销会话或更改角色不会创建批次、预留或回执，重新登录后可用同键重试。已提交回执的读取也需当前会话；仅合成数据，不覆盖银行提交及其他财务写入。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:543",
+      "src/blocks/hr/bank-export-workspace/batch-creator.tsx",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-005": {
+    "status": "部分验证",
+    "note": "格式测试覆盖账户、金额、日期、BIC及字符校验；各银行真实限额、用途和本行渠道规范未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-formats.test.ts:251",
+      "tests/hr-bank-formats.test.ts:317"
+    ]
+  },
+  "BNK-006": {
+    "status": "部分验证",
+    "note": "无银行格式配置时可从独立入口导出标记为内部核对的只读工资清单，不生成银行文件或改变工资、付款状态；隔离 SQLite/D1 覆盖权限、租户、未批准工资筛除和不写入，生成器检查文本转义、行数上限和八语言文案。现改为原生 XLSX，独立 openpyxl 打开合成文件并验证文本和金额；浏览器和 Excel 实际打开、适配器异常对其他流程的完整影响及大数据量性能仍待验证，报告只是读取时快照。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-formats.test.ts:182",
+      "src/blocks/hr/bank-export-workspace.tsx",
+      "src/blocks/hr/bank-export-workspace/internal-review.tsx",
+      "src/blocks/hr/bank-export-workspace/internal-review-xml.ts",
+      "tests/hr-bank-internal-review.test.ts",
+      "tests/hr-bank-export.test.ts:261",
+      "src/blocks/hr/bank-export-workspace/internal-review-xlsx.ts",
+      "tests/hr-bank-internal-review-xlsx.test.ts",
+      "work/internal-review-openpyxl.log",
+      "work/bank-xlsx-tests.log"
+    ]
+  },
+  "BNK-007": {
+    "status": "部分验证",
+    "note": "测试验证通用模板字段、编码/字节及UOB旧格式校验；不能证明所有银行现行规范已覆盖。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-formats.test.ts:404",
+      "tests/hr-bank-formats.test.ts:550"
+    ]
+  },
+  "BNK-008": {
+    "status": "部分验证",
+    "note": "合成模板验证整数分、十进制输出与边界拒绝；每家实际模板最大金额及规则待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-formats.test.ts:194",
+      "tests/hr-bank-formats.test.ts:282"
+    ]
+  },
+  "BNK-009": {
+    "status": "部分验证",
+    "note": "测试验证字符、CSV注入、Unicode与超长不能静默修复；客户银行允许字符、现场冻结文件对照未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-formats.test.ts:317",
+      "tests/hr-bank-formats.test.ts:453"
+    ]
+  },
+  "BNK-010": {
+    "status": "存在缺口",
+    "note": "配置可以校验日期/假日；预计到账及不同银行实时截止、全面日历未证明已建模。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-formats.test.ts:352",
+      "src/modules/hr/bank-export/formats/README.md"
+    ]
+  },
+  "BNK-011": {
+    "status": "部分验证",
+    "note": "隔离测试验证并发生成一个不可变工件及重下载冻结账户；实际银行上传及交接尚未验。 2026-11-04 HTTP 文件生成、复用及银行提交登记增加会话和角色版本事务守卫，包含并发生成后的恢复分支及同键回执；隔离 SQLite/D1 受控交错测试通过。提交登记不等于银行接收或付款；其他财务写入、真实银行与网络未因此验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:543",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-012": {
+    "status": "部分验证",
+    "note": "冻结导出及审计具有实现与服务测试；公司审核和保留策略、实际交接及该条所列每个字段仍需单独核对。 2026-11-04 补充银行列表及下载 HTTP 会话保护：下载审计事务中复核登录会话与权限版本，列表返回前复核；合成 SQLite/D1 受控交错验证会话或角色配置变化时不披露文件或人员，失败下载不记审计。此结果不覆盖银行写入接口、真实网络或银行验收。 2026-11-04 HTTP 文件生成、复用及银行提交登记增加会话和角色版本事务守卫，包含并发生成后的恢复分支及同键回执；隔离 SQLite/D1 受控交错测试通过。提交登记不等于银行接收或付款；其他财务写入、真实银行与网络未因此验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:543",
+      "src/modules/hr/bank-export/service.ts",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-013": {
+    "status": "存在缺口",
+    "note": "本轮测试明确导出/记录提交不等于付款；实际网银待授权、已授权、处理中、在线同步未具备完整证据。 内部在途恢复候选只在测试开关下存在；通用银行 HTTP 路由现明确拒绝该候选的三个动作，SQLite/D1 路由处理器测试通过。该候选尚缺可信会话撤销保护和生产接入，不代表银行真实提交或回执已实现。 2026-11-04 人工逐笔核销 HTTP 事务补充会话和角色版本守卫；SQLite/D1 合成受控测试验证撤权时无付款写入、预留不释放，重新登录同键重试仅记一次。它不读取或验证真实银行回执，银行实际付款仍须独立核实；其他写入不因此覆盖。 2026-11-10 测试门禁下在途银行恢复制单和取消现传递可信会话到原子写入，制单、取消和终审的并发回执恢复重验会话；SQLite/D1 合成测试覆盖写前撤销、同键重试和另一请求先成功后的撤权。HTTP 路由仍拒绝候选动作，未连接真实银行或开放生产。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:607",
+      "docs/requirements-acceptance-2026-10-29/payment-review-bank-inflight-candidate.md",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-014": {
+    "status": "存在缺口",
+    "note": "新增内部标准化 CSV 只读核对及按需查看冻结指令号、遮罩账号和金额，比较已提交批次与冻结指令、账号、币种和金额，不保存原文件或改变付款状态；SQLite/D1 及隔离 HTTP 测试覆盖权限、跨租户、重复和撤权竞态。须人工整理固定列，部分银行回单不提供所需指令号；真实银行原始格式解析、重复回执自动核销及浏览器实操仍未完成。 隔离合成数据网页已验证指令号的显示与隐藏、账号遮罩及只读查看后数据库仍为预留；尚未通过浏览器选择 CSV。 2026-11-04 人工逐笔核销 HTTP 事务补充会话和角色版本守卫；SQLite/D1 合成受控测试验证撤权时无付款写入、预留不释放，重新登录同键重试仅记一次。它不读取或验证真实银行回执，银行实际付款仍须独立核实；其他写入不因此覆盖。 2026-11-09：标准化结果预览和冻结指令查看返回前，增加同一事务中的成员权限、HTTP 会话、批次版本/总额及付款条目快照复核。隔离 SQLite/D1 合成 HTTP 故障注入覆盖会话撤销、成员停用、未更新版本的批次总额变化和条目姓名变化；两类读取均拒绝返回旧数据，不产生付款。本次是只读比较，不验证真实银行回执、生产迁移或大批量性能。",
+    "evidence": [
+      "src/modules/hr/bank-export/receipt-preview.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "docs/requirements-acceptance-2026-10-29/bank-comparison-preview.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-comparison-sqlite.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-comparison-d1.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-comparison-references-sqlite.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-comparison-references-d1.log.txt",
+      "tests/hr-bank-export.test.ts:663",
+      "src/modules/hr/bank-export/reconciliation.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-reference-web-20261102.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-reference-web-state-20261102.json",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-015": {
+    "status": "部分验证",
+    "note": "本轮测试验证单笔拒付释放、已支付不受影响以及退回冲正；银行已发生事件按租户时区校验，退回与账务更正不能早于原付款日期，SQLite/D1 覆盖时区及日期竞争。失败重试指令与实际银行处理中结果需进一步验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "docs/requirements-acceptance-2026-10-29/bank-event-tenant-clock.md",
+      "tests/hr-bank-export.test.ts:1361",
+      "tests/hr-bank-export.test.ts:1419"
+    ]
+  },
+  "BNK-016": {
+    "status": "部分验证",
+    "note": "服务区分取消未提交、银行取消证据、回账和冲正；不执行实际网银撤回/止付，真实银行状态未验。 2026-11-04 HTTP 银行取消、拒付、退回和核销更正增加会话及角色版本事务守卫；SQLite/D1 受控测试验证撤权时原账务状态不变，重新登录同键重试只执行一次。系统回滚不等于银行资金撤回，真实银行与其他写入仍待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:607",
+      "tests/hr-bank-export.test.ts:1419",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-017": {
+    "status": "部分验证",
+    "note": "公司作用域、权限检查、账号加密遮罩和撤权阻止下载有测试；银行文件全独立复核状态与任意分权待验。 2026-11-04 补充银行列表及下载 HTTP 会话保护：下载审计事务中复核登录会话与权限版本，列表返回前复核；合成 SQLite/D1 受控交错验证会话或角色配置变化时不披露文件或人员，失败下载不记审计。此结果不覆盖银行写入接口、真实网络或银行验收。 2026-11-04 HTTP 完整及部分建批增加提交事务内会话与角色版本检查；受控交错下撤销会话或更改角色不会创建批次、预留或回执，重新登录后可用同键重试。已提交回执的读取也需当前会话；仅合成数据，不覆盖银行提交及其他财务写入。 2026-11-04 HTTP 文件生成、复用及银行提交登记增加会话和角色版本事务守卫，包含并发生成后的恢复分支及同键回执；隔离 SQLite/D1 受控交错测试通过。提交登记不等于银行接收或付款；其他财务写入、真实银行与网络未因此验收。 2026-11-04 人工逐笔核销 HTTP 事务补充会话和角色版本守卫；SQLite/D1 合成受控测试验证撤权时无付款写入、预留不释放，重新登录同键重试仅记一次。它不读取或验证真实银行回执，银行实际付款仍须独立核实；其他写入不因此覆盖。 2026-11-04 HTTP 银行取消、拒付、退回和核销更正增加会话及角色版本事务守卫；SQLite/D1 受控测试验证撤权时原账务状态不变，重新登录同键重试只执行一次。系统回滚不等于银行资金撤回，真实银行与其他写入仍待验。 2026-11-05 HTTP 公司付款配置、员工收款账户新增修改和独立确认加入会话及角色版本事务守卫；合成 SQLite/D1 受控交错测试验证撤权时原资料及审计不变，重新登录同键重试仅执行一次。真实账户、银行和其他未列写入未因此验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:278",
+      "tests/hr-bank-export.test.ts:1118",
+      "docs/requirements-acceptance-2026-10-29/bank-download-session-20261104.md",
+      "tests/hr-bank-export.test.ts",
+      "src/routes/api/hr/bank-exports.ts"
+    ]
+  },
+  "BNK-018": {
+    "status": "部分验证",
+    "note": "隔离SQLite测试验证并发预留、手工付款互斥及幂等对账；不能推及生产D1或真实银行。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-export.test.ts:519",
+      "tests/hr-bank-export.test.ts:1155"
+    ]
+  },
+  "BNK-019": {
+    "status": "待外部验收",
+    "note": "本轮只做合成模板和服务测试，未使用任何真实银行非执行测试模式，未有银行校验回执。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md"
+    ]
+  },
+  "BNK-020": {
+    "status": "部分验证",
+    "note": "无银行格式配置时可从独立入口导出标记为内部核对的只读工资清单，不生成银行文件或改变工资、付款状态；隔离 SQLite/D1 覆盖权限、租户、未批准工资筛除和不写入，生成器检查文本转义、行数上限和八语言文案。现改为原生 XLSX，独立 openpyxl 打开合成文件并验证文本和金额；浏览器和 Excel 实际打开、适配器异常对其他流程的完整影响及大数据量性能仍待验证，报告只是读取时快照。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "tests/hr-bank-formats.test.ts:182",
+      "src/blocks/hr/bank-export-workspace.tsx",
+      "src/blocks/hr/bank-export-workspace/internal-review.tsx",
+      "src/blocks/hr/bank-export-workspace/internal-review-xml.ts",
+      "tests/hr-bank-internal-review.test.ts",
+      "tests/hr-bank-export.test.ts:261",
+      "src/blocks/hr/bank-export-workspace/internal-review-xlsx.ts",
+      "tests/hr-bank-internal-review-xlsx.test.ts",
+      "work/internal-review-openpyxl.log",
+      "work/bank-xlsx-tests.log"
+    ]
+  },
+  "BNK-021": {
+    "status": "待外部验收",
+    "note": "DBS/POSB：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-022": {
+    "status": "待外部验收",
+    "note": "OCBC：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-023": {
+    "status": "待外部验收",
+    "note": "UOB：UOB有旧版格式和校验和的离线测试，但要求确认当前渠道及填充。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-024": {
+    "status": "待外部验收",
+    "note": "Standard Chartered：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-025": {
+    "status": "待外部验收",
+    "note": "HSBC：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-026": {
+    "status": "待外部验收",
+    "note": "Maybank：Maybank有旧标准ASCII子集离线测试，但不覆盖增强版且要求客户确认。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-027": {
+    "status": "待外部验收",
+    "note": "CIMB：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-028": {
+    "status": "待外部验收",
+    "note": "Citibank：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-029": {
+    "status": "待外部验收",
+    "note": "Bank of China：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-030": {
+    "status": "待外部验收",
+    "note": "ICBC：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  },
+  "BNK-031": {
+    "status": "待外部验收",
+    "note": "HL Bank：尚无该客户当前渠道的完整规格、银行校验回执与接受证明。本轮没有真实银行上传、支付或官方验收；银行目录/合成CSV测试不能作为银行可用证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/bank-tests-20261029.tap",
+      "src/modules/hr/bank-export/formats/README.md",
+      "tests/hr-bank-formats.test.ts:182"
+    ]
+  }
+}

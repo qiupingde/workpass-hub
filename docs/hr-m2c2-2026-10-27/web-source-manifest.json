@@ -1,0 +1,158 @@
+{
+  "baseline": "b8eb762",
+  "phase": "candidate5 runtime frozen; final published labels and Chinese/English read-only history actually reread; source hashes verified unchanged",
+  "runtimeCount": 24,
+  "testCount": 1,
+  "files": [
+    {
+      "path": "src/blocks/hr/roster-workspace.tsx",
+      "sha256": "a66b9876f76ea347956144bffbf766465ae8d4e263aefbe53932d85ab32cd905",
+      "review": "认证读取、公司/用户 Query key、URL 公司保留、迟到导航身份检查；401/403 不沿用旧用户。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/company.tsx",
+      "sha256": "25bb809b25aa574ddfe43d0fb478cd020bf5232ba6d9435aadabd5e1883ebbc1",
+      "review": "configuration 能力门控；公司/角色变化卸载旧表单；撤权清未知请求；只读账号仅精确日/历史。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/use-roster.tsx",
+      "sha256": "f188c981c1612f092f577e300707973bd884d95ca33c191bc28d3de748d072fb",
+      "review": "typed API、当前身份上下文、原命令同 key 恢复、未知结果阻止新写、明确错误重新鉴权、响应形状验证、卸载后禁止 UI 回填。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/recovery.ts",
+      "sha256": "ea9dc95fc33a92019d379dbe0b0bd6a363b594ead2f63ab3b0427df75c51ee96",
+      "review": "同 origin/user/company、24h、512KiB；仅原输入命令，不保存候选姓名/服务器响应/附件/凭据；损坏不自动换 key。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/recovery-cleanup.tsx",
+      "sha256": "c448e0979aeaef1a96871bcd5295e8ce3cb6f4e3d8b38e2c8d781681af8bd8a8",
+      "review": "确认退出或401/403清旧 journal；网络故障保留未知写，避免重复执行。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/preview-runner.ts",
+      "sha256": "cdc065c24d1d95c6fb84ecc7744b3dea300c9ef48bd49f478121a53dede688ea",
+      "review": "POST推进后精确GET新version；捕获名单/hash/人数保持；中断、错误及无进度停止；不会自动发布。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/common.tsx",
+      "sha256": "7c7cd3400bdd147da7cd7327861e3d44d4547c5bc866585cb96c10c07e23b0b6",
+      "review": "fetch/error 时不展示旧缓存；安全文本标签；未知码兜底。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/validation.ts",
+      "sha256": "ca531fbb91a64faffff51ae75b48c2e403eacef362bd3dfe2707a033894648f2",
+      "review": "日期 ISO 往返、2000–2199，拒绝2月31日等滚动日期。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/pickers.tsx",
+      "sha256": "022ac4a7e61872df354a238f18041c54a6e922f28c428ba17331f606281a8e6d",
+      "review": "真正分页和跨页选择；全匹配显式固定；withdraw 从 sourcePlanId 原计划候选取数；发布班次精确版本。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/teams.tsx",
+      "sha256": "eb696b4ccbc7fb4d6778b20ce3642edb1aa0be154b24d993e0d13e92a5206130",
+      "review": "团队/人员有效期及状态明确；人员/团队不可借编辑改身份；停用不暗中撤排班，展示未来影响。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/target-editor.tsx",
+      "sha256": "329a8696e068fdca351217ad8599e0c6e6fb079ae1ea731f2903b9d6c0040681",
+      "review": "复用分钟/休息编辑器；跨夜与break范围校验；显式未安排只可最高层；无第二套计算器。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/create.tsx",
+      "sha256": "12df3bed7ec0b9093a6bb7cec8608488ad86ddbae4ddf868ebc3ffca5f35494a",
+      "review": "固定名单请求；日期/星期/锁定排除；两种复制及缺失来源行为；withdraw 使用原 planId，不假设当前成员。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/plans.tsx",
+      "sha256": "ac84de8626945a2bfe369d994cca0ffad679080d96110099d445ea9027db5355",
+      "review": "真分页、自动分段预览、停止恢复、原子发布说明；确认绑定version+manifest；撤下独立草稿而非直接取消已发布源。 已发布/取消状态优先，确认仍绑定version+manifest。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/items.tsx",
+      "sha256": "0ed796a96aad9903e1cc63ef66abf0fe7d2c4939c2452aee4507ba63006b6c00",
+      "review": "unavailable 不呈现旧字段；逐项覆盖/排除/替代源必须明确；withdraw 只发送排除/理由；精确工时详情复用原鉴权。 发布/取消前后来源标保存快照，不以其替代当前精确day。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/source-summary.tsx",
+      "sha256": "fd2c71f9b7caf9ffd8c32106ff01c71506f3d2d94f8dd13b40654dd2c9bf4d81",
+      "review": "React 文本渲染；来源优先层与发布修订明确；不把模板复制说成日例外。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/day.tsx",
+      "sha256": "fdeab2cdde3696c0891f33ec9f299e04c7097ef619f34417b0c3f9f6d17b8b51",
+      "review": "精确人/日；锁/解锁按当前capability；未安排日可锁；历史独立查询不被当前来源403挡住；来源详情重新鉴权。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/roster/history.tsx",
+      "sha256": "987e9ade85dabbca1f52f8938d92e289a50c49fa50e556128367f8c237b43897",
+      "review": "独立分页历史；精确旧snapshot/calculation ID，不扫描前20；全部只读，不采用历史canSave授新写权限。 仅保存记录自身已有scheduleSource可展示，缺字段不回填；快照传readOnly。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/scheduling-workspace.tsx",
+      "sha256": "7b2a5d97398348283c635d0541e431f2d6bafaa3a50a5a304cb000d4c4615ae9",
+      "review": "新增内部排班入口保留companyId；无外部URL。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "0b22855b451f3dd92b404790dfa49e99671d04062a3ca1daef2604e5785ab48c",
+      "review": "管理入口受schedule.manage门控，接口独立判权。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/routes/hr-roster.tsx",
+      "sha256": "23a713ccaacb49bfc45554bf3eb5a6266011ba4cd73bc3fc3fc6f9e6e5f12c01",
+      "review": "展示路由无写操作；运行时API负责身份与公司权限。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "65c5bac88df8250ff9710699e0f723c6a05ea42133cef6405d8de17dc63f5354",
+      "review": "只挂同域原请求恢复的退出清理组件。",
+      "status": "reviewed"
+    },
+    {
+      "path": "messages/en.json",
+      "sha256": "7d143ec073bf7848dde542797da4bc1ece5fb2fee0f35aa457a7970f9740b70c",
+      "review": "244条C2中英文配对；无敏感fixture/密钥；未知原因安全兜底。",
+      "status": "reviewed"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "5f9f40ac25f843c00d8d2b5f19ee84d29598cba73d7f9f858d7bbd16ebda1789",
+      "review": "同上；公开界面不用JSON输入框代替产品编辑器。",
+      "status": "reviewed"
+    },
+    {
+      "path": "tests/hr-roster-web.test.mjs",
+      "sha256": "8ebb1945022a4afbaf07c2e1024997b297bc4ac061ad5689327445a09c55cc71",
+      "review": "10独立helper case，日期/预览/未知写/身份恢复；不冒充浏览器或真实HTTP验收。",
+      "status": "reviewed"
+    },
+    {
+      "path": "src/blocks/hr/scheduling-workspace/preview-result.tsx",
+      "sha256": "5dc3e8940627281139a8e3b839250e20721087d61f65a20618eb2115c4b2e6e9",
+      "review": "新增可选readOnly只改状态语义，默认false；仅C2历史传入，无保存/锁/审批按钮或权限改变。",
+      "status": "reviewed"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+"""Read-only exact-target QA proof. Never exports raw request keys or credentials."""
+from pathlib import Path
+import sqlite3, hashlib, json, datetime
+
+root=Path(__file__).resolve().parents[2]
+work=root/'work/m2c3c'
+company='0d4d7be1-b708-49e8-84c7-a976f61574b1'
+run='7742ad8d-ee8b-434d-bb2d-ebb701003195'
+sha=lambda value: hashlib.sha256(value.encode() if isinstance(value,str) else value).hexdigest()
+log=[json.loads(line) for line in (work/'web-recovery-proxy.ndjson').read_text().splitlines() if line]
+drops=[r for r in log if r['event']=='response_truncated_after_upstream_commit']
+db=sqlite3.connect((root/'data/local.db').resolve().as_uri()+'?mode=ro',uri=True)
+db.row_factory=sqlite3.Row
+db.execute('PRAGMA query_only=ON')
+receipts=db.execute("select request_key,action,result_json,created_at from hr_operation_receipt where company_id=? and action in ('planning.run.generate','planning.run.publish') and json_extract(result_json,'$.id')=?",(company,run)).fetchall()
+proof=[]
+for dropped in drops:
+    matches=[r for r in receipts if sha(r['request_key'])==dropped['requestKeyHash']]
+    assert len(matches)==1, 'Each intercepted command must have exactly one committed receipt'
+    row=matches[0]
+    result=json.loads(row['result_json'])
+    result_hash=sha(json.dumps(result,ensure_ascii=False,separators=(',',':')))
+    assert result_hash==dropped['resultHash'], 'Persisted result must equal intercepted result'
+    audits=db.execute("select id from hr_audit_log where company_id=? and entity_type='roster_planning' and entity_id=? and action=? and json_extract(after_json,'$.version')=?",(company,run,row['action'],result['version'])).fetchall()
+    assert len(audits)==1, 'One audit at the exact committed command version'
+    proof.append({'action':row['action'],'requestKeyHash':dropped['requestKeyHash'],'resultHash':result_hash,'receiptCount':len(matches),'auditCountAtResultVersion':len(audits),'resultVersion':result['version'],'createdAt':row['created_at']})
+saved=db.execute('select status,version,plan_id,published_at from hr_planning_run where company_id=? and id=?',(company,run)).fetchone()
+assert saved is not None
+plans=db.execute('select id,status from hr_schedule_plan where company_id=? and origin_planning_run_id=?',(company,run)).fetchall()
+if saved['status']=='published':
+    published_plans=[p for p in plans if p['status']=='published']
+    assert len(published_plans)==1 and published_plans[0]['id']==saved['plan_id']
+    assert all(p['status']=='cancelled' for p in plans if p['id']!=saved['plan_id']), 'Prior explicit generations must remain cancelled'
+    items=db.execute('select count(*) from hr_schedule_plan_item where company_id=? and plan_id=?',(company,saved['plan_id'])).fetchone()[0]
+    assignments=db.execute('select count(*) from hr_schedule_assignment a join hr_schedule_plan_item i on a.origin_plan_item_id=i.id where a.company_id=? and i.plan_id=?',(company,saved['plan_id'])).fetchone()[0]
+else: items=assignments=None
+membership_proof=[]
+journal_path=work/'web-member-control-private.json'
+if journal_path.exists():
+    journal=json.loads(journal_path.read_text())
+    assert journal['companyId']==company
+    for operation in journal['operations']:
+        audits=db.execute("select id from hr_audit_log where company_id=? and entity_type='member' and entity_id=? and action='member.save' and reason=?",(company,journal['original']['id'],operation['request']['data']['reason'])).fetchall()
+        assert operation['status']=='verified' and len(audits)==1
+        membership_proof.append({'mode':operation['mode'],'operationHash':sha(operation['id']),'auditCount':len(audits),'beforeVersion':operation['beforeVersion'],'afterVersion':operation['afterVersion']})
+    member=db.execute('select role,person_id,active,version from hr_membership where company_id=? and user_id=?',(company,journal['targetUserId'])).fetchone()
+    assert member['active']==1 and member['role']==journal['original']['role'] and member['person_id']==journal['original']['personId'], 'Exact HR must be fully restored'
+    member_restored={'active':True,'roleAndPersonRestored':True,'version':member['version']}
+else: member_restored=None
+db.close()
+result={'verifiedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'Exact synthetic Web company/run; SQLite URI mode=ro and query_only','companyHash':sha(company),'runHash':sha(run),'interceptedCommands':proof,'run':{'status':saved['status'],'version':saved['version'],'publishedAt':saved['published_at'],'originPlanCount':len(plans),'publishedPlanCount':sum(p['status']=='published' for p in plans),'cancelledPriorGenerationPlanCount':sum(p['status']=='cancelled' for p in plans),'itemCount':items,'materializedAssignmentCount':assignments},'proxyLogSha256':sha((work/'web-recovery-proxy.ndjson').read_bytes())}
+result.update(membershipOperations=membership_proof,membershipRestored=member_restored)
+(work/'web-recovery-db-proof.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps(result,ensure_ascii=False))

@@ -1,0 +1,40 @@
+✖ onboarding get does not disclose drafts after permission is revoked while reading (75.9618ms)
+✖ onboarding list does not disclose drafts after permission is revoked while reading (63.2135ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12002.1056
+
+✖ failing tests:
+
+test at tests\hr-onboarding.test.ts:1:43705
+✖ onboarding get does not disclose drafts after permission is revoked while reading (75.9618ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-onboarding.test.ts:1786:7)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|permission/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\hr-onboarding.test.ts:1:43705
+✖ onboarding list does not disclose drafts after permission is revoked while reading (63.2135ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-onboarding.test.ts:1786:7)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed|permission/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

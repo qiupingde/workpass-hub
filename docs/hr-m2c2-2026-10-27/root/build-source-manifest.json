@@ -1,0 +1,220 @@
+{
+  "baselineCommit": "b8eb762c53007a620378d059cb9df604f6b6ec9a",
+  "build": "candidate5",
+  "deployment": "local production build, loopback 127.0.0.1:3108; not a production deployment",
+  "sources": [
+    {
+      "path": "messages/en.json",
+      "sha256": "7d143ec073bf7848dde542797da4bc1ece5fb2fee0f35aa457a7970f9740b70c"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "5f9f40ac25f843c00d8d2b5f19ee84d29598cba73d7f9f858d7bbd16ebda1789"
+    },
+    {
+      "path": "migrations/d1/0007_roster.sql",
+      "sha256": "8dd36d7197b71af4c4179628c91d5ac719a0efb264cf6a0bce773a8d1a7a8620"
+    },
+    {
+      "path": "src/blocks/hr/roster-workspace.tsx",
+      "sha256": "a66b9876f76ea347956144bffbf766465ae8d4e263aefbe53932d85ab32cd905"
+    },
+    {
+      "path": "src/blocks/hr/roster/common.tsx",
+      "sha256": "7c7cd3400bdd147da7cd7327861e3d44d4547c5bc866585cb96c10c07e23b0b6"
+    },
+    {
+      "path": "src/blocks/hr/roster/company.tsx",
+      "sha256": "25bb809b25aa574ddfe43d0fb478cd020bf5232ba6d9435aadabd5e1883ebbc1"
+    },
+    {
+      "path": "src/blocks/hr/roster/create.tsx",
+      "sha256": "12df3bed7ec0b9093a6bb7cec8608488ad86ddbae4ddf868ebc3ffca5f35494a"
+    },
+    {
+      "path": "src/blocks/hr/roster/day.tsx",
+      "sha256": "fdeab2cdde3696c0891f33ec9f299e04c7097ef619f34417b0c3f9f6d17b8b51"
+    },
+    {
+      "path": "src/blocks/hr/roster/history.tsx",
+      "sha256": "987e9ade85dabbca1f52f8938d92e289a50c49fa50e556128367f8c237b43897"
+    },
+    {
+      "path": "src/blocks/hr/roster/items.tsx",
+      "sha256": "0ed796a96aad9903e1cc63ef66abf0fe7d2c4939c2452aee4507ba63006b6c00"
+    },
+    {
+      "path": "src/blocks/hr/roster/pickers.tsx",
+      "sha256": "022ac4a7e61872df354a238f18041c54a6e922f28c428ba17331f606281a8e6d"
+    },
+    {
+      "path": "src/blocks/hr/roster/plans.tsx",
+      "sha256": "ac84de8626945a2bfe369d994cca0ffad679080d96110099d445ea9027db5355"
+    },
+    {
+      "path": "src/blocks/hr/roster/preview-runner.ts",
+      "sha256": "cdc065c24d1d95c6fb84ecc7744b3dea300c9ef48bd49f478121a53dede688ea"
+    },
+    {
+      "path": "src/blocks/hr/roster/recovery-cleanup.tsx",
+      "sha256": "c448e0979aeaef1a96871bcd5295e8ce3cb6f4e3d8b38e2c8d781681af8bd8a8"
+    },
+    {
+      "path": "src/blocks/hr/roster/recovery.ts",
+      "sha256": "ea9dc95fc33a92019d379dbe0b0bd6a363b594ead2f63ab3b0427df75c51ee96"
+    },
+    {
+      "path": "src/blocks/hr/roster/source-summary.tsx",
+      "sha256": "fd2c71f9b7caf9ffd8c32106ff01c71506f3d2d94f8dd13b40654dd2c9bf4d81"
+    },
+    {
+      "path": "src/blocks/hr/roster/target-editor.tsx",
+      "sha256": "329a8696e068fdca351217ad8599e0c6e6fb079ae1ea731f2903b9d6c0040681"
+    },
+    {
+      "path": "src/blocks/hr/roster/teams.tsx",
+      "sha256": "eb696b4ccbc7fb4d6778b20ce3642edb1aa0be154b24d993e0d13e92a5206130"
+    },
+    {
+      "path": "src/blocks/hr/roster/use-roster.tsx",
+      "sha256": "f188c981c1612f092f577e300707973bd884d95ca33c191bc28d3de748d072fb"
+    },
+    {
+      "path": "src/blocks/hr/roster/validation.ts",
+      "sha256": "ca531fbb91a64faffff51ae75b48c2e403eacef362bd3dfe2707a033894648f2"
+    },
+    {
+      "path": "src/blocks/hr/scheduling-workspace.tsx",
+      "sha256": "7b2a5d97398348283c635d0541e431f2d6bafaa3a50a5a304cb000d4c4615ae9"
+    },
+    {
+      "path": "src/blocks/hr/scheduling-workspace/preview-result.tsx",
+      "sha256": "5dc3e8940627281139a8e3b839250e20721087d61f65a20618eb2115c4b2e6e9"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "0b22855b451f3dd92b404790dfa49e99671d04062a3ca1daef2604e5785ab48c"
+    },
+    {
+      "path": "src/config/db/hr-roster-schema.ts",
+      "sha256": "c4a8ae12a7dae3c8b885b13393b15fb40cecce484ac085a2030fcb4c93a18428"
+    },
+    {
+      "path": "src/config/db/hr-scheduling-schema.ts",
+      "sha256": "94d9bebbb12e77a6c6436fec1528ddfc456c8b4efd5e25e0f7f8e6c2f6f468de"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "c3b860cada3ecce60b140260fa1f17af720b6b07817d51c3e8a512bfbd3e2ea4"
+    },
+    {
+      "path": "src/config/hr/attendance.ts",
+      "sha256": "bbc26bcd162ebae9786e7e5e318f9bb55cc24b4a34fe141892a12c45d02e035e"
+    },
+    {
+      "path": "src/config/hr/roster.ts",
+      "sha256": "b30b8ddc84aab938ff0709e9a463248ebf5e30952fe97b674dbaae63068138b3"
+    },
+    {
+      "path": "src/config/hr/scheduling.ts",
+      "sha256": "03a84018c73b7d1fd47249d1abe2bc09f39eb7d2371795e261e2ea8ec536ba8e"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculation-history.ts",
+      "sha256": "42602d10c91375d3f136aba3e402d28efcdf1824d96a42ce472c416aaabbc4a5"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculations.ts",
+      "sha256": "fe2bc2ab85493bacf1d2b8dfed7fe684e4758ddf8ee2a38a13b24f1bd2e7a515"
+    },
+    {
+      "path": "src/modules/hr/attendance/reads.ts",
+      "sha256": "be8b2c9f6f7a88d53a9ee86bdfc7762762480d476c0bd6dcb22f8550cfacd16d"
+    },
+    {
+      "path": "src/modules/hr/roster/capture.ts",
+      "sha256": "944b7258b45c8970919a41f470ca42f226b09fc5801bb37bc02008ba1f5136ca"
+    },
+    {
+      "path": "src/modules/hr/roster/commands.ts",
+      "sha256": "a1ef9c788d1ec90e50d163474be89f511e92da80d97be31e8fb4c3fd8c6350da"
+    },
+    {
+      "path": "src/modules/hr/roster/data.ts",
+      "sha256": "e38499bea255f7f91daa5981fd23610f041b6d2bf3414dfd263bb6541d957cc7"
+    },
+    {
+      "path": "src/modules/hr/roster/eligibility.ts",
+      "sha256": "2660cadf59d098fd207c4150ab1165198832acc990b673ae7de84851bd5ef940"
+    },
+    {
+      "path": "src/modules/hr/roster/index.ts",
+      "sha256": "a7c4536fe72a7cf9541ea4955363c4f0398eeecef5886bb2e4f5e560816c4479"
+    },
+    {
+      "path": "src/modules/hr/roster/legacy.ts",
+      "sha256": "f8fd14ce95ad5e4dde55ab579e1346cb58ce7cdf78f40788f33db1ee45fd63d7"
+    },
+    {
+      "path": "src/modules/hr/roster/preview.ts",
+      "sha256": "3d374def79a1df40ce882f69de231862993fd36269f1cfd0d96f1718aa34fbc2"
+    },
+    {
+      "path": "src/modules/hr/roster/protection.ts",
+      "sha256": "8d49e6e16e748fa4041dc88d463eff4d0e444bec36de5c5bea92cf1a96fb8069"
+    },
+    {
+      "path": "src/modules/hr/roster/reads.ts",
+      "sha256": "36900914d52ce17847dd175719546ecbfbef35a824a257a023b93abc7816b8e4"
+    },
+    {
+      "path": "src/modules/hr/roster/resolution.ts",
+      "sha256": "8dec206a48ace9412745832abe33f05f7e7bb6cb9737563f28a26b0f829b5467"
+    },
+    {
+      "path": "src/modules/hr/roster/shared.ts",
+      "sha256": "1dd16311ab6085a682b7963632c6df293ae446b8ed6bb00fe8b384abc58ce424"
+    },
+    {
+      "path": "src/modules/hr/roster/teams.ts",
+      "sha256": "fe15181728cf8356b5f84e77267fac42659d546be4b19e75cdb7a6f38e497bb1"
+    },
+    {
+      "path": "src/modules/hr/scheduling/commands.ts",
+      "sha256": "c862aa92341fa17fec0df6aa05a100856c25648bb7700e4c71e152e613922f54"
+    },
+    {
+      "path": "src/modules/hr/scheduling/preview.ts",
+      "sha256": "faa19790c17b154faf7bae8c4906f0699eb69e23d48e32c0b0551dc27c364fc4"
+    },
+    {
+      "path": "src/modules/hr/scheduling/reads.ts",
+      "sha256": "404634287ba380a85e0b65138a48cbfa4412f6d56717b27b098ad158d93f98cd"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "65c5bac88df8250ff9710699e0f723c6a05ea42133cef6405d8de17dc63f5354"
+    },
+    {
+      "path": "src/routes/api/hr/roster.ts",
+      "sha256": "a6a21bbfec5dac174ed6cac50b51b3e1331ed2b8b3b3d333f0d7175ae3f4fa5a"
+    },
+    {
+      "path": "src/routes/hr-roster.tsx",
+      "sha256": "23a713ccaacb49bfc45554bf3eb5a6266011ba4cd73bc3fc3fc6f9e6e5f12c01"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "5ef05561a189f923e3b2e9fe70357be39c4b84ad1ef48a61c4bdbaee375ba546"
+    },
+    {
+      "path": "src/server/hr/roster-errors.ts",
+      "sha256": "ab7ecc6f4a4cec531d9704ea7ef8a35875b2b088d97d5c23eeb768695da9adc0"
+    }
+  ],
+  "artifact": {
+    "fileCount": 409,
+    "bytes": 85172244,
+    "sortedFileManifestSha256": "d7db7d73351bf12bed402287260c283496a432c9104f4c6149554593f5debb40"
+  }
+}

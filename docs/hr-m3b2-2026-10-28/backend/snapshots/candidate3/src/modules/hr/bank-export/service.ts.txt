@@ -1,0 +1,1299 @@
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { z } from 'zod';
+
+import { db } from '@/core/db';
+import { atomic } from '@/core/db/atomic';
+import {
+  hrBankBeneficiary,
+  hrBankExportArtifact,
+  hrBankProfile,
+  hrPayrollPaymentBatch,
+  hrPayrollPaymentItem,
+  type HrBankBeneficiary,
+  type HrBankProfile,
+  type HrPayrollPaymentBatch,
+  type HrPayrollPaymentItem,
+} from '@/config/db/hr-bank-export-schema';
+import { hrAuditLog, hrPerson } from '@/config/db/hr-core-schema';
+import {
+  hrPayment,
+  hrPayroll,
+  type HrPayroll,
+} from '@/config/db/hr-operations-schema';
+import {
+  hrPayrollLineage,
+  hrPayrollObligation,
+} from '@/config/db/hr-payroll-adjustment-schema';
+import {
+  BANK_EXPORT_BANK_IDS,
+  BANK_EXPORT_BANKS,
+  type BankExportSnapshot,
+  type RenderBankExportInput,
+} from '@/config/hr/bank-export';
+import type { HrContext } from '@/config/hr/types';
+import { getUuid } from '@/lib/hash';
+
+import {
+  auditLogValues,
+  HrError,
+  requirePerson,
+  singaporeToday,
+} from '../core';
+import {
+  currentObligation,
+  prepareCashTransition,
+} from '../payroll-adjustments/financial';
+import {
+  parseBankExportFormatProfile,
+  parseMaybankApsProfile,
+  parseUobV304Profile,
+  renderBankExport,
+} from './formats';
+import {
+  authorize,
+  claim,
+  maskAccount,
+  membershipGuard,
+  metadata,
+  open,
+  persist,
+  receipt,
+  scopedRow,
+  seal,
+  sha256,
+  stable,
+} from './persistence';
+import { reopenReconciliation } from './reconciliation';
+
+const id = z.string().trim().min(1).max(100);
+const key = z.string().min(8).max(120);
+const version = z.number().int().positive();
+const text = z.string().trim().max(200);
+const requiredText = text.min(1);
+const account = z
+  .string()
+  .regex(
+    /^\d{1,34}$/,
+    'Enter a numeric account number without separators; leading zeros are preserved.'
+  );
+const bic = z
+  .string()
+  .regex(
+    /^[A-Z]{4}SG[A-Z0-9]{2}([A-Z0-9]{3})?$/,
+    'Enter an 8 or 11 character Singapore SWIFT BIC.'
+  );
+const permissions: Record<string, string> = {
+  'profile.save': 'bankExport.profile.write',
+  'beneficiary.save': 'bankExport.beneficiary.write',
+  'batch.create': 'bankExport.create',
+  'batch.export': 'bankExport.export',
+  'batch.recordSubmission': 'bankExport.submit',
+  'batch.cancel': 'bankExport.cancel',
+  'batch.reconcileItem': 'bankExport.reconcile',
+  'batch.reopenReconciliation': 'bankExport.reconcile',
+};
+
+type ProfileDetails = Omit<
+  RenderBankExportInput,
+  'snapshot' | 'bankId' | 'asOfDate'
+> & {
+  debitAccount: string;
+  debitAccountName: string;
+  debitBankBic: string;
+  organisationId: string;
+  confirmationReference: string;
+};
+type BeneficiaryDetails = { bankAccount: string; accountName: string };
+type Frozen = Omit<RenderBankExportInput, 'asOfDate'> & {
+  preview?: { warnings: string[]; formatId: string; formatVersion: string };
+};
+const safeProfile = async (p: HrBankProfile) => {
+  const d = await open<ProfileDetails>(p.detailsEncrypted);
+  const { debitAccount: _account, ...details } = d;
+  return {
+    id: p.id,
+    profileKey: p.profileKey,
+    revision: p.revision,
+    bankId: p.bankId,
+    label: p.label,
+    debitAccountMasked: p.debitAccountMasked,
+    enabled: p.enabled,
+    companyConfirmed: p.companyConfirmed,
+    version: p.version,
+    ...details,
+  };
+};
+
+export async function bankExportCommand(
+  ctx: HrContext,
+  action: string,
+  raw: Record<string, unknown>
+) {
+  const permission = permissions[action];
+  if (!permission) throw new HrError('Unsupported bank export command');
+  await authorize(ctx, permission);
+  const idempotencyKey = key.parse(raw.idempotencyKey);
+  const fingerprint = await sha256(stable(raw));
+  const prior = await receipt(ctx, action, idempotencyKey, fingerprint);
+  if (prior) return prior;
+
+  if (action === 'profile.save') {
+    const data = z
+      .object({
+        id: id.optional(),
+        version: version.optional(),
+        bankId: z.enum(BANK_EXPORT_BANK_IDS),
+        label: requiredText,
+        debitAccount: account.optional(),
+        debitAccountName: requiredText.max(140),
+        debitBankBic: bic,
+        organisationId: text.max(140).default(''),
+        formatProfile: z.unknown().optional(),
+        legacyUobAcknowledged: z.boolean().default(false),
+        uobV304: z.unknown().optional(),
+        maybankAps: z.unknown().optional(),
+        enabled: z.boolean(),
+        companyConfirmed: z.boolean(),
+        confirmationReference: requiredText,
+        idempotencyKey: key,
+      })
+      .strict()
+      .parse(raw);
+    const old = data.id
+      ? await scopedRow<HrBankProfile>(ctx, hrBankProfile, data.id)
+      : undefined;
+    if (old && (data.version !== old.version || !old.isCurrent))
+      throw new HrError(
+        'Profile revision changed. Refresh and try again.',
+        409
+      );
+    const oldDetails = old
+      ? await open<ProfileDetails>(old.detailsEncrypted)
+      : undefined;
+    const debitAccount = data.debitAccount ?? oldDetails?.debitAccount;
+    if (!debitAccount) throw new HrError('Debit account is required');
+    const formatProfile =
+      data.formatProfile == null
+        ? undefined
+        : parseBankExportFormatProfile(data.formatProfile, data.bankId);
+    if (
+      (data.uobV304 != null && data.bankId !== 'UOB') ||
+      (data.maybankAps != null && data.bankId !== 'MAYBANK')
+    )
+      throw new HrError('The selected format does not match this bank');
+    if (
+      [formatProfile, data.uobV304, data.maybankAps].filter((v) => v != null)
+        .length > 1
+    )
+      throw new HrError('Choose exactly one format profile');
+    const uobV304 =
+      data.uobV304 == null ? undefined : parseUobV304Profile(data.uobV304);
+    const maybankAps =
+      data.maybankAps == null
+        ? undefined
+        : parseMaybankApsProfile(data.maybankAps);
+    if (data.enabled && uobV304 && !data.legacyUobAcknowledged)
+      throw new HrError(
+        'UOB legacy format requires explicit legacy acknowledgement'
+      );
+    if (
+      data.enabled &&
+      (!data.companyConfirmed ||
+        (!formatProfile && !data.uobV304 && !data.maybankAps))
+    )
+      throw new HrError(
+        'An enabled profile needs a company-confirmed specification. Company confirmation is not bank certification.'
+      );
+    const details = {
+      debitAccount,
+      debitAccountName: data.debitAccountName,
+      debitBankBic: data.debitBankBic,
+      organisationId: data.organisationId,
+      formatProfile,
+      legacyUobAcknowledged: data.legacyUobAcknowledged,
+      uobV304,
+      maybankAps,
+      confirmationReference: data.confirmationReference,
+    };
+    const newId = getUuid();
+    const value = {
+      id: newId,
+      companyId: ctx.companyId,
+      profileKey: old?.profileKey ?? newId,
+      revision: (old?.revision ?? 0) + 1,
+      bankId: data.bankId,
+      label: data.label,
+      debitAccountMasked: maskAccount(debitAccount),
+      detailsEncrypted: await seal(details),
+      enabled: data.enabled,
+      companyConfirmed: data.companyConfirmed,
+      ...metadata(ctx),
+    };
+    return persist(
+      ctx,
+      action,
+      idempotencyKey,
+      fingerprint,
+      { id: newId },
+      (q) => [
+        old &&
+          claim(
+            ctx,
+            hrBankProfile,
+            old.id,
+            data.version!,
+            eq(hrBankProfile.isCurrent, true)
+          ),
+        old &&
+          q
+            .update(hrBankProfile)
+            .set({
+              isCurrent: false,
+              version: sql`${hrBankProfile.version}+1`,
+              updatedAt: Date.now(),
+            })
+            .where(eq(hrBankProfile.id, old.id)),
+        q.insert(hrBankProfile).values(value),
+      ],
+      {
+        before: old ? { id: old.id, revision: old.revision } : undefined,
+        after: {
+          id: newId,
+          bankId: data.bankId,
+          revision: value.revision,
+          companyConfirmed: data.companyConfirmed,
+          accountMasked: value.debitAccountMasked,
+        },
+        reason: data.confirmationReference,
+      }
+    );
+  }
+
+  if (action === 'beneficiary.save') {
+    const data = z
+      .object({
+        id: id.optional(),
+        version: version.optional(),
+        personId: id,
+        bankBic: bic,
+        bankAccount: account.optional(),
+        accountName: requiredText.max(140),
+        idempotencyKey: key,
+      })
+      .strict()
+      .parse(raw);
+    await requirePerson(ctx, data.personId);
+    const [existing] = await db()
+      .select()
+      .from(hrBankBeneficiary)
+      .where(
+        and(
+          eq(hrBankBeneficiary.companyId, ctx.companyId),
+          eq(hrBankBeneficiary.personId, data.personId)
+        )
+      );
+    const old = existing as HrBankBeneficiary | undefined;
+    if (old && (data.id !== old.id || data.version !== old.version))
+      throw new HrError('Beneficiary changed. Refresh and try again.', 409);
+    if (!old && data.id)
+      throw new HrError('Beneficiary not found in this company', 404);
+    const oldDetails = old
+      ? await open<BeneficiaryDetails>(old.detailsEncrypted)
+      : undefined;
+    const bankAccount = data.bankAccount ?? oldDetails?.bankAccount;
+    if (!bankAccount) throw new HrError('Beneficiary account is required');
+    const beneficiaryId = old?.id ?? getUuid();
+    const detailsEncrypted = await seal({
+      bankAccount,
+      accountName: data.accountName,
+    });
+    return persist(
+      ctx,
+      action,
+      idempotencyKey,
+      fingerprint,
+      { id: beneficiaryId },
+      (q) =>
+        old
+          ? [
+              claim(ctx, hrBankBeneficiary, old.id, data.version!),
+              q
+                .update(hrBankBeneficiary)
+                .set({
+                  bankBic: data.bankBic,
+                  accountMasked: maskAccount(bankAccount),
+                  detailsEncrypted,
+                  version: sql`${hrBankBeneficiary.version}+1`,
+                  updatedAt: Date.now(),
+                })
+                .where(eq(hrBankBeneficiary.id, old.id)),
+            ]
+          : [
+              q.insert(hrBankBeneficiary).values({
+                id: beneficiaryId,
+                companyId: ctx.companyId,
+                personId: data.personId,
+                bankBic: data.bankBic,
+                accountMasked: maskAccount(bankAccount),
+                detailsEncrypted,
+                ...metadata(ctx),
+              }),
+            ],
+      {
+        personId: data.personId,
+        before: old
+          ? { accountMasked: old.accountMasked, bankBic: old.bankBic }
+          : undefined,
+        after: {
+          accountMasked: maskAccount(bankAccount),
+          bankBic: data.bankBic,
+        },
+      }
+    );
+  }
+
+  if (action === 'batch.create') {
+    const data = z
+      .object({
+        profileId: id,
+        payrollIds: z.array(id).min(1).max(50),
+        paymentDate: z.iso.date(),
+        reference: requiredText.max(140),
+        idempotencyKey: key,
+      })
+      .strict()
+      .parse(raw);
+    if (new Set(data.payrollIds).size !== data.payrollIds.length)
+      throw new HrError('Payroll IDs must be unique');
+    if (data.paymentDate < singaporeToday())
+      throw new HrError('Payment date cannot be in the past');
+    const profile = await scopedRow<HrBankProfile>(
+      ctx,
+      hrBankProfile,
+      data.profileId
+    );
+    if (!profile.enabled || !profile.companyConfirmed || !profile.isCurrent)
+      throw new HrError(
+        'Select a current enabled company-confirmed bank profile'
+      );
+    const pd = await open<ProfileDetails>(profile.detailsEncrypted);
+    const payrolls: HrPayroll[] = await db()
+      .select()
+      .from(hrPayroll)
+      .where(
+        and(
+          eq(hrPayroll.companyId, ctx.companyId),
+          inArray(hrPayroll.id, data.payrollIds)
+        )
+      );
+    if (payrolls.length !== data.payrollIds.length)
+      throw new HrError('Payroll not found in this company', 404);
+    const batchId = getUuid();
+    const items: Array<{
+      payroll: HrPayroll;
+      beneficiary: HrBankBeneficiary;
+      person: typeof hrPerson.$inferSelect;
+      details: BeneficiaryDetails;
+      id: string;
+      amountCents: number;
+    }> = [];
+    for (const payrollId of data.payrollIds) {
+      const payroll = payrolls.find((p) => p.id === payrollId)!;
+      if (payroll.status !== 'approved' || payroll.currency !== 'SGD')
+        throw new HrError(
+          'Only approved SGD payroll can enter a payment batch'
+        );
+      const obligation = await currentObligation(ctx, payroll);
+      const amountCents = obligation.balanceCents - payroll.bankReservedCents;
+      if (!Number.isSafeInteger(amountCents) || amountCents <= 0)
+        throw new HrError('Payroll has no unreserved payable balance');
+      const person = await requirePerson(ctx, payroll.personId);
+      const [beneficiary] = await db()
+        .select()
+        .from(hrBankBeneficiary)
+        .where(
+          and(
+            eq(hrBankBeneficiary.companyId, ctx.companyId),
+            eq(hrBankBeneficiary.personId, payroll.personId)
+          )
+        );
+      if (!beneficiary)
+        throw new HrError(
+          'Save beneficiary bank details before creating this batch'
+        );
+      items.push({
+        payroll,
+        person,
+        beneficiary,
+        details: await open<BeneficiaryDetails>(beneficiary.detailsEncrypted),
+        id: getUuid(),
+        amountCents,
+      });
+    }
+    const totalAmountCents = items.reduce((n, i) => n + i.amountCents, 0);
+    if (!Number.isSafeInteger(totalAmountCents))
+      throw new HrError('Batch amount exceeds the supported range');
+    const snapshot: BankExportSnapshot = {
+      batchId,
+      paymentDate: data.paymentDate,
+      debitAccount: pd.debitAccount,
+      debitAccountName: pd.debitAccountName,
+      debitBankBic: pd.debitBankBic,
+      organisationId: pd.organisationId || undefined,
+      reference: data.reference,
+      items: items.map((i) => ({
+        instructionId: i.id,
+        payrollId: i.payroll.id,
+        employeeName: i.details.accountName,
+        bankBic: i.beneficiary.bankBic,
+        bankAccount: i.details.bankAccount,
+        amountCents: i.amountCents,
+        reference: `WP${i.id.replaceAll('-', '')}`,
+      })),
+    };
+    const frozen: Frozen = {
+      bankId: profile.bankId as Frozen['bankId'],
+      snapshot,
+      formatProfile: pd.formatProfile,
+      legacyUobAcknowledged: pd.legacyUobAcknowledged,
+      uobV304: pd.uobV304,
+      ...('maybankAps' in pd ? { maybankAps: pd.maybankAps } : {}),
+    };
+    // Validate before reserving. No file or payment is submitted to a bank here.
+    const preview = renderBankExport({ ...frozen, asOfDate: singaporeToday() });
+    frozen.preview = {
+      warnings: preview.warnings,
+      formatId: preview.formatId,
+      formatVersion: preview.formatVersion,
+    };
+    const snapshotEncrypted = await seal(frozen);
+    const financial = await prepareCashTransition(
+      ctx,
+      items.map((i) => ({
+        payrollId: i.payroll.id,
+        paidDelta: 0,
+        reservedDelta: i.amountCents,
+      })),
+      'bank.reserve',
+      batchId
+    );
+    return persist(
+      ctx,
+      action,
+      idempotencyKey,
+      fingerprint,
+      { id: batchId },
+      (q) => [
+        claim(
+          ctx,
+          hrBankProfile,
+          profile.id,
+          profile.version,
+          and(
+            eq(hrBankProfile.enabled, true),
+            eq(hrBankProfile.isCurrent, true),
+            eq(hrBankProfile.companyConfirmed, true)
+          )
+        ),
+        q.insert(hrPayrollPaymentBatch).values({
+          id: batchId,
+          companyId: ctx.companyId,
+          profileId: profile.id,
+          bankId: profile.bankId,
+          paymentDate: data.paymentDate,
+          reference: data.reference,
+          itemCount: items.length,
+          totalAmountCents,
+          snapshotEncrypted,
+          ...metadata(ctx),
+        }),
+        ...items.flatMap((i) => [
+          claim(
+            ctx,
+            hrBankBeneficiary,
+            i.beneficiary.id,
+            i.beneficiary.version
+          ),
+          claim(
+            ctx,
+            hrPayroll,
+            i.payroll.id,
+            i.payroll.version,
+            and(
+              eq(hrPayroll.status, 'approved'),
+              sql`${hrPayroll.paidCents}+${hrPayroll.bankReservedCents}+${i.amountCents}<=${hrPayroll.grossCents}-${hrPayroll.otherDeductionsCents}-${hrPayroll.allocatedCents}`
+            )
+          ),
+          q
+            .update(hrPayroll)
+            .set({
+              bankReservedCents: sql`${hrPayroll.bankReservedCents}+${i.amountCents}`,
+              version: sql`${hrPayroll.version}+1`,
+              updatedAt: Date.now(),
+            })
+            .where(eq(hrPayroll.id, i.payroll.id)),
+          q.insert(hrPayrollPaymentItem).values({
+            id: i.id,
+            companyId: ctx.companyId,
+            batchId,
+            payrollId: i.payroll.id,
+            personId: i.payroll.personId,
+            beneficiaryId: i.beneficiary.id,
+            employeeName: i.details.accountName,
+            bankBic: i.beneficiary.bankBic,
+            accountMasked: i.beneficiary.accountMasked,
+            amountCents: i.amountCents,
+            ...metadata(ctx),
+          }),
+        ]),
+      ],
+      {
+        after: {
+          profileId: profile.id,
+          status: 'prepared',
+          itemCount: items.length,
+          totalAmountCents,
+          payrollIds: data.payrollIds,
+        },
+      },
+      financial
+    );
+  }
+
+  if (action === 'batch.export') {
+    const data = z
+      .object({ id, version, idempotencyKey: key })
+      .strict()
+      .parse(raw);
+    const batch = await scopedRow<HrPayrollPaymentBatch>(
+      ctx,
+      hrPayrollPaymentBatch,
+      data.id
+    );
+    const [existing] = await db()
+      .select()
+      .from(hrBankExportArtifact)
+      .where(
+        and(
+          eq(hrBankExportArtifact.companyId, ctx.companyId),
+          eq(hrBankExportArtifact.batchId, batch.id)
+        )
+      );
+    if (existing) {
+      if (batch.status === 'cancelled')
+        throw new HrError('Cancelled batches cannot be exported');
+      return persist(
+        ctx,
+        action,
+        idempotencyKey,
+        fingerprint,
+        { id: batch.id, artifactId: existing.id },
+        (q) => [
+          claim(
+            ctx,
+            hrPayrollPaymentBatch,
+            batch.id,
+            batch.version,
+            sql`${hrPayrollPaymentBatch.status}<>'cancelled'`
+          ),
+        ],
+        {
+          after: {
+            artifactId: existing.id,
+            checksum: existing.checksum,
+            reused: true,
+          },
+        }
+      );
+    }
+    if (batch.status !== 'prepared')
+      throw new HrError('Only a prepared batch can be exported');
+    const frozen = await open<Frozen>(batch.snapshotEncrypted);
+    const file = renderBankExport({ ...frozen, asOfDate: singaporeToday() });
+    if (file.totalAmountCents !== batch.totalAmountCents)
+      throw new HrError('Frozen batch totals do not match the export');
+    const artifactId = getUuid();
+    const checksum = await sha256(file.content);
+    const fileReservationKey =
+      file.formatId === 'uob-giro-payroll-v3.04-legacy' && frozen.uobV304
+        ? await sha256(
+            stable({
+              companyId: ctx.companyId,
+              bankId: batch.bankId,
+              fileType: 'GA',
+              creationDate: frozen.uobV304.creationDate,
+              sequenceNumber: frozen.uobV304.sequenceNumber,
+            })
+          )
+        : null;
+    const contentEncrypted = await seal(bytesToBase64(file.content));
+    try {
+      return await persist(
+        ctx,
+        action,
+        idempotencyKey,
+        fingerprint,
+        { id: batch.id, artifactId },
+        (q) => [
+          claim(
+            ctx,
+            hrPayrollPaymentBatch,
+            batch.id,
+            data.version,
+            eq(hrPayrollPaymentBatch.status, 'prepared')
+          ),
+          q.insert(hrBankExportArtifact).values({
+            id: artifactId,
+            companyId: ctx.companyId,
+            batchId: batch.id,
+            fileName: file.fileName,
+            mimeType: file.mimeType,
+            formatId: file.formatId,
+            formatVersion: file.formatVersion,
+            recordCount: file.recordCount,
+            totalAmountCents: file.totalAmountCents,
+            checksum,
+            fileReservationKey,
+            contentEncrypted,
+            createdAt: Date.now(),
+            createdBy: ctx.userId,
+          }),
+          q
+            .update(hrPayrollPaymentBatch)
+            .set({
+              status: 'exported',
+              version: sql`${hrPayrollPaymentBatch.version}+1`,
+              updatedAt: Date.now(),
+            })
+            .where(eq(hrPayrollPaymentBatch.id, batch.id)),
+        ],
+        {
+          before: { status: batch.status },
+          after: {
+            status: 'exported',
+            artifactId,
+            checksum,
+            totalAmountCents: batch.totalAmountCents,
+          },
+        }
+      );
+    } catch (error) {
+      const [committed] = await db()
+        .select()
+        .from(hrBankExportArtifact)
+        .where(
+          and(
+            eq(hrBankExportArtifact.companyId, ctx.companyId),
+            eq(hrBankExportArtifact.batchId, batch.id)
+          )
+        );
+      const current = await scopedRow<HrPayrollPaymentBatch>(
+        ctx,
+        hrPayrollPaymentBatch,
+        batch.id
+      );
+      if (!committed || current.status === 'cancelled') {
+        if (fileReservationKey) {
+          const [reserved] = await db()
+            .select({ id: hrBankExportArtifact.id })
+            .from(hrBankExportArtifact)
+            .where(
+              eq(hrBankExportArtifact.fileReservationKey, fileReservationKey)
+            );
+          if (reserved)
+            throw new HrError(
+              'This UOB company, file type, creation date and sequence number already identify another export. Use a newly confirmed sequence.',
+              409
+            );
+        }
+        throw error;
+      }
+      return persist(
+        ctx,
+        action,
+        idempotencyKey,
+        fingerprint,
+        { id: batch.id, artifactId: committed.id },
+        (q) => [
+          claim(
+            ctx,
+            hrPayrollPaymentBatch,
+            current.id,
+            current.version,
+            sql`${hrPayrollPaymentBatch.status}<>'cancelled'`
+          ),
+        ],
+        {
+          after: {
+            artifactId: committed.id,
+            checksum: committed.checksum,
+            reused: true,
+          },
+        }
+      );
+    }
+  }
+
+  if (action === 'batch.recordSubmission') {
+    const data = z
+      .object({
+        id,
+        version,
+        bankReference: requiredText,
+        evidenceReference: requiredText,
+        idempotencyKey: key,
+      })
+      .strict()
+      .parse(raw);
+    const batch = await scopedRow<HrPayrollPaymentBatch>(
+      ctx,
+      hrPayrollPaymentBatch,
+      data.id
+    );
+    return persist(
+      ctx,
+      action,
+      idempotencyKey,
+      fingerprint,
+      { id: batch.id },
+      (q) => [
+        claim(
+          ctx,
+          hrPayrollPaymentBatch,
+          batch.id,
+          data.version,
+          eq(hrPayrollPaymentBatch.status, 'exported')
+        ),
+        q
+          .update(hrPayrollPaymentBatch)
+          .set({
+            status: 'submitted',
+            submittedReference: data.bankReference,
+            submissionEvidence: data.evidenceReference,
+            submittedAt: Date.now(),
+            submittedBy: ctx.userId,
+            version: sql`${hrPayrollPaymentBatch.version}+1`,
+            updatedAt: Date.now(),
+          })
+          .where(eq(hrPayrollPaymentBatch.id, batch.id)),
+      ],
+      {
+        before: { status: batch.status },
+        after: { status: 'submitted', bankReference: data.bankReference },
+        reason: data.evidenceReference,
+      }
+    );
+  }
+
+  if (action === 'batch.reconcileItem') {
+    await authorize(ctx, 'payment.write');
+    const data = z
+      .object({
+        id,
+        version,
+        itemId: id,
+        itemVersion: version,
+        paidOn: z.iso.date(),
+        bankReference: requiredText,
+        evidenceReference: requiredText,
+        idempotencyKey: key,
+      })
+      .strict()
+      .parse(raw);
+    if (data.paidOn > singaporeToday())
+      throw new HrError('Recorded bank payment date cannot be in the future');
+    const batch = await scopedRow<HrPayrollPaymentBatch>(
+      ctx,
+      hrPayrollPaymentBatch,
+      data.id
+    );
+    if (!['submitted', 'cancelled'].includes(batch.status))
+      throw new HrError('Record bank submission before reconciling a payment');
+    const item = await scopedRow<HrPayrollPaymentItem>(
+      ctx,
+      hrPayrollPaymentItem,
+      data.itemId
+    );
+    if (item.batchId !== batch.id || item.status !== 'reserved')
+      throw new HrError('Only a reserved item in this batch can be reconciled');
+    const payroll = await scopedRow<HrPayroll>(ctx, hrPayroll, item.payrollId);
+    const paymentId = getUuid();
+    const financial = await prepareCashTransition(
+      ctx,
+      [
+        {
+          payrollId: payroll.id,
+          paidDelta: item.amountCents,
+          reservedDelta: -item.amountCents,
+        },
+      ],
+      'bank.settle',
+      paymentId
+    );
+    return persist(
+      ctx,
+      action,
+      idempotencyKey,
+      fingerprint,
+      { id: batch.id, itemId: item.id, paymentId },
+      (q) => [
+        claim(
+          ctx,
+          hrPayrollPaymentBatch,
+          batch.id,
+          data.version,
+          eq(hrPayrollPaymentBatch.status, batch.status)
+        ),
+        claim(
+          ctx,
+          hrPayrollPaymentItem,
+          item.id,
+          data.itemVersion,
+          eq(hrPayrollPaymentItem.status, 'reserved')
+        ),
+        claim(
+          ctx,
+          hrPayroll,
+          payroll.id,
+          payroll.version,
+          and(
+            eq(hrPayroll.status, 'approved'),
+            sql`${hrPayroll.bankReservedCents}>=${item.amountCents}`
+          )
+        ),
+        q.insert(hrPayment).values({
+          id: paymentId,
+          companyId: ctx.companyId,
+          personId: item.personId,
+          payrollId: item.payrollId,
+          kind: 'payroll_payment',
+          amountCents: item.amountCents,
+          currency: 'SGD',
+          paidOn: data.paidOn,
+          method: 'bank',
+          reference: data.bankReference,
+          reason: `Bank result evidence: ${data.evidenceReference}`,
+          ...metadata(ctx),
+        }),
+        q
+          .update(hrPayroll)
+          .set({
+            paidCents: sql`${hrPayroll.paidCents}+${item.amountCents}`,
+            bankReservedCents: sql`${hrPayroll.bankReservedCents}-${item.amountCents}`,
+            version: sql`${hrPayroll.version}+1`,
+            updatedAt: Date.now(),
+          })
+          .where(eq(hrPayroll.id, payroll.id)),
+        q
+          .update(hrPayrollPaymentItem)
+          .set({
+            status: 'posted',
+            paymentId,
+            paidOn: data.paidOn,
+            bankReference: data.bankReference,
+            resultEvidence: data.evidenceReference,
+            reconciledAt: Date.now(),
+            reconciledBy: ctx.userId,
+            version: sql`${hrPayrollPaymentItem.version}+1`,
+            updatedAt: Date.now(),
+          })
+          .where(eq(hrPayrollPaymentItem.id, item.id)),
+        q
+          .update(hrPayrollPaymentBatch)
+          .set({
+            version: sql`${hrPayrollPaymentBatch.version}+1`,
+            updatedAt: Date.now(),
+          })
+          .where(eq(hrPayrollPaymentBatch.id, batch.id)),
+      ],
+      {
+        personId: item.personId,
+        before: {
+          status: item.status,
+          paidCents: payroll.paidCents,
+          reservedCents: payroll.bankReservedCents,
+        },
+        after: {
+          status: 'posted',
+          paymentId,
+          amountCents: item.amountCents,
+          bankReference: data.bankReference,
+          paidOn: data.paidOn,
+        },
+        reason: data.evidenceReference,
+      },
+      financial
+    );
+  }
+
+  if (action === 'batch.reopenReconciliation')
+    return reopenReconciliation(ctx, raw, idempotencyKey, fingerprint);
+
+  const data = z
+    .object({
+      id,
+      version,
+      reason: requiredText,
+      bankDisposition: z.enum(['not_submitted', 'bank_cancelled']).optional(),
+      evidenceReference: text.optional(),
+      idempotencyKey: key,
+    })
+    .strict()
+    .parse(raw);
+  const batch = await scopedRow<HrPayrollPaymentBatch>(
+    ctx,
+    hrPayrollPaymentBatch,
+    data.id
+  );
+  if (
+    batch.status !== 'prepared' &&
+    (!data.bankDisposition || !data.evidenceReference)
+  )
+    throw new HrError(
+      'Exported batches require disposition evidence before releasing reserved pay'
+    );
+  if (
+    ['submitted', 'cancelled'].includes(batch.status) &&
+    data.bankDisposition !== 'bank_cancelled'
+  )
+    throw new HrError(
+      'A submitted batch requires confirmed bank cancellation evidence'
+    );
+  const items: HrPayrollPaymentItem[] = await db()
+    .select()
+    .from(hrPayrollPaymentItem)
+    .where(
+      and(
+        eq(hrPayrollPaymentItem.companyId, ctx.companyId),
+        eq(hrPayrollPaymentItem.batchId, batch.id),
+        eq(hrPayrollPaymentItem.status, 'reserved')
+      )
+    );
+  if (!items.length)
+    throw new HrError('This batch has no unpaid reservations to cancel');
+  const releasedCents = items.reduce(
+    (total, item) => total + item.amountCents,
+    0
+  );
+  const payrolls = await Promise.all(
+    items.map((i) => scopedRow<HrPayroll>(ctx, hrPayroll, i.payrollId))
+  );
+  const financial = await prepareCashTransition(
+    ctx,
+    items.map((i) => ({
+      payrollId: i.payrollId,
+      paidDelta: 0,
+      reservedDelta: -i.amountCents,
+    })),
+    'bank.release',
+    batch.id
+  );
+  return persist(
+    ctx,
+    action,
+    idempotencyKey,
+    fingerprint,
+    { id: batch.id },
+    (q) => [
+      claim(
+        ctx,
+        hrPayrollPaymentBatch,
+        batch.id,
+        data.version,
+        eq(hrPayrollPaymentBatch.status, batch.status)
+      ),
+      ...items.flatMap((item, n) => [
+        claim(
+          ctx,
+          hrPayrollPaymentItem,
+          item.id,
+          item.version,
+          eq(hrPayrollPaymentItem.status, 'reserved')
+        ),
+        claim(
+          ctx,
+          hrPayroll,
+          item.payrollId,
+          payrolls[n].version,
+          sql`${hrPayroll.bankReservedCents}>=${item.amountCents}`
+        ),
+        q
+          .update(hrPayroll)
+          .set({
+            bankReservedCents: sql`${hrPayroll.bankReservedCents}-${item.amountCents}`,
+            version: sql`${hrPayroll.version}+1`,
+            updatedAt: Date.now(),
+          })
+          .where(eq(hrPayroll.id, item.payrollId)),
+        q
+          .update(hrPayrollPaymentItem)
+          .set({
+            status: 'released',
+            version: sql`${hrPayrollPaymentItem.version}+1`,
+            updatedAt: Date.now(),
+          })
+          .where(eq(hrPayrollPaymentItem.id, item.id)),
+      ]),
+      q
+        .update(hrPayrollPaymentBatch)
+        .set({
+          status: 'cancelled',
+          cancellationReason: data.reason,
+          cancellationDisposition: data.bankDisposition ?? 'not_exported',
+          cancellationEvidence: data.evidenceReference ?? '',
+          cancelledAt: Date.now(),
+          cancelledBy: ctx.userId,
+          version: sql`${hrPayrollPaymentBatch.version}+1`,
+          updatedAt: Date.now(),
+        })
+        .where(eq(hrPayrollPaymentBatch.id, batch.id)),
+    ],
+    {
+      before: { status: batch.status },
+      after: {
+        status: 'cancelled',
+        bankDisposition: data.bankDisposition ?? 'not_exported',
+        releasedCents,
+      },
+      reason: [data.reason, data.evidenceReference].filter(Boolean).join(' | '),
+    },
+    financial
+  );
+}
+
+function bytesToBase64(bytes: Uint8Array) {
+  let result = '';
+  for (const byte of bytes) result += String.fromCharCode(byte);
+  return btoa(result);
+}
+
+export async function getBankExports(ctx: HrContext) {
+  await authorize(ctx, 'bankExport.read');
+  const [profiles, beneficiaries, payrolls, people, batches] =
+    await Promise.all([
+      db()
+        .select()
+        .from(hrBankProfile)
+        .where(eq(hrBankProfile.companyId, ctx.companyId)),
+      db()
+        .select()
+        .from(hrBankBeneficiary)
+        .where(eq(hrBankBeneficiary.companyId, ctx.companyId)),
+      db()
+        .select()
+        .from(hrPayroll)
+        .where(
+          and(
+            eq(hrPayroll.companyId, ctx.companyId),
+            eq(hrPayroll.status, 'approved')
+          )
+        ),
+      db()
+        .select({
+          id: hrPerson.id,
+          fullName: hrPerson.fullName,
+          personnelCode: hrPerson.personnelCode,
+        })
+        .from(hrPerson)
+        .where(eq(hrPerson.companyId, ctx.companyId)),
+      db()
+        .select()
+        .from(hrPayrollPaymentBatch)
+        .where(eq(hrPayrollPaymentBatch.companyId, ctx.companyId))
+        .orderBy(desc(hrPayrollPaymentBatch.createdAt))
+        .limit(50),
+    ]);
+  const ids = batches.map((b: HrPayrollPaymentBatch) => b.id);
+  const [items, artifacts] = ids.length
+    ? await Promise.all([
+        db()
+          .select()
+          .from(hrPayrollPaymentItem)
+          .where(
+            and(
+              eq(hrPayrollPaymentItem.companyId, ctx.companyId),
+              inArray(hrPayrollPaymentItem.batchId, ids)
+            )
+          ),
+        db()
+          .select({
+            id: hrBankExportArtifact.id,
+            batchId: hrBankExportArtifact.batchId,
+            fileName: hrBankExportArtifact.fileName,
+            checksum: hrBankExportArtifact.checksum,
+            formatId: hrBankExportArtifact.formatId,
+            formatVersion: hrBankExportArtifact.formatVersion,
+          })
+          .from(hrBankExportArtifact)
+          .where(
+            and(
+              eq(hrBankExportArtifact.companyId, ctx.companyId),
+              inArray(hrBankExportArtifact.batchId, ids)
+            )
+          ),
+      ])
+    : [[], []];
+  // Financial facts remain immutable; this is the current outstanding obligation.
+  // Read adoption IDs once, and reuse a complete captured lineage for sibling payables.
+  const [adopted, originals] = await Promise.all([
+    db()
+      .select({ payrollId: hrPayrollObligation.payrollId })
+      .from(hrPayrollObligation)
+      .where(eq(hrPayrollObligation.companyId, ctx.companyId)),
+    db()
+      .select({ payrollId: hrPayrollLineage.originalPayrollId })
+      .from(hrPayrollLineage)
+      .where(eq(hrPayrollLineage.companyId, ctx.companyId)),
+  ]);
+  const adoptedIds = new Set(
+    [...adopted, ...originals].map((r: { payrollId: string }) => r.payrollId)
+  );
+  const obligationBalances = new Map<string, number>();
+  const currentRows = new Map<string, HrPayroll>();
+  for (const payroll of payrolls as HrPayroll[]) {
+    if (obligationBalances.has(payroll.id)) continue;
+    if (!adoptedIds.has(payroll.id) && !payroll.adjustmentCaseId) {
+      obligationBalances.set(
+        payroll.id,
+        payroll.grossCents -
+          payroll.otherDeductionsCents -
+          payroll.allocatedCents -
+          payroll.paidCents
+      );
+      continue;
+    }
+    const current = await currentObligation(ctx, payroll);
+    obligationBalances.set(payroll.id, current.balanceCents);
+    for (const obligation of current.settlement?.obligations ?? [])
+      obligationBalances.set(obligation.payrollId, obligation.balanceCents);
+    for (const row of current.settlement?.payrolls ?? [])
+      currentRows.set(row.id, row);
+  }
+  const result = {
+    banks: BANK_EXPORT_BANKS,
+    permissions: ctx.permissions,
+    maxBatchItems: 50,
+    people,
+    profiles: await Promise.all(
+      profiles.filter((p: HrBankProfile) => p.isCurrent).map(safeProfile)
+    ),
+    beneficiaries: await Promise.all(
+      beneficiaries.map(async (b: HrBankBeneficiary) => ({
+        id: b.id,
+        personId: b.personId,
+        employeeName:
+          people.find((p: { id: string }) => p.id === b.personId)?.fullName ??
+          '',
+        bankBic: b.bankBic,
+        accountMasked: b.accountMasked,
+        accountName: (await open<BeneficiaryDetails>(b.detailsEncrypted))
+          .accountName,
+        version: b.version,
+      }))
+    ),
+    eligiblePayrolls: (payrolls as HrPayroll[]).map((saved) => {
+      const p = currentRows.get(saved.id) ?? saved;
+      return {
+        id: p.id,
+        personId: p.personId,
+        employeeName:
+          people.find((person: { id: string }) => person.id === p.personId)
+            ?.fullName ?? '',
+        period: p.period,
+        currency: p.currency,
+        version: p.version,
+        netCents: p.grossCents - p.otherDeductionsCents - p.allocatedCents,
+        paidCents: p.paidCents,
+        reservedCents: p.bankReservedCents,
+        payableCents: obligationBalances.get(p.id)! - p.bankReservedCents,
+        beneficiaryId: beneficiaries.find(
+          (b: HrBankBeneficiary) => b.personId === p.personId
+        )?.id,
+      };
+    }),
+    batches: await Promise.all(
+      batches.map(async (b: HrPayrollPaymentBatch) => {
+        const profile = profiles.find(
+          (p: HrBankProfile) => p.id === b.profileId
+        );
+        const artifact = artifacts.find(
+          (a: { batchId: string }) => a.batchId === b.id
+        );
+        const { snapshotEncrypted: _snapshot, ...safe } = b;
+        const frozen = await open<Frozen>(b.snapshotEncrypted);
+        const batchItems: HrPayrollPaymentItem[] = items.filter(
+          (i: HrPayrollPaymentItem) => i.batchId === b.id
+        );
+        return {
+          ...safe,
+          profileLabel: profile?.label,
+          profileRevision: profile?.revision,
+          artifactId: artifact?.id,
+          fileName: artifact?.fileName,
+          checksum: artifact?.checksum,
+          formatId: artifact?.formatId ?? frozen.preview?.formatId,
+          formatVersion:
+            artifact?.formatVersion ?? frozen.preview?.formatVersion,
+          warnings: frozen.preview?.warnings ?? [],
+          recordedCents: batchItems
+            .filter((i) => i.status === 'posted')
+            .reduce((n, i) => n + i.amountCents, 0),
+          recordedItemCount: batchItems.filter((i) => i.status === 'posted')
+            .length,
+          reservedCents: batchItems
+            .filter((i) => i.status === 'reserved')
+            .reduce((n, i) => n + i.amountCents, 0),
+          items: batchItems,
+        };
+      })
+    ),
+  };
+  await authorize(ctx, 'bankExport.read');
+  return result;
+}
+
+export async function downloadBankExport(ctx: HrContext, artifactId: string) {
+  await authorize(ctx, 'bankExport.download');
+  const artifact = await scopedRow(
+    ctx,
+    hrBankExportArtifact,
+    id.parse(artifactId)
+  );
+  const batch = await scopedRow<HrPayrollPaymentBatch>(
+    ctx,
+    hrPayrollPaymentBatch,
+    artifact.batchId
+  );
+  if (batch.status === 'cancelled')
+    throw new HrError('Cancelled batch artifacts cannot be downloaded');
+  const contentBase64 = await open<string>(artifact.contentEncrypted);
+  const bytes = Uint8Array.from(atob(contentBase64), (c) => c.charCodeAt(0));
+  if ((await sha256(bytes)) !== artifact.checksum)
+    throw new HrError('Stored export checksum does not match');
+  await atomic((q) => [
+    membershipGuard(ctx),
+    claim(
+      ctx,
+      hrPayrollPaymentBatch,
+      batch.id,
+      batch.version,
+      sql`${hrPayrollPaymentBatch.status}<>'cancelled'`
+    ),
+    q.insert(hrAuditLog).values(
+      auditLogValues(ctx, {
+        entityType: 'bankExportArtifact',
+        entityId: artifact.id,
+        action: 'bankExport.download',
+        sensitivity: 'finance',
+        after: { batchId: batch.id, checksum: artifact.checksum },
+      })
+    ),
+  ]);
+  return {
+    artifactId: artifact.id,
+    fileName: artifact.fileName,
+    mimeType: artifact.mimeType,
+    contentBase64,
+    checksum: artifact.checksum,
+  };
+}

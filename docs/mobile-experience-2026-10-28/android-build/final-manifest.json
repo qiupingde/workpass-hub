@@ -1,0 +1,834 @@
+{
+  "schemaVersion": 1,
+  "scope": "Android final production r6; test-only refresh history r7/r8/r9 (latest r9); API26 theme runs use r6 main and r6 test. Native live-login results are documented separately.",
+  "rawCopyPolicy": "All copied files are byte-identical. Thirteen reviewed public test transcripts use .txt archive names instead of .log; source work/*.log files remain unchanged. Original build machine paths and hostname remain; no redaction or content rewriting. No databases, private fixtures, authentication storage, credentials or APK binaries were copied. Security scanner rules are unchanged.",
+  "artifacts": [
+    {
+      "name": "app-debug-androidTest-r6.apk",
+      "source": "work/mobile-native-v15/app-debug-androidTest-r6.apk",
+      "bytes": 1878158,
+      "sha256": "288574209551776404cd38e5f30e93e7d074ada4ad8bf4f94768d64b26efadd7",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-debug-androidTest-r7.apk",
+      "source": "work/mobile-native-v15/app-debug-androidTest-r7.apk",
+      "bytes": 1878158,
+      "sha256": "434c5be9aa79b64582a23bbc7de9b4806adaaeb17ce45dacfc9d5807c8618d8b",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-debug-r6.apk",
+      "source": "work/mobile-native-v15/app-debug-r6.apk",
+      "bytes": 20416720,
+      "sha256": "9fb960eb6d21c7c8c3f2efce0a01707e1654bd4615c51a521fe1c7e3b7aa744e",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-release-unsigned-r6.apk",
+      "source": "work/mobile-native-v15/app-release-unsigned-r6.apk",
+      "bytes": 5465742,
+      "sha256": "15bf58c1d6d8b59752afa5800d242d8356a6718b1c432e7beffb8d85422ab9f1",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-debug-androidTest-r8.apk",
+      "source": "work/mobile-native-v15/app-debug-androidTest-r8.apk",
+      "bytes": 1878158,
+      "sha256": "7e6f1671994ed65f382180d701dd84e46ad61169e2764170b17140d44e121940",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-debug-androidTest-r9.apk",
+      "source": "work/mobile-native-v15/app-debug-androidTest-r9.apk",
+      "bytes": 1878158,
+      "sha256": "2b9d723b409abc005164985ac15d04749b10de47ce439cd19d64a86bdc407694",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    }
+  ],
+  "files": [
+    {
+      "path": "final-r6/all-result-r6.json",
+      "category": "final-r6-build",
+      "source": "work/mobile-native-v15/all-result-r6.json",
+      "bytes": 1059,
+      "sha256": "049aef7c8fc87642c8bfa65edea61c08afd3aac41617121bb204543aab22dedf",
+      "sourceSha256": "049aef7c8fc87642c8bfa65edea61c08afd3aac41617121bb204543aab22dedf",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/android-all-build-r6.txt",
+      "category": "final-r6-build",
+      "source": "work/mobile-native-v15/android-all-build-r6.log",
+      "bytes": 12107,
+      "sha256": "66cba7aea9af965b94a0266863cf972192ef4ef13d34f4bfddccd6d003ad2308",
+      "sourceSha256": "66cba7aea9af965b94a0266863cf972192ef4ef13d34f4bfddccd6d003ad2308",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "final-r6/build-inputs-before-r6.json",
+      "category": "final-r6-build",
+      "source": "work/mobile-native-v15/build-inputs-before-r6.json",
+      "bytes": 55469,
+      "sha256": "a945b2e5cda203872378d866177f67001ed083cc615a2ca764fad89a91b13e84",
+      "sourceSha256": "a945b2e5cda203872378d866177f67001ed083cc615a2ca764fad89a91b13e84",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/build-inputs-after-r6.json",
+      "category": "final-r6-build",
+      "source": "work/mobile-native-v15/build-inputs-after-r6.json",
+      "bytes": 55469,
+      "sha256": "a945b2e5cda203872378d866177f67001ed083cc615a2ca764fad89a91b13e84",
+      "sourceSha256": "a945b2e5cda203872378d866177f67001ed083cc615a2ca764fad89a91b13e84",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/r6-lint-debug.xml",
+      "category": "final-r6-build",
+      "source": "work/mobile-native-v15/r6-lint-debug.xml",
+      "bytes": 53400,
+      "sha256": "73600d2bc84672f5f04d403b313c3bda26b92586eb697e1ec07cf34b01f4ec07",
+      "sourceSha256": "73600d2bc84672f5f04d403b313c3bda26b92586eb697e1ec07cf34b01f4ec07",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/r6-lint-release.xml",
+      "category": "final-r6-build",
+      "source": "work/mobile-native-v15/r6-lint-release.xml",
+      "bytes": 56782,
+      "sha256": "8d196e1c048ea018b411b51234eb8258d7120480e440b85094f6fa418b0f7543",
+      "sourceSha256": "8d196e1c048ea018b411b51234eb8258d7120480e440b85094f6fa418b0f7543",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.AdjustmentPayrollCompatibilityTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.AdjustmentPayrollCompatibilityTest.xml",
+      "bytes": 1353,
+      "sha256": "6581a21862f5e44822cbfd413b0b3c0911415c21bb1c855515c69dd0b7eff24a",
+      "sourceSha256": "6581a21862f5e44822cbfd413b0b3c0911415c21bb1c855515c69dd0b7eff24a",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.AdjustmentRaceTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.AdjustmentRaceTest.xml",
+      "bytes": 1176,
+      "sha256": "3a75114e5d32900367ff6602ffb15c12a08e73e322dbe05ee1bea105d38bbc64",
+      "sourceSha256": "3a75114e5d32900367ff6602ffb15c12a08e73e322dbe05ee1bea105d38bbc64",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "bytes": 2027,
+      "sha256": "68de6b0cca21fb994a0a0f98ca84b6e1009764017fd829d700bcd2fc8eda55d9",
+      "sourceSha256": "68de6b0cca21fb994a0a0f98ca84b6e1009764017fd829d700bcd2fc8eda55d9",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "bytes": 2437,
+      "sha256": "1593701a4367c55186a4fcbbdf742d6bf1284f6148c71228b55dd6c0cd91ec00",
+      "sourceSha256": "1593701a4367c55186a4fcbbdf742d6bf1284f6148c71228b55dd6c0cd91ec00",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "bytes": 2047,
+      "sha256": "c78fce5d77135b8fc2be07f88f443841c1a72fb57c508f4e28aba85a098db688",
+      "sourceSha256": "c78fce5d77135b8fc2be07f88f443841c1a72fb57c508f4e28aba85a098db688",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.EmployeeLoginContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.EmployeeLoginContractTest.xml",
+      "bytes": 1105,
+      "sha256": "7b53395a242aa4f752129a47fa3721a05fef08d35b27e4df77083ed6902dd087",
+      "sourceSha256": "7b53395a242aa4f752129a47fa3721a05fef08d35b27e4df77083ed6902dd087",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.EntitlementContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.EntitlementContractTest.xml",
+      "bytes": 6212,
+      "sha256": "879878405f28945382e75153244d87e2e9ac734703911ed520e7a83e3edbaf65",
+      "sourceSha256": "879878405f28945382e75153244d87e2e9ac734703911ed520e7a83e3edbaf65",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.HolidayContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.HolidayContractTest.xml",
+      "bytes": 2732,
+      "sha256": "3602d094fee8c2e8d331acef009d1ac068af4dac8a4421647b1f9305b51ea0fa",
+      "sourceSha256": "3602d094fee8c2e8d331acef009d1ac068af4dac8a4421647b1f9305b51ea0fa",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "bytes": 863,
+      "sha256": "0089a1d9a78853a1ec73f4d5bc31722c0251c5f35c1bc5b7f503ad3d23829e46",
+      "sourceSha256": "0089a1d9a78853a1ec73f4d5bc31722c0251c5f35c1bc5b7f503ad3d23829e46",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "bytes": 1773,
+      "sha256": "f084935a9441e806568170cfe3a8b7f342639246a000483e99c1b270376dcd5b",
+      "sourceSha256": "f084935a9441e806568170cfe3a8b7f342639246a000483e99c1b270376dcd5b",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "bytes": 851,
+      "sha256": "a6345e3b424ad296bb87f133d274fd59907745175b54240c229d6496a826882c",
+      "sourceSha256": "a6345e3b424ad296bb87f133d274fd59907745175b54240c229d6496a826882c",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "bytes": 1032,
+      "sha256": "3932108ddc1a34ac12a85e2d854a7acbfc01e58a3b0454838ed724139751fa91",
+      "sourceSha256": "3932108ddc1a34ac12a85e2d854a7acbfc01e58a3b0454838ed724139751fa91",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.PayrollAdjustmentTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.PayrollAdjustmentTest.xml",
+      "bytes": 3442,
+      "sha256": "48abf89ae15b4b00c3288aaf10bbc11440f08b0717faad9365f3e74ba9aeb55b",
+      "sourceSha256": "48abf89ae15b4b00c3288aaf10bbc11440f08b0717faad9365f3e74ba9aeb55b",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.PayrollDisclosureTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.PayrollDisclosureTest.xml",
+      "bytes": 799,
+      "sha256": "c5ae019e04b8ad85515abbdf8e9b2847b677980d597628fb64e9533a523c9303",
+      "sourceSha256": "c5ae019e04b8ad85515abbdf8e9b2847b677980d597628fb64e9533a523c9303",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.PayrollSettlementRaceTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.PayrollSettlementRaceTest.xml",
+      "bytes": 1265,
+      "sha256": "ad86f3201640239b6b7ee0f714a8dc49890d99c39a94233d53b28b69ce78f622",
+      "sourceSha256": "ad86f3201640239b6b7ee0f714a8dc49890d99c39a94233d53b28b69ce78f622",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.PayrollSettlementTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.PayrollSettlementTest.xml",
+      "bytes": 3506,
+      "sha256": "cdcde6969dc533e315ea94f7d989f4e5eff9a2c1479e5e092354541931a82573",
+      "sourceSha256": "cdcde6969dc533e315ea94f7d989f4e5eff9a2c1479e5e092354541931a82573",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.PayrollTextTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.PayrollTextTest.xml",
+      "bytes": 888,
+      "sha256": "d33c54c26cc6653a6b02471bcff5cc169a710b2e2b0839e686ba02f687dd8963",
+      "sourceSha256": "d33c54c26cc6653a6b02471bcff5cc169a710b2e2b0839e686ba02f687dd8963",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.PayrollWindowsTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.PayrollWindowsTest.xml",
+      "bytes": 2335,
+      "sha256": "7ee25a7e5c9f799db797316d9a749409418ce94f0e37afc5652c30b6491de823",
+      "sourceSha256": "7ee25a7e5c9f799db797316d9a749409418ce94f0e37afc5652c30b6491de823",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.PlanningContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.PlanningContractTest.xml",
+      "bytes": 4440,
+      "sha256": "d4ac9c804fbd9a7adecc2929903583e4027f0f635053c45509b75ae7aff8c049",
+      "sourceSha256": "d4ac9c804fbd9a7adecc2929903583e4027f0f635053c45509b75ae7aff8c049",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "bytes": 3750,
+      "sha256": "b975376c3969900af7f2bf0874e2e3b92a270f927f62acf26e1ca72cc60320fa",
+      "sourceSha256": "b975376c3969900af7f2bf0874e2e3b92a270f927f62acf26e1ca72cc60320fa",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "bytes": 2459,
+      "sha256": "a664ea6032dcbcdc63ea87ec0940d1ab45ce54cd0fd467842ae4e2260bbe12ee",
+      "sourceSha256": "a664ea6032dcbcdc63ea87ec0940d1ab45ce54cd0fd467842ae4e2260bbe12ee",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "bytes": 700,
+      "sha256": "19fddfd6e8e1d85f0b17fcd0f868c85d0840f459d9d40264e76c116aca345e3a",
+      "sourceSha256": "19fddfd6e8e1d85f0b17fcd0f868c85d0840f459d9d40264e76c116aca345e3a",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.ThemeModeTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.ThemeModeTest.xml",
+      "bytes": 854,
+      "sha256": "5afbe1d9b2c5539db921402af326094e095e6ba80647f007ba8d79ddb00c8a10",
+      "sourceSha256": "5afbe1d9b2c5539db921402af326094e095e6ba80647f007ba8d79ddb00c8a10",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "bytes": 2878,
+      "sha256": "c25fe6177dad99b56d9a7c6a98962176837d32481b25d3c188c27332bb552a46",
+      "sourceSha256": "c25fe6177dad99b56d9a7c6a98962176837d32481b25d3c188c27332bb552a46",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "bytes": 1286,
+      "sha256": "831c7ee89d84c16ab32858fce8c06257fbab90acd85225bb4d27ab98a906f6b8",
+      "sourceSha256": "831c7ee89d84c16ab32858fce8c06257fbab90acd85225bb4d27ab98a906f6b8",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "bytes": 4752,
+      "sha256": "3adbd6831f70816bc4b9386f512eacea51037e2420860b2723c856373d6e43d4",
+      "sourceSha256": "3adbd6831f70816bc4b9386f512eacea51037e2420860b2723c856373d6e43d4",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-debug/TEST-com.workpasshub.android.WorkQuantityContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-debug/TEST-com.workpasshub.android.WorkQuantityContractTest.xml",
+      "bytes": 4673,
+      "sha256": "62617d320fab9aa7ff82da1d1de94492c1a8cd0ffa2bc4c8745cb000d7fe271d",
+      "sourceSha256": "62617d320fab9aa7ff82da1d1de94492c1a8cd0ffa2bc4c8745cb000d7fe271d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.AdjustmentPayrollCompatibilityTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.AdjustmentPayrollCompatibilityTest.xml",
+      "bytes": 1352,
+      "sha256": "d708d362f195580a2332960adbd265e14b77c297fd5a0a0caf412644f54bfe43",
+      "sourceSha256": "d708d362f195580a2332960adbd265e14b77c297fd5a0a0caf412644f54bfe43",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.AdjustmentRaceTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.AdjustmentRaceTest.xml",
+      "bytes": 1176,
+      "sha256": "e434522f4fb2dbab2db8d9b373c9c144107f16e00cecff582dcc6349036eeb70",
+      "sourceSha256": "e434522f4fb2dbab2db8d9b373c9c144107f16e00cecff582dcc6349036eeb70",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "bytes": 2029,
+      "sha256": "d5f72ddea1b9bf69e4d5b98483b0c9818879ce0f581044ae2e0c9336b7e2b92f",
+      "sourceSha256": "d5f72ddea1b9bf69e4d5b98483b0c9818879ce0f581044ae2e0c9336b7e2b92f",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "bytes": 2437,
+      "sha256": "43163d67bad525035ac944b22573f3fa5c03948ccbddeed749c61f4a04ca140d",
+      "sourceSha256": "43163d67bad525035ac944b22573f3fa5c03948ccbddeed749c61f4a04ca140d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "bytes": 2044,
+      "sha256": "cca2d7116ac8a44b80aad23395dcba58c0643a653fd0c469f2bfb0096b2d60a9",
+      "sourceSha256": "cca2d7116ac8a44b80aad23395dcba58c0643a653fd0c469f2bfb0096b2d60a9",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.EmployeeLoginContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.EmployeeLoginContractTest.xml",
+      "bytes": 1106,
+      "sha256": "d65ca7a9ff9b8cc3cd1f9c83bbe2704cb87f3e18f6d2125d31f356ba39467563",
+      "sourceSha256": "d65ca7a9ff9b8cc3cd1f9c83bbe2704cb87f3e18f6d2125d31f356ba39467563",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.EntitlementContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.EntitlementContractTest.xml",
+      "bytes": 6211,
+      "sha256": "bc097554b0149dc177ebc056700b264e7192f1500e1e5069ff7d25b09203c129",
+      "sourceSha256": "bc097554b0149dc177ebc056700b264e7192f1500e1e5069ff7d25b09203c129",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.HolidayContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.HolidayContractTest.xml",
+      "bytes": 2734,
+      "sha256": "efceeec5d8a6e443b76e1541c9be735a299b688fb2d08546374ec61986d9d005",
+      "sourceSha256": "efceeec5d8a6e443b76e1541c9be735a299b688fb2d08546374ec61986d9d005",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "bytes": 857,
+      "sha256": "953f9342efdeb2993bcd137a4e6130437fb20ed657c47f84fbfaf2e251b589d9",
+      "sourceSha256": "953f9342efdeb2993bcd137a4e6130437fb20ed657c47f84fbfaf2e251b589d9",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "bytes": 1772,
+      "sha256": "eccb01cd97db272d94e7d58e51bdfa159cbbaaf32f8b7d554b3c12ba38858171",
+      "sourceSha256": "eccb01cd97db272d94e7d58e51bdfa159cbbaaf32f8b7d554b3c12ba38858171",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "bytes": 850,
+      "sha256": "8c2f1c101492ee41ba2b00454cbe8615f0d3540fc47db8a56250711b68593f52",
+      "sourceSha256": "8c2f1c101492ee41ba2b00454cbe8615f0d3540fc47db8a56250711b68593f52",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "bytes": 1032,
+      "sha256": "c615d298f31053d01b2f497d9b7c8fd2dc77bd528e4c067ad940dde1afffff58",
+      "sourceSha256": "c615d298f31053d01b2f497d9b7c8fd2dc77bd528e4c067ad940dde1afffff58",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.PayrollAdjustmentTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.PayrollAdjustmentTest.xml",
+      "bytes": 3437,
+      "sha256": "f16b4d5e13406639bd29208ee57f8e677c844a6374494186bc5b75cd5079253e",
+      "sourceSha256": "f16b4d5e13406639bd29208ee57f8e677c844a6374494186bc5b75cd5079253e",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.PayrollDisclosureTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.PayrollDisclosureTest.xml",
+      "bytes": 797,
+      "sha256": "101fec5f3d129dfd1c1d68f9f33db7a520cad8ea01c5fb0b0ea1b4d36dd8398d",
+      "sourceSha256": "101fec5f3d129dfd1c1d68f9f33db7a520cad8ea01c5fb0b0ea1b4d36dd8398d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.PayrollSettlementRaceTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.PayrollSettlementRaceTest.xml",
+      "bytes": 1264,
+      "sha256": "373d5e2b1c875ee1e0afea075fc1ae4f85bffecd64e0397e936c5294f1e58ba5",
+      "sourceSha256": "373d5e2b1c875ee1e0afea075fc1ae4f85bffecd64e0397e936c5294f1e58ba5",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.PayrollSettlementTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.PayrollSettlementTest.xml",
+      "bytes": 3509,
+      "sha256": "cde5e70b1bed37cf85d7cbfcf105afbced0e3fd94e284fd1106b211c4d33ead2",
+      "sourceSha256": "cde5e70b1bed37cf85d7cbfcf105afbced0e3fd94e284fd1106b211c4d33ead2",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.PayrollTextTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.PayrollTextTest.xml",
+      "bytes": 888,
+      "sha256": "92b10f50ae15abc50973a805aa78562e7bd4662e64e255d0a546430d650329a8",
+      "sourceSha256": "92b10f50ae15abc50973a805aa78562e7bd4662e64e255d0a546430d650329a8",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.PayrollWindowsTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.PayrollWindowsTest.xml",
+      "bytes": 2332,
+      "sha256": "231b1cd5a5f38c123236bc5eeb008b0f7aeacfa83905be8bba802db14cf3f98e",
+      "sourceSha256": "231b1cd5a5f38c123236bc5eeb008b0f7aeacfa83905be8bba802db14cf3f98e",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.PlanningContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.PlanningContractTest.xml",
+      "bytes": 4436,
+      "sha256": "102dd658959c8a25e7a9d0ed70cb11cc6831ab4f33e27e1d717c748c4ef3f8b9",
+      "sourceSha256": "102dd658959c8a25e7a9d0ed70cb11cc6831ab4f33e27e1d717c748c4ef3f8b9",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "bytes": 3746,
+      "sha256": "2794d7436b735d0360bcd3b7ab627f55baeeac559544c95970d902d3ee5cac86",
+      "sourceSha256": "2794d7436b735d0360bcd3b7ab627f55baeeac559544c95970d902d3ee5cac86",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "bytes": 2460,
+      "sha256": "f63438cba7be83b82cb9a8f82d1a3fa160705d5553438775ffc25976dabf4945",
+      "sourceSha256": "f63438cba7be83b82cb9a8f82d1a3fa160705d5553438775ffc25976dabf4945",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "bytes": 700,
+      "sha256": "9b3212cac586dce25e9a069716c3fd2b14feba6bc4ad2d4eff441801ed5edb4c",
+      "sourceSha256": "9b3212cac586dce25e9a069716c3fd2b14feba6bc4ad2d4eff441801ed5edb4c",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.ThemeModeTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.ThemeModeTest.xml",
+      "bytes": 852,
+      "sha256": "ec02d23ea2940a8cb6aaf60110061b678a4edcccca516ec695a544f8bf726d30",
+      "sourceSha256": "ec02d23ea2940a8cb6aaf60110061b678a4edcccca516ec695a544f8bf726d30",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "bytes": 2876,
+      "sha256": "fd9a79e2578d85756aac99e028204b5adf9156cd0bc776db657079e0802dd808",
+      "sourceSha256": "fd9a79e2578d85756aac99e028204b5adf9156cd0bc776db657079e0802dd808",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "bytes": 1286,
+      "sha256": "d39cc83b6f05abc07d598d0950a5eb1d0a808cf147d6b3ed04d142cb7642cac8",
+      "sourceSha256": "d39cc83b6f05abc07d598d0950a5eb1d0a808cf147d6b3ed04d142cb7642cac8",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "bytes": 4748,
+      "sha256": "33463e61909663908e5c85d64c0e75e53ac6cdf8c73afe55ade0dd92e367d426",
+      "sourceSha256": "33463e61909663908e5c85d64c0e75e53ac6cdf8c73afe55ade0dd92e367d426",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/junit-release/TEST-com.workpasshub.android.WorkQuantityContractTest.xml",
+      "category": "final-r6-junit",
+      "source": "work/mobile-native-v15/r6-junit-release/TEST-com.workpasshub.android.WorkQuantityContractTest.xml",
+      "bytes": 4668,
+      "sha256": "28ff6b7b48f4485764742b4bc783b3a2c60be4e837c3e08a32a7e48c31866aeb",
+      "sourceSha256": "28ff6b7b48f4485764742b4bc783b3a2c60be4e837c3e08a32a7e48c31866aeb",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/api26-appearance-settings-r6.txt",
+      "category": "final-r6-native",
+      "source": "work/mobile-native-v15/api26-appearance-settings-r6.log",
+      "bytes": 2960,
+      "sha256": "9dc1b00336747c87895115150cc89105d2f3aa229d8ef2548e3b3774f9ef29d5",
+      "sourceSha256": "9dc1b00336747c87895115150cc89105d2f3aa229d8ef2548e3b3774f9ef29d5",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "final-r6/api26/api26-appearance-login-r6.txt",
+      "category": "final-r6-native",
+      "source": "work/mobile-native-v15/api26-appearance-login-r6.log",
+      "bytes": 825,
+      "sha256": "79d7d9db723fa345771365182546da8eb78375ca71046a088f3e32cd0c173e60",
+      "sourceSha256": "79d7d9db723fa345771365182546da8eb78375ca71046a088f3e32cd0c173e60",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "final-r6/api26/api26-install-main-r6.txt",
+      "category": "final-r6-native",
+      "source": "work/mobile-native-v15/api26-install-main-r6.log",
+      "bytes": 38,
+      "sha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+      "sourceSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "final-r6/api26/api26-install-tests-r6.txt",
+      "category": "final-r6-native",
+      "source": "work/mobile-native-v15/api26-install-tests-r6.log",
+      "bytes": 38,
+      "sha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+      "sourceSha256": "c4aa470acafcf8576c15b0f0b5ae7e852d1ec5413372d0e6a9272e788e1306d3",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "final-r6/api26/theme-api26-result-r6.json",
+      "category": "final-r6-native",
+      "source": "work/mobile-native-v15/theme-api26-result-r6.json",
+      "bytes": 1817,
+      "sha256": "bffaedfe50dce7b4477d21aee9569f5566ee1d035d0ab12d78b753072c3605ba",
+      "sourceSha256": "bffaedfe50dce7b4477d21aee9569f5566ee1d035d0ab12d78b753072c3605ba",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/date-dark.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/date-dark.png",
+      "bytes": 89289,
+      "sha256": "313089ed09a9f4e9273d3476321f236c2ca6101c250cec21c099f322af5adbe7",
+      "sourceSha256": "313089ed09a9f4e9273d3476321f236c2ca6101c250cec21c099f322af5adbe7",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/date-light.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/date-light.png",
+      "bytes": 89590,
+      "sha256": "705c2bfed2eb9a6db3d1ac8806aba0eebe313b061d018fd4966735ea458b2403",
+      "sourceSha256": "705c2bfed2eb9a6db3d1ac8806aba0eebe313b061d018fd4966735ea458b2403",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/login-dark.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/login-dark.png",
+      "bytes": 178147,
+      "sha256": "cafa2763129941da8bf664d8cf3d6aebbc5d4c5ba9280d661cc54ac6269e9121",
+      "sourceSha256": "cafa2763129941da8bf664d8cf3d6aebbc5d4c5ba9280d661cc54ac6269e9121",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/login-light.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/login-light.png",
+      "bytes": 177099,
+      "sha256": "80299739fa21c6b936b1f2348769c4d30a202ac21c3611a405aabb46f708cf92",
+      "sourceSha256": "80299739fa21c6b936b1f2348769c4d30a202ac21c3611a405aabb46f708cf92",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/options-dark.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/options-dark.png",
+      "bytes": 143947,
+      "sha256": "d0020262b746a9bc624386d8d0cf5bfbb28445b69f91cc8a6e9cd40ce0c20fe5",
+      "sourceSha256": "d0020262b746a9bc624386d8d0cf5bfbb28445b69f91cc8a6e9cd40ce0c20fe5",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/options-light.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/options-light.png",
+      "bytes": 146211,
+      "sha256": "ea7b1a4f6b72a66027c40c58d9031ffafe415e445535c499e3c4efe504cdfb9d",
+      "sourceSha256": "ea7b1a4f6b72a66027c40c58d9031ffafe415e445535c499e3c4efe504cdfb9d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/options-system.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/options-system.png",
+      "bytes": 146314,
+      "sha256": "abdf0c2f34531a65da2d12e0e153c35aba91f69a7fe1bc95d42f2dfa563d64d8",
+      "sourceSha256": "abdf0c2f34531a65da2d12e0e153c35aba91f69a7fe1bc95d42f2dfa563d64d8",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/time-dark.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/time-dark.png",
+      "bytes": 86461,
+      "sha256": "95fc7ac4b8ed3994977ba09f2f2a02ab3e0f46cf69ae19e4b915eab8d17d1cff",
+      "sourceSha256": "95fc7ac4b8ed3994977ba09f2f2a02ab3e0f46cf69ae19e4b915eab8d17d1cff",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "final-r6/api26/screenshots/time-light.png",
+      "category": "final-r6-screenshot",
+      "source": "work/mobile-native-v15/theme-api26-r6/time-light.png",
+      "bytes": 83574,
+      "sha256": "53a7df5e0f7009f852747167097e50041237042d30747701f98434fd2edc80b0",
+      "sourceSha256": "53a7df5e0f7009f852747167097e50041237042d30747701f98434fd2edc80b0",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "instrumentation-result.ps1",
+      "category": "verification-helper",
+      "source": "mobile/android/qa/instrumentation-result.ps1",
+      "bytes": 1906,
+      "sha256": "cbae07f67938ef123c263b31313caac5258727a701164bd1a93ef063a072586d",
+      "sourceSha256": "cbae07f67938ef123c263b31313caac5258727a701164bd1a93ef063a072586d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r7/android-test-build-r7.txt",
+      "category": "final-r7-test-only",
+      "source": "work/mobile-native-v15/android-test-build-r7.log",
+      "bytes": 3409,
+      "sha256": "b8ac4efce995229a6a4982a83daad5de590e4c646b833d436fd4418fbcdf992c",
+      "sourceSha256": "b8ac4efce995229a6a4982a83daad5de590e4c646b833d436fd4418fbcdf992c",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "test-refresh-r7/native-build-r7.json",
+      "category": "final-r7-test-only",
+      "source": "work/mobile-native-v15/native-build-r7.json",
+      "bytes": 300,
+      "sha256": "9658ae3bc49d1ad5175621e18a78fbb78de022d714b18729ace9d3b49d6177c7",
+      "sourceSha256": "9658ae3bc49d1ad5175621e18a78fbb78de022d714b18729ace9d3b49d6177c7",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r7/native-inputs-before-r7.json",
+      "category": "final-r7-test-only",
+      "source": "work/mobile-native-v15/native-inputs-before-r7.json",
+      "bytes": 11861,
+      "sha256": "0a68c7db23f50b40104a9f81fbdadddd53200ba765a3466429e8b162eaea120d",
+      "sourceSha256": "0a68c7db23f50b40104a9f81fbdadddd53200ba765a3466429e8b162eaea120d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r7/native-inputs-after-r7.json",
+      "category": "final-r7-test-only",
+      "source": "work/mobile-native-v15/native-inputs-after-r7.json",
+      "bytes": 11861,
+      "sha256": "0a68c7db23f50b40104a9f81fbdadddd53200ba765a3466429e8b162eaea120d",
+      "sourceSha256": "0a68c7db23f50b40104a9f81fbdadddd53200ba765a3466429e8b162eaea120d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r8/android-test-build-r8.txt",
+      "category": "final-r8-test-only",
+      "source": "work/mobile-native-v15/android-test-build-r8.log",
+      "bytes": 3409,
+      "sha256": "e6f3b0714b7d4ff001a5ff84415f471faddf47547399a10b6f4f272f69b10e09",
+      "sourceSha256": "e6f3b0714b7d4ff001a5ff84415f471faddf47547399a10b6f4f272f69b10e09",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "test-refresh-r8/native-build-r8.json",
+      "category": "final-r8-test-only",
+      "source": "work/mobile-native-v15/native-build-r8.json",
+      "bytes": 300,
+      "sha256": "ebec6d4943955c1e818c53f495887df5e919967de4b4cce5382e1fde004c1056",
+      "sourceSha256": "ebec6d4943955c1e818c53f495887df5e919967de4b4cce5382e1fde004c1056",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r8/native-inputs-before-r8.json",
+      "category": "final-r8-test-only",
+      "source": "work/mobile-native-v15/native-inputs-before-r8.json",
+      "bytes": 11861,
+      "sha256": "f111c6b0e0b267703388bd73dab1e938012f20ebcdb924a2e5d10a692746c54a",
+      "sourceSha256": "f111c6b0e0b267703388bd73dab1e938012f20ebcdb924a2e5d10a692746c54a",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r8/native-inputs-after-r8.json",
+      "category": "final-r8-test-only",
+      "source": "work/mobile-native-v15/native-inputs-after-r8.json",
+      "bytes": 11861,
+      "sha256": "f111c6b0e0b267703388bd73dab1e938012f20ebcdb924a2e5d10a692746c54a",
+      "sourceSha256": "f111c6b0e0b267703388bd73dab1e938012f20ebcdb924a2e5d10a692746c54a",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r9/android-test-build-r9.txt",
+      "category": "final-r9-test-only",
+      "source": "work/mobile-native-v15/android-test-build-r9.log",
+      "bytes": 3409,
+      "sha256": "50fe34e627733eafd76c009d3a0aefcfce580de618c58bc62a01a75f7edea2b4",
+      "sourceSha256": "50fe34e627733eafd76c009d3a0aefcfce580de618c58bc62a01a75f7edea2b4",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "test-refresh-r9/native-build-r9.json",
+      "category": "final-r9-test-only",
+      "source": "work/mobile-native-v15/native-build-r9.json",
+      "bytes": 300,
+      "sha256": "ef56fa45b0bf06efa4051e410d52cf2d945de17ab41494a71e8be9b9c1a5367d",
+      "sourceSha256": "ef56fa45b0bf06efa4051e410d52cf2d945de17ab41494a71e8be9b9c1a5367d",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r9/native-inputs-before-r9.json",
+      "category": "final-r9-test-only",
+      "source": "work/mobile-native-v15/native-inputs-before-r9.json",
+      "bytes": 11861,
+      "sha256": "947f4f808aa612fadc2ce93b131aee00aabe9b9af7b030010440722c65089513",
+      "sourceSha256": "947f4f808aa612fadc2ce93b131aee00aabe9b9af7b030010440722c65089513",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "test-refresh-r9/native-inputs-after-r9.json",
+      "category": "final-r9-test-only",
+      "source": "work/mobile-native-v15/native-inputs-after-r9.json",
+      "bytes": 11861,
+      "sha256": "947f4f808aa612fadc2ce93b131aee00aabe9b9af7b030010440722c65089513",
+      "sourceSha256": "947f4f808aa612fadc2ce93b131aee00aabe9b9af7b030010440722c65089513",
+      "transformation": "none; byte-identical copy"
+    }
+  ]
+}

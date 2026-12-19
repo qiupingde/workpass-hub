@@ -1,0 +1,45 @@
+✔ payroll preview shows only authorized pending leave and month-scoped submitted claims as advisory (4131.735ms)
+✔ pending-source advisory is not returned after membership revocation during read (1281.7283ms)
+✔ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (4494.3417ms)
+✔ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (2110.9923ms)
+✔ batch candidate inspection is advisory, paginated and tenant scoped (10953.8872ms)
+✔ pending timesheet is excluded from payroll and approval invalidates the earlier preview (4116.4508ms)
+✔ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (1937.2849ms)
+✔ payroll receipt replay rejects malformed or action-incompatible objects (2776.6417ms)
+✔ disabling self payslip blocks published payroll and acknowledgement replay without disabling clock (3643.7517ms)
+✔ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (3522.8814ms)
+✔ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (4742.9136ms)
+✔ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (2018.7486ms)
+✔ PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage (1372.6346ms)
+✔ advance candidates fail closed when internal staged installments exist (1983.0619ms)
+✔ advance candidates show missing cash evidence as unknown and cannot select it (2354.2075ms)
+✔ source payroll preview rejects future cash before calculating a deduction (2354.446ms)
+✔ PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal (4868.899ms)
+✔ PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once (4936.8841ms)
+✔ PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap (14226.8489ms)
+✔ PA11 complete rich business day is paid across two months once, with external-month adopted-date protection (10309.9567ms)
+✔ PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight (2079.8236ms)
+✔ PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary (2356.2539ms)
+✔ PA14 new source snapshots fail closed for missing, malformed, mismatched identity and inconsistent amounts (3909.7923ms)
+✔ PA15 original legacy finance receipts recover before changed person preconditions, but never after actor revocation (1338.1631ms)
+✔ PA16 final unpaid leave approval is blocked by adopted payroll, while rejection remains possible (2766.4217ms)
+✔ PA17 a rich external-business-day claim blocks approved leave revocation outside the payroll month (6889.9141ms)
+✔ PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid (17473.001ms)
+PAYROLL_UNION_METRIC {"label":"PA19_union_preview","calls":27,"batches":5,"statements":52,"maxStatementsPerBatch":11,"maxSqlBytes":4314,"maxBindingsPerStatement":34,"maxBoundValueBytes":1157,"totalBoundBytes":17146,"failedCalls":0}
+PAYROLL_UNION_METRIC {"label":"PA19_union_approve","calls":26,"batches":6,"statements":114,"maxStatementsPerBatch":56,"maxSqlBytes":7147,"maxBindingsPerStatement":38,"maxBoundValueBytes":21449,"totalBoundBytes":65950,"failedCalls":0}
+✔ PA19 union loading preserves each saved statement window and ignores policy versions outside that window (5448.3134ms)
+✔ PA20 complete rich source dates freeze a next-month dependency without a work slice; precise day claims and released claims do not overlock (14805.3886ms)
+✔ PA25 a manual absence over approved worked minutes blocks instead of paying and deducting the same time (1918.006ms)
+✔ experimental reimbursement freezes approved claim, blocks payments and releases on unpaid void (4979.2395ms)
+✔ experimental claim approval and external payment compete atomically (2152.1021ms)
+✔ experimental full cash payment allocates several approved claims and reverses all atomically (3032.1698ms)
+✔ experimental bank reconciliation and return keep multiple claims in step with full payroll (6577.0274ms)
+✔ a legacy overnight time source cannot reuse one unknown break to hide two days of absence overlap (3243.5082ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193314.3797

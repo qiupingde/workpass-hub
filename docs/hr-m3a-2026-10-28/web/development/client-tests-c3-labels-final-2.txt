@@ -1,0 +1,18 @@
+✔ system payroll labels localize calculated categories without replacing custom or legacy labels (0.9795ms)
+✔ payroll amount input parses cents without binary rounding and rejects silent coercion or limits (0.2733ms)
+✔ payroll dates and midnight are explicit and do not normalize invalid calendar input (1.0587ms)
+✔ policy mode compatibility prevents duplicate absence/adjustment or canonical/detailed premiums (0.8357ms)
+✔ intent validation keeps manual/absence explanations and month ranges explicit (0.2498ms)
+✔ payroll journal freezes source and intent fingerprints and separates minimal finance command replay (0.4642ms)
+✔ minimal mutation receipts validate type and original action without restoring hidden amounts (0.1817ms)
+✔ unknown writes retain exact input across recovery rejection while initial validated rejections are definitive (15.029ms)
+✔ payroll recovery envelope is origin user company isolated with bounded lifetime (0.6203ms)
+✔ payroll public state meanings have bilingual labels without conflating void, published and acknowledgement (6.6453ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 361.5061

@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+process.env.M2C3D_FIXTURE_PATH='work/m2c3d/web-blocker-fixture-private.json';
+process.env.M2C3D_BASE='http://localhost:3138';
+const {api,state}=await import('./fixture-lib.mjs');
+const [role,action,round='candidate4']=process.argv.slice(2);
+assert.ok(['hr','employee'].includes(role));assert.ok(['read','disable','restore'].includes(action));
+assert.ok(['candidate4','candidate5'].includes(round));
+const f=state.companies.web;
+assert.equal(f.companyId,'910ececd-9fc9-4876-b848-0af2baa999a6');
+const filepath=round==='candidate4'?`work/m2c3d/web-membership-${role}.json`:`work/m2c3d/web-membership-${role}-${round}.json`;
+const history=existsSync(filepath)?JSON.parse(readFileSync(filepath,'utf8')):{role,companyId:f.companyId,events:[]};
+const projection=m=>({id:m.id,userId:m.userId,personId:m.personId,role:m.role,active:m.active,version:m.version});
+const get=async()=>{
+ const w=await api(`workspace?companyId=${f.companyId}`,f.companyId);
+ const m=w.members.find(x=>x.userId===state.accounts[role].userId);
+ assert.ok(m);assert.equal(m.role,role);assert.equal(m.personId,role==='employee'?f.people.primary.id:null);return projection(m);
+};
+const before=await get();
+if(action==='disable'){
+ assert.equal(before.active,true);assert.ok(!history.disabled,'One controlled disable per actor');
+ history.original=before;history.prepared={action,version:before.version};writeFileSync(filepath,JSON.stringify(history,null,2)+'\n');
+ await api('command',f.companyId,'member.save',{id:before.id,email:state.accounts[role].email,role,personId:before.personId,active:false,version:before.version,changeReason:'Synthetic local Web entitlement permission recovery acceptance'});
+ const after=await get();assert.equal(after.active,false);assert.equal(after.version,before.version+1);history.disabled=after;history.events.push({action,before,after});
+}else if(action==='restore'){
+ assert.ok(history.disabled);assert.deepEqual(before,history.disabled);assert.equal(before.active,false);
+ await api('command',f.companyId,'member.save',{id:before.id,email:state.accounts[role].email,role,personId:before.personId,active:true,version:before.version,changeReason:'Restore exact synthetic membership after Web permission acceptance'});
+ const after=await get();assert.equal(after.active,true);assert.equal(after.version,before.version+1);history.restored=after;history.events.push({action,before,after});
+}else history.events.push({action,current:before});
+history.scriptSha256=createHash('sha256').update(readFileSync('work/m2c3d/web-membership-control.mjs')).digest('hex');
+writeFileSync(filepath,JSON.stringify(history,null,2)+'\n');console.log(JSON.stringify({action,role,current:await get()}));

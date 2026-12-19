@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "scope": "M1 leave-management backend",
+  "baseline": "2a19c8b8197c78352391629c2e616876d4e87061",
+  "generatedAtUtc": "2026-10-27T03:39:22.070965+00:00",
+  "productionTouched": false,
+  "externalMessagesSent": false,
+  "runs": [
+    {
+      "name": "SQLite isolated regression",
+      "command": "node --import tsx --test tests/hr-leave-management.test.ts tests/hr-leave.test.ts tests/hr-mobile-inbox.test.ts tests/hr-core.test.ts",
+      "tests": 54,
+      "passed": 54,
+      "failed": 0,
+      "skipped": 0,
+      "log": "docs/hr-m1-2026-10-27/evidence/leave-regression-sqlite.tap",
+      "logSha256": "387aa71896bcad0059b9e63589e7fa6404489c24c9835e23ebf6bbed5068a3f0",
+      "cases": [
+        {
+          "name": "explicit company membership; a company administrator cannot access another tenant",
+          "status": "passed",
+          "durationMs": 15.5593
+        },
+        {
+          "name": "foreman reads only assigned minimal personnel and cannot grant roles or read payroll",
+          "status": "passed",
+          "durationMs": 45.6391
+        },
+        {
+          "name": "last active administrator is protected, including concurrent demotions",
+          "status": "passed",
+          "durationMs": 106.121
+        },
+        {
+          "name": "submitted application preserves a snapshot and status cannot be edited through generic save",
+          "status": "passed",
+          "durationMs": 122.8282
+        },
+        {
+          "name": "optimistic concurrent edits commit once and timeline is in the same atomic batch",
+          "status": "passed",
+          "durationMs": 35.3374
+        },
+        {
+          "name": "documents and medical histories are role-filtered; storage keys never enter workspace DTOs",
+          "status": "passed",
+          "durationMs": 87.865
+        },
+        {
+          "name": "IPA extensions and permit renewal issuance produce distinct dated events",
+          "status": "passed",
+          "durationMs": 85.9461
+        },
+        {
+          "name": "closing an assignment preserves recorded responsibilities, including a concurrent time entry",
+          "status": "passed",
+          "durationMs": 239.3436
+        },
+        {
+          "name": "dedicated audit rows reconstruct edits, identify actors and respect sensitive scopes",
+          "status": "passed",
+          "durationMs": 91.7653
+        },
+        {
+          "name": "HR and caseworkers can maintain application salary terms without payroll privileges",
+          "status": "passed",
+          "durationMs": 82.2038
+        },
+        {
+          "name": "company-defined categories allow many per worker and retain archived assignment history",
+          "status": "passed",
+          "durationMs": 261.2303
+        },
+        {
+          "name": "category mutations enforce company, role and optimistic concurrency boundaries",
+          "status": "passed",
+          "durationMs": 146.3373
+        },
+        {
+          "name": "published conditional routes freeze revisions and explicit employee approvers can review only their stage",
+          "status": "passed",
+          "durationMs": 573.9667
+        },
+        {
+          "name": "any concurrent reviewers advance exactly once; all approvals require both decisions and do not use balance early",
+          "status": "passed",
+          "durationMs": 517.9543
+        },
+        {
+          "name": "server day, half-day and hours previews match charged segments and exclude holidays",
+          "status": "passed",
+          "durationMs": 366.6375
+        },
+        {
+          "name": "concurrent distinct applications cannot spend the same balance and retry cannot reserve twice",
+          "status": "passed",
+          "durationMs": 325.2001
+        },
+        {
+          "name": "approval versus withdrawal and repeated rejection release or consume one reservation only",
+          "status": "passed",
+          "durationMs": 362.2233
+        },
+        {
+          "name": "self approval, cross-company access, changed binding and revoked stage member are rejected",
+          "status": "passed",
+          "durationMs": 525.1542
+        },
+        {
+          "name": "foreman nodes require every requested calendar date again at decision, including non-working gaps",
+          "status": "passed",
+          "durationMs": 249.1883
+        },
+        {
+          "name": "configuration and calendar obey private projections; inbox follows the current workflow stage",
+          "status": "passed",
+          "durationMs": 218.7555
+        },
+        {
+          "name": "monthly accrual needs confirmed employment and excludes partial, ended and interrupted months",
+          "status": "passed",
+          "durationMs": 230.7597
+        },
+        {
+          "name": "annual zero grant is recorded once and policy publication cannot retroactively regrant",
+          "status": "passed",
+          "durationMs": 185.2202
+        },
+        {
+          "name": "pending request survives later policy publication and applies its frozen duration and unit",
+          "status": "passed",
+          "durationMs": 230.6815
+        },
+        {
+          "name": "negative-balance policy is explicit; ordinary adjustment cannot consume reserved leave",
+          "status": "passed",
+          "durationMs": 386.9565
+        },
+        {
+          "name": "explicit any/all approver lists cannot silently shrink after revocation or include the applicant",
+          "status": "passed",
+          "durationMs": 650.0217
+        },
+        {
+          "name": "old companies accept explicit day units and old requests stay legacy after policy publication",
+          "status": "passed",
+          "durationMs": 278.2885
+        },
+        {
+          "name": "24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits",
+          "status": "passed",
+          "durationMs": 259.6496
+        },
+        {
+          "name": "completed reviewer history stays readable and the same reviewer receives a fresh next-stage inbox item",
+          "status": "passed",
+          "durationMs": 424.0382
+        },
+        {
+          "name": "management HTTP enforces session/CSRF/company boundaries and localizes preview blockers",
+          "status": "passed",
+          "durationMs": 4770.4203
+        },
+        {
+          "name": "finance cannot bypass private leave balances or reasons through workspace audit and timeline",
+          "status": "passed",
+          "durationMs": 299.1956
+        },
+        {
+          "name": "an employment change between monthly planning and atomic application cannot over-accrue",
+          "status": "passed",
+          "durationMs": 222.2973
+        },
+        {
+          "name": "annual accrual follows the company year at the UTC year boundary",
+          "status": "passed",
+          "durationMs": 182.2344
+        },
+        {
+          "name": "submit binds the caller, paginates and handles concurrent retries with one audit",
+          "status": "passed",
+          "durationMs": 61.3553
+        },
+        {
+          "name": "overlap races, inclusive endpoints, invalid dates and date-range limit are enforced",
+          "status": "passed",
+          "durationMs": 75.4831
+        },
+        {
+          "name": "withdrawal and rejection release dates; approval is final and creates no payroll or time",
+          "status": "passed",
+          "durationMs": 193.9706
+        },
+        {
+          "name": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "status": "passed",
+          "durationMs": 166.9041
+        },
+        {
+          "name": "competing review and withdrawal commit one final state and transition audit",
+          "status": "passed",
+          "durationMs": 80.452
+        },
+        {
+          "name": "revoked membership and changed employee binding cannot commit a request or receipt",
+          "status": "passed",
+          "durationMs": 52.925
+        },
+        {
+          "name": "HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict",
+          "status": "passed",
+          "durationMs": 4320.5907
+        },
+        {
+          "name": "adjacent assignments cover every leave date, and withdrawing coverage removes review authority",
+          "status": "passed",
+          "durationMs": 148.8065
+        },
+        {
+          "name": "two reviewers cannot approve and reject the same version or repeat a terminal transition",
+          "status": "passed",
+          "durationMs": 35.6216
+        },
+        {
+          "name": "revoked reviewer role blocks a stale context without a transition or audit",
+          "status": "passed",
+          "durationMs": 35.6775
+        },
+        {
+          "name": "rebinding and promoting an applicant does not allow self approval or idempotency key reuse",
+          "status": "passed",
+          "durationMs": 73.8613
+        },
+        {
+          "name": "HTTP refreshes company access and employee binding on an existing authenticated session",
+          "status": "passed",
+          "durationMs": 126.8801
+        },
+        {
+          "name": "inbox exposes a bounded safe projection, stable pagination and current unread count without dispatch",
+          "status": "passed",
+          "durationMs": 673.8264
+        },
+        {
+          "name": "mark-read persists only the caller notice, clears its unread count and never approves a timesheet",
+          "status": "passed",
+          "durationMs": 246.0152
+        },
+        {
+          "name": "another user or company cannot mark someone else notice read",
+          "status": "passed",
+          "durationMs": 380.3952
+        },
+        {
+          "name": "changed membership/source invalidates old notice access even with a stale caller context",
+          "status": "passed",
+          "durationMs": 199.3452
+        },
+        {
+          "name": "foreman inbox obeys assignment scope and removes read notices after reassignment",
+          "status": "passed",
+          "durationMs": 166.6538
+        },
+        {
+          "name": "employee sees an honest empty inbox when no current source is authorized, and malformed queries are rejected",
+          "status": "passed",
+          "durationMs": 110.7949
+        },
+        {
+          "name": "real leave submission produces reviewer inbox work and approved results for only the employee; reading is never approval",
+          "status": "passed",
+          "durationMs": 318.3677
+        },
+        {
+          "name": "leave result window is 30 days and old result/changed employee bindings cannot be marked read",
+          "status": "passed",
+          "durationMs": 182.5914
+        },
+        {
+          "name": "leave reviewer notifications reuse complete dated assignment scope and exclude self review",
+          "status": "passed",
+          "durationMs": 174.0074
+        },
+        {
+          "name": "cancelling leave removes reviewer work and produces only an employee result without an external delivery",
+          "status": "passed",
+          "durationMs": 205.817
+        }
+      ],
+      "originalLocalLog": "work/m1-leave-management/sqlite-final.tap"
+    },
+    {
+      "name": "Real local D1 isolated M1 suite",
+      "command": "$env:HR_LEAVE_MANAGEMENT_D1='1'; node --import tsx --test tests/hr-leave-management.test.ts",
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "log": "docs/hr-m1-2026-10-27/evidence/leave-management-d1.tap",
+      "logSha256": "7c82b5103c65e1706dbace0ae1b15c16fa84d08e55bae35cdd408b9f45defc9b",
+      "cases": [
+        {
+          "name": "published conditional routes freeze revisions and explicit employee approvers can review only their stage",
+          "status": "passed",
+          "durationMs": 2281.1405
+        },
+        {
+          "name": "any concurrent reviewers advance exactly once; all approvals require both decisions and do not use balance early",
+          "status": "passed",
+          "durationMs": 1994.4339
+        },
+        {
+          "name": "server day, half-day and hours previews match charged segments and exclude holidays",
+          "status": "passed",
+          "durationMs": 2272.9537
+        },
+        {
+          "name": "concurrent distinct applications cannot spend the same balance and retry cannot reserve twice",
+          "status": "passed",
+          "durationMs": 1764.0453
+        },
+        {
+          "name": "approval versus withdrawal and repeated rejection release or consume one reservation only",
+          "status": "passed",
+          "durationMs": 1759.7846
+        },
+        {
+          "name": "self approval, cross-company access, changed binding and revoked stage member are rejected",
+          "status": "passed",
+          "durationMs": 2095.5259
+        },
+        {
+          "name": "foreman nodes require every requested calendar date again at decision, including non-working gaps",
+          "status": "passed",
+          "durationMs": 1389.8239
+        },
+        {
+          "name": "configuration and calendar obey private projections; inbox follows the current workflow stage",
+          "status": "passed",
+          "durationMs": 1487.9493
+        },
+        {
+          "name": "monthly accrual needs confirmed employment and excludes partial, ended and interrupted months",
+          "status": "passed",
+          "durationMs": 1288.6579
+        },
+        {
+          "name": "annual zero grant is recorded once and policy publication cannot retroactively regrant",
+          "status": "passed",
+          "durationMs": 1209.7453
+        },
+        {
+          "name": "pending request survives later policy publication and applies its frozen duration and unit",
+          "status": "passed",
+          "durationMs": 1497.2373
+        },
+        {
+          "name": "negative-balance policy is explicit; ordinary adjustment cannot consume reserved leave",
+          "status": "passed",
+          "durationMs": 2470.5239
+        },
+        {
+          "name": "explicit any/all approver lists cannot silently shrink after revocation or include the applicant",
+          "status": "passed",
+          "durationMs": 3508.1614
+        },
+        {
+          "name": "old companies accept explicit day units and old requests stay legacy after policy publication",
+          "status": "passed",
+          "durationMs": 1385.6765
+        },
+        {
+          "name": "24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits",
+          "status": "passed",
+          "durationMs": 1666.8306
+        },
+        {
+          "name": "completed reviewer history stays readable and the same reviewer receives a fresh next-stage inbox item",
+          "status": "passed",
+          "durationMs": 2140.1711
+        },
+        {
+          "name": "management HTTP enforces session/CSRF/company boundaries and localizes preview blockers",
+          "status": "passed",
+          "durationMs": 6430.6608
+        },
+        {
+          "name": "finance cannot bypass private leave balances or reasons through workspace audit and timeline",
+          "status": "passed",
+          "durationMs": 1683.1659
+        },
+        {
+          "name": "an employment change between monthly planning and atomic application cannot over-accrue",
+          "status": "passed",
+          "durationMs": 1136.0085
+        },
+        {
+          "name": "annual accrual follows the company year at the UTC year boundary",
+          "status": "passed",
+          "durationMs": 1172.4626
+        }
+      ],
+      "originalLocalLog": "work/m1-leave-management/d1-final.tap"
+    },
+    {
+      "name": "TypeScript",
+      "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+      "exitCode": 0,
+      "log": "docs/hr-m1-2026-10-27/evidence/typecheck.txt",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalLocalLog": "work/m1-leave-management/typecheck-final.log"
+    }
+  ],
+  "uniqueM1Cases": 20,
+  "sourceFiles": [
+    {
+      "path": "UPGRADING.md",
+      "sha256": "33d2efa7709083b04979d3b576014b0e4e4ec12701a6b48492529dc317d7d17f"
+    },
+    {
+      "path": "migrations/d1/0003_leave_management.sql",
+      "sha256": "56ecce0109cd39bad58dd1f736d616f2a0e047ec84ad0743395c17d8c3094a0d"
+    },
+    {
+      "path": "src/config/db/hr-leave-management-schema.ts",
+      "sha256": "061c9bb81f2d9bc5ca7df7c3c62b39a55b3c1e63c9129a75755d6ce41c26fad0"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "071702d21f286039894e298b678dbcf599dcac216d654f243f3e91c4ef06ac18"
+    },
+    {
+      "path": "src/config/hr/leave-management.ts",
+      "sha256": "7bc7d006c0b4abf47dd8119d1e80a6139748e913eed25ec584d3a7f6bc5f8976"
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "sha256": "677c3386307c351cd14ef8c6f0ebb47cadf304d3a329b7b2cdf018800e5e8e06"
+    },
+    {
+      "path": "src/modules/hr/leave.ts",
+      "sha256": "b4d38971ade3c9a2d9b80d145536be4d4c3c5e2928f9228b30eb84323ea9592d"
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "sha256": "57985c263a78e8c652ec4fb6de93930167f7864750225da2beccb8f4745341b0"
+    },
+    {
+      "path": "src/modules/hr/operations/write.ts",
+      "sha256": "bf152d1a3c0dddcf1cdf6588093e4250d5a5842f3bc5b7b89da3df8cea682adf"
+    },
+    {
+      "path": "src/routes/api/hr/leave-management.ts",
+      "sha256": "fe0d919fa6fbe46a5f7ff5f70a8e08c70bfd1810d57a9cbd2a97a62b7ac8bc65"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "3115d9798721b7d66402a064aa567fea9674e08581b33b81b0660347d10f2267"
+    },
+    {
+      "path": "src/server/hr/leave-management-errors.ts",
+      "sha256": "f09f20c82a0659d625d8875a1ec99fc5cffcafae801366adff828e775a67a0f7"
+    },
+    {
+      "path": "src/server/hr/mobile-inbox.ts",
+      "sha256": "8eb22b9e6c5cf4a408f6373c9665ca0196cebd7232c6c5e57d02c9e041375435"
+    },
+    {
+      "path": "tests/hr-leave-management.test.ts",
+      "sha256": "0d8c9bd76bc6ef7b6e1a4a4575d964adc9b1af3d7f39235f2193de0556ef92f2"
+    },
+    {
+      "path": "src/modules/hr/leave-management/balances.ts",
+      "sha256": "dccc30f94b13fbe5f84bcb5f396a790013f6efe87dd7b5f035bb0e181f59b5a8"
+    },
+    {
+      "path": "src/modules/hr/leave-management/calendar.ts",
+      "sha256": "a37eb328b1e76fa1ada457277cb18faecb2dde68913dd834f5c40ab9fc55c182"
+    },
+    {
+      "path": "src/modules/hr/leave-management/configuration.ts",
+      "sha256": "90add4b33b6993b19937bc9be3d780de2243d321d163c5d3d79af3f998bed015"
+    },
+    {
+      "path": "src/modules/hr/leave-management/index.ts",
+      "sha256": "c20565ea54dd3ddc462d1cf5b65f5c82a742350b9f517c2935178899000e3988"
+    },
+    {
+      "path": "src/modules/hr/leave-management/preview.ts",
+      "sha256": "56c5fdbecf3cfefd244024666613e26a94a0cb1c3403a41b5dd252abe3c72561"
+    },
+    {
+      "path": "src/modules/hr/leave-management/requests.ts",
+      "sha256": "2925df7a6351cb1cc0072ad5a45c9f1080c2f3e41a97b467efc9614d17bdfb94"
+    },
+    {
+      "path": "src/modules/hr/leave-management/scope.ts",
+      "sha256": "1b881e07515141572b24c589f26c078b5e5c3d5cf77a7cb98f1e31fdfd54331a"
+    },
+    {
+      "path": "src/modules/hr/leave-management/shared.ts",
+      "sha256": "b54801bcc57390ec5a58737a705023e7f3eda3ecfd98fa120a3e9283cdfe1d59"
+    }
+  ],
+  "limitations": [
+    "Cross-year requests must be split; half-day/hour requests are single-date; at most 31 natural dates.",
+    "Daily paid interval is contiguous; split shifts, automatic breaks and statutory policy defaults are not supplied.",
+    "Monthly accrual counts completed calendar months fully covered by confirmed employment; no scheduler, proration, carry-over or expiry engine.",
+    "Explicit approver invalidation blocks new submission or pending decisions; no delegation, automatic replacement or repair engine.",
+    "Approved leave cannot be cancelled through the pending-withdrawal API.",
+    "Balance API returns the latest 100 retained ledger entries per policy/year.",
+    "HR schema support is SQLite/D1; PostgreSQL/MySQL HR paths are not implemented or tested.",
+    "This backend suite does not assert Web/Android UI, actual bank submission, payroll deductions or biometric PAD performance."
+  ],
+  "resolvedFindings": [
+    "Explicit any/all list silently shrinking after approver invalidation: blocked with non-self eligibility checks.",
+    "Finance access to private leave balance and reasons via workspace audit/timeline: dedicated leave sensitivity and permission filter.",
+    "Employment source changed between monthly planning and atomic apply: complete source snapshot guard.",
+    "31-date D1 expression-depth error: bounded JSON segment join.",
+    "Annual zero grant and company/UTC year boundary: explicit persisted grant marker.",
+    "Same reviewer next-stage notice incorrectly kept prior read state: source version in private inbox event key."
+  ],
+  "commitStateAtAudit": "uncommitted"
+}

@@ -1,0 +1,73 @@
+{
+  "baseCommit": "535b65fbfa83ae889a7c6e087ceb1014551af150",
+  "candidate": "C3",
+  "base": "http://127.0.0.1:3228",
+  "artifactManifest": "4bb42519252fbe5982ada6ddabb8bd148cf68ca283d4fc3ad36367adf1e6ab45",
+  "runIdHash": "543f747bb22b07544201bdbdcadc5150147dbb0b30599ed3df9bec585d04283c",
+  "scope": "Real HTTP, isolated synthetic companies; no browser UI or external bank payment",
+  "passed": true,
+  "checks": [
+    {
+      "name": "RH01 create isolated companies and configure all six real memberships",
+      "passed": true,
+      "at": "2026-10-28T07:34:18.800Z"
+    },
+    {
+      "name": "RH02 non-admin roles cannot elevate membership and the last administrator is protected",
+      "passed": true,
+      "at": "2026-10-28T07:34:18.863Z"
+    },
+    {
+      "name": "RH03 active employee requires unique personnel binding and unsupported HR custom role is rejected",
+      "passed": true,
+      "at": "2026-10-28T07:34:18.907Z"
+    },
+    {
+      "name": "RH04 cross-company context and foreign record identifiers cannot bypass tenant scope",
+      "passed": true,
+      "at": "2026-10-28T07:34:18.921Z"
+    },
+    {
+      "name": "RH05 person write matrix allows admin HR caseworker and rejects finance foreman employee",
+      "passed": true,
+      "at": "2026-10-28T07:34:19.010Z"
+    },
+    {
+      "name": "RH06 foreman sees assigned people only and cannot enter unassigned or out-of-date work",
+      "passed": true,
+      "at": "2026-10-28T07:34:19.116Z"
+    },
+    {
+      "name": "RH07 source payroll requires independent approval and supports real employee publication",
+      "passed": true,
+      "at": "2026-10-28T07:34:54.805Z"
+    },
+    {
+      "name": "RH08 six-role adjustment management matrix and creator self-approval rejection",
+      "passed": true,
+      "at": "2026-10-28T07:35:38.221Z"
+    },
+    {
+      "name": "RH09 acknowledgement binds original envelope and employee identity, including revocation recovery",
+      "passed": true,
+      "at": "2026-10-28T07:35:38.471Z"
+    },
+    {
+      "name": "RH10 employee rebinding immediately hides prior person records and cannot recover their receipt",
+      "passed": true,
+      "at": "2026-10-28T07:36:08.856Z"
+    },
+    {
+      "name": "RH11 promotion does not permit beneficiary self-approval and restoring role removes management access",
+      "passed": true,
+      "at": "2026-10-28T07:36:09.323Z"
+    },
+    {
+      "name": "RH12 revoked finance cannot recover original write receipt or perform management writes",
+      "passed": true,
+      "at": "2026-10-28T07:36:09.460Z"
+    }
+  ],
+  "failedCheck": null,
+  "completedAt": "2026-10-28T07:36:09.463Z"
+}

@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "request": [
+    {
+      "status": "approved",
+      "version": 3,
+      "reviewed_by": "test-new"
+    }
+  ],
+  "task": [
+    {
+      "user_id": "test-new",
+      "decision": "approved"
+    },
+    {
+      "user_id": "test-old",
+      "decision": "pending"
+    }
+  ],
+  "reassignment": [
+    {
+      "actor_id": "test-owner",
+      "request_version": 1
+    }
+  ],
+  "ledger": [
+    {
+      "kind": "reserve",
+      "minutes": 480,
+      "actor_id": "test-worker"
+    },
+    {
+      "kind": "use",
+      "minutes": 480,
+      "actor_id": "test-new"
+    }
+  ]
+}

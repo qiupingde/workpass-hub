@@ -1,0 +1,76 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - button "English"
+  - heading "个人公假日期" [level=1]:
+    - text: 个人公假日期
+  - paragraph: 查看公假对本人的适用日期；HR可说明依据后调整日期。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+  - navigation "个人公假日期":
+    - button "记录与历史"
+    - button "新增个人公假日期"
+    - link "公司工作日历":
+      - /url: /zh/hr-leave?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&view=configuration&section=workCalendar
+    - button "刷新"
+  - paragraph: Asia/Singapore
+  - paragraph: 未建立跨权益互斥规则
+  - generic: 月份
+  - textbox "月份": 2026-10
+  - generic: 状态
+  - combobox "状态":
+    - option "全部当前与历史" [selected]
+    - option "草稿"
+    - option "已确认"
+    - option "已被替代"
+    - option "已取消"
+  - heading "人员" [level=3]
+  - textbox "搜索人员"
+  - button "M3B2 Web employee"
+  - generic: "总计: 1 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - paragraph: 按公司原公假日或个人适用日筛选；同一记录只计一次。历史详情不依赖当前排班。
+  - paragraph: 这个范围没有可读取的记录
+  - generic: "总计: 0 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+- region "Notifications alt+T"

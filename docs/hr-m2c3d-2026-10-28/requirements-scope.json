@@ -1,0 +1,2422 @@
+{
+  "createdAt": "2026-10-27T19:06:39.020434+00:00",
+  "baselineCommit": "ea6b37c",
+  "status": "layered_actual_acceptance_with_retained_scope",
+  "currentSourceObservationOnly": false,
+  "purpose": "C3D子条件追溯；不更改既有181矩阵或32图历史审计，不计算产品完成率",
+  "documents": [
+    {
+      "id": "W1",
+      "path": "materials/requirements/HR系统.docx",
+      "sha256": "639ab92ee532a782064d0ade7b71a3e94a26bea7ac1b76c871e91761088877d1",
+      "xmlSha256": "3d296c24f8f364ad9bf631a3f873fb64b3842d2c1ae4a129d6eb3a8617ac0f48",
+      "matchesPriorExtraction": true,
+      "selected": [
+        {
+          "ref": "W1:P026",
+          "text": "考勤、假期、工资，想由系统计算。",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": false
+        },
+        {
+          "ref": "W1:T09:R005",
+          "text": "Sunday / Public Holiday 休息日与公共假期 | 系统计算 + 公共假期表",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W1:T09:R007",
+          "text": "Annual / Sick / Hospitalisation / Other Leave 各类假期 | 手动录入",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W1:T09:R008",
+          "text": "MC 病假单 | 手动录入",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W1:T09:R009",
+          "text": "Leave Balance 假期余额 | 系统计算",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        }
+      ]
+    },
+    {
+      "id": "W2",
+      "path": "materials/requirements/HR系统录入需求_简版_2026-10-14.docx",
+      "sha256": "9d692f13babeca157cf0402998344cc5bfd8fc0b4ec0ba0c6591ddadc79ae7ae",
+      "xmlSha256": "70236a5bef74ea5da936a287e4da7f90e80ab7eea7b86dd620b6327d79d14864",
+      "matchesPriorExtraction": true,
+      "selected": [
+        {
+          "ref": "W2:T05:R008",
+          "text": "Sunday / Public Holiday 休息日与公共假期 | 系统计算 + 公共假期表",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W2:T06:R002",
+          "text": "Annual Leave 年假 | 手动录入（系统按入职日累计）",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W2:T06:R003",
+          "text": "Sick Leave 病假 | 手动录入",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W2:T06:R004",
+          "text": "Hospitalisation Leave 住院假 | 手动录入",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W2:T06:R005",
+          "text": "No-Pay / Other Leave 其他假期 | 手动录入",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W2:T06:R006",
+          "text": "Leave Balance 假期余额 | 系统计算",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W2:T06:R007",
+          "text": "MC Date / Days / Clinic 病假单资料 | 手动录入",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        }
+      ]
+    },
+    {
+      "id": "W3",
+      "path": "materials/reports/WorkPassHub_需求检查点与银行工资导出调研_2026-10-26.docx",
+      "sha256": "0a6760a50d0b5245ace723f917c313c2791738f79c99b95b6dcd39f907ce7aeb",
+      "xmlSha256": "5d5ef56b3aaa19910a296f60980e7969bee0755be21fe8b4b169203824b8ce56",
+      "matchesPriorExtraction": true,
+      "selected": [
+        {
+          "ref": "W3:T10:R008",
+          "text": "SHR-007\nP1 | 迟到抵消加班、公共假期抵消等竞品选项默认不直接照搬；规则获确认且提供合法计算例子后才能启用。 | S10 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T10:R009",
+          "text": "SHR-008\nP1 | 最大工时、加班上限及分段扣减的单位明确；超限仅提示或阻止哪一步可配置并有审批记录。 | S11 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R002",
+          "text": "LEV-001\nP1 | 年假、病假、住院假和其他假期定义适用人员、资格起日、计量单位和附件要求。 | S01 原需 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R003",
+          "text": "LEV-002\nP1 | 余额显示已获、已用、预占、剩余和到期；按比例、结转、过期及人工调整都有来源流水。 | S01 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R004",
+          "text": "LEV-003\nP1 | 月历可切换公司月份和类别；按权限显示团队休假，不向普通员工公开同事病因或医疗附件。 | S01 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R005",
+          "text": "LEV-004\nP1 | 按整天、半天或小时申请时检查重叠和班次，休息日及公共假期是否占额由规则确定。 | S01 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R006",
+          "text": "LEV-005\nP1 | 提交、批准、驳回、取消和撤回分别处理额度占用；并发申请不会让可用余额穿透。 | S01 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R007",
+          "text": "LEV-006\nP1 | 病假单MC可私有上传和授权查看；补件和逾期有状态，普通工头仅见必要出勤信息。 | 原需 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R008",
+          "text": "LEV-007\nP1 | 批准无薪假与工资扣款关联；同一假期不同时按缺勤和无薪假重复扣减。 | S16 S18 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        },
+        {
+          "ref": "W3:T11:R009",
+          "text": "LEV-008\nP1 | 员工能查申请历史、审批意见及当期余额快照；工资单上的假期余额口径与页面相符。 | S01 S04 | C | 待验收\n证据____",
+          "freshXmlRowMatchesIgnoringParagraphBreaks": true
+        }
+      ]
+    }
+  ],
+  "historicalTraceability": {
+    "path": "docs/qa-2026-10-26/traceability.json",
+    "sha256": "e539f8110c0b938d7c6ca53232f80d83e776e7c147b5adea1a825b36eb63bdd0",
+    "warning": "旧implementation状态是2026-10-26审计时点，未当本批当前状态"
+  },
+  "contract": {
+    "path": "docs/HR-M2C3D-CONTRACT.md",
+    "sha256": "f1a9ca095a47f9276d3415ee984c13bd054eb750e73d414b84249802aa7b61da"
+  },
+  "verification": {
+    "web": "web-results.json",
+    "backend": "backend/backend-results.json",
+    "android": "android/README.md",
+    "androidCases": "android/ui-cases.json",
+    "math": "math-independent-review.md",
+    "root": "root-results.md",
+    "note": "Web按C3失败、C4主链、C5恢复修复和旧账链分层；Android按main09/C4与最终f036重点恢复分别列证。不以通过数量宣布完整检查点或M1–M6完成。"
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "title": "原生政策、单位及发布版本",
+      "originalIds": [
+        "ORI-065",
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-001",
+        "LEV-002"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R007",
+        "W1:T09:R009",
+        "W2:T06:R002",
+        "W2:T06:R006",
+        "W3:T11:R002",
+        "W3:T11:R003"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "原生字段配置新资金模式、minute/day、自动方式、期限、结转和来源；发布后同 key 不可切换量纲或 entitlementMode。",
+      "remainingBoundary": "仅资金适用配置，不等于独立住院假类型、MC 附件或所有资格法律规则。",
+      "codeEvidence": [
+        {
+          "path": "src/blocks/hr/leave-entitlements/funding-editor.tsx",
+          "line": 29,
+          "symbolOrText": "export function FundingEditor",
+          "sha256": "45e35cf68e7263e34b021609aece7eda0c8f6c90af35a64408dafe232473d17c"
+        },
+        {
+          "path": "src/blocks/hr/leave-workspace/policy-draft.tsx",
+          "line": 32,
+          "symbolOrText": "export function PolicyDraft",
+          "sha256": "94188f295b7b0d9043f89eca1e57ab33c3f7f4e262322d2d53a50a3bbfdd5b35"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/policy-guard.ts",
+          "line": 10,
+          "symbolOrText": "prepareFundingPolicyGuard",
+          "sha256": "6cb0d79cc8c3f02c2a2c18e56667d4a561a5b55763631d12afaa25bb762114eb"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W02"
+      ],
+      "clientEvidenceTitlesContaining": [
+        "form quantities",
+        "funding forms"
+      ],
+      "actualWeb": {
+        "cases": [
+          "C3D-W06"
+        ],
+        "report": "web-results.json",
+        "scope": "原生manual/day完整配置、草稿/发布和v2固定字段；未手测全部组合。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A01"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "只读冻结周期规则；手机不做政策配置或发布。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED05",
+          "ED08"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D02",
+      "title": "入职资格、年度/月度应计",
+      "originalIds": [
+        "ORI-065"
+      ],
+      "checkpointIds": [
+        "LEV-001",
+        "LEV-002"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R007",
+        "W2:T06:R002",
+        "W3:T11:R002",
+        "W3:T11:R003"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "按确认雇佣期间算年度资格或完整已结束月份，GET 区分 posted/due，显式 apply；0 期间保留已处理键。",
+      "remainingBoundary": "年度全额与完整月是本项目明示规则，不是从原 Word 推定法定比例；未实现任意比例公式。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/math-automatic.ts",
+          "line": 17,
+          "symbolOrText": "planAutomaticEntitlements",
+          "sha256": "fcdc05818a0be4131169a525ddbf55c7c7b719a7114e05eb6554b90891c5ac2e"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/accrual.ts",
+          "line": 55,
+          "symbolOrText": "prepareAccrual",
+          "sha256": "28301b8eac7e8d721ff93d6712156e584d88b7757652c7f31f5f4fb71f342aa8"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/grants.tsx",
+          "line": 231,
+          "symbolOrText": "export function AccrualEditor",
+          "sha256": "7d1441a13c041494bfa73f8ed479a19426bcb2c3b5ce17fc3d281850270e40b4"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W02",
+        "D-W03"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W01",
+          "C3D-W10"
+        ],
+        "report": "web-results.json",
+        "scope": "本人及HR显式14期入账，刷新不重复；月度极限与就业边界是服务/内核验证。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A04"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "两语各独立annual账户：due预览不入账，明确确认后入账；月度资格边界引用服务测试。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED06",
+          "ED08",
+          "ED16",
+          "ED18",
+          "ED19"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D03",
+      "title": "有来源授额与候选选择",
+      "originalIds": [
+        "ORI-062",
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002"
+      ],
+      "screenshots": [
+        "S01",
+        "S09",
+        "S11"
+      ],
+      "sourceRefs": [
+        "W1:T09:R005",
+        "W1:T09:R009",
+        "W2:T05:R008",
+        "W2:T06:R006",
+        "W3:T11:R003"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "普通确认、公假日期或已核准 PH 工作分别验证；候选分页并显示不可用原因，预览后确认权益数量。",
+      "remainingBoundary": "事实 raw PH 分钟不自动变成权益数量；跨夜依指定实际公假日裁剪。个人替代公假 PHObservance 未实现。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/sources.ts",
+          "line": 60,
+          "symbolOrText": "verifyPhWork",
+          "sha256": "508592529e4e07efce0e3c8852e67ff8a66c384352be8ea59751b2be7b3e9ec9"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/sources.ts",
+          "line": 215,
+          "symbolOrText": "phSources",
+          "sha256": "508592529e4e07efce0e3c8852e67ff8a66c384352be8ea59751b2be7b3e9ec9"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/pickers.tsx",
+          "line": 108,
+          "symbolOrText": "export function PhSourcePicker",
+          "sha256": "b55a332f293d960128a1b292d5521ee207c740b6eeca30021a6a95a469154439"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/grants.tsx",
+          "line": 33,
+          "symbolOrText": "export function GrantEditor",
+          "sha256": "7d1441a13c041494bfa73f8ed479a19426bcb2c3b5ce17fc3d281850270e40b4"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W03",
+        "D-W14"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W07"
+        ],
+        "report": "web-results.json",
+        "scope": "原生manual source授额；PH候选选择未手测，ED12验证真实来源链。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A01"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "仅精确lot最小来源读取；未以手机创建授额或选择PH来源。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED03",
+          "ED12"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D04",
+      "title": "来源组件防重与完整冲销",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002",
+        "LEV-005"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003",
+        "W3:T11:R006"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "相同公司/人/实际公假/补偿组件防重；完整未消耗批次可有理由冲销，原记录保留。",
+      "remainingBoundary": "并发与同源不同政策防重须服务测试，不能仅由按钮或 source label 判断。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/grants.ts",
+          "line": 138,
+          "symbolOrText": "grantCommand",
+          "sha256": "dbeab386d0f1e541f26c7e78dabfebda9317b7d0b75bc113f0a8cc2802c3f16a"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/accounts.tsx",
+          "line": 341,
+          "symbolOrText": "export function LotDetail",
+          "sha256": "31db4af977f245f69b9358c3df888c815db9082f50ed6a05e2972c905552d8d2"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W03",
+        "D-W14"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W12"
+        ],
+        "report": "web-results.json",
+        "scope": "C5同原键/载荷重试三hash一致且单lot/claim/event/receipt/audit；PH组件并发及冲销仅对应服务测试。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "授额去重、冲销未由手机原生流程验证。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED03",
+          "ED11",
+          "ED12"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D05",
+      "title": "账户余额与单位准确展示",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "权威账户汇总区分入账、可用、预占、已用、到期、未处理与 due；新 day 权益不放旧分钟余额列。",
+      "remainingBoundary": "账户入账含结转/转入，不能称全为新赚权益；S01 只证明入口，不证明这些公式。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/reads.ts",
+          "line": 73,
+          "symbolOrText": "accountSummaries",
+          "sha256": "76895d5d094079c853e6b05726b5f003dda9c3c1f22b9347a65a4be2e196ea2b"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/accounts.tsx",
+          "line": 38,
+          "symbolOrText": "export function AccountAmounts",
+          "sha256": "31db4af977f245f69b9358c3df888c815db9082f50ed6a05e2972c905552d8d2"
+        },
+        {
+          "path": "src/blocks/hr/leave-workspace/balances.tsx",
+          "line": 226,
+          "symbolOrText": "export function Balances",
+          "sha256": "53eb139a1252dd7ff0c8bc5aa3d44ac088f15c741ab058edb483833b988ad6b9"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W04",
+        "D-W05"
+      ],
+      "clientEvidenceTitlesContaining": [
+        "form quantities"
+      ],
+      "actualWeb": {
+        "cases": [
+          "C3D-W02",
+          "C3D-W03",
+          "C3D-W04",
+          "C3D-W08"
+        ],
+        "report": "web-results.json",
+        "scope": "日/分钟独立与posted/reserved/used/expired实际展示，不合并跨单位。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A01",
+          "C3D-A02",
+          "C3D-A03",
+          "C3D-A04"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "日与分钟账户分列，预占/使用/退款和显式应计实际显示。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED01",
+          "ED02",
+          "ED10",
+          "ED13"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D06",
+      "title": "精确批次、流水和年度周期分页",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "lot/ledger/cycle 独立分页、精确详情；Cycle 展示冻结政策及结转规则，不以前20条推总量。",
+      "remainingBoundary": "Web实际21lot与22流水跨页；Android实际流水第二页。周期只有1条，未以本轮UI证明周期跨页或全部权限总数边界。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/reads.ts",
+          "line": 313,
+          "symbolOrText": "accountChildren",
+          "sha256": "76895d5d094079c853e6b05726b5f003dda9c3c1f22b9347a65a4be2e196ea2b"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/accounts.tsx",
+          "line": 138,
+          "symbolOrText": "export function CycleCard",
+          "sha256": "31db4af977f245f69b9358c3df888c815db9082f50ed6a05e2972c905552d8d2"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/accounts.tsx",
+          "line": 280,
+          "symbolOrText": "export function AccountDetail",
+          "sha256": "31db4af977f245f69b9358c3df888c815db9082f50ed6a05e2972c905552d8d2"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W04",
+        "D-W11"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W04",
+          "C3D-W09"
+        ],
+        "report": "web-results.json",
+        "scope": "21lot及22流水跨页；周期只1条及冻结版本，未手测周期跨页。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A01"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "真实流水第二页、精确lot及单个冻结周期；未手测lot第二页或周期跨页。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED10",
+          "ED17"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D07",
+      "title": "M1 覆盖分钟与资金数量分列",
+      "originalIds": [
+        "ORI-068",
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-004",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R007",
+        "W1:T09:R009",
+        "W2:T06:R005",
+        "W2:T06:R006",
+        "W3:T11:R005",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "整日/半日/小时采用服务端计量，day 半日1 tick/整日2 ticks；覆盖分钟与扣用分列、变化后重预览。",
+      "remainingBoundary": "无 day→minute 或默认480换算；M1仍按现有政策连续日时段，未在本批替换为完整个人班次扣假引擎。",
+      "codeEvidence": [
+        {
+          "path": "src/blocks/hr/leave-workspace/request-form.tsx",
+          "line": 133,
+          "symbolOrText": "fundingFingerprint",
+          "sha256": "da72735829619764d9e284f3c48d125315b20bcb9601dc1d9be679a427a88e65"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/common.tsx",
+          "line": 157,
+          "symbolOrText": "export function FundingSummary",
+          "sha256": "3c15b5e7be436b9bcac99e3828dfeae0f8fcbbffc6b72b61e036b8ec9f5564a0"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/math-funding.ts",
+          "line": 20,
+          "symbolOrText": "chargeLeaveFunding",
+          "sha256": "2b9ccf19e07437905b380c7106e2c82a2f6e6fbf1f37e027358e9adde5194f7b"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W05"
+      ],
+      "clientEvidenceTitlesContaining": [
+        "form quantities",
+        "unknown funded leave submit"
+      ],
+      "actualWeb": {
+        "cases": [
+          "C3D-W02",
+          "C3D-W03"
+        ],
+        "report": "web-results.json",
+        "scope": "270覆盖分钟独立0.5天；60覆盖分钟独立60资金分钟，日期改动失效。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A02",
+          "C3D-A03"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "540覆盖分钟与1天假额分开，小时申请使用分钟资金；不是Web的0.5天样例。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED02"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D08",
+      "title": "FEFO 分配、指纹与提交预占",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002",
+        "LEV-005"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003",
+        "W3:T11:R006"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "按申请日期和到期顺序冻结分配，提交携带 fundingFingerprint；due 入账与预占同原子。",
+      "remainingBoundary": "真实M1资金预占及原请求恢复已验；并发不透支和大集合FEFO限于ED01/02/06/13具体断言，不能从客户端载荷测试推断。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/math-funding.ts",
+          "line": 79,
+          "symbolOrText": "allocateLeaveFunding",
+          "sha256": "2b9ccf19e07437905b380c7106e2c82a2f6e6fbf1f37e027358e9adde5194f7b"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/funding.ts",
+          "line": 220,
+          "symbolOrText": "reserveFundingSteps",
+          "sha256": "1adb12c7b9d00208ea1f40c93288ff5b51b516214495bf6dfaf3a4387028fa63"
+        },
+        {
+          "path": "src/blocks/hr/leave-workspace/requests.tsx",
+          "line": 51,
+          "symbolOrText": "fundingFingerprint",
+          "sha256": "935cf7347a58be4a8b545fe636d1e3c0d1606840b8e0254e58b6497c775256cb"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W05",
+        "D-W06"
+      ],
+      "clientEvidenceTitlesContaining": [
+        "unknown funded leave submit"
+      ],
+      "actualWeb": {
+        "cases": [
+          "C3D-W02"
+        ],
+        "report": "web-results.json",
+        "scope": "实际冻结预占0.5天；并发、FEFO大集合与自动due同原子由服务验证。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A02",
+          "C3D-A07",
+          "C3D-A08"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "真实冻结分配/提交指纹及原请求恢复；FEFO大集合和并发由服务验证。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED01",
+          "ED02",
+          "ED06",
+          "ED13"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D09",
+      "title": "终审、待审拒绝/撤回资金转换",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-005"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R006"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "终审用原分配；拒绝/待审撤回释放原分配，过期则进 expired，不重挑有利批次。",
+      "remainingBoundary": "实际批准/待审撤回/批准后退款已验；中间节点、竞争与过期边界只以对应服务用例为证，不声称逐一手测。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/funding.ts",
+          "line": 285,
+          "symbolOrText": "prepareFundingTransition",
+          "sha256": "1adb12c7b9d00208ea1f40c93288ff5b51b516214495bf6dfaf3a4387028fa63"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/math-funding.ts",
+          "line": 148,
+          "symbolOrText": "refundLeaveFunding",
+          "sha256": "2b9ccf19e07437905b380c7106e2c82a2f6e6fbf1f37e027358e9adde5194f7b"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W06",
+        "D-W07"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W03",
+          "C3D-W05"
+        ],
+        "report": "web-results.json",
+        "scope": "待审取消释放及终审使用、批准后撤销返还；其他过期组合为服务验证。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A02",
+          "C3D-A03"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "原生HR批准与待审取消释放；各过期组合不由手机链推断。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED01",
+          "ED09",
+          "ED17"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D10",
+      "title": "批准后整单撤销申请及历史",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-005",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R006",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "原 approved 单另提撤销请求；请求/撤回不改原假期，独立批准才 cancelled，保留原批准元数据。",
+      "remainingBoundary": "不支持部分撤销；不能把原 pending cancel 当已批准撤销。",
+      "codeEvidence": [
+        {
+          "path": "src/blocks/hr/leave-entitlements/revocations.tsx",
+          "line": 115,
+          "symbolOrText": "export function RequestRevocation",
+          "sha256": "6329e56ac72df646df9abad2a385f984caf7470da3408c2c0625866ffb36d352"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/revocations.ts",
+          "line": 386,
+          "symbolOrText": "revocationCommand",
+          "sha256": "554d7cff3856a56f86d5f6e275c582ad38bf9da7ea00fcf8e3a503971236b6f5"
+        },
+        {
+          "path": "src/blocks/hr/leave-workspace/request-card.tsx",
+          "line": 101,
+          "symbolOrText": "canRequestRevocation",
+          "sha256": "1c496bce50b4e4af1f48176502eda143a1ddbe946576656eabb2443d348740e6"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W08",
+        "D-W09"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W05"
+        ],
+        "report": "web-results.json",
+        "scope": "HR发起撤回、员工发起他人批准，原批准元数据仍在。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A02"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "整单撤销申请、撤回、再申请、独立HR批准退款；中文续C3原批准单，英文完整C4链。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED04",
+          "ED20"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D11",
+      "title": "撤销审核、非自审与阻断下驳回",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-005",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R006",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "另一个当前 HR/admin 审核，不得是受益人或发起人；工资/资金 blockers 只禁批准退款，仍可有理由驳回。",
+      "remainingBoundary": "C4真实工资blocker下批准禁用、驳回成功且无退款；手机该工资分支仅契约/控制器覆盖。真实会员403恢复另见W12与A06/A08。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/revocations.ts",
+          "line": 273,
+          "symbolOrText": "canReview =",
+          "sha256": "554d7cff3856a56f86d5f6e275c582ad38bf9da7ea00fcf8e3a503971236b6f5"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/revocations.tsx",
+          "line": 268,
+          "symbolOrText": "decision === 'approved' && r.blockers.length > 0",
+          "sha256": "6329e56ac72df646df9abad2a385f984caf7470da3408c2c0625866ffb36d352"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W09",
+        "D-W17",
+        "D-W18"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W05",
+          "C3D-W11"
+        ],
+        "report": "web-results.json",
+        "scope": "无自审入口；工资blocker下批准禁用但可驳回，实际驳回不退款。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A02"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "本人发起、HR独立审核；工资blocker仍可驳回仅Web实操，手机不冒称该分支已手测。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED04",
+          "ED14",
+          "ED15",
+          "ED20"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D12",
+      "title": "到期处理与原期限退款",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002",
+        "LEV-005"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003",
+        "W3:T11:R006"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "显式维护处理可用余量，保留原预占；原到期后退款计 expired，不延长期限。",
+      "remainingBoundary": "expiresOn 是公司本地最后有效日；读取不写账，不能通过重试重获有效期。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/math-maintenance.ts",
+          "line": 16,
+          "symbolOrText": "planEntitlementMaintenance",
+          "sha256": "42d21f99a362bdd306cb11f164dad04456985dc9f0661d121276591d08c3ab62"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/math-funding.ts",
+          "line": 148,
+          "symbolOrText": "refundLeaveFunding",
+          "sha256": "2b9ccf19e07437905b380c7106e2c82a2f6e6fbf1f37e027358e9adde5194f7b"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/maintenance.tsx",
+          "line": 129,
+          "symbolOrText": "export function Maintenance",
+          "sha256": "95b7c67ca12b7bba2cc3c4f53385f8ce917a9a428d1ee9e9599963537ee5055a"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W07",
+        "D-W10"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W08"
+        ],
+        "report": "web-results.json",
+        "scope": "迟办子lot过期实际展示；过期原已用退款是ED09，不冒称已手测。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "原已用份额过期后的退款未以手机原生操作验证。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED09",
+          "ED11"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D13",
+      "title": "年度冻结 Cycle、结转比例和上限",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "账户年度冻结条款，eligible 总量先比例向下取整再 cap；null 不限和0明确区分，代数受限。",
+      "remainingBoundary": "结转比例不是自动年度按比例授额；旧周期不能用新版本重置 cap。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/maintenance.ts",
+          "line": 48,
+          "symbolOrText": "prepareMaintenance",
+          "sha256": "e35a791c7e50524eac524103f6ee4f553c0a3449bd1141638ac013daded7b045"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/math-maintenance.ts",
+          "line": 16,
+          "symbolOrText": "planEntitlementMaintenance",
+          "sha256": "42d21f99a362bdd306cb11f164dad04456985dc9f0661d121276591d08c3ab62"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/accounts.tsx",
+          "line": 138,
+          "symbolOrText": "export function CycleCard",
+          "sha256": "31db4af977f245f69b9358c3df888c815db9082f50ed6a05e2972c905552d8d2"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W11"
+      ],
+      "clientEvidenceTitlesContaining": [
+        "funding forms"
+      ],
+      "actualWeb": {
+        "cases": [
+          "C3D-W08",
+          "C3D-W09"
+        ],
+        "report": "web-results.json",
+        "scope": "5×50%=2.5受cap2约束；发布60%新版不改旧周期50%。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A01"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "只读冻结50%/2天上限/6个月/1代规则，未在手机执行年度维护。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED05",
+          "ED17"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D14",
+      "title": "迟办结转立即过期和待结算解释",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "结转固定次年1/1期限，迟办已过期子批次明确入账同时 expired；未结算额度不作可用。",
+      "remainingBoundary": "C4实际迟办预览/应用/冻结周期读取通过；不重开有效期。其他年度及代数/规模组合仅对应数学和服务验证。",
+      "codeEvidence": [
+        {
+          "path": "src/blocks/hr/leave-entitlements/maintenance.tsx",
+          "line": 80,
+          "symbolOrText": "carriedImmediatelyExpiredTicks",
+          "sha256": "95b7c67ca12b7bba2cc3c4f53385f8ce917a9a428d1ee9e9599963537ee5055a"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/math-maintenance.ts",
+          "line": 16,
+          "symbolOrText": "planEntitlementMaintenance",
+          "sha256": "42d21f99a362bdd306cb11f164dad04456985dc9f0661d121276591d08c3ab62"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W10",
+        "D-W11"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W08"
+        ],
+        "report": "web-results.json",
+        "scope": "迟办有效期仍Jan1–Jun30，结转2立即过期，available0。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "手机不做年度维护或迟办结转。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED05",
+          "ED18"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D15",
+      "title": "旧分钟账全年度永久关账转入",
+      "originalIds": [
+        "ORI-065",
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002",
+        "LEV-005"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R007",
+        "W1:T09:R009",
+        "W2:T06:R002",
+        "W2:T06:R006",
+        "W3:T11:R003",
+        "W3:T11:R006"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "全旧年份+本年due预览，任何预占阻断；分钟对分钟转入，永久关闭该人旧key未来年份授额和新申请。",
+      "remainingBoundary": "不是删除旧已用额，不虚构更早未建权益；day转换不允许。此细则为本项目设计。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/legacy.ts",
+          "line": 55,
+          "symbolOrText": "prepareLegacyTransfer",
+          "sha256": "aeba29ff6e03f9b4bf0c8ebc0f2836c3ed53a7befeacb61665fd746c0a13983f"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/shared.ts",
+          "line": 214,
+          "symbolOrText": "legacyOpenCondition",
+          "sha256": "bd1a1a2be0d0fcac90388fb55102e425662dcbc3956d6007d3d595706283439c"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/legacy-transfer.tsx",
+          "line": 73,
+          "symbolOrText": "export function LegacyTransfer",
+          "sha256": "3b20cac0a1393e561a5235bfe7546d969454d1fc3b47533e681c4911d5b4313e"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W12"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W13"
+        ],
+        "report": "web-results.json",
+        "scope": "C5原生两年120+420转入540；独立HTTP确认旧2025/2026及未建2027永久关闭。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "手机不做旧账永久关账转入。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED07"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D16",
+      "title": "已关旧账批准假撤销退款",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-005",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R006",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "旧 used 减与 adjusted 转出同量，旧 available 保持0；唯一 legacy_refund 进入关联新账户，沿关账期限。",
+      "remainingBoundary": "原转入为0仍须真实关账事件；过期退款不能复活旧或新可用量。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/revocations.ts",
+          "line": 60,
+          "symbolOrText": "prepareRevocationRefund",
+          "sha256": "554d7cff3856a56f86d5f6e275c582ad38bf9da7ea00fcf8e3a503971236b6f5"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/revocations.tsx",
+          "line": 230,
+          "symbolOrText": "et('refundDestination')",
+          "sha256": "6329e56ac72df646df9abad2a385f984caf7470da3408c2c0625866ffb36d352"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W13"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W13"
+        ],
+        "report": "web-results.json",
+        "scope": "C5本人申请旧已批假撤销、独立HR批准，540退新账户使其1080；独立HTTP确认旧可用始终0与唯一退款来源。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "旧关闭账户返额路径是Web与服务证据，未重复手机操作。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED07"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D17",
+      "title": "本人、主管、HR 与精确来源隔离",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-003",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R004",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "本人权利台账，管理能力按服务器；主管仅获授权审批资金摘要；精确来源另鉴权。",
+      "remainingBoundary": "真实Web HR撤权及Android员工撤权清敏感内容通过；跨公司/重绑等剩余边界限于具体服务/控制器断言，不把time.read视为全年余额权限。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/shared.ts",
+          "line": 61,
+          "symbolOrText": "readPerson",
+          "sha256": "bd1a1a2be0d0fcac90388fb55102e425662dcbc3956d6007d3d595706283439c"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/source-record.tsx",
+          "line": 128,
+          "symbolOrText": "export function SourceRecord",
+          "sha256": "6567312c1a0583eb97642d8387e5f058b1d66ebcad8bf91db8169096ee38bf50"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/company.tsx",
+          "line": 72,
+          "symbolOrText": "export function CompanyEntitlements",
+          "sha256": "511835790cac0d8ca84fda821faf7d649f7b32fc45ef9456af4858851b140069"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W15",
+        "D-W17"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W04",
+          "C3D-W05",
+          "C3D-W12"
+        ],
+        "report": "web-results.json",
+        "scope": "本人无管理动作；真实HR撤权清敏感详情；C5同身份恢复后可核对原隔离未知请求。主管/跨租户详见服务。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A01",
+          "C3D-A05",
+          "C3D-A06",
+          "C3D-A08"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "最小来源、真实TCP错误及会员撤权清敏感内容；恢复同身份重新鉴权。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED03",
+          "ED15",
+          "ED20"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D18",
+      "title": "未知写结果、回执与同键恢复",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-005"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R006"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "完整原payload/key按origin/user/company存有界未知信封；grant等要求真实版本，M1结果仅id；404不证明未执行。",
+      "remainingBoundary": "C4信封丢失保留为失败；C5真实代理、403、重载及原POST重放单入账通过。9项Web客户端测试另计；未逐个UI模拟所有action/POST4xx。Android最终包恢复4阶段另列。",
+      "codeEvidence": [
+        {
+          "path": "src/blocks/hr/leave-entitlements/recovery.ts",
+          "line": 68,
+          "symbolOrText": "snapshotEntitlementPending",
+          "sha256": "81b6b1b70479bae6afe9e7eac039c8aff8dae17723b8826536d4ffb5e004f57c"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/use-entitlements.tsx",
+          "line": 111,
+          "symbolOrText": "export function EntitlementOperations",
+          "sha256": "f6153365a79ce9bbb2fd4135c59bff700d78e46225d5b0efc736f97a98520c0d"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/persistence.ts",
+          "line": 20,
+          "symbolOrText": "receipt",
+          "sha256": "61983f8c6ecd53b597a320005971402949ab61df525a9f54eb0a1be1778fbf7f"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W16",
+        "D-W17"
+      ],
+      "clientEvidenceTitlesContaining": [
+        "unknown funded leave submit",
+        "write receipts",
+        "bounded entitlement recovery",
+        "truncated or malformed"
+      ],
+      "actualWeb": {
+        "cases": [
+          "C3D-W12"
+        ],
+        "report": "web-results.json",
+        "scope": "C4真实403后丢信封缺陷保留；Webv5修复后C5成功响应丢失→回执体截断→真实403→拒绝期间reload→恢复身份reload→原POST重试通过，三hash一致且仅一次入账。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A07",
+          "C3D-A08"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "最终f036包两语4阶段：提交响应丢失、强停重开、真实403期间保留独立Keystore原信封、恢复后精确回执；不是Web原POST重放样例。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED01",
+          "ED09",
+          "ED15"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D19",
+      "title": "工资保护与无薪假防双扣",
+      "originalIds": [
+        "ORI-068",
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-007",
+        "LEV-008",
+        "PAY-017"
+      ],
+      "screenshots": [
+        "S04",
+        "S16",
+        "S18"
+      ],
+      "sourceRefs": [
+        "W1:T09:R007",
+        "W1:T09:R009",
+        "W2:T06:R005",
+        "W2:T06:R006",
+        "W3:T11:R008",
+        "W3:T11:R009",
+        "W3:T13:R018"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "撤销只接既有保守工资月锁，避免已批准月份被无条件退额。",
+      "remainingBoundary": "M3精确采用、无薪假/缺勤双扣防重、手工工资重复付及工资条假额未完成。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/revocations.ts",
+          "line": 60,
+          "symbolOrText": "prepareRevocationRefund",
+          "sha256": "554d7cff3856a56f86d5f6e275c582ad38bf9da7ea00fcf8e3a503971236b6f5"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W18"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W11"
+        ],
+        "report": "web-results.json",
+        "scope": "只有工资保护真实UI；无薪假防双扣与精确工资采用仍未完成。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "手机未实际执行工资冻结分支，也不计算工资采用或双扣。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED14"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D20",
+      "title": "工资条假额快照一致",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-008",
+        "PAY-017"
+      ],
+      "screenshots": [
+        "S04"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R009",
+        "W3:T13:R018"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "not_implemented_this_batch",
+      "currentSubconditions": "新账户及申请资金解释提供未来采用基础；本批无工资条假额采用。",
+      "remainingBoundary": "明确未实现的M3子条件；S04可见年假/病假剩余，不能以S01页面代替。",
+      "codeEvidence": [],
+      "plannedWebCases": [],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [],
+        "report": "web-results.json",
+        "scope": "未实现本批工资条余额快照；S04仍属于M3。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "本批未实现工资条余额快照。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D21",
+      "title": "医疗附件与高级审批边界",
+      "originalIds": [
+        "ORI-064",
+        "ORI-066",
+        "ORI-067",
+        "ORI-070"
+      ],
+      "checkpointIds": [
+        "LEV-001",
+        "LEV-006"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R007",
+        "W1:T09:R008",
+        "W2:T05:R010",
+        "W2:T06:R003",
+        "W2:T06:R004",
+        "W2:T06:R007",
+        "W3:T11:R002",
+        "W3:T11:R007"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "not_implemented_this_batch",
+      "currentSubconditions": "保留既有请假审批和通用文档历史，不以新资金代码替代其他模块。",
+      "remainingBoundary": "MC关联/补件/逾期、独立住院假细则、M1代理/抄送/流程修复等本批未完成。",
+      "codeEvidence": [],
+      "plannedWebCases": [],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [],
+        "report": "web-results.json",
+        "scope": "未实现本批MC附件、代理抄送或高级审批修复。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "本批未实现MC附件、代理抄送或高级审批修复。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D22",
+      "title": "PH实际计量与个人替代公假分层",
+      "originalIds": [
+        "ORI-062"
+      ],
+      "checkpointIds": [
+        "SHR-006",
+        "SHR-007",
+        "SHR-008"
+      ],
+      "screenshots": [
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "sourceRefs": [
+        "W1:T09:R005",
+        "W2:T05:R008",
+        "W3:T10:R007",
+        "W3:T10:R008",
+        "W3:T10:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "可将真实核准PH工作作为HR授额依据，保持C3A实际累计/C3B计量/canonical工时原含义。",
+      "remainingBoundary": "PHObservance个人替代日期及共享日型解析仍待后续，不能将普通补休等同替代公假，也不设法定默认数值。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/sources.ts",
+          "line": 60,
+          "symbolOrText": "verifyPhWork",
+          "sha256": "508592529e4e07efce0e3c8852e67ff8a66c384352be8ea59751b2be7b3e9ec9"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W03",
+        "D-W18"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [],
+        "report": "web-results.json",
+        "scope": "PH来源ED12服务已验；个人PHObservance与共享日型仍未实现。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "不实现个人PHObservance；最小来源读取不等于PH授额创建。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED12"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D23",
+      "title": "双语、公司保持与加载错误",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-003",
+        "LEV-008"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R004",
+        "W3:T11:R009"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "双语入口/数量/版本，查询键带公司/身份，切换重建，加载错误隐藏旧敏感详情。",
+      "remainingBoundary": "本轮具体中英政策、资金、历史、精确读取与身份失效已验；未完整重复所有旧公司页面/全部登录变体。候选与APK时点不混同。",
+      "codeEvidence": [
+        {
+          "path": "src/blocks/hr/leave-entitlements/company.tsx",
+          "line": 72,
+          "symbolOrText": "export function CompanyEntitlements",
+          "sha256": "511835790cac0d8ca84fda821faf7d649f7b32fc45ef9456af4858851b140069"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/use-entitlements.tsx",
+          "line": 33,
+          "symbolOrText": "useEntitlementReadGuard",
+          "sha256": "f6153365a79ce9bbb2fd4135c59bff700d78e46225d5b0efc736f97a98520c0d"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements-workspace.tsx",
+          "line": 42,
+          "symbolOrText": "export function",
+          "sha256": "8c6c4e0bfed5d8478fd238862a52db420b2c68bcbfc8bf3c2f667474b3016dac"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W01",
+        "D-W17",
+        "D-W19"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W09",
+          "C3D-W10",
+          "C3D-W12"
+        ],
+        "report": "web-results.json",
+        "scope": "中英政策/金额/历史保持公司；真实失权隐藏与网络恢复分候选证据。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A01",
+          "C3D-A02",
+          "C3D-A03",
+          "C3D-A04",
+          "C3D-A05",
+          "C3D-A06",
+          "C3D-A07",
+          "C3D-A08"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "各组中英真实操作；版本分层见Android报告，不能称所有组在最终包重跑。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED15",
+          "ED20"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D24",
+      "title": "规模、原子性与迁移保护",
+      "originalIds": [
+        "ORI-069"
+      ],
+      "checkpointIds": [
+        "LEV-002",
+        "LEV-005"
+      ],
+      "screenshots": [
+        "S01"
+      ],
+      "sourceRefs": [
+        "W1:T09:R009",
+        "W2:T06:R006",
+        "W3:T11:R003",
+        "W3:T11:R006"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "有界资金计算与同原子写/审计/回执结构已存在；容量拒绝不默默截断。",
+      "remainingBoundary": "实际双库、容量、迁移和C5全HR796/796见root与后端逐项日志；这些不能代替所有业务UI组合。测试污染清理是环境修复，不算产品能力验收。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/funding.ts",
+          "line": 220,
+          "symbolOrText": "reserveFundingSteps",
+          "sha256": "1adb12c7b9d00208ea1f40c93288ff5b51b516214495bf6dfaf3a4387028fa63"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/maintenance.ts",
+          "line": 191,
+          "symbolOrText": "maintenanceCommand",
+          "sha256": "e35a791c7e50524eac524103f6ee4f553c0a3449bd1141638ac013daded7b045"
+        },
+        {
+          "path": "src/modules/hr/leave-entitlements/persistence.ts",
+          "line": 69,
+          "symbolOrText": "persist",
+          "sha256": "61983f8c6ecd53b597a320005971402949ab61df525a9f54eb0a1be1778fbf7f"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W20"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [],
+        "report": "web-results.json",
+        "scope": "容量/迁移/原子性仅引用root与后端精确日志，不冒称人工大规模点击。"
+      },
+      "actualAndroid": {
+        "status": "not_native_verified_this_batch",
+        "cases": [],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "双库容量和迁移只引用服务/root证据，不以手机小样本代替。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED13",
+          "ED16",
+          "ED19"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    },
+    {
+      "id": "D25",
+      "title": "人员休假计算起点与分组边界",
+      "originalIds": [
+        "ORI-065"
+      ],
+      "checkpointIds": [
+        "EMP-017",
+        "LEV-001",
+        "LEV-002"
+      ],
+      "screenshots": [
+        "S14"
+      ],
+      "sourceRefs": [
+        "W1:T09:R007",
+        "W2:T06:R002",
+        "W3:T06:R018",
+        "W3:T11:R002",
+        "W3:T11:R003"
+      ],
+      "sourceAttribution": "原Word/补充W3与本项目设计分别解释；截图不证明后台公式",
+      "implementation": "implemented_subconditions_with_explicit_remaining_scope",
+      "currentSubconditions": "资金政策/账户起点与确认雇佣期间共同限制本批授额资格，原生表单能解释这些资金配置。",
+      "remainingBoundary": "S14可见休假计算日、假期组/类别与标准工时；截图不能推导资格公式。本批未完成全部人员假期组、兼职/子女资格或日周年工时联算。",
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/leave-entitlements/accrual.ts",
+          "line": 55,
+          "symbolOrText": "prepareAccrual",
+          "sha256": "28301b8eac7e8d721ff93d6712156e584d88b7757652c7f31f5f4fb71f342aa8"
+        },
+        {
+          "path": "src/blocks/hr/leave-entitlements/funding-editor.tsx",
+          "line": 29,
+          "symbolOrText": "export function FundingEditor",
+          "sha256": "45e35cf68e7263e34b021609aece7eda0c8f6c90af35a64408dafe232473d17c"
+        }
+      ],
+      "plannedWebCases": [
+        "D-W02"
+      ],
+      "clientEvidenceTitlesContaining": [],
+      "actualWeb": {
+        "cases": [
+          "C3D-W01",
+          "C3D-W06"
+        ],
+        "report": "web-results.json",
+        "scope": "明确资金起点/分组表单及资格结果；非所有人员MC/年资法律字段。"
+      },
+      "actualAndroid": {
+        "status": "actual_native_subconditions",
+        "cases": [
+          "C3D-A04"
+        ],
+        "report": "android/README.md",
+        "caseEvidence": "android/ui-cases.json",
+        "scope": "实际年度资格结果与显式入账；不代表全部就业/年资/MC资格字段验收。",
+        "versionBoundary": "main09在C4覆盖16通过阶段；最终f036包仅A07/A08中英4阶段复验。中文A02为C3提交批准后C4续原单退款，英文完整链C4。手机未称在C5服务器重跑。"
+      },
+      "backendVerification": {
+        "cases": [
+          "ED06",
+          "ED08",
+          "ED16",
+          "ED18"
+        ],
+        "report": "backend/backend-results.md",
+        "boundary": "逐ID仅支持报告中具体断言；主19 SQLite、最终20 D1与ED20定向分别留证，复跑不叠加。"
+      },
+      "verificationNote": "原文、W3补充、项目设计分列；UI、HTTP、服务与数学各自证明相应子条件，不给完整检查点自动打勾。"
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "S01",
+      "title": "员工假期日历与余额入口",
+      "relation": "direct_balance_entry",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D14",
+        "D15",
+        "D16",
+        "D17",
+        "D18",
+        "D21",
+        "D23",
+        "D24"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S02",
+      "title": "报销资格、年度/月度额度与近期历史",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S03",
+      "title": "报销两步申请与收据扫描入口",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S04",
+      "title": "员工电子工资条、分期抵扣与汇总",
+      "relation": "payroll_adoption_pending_M3",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [
+        "D19",
+        "D20"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S05",
+      "title": "中文考勤总览与班次菜单",
+      "relation": "attendance_navigation_only_not_leave_balance",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S06",
+      "title": "英文考勤总览与全局导航",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S07",
+      "title": "每日原始打卡详情、位置差异与照片",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S08",
+      "title": "个人月度工时修正与原始打卡宽表",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S09",
+      "title": "月度加班档位和津贴列",
+      "relation": "actual_measurement_not_entitlement_formula",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [
+        "D03",
+        "D22"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S10",
+      "title": "班次主数据、迟到早退与加班计算参数",
+      "relation": "actual_measurement_not_entitlement_formula",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [
+        "D22"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S11",
+      "title": "周日到周六的班次时段、休息和公共假期规则",
+      "relation": "actual_measurement_not_entitlement_formula",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S01-S11.json",
+      "c3dRows": [
+        "D03",
+        "D22"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S12",
+      "title": "薪资分析首页、月份对比与初始化状态",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S13",
+      "title": "证件/合同提醒仪表板",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S14",
+      "title": "员工基本信息、工时/休假配置及子女资料",
+      "relation": "person_leave_configuration_partial",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [
+        "D25"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S15",
+      "title": "员工电子模块权限与手机号登录选项（裁切图）",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S16",
+      "title": "每月活动菜单：薪资来源、生成与外部提交",
+      "relation": "payroll_deduction_boundary_pending_M3",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [
+        "D19"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S17",
+      "title": "可选薪资项目清单与CPF分类",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S18",
+      "title": "工资组成编辑：补发、津贴、OT及缺勤扣减",
+      "relation": "payroll_deduction_boundary_pending_M3",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [
+        "D19"
+      ],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S19",
+      "title": "工资总计、雇主/员工CPF与雇主成本",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S20",
+      "title": "CPF计算详情的TW、OW、AW分层表",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S21",
+      "title": "CPF计算器标题与TW汇总（S20重叠视图）",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S22",
+      "title": "工资单打印、邮件发送与移动/网页发布",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S12-S22.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S23",
+      "title": "银行工资文件导出",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S24",
+      "title": "入离职向导字段配置",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S25",
+      "title": "工资、雇佣身份和发放比例",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S26",
+      "title": "工资发放分配的更新/取消",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S27",
+      "title": "CPF在线提交、文件及历史",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S28",
+      "title": "MOM员工资料校验与申报（具体服务归属待确认）",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S29",
+      "title": "实施、数据迁移、培训与支持",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S30",
+      "title": "按人员的项目工时成本报表",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S31",
+      "title": "项目成本报表续页与跨项目归集",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    },
+    {
+      "id": "S32",
+      "title": "奖励计划、功能提升和PSG资格说明",
+      "relation": "not_changed_or_claimed_by_C3D",
+      "existingAudit": "docs/screenshot-audit-2026-10-26/S23-S32.json",
+      "c3dRows": [],
+      "inspection": "S01/S04重新目视于本批设计；其余复用既有逐图目视审计，本次未重看原图"
+    }
+  ],
+  "currentSourceFiles": [
+    {
+      "path": "src/blocks/hr/leave-entitlements-workspace.tsx",
+      "sha256": "8c6c4e0bfed5d8478fd238862a52db420b2c68bcbfc8bf3c2f667474b3016dac"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/accounts.tsx",
+      "sha256": "31db4af977f245f69b9358c3df888c815db9082f50ed6a05e2972c905552d8d2"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/common.tsx",
+      "sha256": "3c15b5e7be436b9bcac99e3828dfeae0f8fcbbffc6b72b61e036b8ec9f5564a0"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/company.tsx",
+      "sha256": "511835790cac0d8ca84fda821faf7d649f7b32fc45ef9456af4858851b140069"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/funding-editor.tsx",
+      "sha256": "45e35cf68e7263e34b021609aece7eda0c8f6c90af35a64408dafe232473d17c"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/grants.tsx",
+      "sha256": "7d1441a13c041494bfa73f8ed479a19426bcb2c3b5ce17fc3d281850270e40b4"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/legacy-transfer.tsx",
+      "sha256": "3b20cac0a1393e561a5235bfe7546d969454d1fc3b47533e681c4911d5b4313e"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/maintenance.tsx",
+      "sha256": "95b7c67ca12b7bba2cc3c4f53385f8ce917a9a428d1ee9e9599963537ee5055a"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/pickers.tsx",
+      "sha256": "b55a332f293d960128a1b292d5521ee207c740b6eeca30021a6a95a469154439"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/recovery.ts",
+      "sha256": "81b6b1b70479bae6afe9e7eac039c8aff8dae17723b8826536d4ffb5e004f57c"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/revocations.tsx",
+      "sha256": "6329e56ac72df646df9abad2a385f984caf7470da3408c2c0625866ffb36d352"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/source-record.tsx",
+      "sha256": "6567312c1a0583eb97642d8387e5f058b1d66ebcad8bf91db8169096ee38bf50"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/use-entitlements.tsx",
+      "sha256": "f6153365a79ce9bbb2fd4135c59bff700d78e46225d5b0efc736f97a98520c0d"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/balances.tsx",
+      "sha256": "53eb139a1252dd7ff0c8bc5aa3d44ac088f15c741ab058edb483833b988ad6b9"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/policy-draft.tsx",
+      "sha256": "94188f295b7b0d9043f89eca1e57ab33c3f7f4e262322d2d53a50a3bbfdd5b35"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/request-card.tsx",
+      "sha256": "1c496bce50b4e4af1f48176502eda143a1ddbe946576656eabb2443d348740e6"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/request-form.tsx",
+      "sha256": "da72735829619764d9e284f3c48d125315b20bcb9601dc1d9be679a427a88e65"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/requests.tsx",
+      "sha256": "935cf7347a58be4a8b545fe636d1e3c0d1606840b8e0254e58b6497c775256cb"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/accrual.ts",
+      "sha256": "28301b8eac7e8d721ff93d6712156e584d88b7757652c7f31f5f4fb71f342aa8"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/funding.ts",
+      "sha256": "1adb12c7b9d00208ea1f40c93288ff5b51b516214495bf6dfaf3a4387028fa63"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/grants.ts",
+      "sha256": "dbeab386d0f1e541f26c7e78dabfebda9317b7d0b75bc113f0a8cc2802c3f16a"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/legacy.ts",
+      "sha256": "aeba29ff6e03f9b4bf0c8ebc0f2836c3ed53a7befeacb61665fd746c0a13983f"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/maintenance.ts",
+      "sha256": "e35a791c7e50524eac524103f6ee4f553c0a3449bd1141638ac013daded7b045"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math-automatic.ts",
+      "sha256": "fcdc05818a0be4131169a525ddbf55c7c7b719a7114e05eb6554b90891c5ac2e"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math-funding.ts",
+      "sha256": "2b9ccf19e07437905b380c7106e2c82a2f6e6fbf1f37e027358e9adde5194f7b"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math-maintenance.ts",
+      "sha256": "42d21f99a362bdd306cb11f164dad04456985dc9f0661d121276591d08c3ab62"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/persistence.ts",
+      "sha256": "61983f8c6ecd53b597a320005971402949ab61df525a9f54eb0a1be1778fbf7f"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/policy-guard.ts",
+      "sha256": "6cb0d79cc8c3f02c2a2c18e56667d4a561a5b55763631d12afaa25bb762114eb"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/reads.ts",
+      "sha256": "76895d5d094079c853e6b05726b5f003dda9c3c1f22b9347a65a4be2e196ea2b"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/revocations.ts",
+      "sha256": "554d7cff3856a56f86d5f6e275c582ad38bf9da7ea00fcf8e3a503971236b6f5"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/shared.ts",
+      "sha256": "bd1a1a2be0d0fcac90388fb55102e425662dcbc3956d6007d3d595706283439c"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/sources.ts",
+      "sha256": "508592529e4e07efce0e3c8852e67ff8a66c384352be8ea59751b2be7b3e9ec9"
+    }
+  ],
+  "retainedGoals": [
+    "PHObservance个人替代公假及共享日型",
+    "M1代理/抄送/流程修复及其余原检查点",
+    "LEV-006 MC附件补件",
+    "LEV-007与PAY-017精确工资采用/防双扣/假额快照",
+    "M3完整计薪与来源采用",
+    "M4–M6及181检查点未覆盖子条件"
+  ]
+}

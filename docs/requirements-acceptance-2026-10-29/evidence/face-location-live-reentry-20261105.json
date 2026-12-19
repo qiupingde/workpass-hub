@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-05",
+  "device": "Android emulator API 26",
+  "applicationId": "com.workpasshub.android.facepermissionlive20261105",
+  "appSha256": "2a2c7cfa1b7fcb7280de17df3296f0bc382f9eca496e66c4bbc1f70d128aa3b6",
+  "testSha256": "c5f5a4d58fa8ba56faf915013510f0d1884650c8433a341b3eda918f2419e716",
+  "instrumentation": "LiveFacePermissionRecoveryQaTest: OK (1 test)",
+  "workflow": "Synthetic company employee-number login; deny first system permission; close and reopen face screen with no second permission prompt; open settings; grant with pm grant; return and refresh; service returned sites.",
+  "fixture": "Isolated SQLite copy synchronized using development schema push; one active company site, no per-person access record.",
+  "databaseChecks": {
+    "facePunches": 0,
+    "clockSessions": 0,
+    "attendanceEvents": 0,
+    "activeSites": 1
+  },
+  "limitations": "Test enters face screen through ViewModel, GPS is emulator-simulated, permission grant uses shell, no camera, attendance submission, physical device, real location or production migration."
+}

@@ -1,0 +1,38 @@
+✔ company onboarding policy pins versions, enforces deferral, and creates follow-up tasks (3316.3163ms)
+✔ upgraded 0033 drafts with nonempty policies retain old custom checklist entries after resume (540.7937ms)
+✔ profile follow-ups reject forged keys, wrong policy, and already supplied fields (791.6985ms)
+✔ concurrent policy change and draft creation cannot produce a mismatched snapshot (248.9925ms)
+✔ onboarding personnel codes are tenant scoped and concurrent commits leave no partial records (1505.6325ms)
+✔ legacy Unicode-spaced personnel codes block duplicate creation, onboarding and login issuance within a tenant (444.8836ms)
+✔ late Unicode-spaced personnel code conflicts roll back manual, onboarding and login transactions (751.4562ms)
+✔ incomplete onboarding persists without a person and resumes across requests with authoritative readiness (299.4232ms)
+✔ optional structured profile survives draft resume, save and commit (331.483ms)
+✔ main contractor persists from draft and direct application without changing submitted snapshots (623.6752ms)
+✔ reported arrival date survives draft and does not rewrite historical application snapshots (595.7463ms)
+✔ draft save enforces company and role isolation, field whitelist and optimistic concurrency (334.8286ms)
+✔ explicit deferred fields produce follow-up tasks; missing or pending checklist cannot bypass commit (353.1711ms)
+✔ atomic commit and concurrent repeat create exactly one complete passport-first record set (334.4517ms)
+✔ IPA commit archives staged original and frozen salary snapshot without inventing a reference (339.8753ms)
+✔ duplicate imports race safely and failed commits leave their draft intact without partial application data (268.9526ms)
+✔ identity numbers are tenant-scoped and atomic across manual and onboarding paths (1059.0381ms)
+✔ identity guard rejects a legacy Unicode-spaced identifier introduced after precheck (440.3771ms)
+✔ employment confirmation date persists, validates, and stays within its company (489.3734ms)
+✔ source integrity, assignee scope and revoked roles are validated before committing (236.9928ms)
+✔ onboarding readiness blocks contradictory salary totals and accepts a 5.5-day week (165.5547ms)
+✔ single-source IPA keeps manually reviewed CPF number in its immutable submission snapshot (393.2034ms)
+✔ existing personnel can receive a separate application without creating a duplicate, but the onboarding draft remains unlinked (284.6138ms)
+✔ onboarding get does not disclose drafts after permission is revoked while reading (392.6462ms)
+✔ onboarding list does not disclose drafts after permission is revoked while reading (363.3351ms)
+✔ onboarding save does not return personal details after post-commit revocation (447.8561ms)
+✔ onboarding commit does not return personal details after post-commit revocation (455.1941ms)
+✔ onboarding original download refuses data after access is revoked during metadata read (730.0827ms)
+✔ explicitly reviewed existing-person onboarding archives the draft without overwriting the person (592.3844ms)
+✔ existing-person onboarding rejects conflicting identities and a profile changed after precheck (439.1089ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47070.3331

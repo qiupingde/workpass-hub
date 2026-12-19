@@ -1,0 +1,42 @@
+✖ PC01 1000 synthetic approved canonical sources use real payroll lifecycle, full source paging and exact replay; 1001 is rejected (47.3638ms)
+✖ PC02 250 reachable configured components complete real lifecycle and full paging; legal 251-component intent writes nothing (10.3181ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7039.5533
+
+✖ failing tests:
+
+test at tests\hr-payroll-settlement-capacity.test.ts:1:8587
+✖ PC01 1000 synthetic approved canonical sources use real payroll lifecycle, full source paging and exact replay; 1001 is rejected (47.3638ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement-capacity.test.ts:1:10876
+✖ PC02 250 reachable configured components complete real lifecycle and full paging; legal 251-component intent writes nothing (10.3181ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)

@@ -1,0 +1,19 @@
+PASS H01 anonymous and foreign-origin writes are rejected
+PASS H02 employee is read-only and manager-only candidates/catalog remain private
+PASS H03 exact create replay is stable and cross-company lookup is hidden
+PASS H04 generation freezes one eligible suggestion and proposed overnight forecast splits calendar dates
+PASS H05 ordinary roster publication cannot bypass explicit planning review
+PASS H06 reviewed publication and exact replay create one adopted source
+PASS H07 employee gets frozen 120-minute date projection and full current 450-minute overnight work
+file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/work/m2c3c/fixture-lib.mjs:16
+  if(!response.ok||json.code!==0)throw Error(`${path.split('?')[0]}/${action??'read'}: ${response.status} ${json.message}`);
+                                       ^
+
+Error: roster/read: 400 Check the value for This field. Required fields, dates and amounts must be valid.
+    at api (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/work/m2c3c/fixture-lib.mjs:16:40)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/work/m2c3c/http-acceptance.mjs:70:16
+    at async check (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/work/m2c3c/http-acceptance.mjs:14:37)
+    at async file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/work/m2c3c/http-acceptance.mjs:64:1
+
+Node.js v24.13.0

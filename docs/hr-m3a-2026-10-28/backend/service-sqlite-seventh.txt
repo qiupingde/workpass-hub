@@ -1,0 +1,38 @@
+✔ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (761.9793ms)
+✔ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (366.9291ms)
+✔ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (334.5876ms)
+✔ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (448.1675ms)
+✔ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (478.5521ms)
+✔ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (352.1726ms)
+✔ PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage (293.9228ms)
+✔ PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal (602.9265ms)
+✔ PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once (669.9182ms)
+✔ PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap (658.3902ms)
+✔ PA11 complete rich business day is paid across two months once, with external-month adopted-date protection (1745.0587ms)
+✔ PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight (426.8025ms)
+✔ PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary (431.5304ms)
+✔ PA14 new source snapshots fail closed for missing, malformed, mismatched identity and inconsistent amounts (481.5433ms)
+✔ PA15 original legacy finance receipts recover before changed person preconditions, but never after actor revocation (342.2001ms)
+✔ PA16 final unpaid leave approval is blocked by adopted payroll, while rejection remains possible (527.6566ms)
+✔ PA17 a rich external-business-day claim blocks approved leave revocation outside the payroll month (1165.4389ms)
+✖ PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid (733.3245ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 17
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18133.6149
+
+✖ failing tests:
+
+test at tests\hr-payroll-settlement.test.ts:1:30333
+✖ PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid (733.3245ms)
+  Error [HrError]: Resolve quantity blockers and configure applicable policies before creating a statement.
+      at statementCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\work-quantities\statements.ts:198:13)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-settlement.test.ts:199:65)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 400
+  }

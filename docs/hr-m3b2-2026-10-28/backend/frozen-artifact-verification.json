@@ -1,0 +1,49 @@
+{
+  "purpose": "Verify existing frozen C1/C2 builds before selecting their exact compiled financial/shared chunks; these chunks alone are not a runnable build.",
+  "results": [
+    {
+      "candidate": "C1",
+      "passed": true,
+      "expected": {
+        "fileCount": 445,
+        "bytes": 89026963,
+        "sortedFileManifestSha256": "fd3f6605fabdcec6e77c09dcfed3f29d74fb62266e321bb2eeb60fcb4038ac0f"
+      },
+      "verifiedArtifact": "work/m3b2/build-candidate1",
+      "selectedChunks": [
+        {
+          "path": "server/_ssr/financial-CmGXGixj.mjs",
+          "sha256": "cb0ddd53c1180eeef1d38fe37c8ce8f697262759364e76f7e4e996d4a6ac89a0",
+          "bytes": 18499
+        },
+        {
+          "path": "server/_ssr/math-UcerGfH7.mjs",
+          "sha256": "a410a7db3f3301b027faaf2b63b309c0f53d8af4bb1dc43c6dd2449ec1e6639f",
+          "bytes": 72713
+        }
+      ]
+    },
+    {
+      "candidate": "C2",
+      "passed": true,
+      "expected": {
+        "fileCount": 445,
+        "bytes": 89027130,
+        "sortedFileManifestSha256": "3391e196987753a4ffc03d94db6113b7fd37244a7bfa129214b74a66f77f7cf2"
+      },
+      "verifiedArtifact": "work/m3b2/build-candidate2",
+      "selectedChunks": [
+        {
+          "path": "server/_ssr/financial-B-8Wt4yG.mjs",
+          "sha256": "53d1fb41c0832afaec92fd5b22bcd543f9f38ac1f778b902885ec32979cbf729",
+          "bytes": 18666
+        },
+        {
+          "path": "server/_ssr/math-D4I14Az5.mjs",
+          "sha256": "258d8d43ea062825ed9a3b6a6d5ae5a41fdff6c2994cbb0fc2a0a14902dc2d66",
+          "bytes": 72713
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "ATT-001": {
+    "status": "部分验证",
+    "note": "隔离服务测试覆盖工头范围、工时审核及金额上限；实际工地人工录入至工资完整用户动线待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:649"
+    ]
+  },
+  "ATT-002": {
+    "status": "部分验证",
+    "note": "原始事件模型区分类型和来源并验证手工签到竞争；实时手工两个入口及所有界面流程未逐项验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-attendance.test.ts:434",
+      "src/blocks/hr/attendance-workspace/events.tsx"
+    ]
+  },
+  "ATT-003": {
+    "status": "部分验证",
+    "note": "服务测试覆盖事件幂等、采集/接收和状态；真实手机端设备时间及可用性尚未验证。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-attendance.test.ts:370",
+      "src/blocks/hr/attendance-workspace/event-evidence.tsx:21"
+    ]
+  },
+  "ATT-004": {
+    "status": "部分验证",
+    "note": "隔离服务测试同日跨工地工作、返回及重叠阻止；真实现场切换页面待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:751"
+    ]
+  },
+  "ATT-005": {
+    "status": "部分验证",
+    "note": "隔离服务的合成 22:00–06:00 夜班与跨午夜休息已验证打卡同步、排班计算、分日工时草稿、角色审批及工资预览来源；本次日期跨月。未验证真实设备、网络客户端、真实场所或其他时区，仍为部分验证。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:428",
+      "tests/hr-attendance.test.ts",
+      "docs/requirements-acceptance-2026-10-29/overnight-payroll-journey.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/overnight-payroll-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/overnight-payroll-d1-20261102.log.txt"
+    ]
+  },
+  "ATT-006": {
+    "status": "部分验证",
+    "note": "模拟四事件考勤保留签到、休息、签退并处理顺序；任意多段、所有餐卡硬件与异常用户流程待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-attendance.test.ts:301",
+      "tests/hr-attendance.test.ts:491"
+    ]
+  },
+  "ATT-007": {
+    "status": "部分验证",
+    "note": "测试覆盖修正后重算和下游已提交时阻止修正，原始证据独立；真实附件及多角色实际操作待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-attendance.test.ts:663",
+      "tests/hr-attendance.test.ts:717"
+    ]
+  },
+  "ATT-008": {
+    "status": "部分验证",
+    "note": "事件列表日期/人员/工地筛选和证据详情存在；缺卡、迟到、早退、缺勤等全部筛选及日月大规模界面需单独验。已修复员工雇佣期外依据排班误推断缺勤等异常；SQLite/D1 定向各 3 项及 Android 合同测试通过，原打卡证据保留。无雇佣记录沿用旧推断；实际客户端界面、生产数据与全部派工并发仍待验。 API 26 隔离真实服务已验证入离职边界、雇佣间隔、原始证据保留与员工/主管权限；月份及主管选人通过控制器设置，选择器、Web 与真机仍待验。",
+    "evidence": [
+      "src/blocks/hr/attendance-workspace/events.tsx",
+      "src/blocks/hr/attendance-workspace/days.tsx",
+      "work/business-journey-20261029/attendance-employment-absence-evidence.md",
+      "work/business-journey-20261029/attendance-employment-live/evidence.md"
+    ]
+  },
+  "ATT-009": {
+    "status": "部分验证",
+    "note": "隔离测试验证补建占位取消时保留原始状态、撤回后可再建；月度批处理实际操作未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-attendance.test.ts:843",
+      "tests/hr-attendance.test.ts:1704"
+    ]
+  },
+  "ATT-010": {
+    "status": "部分验证",
+    "note": "服务测试覆盖工头有效日期和工地权限；真实派工变更与历史访问的完整界面未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:649"
+    ]
+  },
+  "ATT-011": {
+    "status": "部分验证",
+    "note": "存在工时批量模块；本轮未从页面验证模板、逐人例外及断线恢复全流程。",
+    "evidence": [
+      "tests/hr-time-batch-integration.test.ts",
+      "src/modules/hr/operations/time-commands.ts"
+    ]
+  },
+  "ATT-012": {
+    "status": "部分验证",
+    "note": "隔离 SQLite 与本地 D1 复测分单元冲突、重复回执、保存及提交时并发更改：单元内最多十人原子处理，冲突可定位人员且无重复工时或提交审计；已完成的其他单元保留，整批可能部分完成。仅覆盖受测时序，网页、客户端断网、完整全批预检及生产仍待验。 批量工时 HTTP 写入现于最终事务和回执重放前复核会话；合成 SQLite/D1 处理器测试验证撤销后无工时及回执，重新登录可安全重试。GET 返回前也复核会话与成员权限，并核对本页实际披露人员的当前工地范围；合成 HTTP 处理器在 SQLite/D1 测试响应前撤销会话、人员分配及回执重放。各页并非统一历史快照，真实网络及生产未验。 Android 8 合成工号登录隔离业务服务后完成 26 人跨页建批、响应截断后重启回执恢复、冲突阻断、25 人分单元提交及 HR/员工回读；原恢复阶段在完成提交后因旧登录页等待失败，修正测试脚本后在同批继续完成角色和重启回读。数据库核对无重复目标；本机模拟响应丢失，真实网络、跨租户、实体机及生产仍未验。",
+    "evidence": [
+      "tests/hr-time-batch-integration.test.ts",
+      "docs/requirements-acceptance-2026-10-29/time-batch-conflict-20261109.md",
+      "docs/requirements-acceptance-2026-10-29/android-api26-attendance-batch-20261109.md",
+      "docs/requirements-acceptance-2026-10-29/time-batch-android-live-20261109.md"
+    ]
+  },
+  "ATT-013": {
+    "status": "部分验证",
+    "note": "服务测试验证只有审核人可作废已提交/批准工时，并保护工资已采用来源；所有已结算工时变动调整链仍不足。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-operations.test.ts:885",
+      "tests/hr-payroll-settlement.test.ts:1235"
+    ]
+  },
+  "ATT-014": {
+    "status": "部分验证",
+    "note": "工资来源快照与变更保护在隔离测试通过；已采用数量变化的所有跨期调整仍未完成。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-payroll-settlement.test.ts:241",
+      "tests/hr-payroll-settlement.test.ts:1235"
+    ]
+  },
+  "ATT-015": {
+    "status": "部分验证",
+    "note": "代码有日期/工地查询及事件位置与附件详情；部门职位、多月组合、照片列表和规模尚需用户端验证。",
+    "evidence": [
+      "src/blocks/hr/attendance-workspace/events.tsx:86",
+      "src/blocks/hr/attendance-workspace/event-evidence.tsx:96"
+    ]
+  },
+  "ATT-016": {
+    "status": "部分验证",
+    "note": "服务模拟离线重放、事件时间和幂等；真实手机长休眠/重启及Web离线持久采集未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-attendance.test.ts:301",
+      "tests/hr-attendance.test.ts:338"
+    ]
+  },
+  "ATT-017": {
+    "status": "存在缺口",
+    "note": "同日跨工地时间重叠有服务守卫；独立交通段及带薪休息资格/计费未找到完整模型。 2026-11-09 隔离 SQLite 与本地 D1 服务定向测试：默认公司打卡权限下，同一合成员工依次上传两个工地各 60 分钟的离线人工考勤，中间 30 分钟未并入工作段；原工地未结束时另一工地开始事件不能开启第二工作段。无项目分配时未自动创建工资工时。该测试不使用真人、人脸或实际手机，不证明转场、交通或休息计费配置已经实现。",
+    "evidence": [
+      "tests/hr-attendance-site-face.test.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:751"
+    ]
+  },
+  "SHR-001": {
+    "status": "部分验证",
+    "note": "隔离测试覆盖班次发布与历史版本冻结；复制、停用的所有用户入口未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling.test.ts:212"
+    ]
+  },
+  "SHR-002": {
+    "status": "部分验证",
+    "note": "计算覆盖休息、跨夜及公假分类；图示独立半天类型和所有每餐组合未逐一验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:389",
+      "tests/hr-scheduling-calculation.test.ts:428"
+    ]
+  },
+  "SHR-003": {
+    "status": "部分验证",
+    "note": "计算测试验证宽限仅改异常标识且不直接扣工资；客户实际政策资格和合法性仍需确定。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:299"
+    ]
+  },
+  "SHR-004": {
+    "status": "部分验证",
+    "note": "隔离计算覆盖早/晚加班独立规则、最短时间和取整；客户加班授权规则与所有边界条件未全部验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:216",
+      "tests/hr-scheduling-calculation.test.ts:257",
+      "tests/hr-scheduling-calculation.test.ts:272"
+    ]
+  },
+  "SHR-005": {
+    "status": "部分验证",
+    "note": "计算测试覆盖固定/实际休息组合和避免重叠重复扣除；指定餐卡编号及每餐缺卡策略未全面配置。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:100",
+      "tests/hr-scheduling-calculation.test.ts:115"
+    ]
+  },
+  "SHR-006": {
+    "status": "部分验证",
+    "note": "计算区分正常、休息日和公假；任意加班档别名、固定金额及法定适用引擎未完整证明。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:389",
+      "tests/hr-scheduling-calculation.test.ts:416"
+    ]
+  },
+  "SHR-007": {
+    "status": "待验证",
+    "note": "宽限不直接自动扣薪有测试；迟到抵加班、公假抵消的公司授权及合法示例尚无本轮验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:299"
+    ]
+  },
+  "SHR-008": {
+    "status": "部分验证",
+    "note": "计算测试覆盖最大工时警告不截断与考勤工时上限；提示/阻止策略和各审批规则仍待客户验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling-calculation.test.ts:541",
+      "tests/hr-attendance.test.ts:1340"
+    ]
+  },
+  "SHR-009": {
+    "status": "部分验证",
+    "note": "隔离服务覆盖发布版本、重叠竞争及范围；团队/工地全部优先级、复制周期和客户冲突策略仍待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling.test.ts:274",
+      "tests/hr-roster.test.ts:231"
+    ]
+  },
+  "SHR-010": {
+    "status": "部分验证",
+    "note": "隔离排班测试覆盖生成、审核发布、技能撤销、休息冲突和不覆盖人工锁定；受求解规模及预算约束，并非无限优化。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-roster-planning.test.ts:128",
+      "tests/hr-roster-planning.test.ts:267",
+      "tests/hr-roster-planning.test.ts:722"
+    ]
+  },
+  "SHR-011": {
+    "status": "部分验证",
+    "note": "工时数量和津贴政策代码存在；次数、日、小时、固定四类客户费率生效及截图每项资格未在本次用例全覆盖。",
+    "evidence": [
+      "src/modules/hr/work-quantities/math-allowances.ts",
+      "src/modules/hr/work-quantities/policies.ts"
+    ]
+  },
+  "SHR-012": {
+    "status": "部分验证",
+    "note": "计划测试覆盖锁定及失效预览、人工占用保护；批量更新排除日期、影响人数日展示及所有已结算历史情形需专项验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-roster-planning.test.ts:267",
+      "tests/hr-roster.test.ts:429"
+    ]
+  }
+}

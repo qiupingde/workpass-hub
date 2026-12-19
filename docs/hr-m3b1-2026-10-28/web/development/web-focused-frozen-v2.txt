@@ -1,0 +1,37 @@
+✔ system payroll labels localize calculated categories without replacing custom or legacy labels (2.289ms)
+✔ payroll amount input parses cents without binary rounding and rejects silent coercion or limits (0.681ms)
+✔ payroll dates and midnight are explicit and do not normalize invalid calendar input (2.1963ms)
+✔ policy mode compatibility prevents duplicate absence/adjustment or canonical/detailed premiums (2.1843ms)
+✔ intent validation keeps manual/absence explanations and month ranges explicit (0.5808ms)
+✔ payroll journal freezes source and intent fingerprints and separates minimal finance command replay (1.1402ms)
+✔ minimal mutation receipts validate type and original action without restoring hidden amounts (0.4662ms)
+✔ unknown writes retain exact input across recovery rejection while initial validated rejections are definitive (40.5654ms)
+✔ payroll recovery envelope is origin user company isolated with bounded lifetime (0.7895ms)
+✔ payroll public state meanings have bilingual labels without conflating void, published and acknowledgement (11.0696ms)
+✔ date templates require an explicit cutoff and respect actual leap and short months (3.8272ms)
+✔ inclusive actual dates can span three months and reject rolling or overlong calendar input (2.4356ms)
+✔ posting month and planned payment are explicit and never substitute for actual coverage (0.8907ms)
+✔ manual absence validates against covered dates rather than the posting month and retains interval guards (1.1283ms)
+✔ unknown original M3A and V2 envelopes preserve their endpoint and full immutable payload (0.7008ms)
+✔ corrupt endpoint metadata cannot reroute policy, finance or unsupported actions (0.2807ms)
+✔ V2 client transmits independent filters and exact preview dates without deriving a month (34.4117ms)
+✔ rendered current-only rounding hides prior totals and displays signed adjustment without input limits (43.6667ms)
+✔ validated upgrade failure keeps only the stable upgrade code and no invented replacement instruction (1.937ms)
+✔ window notifications and agent references open the exact company/id management reader without a list lookup (3.3084ms)
+✔ quantity writes capture one immutable full JSON payload and allow only dedicated persistent actions (1.2143ms)
+✔ malformed 409/200/503 write responses retain unknown result while a valid business rejection is definitive (31.1576ms)
+✔ only a complete id/version receipt is treated as a committed quantity mutation (0.2393ms)
+✔ an unknown allowance-only write keeps its exact purpose/key after every validated recovery rejection (1.7173ms)
+✔ nonpersistent preview and policy test accept AbortSignal without changing existing POST bodies (1.4345ms)
+✔ pending quantity recovery isolates origin/user/company and expires or rejects oversized inputs (2.4962ms)
+✔ unsupported adjusted/site/session and fixed/site combinations are cleared by actual editor transitions (0.3575ms)
+✔ example day totals use all site sources without collapsing IDs or turning missing numbers into zero (0.2851ms)
+✔ moving targets preserves every distinct bucket and rejects movement outside list bounds (0.3726ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23560.0237

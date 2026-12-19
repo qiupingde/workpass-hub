@@ -1,0 +1,19 @@
+
+com.workpasshub.android.LiveClaimReceiptOcrQaTest:
+Error in attachedReceiptCanBeReadReviewedAndSubmittedToRealService(com.workpasshub.android.LiveClaimReceiptOcrQaTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.attachedReceiptCanBeReadReviewedAndSubmittedToRealService(LiveClaimReceiptOcrQaTest.kt:78)
+
+
+Time: 128.437
+There was 1 failure:
+1) attachedReceiptCanBeReadReviewedAndSubmittedToRealService(com.workpasshub.android.LiveClaimReceiptOcrQaTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 120000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.attachedReceiptCanBeReadReviewedAndSubmittedToRealService(LiveClaimReceiptOcrQaTest.kt:78)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1

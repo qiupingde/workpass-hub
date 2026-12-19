@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "baseline_commit": "1c409e38",
+  "environment": "Local production build, copied synthetic SQLite database, Chinese in-app browser; email fallback login",
+  "scenario": "Employee entered JPY 1500 and manually confirmed JPY 100 = SGD 0.90, uploaded and linked a synthetic PNG, submitted; an independent synthetic supervisor reviewed and approved in browser.",
+  "database_readonly": {
+    "status": "approved",
+    "applicant": "journey-worker",
+    "reviewer": "journey-supervisor",
+    "amount_cents": 1350,
+    "currency": "SGD",
+    "original_currency": "JPY",
+    "original_minor_units": 1500,
+    "fx_numerator": 90,
+    "fx_denominator": 100,
+    "attachment_count": 1,
+    "paid_cents": 0,
+    "allocated_cents": 0
+  },
+  "validation_retest": "After UI fix and rebuild, leaving the FX confirmation unchecked displayed a specific Chinese message beside the checkbox; checking it cleared the message.",
+  "limitations": [
+    "No actual payment or real exchange rate verification",
+    "One synthetic company and single employee and reviewer",
+    "Email fallback, not employee-number login",
+    "Other languages not visually reviewed or checked by native speakers",
+    "No mobile or production migration tested in this run",
+    "Receipt download and unknown upload response recovery not retested"
+  ],
+  "component_sha256": "f524ddaeac3581bea5a5a0827c59440231a5164b7aece86ad7d470c306be281b"
+}

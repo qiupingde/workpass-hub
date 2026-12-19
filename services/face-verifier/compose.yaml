@@ -1,0 +1,35 @@
+services:
+  face-verifier:
+    build:
+      context: .
+      target: pad
+    environment:
+      FACE_SERVICE_TOKEN: ${FACE_SERVICE_TOKEN:?Set a random service token of at least 32 characters}
+      FACE_CAPTURE_FINGERPRINT_KEY: ${FACE_CAPTURE_FINGERPRINT_KEY:?Set a separate stable random fingerprint key of at least 32 characters}
+      FACE_PAD_ENABLED: '1'
+      FACE_PAD_THRESHOLD: ${FACE_PAD_THRESHOLD:-0.8}
+      FACE_COSINE_THRESHOLD: ${FACE_COSINE_THRESHOLD:-0.363}
+      FACE_DETECTION_THRESHOLD: ${FACE_DETECTION_THRESHOLD:-0.75}
+    ports:
+      - '127.0.0.1:8092:8092'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 1g
+    cpus: 2
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          'CMD',
+          'python',
+          '-c',
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8092/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3

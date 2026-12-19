@@ -1,0 +1,62 @@
+// Explicit local Web QA membership control. Default is read-only status.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const companyId = '0d4d7be1-b708-49e8-84c7-a976f61574b1';
+const base = 'http://127.0.0.1:3108';
+const mode = process.argv[2] ?? 'status';
+const privatePath = path.join(dir, 'web-member-control-private.json');
+const proofPath = path.join(dir, 'web-member-control.ndjson');
+const hash = (v) => crypto.createHash('sha256').update(v).digest('hex');
+const proof = (d) => { const line = { ...d, at: new Date().toISOString() }; fs.appendFileSync(proofPath, JSON.stringify(line) + '\n'); console.log(JSON.stringify(line)); };
+const state = JSON.parse(fs.readFileSync(path.join(dir, 'web-state.json'), 'utf8'));
+const admin = state.accounts.admin, hr = state.accounts.hr;
+if (!['status', 'pause', 'restore'].includes(mode) || state.companies.web.companyId !== companyId || !admin?.cookie || !hr?.userId || admin.userId === hr.userId) throw new Error('QA identity guard failed');
+const store = fs.existsSync(privatePath) ? JSON.parse(fs.readFileSync(privatePath, 'utf8')) : { companyId, targetUserId: hr.userId, original: null, operations: [] };
+if (store.companyId !== companyId || store.targetUserId !== hr.userId) throw new Error('Private journal identity mismatch');
+function save() { const temp = privatePath + '.tmp'; fs.writeFileSync(temp, JSON.stringify(store, null, 2)); fs.renameSync(temp, privatePath); }
+async function api(route, body) {
+  const response = await fetch(base + route, { method: body ? 'POST' : 'GET', headers: { Cookie: admin.cookie, Origin: base, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });
+  let value; try { value = await response.json(); } catch { throw new Error('Unknown API response; preserve journal'); }
+  if (!response.ok || value.code !== 0) throw new Error(`API rejected with HTTP ${response.status}; code ${value.code}`);
+  return value.data;
+}
+async function current() {
+  const workspace = await api('/api/hr/workspace?companyId=' + companyId);
+  if (workspace.company?.id !== companyId || workspace.membership?.userId !== admin.userId || workspace.membership?.role !== 'admin' || !workspace.membership.active) throw new Error('Current admin scope mismatch');
+  const matches = workspace.members.filter((m) => m.companyId === companyId && m.userId === hr.userId);
+  if (matches.length !== 1 || matches[0].role !== 'hr' || matches[0].email.toLowerCase() !== hr.email.toLowerCase()) throw new Error('Current exact HR scope mismatch');
+  return matches[0];
+}
+try {
+  let member = await current();
+  if (mode === 'status') { proof({ event: 'status', companyHash: hash(companyId), targetUserHash: hash(hr.userId), memberHash: hash(member.id), active: !!member.active, version: member.version }); process.exit(0); }
+  if (!store.original) {
+    if (mode !== 'pause' || !member.active) throw new Error('First mutation must pause currently active exact HR');
+    store.original = { id: member.id, role: member.role, personId: member.personId ?? null, active: true }; save();
+  }
+  if (member.id !== store.original.id || member.role !== store.original.role || (member.personId ?? null) !== store.original.personId) throw new Error('HR role or employee binding changed; do not mutate');
+  const desired = mode === 'restore';
+  const pending = store.operations.findLast((o) => o.status === 'pending');
+  if (pending) {
+    if (pending.mode !== mode) throw new Error('A previous unknown operation must be resolved first');
+    if (!!member.active === desired && member.version === pending.beforeVersion + 1) {
+      pending.status = 'recovered_by_current_state'; pending.afterVersion = member.version; save();
+      proof({ event: 'recovered', mode, operationHash: hash(pending.id), requestHash: hash(JSON.stringify(pending.request)), active: desired, version: member.version }); process.exit(0);
+    }
+    throw new Error('Unresolved previous request; inspect private journal, no blind retry');
+  }
+  if (!!member.active === desired) { proof({ event: 'already_in_desired_state', mode, active: desired, version: member.version }); process.exit(0); }
+  if (mode === 'restore' && !store.operations.some((o) => o.mode === 'pause' && o.status !== 'pending')) throw new Error('No completed QA pause to restore');
+  const id = crypto.randomUUID();
+  const request = { companyId, action: 'member.save', data: { id: member.id, email: hr.email, role: 'hr', personId: member.personId ?? null, active: desired, version: member.version, reason: `C3C isolated Web QA ${mode}; operation ${id}` } };
+  const operation = { id, mode, beforeVersion: member.version, request, status: 'pending', createdAt: new Date().toISOString() };
+  store.operations.push(operation); save(); // Persist exact intended CAS before the real write.
+  await api('/api/hr/command', request);
+  member = await current();
+  if (!!member.active !== desired || member.version !== operation.beforeVersion + 1) throw new Error('Unexpected post-write version; retain pending journal');
+  operation.status = 'verified'; operation.afterVersion = member.version; operation.completedAt = new Date().toISOString(); save();
+  proof({ event: 'membership_change_verified', mode, companyHash: hash(companyId), targetUserHash: hash(hr.userId), memberHash: hash(member.id), operationHash: hash(id), requestHash: hash(JSON.stringify(request)), beforeVersion: operation.beforeVersion, afterVersion: member.version, active: desired });
+} catch (error) { proof({ event: 'control_failed', mode, message: error instanceof Error ? error.message : 'Unknown failure' }); process.exitCode = 1; }

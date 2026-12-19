@@ -1,0 +1,27 @@
+✔ bank export validation errors preserve actionable fields and private cache policy (5.256ms)
+✔ unexpected database errors and key configuration details never reach the client (1.3313ms)
+✔ invalid request errors identify fields without echoing supplied account values (3.115ms)
+✔ bank exports require explicit authority and encryption without plaintext fallback (123.6376ms)
+✔ profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text (195.6478ms)
+✔ revoking membership during an encrypted write rolls back the profile, receipt and audit together (40.5722ms)
+✔ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (248.6737ms)
+✔ freezing reserves exact server remainder and blocks manual payment and payroll void (194.4321ms)
+✔ concurrent batch creation and actual manual payments never overreserve or overpay (276.1006ms)
+✔ concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment (219.2463ms)
+✔ exported cancellation requires evidence; submitted status is not payment and needs bank cancellation (176.2446ms)
+✔ evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment (205.338ms)
+✔ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (223.1457ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (258.3527ms)
+✔ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (280.5329ms)
+✔ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (313.1142ms)
+✔ competing cancellation and first export cannot release payroll and leave an active bank file together (176.6742ms)
+✔ revocation while downloading an encrypted export prevents release of the file (160.9969ms)
+✔ different idempotency keys racing to reconcile one item create exactly one ledger payment (188.2534ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11382.8439

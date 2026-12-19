@@ -1,0 +1,24 @@
+{
+  "scope": "isolated Android 8 API 26 emulator, synthetic employee and 53 synthetic sites, local network service",
+  "sourceCommit": "da0e95ee",
+  "appSha256": "089088219b8f28bdb632d417f106e87bdf82b484a84f189d575603869e7ae195",
+  "testApkSha256": "0f5a613e51fbc3c4d417c959a0f4d073043e70d5f4386c84f89d6b5f76c70458",
+  "attendanceServerChunkSha256": "f01d2e0871cd629ba77a52422d44d79c71aebb63272f192d28b29730d4e3ab2b",
+  "appId": "com.workpasshub.android.discoveryqa",
+  "firstPageStatus": 200,
+  "secondPageStatus": 200,
+  "sites": 53,
+  "syntheticSiteChangedBetweenPages": true,
+  "snapshotChanged": true,
+  "uiClearedSelection": true,
+  "continueDisabled": true,
+  "instrumentation": "OK (1 test)",
+  "initialSetupFailure": "previous fixture used non-UUID employee issue key",
+  "initialBuildFailure": "Gradle loopback connection; succeeded using workspace temp paths and IPv4",
+  "limitations": [
+    "site change injected between requests, not during response guard",
+    "emulator GPS simulated; no camera or face recognition",
+    "one synthetic tenant, no real network failure or production",
+    "test runner and private fixture kept only in isolated work directory"
+  ]
+}

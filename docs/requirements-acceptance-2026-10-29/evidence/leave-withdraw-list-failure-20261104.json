@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-04",
+  "environment": "Android 8 emulator with isolated app, synthetic SQLite and local proxy",
+  "reproduction": "Before fix, the recovery entry disappeared after a successful withdrawal response was dropped and an unfiltered list returned 503.",
+  "scenarios": [
+    {
+      "injectedHttpStatus": 503,
+      "recoveryEntry": "visible",
+      "restartAndSameKeyRecovery": "passed"
+    },
+    {
+      "injectedHttpStatus": 403,
+      "recoveryEntry": "hidden",
+      "restartAndSameKeyRecoveryAfterServiceRestored": "passed"
+    }
+  ],
+  "database": "Each synthetic request had one cancellation receipt, one reserve and one release of 480 minutes.",
+  "appSha256": "17b7d0d8d4161a162dafe50e62062421a72cae2c4b5002169463588eec86b50e",
+  "testApkSha256": "f8b97f0a88869ca9adcf51e143b240e0af72cca8bbcc0f14203721ba9098d18c",
+  "limitations": [
+    "403 was injected by a proxy, not a real permission revocation race.",
+    "503 was injected, not a physical network outage.",
+    "No real device, production deployment, uninstall or full language review."
+  ]
+}

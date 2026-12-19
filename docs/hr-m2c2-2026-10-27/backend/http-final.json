@@ -1,0 +1,147 @@
+{
+  "startedAt": "2026-10-27T10:02:28.902Z",
+  "base": "http://127.0.0.1:3108",
+  "scope": "Actual local production-build HTTP, dedicated synthetic http company. No browser/device/PAD claim. No credentials retained in this report.",
+  "checks": [
+    {
+      "name": "HTTP01 anonymous roster reads require a session",
+      "status": "passed",
+      "http": 401
+    },
+    {
+      "name": "HTTP02-employee cannot use roster management writes",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "HTTP02-reviewer cannot use roster management writes",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "HTTP02-finance cannot use roster management writes",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "HTTP03 cross-origin cookie write is rejected",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "HTTP04 cross-site fetch is rejected even with local Origin",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "HTTP05 employee capabilities and private cache are projected by current membership",
+      "status": "passed",
+      "canManage": false,
+      "privateNoStore": true
+    },
+    {
+      "name": "HTTP06 employee cannot read another employee day",
+      "status": "passed",
+      "http": 404
+    },
+    {
+      "name": "HTTP07 foreign company person cannot be used in this company",
+      "status": "passed",
+      "http": 404
+    },
+    {
+      "name": "HTTP08 foreman must have the exact selected date scope",
+      "status": "passed",
+      "http": 404
+    },
+    {
+      "name": "HTTP09 candidate pagination reaches all 26 eligible personal-source people",
+      "status": "passed",
+      "total": 26,
+      "sizes": [20, 6]
+    },
+    {
+      "name": "HTTP10 all-matching capture is a persistent 26-person input draft",
+      "status": "passed",
+      "people": 26,
+      "personDays": 26
+    },
+    {
+      "name": "HTTP11 original payload replay and exact receipt return the same plan",
+      "status": "passed",
+      "sameId": true
+    },
+    {
+      "name": "HTTP12 same key with different payload is rejected",
+      "status": "passed",
+      "http": 409
+    },
+    {
+      "name": "HTTP13 another company cannot read the exact plan ID",
+      "status": "passed",
+      "http": 404
+    },
+    {
+      "name": "HTTP14 another manager cannot recover the original actors receipt",
+      "status": "passed",
+      "http": 404
+    },
+    {
+      "name": "HTTP15 preview and publish persist all 26 sources atomically",
+      "status": "passed",
+      "businessStatus": "published",
+      "active": 26
+    },
+    {
+      "name": "HTTP16 employee and authorized foreman can read the precise selected source",
+      "status": "passed",
+      "recordType": "plan_item",
+      "exactIdMatch": true,
+      "reasonRedacted": true
+    },
+    {
+      "name": "HTTP17 exact source cannot be read under another company",
+      "status": "passed",
+      "http": 404
+    },
+    {
+      "name": "HTTP18 saved snapshot hides HR lock reason and capabilities from the employee",
+      "status": "passed",
+      "noMonthRequired": true,
+      "reasonRedacted": true,
+      "mutationCapabilitiesFalse": true,
+      "normalMinutes": 480
+    },
+    {
+      "name": "HTTP19 employee month keeps the existing status and source kind contracts",
+      "status": "passed",
+      "businessStatus": "scheduled",
+      "historicalSnapshotReachable": true
+    },
+    {
+      "name": "HTTP20 old assignment API preserves Schedule changed on stale versions",
+      "status": "passed",
+      "http": 409,
+      "stableError": true
+    },
+    {
+      "name": "HTTP21 withdrawal leaves immutable history accessible with no current schedule",
+      "status": "passed",
+      "currentStatus": "unassigned",
+      "oldSnapshotReadable": true
+    },
+    {
+      "name": "HTTP22 actual company membership revocation blocks both receipt and original mutation replay",
+      "status": "passed",
+      "receiptDenied": 403,
+      "replayDenied": 403,
+      "membershipRestored": true
+    }
+  ],
+  "finishedAt": "2026-10-27T10:02:29.514Z",
+  "counts": {
+    "passed": 24,
+    "failed": 0
+  },
+  "scriptSha256": "92df72e028b639dfe70870f416ae9e90a181fcbcbcf41b03961ef89f5cdc9154"
+}

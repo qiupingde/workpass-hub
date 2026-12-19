@@ -1,0 +1,20 @@
+✔ WL01 unconfigured remains explicit; save limits aggregate across sites and rollback rejected writes (1475.7191ms)
+✔ WL02 submit stage reserves once; approval has zero delta; reject releases occupation (2421.5069ms)
+✔ WL03 approval stage counts approved only; reductions stay allowed under a new stricter policy (2587.7549ms)
+✔ WL04 new save without ID gets a fixed exception target, another reviewer, one consumption and exact replay (2394.8213ms)
+✔ WL05 self review is forbidden both for requester and target-bound reviewer; revoked reviewer cannot execute (1634.21ms)
+✔ WL06 unrelated day preserves exception; same-day change and changing it back invalidate source (3257.0755ms)
+✔ WL07 two prepared inserts cannot cross a shared cap; legal concurrent writes increment daily revision without loss (2130.8275ms)
+✔ WL08 warn success and replay return transaction-time safe aggregates, not later totals (1421.0033ms)
+✔ WL09 employee usage is exact and safe; cross company and withdrawn scope cannot read evaluation or receipt (2124.0287ms)
+✔ WL10 exception privacy stays out of finance audit and replay payload conflicts cannot mutate history (1318.2489ms)
+✔ WL11 revoked approver loses executable authorization while unchanged sources remain historically readable (2781.8886ms)
+✔ WL12 a blocked tenth batch item rolls back the other nine; one exception consumes the complete unit (5636.9819ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38759.389

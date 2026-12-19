@@ -1,0 +1,29 @@
+✔ [batch] a failing statement rolls back every earlier one (488.5205ms)
+✔ [batch] a failing guard aborts with AtomicGuardError and writes nothing (19.5967ms)
+✔ [batch] concurrent settlements of one order grant exactly once (30.3688ms)
+✔ [batch] an order marked paid by other means is not granted again (20.2283ms)
+✔ [batch] a paid order moved back to pending is never granted again (82.1394ms)
+✔ [batch] concurrent consumes never overdraw and never half-charge (107.9831ms)
+✔ [batch] one charge can span more grants than D1's 100-parameter limit (1723.4193ms)
+✔ [batch] revoking twice restores once (41.2933ms)
+✔ [batch] an AI task without enough credits leaves no task behind (31.0389ms)
+✔ [batch] concurrent renewals of one period create one order (30.8416ms)
+✔ [batch] an invite code can't be redeemed past maxUses (44.0787ms)
+✔ roster date validation rejects rollover dates and respects the 2000–2199 calendar range (1.7315ms)
+✔ automatic preview advances with POST then reads the new version, rather than polling GET for progress (0.8012ms)
+✔ restart is sent once and permits a reset cursor before continuing the fixed plan (0.9027ms)
+✔ leaving during a POST stops further reads and writes without pretending the in-flight request was cancelled (0.1652ms)
+✔ an uncertain POST or failed read stops automatic continuation and never starts a replacement write (0.4177ms)
+✔ a changed capture, unexpected version, or stalled cursor blocks the next automatic POST (0.4211ms)
+✔ unconfirmed roster request keeps the exact key, payload and full selection after reload (0.349ms)
+✔ roster recovery is isolated by user, company and server origin (0.1912ms)
+✔ expired, damaged and unsupported roster recovery records do not produce a retry payload (0.2769ms)
+✔ oversized recovery is refused before sending a roster mutation (1.6112ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9823.6382

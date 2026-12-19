@@ -1,0 +1,16 @@
+✔ contact request is unchanged until independent approval, with role and tenant boundaries (397.9925ms)
+✔ stale data, revoked permissions and concurrent decisions cannot overwrite profile (213.8258ms)
+✔ concurrent idempotent submissions produce one request and stale submissions roll back (193.32ms)
+✔ unversioned contact changes block approval and damaged requests can be rejected (175.5903ms)
+✔ revoked session blocks submission, sensitive reads, approval and receipt recovery (282.4856ms)
+✔ profile change HTTP enforces identity, tenant, independent review and CSRF (5367.762ms)
+✔ review queue keyset pagination is stable when timestamps are equal (197.5341ms)
+✔ relinked employee cannot recover another profile receipt and prior request cannot be approved (179.2097ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17882.0573

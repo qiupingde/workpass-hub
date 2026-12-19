@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-05",
+  "environment": "isolated development server and SQLite, one synthetic company, test gates enabled",
+  "steps": [
+    "Synthetic employee signed in with fallback email login",
+    "Employee viewed an approved request and its HR review reason",
+    "Employee submitted a new correction and withdrew it with a reason",
+    "The closed list displayed the withdrawn status",
+    "Observed stale awaiting-review message from submit form",
+    "After fix employee submitted and withdrew another request; old awaiting-review message disappeared and the new-request button returned"
+  ],
+  "databaseCheck": {
+    "approvedRequests": 2,
+    "cancelledRequests": 2,
+    "activeFamilyVersion": 3,
+    "activePayloadEncrypted": true
+  },
+  "limitations": [
+    "No real people or production data",
+    "No Android, employee-number login, multilingual visual review or real network failure",
+    "Uncertain requests and drafts are not persisted across navigation or restart"
+  ]
+}

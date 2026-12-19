@@ -1,0 +1,210 @@
+[
+  {
+    "case": "W01-skill-qualification-create",
+    "status": "passed",
+    "candidate": "candidate1",
+    "method": "CUA form",
+    "evidence": ["02-qualification-created.txt", "02-qualification-created.jpg"]
+  },
+  {
+    "case": "W02-profile-required-save-publish",
+    "status": "passed",
+    "candidate": "candidate1",
+    "method": "CUA form",
+    "values": {
+      "minRest": 480,
+      "weekStartsOn": 1,
+      "maxConsecutive": 6,
+      "day": 600,
+      "week": 3000,
+      "month": 12000
+    },
+    "evidence": ["03-profile-required.txt", "04-profile-published.txt"]
+  },
+  {
+    "id": "W03-fixed-selection-persisted",
+    "status": "passed",
+    "candidate": 1,
+    "assertions": [
+      "26 all-matching candidates, page2 of2 retains selection",
+      "four dated demands with76slots",
+      "reload preserves exact run and frozen profilev1"
+    ],
+    "evidence": [
+      "05-cross-page-26-selected.txt",
+      "06-four-demands-76-slots.txt",
+      "08-request-reload-preserved.txt"
+    ]
+  },
+  {
+    "id": "W04-generate-constraints-forecast",
+    "status": "passed",
+    "candidate": 1,
+    "assertions": [
+      "feasible76proposed/0unfilled",
+      "four visible pages read back76rows",
+      "manualNov3/unassignedNov4/lockedNov5 have no new proposal",
+      "skill demandNov6 assigned only qualifiedprimary",
+      "primary frozenforecast1920,day480/week1920/month1920",
+      "actual usage independently not_configured, notzero",
+      "review reached reviewed but notpublished"
+    ],
+    "evidence": [
+      "09-generated-feasible-76.txt",
+      "10-frozen-primary-forecast-1920.txt",
+      "11-reviewed-before-publication.txt",
+      "choice-dom-readback.json"
+    ]
+  },
+  {
+    "id": "W05-infeasible-cancel-bilingual",
+    "status": "passed",
+    "candidate": 1,
+    "assertions": [
+      "2 skill-requiredslots withonly1qualified yieldsproveninfeasible,0proposals2unfilled",
+      "no review/publish action",
+      "English exactsame run source",
+      "reasonrequired cancel endsCancelled readonly"
+    ],
+    "evidence": [
+      "15-infeasible-insufficient-skill.txt",
+      "16-infeasible-english.txt",
+      "17-cancelled-english.txt"
+    ]
+  },
+  {
+    "id": "W06-current-night-forecast",
+    "status": "passed",
+    "candidate": 1,
+    "assertions": [
+      "manualexistingnight22-next06minus30break=450",
+      "dailyactualdates120+330",
+      "completeweekcontextincludesothermanualday:120then810",
+      "month930whiletwo-dayrange450",
+      "actualpolicyunconfigurednotzero",
+      "no publishedhistory beforepublication"
+    ],
+    "evidence": ["18-night-forecast-120-330.txt", "19-night-daily-english.txt"]
+  },
+  {
+    "id": "W07-employee-before-publish-and-isolation",
+    "status": "passed",
+    "candidate": 1,
+    "assertions": [
+      "employee managementrun URL exposes no manager navigation or draft",
+      "primary currentplanned0 and no publishedhistory beforepublication",
+      "other person URL reads ownbound person",
+      "companyswitchchangesURL and clears olddata"
+    ],
+    "evidence": [
+      "22-employee-unpublished-invisible.txt",
+      "23-employee-other-id-resolves-self.txt",
+      "24-company-switch-clears-read.txt"
+    ]
+  },
+  {
+    "id": "W08-expired-qualification",
+    "status": "passed",
+    "candidate": 1,
+    "assertions": [
+      "same skill thatfilledNov6 cannotfillDec1 after solequalificationendsNov30",
+      "newDec1run generatedproveninfeasible/0proposals",
+      "fixture worksite assignments remainvalidthrough2027-12-31 perAPIseed script; notconfusedwithendofassignment"
+    ],
+    "evidence": [
+      "25-expired-qualification-no-eligible.txt",
+      "02-qualification-created.txt"
+    ]
+  },
+  {
+    "id": "R01-receipt-single-drop-observation",
+    "status": "observation",
+    "candidate": 3,
+    "assertions": [
+      "run.generate upstreampassed responsecut",
+      "unknown survivedreload",
+      "oneGETreceiptTCPdrop transparently retriedbybrowser; UIrecoveredoriginalreceipt",
+      "doesnotprove visible networkerrorbranch"
+    ],
+    "evidence": [
+      "27-generate-response-lost.txt",
+      "28-pending-survives-reload.txt",
+      "29-receipt-transparent-retry-recovered.txt"
+    ]
+  },
+  {
+    "id": "W09-receipt-errors-and-revocation",
+    "status": "passed",
+    "candidate": 3,
+    "assertions": [
+      "secondgenerate upstreamsuccessresponsecut",
+      "truncatedreceiptbody shows visibleerror and retainsoriginalpending",
+      "realHRmembershippause makesreceipt403; configrefreshclearsrecord,people,rules,manageactionsandpending",
+      "restoremembershipthenfreshreadreturnsrecordwithoutoldpending",
+      "explicitreviewrequiredagain"
+    ],
+    "evidence": [
+      "30-generate-second-response-lost.txt",
+      "31-truncated-receipt-error-pending.txt",
+      "32-real-403-clears-record-and-pending.txt",
+      "33-restored-fresh-read-no-old-pending.txt",
+      "34-final-reviewed-before-publish.txt"
+    ],
+    "auxiliary": "Backend exact-target proxy and admin member.save; UI never reads hidden storage or credentials."
+  },
+  {
+    "id": "W10",
+    "status": "passed",
+    "candidate": "candidate3",
+    "scope": "real publish interrupted response and same-key replay",
+    "evidence": [
+      "35-publish-response-lost",
+      "36-publish-pending-reload",
+      "37-publish-original-retry-restored"
+    ]
+  },
+  {
+    "id": "W11",
+    "status": "passed",
+    "candidate": "candidate4",
+    "scope": "generated snapshot wording, exact authorized plan-item source, frozen v1/history unchanged after independent B-site publication and v2 draft",
+    "evidence": [
+      "43-candidate4-generated-snapshot-label",
+      "44-final-frozen-history-after-new-site",
+      "45-final-exact-planitem-source",
+      "46-final-english-frozen-history"
+    ]
+  },
+  {
+    "id": "W12",
+    "status": "passed",
+    "candidate": "candidate4",
+    "scope": "employee own published read-only and exact source without manager reason",
+    "evidence": [
+      "47-employee-published-readonly",
+      "48-employee-exact-source-redacted"
+    ]
+  },
+  {
+    "id": "W13",
+    "status": "passed",
+    "candidate": "candidate4",
+    "scope": "partial foreman current full-span denied, independent old A history and exact source allowed, exact B denied clears old detail",
+    "evidence": [
+      "49-partial-foreman-current-denied-history-list",
+      "50-partial-foreman-old-history-exact",
+      "51-partial-foreman-exact-a-source",
+      "52-partial-foreman-b-exact-denied"
+    ]
+  },
+  {
+    "id": "W14",
+    "status": "passed",
+    "candidate": "candidate4",
+    "scope": "full foreman current2400/history2 and exact B480 with frozen v1, no management controls/reason",
+    "evidence": [
+      "53-complete-foreman-current2400-history2",
+      "54-complete-foreman-exactb480"
+    ]
+  }
+]

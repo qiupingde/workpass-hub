@@ -1,0 +1,760 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { and, eq } from 'drizzle-orm';
+
+import type {
+  PayrollAdjustmentDetail,
+  PayrollAdjustmentIntent,
+  PayrollAdjustmentLine,
+  PayrollAdjustmentMutationResult,
+  PayrollAdjustmentPreview,
+} from '../src/config/hr/payroll-adjustments';
+import type {
+  PayrollSettlementIntent,
+  PayrollSettlementMutationResult,
+  PayrollSettlementPage,
+  PayrollSettlementPolicyDefinition,
+  PayrollSettlementPreview,
+} from '../src/config/hr/payroll-settlement';
+import type {
+  PayrollWindowsIntent,
+  PayrollWindowsPreview,
+} from '../src/config/hr/payroll-windows';
+import { measureD1, type D1Metrics } from './helpers/d1-metrics';
+import { adjustmentRootFixture } from './helpers/hr-payroll-adjustment-root-fixture';
+import { monthlyPayrollPolicy } from './helpers/hr-payroll-policy-fixture';
+import { cleanupHrTest } from './helpers/hr-test-cleanup';
+import {
+  adjustmentDefinition,
+  allowanceDefinition,
+  quantityFixture,
+  richQuantityDay,
+} from './helpers/hr-work-quantities-fixture';
+
+const directory = await mkdtemp(join(tmpdir(), 'workpass-adjustment-sources-'));
+Object.assign(process.env, {
+  DATABASE_PROVIDER: 'sqlite',
+  DATABASE_URL: `file:${directory}/test.db`,
+  NODE_ENV: 'test',
+  AUTH_SECRET: 'synthetic-adjustment-root-only',
+  CONFIG_ENCRYPTION_KEY: 'synthetic-adjustment-bank-root-only',
+});
+execFileSync(
+  process.execPath,
+  [
+    'node_modules/drizzle-kit/bin.cjs',
+    'push',
+    '--dialect=sqlite',
+    '--schema=src/config/db/schema.sqlite.ts',
+    `--url=${process.env.DATABASE_URL}`,
+    '--force',
+  ],
+  { env: process.env, stdio: 'pipe' }
+);
+const d1 = process.env.HR_PAYROLL_ADJUSTMENT_SOURCES_D1 === '1';
+const dispose = d1
+  ? await (
+      await import('./helpers/local-d1')
+    ).useLocalD1(directory, process.env.DATABASE_URL!)
+  : undefined;
+const meter = d1 ? measureD1((globalThis as any).__CF_ENV__.DB) : undefined;
+if (meter) (globalThis as any).__CF_ENV__.DB = meter.binding;
+const metrics: D1Metrics[] = [];
+const { db } = await import('../src/core/db');
+const { payrollSettlementCommand: settlement } =
+  await import('../src/modules/hr/payroll-settlement');
+const { payrollWindowsCommand: windows, getPayrollWindows: windowsGet } =
+  await import('../src/modules/hr/payroll-windows');
+const { payrollAdjustmentCommand: adjust, getPayrollAdjustments: get } =
+  await import('../src/modules/hr/payroll-adjustments');
+const {
+  hrPayrollAdjustmentCalculation,
+  hrPayrollObligationEvent,
+  hrPayrollLineage,
+  hrPayrollObligation,
+} = await import('../src/config/db/hr-payroll-adjustment-schema');
+const { hrPayroll, hrPayment, hrOperationReceipt } =
+  await import('../src/config/db/hr-operations-schema');
+after(async () => {
+  if (process.env.HR_PAYROLL_ADJUSTMENT_SOURCES_METRICS)
+    await writeFile(
+      process.env.HR_PAYROLL_ADJUSTMENT_SOURCES_METRICS,
+      JSON.stringify(
+        { provider: d1 ? 'actual-local-workerd-d1' : 'sqlite', metrics },
+        null,
+        2
+      )
+    );
+  await dispose?.();
+  await cleanupHrTest(directory, d1 ? undefined : db());
+});
+type Fixture = Awaited<ReturnType<typeof quantityFixture>>;
+const rate = (minorUnits = 1) => ({
+  currency: 'SGD' as const,
+  minorUnits,
+  per: { numerator: 1, denominator: 1 },
+  rounding: 'half_up' as const,
+});
+async function base(definition: PayrollSettlementPolicyDefinition) {
+  const f = await quantityFixture();
+  await f.coreCommand(f.admin, 'employment.save', {
+    personId: f.person.id,
+    employerName: 'Synthetic complete-source employer',
+    startOn: '2026-01-01',
+    endOn: '2030-12-31',
+    status: 'ended',
+  });
+  await policy(f, definition);
+  return f;
+}
+async function policy(
+  f: Fixture,
+  definition: PayrollSettlementPolicyDefinition
+) {
+  const p = (await settlement(f.admin, 'policy.save', {
+    personId: f.person.id,
+    definition,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await settlement(f.admin, 'policy.publish', {
+    id: p.id,
+    version: p.version,
+    expectedLatestPublishedId: null,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+}
+const monthIntent = (
+  f: Fixture,
+  period = '2030-04'
+): PayrollSettlementIntent => ({
+  personId: f.person.id,
+  period,
+  timeSelection: 'all_approved_in_period',
+  quantityStatementIds: [],
+  manualLines: [],
+  absenceDays: [],
+  employeeNote: 'Frozen employee explanation',
+  managementNote: 'Private source review',
+});
+async function original(
+  f: Fixture,
+  input: PayrollSettlementIntent | PayrollWindowsIntent
+) {
+  const cmd = 'window' in input ? windows : settlement;
+  const preview = (await cmd(f.admin, 'preview', { intent: input })) as
+    | PayrollSettlementPreview
+    | PayrollWindowsPreview;
+  assert.equal(preview.status, 'ready', JSON.stringify(preview.issues));
+  const d = (await cmd(f.admin, 'draft.create', {
+    intent: input,
+    expectedSourceFingerprint: preview.sourceFingerprint,
+    expectedIntentFingerprint: preview.intentFingerprint,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  const detail = (await windowsGet(f.admin, {
+    view: 'payroll',
+    scope: 'management',
+    id: d.id,
+    settlementRepresentation: 'adjustments_v3',
+  })) as any;
+  await cmd(f.contexts.finance!, 'approve', {
+    id: d.id,
+    version: d.version,
+    calculationId: detail.calculationId,
+    expectedSourceFingerprint: detail.sourceFingerprint,
+    reason: 'Independent synthetic review',
+    idempotencyKey: randomUUID(),
+  });
+  return d.id;
+}
+async function revalueAll(
+  f: Fixture,
+  originalPayrollId: string,
+  multiplier = 2
+) {
+  const lines = (await get(f.admin, {
+    view: 'originalLines',
+    id: originalPayrollId,
+    pageSize: 50,
+  })) as PayrollSettlementPage<PayrollAdjustmentLine>;
+  assert.ok(lines.items.length);
+  const intent: PayrollAdjustmentIntent = {
+    kind: 'revaluation',
+    originalPayrollId,
+    postingMonth: '2030-10',
+    scheduledPayOn: '2030-10-20',
+    rateChanges: lines.items.map((l) => ({
+      originalLineId: l.id,
+      effectiveFrom: l.actualDates[0]!,
+      effectiveUntil: l.actualDates.at(-1)!,
+      rate: { ...l.rate!, minorUnits: l.rate!.minorUnits * multiplier },
+      employeeExplanation: 'Explicit synthetic rate revision',
+    })),
+    employeeNote: 'Revaluation explanation',
+    managementReason: 'Independent frozen source research',
+  };
+  const preview = (await adjust(f.admin, 'preview', {
+    intent,
+  })) as PayrollAdjustmentPreview;
+  const d = (await adjust(f.admin, 'draft.create', {
+    intent,
+    expectedSourceFingerprint: preview.sourceFingerprint,
+    expectedIntentFingerprint: preview.intentFingerprint,
+    idempotencyKey: randomUUID(),
+  })) as PayrollAdjustmentMutationResult;
+  const detail = (await get(f.admin, {
+    view: 'case',
+    scope: 'management',
+    id: d.id,
+  })) as PayrollAdjustmentDetail;
+  await adjust(f.contexts.finance!, 'approve', {
+    id: d.id,
+    version: d.version,
+    calculationId: detail.calculationId,
+    expectedSourceFingerprint: detail.sourceFingerprint,
+    reason: 'Independent synthetic approval',
+    idempotencyKey: randomUUID(),
+  });
+  return {
+    lines: lines.items,
+    preview,
+    detail: (await get(f.admin, {
+      view: 'case',
+      scope: 'management',
+      id: d.id,
+    })) as PayrollAdjustmentDetail,
+  };
+}
+
+for (const unit of ['minute', 'hour'] as const)
+  test(`AS01 ${unit} canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently`, async () => {
+    const definition = monthlyPayrollPolicy();
+    definition.base = {
+      kind: 'normal_time',
+      unit,
+      rate: rate(unit === 'minute' ? 2 : 120),
+    };
+    definition.premiumRates = [
+      {
+        bucket: 'canonical_overtime',
+        unit,
+        rate: rate(unit === 'minute' ? 3 : 180),
+      },
+    ];
+    definition.deductions = { kind: 'not_applicable_to_normal_time' };
+    const f = await base(definition);
+    await f.time('2030-04-01', {
+      normalMinutes: 60,
+      otMinutes: 30,
+      endTime: '10:30',
+    });
+    await f.publish(allowanceDefinition('2030-04-01'));
+    const statement = await f.draft(await f.preview('2030-04-01'));
+    await f.confirm(statement);
+    const input = monthIntent(f);
+    input.quantityStatementIds = [statement.id];
+    input.manualLines = [
+      {
+        key: 'manual-bonus',
+        kind: 'bonus',
+        label: 'Explicit bonus',
+        amountCents: 50,
+        employeeExplanation: 'Synthetic bonus',
+        managementReason: 'Private manual reason',
+      },
+    ];
+    const id = await original(f, input),
+      result = await revalueAll(f, id);
+    assert.deepEqual(
+      new Set(result.lines.map((l) => l.category)),
+      new Set(['normal_time', 'premium_time', 'allowance', 'bonus'])
+    );
+    assert.equal(result.preview.beforeEarnedCents, 410);
+    assert.equal(result.preview.targetEarnedCents, 820);
+    assert.equal(result.detail.currentSettlement.payableCents, 820);
+  });
+
+test('AS02 source_month monthly salary, approved unpaid leave and explicit absence all preserve frozen coverage', async () => {
+  const definition = monthlyPayrollPolicy();
+  definition.deductions = {
+    kind: 'explicit_coverage',
+    unpaidLeave: { enabled: true, rate: rate() },
+    absence: { enabled: true, rate: rate() },
+    normalAdjustment: { kind: 'ignore_for_monthly_salary' },
+    unit: 'minute',
+    overlapPriority: 'unpaid_leave_first',
+  };
+  const f = await base(definition);
+  const { leaveManagementCommand: config, preview } =
+      await import('../src/modules/hr/leave-management'),
+    { leaveCommand } = await import('../src/modules/hr/leave');
+  const w = await config(f.admin, 'workflow.save', {
+    definition: {
+      name: 'Synthetic unpaid route',
+      routes: [
+        {
+          name: 'All',
+          leaveTypes: [],
+          steps: [
+            {
+              name: 'HR',
+              mode: 'any',
+              approvers: { kind: 'users', userIds: [f.ids.hr!] },
+            },
+          ],
+        },
+      ],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await config(f.admin, 'workflow.publish', {
+    id: w.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const p = await config(f.admin, 'policy.save', {
+    definition: {
+      code: 'UNPAID',
+      name: 'Synthetic unpaid coverage',
+      leaveType: 'unpaid',
+      dailyMinutes: 480,
+      dayStartTime: '09:00',
+      workWeek: [1, 2, 3, 4, 5],
+      entitlementMode: 'manual',
+      annualGrantMinutes: 0,
+      monthlyAccrualMinutes: 0,
+      allowNegative: true,
+      allowedUnits: ['day'],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await config(f.admin, 'policy.publish', {
+    id: p.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const request = {
+      leaveType: 'unpaid',
+      startOn: '2030-04-01',
+      endOn: '2030-04-01',
+      policyId: p.id,
+      unit: 'day',
+    },
+    pv = await preview(f.contexts.worker!, request);
+  const leave = await leaveCommand(f.contexts.worker!, 'submit', {
+    ...request,
+    previewFingerprint: pv.previewFingerprint,
+    reason: 'Private leave reason',
+    idempotencyKey: randomUUID(),
+  });
+  await leaveCommand(f.contexts.hr!, 'review', {
+    id: leave.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Synthetic approved leave',
+  });
+  const input = monthIntent(f);
+  input.absenceDays = [
+    {
+      date: '2030-04-01',
+      intervals: [{ startMinute: 960, endMinute: 1080 }],
+      employeeExplanation: 'Explicit absence',
+      managementReason: 'Private overlap evidence',
+    },
+  ];
+  const id = await original(f, input),
+    result = await revalueAll(f, id);
+  assert.deepEqual(
+    new Set(result.lines.map((l) => l.category)),
+    new Set(['monthly_salary', 'unpaid_leave', 'absence'])
+  );
+  assert.equal(result.preview.beforeEarnedCents, 300000 - 540);
+  assert.equal(result.preview.targetEarnedCents, 2 * (300000 - 540));
+});
+
+test('AS03 confirmed rich adjustment monthly deduction and late premium reconstruct actual source minutes', async () => {
+  const f = await quantityFixture();
+  await f.coreCommand(f.admin, 'employment.save', {
+    personId: f.person.id,
+    employerName: 'Synthetic rich employer',
+    startOn: '2026-01-01',
+    endOn: '2026-12-31',
+    status: 'ended',
+  });
+  await richQuantityDay(f, '2026-09-01');
+  const ad = adjustmentDefinition('2026-09-01');
+  ad.steps[0]!.targetOrder = ['normal'];
+  ad.examples[0]!.expectedRemaining.normal = 465;
+  ad.examples[0]!.expectedRemaining.late_ot = 30;
+  await f.publish(ad);
+  const allowance = allowanceDefinition('2026-09-01');
+  allowance.rate.minorUnits = 0;
+  await f.publish(allowance);
+  const statement = await f.draft(await f.preview('2026-09-01'));
+  await f.confirm(statement);
+  const definition = monthlyPayrollPolicy();
+  definition.effectiveFrom = '2026-01-01';
+  definition.timeBasis = 'confirmed_adjusted';
+  definition.premiumRates = [
+    { bucket: 'late_ot', unit: 'minute', rate: rate(2) },
+  ];
+  definition.deductions = {
+    kind: 'explicit_coverage',
+    unpaidLeave: { enabled: false, rate: null },
+    absence: { enabled: false, rate: null },
+    normalAdjustment: { kind: 'deduct_with_rate', rate: rate() },
+    unit: 'minute',
+    overlapPriority: 'unpaid_leave_first',
+  };
+  await policy(f, definition);
+  const input = monthIntent(f, '2026-09');
+  input.quantityStatementIds = [statement.id];
+  const id = await original(f, input),
+    result = await revalueAll(f, id);
+  assert.ok(result.lines.some((l) => l.category === 'normal_adjustment'));
+  assert.ok(result.lines.some((l) => l.category === 'premium_time'));
+  assert.equal(result.preview.beforeEarnedCents, 300000 + 60 - 15);
+  assert.equal(result.preview.targetEarnedCents, 2 * (300000 + 60 - 15));
+});
+
+test('AS04 ordinary same-month approval and tail void share revalued B1 head without duplicate rounding', async () => {
+  const definition = monthlyPayrollPolicy();
+  if (definition.base.kind === 'monthly_salary')
+    definition.base.amountCents = 1;
+  const f = await base(definition);
+  const input: PayrollWindowsIntent = {
+    ...monthIntent(f),
+    window: {
+      kind: 'regular',
+      startOn: '2030-04-01',
+      endOn: '2030-04-15',
+      postingMonth: '2030-05',
+      scheduledPayOn: '2030-05-20',
+      fixedAllowancePosting: 'month_end',
+    },
+  };
+  delete (input as any).period;
+  const id = await original(f, input),
+    r = await revalueAll(f, id);
+  assert.equal(r.preview.beforeEarnedCents, 1);
+  assert.equal(r.preview.targetEarnedCents, 1);
+  const next = await original(f, {
+    ...input,
+    window: { ...input.window, startOn: '2030-04-16', endOn: '2030-04-30' },
+  });
+  const detail = (await windowsGet(f.admin, {
+    view: 'payroll',
+    scope: 'management',
+    id: next,
+    settlementRepresentation: 'adjustments_v3',
+  })) as any;
+  assert.equal(detail.totals.netCents, 1);
+  await windows(f.admin, 'void', {
+    id: next,
+    version: detail.version,
+    reason: 'Synthetic tail cancellation',
+    idempotencyKey: randomUUID(),
+  });
+  const after = (await get(f.admin, {
+    view: 'case',
+    scope: 'management',
+    id: r.detail.id,
+  })) as PayrollAdjustmentDetail;
+  assert.equal(after.currentSettlement.targetNetCents, 1);
+  assert.equal(after.currentSettlement.payableCents, 1);
+});
+
+test('AS05 stale calculation paging and tampered saved financial projection fail closed', async () => {
+  const f = await adjustmentRootFixture();
+  const first = await f.draft(120000);
+  const d = await f.adjustmentDetail(first.row.id);
+  await assert.rejects(
+    f.adjustmentGet(f.admin, {
+      view: 'lines',
+      scope: 'management',
+      id: d.id,
+      calculationId: randomUUID(),
+    }),
+    /changed/
+  );
+  const [calc] = await db()
+    .select()
+    .from(hrPayrollAdjustmentCalculation)
+    .where(eq(hrPayrollAdjustmentCalculation.id, d.calculationId));
+  const saved = JSON.parse(calc!.resultJson);
+  saved.effect.amountCents++;
+  await db()
+    .update(hrPayrollAdjustmentCalculation)
+    .set({ resultJson: JSON.stringify(saved) })
+    .where(eq(hrPayrollAdjustmentCalculation.id, d.calculationId));
+  await assert.rejects(
+    f.adjustmentGet(f.admin, { view: 'case', scope: 'management', id: d.id }),
+    /cannot be verified/
+  );
+});
+
+test('AS06 corrupt immutable financial journal prevents further cash or disclosure', async () => {
+  const f = await adjustmentRootFixture();
+  const r = await f.revalue(80000);
+  const [lineage] = await db()
+    .select()
+    .from(hrPayrollLineage)
+    .where(eq(hrPayrollLineage.originalPayrollId, f.original.id));
+  const [event] = await db()
+    .select()
+    .from(hrPayrollObligationEvent)
+    .where(eq(hrPayrollObligationEvent.lineageId, lineage!.id));
+  const after = JSON.parse(event!.afterJson);
+  after.netCashCents++;
+  await db()
+    .update(hrPayrollObligationEvent)
+    .set({ afterJson: JSON.stringify(after) })
+    .where(eq(hrPayrollObligationEvent.id, event!.id));
+  await assert.rejects(f.adjustmentDetail(r.row.id), /cannot be verified/);
+  await assert.rejects(f.pay(1, f.original.id), /cannot be verified/);
+});
+
+test('AS07 partial-date rates expose disjoint segments; repeated target is zero and publication acknowledgement remains independent', async () => {
+  const f = await adjustmentRootFixture();
+  const intent = await f.newIntent(140000);
+  for (const c of intent.rateChanges) c.effectiveFrom = '2030-09-16';
+  const create = async () => {
+    const p = (await f.adjustment(f.admin, 'preview', {
+      intent,
+    })) as PayrollAdjustmentPreview;
+    const d = (await f.adjustment(f.admin, 'draft.create', {
+      intent,
+      expectedSourceFingerprint: p.sourceFingerprint,
+      expectedIntentFingerprint: p.intentFingerprint,
+      idempotencyKey: randomUUID(),
+    })) as PayrollAdjustmentMutationResult;
+    await f.approve(d.id);
+    return { d, p };
+  };
+  const first = await create();
+  assert.equal(first.p.effect.amountCents, 20000);
+  assert.equal(first.p.lines.items[0]!.rate, null);
+  assert.equal(first.p.lines.items[0]!.rateSegments.length, 2);
+  assert.deepEqual(
+    first.p.lines.items[0]!.rateSegments.map((s) => s.actualDates.length),
+    [15, 15]
+  );
+  const second = await create();
+  assert.deepEqual(second.p.effect, {
+    direction: 'none',
+    amountCents: 0,
+    currency: 'SGD',
+  });
+  const d = await f.adjustmentDetail(first.d.id);
+  const pub = (await f.adjustment(f.admin, 'publication.publish', {
+    id: d.id,
+    version: d.version,
+    calculationId: d.calculationId,
+    idempotencyKey: randomUUID(),
+  })) as PayrollAdjustmentMutationResult;
+  const mine = (await f.adjustmentGet(f.contexts.worker!, {
+    view: 'case',
+    scope: 'mine',
+    id: d.id,
+  })) as PayrollAdjustmentDetail;
+  assert.equal(mine.timezone, 'Asia/Singapore');
+  assert.equal(mine.currentSettlement.availability, 'unavailable');
+  assert.equal(mine.currentSettlement.targetNetCents, null);
+  assert.equal(mine.intent, null);
+  assert.equal(mine.managementReason, null);
+  assert.equal(mine.payablePayroll, null);
+  const lines = (await f.adjustmentGet(f.contexts.worker!, {
+    view: 'lines',
+    scope: 'mine',
+    id: d.id,
+    calculationId: d.calculationId,
+  })) as PayrollSettlementPage<PayrollAdjustmentLine>;
+  assert.ok(
+    lines.items.every((l) => l.beforeCents === null && l.targetCents === null)
+  );
+  const ackData = {
+      id: pub.id,
+      version: pub.version,
+      caseId: d.id,
+      contentVersion: mine.publication!.contentVersion,
+      idempotencyKey: randomUUID(),
+    },
+    ack = await f.adjustment(f.contexts.worker!, 'acknowledge', ackData);
+  await f.adjustment(f.admin, 'publication.withdraw', {
+    id: pub.id,
+    version: pub.version,
+    reason: 'Synthetic withdrawal',
+    idempotencyKey: randomUUID(),
+  });
+  await assert.rejects(
+    f.adjustmentGet(f.contexts.worker!, {
+      view: 'case',
+      scope: 'mine',
+      id: d.id,
+    }),
+    /not found/
+  );
+  assert.deepEqual(
+    await f.adjustment(f.contexts.worker!, 'acknowledge', ackData),
+    ack
+  );
+});
+
+test('AS08 shared rounding can yield a signed component attribution while total earned stays nonnegative', async () => {
+  const f = await quantityFixture();
+  await f.coreCommand(f.admin, 'employment.save', {
+    personId: f.person.id,
+    employerName: 'Synthetic fractional employer',
+    startOn: '2030-04-01',
+    endOn: '2030-04-12',
+    status: 'ended',
+  });
+  const first = monthlyPayrollPolicy();
+  if (first.base.kind === 'monthly_salary') first.base.amountCents = 1;
+  const p = (await settlement(f.admin, 'policy.save', {
+    personId: f.person.id,
+    definition: first,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await settlement(f.admin, 'policy.publish', {
+    id: p.id,
+    version: p.version,
+    expectedLatestPublishedId: null,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  const second = structuredClone(first);
+  second.effectiveFrom = '2030-04-07';
+  if (second.base.kind === 'monthly_salary') second.base.amountCents = 2;
+  const p2 = (await settlement(f.admin, 'policy.save', {
+    id: p.id,
+    version: 2,
+    personId: f.person.id,
+    definition: second,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await settlement(f.admin, 'policy.publish', {
+    id: p2.id,
+    version: p2.version,
+    expectedLatestPublishedId: p.id,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  const input: PayrollWindowsIntent = {
+    ...monthIntent(f),
+    window: {
+      kind: 'regular',
+      startOn: '2030-04-01',
+      endOn: '2030-04-12',
+      postingMonth: '2030-05',
+      scheduledPayOn: '2030-05-20',
+      fixedAllowancePosting: 'month_end',
+    },
+  };
+  delete (input as any).period;
+  const payrollId = await original(f, input);
+  const initial = (await get(f.admin, {
+    view: 'originalLines',
+    id: payrollId,
+    pageSize: 50,
+  })) as PayrollSettlementPage<PayrollAdjustmentLine>;
+  assert.equal(initial.items.length, 2);
+  const a = initial.items.find((l) => l.rate!.minorUnits === 1)!,
+    b = initial.items.find((l) => l.rate!.minorUnits === 2)!;
+  const run = async (line: PayrollAdjustmentLine, minorUnits: number) => {
+    const intent: PayrollAdjustmentIntent = {
+      kind: 'revaluation',
+      originalPayrollId: payrollId,
+      postingMonth: '2030-05',
+      scheduledPayOn: '2030-05-20',
+      rateChanges: [
+        {
+          originalLineId: line.id,
+          effectiveFrom: line.actualDates[0]!,
+          effectiveUntil: line.actualDates.at(-1)!,
+          rate: { ...line.rate!, minorUnits },
+          employeeExplanation: 'Explicit fractional revaluation',
+        },
+      ],
+      employeeNote: 'Fractional components',
+      managementReason: 'Synthetic shared rounding proof',
+    };
+    const p = (await adjust(f.admin, 'preview', {
+      intent,
+    })) as PayrollAdjustmentPreview;
+    const d = (await adjust(f.admin, 'draft.create', {
+      intent,
+      expectedSourceFingerprint: p.sourceFingerprint,
+      expectedIntentFingerprint: p.intentFingerprint,
+      idempotencyKey: randomUUID(),
+    })) as PayrollAdjustmentMutationResult;
+    const detail = (await get(f.admin, {
+      view: 'case',
+      scope: 'management',
+      id: d.id,
+    })) as PayrollAdjustmentDetail;
+    await adjust(f.contexts.finance!, 'approve', {
+      id: d.id,
+      version: d.version,
+      calculationId: detail.calculationId,
+      expectedSourceFingerprint: detail.sourceFingerprint,
+      reason: 'Explicit review',
+      idempotencyKey: randomUUID(),
+    });
+    return p;
+  };
+  const firstResult = await run(a, 2);
+  assert.equal(firstResult.targetEarnedCents, 1);
+  const secondResult = await run(b, 0);
+  assert.equal(secondResult.targetEarnedCents, 0);
+  assert.equal(
+    secondResult.lines.items.find((l) => l.id === b.id)!.targetCents,
+    -1
+  );
+  assert.equal(
+    secondResult.lines.items.find((l) => l.id === a.id)!.targetCents,
+    1
+  );
+});
+
+test('AS09 a missing obligation cannot make a correction payable use the legacy cash path', async () => {
+  const f = await adjustmentRootFixture();
+  await f.pay(100000);
+  const r = await f.revalue(120000);
+  const payable = r.detail.payablePayroll!;
+  assert.ok(payable);
+  await db()
+    .delete(hrPayrollObligation)
+    .where(eq(hrPayrollObligation.payrollId, payable.id));
+  const state = async () => {
+    const rows = [];
+    for (const table of [
+      hrPayroll,
+      hrPayment,
+      hrOperationReceipt,
+      hrPayrollLineage,
+      hrPayrollObligationEvent,
+    ])
+      rows.push(
+        await db()
+          .select()
+          .from(table)
+          .where(eq(table.companyId, f.company.id))
+          .orderBy(table.id)
+      );
+    return rows;
+  };
+  const before = await state();
+  await assert.rejects(f.pay(1, payable.id), /cannot be verified|changed/);
+  assert.deepEqual(
+    await state(),
+    before,
+    'A failed orphan mutation leaves no payment, receipt, cache or journal changes'
+  );
+});

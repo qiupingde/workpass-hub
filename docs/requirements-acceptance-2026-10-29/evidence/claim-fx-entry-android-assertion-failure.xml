@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.workpasshub.android.ClaimFxEntryUiTest" tests="1" failures="1" errors="0" skipped="0" time="4.575" timestamp="2026-11-01T19:11:55" hostname="localhost">
+  <properties>
+    <property name="device" value="workpass_goal_api26(AVD) - 8.0.0" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="enteringAndReconfirmingRateProducesExactMinorUnitRatio" classname="com.workpasshub.android.ClaimFxEntryUiTest" time="3.377">
+    <failure>java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains '"numerator":90' (ignoreCase: false))
+Semantics of the node:
+Node #54 at (l=0.0, t=997.0, r=1080.0, b=1135.0)px, Tag: 'fx-test-result'
+Text = '[{"numerator":90,"denominator":100,"confirmed":true,"reference":"Synthetic"}]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 8 siblings
+Selector used: (TestTag = 'fx-test-result')
+
+at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:208)
+at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:204)
+at com.workpasshub.android.ClaimFxEntryUiTest.enteringAndReconfirmingRateProducesExactMinorUnitRatio(ClaimFxEntryUiTest.kt:45)
+</failure>
+  </testcase>
+</testsuite>

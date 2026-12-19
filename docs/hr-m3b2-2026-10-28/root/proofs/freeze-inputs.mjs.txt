@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+const [mode, name, scope] = process.argv.slice(2);
+assert.ok(['before', 'after'].includes(mode));
+assert.match(name ?? '', /^[a-z0-9-]+$/);
+assert.ok(['production', 'tests'].includes(scope));
+const roots = ['src', 'messages', 'migrations', 'patches', 'scripts'];
+if (scope === 'tests') roots.push('tests');
+const listed = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', ...roots], { encoding: 'utf8' }).trim().split(/\r?\n/);
+const paths = [...new Set([...listed, 'package.json', 'pnpm-lock.yaml', 'vite.config.ts', 'tsconfig.json', 'project.inlang/settings.json', 'src/config/db/schema.ts'])].filter(p => p && existsSync(p)).sort();
+const hash = path => createHash('sha256').update(readFileSync(path)).digest('hex');
+const files = paths.map(path => ({ path, sha256: hash(path) }));
+const filename = `work/m3b2/${name}-inputs-before.json`;
+if (mode === 'before') {
+  assert.ok(!existsSync(filename), 'Never overwrite prior execution inputs');
+  const manifest = { schemaVersion: 1, scope, baseCommit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), capturedAt: new Date().toISOString(), files };
+  writeFileSync(filename, JSON.stringify(manifest, null, 2) + '\n');
+} else {
+  const previous = JSON.parse(readFileSync(filename, 'utf8'));
+  assert.equal(previous.scope, scope);
+  assert.deepEqual(files, previous.files, 'Execution inputs changed during this run');
+  writeFileSync(`work/m3b2/${name}-inputs-verified.json`, JSON.stringify({ passed: true, scope, fileCount: files.length, manifestSha256: hash(filename), verifiedAt: new Date().toISOString() }, null, 2) + '\n');
+}
+console.log(JSON.stringify({ mode, name, scope, fileCount: files.length }));
+

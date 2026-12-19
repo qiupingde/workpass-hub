@@ -1,0 +1,198 @@
+{
+  "candidate": "M3A candidate3",
+  "baseline": "3fef1c7132964fe6d4de23ce8de60de7952388dd",
+  "main": {
+    "d1": {
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "log": "service-d1-candidate3-final.txt"
+    },
+    "sqliteFocusedAttribution": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log": "attribution-sqlite-candidate3-second.txt"
+    },
+    "sqliteFull": "Root candidate3 fullHR independently includes the 20 main cases; candidate2 separate SQLite20 evidence is retained, not relabelled."
+  },
+  "affectedD1": {
+    "status": "passed",
+    "tests": 80,
+    "passed": 80,
+    "failed": 0,
+    "skipped": 0,
+    "log": "affected-d1-candidate2-final.txt"
+  },
+  "cases": [
+    "PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot",
+    "PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt",
+    "PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary",
+    "PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement",
+    "PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft",
+    "PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked",
+    "PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage",
+    "PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal",
+    "PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once",
+    "PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap",
+    "PA11 complete rich business day is paid across two months once, with external-month adopted-date protection",
+    "PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight",
+    "PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary",
+    "PA14 new source snapshots fail closed for missing, malformed, mismatched identity and inconsistent amounts",
+    "PA15 original legacy finance receipts recover before changed person preconditions, but never after actor revocation",
+    "PA16 final unpaid leave approval is blocked by adopted payroll, while rejection remains possible",
+    "PA17 a rich external-business-day claim blocks approved leave revocation outside the payroll month",
+    "PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid",
+    "PA19 union loading preserves each saved statement window and ignores policy versions outside that window",
+    "PA20 complete rich source dates freeze a next-month dependency without a work slice; precise day claims and released claims do not overlock"
+  ],
+  "previousCandidate": {
+    "candidate1MainD1": 19,
+    "candidate1AffectedD1": 74,
+    "fullHR": "stopped partial by root; no full success claim"
+  },
+  "developmentFailures": [
+    {
+      "log": "service-sqlite-first.txt",
+      "cause": "PA06 fixture omitted existing published policy identity when creating revision; correctly rejected. Fixed fixture, then 7/7."
+    },
+    {
+      "log": "service-sqlite-fifth.txt",
+      "cause": "Duplicate prior declaration during edit caused transform failure; no business assertions completed. Removed duplicate, then 17/17."
+    },
+    {
+      "log": "service-sqlite-seventh.txt",
+      "cause": "PA18 no-adjustment fixture lacked any applicable quantity policy; statement correctly blocked. Added explicit zero-rate allowance, then18/18."
+    },
+    {
+      "log": "adoption-next-day-probe-first.txt",
+      "cause": "Real confirmed adoption bypass: night schedule required next day without any next-day work slice; later approved leave changed sourceCurrent. Fixed by wholeSourceDates plus read/atomic adoption predicates; PA20 both DBs proves rejection/release and no normal-day overlock."
+    },
+    {
+      "log": "attribution-sqlite-candidate3-first.txt",
+      "cause": "New regression test incorrectly expected detail.lines; the API has separate view=lines. Changed test to exact authorized lines pagination; actual source-money fix is unchanged. Final focused SQLite and full20 D1 pass."
+    },
+    {
+      "log": "bank-fixture-candidate2-failure-excerpt.txt",
+      "cause": "Existing bank/operations fixtures attempted multiple regular payrolls for the same person/month; new guard correctly rejected. Distinct explicit months preserve every original financial assert token stream. No production guard relaxed."
+    }
+  ],
+  "executionSource": {
+    "main": "hr-payroll-settlement-candidate2.test.ts.txt",
+    "fixture": "hr-work-quantities-fixture-candidate2.ts.txt",
+    "preFixProbe": "adoption-next-day-probe.ts.txt",
+    "candidate3Main": "hr-payroll-settlement-candidate3.test.ts.txt",
+    "candidate3Bank": "hr-bank-export-candidate3.test.ts.txt",
+    "candidate3Operations": "hr-operations-candidate3.test.ts.txt"
+  },
+  "metrics": "union-d1-candidate2-metrics.json",
+  "manualReview": {
+    "productionFileCount": 37,
+    "testSourceCount": 4,
+    "unresolvedHigh": 0,
+    "unresolvedMedium": 0,
+    "scanner": "Root final scan remains a separate gate"
+  },
+  "restrictions": [
+    "No main development database migration by backend agent",
+    "No production deployment or statutory default claim",
+    "Public C3B period remains31 days; bounded union is an internal loader",
+    "Old legacy duplicates are preserved, not auto-merged"
+  ],
+  "currentSourceManifest": "backend-security-final-sources.json",
+  "executionSnapshots": [
+    {
+      "path": "hr-payroll-settlement-candidate2.test.ts.txt",
+      "sha256": "6e1b5e07135b6e2c78b695012d564915cb0db5cb36697cc431becdb6c08fbae2"
+    },
+    {
+      "path": "hr-work-quantities-fixture-candidate2.ts.txt",
+      "sha256": "0cbf1e755b55dddff6690f4bd0df6e289a75005c33965c55aa7af47d895bf4f6"
+    },
+    {
+      "path": "adoption-next-day-probe.ts.txt",
+      "sha256": "de4568a497a5664033799079925bd37278e06f94a2215ccaac8f86eae8e3de54"
+    },
+    {
+      "path": "hr-payroll-settlement-candidate3.test.ts.txt",
+      "sha256": "2be44ef8d5f19fe75af9cd70f637a89b73b7184ce0fbb19b52992bd224b5d6cc"
+    },
+    {
+      "path": "hr-bank-export-candidate3.test.ts.txt",
+      "sha256": "5778a5681d8ba04fa45afcabb507cdb5c66eaabed3d03727dc3269e71458c5a0"
+    },
+    {
+      "path": "hr-operations-candidate3.test.ts.txt",
+      "sha256": "ae7d93b43e28f51d79a2d59fe667c3b2d03fd35f141aecfe06947873e5802e2d"
+    },
+    {
+      "path": "source-money-candidate3.ts.txt",
+      "sha256": "5a675028e4e1c12da5c33365be884d8723c44202ca84ef5ff5a5ce4ac474839b"
+    },
+    {
+      "path": "bank-fixture-assertion-proof.cjs.txt",
+      "sha256": "5b54784e4874c17462ef10109bf3762df1e3c45556a6b4fab9bb7bad2023e6b2"
+    }
+  ],
+  "candidate2Results": {
+    "main": {
+      "sqlite": {
+        "tests": 20,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "log": "service-sqlite-candidate2-final.txt"
+      },
+      "d1": {
+        "tests": 20,
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "log": "service-d1-candidate2-final.txt"
+      }
+    },
+    "affectedD1": {
+      "status": "passed",
+      "tests": 80,
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0,
+      "log": "affected-d1-candidate2-final.txt"
+    }
+  },
+  "bankOperations": {
+    "sqlite": {
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "log": "bank-operations-sqlite-candidate3.txt"
+    },
+    "d1": {
+      "tests": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "log": "bank-operations-d1-candidate3-first.txt"
+    },
+    "env": [
+      "HR_BANK_EXPORT_D1=1",
+      "HR_OPERATIONS_D1=1"
+    ],
+    "financialAssertionTokenProof": "bank-fixture-assertion-proof.json",
+    "assertionCallsUnchanged": 231
+  },
+  "candidate2FullHR": {
+    "tests": 939,
+    "passed": 933,
+    "failed": 6,
+    "skipped": 0,
+    "originalLogSha256": "ddeea471c31e4aad47af36c89e1db9d55daa1f11c010d844bf41b792817ace61",
+    "bankOperationsFailures": 5,
+    "rootAccessFixtureFailures": 1,
+    "excerpt": "bank-fixture-candidate2-failure-excerpt.txt"
+  },
+  "candidate3Fix": "Unpaid leave no longer borrows same-day absence explanation/reason. Same economic component collects distinct texts by date; equal texts remain a single original text, differing texts are stably date-labelled. No amount identity, DTO, quantity, source claim or rounding changes."
+}

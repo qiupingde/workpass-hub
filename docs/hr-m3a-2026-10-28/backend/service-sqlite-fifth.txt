@@ -1,0 +1,218 @@
+✖ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (77.7376ms)
+✖ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (10.6847ms)
+✖ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (9.8264ms)
+✖ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (10.7216ms)
+✖ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (9.4617ms)
+✖ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (11.0675ms)
+✖ PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage (7.8961ms)
+✖ PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal (8.9326ms)
+✖ PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once (10.5346ms)
+✖ PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap (19.589ms)
+✖ PA11 complete rich business day is paid across two months once, with external-month adopted-date protection (21.4269ms)
+✖ PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight (15.0158ms)
+✖ PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary (11.9642ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 0
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6602.7697
+
+✖ failing tests:
+
+test at tests\hr-payroll-settlement.test.ts:1:4474
+✖ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (77.7376ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:6146
+✖ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (10.6847ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:6820
+✖ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (9.8264ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:7813
+✖ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (10.7216ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:8754
+✖ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (9.4617ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:9778
+✖ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (11.0675ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:11563
+✖ PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage (7.8961ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:12364
+✖ PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal (8.9326ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:14591
+✖ PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once (10.5346ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:16052
+✖ PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap (19.589ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:19449
+✖ PA11 complete rich business day is paid across two months once, with external-month adopted-date protection (21.4269ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:21195
+✖ PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight (15.0158ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+test at tests\hr-payroll-settlement.test.ts:1:22234
+✖ PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary (11.9642ms)
+  Error [TransformError]: Transform failed with 1 error:
+  C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\payroll-commands.ts:305:10: ERROR: The symbol "prior" has already been declared
+      at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+      at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+      at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+      at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+      at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+      at Socket.emit (node:events:508:28)
+      at addChunk (node:internal/streams/readable:559:12)
+      at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+      at Readable.push (node:internal/streams/readable:390:5)
+      at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)

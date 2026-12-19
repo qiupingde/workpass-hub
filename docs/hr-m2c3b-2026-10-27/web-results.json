@@ -1,0 +1,332 @@
+{
+  "baselineCommit": "f175c4aa6750908ebab65557c9cc67b5fdb9b1db",
+  "date": "2026-10-27",
+  "method": "Product audit agent personally operated Chrome through CUA against synthetic local Web company; saved AX text and original JPEG screenshots.",
+  "finalCandidate": "candidate2",
+  "finalArtifactSha256": "a5cd3c00304f9b438c3d8c0cf8c7ad80e55aebd0b7f6e8dcd9ac411b70b0604f",
+  "evidenceBuilds": {
+    "01-05": "candidate1",
+    "06-42": "candidate2"
+  },
+  "cases": [
+    {
+      "id": "C3B-W01",
+      "title": "未配置、角色入口与不完整草稿",
+      "uiCoverage": "passed",
+      "candidate": "candidate1",
+      "observed": "主管看到未配置及空历史，无政策维护；HR原生编辑保存空步骤/算例草稿，发布被缺算例错误拒绝，仍为草稿。",
+      "remainingUiScope": "未配置员工入口未单独重做；员工配置后只读在W14验证。",
+      "evidence": [
+        "web/01-unconfigured-readonly.txt",
+        "web/02-unconfigured-hr.jpg",
+        "web/02-unconfigured-hr.txt",
+        "web/03-incomplete-publication-blocked.txt"
+      ]
+    },
+    {
+      "id": "C3B-W02",
+      "title": "分钟分段与真实来源预览",
+      "uiCoverage": "partial",
+      "candidate": "candidate1+candidate2",
+      "observed": "原生分钟字段：迟到25，排除门槛15，开始段10，每段扣5，晚OT60变55，扣减5；原正常395和OT60事实独立显示。",
+      "remainingUiScope": "完整门槛组合、raw/count差异和目标不足没有逐一手点；root 19纯函数与240独立oracle组合另证。",
+      "evidence": [
+        "web/04-example-mismatch.jpg",
+        "web/04-example-mismatch.txt",
+        "web/05-example-pass.txt",
+        "web/06-real-source-segment-preview.jpg",
+        "web/06-real-source-segment-preview.txt"
+      ]
+    },
+    {
+      "id": "C3B-W03",
+      "title": "迟到1:1抵消及采用版本",
+      "uiCoverage": "partial",
+      "candidate": "candidate2",
+      "observed": "原生创建/测试/发布v2仅10/26有效，迟到25从晚OT60扣到35；10/25英文预览仍采用v1晚OT55。",
+      "remainingUiScope": "本轮Web未逐一手测早→晚多目标交换顺序；自动化覆盖不等同UI覆盖。",
+      "evidence": [
+        "web/17-offset-policy-test.txt",
+        "web/18-old-confirmed-stale.txt",
+        "web/19-replacement-draft.txt",
+        "web/21-replacement-confirmed.txt",
+        "web/23-english-effective-date-preview.txt"
+      ]
+    },
+    {
+      "id": "C3B-W04",
+      "title": "实际PH抵消与权益边界",
+      "uiCoverage": "not_run_ui",
+      "candidate": "not_applicable",
+      "observed": "无本轮Web PH样例实操；配置/计算支持已核准实际PH分钟，纯函数具名测试验证不改PH事实。",
+      "remainingUiScope": "PH权益信用未实现；不把实际PH抵消叫法定权益验收。",
+      "evidence": []
+    },
+    {
+      "id": "C3B-W05",
+      "title": "显式期待算例与发布版本",
+      "uiCoverage": "partial",
+      "candidate": "candidate1+candidate2",
+      "observed": "期待54与实际55不匹配显示失败；修改期待55清旧结果，重新运行成功后保存发布。另测试小时/天/offset算例并发布新revision。",
+      "remainingUiScope": "未手测每一种排序编辑；本次修改预期值后失效已实际验证。",
+      "evidence": [
+        "web/03-incomplete-publication-blocked.txt",
+        "web/04-example-mismatch.jpg",
+        "web/04-example-mismatch.txt",
+        "web/05-example-pass.txt",
+        "web/07-hour-example.txt",
+        "web/08-day-example.txt",
+        "web/17-offset-policy-test.txt"
+      ]
+    },
+    {
+      "id": "C3B-W06",
+      "title": "发生单位、分片去重与叠加",
+      "uiCoverage": "not_run_ui",
+      "candidate": "not_applicable",
+      "observed": "本轮Web配置自然日一次；64切片/两工地/组叠加组合由纯函数和BE05覆盖，未手工逐组运行。",
+      "remainingUiScope": "不把1个日样例推为所有发生单位UI全通过。",
+      "evidence": []
+    },
+    {
+      "id": "C3B-W07",
+      "title": "四种津贴单位及精确分数",
+      "uiCoverage": "passed",
+      "candidate": "candidate2",
+      "observed": "通过原生表单测试/发布次、小时、比例天、固定月：真实455分钟得到1/1次、91/12小时、91/96天；固定月两行15/31和16/31。费率保留最小货币单位，金额显示未计算。",
+      "remainingUiScope": "这是当前明确公式样例，不是竞品原公式或法定工资。",
+      "evidence": [
+        "web/07-hour-example.txt",
+        "web/08-day-example.txt",
+        "web/09-three-units-preview.jpg",
+        "web/09-three-units-preview.txt",
+        "web/11-fixed-month-split.jpg",
+        "web/11-fixed-month-split.txt",
+        "web/27-employee-rate-visible-no-actions.jpg",
+        "web/27-employee-rate-visible-no-actions.txt"
+      ]
+    },
+    {
+      "id": "C3B-W08",
+      "title": "完整月、期中费率与未来版本",
+      "uiCoverage": "partial",
+      "candidate": "candidate2",
+      "observed": "12/01–30明确阻断；改日期清旧预览，12/01–31按v1/v2输出15/31@3100及16/31@6200；HR本人创建后确认非本人目标；发布未来1月v3后12月旧单仍current及原值。",
+      "remainingUiScope": "缺费率覆盖、重叠版和停用回落负例只自动化，不宣称全部手测。",
+      "evidence": [
+        "web/10-partial-month-blocked.txt",
+        "web/11-fixed-month-split.jpg",
+        "web/11-fixed-month-split.txt",
+        "web/12-fixed-confirmed.txt",
+        "web/13-unrelated-future-policy-still-current.txt",
+        "web/41-final-old-month-current.txt",
+        "web/42-final-published-rate-versions.txt"
+      ]
+    },
+    {
+      "id": "C3B-W09",
+      "title": "工资金额边界",
+      "uiCoverage": "partial",
+      "candidate": "candidate2",
+      "observed": "页面持续提示未计算金额/未采用工资及避免重复固定津贴；精确原工时仍正常395/OT60/休息60。没有发薪或前端相乘入口。",
+      "remainingUiScope": "前后所有canonical/C3A/工资不变量由独立服务测试验证；未进行真实工资采用。",
+      "evidence": [
+        "web/09-three-units-preview.jpg",
+        "web/09-three-units-preview.txt",
+        "web/11-fixed-month-split.jpg",
+        "web/11-fixed-month-split.txt",
+        "web/27-employee-rate-visible-no-actions.jpg",
+        "web/27-employee-rate-visible-no-actions.txt",
+        "web/28-employee-exact-source.txt"
+      ]
+    },
+    {
+      "id": "C3B-W10",
+      "title": "只有规范工时时不制造明细零值",
+      "uiCoverage": "partial",
+      "candidate": "candidate2",
+      "observed": "manual240分钟真实预览：依赖实际分桶的规则明确缺明细、不能视为零且保存禁用；独立canonical津贴仍显示4小时/1/2天/1次。",
+      "remainingUiScope": "人工修改已关联time后的借桶负例由BE11验证，未额外在Web破坏数据。",
+      "evidence": [
+        "web/35-missing-rich-source-not-zero.jpg",
+        "web/35-missing-rich-source-not-zero.txt"
+      ]
+    },
+    {
+      "id": "C3B-W11",
+      "title": "创建、重开、确认与非自确认",
+      "uiCoverage": "passed",
+      "candidate": "candidate2",
+      "observed": "HR创建者可确认非本人；本人目标draft只有取消草稿，无确认按钮；英文新建预览/保存/确认/理由取消后保留cancelled历史。",
+      "remainingUiScope": "本人草稿由授权HTTP辅助准备，按钮/明细是实际Web；后端非自确认拒绝由BE09。",
+      "evidence": [
+        "web/12-fixed-confirmed.txt",
+        "web/14-unknown-confirm-response.txt",
+        "web/15-refresh-preserves-original-request.jpg",
+        "web/15-refresh-preserves-original-request.txt",
+        "web/16-recovered-confirm-same-record.txt",
+        "web/24-english-confirmed.jpg",
+        "web/24-english-confirmed.txt",
+        "web/25-english-cancelled-history.txt",
+        "web/34-hr-self-no-confirm.jpg",
+        "web/34-hr-self-no-confirm.txt"
+      ]
+    },
+    {
+      "id": "C3B-W12",
+      "title": "源变化与新单原子替代",
+      "uiCoverage": "partial",
+      "candidate": "candidate2",
+      "observed": "相关日期新版使原单stale但旧55/扣5保留；建立替代草稿35/扣25时原单仍confirmed；确认新单后旧单superseded并可精确返回。",
+      "remainingUiScope": "同日变后复原/事务最后一项故障/并发claim由BE04/13/14和root invariants覆盖，未手工注入。",
+      "evidence": [
+        "web/18-old-confirmed-stale.txt",
+        "web/19-replacement-draft.txt",
+        "web/20-old-still-confirmed-before-replacement.txt",
+        "web/21-replacement-confirmed.txt",
+        "web/22-old-superseded-after-confirmation.jpg",
+        "web/22-old-superseded-after-confirmation.txt"
+      ]
+    },
+    {
+      "id": "C3B-W13",
+      "title": "已批准工资保护",
+      "uiCoverage": "not_run_ui",
+      "candidate": "not_applicable",
+      "observed": "本轮Web不制造工资封账；BE15验证跨夜下一实际月份工资对confirm/replace/cancel保护。",
+      "remainingUiScope": "M3自动采用/金额/付款未实现。",
+      "evidence": []
+    },
+    {
+      "id": "C3B-W14",
+      "title": "角色、整单scope、费率及撤权",
+      "uiCoverage": "partial",
+      "candidate": "candidate2",
+      "observed": "员工只看本人曾确认历史，费率显示且无管理原因/动作；主管整单授权时数量可读、费率withheld；跨A+B仅A权限精确404清旧详情。会员实际停用后同URL只无权限，恢复后同ID可读。",
+      "remainingUiScope": "会员停用/恢复及受限样例由管理员HTTP辅助；浏览器未读取隐藏storage。跨公司写拒绝由BE08，非本轮Web写攻击。",
+      "evidence": [
+        "web/26-employee-history-states.txt",
+        "web/27-employee-rate-visible-no-actions.jpg",
+        "web/27-employee-rate-visible-no-actions.txt",
+        "web/28-employee-exact-source.txt",
+        "web/29-foreman-rate-withheld.txt",
+        "web/30-foreman-partial-scope-denied.jpg",
+        "web/30-foreman-partial-scope-denied.txt",
+        "web/31-foreman-before-revoke.txt",
+        "web/32-revoked-company-clears-detail.jpg",
+        "web/32-revoked-company-clears-detail.txt",
+        "web/33-restored-same-history.txt",
+        "web/34-hr-self-no-confirm.jpg",
+        "web/34-hr-self-no-confirm.txt"
+      ]
+    },
+    {
+      "id": "C3B-W15",
+      "title": "真实分页和精确导航",
+      "uiCoverage": "partial",
+      "candidate": "candidate2",
+      "observed": "筛选primary+draft得到21条，第一页20条/第二页1条；第二页精确打开正确ID，返回HR实际URL保留company。",
+      "remainingUiScope": "21draft由HTTP辅助创建。返回“计量单”会重置页码/筛选（低优先UX观察）；政策列表未造超过一页。",
+      "evidence": [
+        "web/36-paging-first-20-of-21.txt",
+        "web/37-paging-second-exact-one.jpg",
+        "web/37-paging-second-exact-one.txt",
+        "web/38-second-page-exact-draft.txt",
+        "web/39-list-return-resets-filters-observation.txt",
+        "web/40-return-preserves-company.txt"
+      ]
+    },
+    {
+      "id": "C3B-W16",
+      "title": "真实确认回包丢失恢复",
+      "uiCoverage": "passed",
+      "candidate": "candidate2",
+      "observed": "专用3116代理仅在指定confirm上游成功后截断一次；未知提示→刷新保留原请求→明确原样重试恢复同单。独立安全hash证明body/key/result相等，首次验证1receipt/1audit/7activeclaims。",
+      "remainingUiScope": "随后合法替代使旧单superseded/claims inactive，独立proof保留两时点；非失败重发新key。坏409/200/503由局部测试。",
+      "evidence": [
+        "web/14-unknown-confirm-response.txt",
+        "web/15-refresh-preserves-original-request.jpg",
+        "web/15-refresh-preserves-original-request.txt",
+        "web/16-recovered-confirm-same-record.txt"
+      ]
+    },
+    {
+      "id": "C3B-W17",
+      "title": "中英界面与原生操作",
+      "uiCoverage": "partial",
+      "candidate": "candidate1+candidate2",
+      "observed": "中文原生规则/算例/发布全链；英文按发生日预览、保存、确认、理由取消及来源/费率读取；语言切换与返回保留公司。",
+      "remainingUiScope": "没有重复整套英文政策创建，不能把“中英都完整管理全测”写为结论。业务自定义规则中文名称不是翻译缺陷。",
+      "evidence": [
+        "web/02-unconfigured-hr.jpg",
+        "web/02-unconfigured-hr.txt",
+        "web/04-example-mismatch.jpg",
+        "web/04-example-mismatch.txt",
+        "web/11-fixed-month-split.jpg",
+        "web/11-fixed-month-split.txt",
+        "web/22-old-superseded-after-confirmation.jpg",
+        "web/22-old-superseded-after-confirmation.txt",
+        "web/23-english-effective-date-preview.txt",
+        "web/24-english-confirmed.jpg",
+        "web/24-english-confirmed.txt",
+        "web/25-english-cancelled-history.txt",
+        "web/29-foreman-rate-withheld.txt",
+        "web/33-restored-same-history.txt",
+        "web/40-return-preserves-company.txt"
+      ]
+    },
+    {
+      "id": "C3B-W18",
+      "title": "容量、原子及不变量",
+      "uiCoverage": "not_run_ui",
+      "candidate": "not_applicable",
+      "observed": "浏览器本轮未逐条滚动1000来源/2000输出。真实服务两库容量+跨模块不变量见backend/root报告。",
+      "remainingUiScope": "容量计数不代表新增需求数量或生产性能。",
+      "evidence": []
+    }
+  ],
+  "counting": "18 planned requirement groups with explicit partial/not_run_ui states; not 18 passing tests. Screenshots are observations, not test counts.",
+  "auxiliaryEvidence": [
+    "backend/web-assisted-fixtures.json",
+    "backend/web-recovery-proof.json",
+    "web/membership-control.json"
+  ],
+  "observations": [
+    {
+      "id": "WEB-UX-01",
+      "severity": "low",
+      "text": "Clicking Statements from exact detail resets status/person filters and page. Exact navigation itself works. No runtime expansion made during final acceptance.",
+      "evidence": "web/39-list-return-resets-filters-observation.txt"
+    },
+    {
+      "id": "WEB-EVIDENCE-01",
+      "text": "Initial unconfigured foreman screenshot capture timed out and saved AX is a no-change marker; this substep relies on operator observation rather than a complete standalone public artifact."
+    }
+  ],
+  "unresolvedHighMedium": 0,
+  "evidenceLimitations": {
+    "compactAxFiles": [
+      "web/01-unconfigured-readonly.txt",
+      "web/02-unconfigured-hr.txt",
+      "web/03-incomplete-publication-blocked.txt",
+      "web/04-example-mismatch.txt",
+      "web/05-example-pass.txt",
+      "web/07-hour-example.txt",
+      "web/08-day-example.txt",
+      "web/09-three-units-preview.txt",
+      "web/10-partial-month-blocked.txt",
+      "web/11-fixed-month-split.txt",
+      "web/12-fixed-confirmed.txt",
+      "web/13-unrelated-future-policy-still-current.txt",
+      "web/14-unknown-confirm-response.txt",
+      "web/15-refresh-preserves-original-request.txt",
+      "web/17-offset-policy-test.txt",
+      "web/18-old-confirmed-stale.txt",
+      "web/19-replacement-draft.txt",
+      "web/20-old-still-confirmed-before-replacement.txt",
+      "web/22-old-superseded-after-confirmation.txt",
+      "web/23-english-effective-date-preview.txt"
+    ],
+    "interpretation": "Some early saved AX calls contain only no-change markers. These are retained unmodified and do not independently prove the asserted UI contents. Operator observations, associated original screenshots and later full exact reads support the specified outcomes; 41/42 supplement the final fixed-month/version facts. Not every action has an independently complete AX artifact."
+  }
+}

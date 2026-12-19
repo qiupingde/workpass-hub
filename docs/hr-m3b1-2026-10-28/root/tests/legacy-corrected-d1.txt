@@ -1,0 +1,40 @@
+✔ inactive personnel retain history and pending withdrawal but cannot submit new leave (801.1314ms)
+✔ a bound active foreman can request personal leave without a supervisory assignment to himself (698.6853ms)
+✔ documented gap: ending employment alone does not deactivate the employee membership or profile (540.2393ms)
+✔ approved whole-day leave blocks conflicting attendance; payroll remains explicit manual calculation (1308.0389ms)
+✔ approved payroll freezes monthly time changes and rejects a second regular settlement for the same person-month (1058.5733ms)
+✔ the same account and passport across companies have separate bindings, leave and approved payroll views (1564.4756ms)
+✔ 26-person all-matching capture spans pages and remains fixed when site membership grows (958.5238ms)
+✔ the maximum accepted idempotency key remains usable for receipt lookup and exact recovery (588.1306ms)
+✔ 106-person preview resumes from persisted 50-row pages; blank input never creates zero-hour time (2984.4146ms)
+✔ a conflict in unit two preserves unit one and retry receipts; cancellation leaves generated time intact (4102.1162ms)
+✔ an excluded slot is frozen once its unit generates time, avoiding an unrecoverable saved/input mixture (3124.3607ms)
+✔ approved leave warns during batch input and permits submission but prevents final time approval (2074.3046ms)
+✔ a real conflict inserted after preflight aborts the tenth item and rolls back all ten generated rows and audits (2585.9261ms)
+✔ approved payroll freezes both manual and bulk time transitions until payroll is explicitly voided (2586.899ms)
+✔ assignment revocation redacts persisted inputs and prevents an old successful receipt leaking target IDs (1313.5277ms)
+✔ 1000-person capture, 20-page preview, ten-person save/submit and 25-batch list respect measured D1 binding budgets (17991.2654ms)
+✔ server input draft and per-person overrides persist; saved time input survives later common template changes (1677.7985ms)
+✔ selection rejects duplicates and cross-company employees and treats percent search literally (871.7085ms)
+✔ concurrent same-key creation captures one durable batch and different payload is rejected (600.4902ms)
+✔ concurrent unit replay and receipt recovery return the same targets and exactly one audit per saved row (1525.4963ms)
+✔ template update invalidates an old unit manifest without creating any targets (1084.7073ms)
+✔ incomplete input yields a durable blocked receipt; corrected complete overrides recover without fake zero time (2129.2447ms)
+✔ external time edits require explicit refresh; refresh preserves current numbers and submission does not restore old values (2159.1839ms)
+✔ membership revocation and dated assignment loss block execution; unavailable row can only be excluded (1332.7635ms)
+✔ cancel versus save has one CAS winner and cancellation never deletes committed time (1133.5466ms)
+✔ prepared manual write cannot bypass payroll approved after preflight; approve and reject also freeze (1095.9941ms)
+✔ invalid minutes and wrong-day intervals are blocked while explicit zero and 24:00 boundary retain exact intent (2291.7541ms)
+✔ database constraints reject accidental target rebinding and input-stage fake success (1141.7052ms)
+✔ approved payroll blocks explicit attendance draft derivation without deleting its original evidence or saved calculation (3648.5801ms)
+✔ blocked receipts recheck every issue employee after assignment revocation on both GET and same-key POST (1417.4995ms)
+✔ list and detail agree for revoked errors and all-excluded editable input drafts (1117.2767ms)
+✔ refresh keeps current payroll blockers and only re-enables submit after the payroll is actually released (2374.1288ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64888.2656

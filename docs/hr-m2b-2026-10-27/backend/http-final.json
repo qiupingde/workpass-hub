@@ -1,0 +1,167 @@
+{
+  "startedAt": "2026-10-27T06:26:27.521Z",
+  "base": "http://127.0.0.1:3108",
+  "syntheticFixture": true,
+  "mode": "read/rejected mutations/identical event replay only",
+  "assertions": [
+    {
+      "name": "Employee can read four original synthetic events; values match captured fixture",
+      "status": "passed",
+      "httpStatus": 200,
+      "eventCount": 4,
+      "rawEvidenceSha256": "20845169450118be95fd26fff07eb155b1a6275a940f74fe49c2824795bdafbc"
+    },
+    {
+      "name": "Anonymous attendance read requires a session",
+      "status": "passed",
+      "httpStatus": 401,
+      "businessCode": -1
+    },
+    {
+      "name": "Unbound finance configuration grants no attendance or recording capability",
+      "status": "passed",
+      "httpStatus": 200,
+      "personBound": false,
+      "canRead": false,
+      "canRecordOwn": false
+    },
+    {
+      "name": "Finance time permission does not grant raw event details",
+      "status": "passed",
+      "httpStatus": 403,
+      "businessCode": -1
+    },
+    {
+      "name": "Employee cannot query a different employee month",
+      "status": "passed",
+      "httpStatus": 404,
+      "businessCode": -1
+    },
+    {
+      "name": "A source ID from another company is not readable under this company",
+      "status": "passed",
+      "httpStatus": 404,
+      "businessCode": -1
+    },
+    {
+      "name": "Unknown company membership cannot be selected",
+      "status": "passed",
+      "httpStatus": 403,
+      "businessCode": -1
+    },
+    {
+      "name": "Cross-origin cookie mutation fails CSRF before identical replay",
+      "status": "passed",
+      "httpStatus": 403,
+      "businessCode": -1
+    },
+    {
+      "name": "Employee cannot approve attendance corrections including their own employee record",
+      "status": "passed",
+      "httpStatus": 403,
+      "businessCode": -1
+    },
+    {
+      "name": "HR requester cannot self-approve the real UI correction",
+      "status": "passed",
+      "httpStatus": 403,
+      "businessCode": -1
+    },
+    {
+      "name": "Employee cannot save a real-source calculation",
+      "status": "passed",
+      "httpStatus": 403,
+      "businessCode": -1
+    },
+    {
+      "name": "Identical offline payload returns original event IDs without appending evidence",
+      "status": "passed",
+      "httpStatus": 200,
+      "eventCount": 4,
+      "allReplayed": true,
+      "eventIdsSha256": "a577925251929109e0b094db46d510616f46820f847921802bc1e0283a49b9fe"
+    },
+    {
+      "name": "Same event key with a different timestamp is not received even when HTTP is 200",
+      "status": "passed",
+      "httpStatus": 200,
+      "disposition": "not_received",
+      "retryable": false,
+      "reasonCodes": ["event_key_or_version_conflict"]
+    },
+    {
+      "name": "Bound synthetic JPEG is readable by its employee through the authorized private route",
+      "status": "passed",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "cacheControl": "private, no-store",
+      "size": 71969,
+      "contentSha256": "bdcef686ee499e96df24ba4757b3aa772efa08ef413a00ce375443276d91c4ee"
+    },
+    {
+      "name": "Anonymous cannot download an existing bound attendance attachment",
+      "status": "passed",
+      "httpStatus": 401,
+      "businessCode": -1
+    },
+    {
+      "name": "Unbound finance cannot download the real bound synthetic JPEG",
+      "status": "passed",
+      "httpStatus": 403,
+      "businessCode": -1
+    },
+    {
+      "name": "Even an admin cannot resolve the same attachment ID under another company",
+      "status": "passed",
+      "httpStatus": 404,
+      "businessCode": -1
+    },
+    {
+      "name": "Original captured timestamps, location/device evidence and reception values are unchanged after probes",
+      "status": "passed",
+      "httpStatus": 200,
+      "eventCount": 4,
+      "rawEvidenceSha256": "20845169450118be95fd26fff07eb155b1a6275a940f74fe49c2824795bdafbc",
+      "matchesBefore": true
+    },
+    {
+      "name": "The exact synthetic date still contains the same four raw event IDs",
+      "status": "passed",
+      "httpStatus": 200,
+      "total": 4
+    },
+    {
+      "name": "Actual Web approval preserved the original derived draft as void",
+      "status": "passed",
+      "httpStatus": 200,
+      "recordStatus": "void"
+    },
+    {
+      "name": "Actual Web replacement draft has 420 normal minutes and 60 break minutes, and remains in the submitted or approved workflow",
+      "status": "passed",
+      "httpStatus": 200,
+      "recordStatus": "approved",
+      "normalMinutes": 420,
+      "breakMinutes": 60,
+      "otMinutes": 0
+    },
+    {
+      "name": "Actual approved Web correction changes effective out to 17:00 while immutable captured out remains 18:00",
+      "status": "passed",
+      "httpStatus": 200,
+      "originalCapturedLocalTime": "2026-10-26 18:00 Asia/Singapore",
+      "effectiveLocalTime": "2026-10-26 17:00 Asia/Singapore",
+      "hasApprovedCorrection": true
+    }
+  ],
+  "limitations": [
+    "This is HTTP authorization and replay evidence, not model/PAD/GPS spoofing validation.",
+    "The Web correction status may change during the UI acceptance; checks intentionally do not assume pending status."
+  ],
+  "finishedAt": "2026-10-27T06:26:27.843Z",
+  "counts": {
+    "passed": 22,
+    "failed": 0
+  },
+  "followUpStateReadAt": "2026-10-27T06:28:07.210Z"
+}

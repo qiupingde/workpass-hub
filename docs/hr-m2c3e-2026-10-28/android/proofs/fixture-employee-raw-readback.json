@@ -1,0 +1,183 @@
+{
+  "scope": "Independent employee-authenticated raw GET data; synthetic company, no credential fields",
+  "serverCandidate": "candidate1",
+  "rawDays": [
+    {
+      "date": "2026-11-30",
+      "timezone": "Asia/Singapore",
+      "holiday": false,
+      "workingOverride": false,
+      "classification": "ordinary",
+      "sources": [
+        {
+          "occurrenceId": "cfb38303-0684-4644-947e-56abb5e767c8",
+          "occurrenceVersion": 1,
+          "originalOn": "2026-11-30",
+          "observedOn": "2026-12-01",
+          "kind": "personal_observance",
+          "observanceId": "a052b963-d73b-4f67-9e6d-fb3712e93450",
+          "observanceVersion": 2,
+          "canOpenRecord": true
+        }
+      ],
+      "reasonCodes": [
+        "holiday_moved_to_personal_date"
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "timezone": "Asia/Singapore",
+      "holiday": true,
+      "workingOverride": false,
+      "classification": "public_holiday",
+      "sources": [
+        {
+          "occurrenceId": "cfb38303-0684-4644-947e-56abb5e767c8",
+          "occurrenceVersion": 1,
+          "originalOn": "2026-11-30",
+          "observedOn": "2026-12-01",
+          "kind": "personal_observance",
+          "observanceId": "a052b963-d73b-4f67-9e6d-fb3712e93450",
+          "observanceVersion": 2,
+          "canOpenRecord": true
+        }
+      ],
+      "reasonCodes": [
+        "personal_holiday_observed"
+      ]
+    }
+  ],
+  "currentDetail": {
+    "id": "a052b963-d73b-4f67-9e6d-fb3712e93450",
+    "version": 2,
+    "personId": "b0ae9caa-c05f-4557-8948-c704f8006dc8",
+    "personName": "C3E synthetic primary",
+    "status": "confirmed",
+    "occurrence": {
+      "id": "cfb38303-0684-4644-947e-56abb5e767c8",
+      "version": 1,
+      "originalOn": "2026-11-30",
+      "status": "active",
+      "calendarVersion": 1,
+      "canSelect": false,
+      "unavailableCodes": []
+    },
+    "observedOn": "2026-12-01",
+    "confirmedAt": 1793131772686,
+    "cancelledAt": null,
+    "sourceCurrent": true,
+    "canOpenRecord": true,
+    "calendarVersion": 1,
+    "employeeNote": "Synthetic personal holiday date confirmed for this local test",
+    "managementReason": null,
+    "applicabilityBasis": null,
+    "confirmedBy": null,
+    "cancelledBy": null,
+    "cancellationReason": null,
+    "component": {
+      "configured": false,
+      "key": null,
+      "relation": "not_configured"
+    },
+    "replacesId": "a8b04db6-f29c-4f08-963a-b617e095fc77",
+    "replacesVersion": 2,
+    "replacedById": null,
+    "canEdit": false,
+    "canPreview": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canReplace": false,
+    "blockerCodes": []
+  },
+  "historicalDetail": {
+    "id": "59a6bda0-059a-4cec-8c6b-e0a6d082c71b",
+    "version": 3,
+    "personId": "b0ae9caa-c05f-4557-8948-c704f8006dc8",
+    "personName": "C3E synthetic primary",
+    "status": "superseded",
+    "occurrence": {
+      "id": "cfb38303-0684-4644-947e-56abb5e767c8",
+      "version": 1,
+      "originalOn": "2026-11-30",
+      "status": "active",
+      "calendarVersion": 1,
+      "canSelect": false,
+      "unavailableCodes": []
+    },
+    "observedOn": "2026-12-04",
+    "confirmedAt": 1793131669458,
+    "cancelledAt": null,
+    "sourceCurrent": false,
+    "canOpenRecord": true,
+    "calendarVersion": 1,
+    "employeeNote": "Synthetic personal holiday date confirmed for this local test",
+    "managementReason": null,
+    "applicabilityBasis": null,
+    "confirmedBy": null,
+    "cancelledBy": null,
+    "cancellationReason": null,
+    "component": {
+      "configured": false,
+      "key": null,
+      "relation": "not_configured"
+    },
+    "replacesId": null,
+    "replacesVersion": null,
+    "replacedById": "3afe807a-e153-44d4-b588-0ae962960858",
+    "canEdit": false,
+    "canPreview": false,
+    "canConfirm": false,
+    "canCancel": false,
+    "canReplace": false,
+    "blockerCodes": []
+  },
+  "secondPage": {
+    "items": [
+      {
+        "id": "3afe807a-e153-44d4-b588-0ae962960858",
+        "version": 3,
+        "personId": "b0ae9caa-c05f-4557-8948-c704f8006dc8",
+        "personName": "C3E synthetic primary",
+        "status": "superseded",
+        "occurrence": {
+          "id": "cfb38303-0684-4644-947e-56abb5e767c8",
+          "version": 1,
+          "originalOn": "2026-11-30",
+          "status": "active",
+          "calendarVersion": 1,
+          "canSelect": false,
+          "unavailableCodes": []
+        },
+        "observedOn": "2026-12-01",
+        "confirmedAt": 1793131674381,
+        "cancelledAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true
+      },
+      {
+        "id": "59a6bda0-059a-4cec-8c6b-e0a6d082c71b",
+        "version": 3,
+        "personId": "b0ae9caa-c05f-4557-8948-c704f8006dc8",
+        "personName": "C3E synthetic primary",
+        "status": "superseded",
+        "occurrence": {
+          "id": "cfb38303-0684-4644-947e-56abb5e767c8",
+          "version": 1,
+          "originalOn": "2026-11-30",
+          "status": "active",
+          "calendarVersion": 1,
+          "canSelect": false,
+          "unavailableCodes": []
+        },
+        "observedOn": "2026-12-04",
+        "confirmedAt": 1793131669458,
+        "cancelledAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true
+      }
+    ],
+    "total": 22,
+    "page": 2,
+    "pageSize": 20
+  }
+}

@@ -1,0 +1,32 @@
+"""After workerd dispose, check only the owned synthetic persisted D1 database."""
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "work/m3a/migration-d1/run-01"
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+result = json.loads((OUT / "result.json").read_text(encoding="utf-8"))
+assert result["passed"]
+# workerd also writes cache and DO metadata SQLite files; check the actual D1
+# database only, without inspecting or mutating unrelated persistence objects.
+files = [p for p in (OUT / "d1/d1/miniflare-D1DatabaseObject").glob("*.sqlite") if p.name != "metadata.sqlite"]
+assert len(files) == 1, [str(p) for p in files]
+path = files[0].resolve()
+assert path.is_relative_to(OUT.resolve())
+before = sha(path)
+c = sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)
+c.execute("PRAGMA query_only=ON")
+integrity = c.execute("PRAGMA integrity_check").fetchall()
+fk = c.execute("PRAGMA foreign_key_check").fetchall()
+assert integrity == [("ok",)]
+assert fk == []
+assert c.execute("SELECT COUNT(*) FROM hr_payroll").fetchone()[0] == 4
+for name in result["newTables"]:
+    assert c.execute('SELECT COUNT(*) FROM "'+name+'"').fetchone()[0] == 0
+c.close()
+assert sha(path) == before
+assert sha(ROOT / result["sourceSchema"]["source"]) == result["sourceSchema"]["sourceSha256"]
+proof = {"passed":True,"method":"Python SQLite read-only check of disposed isolated local workerd persistence; not an assertion that the D1 API supports integrity_check", "database":str(path.relative_to(ROOT)).replace("\\","/"),"databaseSha256":before,"databaseSha256After":sha(path),"foreignKeyViolations":0,"integrity":"ok","originalBackupUnchanged":True,"scriptSha256":sha(Path(__file__))}
+(OUT / "storage-integrity.json").write_text(json.dumps(proof,indent=2)+"\n",encoding="utf-8")
+print(json.dumps(proof))

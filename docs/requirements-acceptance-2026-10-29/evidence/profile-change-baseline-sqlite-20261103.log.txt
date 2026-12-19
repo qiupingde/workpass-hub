@@ -1,0 +1,31 @@
+✔ review data rejects cross-tenant, malformed and mismatched snapshots (5.9521ms)
+✔ all eight languages have review labels and static view escapes tenant data (187.6069ms)
+✔ reviewer inbox renders localized profile work without contact data (90.7512ms)
+✔ own organization returns only scoped assigned labels and guards stale facts and sessions (6683.5358ms)
+✔ own work history is paged, tenant-scoped, minimal and revoked sessions cannot read (482.8519ms)
+✔ own work history HTTP rejects other tenants and arbitrary person parameters (375.9301ms)
+✔ exact contact lookup reaches an older record without crossing tenant or person boundaries (679.4776ms)
+✔ profile notices are opt-in, role scoped, privacy minimal and disappear when access changes (2156.2313ms)
+✔ legacy refresh does not deactivate profile notices outside its declared format (471.4079ms)
+✔ a profile notice cannot be marked read after concurrent approval (232.7313ms)
+✔ an employee with HR permissions does not receive their own review notice (164.2089ms)
+✔ profile inbox does not return or persist data after session revocation during the request (230.2922ms)
+✔ a rejected contact request creates an important private result for its applicant (200.8909ms)
+✔ clearing an existing contact field requires independent approval (162.7201ms)
+✔ contact request is unchanged until independent approval, with role and tenant boundaries (363.8612ms)
+✔ stale data, revoked permissions and concurrent decisions cannot overwrite profile (220.726ms)
+✔ concurrent idempotent submissions produce one request and stale submissions roll back (222.4881ms)
+✔ unversioned contact changes block approval and damaged requests can be rejected (167.6081ms)
+✔ revoked session blocks submission, sensitive reads, approval and receipt recovery (279.8001ms)
+✔ profile change HTTP enforces identity, tenant, independent review and CSRF (1041.363ms)
+✔ review queue keyset pagination is stable when timestamps are equal (199.4969ms)
+✔ relinked employee cannot recover another profile receipt and prior request cannot be approved (213.669ms)
+✔ review snapshot changes and mid-transaction reason changes prevent approval (190.4367ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26139.5384

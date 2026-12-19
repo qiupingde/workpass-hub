@@ -1,0 +1,15 @@
+{
+  "environment": "Continuation of the same isolated local SQLite tenant and Android API 26 emulator as leave-payroll-approval-android-20261103; all identities and amounts synthetic.",
+  "serviceActions": "A payroll maker previewed and created a late-leave correction through server commands. The server rejected approval by the maker. The designated distinct finance reviewer approved the correction through a server command; this action also approved the same leave request.",
+  "android": "The original employee signed in again using an employee number. The emulator test read that specific request in the employee's own leave list and asserted both the approved status and the visible matching request.",
+  "readOnlyDatabaseAssertions": {
+    "leaveStatus": "approved",
+    "independentReviewer": true,
+    "correctionCount": 1,
+    "signedDeltaCents": -6000,
+    "originalPaidCents": 100000,
+    "recoverableCents": 6000,
+    "returnedCents": 0
+  },
+  "limitations": "Correction creation and approval were direct service commands, not a browser or mobile correction UI. The correction financial details were not published to the employee or verified on Android. Only English, one synthetic tenant, a local SQLite service and API 26 emulator were used. No real bank, production data or actual funds."
+}

@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: inactive personnel retain history and pending withdrawal but cannot submit new leave
+ok 1 - inactive personnel retain history and pending withdrawal but cannot submit new leave
+  ---
+  duration_ms: 392.97
+  type: 'test'
+  ...
+# Subtest: a bound active foreman can request personal leave without a supervisory assignment to himself
+ok 2 - a bound active foreman can request personal leave without a supervisory assignment to himself
+  ---
+  duration_ms: 321.6164
+  type: 'test'
+  ...
+# Subtest: documented gap: ending employment alone does not deactivate the employee membership or profile
+ok 3 - documented gap: ending employment alone does not deactivate the employee membership or profile
+  ---
+  duration_ms: 351.6045
+  type: 'test'
+  ...
+# Subtest: documented gap: approved whole-day leave and approved attendance may coexist without automatic payroll deductions
+ok 4 - documented gap: approved whole-day leave and approved attendance may coexist without automatic payroll deductions
+  ---
+  duration_ms: 588.652
+  type: 'test'
+  ...
+# Subtest: documented gap: a payroll approval freezes that record but does not close the month or prevent another settlement
+ok 5 - documented gap: a payroll approval freezes that record but does not close the month or prevent another settlement
+  ---
+  duration_ms: 463.3275
+  type: 'test'
+  ...
+# Subtest: the same account and passport across companies have separate bindings, leave and approved payroll views
+ok 6 - the same account and passport across companies have separate bindings, leave and approved payroll views
+  ---
+  duration_ms: 559.9785
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9807.0133

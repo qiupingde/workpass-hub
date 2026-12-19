@@ -1,0 +1,24 @@
+✔ experimental installment writes reject production and development before touching the ledger (204.624ms)
+✔ staged payroll reservation uses paid cash and approval rechecks it atomically (2646.0516ms)
+✔ approval fails atomically when one of two staged advances loses cash evidence (1541.2271ms)
+✔ employee installment projection is scoped to own verified cash (627.6046ms)
+✔ employee projection rechecks tenant membership after reading the balance (585.1909ms)
+✔ public generic reversal cannot mutate staged installment refunds (484.9344ms)
+✔ concurrent staged reservation and repayment cannot exceed posted cash (743.7914ms)
+✔ payroll approval rejects a changed allocation set even with unchanged totals (828.2802ms)
+✔ future-dated cash is not reported as currently available (277.8213ms)
+✔ legacy future-dated disbursement cannot fund a payroll before the cash date (614.2015ms)
+✔ internal staged installments are real atomic payment facts, capped and idempotent (1468.4353ms)
+✔ concurrent staged disbursements cannot overspend one approved version (289.818ms)
+✔ staged reversal preserves a traceable cash pair and allows only a guarded replacement (1084.0892ms)
+✔ concurrent staged reversal cannot reverse one payment twice (946.4353ms)
+✔ staged repayment is bounded by cash, does not restore the ceiling, and preserves reversals (1447.4656ms)
+✔ concurrent staged refunds and disbursement reversal cannot overdraw cash (460.8589ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30154.4179

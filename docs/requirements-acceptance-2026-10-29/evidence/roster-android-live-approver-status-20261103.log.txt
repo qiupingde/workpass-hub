@@ -1,0 +1,6 @@
+2026-11-03, API 26 emulator; loopback isolated SQLite synthetic service; roster test gates enabled.
+LiveLeaveApproverStatusQaTest used ephemeral in-memory synthetic sessions, Android WorkPassApi and real completed fallback request previously submitted and approved in the browser.
+Employee read returned two completed stages with one unacted candidate each; the actual Android LeaveStages component displayed two No further action labels and no Pending labels.
+A different eligible administrator read the same approved item with canReview=false; review query filtered to pending returned zero items for that ID. This is the scoped leave API filter, not a check of every notification channel.
+The test used Android adb reverse to retain the test tenant's localhost domain. Initial attempt using emulator host gateway was rejected by tenant domain guard; no business data changed.
+BUILD SUCCESSFUL (assembleDebugAndroidTest); API 26 instrumentation OK (1 test). Sessions injected by test; no login, whole-app navigation, human phone, or non-English visual review exercised.

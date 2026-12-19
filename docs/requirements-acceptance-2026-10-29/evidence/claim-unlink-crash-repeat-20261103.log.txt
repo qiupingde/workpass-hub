@@ -1,0 +1,7 @@
+Android API 26, isolated SQLite/Vite, three separate synthetic drafts, same emulator and account.
+Instrumentation used ViewModel navigation; server and employee login were real local test paths.
+Repeat 1: instrumentation OK (1 test); selection, unlink, relink, withdrawal and download passed; audit and attachment proof passed.
+Repeat 2: instrumentation OK (1 test); selection, unlink, relink, withdrawal and download passed; audit and attachment proof passed.
+Repeat 3: instrumentation OK (1 test); selection, unlink, relink, withdrawal and download passed; audit and attachment proof passed.
+Earlier crash: AndroidRuntime reported inability to destroy MainActivity due to ArrayIndexOutOfBoundsException in Compose SlotWriter; cause unknown.
+Three successful repeats do not establish that the prior crash is fixed or that it cannot recur.

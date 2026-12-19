@@ -1,0 +1,26 @@
+✔ employee access directory respects per-tenant HR permission and stale contexts (784.1561ms)
+✔ company directory is explicitly opted in, bounded and exposes only public labels (18.1293ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (162.1233ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (1668.0402ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (288.787ms)
+✔ issuing an existing linked account retains its password and personnel code (211.787ms)
+✔ HR can reset a lost password on a company-issued login; own accounts are never reset (497.7111ms)
+✔ a company cannot reset a shared employee account linked to another tenant (188.9716ms)
+✔ reset rechecks another tenant membership atomically after the initial read (251.552ms)
+✔ same employee number in another company maps only to its own identity and password (283.0098ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (107.2748ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (37.6506ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (142.0789ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (105.3273ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (211.4117ms)
+✔ password change during a paused sign-in cannot leave a new session authenticated with the old password (470.905ms)
+✔ password change cannot commit after its authenticated session is revoked, expires or changes owner (1724.5389ms)
+✔ employment ending is tenant scoped, inclusive of the final day, and rechecked after session creation (439.0857ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23308.9874

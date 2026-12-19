@@ -1,0 +1,29 @@
+✔ employee access directory respects per-tenant HR permission and stale contexts (682.7725ms)
+✔ issued employee login cannot be rebound while unrelated company access remains independent (286.5308ms)
+✔ concurrent issued-login creation blocks an already prepared membership rebind (82.849ms)
+✔ company directory is explicitly opted in, bounded and exposes only public labels (15.7562ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (154.1796ms)
+✔ payslip switch HTTP requires company administrator and does not disable employee sign-in (260.7975ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (1616.8577ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (262.261ms)
+✔ issuing an existing linked account retains its password and personnel code (202.0659ms)
+✔ HR can reset a lost password on a company-issued login; own accounts are never reset (500.5926ms)
+✔ a company cannot reset a shared employee account linked to another tenant (175.7911ms)
+✔ reset rechecks another tenant membership atomically after the initial read (236.5043ms)
+✔ same employee number in another company maps only to its own identity and password (291.3694ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (93.2996ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (40.3935ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (147.2706ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (121.4853ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (205.9932ms)
+✔ password change during a paused sign-in cannot leave a new session authenticated with the old password (452.8293ms)
+✔ password change cannot commit after its authenticated session is revoked, expires or changes owner (1620.0676ms)
+✔ employment ending is tenant scoped, inclusive of the final day, and rechecked after session creation (462.9201ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22855.7332

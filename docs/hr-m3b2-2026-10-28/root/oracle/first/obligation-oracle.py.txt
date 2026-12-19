@@ -1,0 +1,390 @@
+"""Independent integer-lineage model. No application imports, DB or network access."""
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+MAX_SAFE = 2**53 - 1
+
+
+def encoded(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
+
+
+def digest(value):
+    return hashlib.sha256(encoded(value).encode()).hexdigest()
+
+
+class Rejected(Exception):
+    pass
+
+
+def require(condition, code):
+    if not condition:
+        raise Rejected(code)
+
+
+def integer(value, minimum=0):
+    require(type(value) is int and value >= minimum, 'invalid_integer')
+    return value
+
+
+class Lineage:
+    """Event reducer uses signed obligation releases, not the reference formula."""
+
+    def __init__(self, E, A=0, paid=0, *, bound=MAX_SAFE):
+        for value in [E, A, paid, bound]:
+            integer(value)
+        require(A <= E and paid <= E - A and bound > 0, 'invalid_baseline')
+        self.original = {'E': E, 'A': A, 'paid': paid}
+        self.lineage_id = 'single-original-payroll'
+        self.bound = bound
+        self.E, self.A, self.O, self.I = E, A, paid, 0
+        self.P, self.R, self.B = E - A - paid, 0, 0
+        self.version = 1
+        self.events = []
+        self.cash = {}
+        self.reversed_cash = set()
+        self.reservations = {}
+        self.closed_reservations = set()
+        self.receipts = {}
+        if paid:
+            self.cash['original-payment'] = {
+                'kind': 'payment', 'amount': paid, 'bankLinked': False,
+            }
+        self.check()
+
+    def snapshot(self):
+        return {
+            'E': self.E, 'A': self.A, 'T': self.E - self.A,
+            'O': self.O, 'I': self.I, 'N': self.O - self.I,
+            'P': self.P, 'R': self.R, 'B': self.B, 'version': self.version,
+        }
+
+    def complete_snapshot(self):
+        return {
+            'original': self.original, 'lineageId': self.lineage_id,
+            'bound': self.bound, 'state': self.snapshot(), 'events': self.events,
+            'cash': self.cash, 'reversed': sorted(self.reversed_cash),
+            'reservations': self.reservations,
+            'closedReservations': sorted(self.closed_reservations),
+            'receipts': self.receipts,
+        }
+
+    def obligations(self, signed_change):
+        if signed_change >= 0:
+            released = min(self.R, signed_change)
+            self.R -= released
+            self.P += signed_change - released
+        else:
+            magnitude = -signed_change
+            released = min(self.P, magnitude)
+            self.P -= released
+            self.R += magnitude - released
+
+    def cash_fact(self, ref, kind, bank=None):
+        require(type(ref) is str and ref in self.cash, 'cash_not_found')
+        fact = self.cash[ref]
+        require(fact['kind'] == kind, 'wrong_cash_kind')
+        require(ref not in self.reversed_cash, 'cash_already_reversed')
+        if bank is not None:
+            require(fact['bankLinked'] is bank, 'wrong_bank_path')
+        return fact
+
+    def reservation(self, ref):
+        require(type(ref) is str and ref in self.reservations, 'reservation_not_found')
+        require(ref not in self.closed_reservations, 'reservation_not_active')
+        return self.reservations[ref]
+
+    def apply_new(self, key, command):
+        kind = command.get('kind')
+        fields = {
+            'revalue': {'targetE'}, 'payment': {'amount'}, 'cash_refund': {'amount'},
+            'payment_reverse': {'ref'}, 'cash_refund_reverse': {'ref'},
+            'bank_reserve': {'amount'}, 'bank_release': {'ref'},
+            'bank_settle': {'ref'}, 'bank_reopen': {'ref'},
+        }
+        require(kind in fields, 'unknown_kind')
+        require(set(command) == {'kind', 'lineageId', 'expectedVersion'} | fields[kind], 'unknown_or_missing_field')
+        require(type(command['expectedVersion']) is int and command['expectedVersion'] == self.version, 'stale_version')
+        amount = integer(command['amount'], 1) if 'amount' in command else None
+        if amount is not None:
+            require(amount <= self.bound, 'capacity')
+        event = {'id': key, 'kind': kind}
+
+        if kind == 'revalue':
+            target = integer(command['targetE'])
+            require(target <= self.bound, 'capacity')
+            require(self.B == 0, 'bank_reserved')
+            self.obligations(target - self.E)
+            self.E = target
+            event['targetE'] = target
+        elif kind == 'payment':
+            require(amount <= self.P - self.B, 'overpayment')
+            self.O += amount
+            self.obligations(-amount)
+            self.cash[key] = {'kind': 'payment', 'amount': amount, 'bankLinked': False}
+            event['amount'] = amount
+        elif kind == 'cash_refund':
+            require(amount <= self.R, 'overcollection')
+            self.I += amount
+            self.obligations(amount)
+            self.cash[key] = {'kind': 'refund', 'amount': amount, 'bankLinked': False}
+            event['amount'] = amount
+        elif kind in ['payment_reverse', 'cash_refund_reverse', 'bank_reopen']:
+            ref = command['ref']
+            expected_kind = 'refund' if kind == 'cash_refund_reverse' else 'payment'
+            expected_bank = kind == 'bank_reopen' if expected_kind == 'payment' else None
+            fact = self.cash_fact(ref, expected_kind, expected_bank)
+            require(self.B == 0, 'bank_reserved')
+            amount = fact['amount']
+            if expected_kind == 'payment':
+                self.O -= amount
+                self.obligations(amount)
+            else:
+                self.I -= amount
+                self.obligations(-amount)
+            if kind == 'bank_reopen':
+                require(amount <= self.P, 'reopened_instruction_exceeds_payable')
+                self.reservations[key] = amount
+                self.B += amount
+            self.reversed_cash.add(ref)
+            event.update({'ref': ref, 'amount': amount})
+        elif kind == 'bank_reserve':
+            require(amount <= self.P - self.B, 'overreservation')
+            self.reservations[key] = amount
+            self.B += amount
+            event['amount'] = amount
+        elif kind in ['bank_release', 'bank_settle']:
+            ref = command['ref']
+            amount = self.reservation(ref)
+            self.B -= amount
+            self.closed_reservations.add(ref)
+            if kind == 'bank_settle':
+                self.O += amount
+                self.obligations(-amount)
+                self.cash[key] = {'kind': 'payment', 'amount': amount, 'bankLinked': True}
+            event.update({'ref': ref, 'amount': amount})
+
+        self.version += 1
+        self.events.append(event)
+        self.check()
+
+    def check(self):
+        """Reconstruct immutable facts independently, then use closed-form balances."""
+        E, A = self.original['E'], self.original['A']
+        cash = {}
+        if self.original['paid']:
+            cash['original-payment'] = {'kind': 'payment', 'amount': self.original['paid'], 'bankLinked': False}
+        reversals, reservations, closed = set(), {}, set()
+        for event in self.events:
+            kind, identity = event['kind'], event['id']
+            if kind == 'revalue':
+                E = event['targetE']
+            elif kind in ['payment', 'cash_refund', 'bank_settle']:
+                assert identity not in cash
+                cash[identity] = {
+                    'kind': 'refund' if kind == 'cash_refund' else 'payment',
+                    'amount': event['amount'], 'bankLinked': kind == 'bank_settle',
+                }
+                if kind == 'bank_settle':
+                    assert event['ref'] in reservations and event['ref'] not in closed
+                    assert reservations[event['ref']] == event['amount']
+                    closed.add(event['ref'])
+            elif kind in ['payment_reverse', 'cash_refund_reverse', 'bank_reopen']:
+                ref = event['ref']
+                assert ref in cash and ref not in reversals and cash[ref]['amount'] == event['amount']
+                reversals.add(ref)
+                if kind == 'bank_reopen':
+                    assert cash[ref]['bankLinked'] and identity not in reservations
+                    reservations[identity] = event['amount']
+            elif kind == 'bank_reserve':
+                assert identity not in reservations
+                reservations[identity] = event['amount']
+            elif kind == 'bank_release':
+                assert event['ref'] in reservations and event['ref'] not in closed
+                assert reservations[event['ref']] == event['amount']
+                closed.add(event['ref'])
+            else:
+                raise AssertionError(kind)
+        O = sum(f['amount'] for i, f in cash.items() if i not in reversals and f['kind'] == 'payment')
+        I = sum(f['amount'] for i, f in cash.items() if i not in reversals and f['kind'] == 'refund')
+        B = sum(amount for i, amount in reservations.items() if i not in closed)
+        T, N = E - A, O - I
+        expected = {'E': E, 'A': A, 'T': T, 'O': O, 'I': I, 'N': N, 'P': max(T - N, 0), 'R': max(N - T, 0), 'B': B, 'version': 1 + len(self.events)}
+        assert self.snapshot() == expected, (self.snapshot(), expected)
+        assert self.cash == cash and self.reversed_cash == reversals
+        assert self.reservations == reservations and self.closed_reservations == closed
+        assert self.A == self.original['A']
+        assert self.P >= 0 and self.R >= 0 and min(self.P, self.R) == 0
+        assert 0 <= B <= self.P and T == N + self.P - self.R
+        require(all(0 <= value <= self.bound for value in [E, A, O, I, B, self.P, self.R]), 'capacity')
+        require(abs(T) <= self.bound and abs(N) <= self.bound, 'capacity')
+
+    def execute(self, key, command):
+        before = self.complete_snapshot()
+        before_hash = digest(before)
+        try:
+            require(type(key) is str and bool(key), 'invalid_key')
+            require(command.get('lineageId') == self.lineage_id, 'wrong_lineage')
+            fingerprint = digest(command)
+            if key in self.receipts:
+                saved = self.receipts[key]
+                require(saved['fingerprint'] == fingerprint, 'key_payload_changed')
+                result = {'status': 'replay', 'result': copy.deepcopy(saved['result'])}
+                assert digest(self.complete_snapshot()) == before_hash
+                return result
+            candidate = copy.deepcopy(self)
+            candidate.apply_new(key, command)
+            effect = {k: candidate.snapshot()[k] - before['state'][k] for k in ['E', 'O', 'I', 'P', 'R', 'B']}
+            result = {'eventId': key, 'version': candidate.version, 'effect': effect}
+            candidate.receipts[key] = {'fingerprint': fingerprint, 'result': result}
+            self.__dict__ = candidate.__dict__
+            self.check()
+            return {'status': 'accepted', 'result': copy.deepcopy(result)}
+        except Rejected as error:
+            assert digest(self.complete_snapshot()) == before_hash, 'Rejected command changed state'
+            return {'status': 'rejected', 'code': str(error)}
+
+    def command(self, kind, **fields):
+        return {'kind': kind, 'lineageId': self.lineage_id, 'expectedVersion': self.version, **fields}
+
+
+def candidates(model):
+    for E in range(4):
+        yield model.command('revalue', targetE=E)
+    # All positive 1..3 magnitudes plus a guaranteed boundary-overrun witness.
+    for kind, available in [('payment', model.P - model.B), ('cash_refund', model.R), ('bank_reserve', model.P - model.B)]:
+        for amount in sorted({1, 2, 3, available + 1}):
+            yield model.command(kind, amount=amount)
+    for ref, fact in sorted(model.cash.items()):
+        kind = 'cash_refund_reverse' if fact['kind'] == 'refund' else 'payment_reverse'
+        yield model.command(kind, ref=ref)
+        if fact['bankLinked']:
+            yield model.command('bank_reopen', ref=ref)
+    for ref in sorted(model.reservations):
+        yield model.command('bank_release', ref=ref)
+        yield model.command('bank_settle', ref=ref)
+
+
+def exhaustive(destination):
+    counts, rejects = Counter(), Counter()
+    states = set()
+    output_hash = hashlib.sha256()
+    with destination.open('wb') as handle:
+        def visit(model, seed, path, depth):
+            states.add(encoded(model.snapshot()))
+            if depth == 3:
+                return
+            for command in candidates(model):
+                trial = copy.deepcopy(model)
+                key = f'event-{depth + 1}'
+                outcome = trial.execute(key, command)
+                counts['transitions'] += 1
+                counts[outcome['status']] += 1
+                if outcome['status'] == 'rejected':
+                    rejects[outcome['code']] += 1
+                record = {'seed': seed, 'path': path + [{'requestKey': key, 'command': command}], 'expectedOutcome': outcome, 'expectedState': trial.snapshot()}
+                raw = (encoded(record) + '\n').encode()
+                handle.write(raw)
+                output_hash.update(raw)
+                if outcome['status'] == 'accepted':
+                    visit(trial, seed, record['path'], depth + 1)
+        for E in range(4):
+            for A in range(E + 1):
+                for paid in range(E - A + 1):
+                    counts['seeds'] += 1
+                    seed = {'E': E, 'A': A, 'paid': paid}
+                    visit(Lineage(**seed), seed, [], 0)
+    return {**dict(counts), 'distinctScalarStates': len(states), 'depth': 3, 'rejectionCodes': dict(sorted(rejects.items())), 'vectorSha256': output_hash.hexdigest(), 'vectorBytes': destination.stat().st_size}
+
+
+def directed():
+    records = []
+
+    def run(name, seed, actions, final=None):
+        model = Lineage(**seed)
+        rows = []
+        for index, action in enumerate(actions):
+            expected = action.get('expected', 'accepted')
+            command = model.command(action['kind'], **action.get('fields', {}))
+            if 'expectedVersion' in action:
+                command['expectedVersion'] = action['expectedVersion']
+            if 'lineageId' in action:
+                command['lineageId'] = action['lineageId']
+            key = action.get('key', f'step-{index + 1}')
+            outcome = model.execute(key, command)
+            assert outcome['status'] == expected, (name, index, outcome, expected)
+            if 'code' in action:
+                assert outcome.get('code') == action['code'], (name, outcome)
+            rows.append({'requestKey': key, 'command': command, 'outcome': outcome, 'state': model.snapshot()})
+        if final:
+            for field, value in final.items():
+                assert model.snapshot()[field] == value, (name, field, model.snapshot(), value)
+        records.append({'name': name, 'seed': seed, 'steps': rows, 'finalState': model.snapshot()})
+        return model
+
+    revalue = lambda E, **extra: {'kind': 'revalue', 'fields': {'targetE': E}, **extra}
+    payment = lambda x, **extra: {'kind': 'payment', 'fields': {'amount': x}, **extra}
+    refund = lambda x, **extra: {'kind': 'cash_refund', 'fields': {'amount': x}, **extra}
+    reserve = lambda x, **extra: {'kind': 'bank_reserve', 'fields': {'amount': x}, **extra}
+    reference = lambda kind, ref, **extra: {'kind': kind, 'fields': {'ref': ref}, **extra}
+
+    run('unpaid_original_reduction_then_exact_payment', {'E': 1000}, [revalue(900), payment(901, expected='rejected', code='overpayment'), payment(900)], {'P': 0, 'R': 0, 'O': 900, 'E': 900})
+    run('partial_original_pay_reduce_across_cash_baseline', {'E': 1000, 'paid': 600}, [revalue(500), refund(100)], {'T': 500, 'N': 500, 'P': 0, 'R': 0})
+    run('unpaid_prior_positive_correction_is_released_first', {'E': 1000, 'paid': 1000}, [revalue(1200), revalue(1100)], {'P': 100, 'R': 0, 'O': 1000})
+    run('uncollected_negative_then_positive_no_new_cash', {'E': 1000, 'paid': 1000}, [revalue(900), revalue(1000)], {'P': 0, 'R': 0, 'O': 1000, 'I': 0})
+    run('partly_refunded_negative_then_restore_creates_only_refunded_payable', {'E': 1000, 'paid': 1000}, [revalue(900), refund(60), revalue(1000)], {'P': 60, 'R': 0, 'I': 60})
+    run('advance_fixed_even_when_target_below_advance', {'E': 1000, 'A': 800, 'paid': 200}, [revalue(700), refund(300)], {'E': 700, 'A': 800, 'T': -100, 'N': -100, 'P': 0, 'R': 0})
+    run('payment_reversal_clears_recovery_before_payable', {'E': 1000, 'paid': 800}, [payment(200, key='p200'), revalue(900), reference('payment_reverse', 'p200'), reference('payment_reverse', 'p200', expected='rejected', code='cash_already_reversed')], {'N': 800, 'P': 100, 'R': 0})
+    run('refund_reversal_clears_payable_before_recovery', {'E': 1000, 'paid': 1000}, [revalue(800), refund(200, key='r200'), revalue(900), reference('cash_refund_reverse', 'r200'), reference('cash_refund_reverse', 'r200', expected='rejected', code='cash_already_reversed')], {'N': 1000, 'P': 0, 'R': 100})
+    run('reservation_blocks_entire_revaluation_and_cash_reversals', {'E': 1000, 'paid': 100}, [reserve(400, key='b400'), revalue(1100, expected='rejected', code='bank_reserved'), reference('payment_reverse', 'original-payment', expected='rejected', code='bank_reserved'), payment(501, expected='rejected', code='overpayment'), payment(500), reference('bank_release', 'b400'), revalue(500)], {'N': 600, 'P': 0, 'R': 100, 'B': 0})
+    run('bank_exact_settlement_and_reopen_preserve_instruction_amount', {'E': 1000}, [reserve(1000, key='b'), reference('bank_settle', 'b', key='bp'), reference('payment_reverse', 'bp', expected='rejected', code='wrong_bank_path'), reference('bank_reopen', 'bp', key='b2'), reference('bank_release', 'b2'), revalue(900)], {'O': 0, 'P': 900, 'R': 0, 'B': 0})
+    run('bank_reopen_after_lower_target_rejects_invalid_original_reserve', {'E': 1000}, [reserve(1000, key='b'), reference('bank_settle', 'b', key='bp'), revalue(900), reference('bank_reopen', 'bp', expected='rejected', code='reopened_instruction_exceeds_payable')], {'O': 1000, 'P': 0, 'R': 100, 'B': 0})
+    run('refund_overcollection_and_unknown_reference', {'E': 100, 'paid': 100}, [revalue(80), refund(21, expected='rejected', code='overcollection'), refund(20), refund(1, expected='rejected', code='overcollection'), reference('cash_refund_reverse', 'absent', expected='rejected', code='cash_not_found')], {'I': 20, 'R': 0})
+    run('zero_negative_and_boolean_cash_amounts_rejected', {'E': 10}, [payment(0, expected='rejected', code='invalid_integer'), payment(-1, expected='rejected', code='invalid_integer'), payment(True, expected='rejected', code='invalid_integer'), revalue(-1, expected='rejected', code='invalid_integer')], {'E': 10, 'P': 10})
+    run('unknown_success_replay_precedes_new_version_but_changed_body_rejects', {'E': 10}, [payment(3, key='unknown'), revalue(8), payment(3, key='unknown', expectedVersion=1, expected='replay'), payment(4, key='unknown', expectedVersion=1, expected='rejected', code='key_payload_changed'), payment(1, expectedVersion=1, expected='rejected', code='stale_version')], {'O': 3, 'P': 5, 'version': 3})
+    run('cross_lineage_and_advance_mutation_not_accepted', {'E': 10, 'A': 4}, [revalue(7, lineageId='different-original', expected='rejected', code='wrong_lineage'), {'kind': 'revalue', 'fields': {'targetE': 7, 'A': 0}, 'expected': 'rejected', 'code': 'unknown_or_missing_field'}], {'E': 10, 'A': 4, 'P': 6})
+    run('capacity_rejection_is_atomic_not_partial', {'E': 10, 'bound': 10}, [payment(10), revalue(0), refund(10), revalue(10), payment(10, expected='rejected', code='capacity')], {'O': 10, 'I': 10, 'P': 10, 'R': 0})
+    run('large_exact_integer_no_int32_wrap', {'E': 3100000000}, [payment(3000000000), revalue(2900000000), refund(100000000)], {'T': 2900000000, 'N': 2900000000, 'P': 0, 'R': 0})
+    run('bank_excess_and_double_settlement_zero_extra_cash', {'E': 3}, [reserve(4, expected='rejected', code='overreservation'), reserve(3, key='b'), reference('bank_settle', 'b'), reference('bank_settle', 'b', expected='rejected', code='reservation_not_active')], {'O': 3, 'P': 0, 'B': 0})
+    run('rejected_request_has_no_success_receipt_and_can_retry_identical_after_release', {'E': 10}, [reserve(10, key='b'), payment(1, key='rejected', expected='rejected', code='overpayment'), reference('bank_release', 'b'), payment(1, key='rejected', expectedVersion=2, expected='rejected', code='stale_version')], {'O': 0, 'P': 10, 'B': 0})
+    # Successful old envelopes remain exact even after opposite cash changes.
+    run('refund_unknown_replay_after_revaluation_preserves_original_result', {'E': 10, 'paid': 10}, [revalue(5), refund(3, key='unknown-refund'), revalue(10), refund(3, key='unknown-refund', expectedVersion=2, expected='replay')], {'O': 10, 'I': 3, 'P': 3, 'R': 0})
+    return records
+
+
+def main():
+    script_before = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    start = time.perf_counter()
+    outputs = [HERE / 'obligation-oracle-vectors.ndjson', HERE / 'obligation-oracle-directed.json', HERE / 'obligation-oracle-result.json']
+    if any(p.exists() for p in outputs):
+        raise RuntimeError('Refusing to replace an execution. Move to a separately named run directory for a changed script.')
+    cases = directed()
+    outputs[1].write_text(json.dumps({'scope': 'Independent arithmetic model, not product/DB/legal tests.', 'cases': cases}, indent=2) + '\n', encoding='utf-8')
+    exhaustive_result = exhaustive(outputs[0])
+    script_after = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    assert script_before == script_after
+    result = {
+        'passed': True,
+        'scope': 'Independent Python mathematical oracle only. No application imports, DB, HTTP, permissions, actual banking or legal eligibility verified. Not product tests.',
+        'model': 'Single original-payroll lineage; fixed A; T=E-A=N+P-R; P/R normalized; positive cash event amounts; transactional refusal and exact successful receipt replay.',
+        'directedScenarios': len(cases), 'directedCommands': sum(len(c['steps']) for c in cases),
+        'exhaustive': exhaustive_result,
+        'scriptSha256': script_before, 'scriptUnchangedDuringRun': True,
+        'python': sys.version, 'elapsedSeconds': round(time.perf_counter() - start, 6),
+        'outputs': [{'path': p.name, 'bytes': p.stat().st_size, 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in outputs[:2]],
+    }
+    outputs[2].write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(result, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,163 @@
+package com.workpasshub.android.ui.payroll
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.workpasshub.android.data.payroll.*
+import com.workpasshub.android.ui.*
+
+@Composable internal fun AdjustmentScreen(s: AdjustmentState, c: AdjustmentController, exit: () -> Unit) {
+    var confirm by remember(s.identity, s.caseId) { mutableStateOf(false) }
+    BackHandler { if (s.view == AdjustmentView.LIST) exit() else c.back() }
+    if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text(pt("Confirm read", "确认已阅")) },
+        text = { Text(pt("This records that you read this exact published adjustment. It does not confirm payment or consent to repayment or deductions.", "仅记录您已阅读这个工资更正发布版本，不代表收到付款、同意退款或工资抵扣。")) },
+        confirmButton = { TextButton(onClick = { confirm = false; c.acknowledge() }, enabled = !s.loading, modifier = Modifier.testTag("adjustment-ack-confirm")) { Text(pt("Confirm read", "确认已阅")) } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text(pt("Cancel", "取消")) } })
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            TextButton(onClick = { if (s.view == AdjustmentView.LIST) exit() else c.back() }, enabled = !s.loading, modifier = Modifier.testTag("adjustment-back")) { Text(if(s.view == AdjustmentView.LIST) pt("Back to payroll", "返回工资") else pt("Back", "返回")) }
+            TextButton(onClick = { c.refresh() }, enabled = !s.loading, modifier = Modifier.testTag("adjustment-refresh")) { Text(pt("Refresh", "刷新")) }
+        }
+        if(s.loading) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("adjustment-loading"))
+        s.error?.let { Notice(payLabel(it)) }; s.message?.let { Notice(payLabel(it)) }
+        s.pending?.let { Column(Modifier.padding(horizontal = 20.dp)) {
+            Notice(pt("A previous adjustment read acknowledgement is still awaiting confirmation. Its original request is retained.", "上次工资更正已阅操作仍待确认，原请求已保留。"))
+            TextButton(onClick = { c.recover() }, enabled = !s.loading, modifier = Modifier.testTag("adjustment-recover")) { Text(pt("Check original receipt", "核对原回执")) }
+            if (s.receiptMissing) TextButton(onClick = { c.retryOriginal() }, enabled = !s.loading, modifier = Modifier.testTag("adjustment-retry-original")) { Text(pt("Retry the unchanged request", "重试不变的原请求")) }
+        } }
+        if (s.view == AdjustmentView.LIST) AdjustmentList(s, c) else AdjustmentDetails(s, c) { confirm = true }
+    }
+}
+@Composable private fun AdjustmentList(s: AdjustmentState, c: AdjustmentController) {
+    LazyColumn(Modifier.testTag("adjustment-list"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Text(pt("Payroll adjustments", "工资更正"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold); Text(pt("Posting month filter", "按入账月筛选")); MonthSelector(s.month, { c.changeMonth(it) }, !s.loading) }
+        s.configuration?.let { config -> item { Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (config.canReadMine) FilterChip(selected = s.scope == "mine", onClick = { c.list(scope = "mine") }, enabled = !s.loading, label = { Text(payLabel("mine")) }, modifier = Modifier.testTag("adjustment-scope-mine"))
+            if (config.canReadManagement) FilterChip(selected = s.scope == "management", onClick = { c.list(scope = "management") }, enabled = !s.loading, label = { Text(payLabel("management")) }, modifier = Modifier.testTag("adjustment-scope-management"))
+        } } }
+        item { Notice(pt("Each adjustment keeps its own approval, publication and read acknowledgement. Original payroll and cash history are preserved.", "每笔工资更正独立批准、发布和确认已阅，原工资单和真实资金记录保留。")) }
+        if (s.scope == "management") item { Notice(pt("This mobile view is read only. Finance manages revaluation and cash returns in the desktop workspace.", "手机财务范围为只读，请在桌面工作台办理重估和实际退款。")); Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf("", "draft", "approved", "cancelled").forEach { status -> FilterChip(selected = s.status == status, onClick = { c.list(status = status) }, enabled = !s.loading, label = { Text(if(status.isEmpty()) pt("All readable statuses", "全部可读状态") else adjustmentStatus(status)) }, modifier = Modifier.testTag("adjustment-status-${status.ifEmpty { "all" }}")) }
+        } }
+        if (s.records?.items?.isEmpty() == true && !s.loading && s.error == null) item { Notice(pt("No readable adjustments for this posting month. No amount is assumed.", "此入账月暂无可读工资更正，不推定任何金额。")) }
+        items(s.records?.items.orEmpty(), key = { it.id }) { row -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(row.person.name, style = MaterialTheme.typography.titleMedium); Text("${row.startOn} → ${row.endOn}"); Text(adjustmentStatus(row.status)); Text(if(row.publication == null) payLabel("unpublished") else payLabel(row.publication.status)); AdjustmentEffectCard(row.effect)
+            KeyValue(pt("Posting month", "入账月"), row.postingMonth); KeyValue(pt("Scheduled payment date", "计划付款日"), row.scheduledPayOn)
+            TextButton(onClick = { c.openSummary(row) }, enabled = !s.loading, modifier = Modifier.testTag("adjustment-open-${row.id}")) { Text(pt("Read adjustment", "查看工资更正")) }
+        } } }
+        item { PayrollPager(s.records, s.loading, "adjustment-list") { c.list(it) } }
+    }
+}
+@Composable private fun AdjustmentDetails(s: AdjustmentState, c: AdjustmentController, acknowledge: () -> Unit) {
+    val d = s.detail ?: return
+    Column {
+        Column(Modifier.padding(horizontal = 20.dp)) { Text(d.person.name, style = MaterialTheme.typography.titleMedium); Text("${d.startOn} → ${d.endOn}") }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            AdjustmentTab.entries.filter { it != AdjustmentTab.CASH_RETURNS || s.scope == "management" }.forEach { tab -> FilterChip(selected = s.tab == tab, onClick = { c.tab(tab) }, enabled = !s.loading, label = { Text(adjustmentTab(tab)) }, modifier = Modifier.testTag("adjustment-tab-${tab.name.lowercase()}")) }
+        }
+        LazyColumn(Modifier.testTag("adjustment-detail"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            when(s.tab) {
+                AdjustmentTab.SUMMARY -> {
+                    item { Text(adjustmentStatus(d.status)); AdjustmentEffectCard(d.effect); Notice(pt("This is the saved effect of this adjustment. It is not an instruction to pay or repay the same amount again.", "此处是这笔更正保存的差额，不是要求再次支付或退回同额款项。")); KeyValue(pt("Posting month", "入账月"), d.postingMonth); KeyValue(pt("Scheduled payment date", "计划付款日"), d.scheduledPayOn) }
+                    item { AdjustmentSettlementCard(d.currentSettlement) }
+                    if (d.employeeNote.isNotBlank()) item { Text(d.employeeNote) }
+                    if (s.scope == "management" && !d.managementReason.isNullOrBlank()) item { Text(d.managementReason) }
+                    d.originalPayroll?.takeIf { it.canOpenRecord }?.let { item { TextButton(onClick = { c.openOriginal() }, enabled = !s.loading, modifier = Modifier.testTag("adjustment-original")) { Text(pt("Read original payroll", "查看原工资单")) } } }
+                    d.publication?.let { pub -> item {
+                        AdjustmentPublicationCard(pub)
+                        Notice(pt("Read acknowledgement does not confirm receipt of payment or consent to repayment or deductions.", "确认已阅不代表收到付款、同意退款或工资抵扣。"))
+                        if (s.scope == "mine" && pub.canAcknowledge && d.status == "approved") Button(onClick = acknowledge, enabled = !s.loading && s.pending == null, modifier = Modifier.testTag("adjustment-ack")) { Text(pt("Confirm read", "确认已阅")) }
+                    } }
+                }
+                AdjustmentTab.LINES -> {
+                    items(s.lines?.items.orEmpty(), key = { it.id }) { row -> AdjustmentLineCard(row, s) }
+                    item { AdjustmentEmpty(s.lines?.total); PayrollPager(s.lines, s.loading, "adjustment-lines") { c.sectionPage(it) } }
+                }
+                AdjustmentTab.SOURCES -> {
+                    item { Notice(pt("These are the original frozen source quantities. A new rate does not change the recorded attendance or leave.", "这里是原单冻结采用的来源数量。费率更正不会改写原考勤或请假事实。")) }
+                    items(s.sources?.items.orEmpty(), key = { it.reference.key }) { row -> Card { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(systemPayrollSourceKey(row.reference)?.let { payLabel(it) } ?: row.reference.label, style = MaterialTheme.typography.titleMedium)
+                        Text(payLabel(row.reference.kind)); row.reference.businessDate?.let { Text(it) }
+                        row.quantity?.let { KeyValue(pt("Frozen quantity", "冻结数量"), it.exact()) }
+                        row.canonicalMinutes?.let { KeyValue(pt("Normal minutes", "正常分钟"), it.normal.toString()); KeyValue(pt("Overtime minutes", "加班分钟"), it.overtime.toString()) }
+                    } } }
+                    item { AdjustmentEmpty(s.sources?.total); PayrollPager(s.sources, s.loading, "adjustment-sources") { c.sectionPage(it) } }
+                }
+                AdjustmentTab.PUBLICATIONS -> {
+                    items(s.publications?.items.orEmpty(), key = { it.id }) { AdjustmentPublicationCard(it) }
+                    item { AdjustmentEmpty(s.publications?.total); PayrollPager(s.publications, s.loading, "adjustment-publications") { c.sectionPage(it) } }
+                }
+                AdjustmentTab.CASH_RETURNS -> {
+                    item { Notice(pt("Recorded cash returns are separate from payment reversals. This mobile view cannot create or reverse them.", "实际退款与工资付款冲回分别记录。手机只读，不办理退款入账或冲回。")) }
+                    items(s.cashReturns?.items.orEmpty(), key = { it.id }) { row -> Card { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(if(row.kind == "cash_return") pt("Actual cash return", "实际退款") else pt("Cash return reversal", "退款冲回")); Text(payrollMoney(row.amountCents)); Text(row.occurredOn); Text(payLabel(row.status)); Text(row.reference); Text(row.reason)
+                    } } }
+                    item { AdjustmentEmpty(s.cashReturns?.total); PayrollPager(s.cashReturns, s.loading, "adjustment-cash-returns") { c.sectionPage(it) } }
+                }
+            }
+        }
+    }
+}
+@Composable private fun AdjustmentEmpty(total: Int?) { if (total == 0) Notice(pt("No readable records in this section.", "此部分暂无可读记录。")) }
+@Composable internal fun AdjustmentEffectCard(effect: AdjustmentEffect) {
+    val title = when(effect.direction) { "payable" -> pt("Increase in entitlement", "核定权益增加"); "recoverable" -> pt("Decrease in entitlement", "核定权益减少"); else -> pt("No change in entitlement", "核定权益无差额") }
+    Column { Text(title, style = MaterialTheme.typography.titleSmall); Text(payrollMoney(effect.amountCents), style = MaterialTheme.typography.titleLarge, modifier = Modifier.testTag("adjustment-frozen-effect")) }
+}
+@Composable internal fun AdjustmentSettlementCard(value: AdjustmentSettlement) {
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(pt("Current settlement for the original payroll and adjustments", "原工资及更正的当前结算"), style = MaterialTheme.typography.titleMedium)
+        KeyValue(pt("Observed at", "读取时点"), payrollTime(value.observedAt, "Asia/Singapore"))
+        if (value.availability == "unavailable") Text(pt("Settlement information is unavailable.", "当前结算信息不可用。"), modifier = Modifier.testTag("adjustment-settlement-unavailable"))
+        else {
+            KeyValue(pt("Payable", "当前待付"), payrollMoney(value.payableCents!!)); KeyValue(pt("Bank reserved", "银行占用"), payrollMoney(value.bankReservedCents!!)); KeyValue(pt("Available to pay", "当前可付"), payrollMoney(value.availableToPayCents!!)); KeyValue(pt("Recoverable", "当前待回收"), payrollMoney(value.recoverableCents!!))
+            KeyValue(pt("Actual payments", "实际已付"), payrollMoney(value.paidCents!!)); KeyValue(pt("Actual returns", "实际已退回"), payrollMoney(value.returnedCents!!))
+            Notice(pt("Balances belong to this original payroll and its adjustments. They are not added again for each case.", "以上余额属于此原工资单及其更正记录，不应按每笔更正重复相加。"))
+        }
+    } }
+}
+@Composable private fun AdjustmentLineCard(row: AdjustmentLine, s: AdjustmentState) {
+    var expanded by remember(s.identity, s.caseId, s.detail?.calculationId, row.id) { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(row.label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("adjustment-line-label-${row.id}")); AdjustmentEffectCard(row.effect)
+        KeyValue(pt("Frozen quantity", "冻结数量"), row.quantity.exact() + " " + payLabel(row.unit))
+        row.rate?.let { KeyValue(pt("Applied rate", "采用费率"), adjustmentRateText(it, row.unit)) }
+            ?: Text(pt("Rates vary by effective date. Expand the calculation evidence to see every segment.", "不同生效日期采用不同费率，展开计算依据可查看全部分段。"))
+        Text(row.employeeExplanation)
+        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.testTag("adjustment-line-evidence-${row.id}")) { Text(if(expanded) pt("Hide calculation evidence", "收起计算依据") else pt("Show calculation evidence", "展开计算依据")) }
+        if(expanded) {
+            Text(payLabel(row.type)); KeyValue(pt("Source count", "来源数量"), row.sourceCount.toString())
+            row.rateSegments.forEach { segment ->
+                Text(segment.actualDates.joinToString(", ")); KeyValue(pt("Frozen segment quantity", "分段冻结数量"), segment.quantity.exact() + " " + payLabel(row.unit)); KeyValue(pt("Applied rate", "采用费率"), adjustmentRateText(segment.rate, row.unit)); Text(payLabel(segment.rate.rounding))
+            }
+            if(s.scope == "management") { row.beforeCents?.let { KeyValue(pt("Previous valuation", "前次估值"), payrollMoney(it)) }; row.targetCents?.let { KeyValue(pt("Target valuation", "目标估值"), payrollMoney(it)) } }
+        }
+    } }
+}
+@Composable private fun adjustmentRateText(rate: AdjustmentRate, unit: String): String {
+    val per = PayrollExactFraction(rate.per.numerator.toString(), rate.per.denominator.toString()).exact()
+    return payrollMoney(rate.minorUnits) + " / $per " + payLabel(unit)
+}
+@Composable private fun AdjustmentPublicationCard(pub: AdjustmentPublication) {
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(payLabel(pub.status)); KeyValue(pt("Published at", "发布时间"), payrollTime(pub.publishedAt, "Asia/Singapore")); Text(pt("Published revision: ", "发布修订：") + pub.revision)
+        pub.acknowledgement?.let { KeyValue(pt("Read at", "已阅时间"), payrollTime(it.acknowledgedAt, "Asia/Singapore")) }
+        pub.withdrawnAt?.let { KeyValue(pt("Withdrawn at", "撤回时间"), payrollTime(it, "Asia/Singapore")) }
+    } }
+}
+@Composable private fun adjustmentStatus(status: String) = if(status == "cancelled") pt("Cancelled draft", "已取消草稿") else payLabel(status)
+@Composable private fun adjustmentTab(tab: AdjustmentTab) = when(tab) {
+    AdjustmentTab.SUMMARY -> pt("Summary", "总览")
+    AdjustmentTab.LINES -> pt("Adjusted lines", "更正明细")
+    AdjustmentTab.SOURCES -> pt("Frozen sources", "冻结来源")
+    AdjustmentTab.PUBLICATIONS -> pt("Publications", "发布记录")
+    AdjustmentTab.CASH_RETURNS -> pt("Cash returns", "实际退款")
+}

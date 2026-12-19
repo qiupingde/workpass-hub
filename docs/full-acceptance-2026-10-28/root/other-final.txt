@@ -1,0 +1,115 @@
+✔ all registered operations have matching handlers, unique method/path and JSON schemas (547.2789ms)
+✔ agent permissions are exactly its RBAC roles, and roles can never exceed the operator (704.3965ms)
+✔ RBAC writes cannot exceed the caller: no self-escalation to super_admin (1289.5314ms)
+✔ admin keys are hash-only, expire, revoke immediately, and never cross with product keys (717.8544ms)
+✔ analytics_report computes period metrics and the previous-period comparison (533.6141ms)
+✔ machine writes require idempotency, replay once, reject changed input, and survive concurrent retries (429.992ms)
+✔ input failures do not mutate data; dispatcher cannot bypass scopes (127.1236ms)
+✔ post create/read/update/delete works through the common REST boundary (509.8582ms)
+✔ configuration secrets are masked and audit never exposes payloads or raw credentials (281.3358ms)
+✔ remote MCP lists scoped tools, executes a tool, and rejects missing token / foreign origin (449.6089ms)
+✔ stdio MCP and standalone skill client use the published API contract (3719.0816ms)
+▶ skill client manages several projects in a private store and never prints keys
+  ﹣ credential file has POSIX owner-only permissions (0.2747ms) # POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test
+✔ skill client manages several projects in a private store and never prints keys (2629.4489ms)
+▶ credential CLI creates agents, writes a private key file and never prints the key
+  ﹣ credential file has POSIX owner-only permissions (0.2441ms) # POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test
+✔ credential CLI creates agents, writes a private key file and never prints the key (32452.5139ms)
+✔ browser sessions still read and write, while foreign origins and bad bearer headers are rejected (2064.7151ms)
+✔ legacy MCP clients can initialize and list tools on the stateless HTTP endpoint (108.2841ms)
+✔ setting a password replaces the hash and signs the user out (358.2069ms)
+✔ an OAuth-only user gets an email/password login (525.9753ms)
+✔ a user whose roles exceed the caller's permissions is refused (8.0586ms)
+✔ agent API keys and short passwords are refused (1.8893ms)
+✔ [batch] a failing statement rolls back every earlier one (1471.4729ms)
+✔ [batch] a failing guard aborts with AtomicGuardError and writes nothing (43.5861ms)
+✔ [batch] concurrent settlements of one order grant exactly once (86.5054ms)
+✔ [batch] an order marked paid by other means is not granted again (65.0093ms)
+✔ [batch] a paid order moved back to pending is never granted again (216.1615ms)
+✔ [batch] concurrent consumes never overdraw and never half-charge (275.6756ms)
+✔ [batch] one charge can span more grants than D1's 100-parameter limit (5430.7007ms)
+✔ [batch] revoking twice restores once (115.9386ms)
+✔ [batch] an AI task without enough credits leaves no task behind (84.7831ms)
+✔ [batch] concurrent renewals of one period create one order (97.4151ms)
+✔ [batch] an invite code can't be redeemed past maxUses (141.5886ms)
+✔ consuming more than the balance changes nothing (78.7805ms)
+✔ a consume spanning several grants deducts exactly once (42.802ms)
+✔ revoking the same consumption twice restores it once (36.8046ms)
+✔ consume rejects non-positive or fractional amounts (2.2516ms)
+initial role "super_admin" carries admin permissions; not assigned
+initial role "editor" carries admin permissions; not assigned
+✔ an admin role set as the signup default is never granted (79.6128ms)
+✔ a non-admin signup role is still granted (66.7193ms)
+✔ a CNY notification whose amount differs from the order is refused and grants nothing (60.6241ms)
+✔ a matching CNY notification settles the order (107.5453ms)
+✔ re-pointing an endpoint requires re-entering its saved secret (1.2695ms)
+✔ rate limiting ignores cookies and keys authenticated callers by user (7.9275ms)
+✔ the admin order edit can only close unpaid orders (191.8705ms)
+✔ the Plausible script must come from plausible.io or a deployment-listed host (5.5721ms)
+✔ webhook and callback racing on one order grant credits and create the subscription once (125.2815ms)
+✔ a late failure event from a stale read never downgrades a paid order (6.9122ms)
+✔ duplicate renewal deliveries for one period create one renewal order and one grant (177.4541ms)
+✔ refund deducts the order grant first, marks the order refunded and cannot run twice (178.9616ms)
+✔ partly spent credits: deducts from other grants, never below zero (179.3505ms)
+✔ deductCredits override, including 0 (135.969ms)
+✔ paid order on an unconfigured provider is rejected without changing state (40.9825ms)
+✔ an in-flight refund blocks a second one (72.8431ms)
+[events] unregistered kind: made_up
+[events] failed to record paywall_hit: DrizzleQueryError: Failed query: insert into "user_event" ("id", "user_id", "kind", "detail", "source", "created_at") values (?, ?, ?, ?, ?, ?)
+params: 5fa69f43-366e-4172-9cc9-3d0aadd64335,missing-user,paywall_hit,,server,1793176183512
+    at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+    at async LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:10)
+    at async recordEvent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\events\service.ts:69:5)
+    at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\user-events.test.ts:94:5)
+    at async Test.run (node:internal/test_runner/test:1113:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+  query: 'insert into "user_event" ("id", "user_id", "kind", "detail", "source", "created_at") values (?, ?, ?, ?, ?, ?)',
+  params: [
+    '5fa69f43-366e-4172-9cc9-3d0aadd64335',
+    'missing-user',
+    'paywall_hit',
+    null,
+    'server',
+    1793176183512
+  ],
+  cause: LibsqlError: SQLITE_CONSTRAINT_FOREIGNKEY: FOREIGN KEY constraint failed
+      at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+      at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+      at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+      ... 5 lines matching cause stack trace ...
+      at QueryPromise.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+    code: 'SQLITE_CONSTRAINT_FOREIGNKEY',
+    rawCode: 787,
+    [cause]: SqliteError: FOREIGN KEY constraint failed
+        at convertError (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\libsql@0.4.7\node_modules\libsql\index.js:51:12)
+        at Statement.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\libsql@0.4.7\node_modules\libsql\index.js:301:13)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:270:34)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:199:57)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:21)
+        at QueryPromise.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\insert.ts:398:26)
+        at QueryPromise.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\insert.ts:414:53)
+        at QueryPromise.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_CONSTRAINT_FOREIGNKEY',
+      rawCode: 787
+    }
+  }
+}
+✔ detail must be flat, small and well-keyed (4.2116ms)
+✔ the browser may only report kinds registered with client: true (0.7128ms)
+✔ recordEvent writes registered kinds and refuses others without throwing (61.8349ms)
+✔ POST /api/events refuses cross-origin and signed-out callers (470.0204ms)
+✔ the timeline shows product events and custom sources (51.5427ms)
+✔ a payment never shows before its order was created (31.0006ms)
+✔ events from every source merge newest first (16.6086ms)
+✔ paging (desc) returns every event exactly once (90.5507ms)
+✔ paging (asc) returns every event exactly once (133.0334ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 102226.8884

@@ -1,0 +1,69 @@
+{
+  "candidate": "main09-test13",
+  "versionName": "0.10.0",
+  "versionCode": 11,
+  "liveC3DVerified": true,
+  "jvm": {
+    "Debug": {
+      "tests": 237,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "Release": {
+      "tests": 237,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "lint": {
+    "Debug": {
+      "errors": 0,
+      "warnings": 29,
+      "added": [],
+      "removed": []
+    },
+    "Release": {
+      "errors": 0,
+      "warnings": 29,
+      "added": [],
+      "removed": []
+    }
+  },
+  "apk": {
+    "debug": {
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "3e8b28bfff1a0584ce8a2f853b4e6780393fd59e8b2632f4c448e6cdd29a2e24"
+    },
+    "releaseUnsigned": {
+      "path": "mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "sha256": "1c19d22f6a2b7b43ed5c162e2337163768ce23b3ba8bba99ada756a454920d96"
+    },
+    "test": {
+      "path": "mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "sha256": "a67ff96a057311516633e721b494877ea4414b7e3a1e0b1916089cc2df09ce27"
+    }
+  },
+  "buildLog": "build-validation-09.txt",
+  "instrumentBuildLog": "build-validation-10.txt",
+  "keystoreLog": "keystore-04.txt",
+  "keystoreDistinctTests": 4,
+  "frozenInputs": {
+    "compiled-inputs-candidate10": {
+      "count": 93,
+      "manifestSha256": "2d3d8cdcbe11df8113705bd9d934b75633eff4ae1f1411c90b108ae1f45a0892"
+    },
+    "instrumentation-inputs-candidate10": {
+      "count": 28,
+      "manifestSha256": "cb621212349d6825a917cb5e4f30e373c894912dc3459b80911748cc6e35f4c2"
+    },
+    "jvm-inputs-candidate10": {
+      "count": 16,
+      "manifestSha256": "35c38a9167fdd85f9282ee95dc53765d52b14e3a59008f0c41fa01c5b166095e"
+    }
+  },
+  "verificationBuildLog": "build-validation-10.txt",
+  "testSourceSnapshot": "instrumentation-inputs.json",
+  "source": "Build09 full tests, build10 runtime UP-TO-DATE verification; test13 adds revoked-receipt persistence verification; main runtime unchanged"
+}

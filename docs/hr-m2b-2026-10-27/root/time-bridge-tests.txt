@@ -1,0 +1,25 @@
+✔ UTC duration remains distinct from local schedule minutes and excludes actual breaks once (44.4093ms)
+✔ cross-midnight intervals split exact UTC and local day boundaries, without inventing gaps (25.3024ms)
+✔ overlapping and adjacent work is unioned before quantization with source IDs preserved (23.2706ms)
+✔ a twenty-second actual break never disappears into zero and falsely credits a full work minute (22.201ms)
+✔ break portions outside observed work are ignored with a warning and never become negative time (23.5684ms)
+✔ sub-minute work is held rather than reported as a useful zero-hour day (0.3835ms)
+✔ no closed work produces an explicit blocker, not an absence decision (0.2016ms)
+✔ spring skip preserves UTC elapsed and refuses ambiguous civil buckets (8.0826ms)
+✔ fall repeat preserves UTC elapsed and refuses ambiguous civil buckets (7.9561ms)
+✔ wholly inside repeated hour preserves UTC elapsed and refuses ambiguous civil buckets (7.8833ms)
+✔ half-hour DST transition preserves UTC elapsed and refuses ambiguous civil buckets (4.3099ms)
+✔ ordinary date in a DST timezone remains usable (25.2173ms)
+✔ quarter-hour UTC offsets map without assuming whole-hour timezones (23.6796ms)
+✔ business window admits an exact second midnight end but refuses earlier or third-day evidence (23.3187ms)
+✔ invalid dates, zones, event IDs and times are rejected without a guessed timezone (0.7351ms)
+✔ inputs remain immutable and ordered input cannot affect the result (44.2834ms)
+✔ independent sampled-minute oracle agrees on 80 deterministic fragmented streams (1801.8462ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2361.9996

@@ -1,0 +1,35 @@
+from pathlib import Path
+import json,sqlite3,hashlib,sys,datetime
+root=Path.cwd(); here=root/'work/m3b1/web-recovery'; database=root/'work/m3b1/database-candidate1.db'
+company='a8dbbe6b-52bf-465b-8b8f-aa41eea60b69'; payroll='65062f65-01cd-45cb-8241-56984028cc26'; mode=sys.argv[1]
+assert mode in ['before','after']; assert database.is_file()
+sha=lambda b:hashlib.sha256(b if isinstance(b,bytes) else b.encode()).hexdigest()
+con=sqlite3.connect(database.resolve().as_uri()+'?mode=ro',uri=True);con.row_factory=sqlite3.Row
+rows=lambda q,p=():[dict(r) for r in con.execute(q,p)]
+encoded=lambda v:json.dumps(v,ensure_ascii=False,sort_keys=True,separators=(',',':'))
+base=rows('select * from hr_payroll where company_id=? and id=?',(company,payroll));assert len(base)==1 and base[0]['mode']=='source' and base[0]['status']=='approved'
+collections={t:rows('select * from '+t+' where company_id=? and payroll_id=? order by id',(company,payroll)) for t in ['hr_payroll_calculation','hr_payroll_source_claim']}
+pubs=rows('select * from hr_payroll_publication where company_id=? and payroll_id=?',(company,payroll))
+receipts=rows("select * from hr_operation_receipt where company_id=? and action='payroll-settlement.publication.publish' and json_extract(result_json,'$.payrollId')=?",(company,payroll))
+audits=rows("select * from hr_audit_log where company_id=? and entity_id=? and action='payroll-settlement.publication.publish'",(company,payroll))
+result={'candidate':'M3B1 candidate1','scope':'read-only exact synthetic Web company/payroll; no credentials or raw payroll/source rows exported','companyHash':sha(company),'payrollHash':sha(payroll),'payrollStatus':base[0]['status'],'payrollFrozenRowHash':sha(encoded(base)), 'collections':{t:{'count':len(v),'sha256':sha(encoded(v))} for t,v in collections.items()},'publicationCount':len(pubs),'publicationReceiptCount':len(receipts),'publicationAuditCount':len(audits),'observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scriptSha256':sha(Path(__file__).read_bytes())}
+if mode=='before':
+ assert len(pubs)==len(receipts)==len(audits)==0
+else:
+ previous=json.loads((here/'before.json').read_text(encoding='utf-8'))
+ assert result['payrollFrozenRowHash']==previous['payrollFrozenRowHash'];assert result['collections']==previous['collections']
+ assert len(pubs)==len(receipts)==len(audits)==1
+ log=[json.loads(x) for x in (here/'proxy.ndjson').read_text(encoding='utf-8').splitlines()]
+ first=[x for x in log if x['event']=='response_truncated_after_upstream_commit'];replays=[x for x in log if x['event']=='matching_response_forwarded_after_drop'];assert len(first)==len(replays)==1
+ assert all(replays[0][k] for k in ['sameRequestKey','sameBody','sameResult'])
+ assert sha(receipts[0]['request_key'])==first[0]['requestKeyHash']
+ receipt=json.loads(receipts[0]['result_json']);assert receipt['id']==pubs[0]['id'] and receipt['payrollId']==payroll
+ assert sha(json.dumps(receipt,ensure_ascii=False,separators=(',',':')))==first[0]['resultHash']
+ assert json.loads(audits[0]['after_json'])['id']==pubs[0]['id']
+ assert len([x for x in log if x['event']=='receipt_body_truncated_once'])==1
+ assert any(x['event']=='receipt_response_forwarded' and x['upstreamStatus']==403 for x in log)
+ membership=[json.loads(x) for x in (here/'membership.ndjson').read_text(encoding='utf-8').splitlines()]
+ assert any(x['event']=='membership_change_verified' and x['kind']=='pause' and not x['active'] for x in membership)
+ assert any(x['event']=='membership_session_complete' and x['active'] and x['personBindingPreserved'] for x in membership)
+ result.update({'matchingPostCount':2,'sameRequestKey':True,'sameBody':True,'sameResult':True,'requestKeyHash':first[0]['requestKeyHash'],'forwardedBodyHash':first[0]['forwardedBodyHash'],'resultHash':first[0]['resultHash'],'publishedAt':pubs[0]['published_at'],'publicationIdHash':sha(pubs[0]['id']),'realReceipt403Observed':True,'financeRestored':True,'unchangedPayrollAndClaims':True})
+con.close();(here/(mode+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result))

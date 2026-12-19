@@ -1,0 +1,87 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const base = 'http://127.0.0.1:3228';
+const reportFile = 'work/full-acceptance-2026-10-28/face/http-chain.json';
+const fixture = JSON.parse(readFileSync('work/m3b2/web-fixture/private.json', 'utf8'));
+const old = { accounts: fixture.accounts, companyId: fixture.companies.web.companyId };
+const admin = old.accounts.admin.cookie, employee = old.accounts.employee.cookie;
+const image = readFileSync('work/face-verifier/samples/image_T1.jpg');
+const attack = readFileSync('work/face-verifier/samples/image_F1.jpg');
+const report = {
+  startedAt: new Date().toISOString(), transport: 'Immutable C3 Node 127.0.0.1:3228 -> real Python localhost:8092 HTTP',
+  newIsolatedCompany: true, authentication: 'Existing C3 synthetic Web fixture cookies; new independent company; no login requests',
+  sampleSource: 'Previously authorized fixed upstream MiniVision public image_T1.jpg / image_F1.jpg fixtures',
+  sampleSha256: { T1: createHash('sha256').update(image).digest('hex'), F1: createHash('sha256').update(attack).digest('hex') },
+  limitations: ['Static public fixtures, not a live person or a measured attack dataset.', 'Same-sample matching and one rejected F1 fixture do not measure accuracy, PAD resistance, APCER/BPCER, freshness or trusted camera capture.', 'No Android camera path, GPS, device integrity or screen/print/video attacks are certified by this run.'],
+  steps: [],
+};
+const save = () => writeFileSync(reportFile, JSON.stringify(report, null, 2) + '\n');
+function record(name, evidence) { report.steps.push({ name, at: new Date().toISOString(), status: 'passed', ...evidence }); save(); console.log(JSON.stringify({ stage: name, ...evidence })); }
+async function request(path, body, cookie = employee) {
+  const response = await fetch(base + path, { method: body ? 'POST' : 'GET',
+    headers: { 'Content-Type': 'application/json', Origin: base, Cookie: cookie },
+    body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });
+  const json = await response.json();
+  if (!response.ok || json.code !== 0) throw new Error(`${path.split('?')[0]} HTTP ${response.status}: ${json.message}`);
+  return json.data;
+}
+try {
+  const health = await (await fetch('http://127.0.0.1:8092/health', { signal: AbortSignal.timeout(5000) })).json();
+  assert.equal(health.ready, true); assert.equal(health.livenessAvailable, true);
+  record('real-python-health', { recognitionReady: health.ready, livenessAvailable: health.livenessAvailable, modelVersion: health.modelVersion });
+  const company = await request('/api/hr/command', { companyId: old.companyId, action: 'company.create', data: { name: `QA Face HTTP ${new Date().toISOString()}` } }, admin);
+  report.companyId = company.id; save();
+  const command = (action, data) => request('/api/hr/command', { companyId: company.id, action, data }, admin);
+  const face = (action, data, cookie = employee) => request('/api/hr/face', { companyId: company.id, action, ...data }, cookie);
+  const workspace = (manager = false) => request(`/api/hr/face?companyId=${company.id}${manager ? '&view=admin' : ''}`, undefined, manager ? admin : employee);
+  const person = await command('person.save', { fullName: 'QA public model fixture (not a real employee)', personnelCode: 'QA-FACE-HTTP' });
+  await command('member.save', { email: old.accounts.employee.email, role: 'employee', personId: person.id });
+  const site = await command('site.save', { name: 'QA isolated face site' });
+  await command('assignment.save', { personId: person.id, siteId: site.id, startOn: '2026-10-01' });
+  report.personId = person.id; report.siteId = site.id;
+  record('new-isolated-fixture', { companyId: company.id, personId: person.id, siteId: site.id, existingTestCompaniesUntouched: true });
+  const before = await workspace();
+  assert.equal(before.capabilities.requireLiveness, true); assert.equal(before.capabilities.recognitionReady, true);
+  const enrollmentSession = await face('session', { purpose: 'enroll' });
+  const enrollment = await face('enroll', { sessionId: enrollmentSession.sessionId, imageBase64: image.toString('base64'), consent: true });
+  assert.equal(enrollment.profile.status, 'pending'); assert.equal(enrollment.liveness.status, 'passed');
+  const pending = (await workspace(true)).profiles.find(p => p.id === enrollment.profile.id);
+  assert.ok(pending.reviewImageBase64); assert.equal('templateCipher' in pending, false);
+  record('enroll-awaits-independent-review', { profileStatus: enrollment.profile.status, liveness: enrollment.liveness, hrThumbnailAvailable: true, encryptedTemplateNotExposed: true });
+  await face('review', { id: enrollment.profile.id, version: enrollment.profile.version, decision: 'approve', reason: 'QA public upstream fixture only; not an employee identity proof.', identityConfirmed: true }, admin);
+  const reviewed = (await workspace(true)).profiles.find(p => p.id === enrollment.profile.id);
+  assert.equal(reviewed.status, 'active'); assert.equal(reviewed.reviewImageBase64, null);
+  record('independent-hr-approval', { profileStatus: reviewed.status, reviewPhotoDeleted: true });
+  const failedSession = await face('session', { purpose: 'clock_in', siteId: site.id });
+  const failed = await face('verify', { sessionId: failedSession.sessionId, imageBase64: attack.toString('base64') });
+  assert.equal(failed.accepted, false); assert.equal(failed.liveness.status, 'failed');
+  const noPunch = await workspace(); assert.equal(noPunch.recentPunches.length, 0); assert.equal(noPunch.clock.openSession, null);
+  record('F1-fixture-rejected', { accepted: failed.accepted, matched: failed.matched, identityScore: failed.score, liveness: failed.liveness, successfulPunchCount: 0 });
+  const inSession = await face('session', { purpose: 'clock_in', siteId: site.id });
+  const clockIn = await face('verify', { sessionId: inSession.sessionId, imageBase64: image.toString('base64') });
+  assert.equal(clockIn.accepted, true); assert.equal(clockIn.liveness.status, 'passed');
+  const inReplay = await face('verify', { sessionId: inSession.sessionId, imageBase64: image.toString('base64') });
+  assert.equal(inReplay.punch.id, clockIn.punch.id);
+  record('clock-in-and-completed-session-retry', { accepted: true, matched: clockIn.matched, identityScore: clockIn.score, liveness: clockIn.liveness, samePunchOnRetry: true, serverOccurredAt: clockIn.punch.occurredAt });
+  // Wait for one full server-time minute; no database/time alteration to fabricate a draft.
+  const waitMs = Math.max(0, Math.ceil(clockIn.punch.occurredAt / 60000) * 60000 + 61000 - Date.now());
+  console.log(JSON.stringify({ stage: 'waiting-for-one-real-full-minute', waitMs }));
+  await new Promise(done => setTimeout(done, waitMs));
+  const outSession = await face('session', { purpose: 'clock_out', siteId: site.id });
+  const clockOut = await face('verify', { sessionId: outSession.sessionId, imageBase64: image.toString('base64') });
+  assert.equal(clockOut.accepted, true); assert.equal(clockOut.clock.openSession, null); assert.equal(clockOut.timesheetDraftIds.length, 1);
+  const outReplay = await face('verify', { sessionId: outSession.sessionId, imageBase64: image.toString('base64') });
+  assert.equal(outReplay.punch.id, clockOut.punch.id); assert.deepEqual(outReplay.timesheetDraftIds, clockOut.timesheetDraftIds);
+  const month = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore', year: 'numeric', month: '2-digit' }).format(new Date());
+  const times = await request(`/api/hr/mobile/timesheets?companyId=${company.id}&month=${month}&pageSize=50`);
+  const draft = times.items.find(row => row.id === clockOut.timesheetDraftIds[0]);
+  assert.ok(draft); assert.equal(draft.status, 'draft'); assert.ok(draft.normalMinutes >= 1);
+  const final = await workspace(); assert.equal(final.recentPunches.length, 2); assert.equal(final.clock.openSession, null);
+  record('clock-out-draft-and-completed-session-retry', { accepted: true, matched: clockOut.matched, identityScore: clockOut.score, liveness: clockOut.liveness, samePunchOnRetry: true, sameDraftOnRetry: true, draftStatus: draft.status, draftNormalMinutes: draft.normalMinutes, totalSuccessfulPunches: final.recentPunches.length });
+  report.finishedAt = new Date().toISOString(); report.status = 'passed'; save();
+  
+} catch (error) {
+  report.finishedAt = new Date().toISOString(); report.status = 'failed'; report.error = String(error.message); save();
+  console.error(JSON.stringify({ status: 'failed', error: report.error })); process.exitCode = 1;
+}

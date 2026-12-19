@@ -1,0 +1,53 @@
+{
+  "from": "candidate3",
+  "to": "candidate4",
+  "fromArtifact": "fcea53206dec06a4fb10a9eea09d8ab742eaddc36aa4ea9a4b827c84b7e6c020",
+  "toArtifact": "c5cf286664144a3343ae149f46a4cc359767e58b8b70cf80e2e77e4ba701b26b",
+  "changedRuntimeSources": [
+    {
+      "path": "messages/en.json",
+      "sha256": "40c0fe459e466dd44e9fe87f2afe1fd3eea15ff935b4eccb31786c478652cfd4"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "955a686db60b3ae74f69f3a7b39246c6e49a738d370db9faf6ed50fffa40f467"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/common.tsx",
+      "sha256": "3c15b5e7be436b9bcac99e3828dfeae0f8fcbbffc6b72b61e036b8ec9f5564a0"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/company.tsx",
+      "sha256": "511835790cac0d8ca84fda821faf7d649f7b32fc45ef9456af4858851b140069"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/grants.tsx",
+      "sha256": "7d1441a13c041494bfa73f8ed479a19426bcb2c3b5ce17fc3d281850270e40b4"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/preview.tsx",
+      "sha256": "375a8af224792dc834417ab1f96935cd0940edbb50a71048119637eac62e3e94"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/validation.ts",
+      "sha256": "49661f439a4869c241a3d3e6c1b729476fe1bd24ec29a6573008b64bfddecbb8"
+    },
+    {
+      "path": "src/config/db/hr-leave-management-schema.ts",
+      "sha256": "392f6044b78e44f5d0b2c484d3e823e0496c51d14950f6f04182892a8fb2ab21"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/leave-projection.ts",
+      "sha256": "bfb15581adcf0a559e8439d68e8e931de69f47bba3a4044f336fba0e3eaae134"
+    },
+    {
+      "path": "src/modules/hr/leave.ts",
+      "sha256": "147ce5e66bd7cc4855366eb0be16de7b6afbfaa511e0641665ae032010d42cf4"
+    }
+  ],
+  "unchangedFundingMutations": true,
+  "addedReadProjection": "canRequestRevocation and minimal currently-authorized revocation link in M1 exact/paged reads",
+  "schemaChange": "Same closure invariant, spelling matches incremental ADD COLUMN CHECK",
+  "dependencyChange": "Only existing drizzle-kit patch hash; no dependency versions upgraded",
+  "limitations": "C3 HTTP writes keep their original candidate attribution. C4 adds independent exact-row HTTP and actual client acceptance; the full HR suite is separately executed against frozen C4 inputs."
+}

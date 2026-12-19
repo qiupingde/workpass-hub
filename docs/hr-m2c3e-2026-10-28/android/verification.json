@@ -1,0 +1,47 @@
+{
+  "jvmDistinct": 260,
+  "priorDistinct": 240,
+  "newDistinct": 20,
+  "jvmExecutions": 520,
+  "jvm": [
+    {
+      "variant": "Debug",
+      "reportFiles": 17,
+      "tests": 260,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "variant": "Release",
+      "reportFiles": 17,
+      "tests": 260,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "lint": {
+    "Error": 0,
+    "Warning": 29,
+    "Fatal": 0
+  },
+  "lintBoundary": "Main04 rerun: 0 errors / 29 existing warnings. The only runtime change since main03 is four Chinese UI labels.",
+  "keystore": {
+    "tests": 4,
+    "status": "passed",
+    "testApkCandidate": "03",
+    "boundary": "Unchanged EntitlementJournalTest, real emulator Keystore; not live HR service UI"
+  },
+  "earlyBuildBoundary": "Early build attempts include Windows Unix socket tempdir, Kotlin scope reference and Compose StateFlow lint errors; retained logs are not counted as passing attempts.",
+  "liveUi": {
+    "methods": 6,
+    "main03Pass": 12,
+    "main04ReadonlyPass": 2,
+    "allAttempts": 15,
+    "passedAttempts": 14,
+    "earlyFailure": "Original fixed-toolbar instrument helper failure retained; only reads repeated on wording-only main04."
+  },
+  "mainCandidate": "04",
+  "jvmBoundary": "260 distinct cases, debug and release 520 executions in this final build; the earlier 520 executions remain separate and do not increase distinct-case count."
+}

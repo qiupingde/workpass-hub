@@ -1,0 +1,27 @@
+✔ acceptance links are reciprocal and department source has its own checkpoint (15.1715ms)
+✔ reads only an authenticated private receipt image and encodes tenant and attachment ids (33.8216ms)
+✔ rejects permission failures, redirects, mismatched content, oversized or empty files (5.2642ms)
+✔ aborting while receiving an image cancels the stream and returns no data (6.5575ms)
+✔ editing multiple manual receipts retains linked file and clears stale duplicate review (26.9883ms)
+✔ editing requires confirmation, positive currency precision, and at most ten receipts (0.8519ms)
+✔ draft editor copy covers eight locales (0.3515ms)
+✔ foreign receipt uses exact minor-unit conversion and requires separately confirmed rate (28.5178ms)
+✔ selecting each OCR candidate requires fresh confirmation before a manual draft can be saved (0.5093ms)
+✔ only active linked PNG and JPEG images offer local reading (23.6521ms)
+✔ all supported locales explain that candidates require checking (0.4719ms)
+✔ receipt images require bounded matching PNG or JPEG headers before decoding (11.4517ms)
+✔ cancelled image decoding releases a late bitmap without starting recognition (4.8151ms)
+✔ only labelled candidates are returned without raw receipt text (3.2824ms)
+✔ ambiguous or invalid dates, amounts and unlabeled numbers are not guessed (0.7705ms)
+✔ clearly formatted totals retain multiple distinct choices without assuming one is correct (0.4214ms)
+✔ only unambiguous numeric dates are normalized (0.4398ms)
+Estimating resolution as 549
+✔ bundled offline Tesseract recognizes one synthetic receipt into unconfirmed candidates (935.5007ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1627.2297

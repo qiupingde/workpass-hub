@@ -1,0 +1,1530 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { and, eq, sql } from 'drizzle-orm';
+
+import type {
+  PayrollSettlementDetail,
+  PayrollSettlementIntent,
+  PayrollSettlementMutationResult,
+  PayrollSettlementPreview,
+} from '../src/config/hr/payroll-settlement';
+import { measureD1 } from './helpers/d1-metrics';
+import { monthlyPayrollPolicy } from './helpers/hr-payroll-policy-fixture';
+import { cleanupHrTest } from './helpers/hr-test-cleanup';
+import {
+  adjustmentDefinition,
+  allowanceDefinition,
+  quantityFixture,
+  richQuantityDay,
+} from './helpers/hr-work-quantities-fixture';
+
+const directory = await mkdtemp(join(tmpdir(), 'workpass-payroll-settlement-'));
+Object.assign(process.env, {
+  DATABASE_PROVIDER: 'sqlite',
+  DATABASE_URL: `file:${directory}/test.db`,
+  NODE_ENV: 'test',
+  AUTH_SECRET: 'synthetic-payroll-settlement-test',
+});
+execFileSync(
+  process.execPath,
+  [
+    'node_modules/drizzle-kit/bin.cjs',
+    'push',
+    '--dialect=sqlite',
+    '--schema=src/config/db/schema.sqlite.ts',
+    `--url=${process.env.DATABASE_URL}`,
+    '--force',
+  ],
+  { stdio: 'pipe', env: process.env }
+);
+const d1 = process.env.HR_PAYROLL_SETTLEMENT_D1 === '1',
+  dispose = d1
+    ? await (
+        await import('./helpers/local-d1')
+      ).useLocalD1(directory, process.env.DATABASE_URL!)
+    : undefined;
+const meter = d1 ? measureD1((globalThis as any).__CF_ENV__.DB) : undefined;
+if (meter) (globalThis as any).__CF_ENV__.DB = meter.binding;
+const { envConfigs } = await import('../src/config');
+assert.equal(envConfigs.database_url, process.env.DATABASE_URL);
+assert.equal(envConfigs.database_provider, d1 ? 'd1' : 'sqlite');
+const { db } = await import('../src/core/db'),
+  { hrPayroll, hrAllocation, hrOperationReceipt } =
+    await import('../src/config/db/hr-operations-schema'),
+  {
+    hrPayrollSourceClaim,
+    hrPayrollCalculation,
+    hrPayrollAcknowledgement,
+    hrPayrollPublication,
+  } = await import('../src/config/db/hr-payroll-settlement-schema'),
+  { getPayrollSettlement: get, payrollSettlementCommand: command } =
+    await import('../src/modules/hr/payroll-settlement');
+after(async () => {
+  await dispose?.();
+  await cleanupHrTest(directory, d1 ? undefined : db());
+});
+type Fixture = Awaited<ReturnType<typeof fixture>>;
+async function fixture() {
+  const f = await quantityFixture();
+  await f.coreCommand(f.admin, 'employment.save', {
+    personId: f.person.id,
+    employerName: 'Synthetic payroll employer',
+    startOn: '2030-03-01',
+    endOn: '2030-03-31',
+    status: 'ended',
+  });
+  const policy = (await command(f.admin, 'policy.save', {
+    personId: f.person.id,
+    definition: monthlyPayrollPolicy(),
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await command(f.admin, 'policy.publish', {
+    id: policy.id,
+    version: policy.version,
+    expectedLatestPublishedId: null,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  return f;
+}
+function intent(f: Fixture): PayrollSettlementIntent {
+  return {
+    personId: f.person.id,
+    period: '2030-03',
+    timeSelection: 'all_approved_in_period',
+    quantityStatementIds: [],
+    absenceDays: [],
+    manualLines: [],
+    employeeNote: 'Synthetic employee note',
+    managementNote: 'Synthetic private management note',
+  };
+}
+async function preview(
+  f: Fixture,
+  v = intent(f),
+  payrollId?: string,
+  expectedVersion?: number
+) {
+  return command(f.admin, 'preview', {
+    intent: v,
+    ...(payrollId ? { payrollId, expectedVersion } : {}),
+  }) as Promise<PayrollSettlementPreview>;
+}
+async function draft(f: Fixture, v = intent(f)) {
+  const p = await preview(f, v);
+  assert.equal(p.status, 'ready', JSON.stringify(p.issues));
+  return command(f.admin, 'draft.create', {
+    intent: v,
+    expectedSourceFingerprint: p.sourceFingerprint,
+    expectedIntentFingerprint: p.intentFingerprint,
+    idempotencyKey: randomUUID(),
+  }) as Promise<PayrollSettlementMutationResult>;
+}
+async function detail(
+  f: Fixture,
+  id: string,
+  ctx = f.admin,
+  scope = 'management'
+) {
+  return get(ctx, {
+    view: 'payroll',
+    id,
+    scope,
+  }) as Promise<PayrollSettlementDetail>;
+}
+async function approve(f: Fixture, row: PayrollSettlementMutationResult) {
+  const d = await detail(f, row.id);
+  return command(f.contexts.finance!, 'approve', {
+    id: row.id,
+    version: d.version,
+    calculationId: d.calculationId,
+    expectedSourceFingerprint: d.sourceFingerprint,
+    reason: 'Synthetic independent review',
+    idempotencyKey: randomUUID(),
+  }) as Promise<PayrollSettlementMutationResult>;
+}
+async function publish(
+  f: Fixture,
+  row: PayrollSettlementMutationResult,
+  latest: string | null = null
+) {
+  const d = await detail(f, row.id);
+  return command(f.admin, 'publication.publish', {
+    id: d.id,
+    version: d.version,
+    calculationId: d.calculationId,
+    expectedLatestPublicationId: latest,
+    confirmedRelease: true,
+    idempotencyKey: randomUUID(),
+  }) as Promise<PayrollSettlementMutationResult>;
+}
+
+test('PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot', async () => {
+  const f = await fixture(),
+    t = await f.time(),
+    p = await preview(f);
+  assert.equal(p.totals?.grossCents, 300000);
+  const row = await draft(f),
+    d = await detail(f, row.id);
+  assert.equal(d.sourceCurrent, true);
+  assert.equal(d.canApprove, false);
+  await assert.rejects(
+    () =>
+      command(f.admin, 'approve', {
+        id: d.id,
+        version: d.version,
+        calculationId: d.calculationId,
+        expectedSourceFingerprint: d.sourceFingerprint,
+        reason: 'Self review refused',
+        idempotencyKey: randomUUID(),
+      }),
+    /creator/
+  );
+  await approve(f, row);
+  await assert.rejects(
+    () => detail(f, row.id, f.contexts.worker!, 'mine'),
+    /not found/
+  );
+  const pub = await publish(f, row),
+    own = await detail(f, row.id, f.contexts.worker!, 'mine');
+  assert.equal(own.totals.netCents, 300000);
+  assert.equal(own.managementNote, null);
+  assert.equal(own.intent, null);
+  assert.equal(own.leaveSnapshot?.basis, 'posted_ledger_at_approval');
+  assert.equal(own.publication?.canAcknowledge, true);
+  const payload = {
+    publicationId: pub.id,
+    publicationVersion: own.publication!.contentVersion,
+    acknowledgedRead: true,
+    idempotencyKey: randomUUID(),
+  };
+  const a = await command(f.contexts.worker!, 'acknowledge', payload);
+  assert.deepEqual(
+    JSON.parse(
+      JSON.stringify(await command(f.contexts.worker!, 'acknowledge', payload))
+    ),
+    JSON.parse(JSON.stringify(a))
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayrollAcknowledgement)
+        .where(eq(hrPayrollAcknowledgement.publicationId, pub.id))
+    ).length,
+    1
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayrollSourceClaim)
+        .where(
+          and(
+            eq(hrPayrollSourceClaim.payrollId, row.id),
+            eq(hrPayrollSourceClaim.sourceId, t.id)
+          )
+        )
+    ).length,
+    1
+  );
+  assert.equal((await detail(f, row.id)).sourceCurrent, true);
+});
+test('PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt', async () => {
+  const f = await fixture(),
+    v = intent(f),
+    p = await preview(f, v);
+  await f.time('2030-03-04');
+  const requestKey = randomUUID();
+  await assert.rejects(
+    () =>
+      command(f.admin, 'draft.create', {
+        intent: v,
+        expectedSourceFingerprint: p.sourceFingerprint,
+        expectedIntentFingerprint: p.intentFingerprint,
+        idempotencyKey: requestKey,
+      }),
+    /changed/
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrOperationReceipt)
+        .where(eq(hrOperationReceipt.requestKey, requestKey))
+    ).length,
+    0
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayrollCalculation)
+        .where(eq(hrPayrollCalculation.companyId, f.company.id))
+    ).length,
+    0
+  );
+});
+test('PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary', async () => {
+  const f = await fixture(),
+    v = intent(f),
+    p = await preview(f),
+    data = {
+      intent: v,
+      expectedSourceFingerprint: p.sourceFingerprint,
+      expectedIntentFingerprint: p.intentFingerprint,
+    };
+  const results = await Promise.allSettled([
+    command(f.admin, 'draft.create', { ...data, idempotencyKey: randomUUID() }),
+    command(f.admin, 'draft.create', { ...data, idempotencyKey: randomUUID() }),
+  ]);
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  const rows = await db()
+    .select()
+    .from(hrPayroll)
+    .where(eq(hrPayroll.companyId, f.company.id));
+  assert.equal(rows.length, 1);
+  await assert.rejects(
+    () =>
+      f.operationsCommand(f.admin, 'payroll.create', {
+        personId: f.person.id,
+        period: '2030-03',
+        grossCents: 1,
+        idempotencyKey: randomUUID(),
+      }),
+    /regular payroll/
+  );
+  await assert.rejects(
+    () =>
+      f.operationsCommand(f.admin, 'payroll.approve', {
+        id: rows[0]!.id,
+        version: 1,
+        ruleReviewNote: 'Cannot bypass source adoption',
+      }),
+    /source payroll/
+  );
+});
+test('PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement', async () => {
+  const f = await fixture(),
+    row = await draft(f);
+  await approve(f, row);
+  const pub = await publish(f, row);
+  const payload = {
+      publicationId: pub.id,
+      publicationVersion: 1,
+      acknowledgedRead: true,
+      idempotencyKey: randomUUID(),
+    },
+    ack = await command(f.contexts.worker!, 'acknowledge', payload);
+  await command(f.admin, 'publication.withdraw', {
+    publicationId: pub.id,
+    version: 1,
+    reason: 'Synthetic withdraw',
+    idempotencyKey: randomUUID(),
+  });
+  await assert.rejects(
+    () => detail(f, row.id, f.contexts.worker!, 'mine'),
+    /not found/
+  );
+  assert.deepEqual(
+    await get(f.contexts.worker!, {
+      view: 'receipt',
+      requestKey: payload.idempotencyKey,
+    }),
+    ack
+  );
+  const next = await publish(f, row, pub.id),
+    d = await detail(f, row.id, f.contexts.worker!, 'mine');
+  assert.equal(d.publication!.id, next.id);
+  assert.equal(d.publication!.acknowledgement, null);
+  assert.equal(d.publication!.canAcknowledge, true);
+});
+test('PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft', async () => {
+  const f = await fixture();
+  await f.time();
+  const row = await draft(f);
+  await approve(f, row);
+  await publish(f, row);
+  const d = await detail(f, row.id);
+  const v = (await command(f.contexts.finance!, 'voidAndReopen', {
+    id: row.id,
+    version: d.version,
+    reason: 'Synthetic reopen',
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  const own = await detail(f, row.id, f.contexts.worker!, 'mine');
+  assert.equal(own.status, 'void');
+  assert.equal(own.totals.netCents, 300000);
+  assert.equal(own.currentPayment.status, 'not_payable');
+  assert.equal(own.currentPayment.outstandingCents, 0);
+  assert.equal(own.publication!.canAcknowledge, false);
+  const next = await detail(f, v.reopenedPayrollId!);
+  assert.equal(next.status, 'draft');
+  assert.equal(next.replacesPayrollId, row.id);
+  assert.equal(next.sourceCurrent, true);
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayrollSourceClaim)
+        .where(
+          and(
+            eq(hrPayrollSourceClaim.payrollId, row.id),
+            eq(hrPayrollSourceClaim.status, 'active')
+          )
+        )
+    ).length,
+    0
+  );
+});
+test('PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked', async () => {
+  const f = await fixture();
+  const definition = monthlyPayrollPolicy();
+  definition.effectiveFrom = '2030-03-16';
+  definition.base = {
+    kind: 'monthly_salary',
+    amountCents: 600000,
+    proration: 'calendar_days',
+    eligibleDays: 'confirmed_employment',
+    rounding: 'half_up',
+  };
+  const policies = (await get(f.admin, {
+    view: 'policies',
+    personId: f.person.id,
+  })) as { items: Array<{ id: string; version: number }> };
+  const row = (await command(f.admin, 'policy.save', {
+    id: policies.items[0]!.id,
+    version: policies.items[0]!.version,
+    personId: f.person.id,
+    definition,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await command(f.admin, 'policy.publish', {
+    id: row.id,
+    version: row.version,
+    expectedLatestPublishedId: policies.items[0]!.id,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  const p = await preview(f);
+  assert.equal(
+    p.totals!.grossCents,
+    Math.round((300000 * 15) / 31) + Math.round((600000 * 16) / 31)
+  );
+  const invalid = {
+    ...intent(f),
+    period: '2030-04',
+    absenceDays: [
+      {
+        date: '2030-04-01',
+        intervals: [{ startMinute: 0, endMinute: 60 }],
+        employeeExplanation: 'Explicit synthetic absence',
+        managementReason: 'Outside ended employment',
+      },
+    ],
+  };
+  definition.effectiveFrom = '2030-04-01';
+  if (definition.deductions.kind === 'explicit_coverage')
+    definition.deductions.absence = {
+      enabled: true,
+      rate: {
+        currency: 'SGD',
+        minorUnits: 1,
+        per: { numerator: 1, denominator: 1 },
+        rounding: 'half_up',
+      },
+    };
+  const newer = (await command(f.admin, 'policy.save', {
+    id: row.id,
+    version: row.version + 1,
+    personId: f.person.id,
+    definition,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await command(f.admin, 'policy.publish', {
+    id: newer.id,
+    version: newer.version,
+    expectedLatestPublishedId: row.id,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  const blocked = await preview(f, invalid);
+  assert.equal(blocked.status, 'blocked');
+  assert.ok(
+    blocked.issues.some(
+      (i) => i.code === 'payroll_deduction_outside_employment'
+    )
+  );
+});
+test('PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage', async () => {
+  const f = await fixture();
+  const { hrEmployment } = await import('../src/config/db/hr-core-schema');
+  const [employment] = await db()
+    .select()
+    .from(hrEmployment)
+    .where(
+      and(
+        eq(hrEmployment.companyId, f.company.id),
+        eq(hrEmployment.personId, f.person.id)
+      )
+    );
+  await f.coreCommand(f.admin, 'employment.save', {
+    id: employment!.id,
+    version: employment!.version,
+    personId: f.person.id,
+    employerName: employment!.employerName,
+    startOn: '2029-01-01',
+    endOn: null,
+    status: 'ended',
+  });
+  const p = await preview(f);
+  assert.equal(p.status, 'blocked');
+  assert.equal(p.totals, null);
+  assert.ok(p.issues.some((i) => i.code === 'payroll_employment_unresolved'));
+});
+test('PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal', async () => {
+  const f = await fixture(),
+    row = await draft(f);
+  const advance = await f.operationsCommand(f.admin, 'advance.create', {
+    personId: f.person.id,
+    amountCents: 10000,
+    occurredOn: '2030-03-01',
+    reason: 'Synthetic advance',
+    idempotencyKey: randomUUID(),
+  });
+  await f.operationsCommand(f.admin, 'advance.disburse', {
+    id: advance.id,
+    version: 1,
+    occurredOn: '2030-03-01',
+    method: 'cash',
+    reference: '',
+    idempotencyKey: randomUUID(),
+  });
+  const allocation = await f.operationsCommand(f.admin, 'payroll.allocate', {
+    payrollId: row.id,
+    advanceId: advance.id,
+    amountCents: 10000,
+    version: 1,
+    advanceVersion: 2,
+    idempotencyKey: randomUUID(),
+  });
+  const stale = await detail(f, row.id);
+  assert.equal(stale.sourceCurrent, false);
+  assert.equal(stale.canApprove, false);
+  const p = await preview(f, intent(f), row.id, stale.version);
+  assert.equal(p.totals!.netCents, 290000);
+  await command(f.admin, 'draft.refresh', {
+    id: row.id,
+    version: stale.version,
+    intent: intent(f),
+    expectedSourceFingerprint: p.sourceFingerprint,
+    expectedIntentFingerprint: p.intentFingerprint,
+    idempotencyKey: randomUUID(),
+  });
+  await approve(f, row);
+  assert.equal((await detail(f, row.id)).sourceCurrent, true);
+  const d = await detail(f, row.id),
+    payment = await f.operationsCommand(f.admin, 'payment.create', {
+      payrollId: row.id,
+      version: d.version,
+      amountCents: 5000,
+      paidOn: '2030-03-31',
+      method: 'cash',
+      reference: 'PRIVATE financial reference',
+      idempotencyKey: randomUUID(),
+    });
+  const paid = await detail(f, row.id);
+  assert.equal(paid.currentPayment.paidCents, 5000);
+  assert.equal(paid.totals.netCents, 290000);
+  assert.equal(paid.canVoid, false);
+  await assert.rejects(
+    () =>
+      command(f.contexts.finance!, 'void', {
+        id: row.id,
+        version: paid.version,
+        reason: 'Cannot erase paid duty',
+        idempotencyKey: randomUUID(),
+      }),
+    /unpaid/
+  );
+  await f.operationsCommand(f.admin, 'payment.reverse', {
+    id: payment.id,
+    version: 1,
+    occurredOn: '2030-03-31',
+    reason: 'Synthetic payment reversal',
+    idempotencyKey: randomUUID(),
+  });
+  const unpaid = await detail(f, row.id);
+  await command(f.contexts.finance!, 'void', {
+    id: row.id,
+    version: unpaid.version,
+    reason: 'Synthetic allocation return',
+    idempotencyKey: randomUUID(),
+  });
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrAllocation)
+        .where(eq(hrAllocation.id, allocation.id))
+    )[0]!.status,
+    'reversed'
+  );
+});
+test('PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once', async () => {
+  const f = await fixture();
+  await f.time('2030-04-01');
+  await f.time('2030-04-16');
+  const a = allowanceDefinition('2030-04-01');
+  Object.assign(a, {
+    code: 'MEAL',
+    name: 'Name before',
+    unit: 'fixed_period',
+    minimumMinutes: 0,
+    proration: 'calendar_days',
+    rate: {
+      currency: 'SGD',
+      minorUnits: 1,
+      per: { numerator: 1, denominator: 2 },
+    },
+  });
+  a.examples[0]!.sources.period = {
+    startOn: '2030-04-01',
+    endOn: '2030-04-30',
+  };
+  a.examples[0]!.expectedQuantity = { numerator: 1, denominator: 1 };
+  const first = await f.publish(a);
+  const b = structuredClone(a);
+  b.effectiveFrom = '2030-04-16';
+  b.name = 'Name after';
+  b.rate.per = { numerator: 2, denominator: 4 };
+  await f.publish(b, first);
+  const qp = await f.preview('2030-04-01', '2030-04-30');
+  assert.equal(qp.allowances.length, 2);
+  assert.equal(
+    qp.allowances[0]!.quantity.numerator /
+      qp.allowances[0]!.quantity.denominator,
+    0.5
+  );
+  const statement = await f.draft(qp);
+  await f.confirm(statement);
+  const input = {
+      ...intent(f),
+      period: '2030-04',
+      quantityStatementIds: [statement.id],
+    },
+    p = await preview(f, input);
+  assert.equal(p.status, 'ready', JSON.stringify(p.issues));
+  assert.equal(p.totals!.grossCents, 2);
+  assert.equal(
+    p.lines.items.filter((l) => l.category === 'allowance').length,
+    1
+  );
+  const row = await draft(f, input);
+  await approve(f, row);
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayrollSourceClaim)
+        .where(
+          and(
+            eq(hrPayrollSourceClaim.payrollId, row.id),
+            eq(hrPayrollSourceClaim.sourceKind, 'quantity_statement')
+          )
+        )
+    ).length,
+    1
+  );
+});
+test('PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap', async () => {
+  const f = await fixture(),
+    { leaveManagementCommand: leaveConfig, preview: leavePreview } =
+      await import('../src/modules/hr/leave-management'),
+    { leaveCommand } = await import('../src/modules/hr/leave');
+  const w = await leaveConfig(f.admin, 'workflow.save', {
+    definition: {
+      name: 'Synthetic unpaid approval',
+      routes: [
+        {
+          name: 'All',
+          leaveTypes: [],
+          steps: [
+            {
+              name: 'HR',
+              mode: 'any',
+              approvers: { kind: 'users', userIds: [f.ids.hr] },
+            },
+          ],
+        },
+      ],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await leaveConfig(f.admin, 'workflow.publish', {
+    id: w.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const lp = await leaveConfig(f.admin, 'policy.save', {
+    definition: {
+      code: 'UNPAID',
+      name: 'Synthetic unpaid policy',
+      leaveType: 'unpaid',
+      dailyMinutes: 480,
+      dayStartTime: '09:00',
+      workWeek: [1, 2, 3, 4, 5],
+      entitlementMode: 'manual',
+      annualGrantMinutes: 0,
+      monthlyAccrualMinutes: 0,
+      allowNegative: true,
+      allowedUnits: ['day'],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await leaveConfig(f.admin, 'policy.publish', {
+    id: lp.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const request = {
+      leaveType: 'unpaid',
+      startOn: '2030-03-31',
+      endOn: '2030-04-01',
+      policyId: lp.id,
+      unit: 'day',
+    },
+    pv = await leavePreview(f.contexts.worker!, request);
+  assert.equal(pv.durationMinutes, 480);
+  const leave = await leaveCommand(f.contexts.worker!, 'submit', {
+    ...request,
+    previewFingerprint: pv.previewFingerprint,
+    reason: 'Synthetic cross-month unpaid',
+    idempotencyKey: randomUUID(),
+  });
+  await leaveCommand(f.contexts.hr!, 'review', {
+    id: leave.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Synthetic approval',
+  });
+  const policies = (await get(f.admin, {
+      view: 'policies',
+      personId: f.person.id,
+    })) as { items: Array<{ id: string; version: number }> },
+    definition = monthlyPayrollPolicy();
+  definition.deductions = {
+    kind: 'explicit_coverage',
+    unpaidLeave: {
+      enabled: true,
+      rate: {
+        currency: 'SGD',
+        minorUnits: 1,
+        per: { numerator: 1, denominator: 1 },
+        rounding: 'half_up',
+      },
+    },
+    absence: {
+      enabled: true,
+      rate: {
+        currency: 'SGD',
+        minorUnits: 1,
+        per: { numerator: 1, denominator: 1 },
+        rounding: 'half_up',
+      },
+    },
+    normalAdjustment: { kind: 'ignore_for_monthly_salary' },
+    unit: 'minute',
+    overlapPriority: 'unpaid_leave_first',
+  };
+  const copy = (await command(f.admin, 'policy.save', {
+    id: policies.items[0]!.id,
+    version: policies.items[0]!.version,
+    personId: f.person.id,
+    definition,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await command(f.admin, 'policy.publish', {
+    id: copy.id,
+    version: copy.version,
+    expectedLatestPublishedId: policies.items[0]!.id,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  const march = await preview(f);
+  assert.equal(march.status, 'ready', JSON.stringify(march.issues));
+  assert.equal(march.totals!.otherDeductionsCents, 0);
+  await f.coreCommand(f.admin, 'employment.save', {
+    personId: f.person.id,
+    employerName: 'Synthetic April employment',
+    startOn: '2030-04-01',
+    endOn: '2030-04-30',
+    status: 'ended',
+  });
+  const april = await preview(f, {
+    ...intent(f),
+    period: '2030-04',
+    absenceDays: [
+      {
+        date: '2030-04-01',
+        intervals: [{ startMinute: 540, endMinute: 1080 }],
+        employeeExplanation: 'Explicit coverage',
+        managementReason: 'Synthetic overlap',
+      },
+    ],
+  });
+  assert.equal(april.status, 'ready', JSON.stringify(april.issues));
+  assert.equal(april.totals!.otherDeductionsCents, 540);
+  const coverage = april.deductionCoverage.find(
+    (d) => d.date === '2030-04-01'
+  )!;
+  assert.equal(coverage.unpaidMinutes, 480);
+  assert.equal(coverage.absenceMinutes, 60);
+  assert.equal(coverage.overlapRemovedMinutes, 480);
+});
+test('PA11 complete rich business day is paid across two months once, with external-month adopted-date protection', async () => {
+  const f = await quantityFixture();
+  await richQuantityDay(f, '2026-09-30', { night: true });
+  const definition = monthlyPayrollPolicy();
+  definition.effectiveFrom = '2026-01-01';
+  definition.timeBasis = 'rich_counted';
+  definition.base = {
+    kind: 'normal_time',
+    unit: 'minute',
+    rate: {
+      currency: 'SGD',
+      minorUnits: 1,
+      per: { numerator: 1, denominator: 1 },
+      rounding: 'half_up',
+    },
+  };
+  definition.premiumRates = [];
+  definition.deductions = { kind: 'not_applicable_to_normal_time' };
+  const policy = (await command(f.admin, 'policy.save', {
+    personId: f.person.id,
+    definition,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await command(f.admin, 'policy.publish', {
+    id: policy.id,
+    version: policy.version,
+    expectedLatestPublishedId: null,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  const sepInput = { ...intent(f), period: '2026-09' },
+    octInput = { ...intent(f), period: '2026-10' };
+  const p = await preview(f, sepInput);
+  assert.equal(p.status, 'ready', JSON.stringify(p.issues));
+  assert.equal(p.totals!.grossCents, 120);
+  const sep = await draft(f, sepInput);
+  await approve(f, sep);
+  await assert.rejects(() => f.time('2026-10-01'), /payroll/);
+  const october = await preview(f, octInput);
+  assert.equal(october.status, 'ready', JSON.stringify(october.issues));
+  assert.equal(october.totals!.grossCents, 360);
+  const oct = await draft(f, octInput);
+  await approve(f, oct);
+  const claims = await db()
+    .select()
+    .from(hrPayrollSourceClaim)
+    .where(
+      and(
+        eq(hrPayrollSourceClaim.companyId, f.company.id),
+        eq(hrPayrollSourceClaim.sourceKind, 'timesheet')
+      )
+    );
+  assert.equal(claims.length, 2);
+  assert.equal(
+    new Set(
+      claims.map(
+        (c: typeof hrPayrollSourceClaim.$inferSelect) =>
+          c.wholeAllocationFingerprint
+      )
+    ).size,
+    1
+  );
+  assert.equal((await detail(f, sep.id)).sourceCurrent, true);
+  assert.equal((await detail(f, oct.id)).sourceCurrent, true);
+});
+test('PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight', async () => {
+  const f = await fixture(),
+    row = await draft(f),
+    d = await detail(f, row.id),
+    q = db(),
+    original = q.batch;
+  let injected = false;
+  q.batch = async function (steps: unknown[]) {
+    if (!injected) {
+      injected = true;
+      await f.time('2030-03-22');
+    }
+    return original.call(q, steps);
+  };
+  const requestKey = randomUUID();
+  try {
+    await assert.rejects(
+      () =>
+        command(f.contexts.finance!, 'approve', {
+          id: row.id,
+          version: d.version,
+          calculationId: d.calculationId,
+          expectedSourceFingerprint: d.sourceFingerprint,
+          reason: 'Synthetic source race',
+          idempotencyKey: requestKey,
+        }),
+      /changed|guard|constraint/i
+    );
+  } finally {
+    q.batch = original;
+  }
+  assert.equal(injected, true);
+  assert.equal(
+    (await db().select().from(hrPayroll).where(eq(hrPayroll.id, row.id)))[0]!
+      .status,
+    'draft'
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayrollSourceClaim)
+        .where(eq(hrPayrollSourceClaim.payrollId, row.id))
+    ).length,
+    0
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrOperationReceipt)
+        .where(eq(hrOperationReceipt.requestKey, requestKey))
+    ).length,
+    0
+  );
+});
+test('PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary', async () => {
+  const f = await fixture(),
+    row = await draft(f);
+  await approve(f, row);
+  const pub = await publish(f, row),
+    payload = {
+      publicationId: pub.id,
+      publicationVersion: 1,
+      acknowledgedRead: true,
+      idempotencyKey: randomUUID(),
+    };
+  await assert.rejects(
+    () => command(f.contexts.other!, 'acknowledge', payload),
+    /not found/
+  );
+  const q = db(),
+    original = q.batch;
+  let injected = false;
+  q.batch = async function (steps: unknown[]) {
+    if (!injected) {
+      injected = true;
+      await command(f.admin, 'publication.withdraw', {
+        publicationId: pub.id,
+        version: 1,
+        reason: 'Synthetic visibility race',
+        idempotencyKey: randomUUID(),
+      });
+    }
+    return original.call(q, steps);
+  };
+  try {
+    await assert.rejects(
+      () => command(f.contexts.worker!, 'acknowledge', payload),
+      /changed|guard|constraint/i
+    );
+  } finally {
+    q.batch = original;
+  }
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayrollAcknowledgement)
+        .where(eq(hrPayrollAcknowledgement.publicationId, pub.id))
+    ).length,
+    0
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrOperationReceipt)
+        .where(eq(hrOperationReceipt.requestKey, payload.idempotencyKey))
+    ).length,
+    0
+  );
+});
+
+test('PA14 new source snapshots fail closed for missing, malformed, mismatched identity and inconsistent amounts', async () => {
+  const f = await fixture(),
+    row = await draft(f);
+  await approve(f, row);
+  await publish(f, row);
+  const [stored] = await db()
+    .select()
+    .from(hrPayroll)
+    .where(eq(hrPayroll.id, row.id));
+  const original = stored!.snapshotJson!;
+  const invalid = [
+    null,
+    '{',
+    JSON.stringify({
+      ...JSON.parse(original),
+      person: { ...JSON.parse(original).person, id: randomUUID() },
+    }),
+    JSON.stringify({ ...JSON.parse(original), netCents: 1 }),
+  ];
+  for (const snapshotJson of invalid) {
+    await db()
+      .update(hrPayroll)
+      .set({ snapshotJson })
+      .where(eq(hrPayroll.id, row.id));
+    await assert.rejects(
+      () => detail(f, row.id, f.contexts.worker!, 'mine'),
+      /snapshot/
+    );
+    await assert.rejects(
+      () => get(f.contexts.worker!, { view: 'payrolls', scope: 'mine' }),
+      /snapshot/
+    );
+    for (const view of ['lines', 'sources', 'timeProvenances', 'timeSlices'])
+      await assert.rejects(
+        () => get(f.contexts.worker!, { view, scope: 'mine', id: row.id }),
+        /snapshot/
+      );
+  }
+  await db()
+    .update(hrPayroll)
+    .set({ snapshotJson: original })
+    .where(eq(hrPayroll.id, row.id));
+  assert.equal(
+    (await detail(f, row.id, f.contexts.worker!, 'mine')).totals.netCents,
+    300000
+  );
+});
+
+test('PA15 original legacy finance receipts recover before changed person preconditions, but never after actor revocation', async () => {
+  const f = await fixture(),
+    input = {
+      personId: f.person.id,
+      period: '2030-05',
+      grossCents: 1000,
+      idempotencyKey: randomUUID(),
+    },
+    created = await f.operationsCommand(f.admin, 'payroll.create', input);
+  const approveInput = {
+      id: created.id,
+      version: 1,
+      ruleReviewNote: 'Synthetic legacy approval',
+      idempotencyKey: randomUUID(),
+    },
+    approved = await f.operationsCommand(
+      f.admin,
+      'payroll.approve',
+      approveInput
+    );
+  const { hrPerson, hrMembership } =
+    await import('../src/config/db/hr-core-schema');
+  await db()
+    .update(hrPerson)
+    .set({ status: 'inactive', version: sql`${hrPerson.version}+1` })
+    .where(eq(hrPerson.id, f.person.id));
+  assert.equal(
+    (await f.operationsCommand(f.admin, 'payroll.create', input)).id,
+    created.id
+  );
+  assert.equal(
+    (await f.operationsCommand(f.admin, 'payroll.approve', approveInput)).id,
+    approved.id
+  );
+  await assert.rejects(
+    () =>
+      f.operationsCommand(f.admin, 'payroll.create', {
+        ...input,
+        grossCents: 1001,
+      }),
+    /Idempotency/
+  );
+  await db()
+    .update(hrMembership)
+    .set({ active: false, version: sql`${hrMembership.version}+1` })
+    .where(eq(hrMembership.id, f.admin.membershipId));
+  await assert.rejects(
+    () => f.operationsCommand(f.admin, 'payroll.create', input),
+    /Membership|access|Permission/i
+  );
+});
+
+async function pendingUnpaid(f: Fixture, startOn: string, endOn: string) {
+  const { leaveManagementCommand: configure, preview: previewLeave } =
+      await import('../src/modules/hr/leave-management'),
+    { leaveCommand } = await import('../src/modules/hr/leave');
+  const workflow = await configure(f.admin, 'workflow.save', {
+    definition: {
+      name: 'Synthetic payroll guard review',
+      routes: [
+        {
+          name: 'All',
+          leaveTypes: [],
+          steps: [
+            {
+              name: 'HR',
+              mode: 'any',
+              approvers: { kind: 'users', userIds: [f.ids.hr] },
+            },
+          ],
+        },
+      ],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await configure(f.admin, 'workflow.publish', {
+    id: workflow.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const policy = await configure(f.admin, 'policy.save', {
+    definition: {
+      code: 'PAYGUARD',
+      name: 'Synthetic payroll guard leave',
+      leaveType: 'unpaid',
+      dailyMinutes: 60,
+      dayStartTime: '00:00',
+      workWeek: [1, 2, 3, 4, 5, 6, 7],
+      entitlementMode: 'manual',
+      annualGrantMinutes: 0,
+      monthlyAccrualMinutes: 0,
+      allowNegative: true,
+      allowedUnits: ['day'],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await configure(f.admin, 'policy.publish', {
+    id: policy.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const input = {
+      leaveType: 'unpaid',
+      policyId: policy.id,
+      startOn,
+      endOn,
+      unit: 'day',
+    },
+    p = await previewLeave(f.contexts.worker!, input);
+  const leave = await leaveCommand(f.contexts.worker!, 'submit', {
+    ...input,
+    previewFingerprint: p.previewFingerprint,
+    reason: 'Synthetic payroll adoption guard',
+    idempotencyKey: randomUUID(),
+  });
+  return { leave, leaveCommand };
+}
+test('PA16 final unpaid leave approval is blocked by adopted payroll, while rejection remains possible', async () => {
+  const f = await fixture(),
+    { leave, leaveCommand } = await pendingUnpaid(
+      f,
+      '2030-03-10',
+      '2030-03-10'
+    ),
+    row = await draft(f);
+  await approve(f, row);
+  await assert.rejects(
+    () =>
+      leaveCommand(f.contexts.hr!, 'review', {
+        id: leave.id,
+        version: 1,
+        decision: 'approved',
+        reason: 'Must not change adopted payroll coverage',
+      }),
+    /Approved payroll/
+  );
+  const { hrLeaveRequest } = await import('../src/config/db/hr-leave-schema');
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrLeaveRequest)
+        .where(eq(hrLeaveRequest.id, leave.id))
+    )[0]!.status,
+    'pending'
+  );
+  await leaveCommand(f.contexts.hr!, 'review', {
+    id: leave.id,
+    version: 1,
+    decision: 'rejected',
+    reason: 'Payroll must be resolved first',
+  });
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrLeaveRequest)
+        .where(eq(hrLeaveRequest.id, leave.id))
+    )[0]!.status,
+    'rejected'
+  );
+});
+test('PA17 a rich external-business-day claim blocks approved leave revocation outside the payroll month', async () => {
+  const f = await quantityFixture(),
+    { leave, leaveCommand } = await pendingUnpaid(
+      f,
+      '2026-09-30',
+      '2026-09-30'
+    );
+  await leaveCommand(f.contexts.hr!, 'review', {
+    id: leave.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Synthetic early hour leave before night shift',
+  });
+  await richQuantityDay(f, '2026-09-30', { night: true });
+  const definition = monthlyPayrollPolicy();
+  definition.effectiveFrom = '2026-01-01';
+  definition.timeBasis = 'rich_counted';
+  definition.base = {
+    kind: 'normal_time',
+    unit: 'minute',
+    rate: {
+      currency: 'SGD',
+      minorUnits: 1,
+      per: { numerator: 1, denominator: 1 },
+      rounding: 'half_up',
+    },
+  };
+  definition.premiumRates = [];
+  definition.deductions = { kind: 'not_applicable_to_normal_time' };
+  const policy = (await command(f.admin, 'policy.save', {
+    personId: f.person.id,
+    definition,
+    idempotencyKey: randomUUID(),
+  })) as PayrollSettlementMutationResult;
+  await command(f.admin, 'policy.publish', {
+    id: policy.id,
+    version: policy.version,
+    expectedLatestPublishedId: null,
+    confirmedApplicable: true,
+    idempotencyKey: randomUUID(),
+  });
+  const row = await draft(f, { ...intent(f), period: '2026-10' });
+  await approve(f, row);
+  const { getLeaveEntitlements, leaveEntitlementCommand } =
+    await import('../src/modules/hr/leave-entitlements');
+  const revocation = (await leaveEntitlementCommand(
+    f.contexts.worker!,
+    'revocation.request',
+    {
+      requestId: leave.id,
+      version: 2,
+      reason: 'Synthetic request remains allowed',
+      idempotencyKey: randomUUID(),
+    }
+  )) as { id: string };
+  const detail = (await getLeaveEntitlements(f.admin, {
+    view: 'revocation',
+    id: revocation.id,
+  })) as unknown as { canReview: boolean; blockers: string[] };
+  assert.equal(detail.canReview, true);
+  assert.ok(detail.blockers.length);
+  const list = (await getLeaveEntitlements(f.admin, {
+    view: 'revocations',
+    scope: 'review',
+  })) as unknown as { items: Array<{ id: string; blockers: string[] }> };
+  assert.ok(list.items.find((x) => x.id === revocation.id)!.blockers.length);
+  await assert.rejects(
+    () =>
+      leaveEntitlementCommand(f.admin, 'revocation.review', {
+        id: revocation.id,
+        version: 1,
+        decision: 'approved',
+        reason: 'Cannot change other month adopted rich dependency',
+        idempotencyKey: randomUUID(),
+      }),
+    /Approved payroll/
+  );
+});
+
+test('PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid', async () => {
+  for (const adjusted of [false, true]) {
+    const f = await quantityFixture();
+    await richQuantityDay(f, '2026-09-30', { night: true });
+    const allowance = allowanceDefinition('2026-09-30');
+    allowance.rate.minorUnits = 0;
+    await f.publish(allowance);
+    if (adjusted) {
+      const definition = adjustmentDefinition('2026-09-30');
+      Object.assign(definition.steps[0]!, {
+        sourceMetric: 'work',
+        segmentMinutes: 480,
+        segmentMode: 'completed',
+        deductMinutesPerSegment: 180,
+        targetOrder: ['normal'],
+      });
+      definition.examples = [
+        {
+          name: 'Explicit whole day reduction',
+          input: {
+            buckets: {
+              normal: 480,
+              early_ot: 0,
+              late_ot: 0,
+              rest_day: 0,
+              public_holiday: 0,
+            },
+            lateArrivalMinutes: 0,
+            earlyDepartureMinutes: 0,
+          },
+          expectedRemaining: {
+            normal: 300,
+            early_ot: 0,
+            late_ot: 0,
+            rest_day: 0,
+            public_holiday: 0,
+          },
+          expectedDeductedMinutes: 180,
+          expectedUnappliedMinutes: 0,
+        },
+      ];
+      await f.publish(definition);
+    }
+    const qp = await f.preview('2026-09-30', '2026-09-30'),
+      statement = await f.draft(qp);
+    assert.equal(qp.status, 'ready');
+    await f.confirm(statement);
+    const definition = monthlyPayrollPolicy();
+    definition.effectiveFrom = '2026-01-01';
+    definition.timeBasis = 'confirmed_adjusted';
+    definition.base = {
+      kind: 'normal_time',
+      unit: 'minute',
+      rate: {
+        currency: 'SGD',
+        minorUnits: 1,
+        per: { numerator: 1, denominator: 1 },
+        rounding: 'half_up',
+      },
+    };
+    definition.premiumRates = [];
+    definition.deductions = { kind: 'not_applicable_to_normal_time' };
+    definition.actualDateAllocation = 'earliest_first';
+    const policy = (await command(f.admin, 'policy.save', {
+      personId: f.person.id,
+      definition,
+      idempotencyKey: randomUUID(),
+    })) as PayrollSettlementMutationResult;
+    await command(f.admin, 'policy.publish', {
+      id: policy.id,
+      version: 1,
+      expectedLatestPublishedId: null,
+      confirmedApplicable: true,
+      idempotencyKey: randomUUID(),
+    });
+    const sep = {
+        ...intent(f),
+        period: '2026-09',
+        quantityStatementIds: [statement.id],
+      },
+      oct = { ...sep, period: '2026-10' };
+    const first = await preview(f, sep),
+      second = await preview(f, oct);
+    assert.equal(first.status, 'ready', JSON.stringify(first.issues));
+    assert.equal(second.status, 'ready', JSON.stringify(second.issues));
+    assert.equal(
+      first.totals!.grossCents + second.totals!.grossCents,
+      adjusted ? 300 : 480
+    );
+    const row = await draft(f, sep);
+    await approve(f, row);
+    const row2 = await draft(f, oct);
+    await approve(f, row2);
+    const provenance = (await get(f.admin, {
+      view: 'timeProvenances',
+      id: row.id,
+      scope: 'management',
+    })) as {
+      items: Array<{
+        quantityStatementId: string | null;
+        adjustmentPolicyId: string | null;
+        fullDay: { deduction: { normal: number } };
+      }>;
+    };
+    assert.equal(provenance.items[0]!.quantityStatementId, statement.id);
+    assert.equal(
+      provenance.items[0]!.fullDay.deduction.normal,
+      adjusted ? 180 : 0
+    );
+    assert.equal(provenance.items[0]!.adjustmentPolicyId === null, !adjusted);
+  }
+});
+
+test('PA19 union loading preserves each saved statement window and ignores policy versions outside that window', async () => {
+  const f = await fixture();
+  await f.time('2030-02-28');
+  const firstDefinition = allowanceDefinition('2030-02-28'),
+    firstPolicy = await f.publish(firstDefinition),
+    first = await f.draft(await f.preview('2030-02-28', '2030-02-28'));
+  await f.confirm(first);
+  await f.time('2030-03-15');
+  const secondDefinition = structuredClone(firstDefinition);
+  secondDefinition.effectiveFrom = '2030-03-15';
+  secondDefinition.rate.minorUnits = 200;
+  const secondPolicy = await f.publish(secondDefinition, firstPolicy),
+    second = await f.draft(await f.preview('2030-03-15', '2030-03-15'));
+  await f.confirm(second);
+  const input = { ...intent(f), quantityStatementIds: [first.id, second.id] };
+  const run = () => preview(f, input);
+  const initial = meter
+    ? await meter.run('PA19_union_preview', run, (m) =>
+        console.log('PAYROLL_UNION_METRIC', JSON.stringify(m))
+      )
+    : { result: await run(), metrics: null };
+  if (initial.metrics) assert.ok(initial.metrics.calls <= 40);
+  assert.equal(
+    initial.result.status,
+    'ready',
+    JSON.stringify(initial.result.issues)
+  );
+  assert.equal(initial.result.totals!.grossCents, 300200);
+  const later = structuredClone(secondDefinition);
+  later.effectiveFrom = '2030-04-01';
+  later.rate.minorUnits = 999;
+  await f.publish(later, secondPolicy);
+  const next = await preview(f, input);
+  assert.equal(next.sourceFingerprint, initial.result.sourceFingerprint);
+  const row = await draft(f, input),
+    read = await detail(f, row.id);
+  const approveRun = () =>
+    command(f.contexts.finance!, 'approve', {
+      id: row.id,
+      version: read.version,
+      calculationId: read.calculationId,
+      expectedSourceFingerprint: read.sourceFingerprint,
+      reason: 'Synthetic measured approval',
+      idempotencyKey: randomUUID(),
+    });
+  if (meter) {
+    const approved = await meter.run('PA19_union_approve', approveRun, (m) =>
+      console.log('PAYROLL_UNION_METRIC', JSON.stringify(m))
+    );
+    assert.ok(approved.metrics.calls <= 40);
+  } else await approveRun();
+  assert.equal((await detail(f, row.id)).sourceCurrent, true);
+});
+
+test('PA20 complete rich source dates freeze a next-month dependency without a work slice; precise day claims and released claims do not overlock', async () => {
+  for (const night of [true, false]) {
+    const f = await quantityFixture();
+    const source = await richQuantityDay(f, '2026-09-30', {
+      night,
+      start: night ? '22:00' : '09:00',
+      end: night ? '23:00' : '18:00',
+      actualEndOn: '2026-09-30',
+    });
+    const definition = monthlyPayrollPolicy();
+    definition.effectiveFrom = '2026-01-01';
+    definition.timeBasis = 'rich_counted';
+    definition.base = {
+      kind: 'normal_time',
+      unit: 'minute',
+      rate: {
+        currency: 'SGD',
+        minorUnits: 1,
+        per: { numerator: 1, denominator: 1 },
+        rounding: 'half_up',
+      },
+    };
+    definition.premiumRates = [];
+    definition.deductions = { kind: 'not_applicable_to_normal_time' };
+    const policy = (await command(f.admin, 'policy.save', {
+      personId: f.person.id,
+      definition,
+      idempotencyKey: randomUUID(),
+    })) as PayrollSettlementMutationResult;
+    await command(f.admin, 'policy.publish', {
+      id: policy.id,
+      version: 1,
+      expectedLatestPublishedId: null,
+      confirmedApplicable: true,
+      idempotencyKey: randomUUID(),
+    });
+    const row = await draft(f, { ...intent(f), period: '2026-09' });
+    await approve(f, row);
+    const before = await detail(f, row.id);
+    assert.equal(before.sourceCurrent, true);
+    assert.equal(before.totals.grossCents, night ? 60 : 480);
+    assert.equal(source.timesheetIds.length, 1);
+    const [claim] = await db()
+      .select()
+      .from(hrPayrollSourceClaim)
+      .where(eq(hrPayrollSourceClaim.payrollId, row.id));
+    assert.ok(claim);
+    const frozen = JSON.parse(claim.snapshotJson);
+    assert.deepEqual(frozen.wholeActualDates, ['2026-09-30']);
+    assert.deepEqual(
+      frozen.wholeSourceDates,
+      night ? ['2026-09-30', '2026-10-01'] : ['2026-09-30']
+    );
+    const { leave, leaveCommand } = await pendingUnpaid(
+      f,
+      '2026-10-01',
+      '2026-10-01'
+    );
+    const approveLeave = () =>
+      leaveCommand(f.contexts.hr!, 'review', {
+        id: leave.id,
+        version: 1,
+        decision: 'approved',
+        reason: 'Synthetic dependency boundary review',
+      });
+    if (night) {
+      await assert.rejects(approveLeave, /Approved payroll/);
+      await assert.rejects(() => f.time('2026-10-01'), /Approved payroll/);
+      const { hrLeaveRequest } =
+        await import('../src/config/db/hr-leave-schema');
+      assert.equal(
+        (
+          await db()
+            .select()
+            .from(hrLeaveRequest)
+            .where(eq(hrLeaveRequest.id, leave.id))
+        )[0]!.status,
+        'pending'
+      );
+      assert.equal((await detail(f, row.id)).sourceCurrent, true);
+      // Pre-release C1 claims had no explicit dependency dates. Preserve their bytes except
+      // in this isolated compatibility fixture and prove the conservative fallback.
+      const legacySnapshot = { ...frozen };
+      delete legacySnapshot.wholeSourceDates;
+      await db()
+        .update(hrPayrollSourceClaim)
+        .set({ snapshotJson: JSON.stringify(legacySnapshot) })
+        .where(eq(hrPayrollSourceClaim.id, claim.id));
+      await assert.rejects(approveLeave, /Approved payroll/);
+      await assert.rejects(() => f.time('2026-10-01'), /Approved payroll/);
+      await db()
+        .update(hrPayrollSourceClaim)
+        .set({ snapshotJson: claim.snapshotJson })
+        .where(eq(hrPayrollSourceClaim.id, claim.id));
+      await command(f.admin, 'void', {
+        id: row.id,
+        version: before.version,
+        reason: 'Release adopted whole source before correcting it',
+        idempotencyKey: randomUUID(),
+      });
+    }
+    await approveLeave();
+    await f.time('2026-10-01');
+    if (!night) assert.equal((await detail(f, row.id)).sourceCurrent, true);
+  }
+});

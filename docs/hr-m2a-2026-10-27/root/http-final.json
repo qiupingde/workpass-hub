@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-27T05:08:50.328Z",
+  "service": "local production build",
+  "cases": [
+    {
+      "name": "unauthenticated rejected",
+      "status": "pass"
+    },
+    {
+      "name": "HR management and no-store",
+      "status": "pass"
+    },
+    {
+      "name": "employee is self bound without management",
+      "status": "pass"
+    },
+    {
+      "name": "two UI published immutable revisions",
+      "status": "pass"
+    },
+    {
+      "name": "UI explicit replacement active v2 and historic v1",
+      "status": "pass"
+    },
+    {
+      "name": "employee cannot read HR replacement reason or write actions",
+      "status": "pass"
+    },
+    {
+      "name": "saved UI snapshot retains old v1 and -2, cannot resave",
+      "status": "pass"
+    },
+    {
+      "name": "new preview uses v2 rounding without rewriting history",
+      "status": "pass"
+    },
+    {
+      "name": "missing observations remain null and blocked",
+      "status": "pass"
+    },
+    {
+      "name": "employee cannot query another person",
+      "status": "pass"
+    },
+    {
+      "name": "foreign-company person rejected even to HR",
+      "status": "pass"
+    },
+    {
+      "name": "unknown company rejected",
+      "status": "pass"
+    },
+    {
+      "name": "foreman sees dated scope only",
+      "status": "pass"
+    },
+    {
+      "name": "foreman out-of-range preview rejected",
+      "status": "pass"
+    },
+    {
+      "name": "night holiday split 90 + 345 and break union45",
+      "status": "pass"
+    },
+    {
+      "name": "old assigned revision persists despite current new revision",
+      "status": "pass"
+    },
+    {
+      "name": "next month shows unassigned",
+      "status": "pass"
+    },
+    {
+      "name": "foreign origin preview rejected",
+      "status": "pass"
+    },
+    {
+      "name": "employee cannot save snapshot",
+      "status": "pass"
+    },
+    {
+      "name": "HR stale fingerprint rejected",
+      "status": "pass"
+    },
+    {
+      "name": "invalid month rejected",
+      "status": "pass"
+    },
+    {
+      "name": "exact snapshot tenant scope and minimal projection",
+      "status": "pass"
+    }
+  ],
+  "passed": 22,
+  "failed": 0,
+  "scope": "HTTP assertions; distinct from Node tests and UI steps; local synthetic fixtures only"
+}

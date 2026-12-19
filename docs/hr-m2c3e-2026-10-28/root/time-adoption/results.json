@@ -1,0 +1,88 @@
+{
+  "status": "passed",
+  "distinctTests": 4,
+  "finalExecutions": 8,
+  "finalProviders": {
+    "sqlite": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": "work/m2c3e/time-adoption/sqlite-02-final.txt"
+    },
+    "localWorkerdD1": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": "work/m2c3e/time-adoption/d1-02-final.txt"
+    }
+  },
+  "earlierRuns": "First SQLite/D1 each 4/4 passed; two implicit-any annotations then added and final source rerun. Four original logs retained; total all-attempt test executions=16, not 16 distinct cases.",
+  "sourceHash": "9b03982294b913a09e36098df6ab3c5c068055772dfeb7ca5b30d12ac4707991",
+  "files": [
+    {
+      "path": "tests/hr-holiday-time-adoption.test.ts",
+      "bytes": 15248,
+      "sha256": "9b03982294b913a09e36098df6ab3c5c068055772dfeb7ca5b30d12ac4707991"
+    },
+    {
+      "path": "tests/helpers/hr-roster-fixture.ts",
+      "bytes": 11355,
+      "sha256": "891c2aafc7fee15cc8f817e73a80800b79991621cb22532b183dfece3a2d9f12"
+    },
+    {
+      "path": "tests/helpers/local-d1.ts",
+      "bytes": 1427,
+      "sha256": "e5a23b101f4dd2d8f83814ab2c36380aff866a0cdfa8e93ba01b44ea2e93da4d"
+    },
+    {
+      "path": "src/modules/hr/operations/time-holiday.ts",
+      "bytes": 4948,
+      "sha256": "52a263b42337878e78704c5b820d1721a9448fe883315af0373714c0a7efeb9f"
+    },
+    {
+      "path": "src/modules/hr/operations/time-plan.ts",
+      "bytes": 9744,
+      "sha256": "7f38228b2c937b28bdd11edb573480028136ef74491b11b1cddf5104167064d1"
+    },
+    {
+      "path": "src/modules/hr/operations/time-commands.ts",
+      "bytes": 9322,
+      "sha256": "a6796f962a9b3d3184a29e8b5b4fe760093bb89606a2804d5939513a14ff17cf"
+    },
+    {
+      "path": "src/modules/hr/time-batches/commands.ts",
+      "bytes": 24651,
+      "sha256": "c7194d9cc04bcafba1920c09fe78ce867645e7db9938cb9cd620527a7118f3dc"
+    },
+    {
+      "path": "src/modules/hr/time-batches/shared.ts",
+      "bytes": 14680,
+      "sha256": "c214e9bccda8fbdf6842ef8bee646697b265216f23af66a27c451621c4e1b3f8"
+    },
+    {
+      "path": "work/m2c3e/time-adoption/sqlite-01.txt",
+      "bytes": 647,
+      "sha256": "f542e7d95f30a3fd722902bdbb7181765e444f003cad848a940e74a159213fba"
+    },
+    {
+      "path": "work/m2c3e/time-adoption/d1-01.txt",
+      "bytes": 652,
+      "sha256": "7ff3bf387783d0bf9684deedbd5a7c84f3a108c6425d2047e14a6cff2a277116"
+    },
+    {
+      "path": "work/m2c3e/time-adoption/sqlite-02-final.txt",
+      "bytes": 648,
+      "sha256": "59032f89c9dca0ef473bb7705ac05bc5d7bf265c40d72c4df8eeaaa054e418ac"
+    },
+    {
+      "path": "work/m2c3e/time-adoption/d1-02-final.txt",
+      "bytes": 652,
+      "sha256": "48263c35c9ef3499f6296ebac470edbdff940024157d61af90ccf288ce7f157d"
+    }
+  ],
+  "scope": "Real service and atomic SQL integration in fixture-created isolated databases. Explicit synthetic legacy clock link, saved source and stale-history revision injection; not device/HTTP/UI acceptance. Main DB, production sources and Android candidate03 unchanged.",
+  "commands": [
+    "$env:HR_ROSTER_INTEGRATION_D1='0'; node --import tsx --test tests/hr-holiday-time-adoption.test.ts",
+    "$env:HR_ROSTER_INTEGRATION_D1='1'; node --import tsx --test tests/hr-holiday-time-adoption.test.ts"
+  ]
+}

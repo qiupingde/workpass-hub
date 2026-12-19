@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "sourceManifest": "work/m3b1/web-source-v2.json",
+  "frozenSourceCount": 38,
+  "sourceMismatches": [],
+  "webFocused": {
+    "passed": 29,
+    "failed": 0
+  },
+  "newProtection": {
+    "sqlite": 6,
+    "d1": 6
+  },
+  "originalRegression": {
+    "sqliteService": 16,
+    "math": 19,
+    "invariants": 3,
+    "d1": 21
+  },
+  "independentDeferredProbe": {
+    "sqlite": 1
+  },
+  "logs": [
+    "work/m3b1/web-focused-frozen-v2.txt",
+    "work/m3b1/quantity-protection-d1-frozen-v2.txt",
+    "work/m3b1/quantity-regression-d1-final.txt",
+    "work/m3b1/quantity-regression-sqlite-attempt1.txt",
+    "work/m3b1/quantity-invariants-client-sqlite.txt",
+    "work/m3b1/quantity-deferred-sqlite.txt"
+  ],
+  "boundary": "Function-level and focused UI helpers; browser acceptance remains pending."
+}

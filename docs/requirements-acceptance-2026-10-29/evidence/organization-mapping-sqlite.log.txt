@@ -1,0 +1,22 @@
+✔ authoritative facts are empty before explicit configuration and never infer old free text (54.857ms)
+✔ same names across tenants remain independent; foreign person and organization IDs are rejected (109.1279ms)
+✔ unit kinds, duplicate names, ambiguous groups and spoofed attributes are rejected (68.9828ms)
+✔ profile copies explicit stable IDs and inactive units stop matching while remaining repairable (117.1483ms)
+✔ role and employee data scope are enforced for every organization entry point (33.664ms)
+✔ profile creation, modification, deletion and person updates invalidate frozen facts (88.846ms)
+✔ a bound foreman can resolve their own profile without a site assignment but not unassigned peers (78.1367ms)
+✔ renamed, deactivated or deleted selected units invalidate the same submit guard (138.0273ms)
+✔ cross-company facts cannot be supplied to a commit guard (89.5402ms)
+✔ concurrent first profile writes and concurrent unit edits have exactly one winner (101.948ms)
+✔ failure in the audit write rolls back organization changes in the batch (64.3716ms)
+✔ current effective permission revocation cannot be bypassed with an old HR context (56.117ms)
+✔ 50 groups remain within the D1 parameter budget and are checked atomically (654.4086ms)
+✔ inactive employee cannot receive new organization configuration or workflow facts (58.8054ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5397.3559

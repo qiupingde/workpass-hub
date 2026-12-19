@@ -1,0 +1,1973 @@
+{
+  "scope": "C3B batch final formatted source/evidence integrity; complete HR goal remains active",
+  "baselineCommit": "f175c4aa6750908ebab65557c9cc67b5fdb9b1db",
+  "verifiedAt": "2026-10-27T14:32:58.328Z",
+  "status": "batch-verified-not-production-deployed",
+  "runtime": {
+    "candidate": "candidate2",
+    "sources": 53,
+    "artifact": {
+      "fileCount": 401,
+      "bytes": 86190179,
+      "sortedFileManifestSha256": "a5cd3c00304f9b438c3d8c0cf8c7ad80e55aebd0b7f6e8dcd9ac411b70b0604f"
+    }
+  },
+  "android": {
+    "version": "0.8.0",
+    "versionCode": 9,
+    "compiledInputs": 83,
+    "delivery": {
+      "file": "WorkPassHub-Android-0.8.0-debug.apk",
+      "bytes": 16423982,
+      "sha256": "67fca41397ff423ee4595c6e784a41582ab731c0312b1b26234d641e40d5bd4a"
+    },
+    "signature": "development"
+  },
+  "checks": {
+    "hr": 678,
+    "failed": 0,
+    "skipped": 0,
+    "newBackendD1Distinct": 21,
+    "mathTests": 19,
+    "mathOracleCombinations": 240,
+    "httpFinal": 16,
+    "androidJvmDistinct": 178,
+    "androidLiveStagesPassed": 10,
+    "androidLiveStagesAttempted": 11
+  },
+  "evidenceBoundary": "Web cases separately record passed/partial/not-run UI groups and compact AX limitations; screenshot count is not a test count. Refer to web-results.json. Source hashes after formatting do not claim an extra test run.",
+  "privacy": {
+    "publicTextFilesScanned": 152,
+    "actualFixturePrivateValueMatches": 0,
+    "secretValuesRecorded": false
+  },
+  "retained": {
+    "c3aArchiveDiffFiles": 0,
+    "android070Sha256": "2c9120ae7a577875351cc84fddf2d5db6cf73618ac5b92abd382b093dbb7eb33"
+  },
+  "sourceLineEndingConvention": "SHA256 records the actual local build/evidence bytes. Source files retain repository Git line-ending conversion; gitBlobId additionally identifies the exact cleaned content to be committed. The C3B evidence directory has -text attributes so its captured bytes are preserved across checkouts.",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 470,
+      "sha256": "724e2eb6d6180ddf38d46879766988f876c3da462a03e1f2c59d18fae4130775",
+      "gitBlobId": "c3f7c9c526db45dd8e3a430e319767987923e6be"
+    },
+    {
+      "path": "UPGRADING.md",
+      "bytes": 44279,
+      "sha256": "d850e7a54ecd7c5529f93e6f06817eeb0f3d0cf39db9cde2ca48a15dde93e99e",
+      "gitBlobId": "5e96ebda552f2c5376229eb303e5f95f6e42a8e4"
+    },
+    {
+      "path": "docs/HR-COMPLETION-PLAN.md",
+      "bytes": 15349,
+      "sha256": "4bfc69866fc365abb3a4ce08ca4833a0d1ae27038699f980ba5237ab0f4e9009",
+      "gitBlobId": "b60b2280d190f0eeebdbf016448fe1ce4803b872"
+    },
+    {
+      "path": "docs/HR-M2C3B-CONTRACT.md",
+      "bytes": 13505,
+      "sha256": "57ed56161cdd0b695376e98ebe764d54ea2dda0d39281d1024f533fb5c66c344",
+      "gitBlobId": "00e540be40288a7c58ffa831e21b737e6c3e5a18"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/README.md",
+      "bytes": 5272,
+      "sha256": "9fd32d0497b1b02c57fe02f10f0af3a2c198bccc8588208bc8091af373a929a3",
+      "gitBlobId": "e9cfca42515594fb071fb68db0c5580f66ca1b3c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/README.md",
+      "bytes": 10170,
+      "sha256": "8b6a585bdd685b346a89991b0ceb4fb716c1993e55aa55dae023192ef6090fd0",
+      "gitBlobId": "1d89efcf9b8c161159ca218e5fe189454b6ab276"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/apk.json",
+      "bytes": 1332,
+      "sha256": "18803638c27311ae528e971ba7abe3dcdb49599818111c82df195992ec15fe8f",
+      "gitBlobId": "790fff2504d280b99380d9efa5c38a3005684841"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/build-results.json",
+      "bytes": 1514,
+      "sha256": "42efd14c5913081df53cd584bf8b50b217fc0b98b86083cf15ff8a56d53b413f",
+      "gitBlobId": "6ba0248d1b3e321d44515b9d820fc636d5a9f17a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/compiled-inputs.json",
+      "bytes": 15757,
+      "sha256": "c533d04aa7a490df80779b7ab47e522555e26aef261cd8431dfc5fe612875c7c",
+      "gitBlobId": "ede9d82c78202cfe1e4e616b467a15f0aa7c039d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/expected-quantities.json",
+      "bytes": 3399,
+      "sha256": "fd82125a7b72c5d8a132a8679b4f1f9d99c7dcd0462fe284a3459d0951e5f279",
+      "gitBlobId": "9422c4f216b29f8c7352d64a4ad0cd029bb8b9d1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "bytes": 2028,
+      "sha256": "a7e6897a4fc2b115cf87409d6375be318a491f1fa2b4ee9e773f0cebf337af7a",
+      "gitBlobId": "02f88f616fd6a78a64d504b015e75fea659c3cff"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "bytes": 2437,
+      "sha256": "dcfe5729fe787e3c03736c525f2d429a260c0dfc3a06dd03cf4a1488676f5a19",
+      "gitBlobId": "1f41035f0e835fb30d12f99ee11b78ddb9d34a89"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "bytes": 2045,
+      "sha256": "047a51804149ed64672aef798cc4f8fd8cdb58a0754610e28a782aa3b987b37f",
+      "gitBlobId": "6f429e77b13a3c9561fd0ca0cab415a993b816e9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "bytes": 862,
+      "sha256": "be3cf677ed79384c36b4a4021a00f77c2aa33fc856312aa0e652472eba98b132",
+      "gitBlobId": "47c3d29074175a4036c8a8524ec80f61ac53f96b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "bytes": 1774,
+      "sha256": "9d377b3a948f91e46b8000c247b7e44e5e176b8ab6074eb093407b9511135a7d",
+      "gitBlobId": "62450e57e234aab36ba435256cda7ca0e83ad0f9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "bytes": 851,
+      "sha256": "1f7539731b076169b47ba6dd3f0f1ea9833668033921102e214e84c47631ce92",
+      "gitBlobId": "ccfb04dde8f03672200aafd764a7383b87abfee7"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "bytes": 1032,
+      "sha256": "5fd978b5c91f8e3d0fc0baac05aa83efa9847502f6a0f3178ccaef24f2c02511",
+      "gitBlobId": "6ccf7a9ee818f54ccfcda4945f6664b84c80faf5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "bytes": 3752,
+      "sha256": "f15703b787e2b75865ded995078f8a21f8f5e307f7c3c9902c9c6d38fa2c5d3c",
+      "gitBlobId": "69800779fc6d7d37935f90a449e21bc8f06feae0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "bytes": 2458,
+      "sha256": "b13a28f56048331d366a55609efde3a032d7a6c0489935ed2e18ab12351565e7",
+      "gitBlobId": "540ffccc0a5d8a9081f93eafd9090d5963cf9b49"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "bytes": 700,
+      "sha256": "2b71f0275c640230feb69ec5c18c9a9efe036eac94388497da00540f7adad522",
+      "gitBlobId": "fed5744ded66ba14246e6fad67d80dec6ba794f8"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "bytes": 2882,
+      "sha256": "0b33c3c6b2f2450517210c0c11c7e53c2db6b3bec8d2f933ed7e827fcf143de2",
+      "gitBlobId": "e80100949a83049ecb7a20a5025c310575c97f33"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "bytes": 1288,
+      "sha256": "3ef894ab8c12e7100e6d61a9e457f8655452041e1694bce07230d258ff9f7ee4",
+      "gitBlobId": "733f02d1c3cc42f77fb33f0d3c334c91a7107567"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "bytes": 4751,
+      "sha256": "90fdff2ee695ff6db436dcbc1568dee98cf5ff59280f12c2a1519b854ec66411",
+      "gitBlobId": "b5fd29f4da94f61467808f7b110fa458198ecbd4"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.WorkQuantityContractTest.xml",
+      "bytes": 4360,
+      "sha256": "598efbcd652f4215416ede2d1f5ecb88c6286420e055e5c49b9dc082ad979c57",
+      "gitBlobId": "2d0e8b90616c7c768edee3a6e126613f213da3d9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "bytes": 2028,
+      "sha256": "a5428490323c2dff278f83bedbece9b68a852524b766a89b85cc54d792a46f7f",
+      "gitBlobId": "9111764db6506465b9b9822b670f3d11714e29d3"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "bytes": 2437,
+      "sha256": "f4afa5e6f20916c32a77b479cb5f6c8f0c204929a7f2842ff719b317736f4e7a",
+      "gitBlobId": "55ee955222ea8c52471e3eb346189039aafe5acd"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "bytes": 2043,
+      "sha256": "8ed011055009a55fd5e887fe470a688a72e732bf29321f534b03c062a2e6561e",
+      "gitBlobId": "29c83d9d34ffe95d720d0c5dabd492edf053b2a5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "bytes": 863,
+      "sha256": "6825b8593323c20aa27f88924645eb5d740a7f9ff32bf525d1c8264c2929d194",
+      "gitBlobId": "45713cdccfede8f65948b24f5c686650e2cd4379"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "bytes": 1777,
+      "sha256": "c96cdfd9d7e9f7d68cdaf8b1d6f7c098702a9b944811dc13dd409dfab2e56204",
+      "gitBlobId": "b234ccee216c693fbf326fca450a321159eee0c3"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "bytes": 851,
+      "sha256": "0151cc2e148c741b8988be115d36b596f33885c3bf14aab62c0b98679a1ffb3b",
+      "gitBlobId": "1a17b2e20b9943f5e5973099b0acdb9934c04bf2"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "bytes": 1031,
+      "sha256": "6219080d3921cdba5a3dc75842add0c892d175d5d517c4b9428e331e5d0bfbc7",
+      "gitBlobId": "d081243c236d80c33e2728a82f324454a2367937"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "bytes": 3751,
+      "sha256": "ba01ac727fede6727a6bf259ea56f4d5966605018eb1108319b9f0c7da8168e2",
+      "gitBlobId": "243672173f843dd7d5694a2db0df2a1bbcf32132"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "bytes": 2456,
+      "sha256": "0092e02bd0c804928c68d435705dc612a68af01c89b515383d21e91229a4b3d8",
+      "gitBlobId": "afdff9820a3fbc5eaf6ac15d962ccb64417c804c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "bytes": 702,
+      "sha256": "2bd0a68b7933fc3fa53b3203a20eb25123b915db9bb0e4f0f2b4e285e2e12eac",
+      "gitBlobId": "3222899c4f3e6e09f91b06c57edfde399e8c8c07"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "bytes": 2883,
+      "sha256": "f8115b3ffcb239a8e8feae108f1f6202864ce8e94033c55f7e52a76163a0826f",
+      "gitBlobId": "b8aa221bfd5f5ef9b886f42538bb40ba765f8c0d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "bytes": 1290,
+      "sha256": "9e5e9dd70951184201eebfe62afc48a76be4c86b6aebc7f562457ad8f822c99a",
+      "gitBlobId": "692157abe5a0c9a7934924d4f7e1b37d6c7a77f5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "bytes": 4750,
+      "sha256": "79284af8fcc477bf99fcd9a1c220e633966327cbe4e8677851253d1bcd8e3c75",
+      "gitBlobId": "83eb4bb5837f8bf8d6cef27e7b6efa31566d1592"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.WorkQuantityContractTest.xml",
+      "bytes": 4357,
+      "sha256": "3eef9060fb05fe2991e87035ef627170fe833d7a7fcbcf50c14304080f7b536b",
+      "gitBlobId": "84778a2be79035fd0368c5d92b0ec13b6d953eb1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/lint/debug.xml",
+      "bytes": 31415,
+      "sha256": "18e47d6ace3e1d37b20bd5c04830d5c866803676374197e378d87b6c5bd74164",
+      "gitBlobId": "254fd51c7d3d18e1f8e5408979560f2a0ce5ef85"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/lint/release.xml",
+      "bytes": 31415,
+      "sha256": "18e47d6ace3e1d37b20bd5c04830d5c866803676374197e378d87b6c5bd74164",
+      "gitBlobId": "254fd51c7d3d18e1f8e5408979560f2a0ce5ef85"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/build-candidate-3.txt",
+      "bytes": 8473,
+      "sha256": "ce6ba929c9d6db5e2eaa8f759f5e8bd6951122822d40d9fa08274d715c1084ae",
+      "gitBlobId": "0944d7578013bb96f47eb0d0035ce019fb1b1401"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/network-transport-en-US-215901.ndjson",
+      "bytes": 474,
+      "sha256": "9780f1cd660f21fe27be430e15dfb1a090cf7250992b320dc118bdd49ffd1df8",
+      "gitBlobId": "b1c356297219ddb95e95fd494322c5bbd4aa1c5c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/network-transport-zh-CN-215830.ndjson",
+      "bytes": 474,
+      "sha256": "f99f9161f7cec29b04a59daca184c7f27d6bcc8ed8a9e35d11c8e6b1fec8864c",
+      "gitBlobId": "3aba7252c1d2c1c51cca8f1055fc11469d44b45a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/test-apk-visible-company-selection.txt",
+      "bytes": 3409,
+      "sha256": "99679310dad3376217ba3ff57860bbef135eb3c606a6fddfbe24d2a5d5a3c0ca",
+      "gitBlobId": "d32eb99cc8de8353c91870783e65265dd1d73bf1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/test-metadata-2.txt",
+      "bytes": 1832,
+      "sha256": "5b03c060a79a83e96107d1f7a8af14c267a6f4e6634788c39837e338b229bb3c",
+      "gitBlobId": "fe9b61a5a2af1a38925a887e0b7162c81d2492cb"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/test-metadata.txt",
+      "bytes": 4460,
+      "sha256": "5d7081e4fd3c12995896215908204bca5fbd5acecd315df37233acdb5f2b83f8",
+      "gitBlobId": "8c1fc064d863abaa2741f77dabcb7c33ea0e5f05"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/test-targeted-2.txt",
+      "bytes": 1798,
+      "sha256": "18c4dd4fcfa509e53a4c400db188aebb842fb9e0cfc78653016826861676d91c",
+      "gitBlobId": "0ff06d802e0d13e4386b5dc4ff6fde82eb6bb686"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/test-targeted.txt",
+      "bytes": 2583,
+      "sha256": "722eaeaf51f0362a8d46b45762daadf736208b0d51727054f50e33aea7a1318f",
+      "gitBlobId": "2352fc9b7dee5dbeb0f7b37bda76f65f0f21b123"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-employee-en-US-215533.txt",
+      "bytes": 845,
+      "sha256": "beabb345991f16afbdf646a694ca7a92963e3904c2a182ad008e29c5e17a2d69",
+      "gitBlobId": "672c6c5009e74e5f23574cd2c9e62e604a76588b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-employee-zh-CN-215122.txt",
+      "bytes": 2838,
+      "sha256": "aa976aa14135262a622c309c268f8bb31dcaa98294c10aeea417dd9bd6e8922b",
+      "gitBlobId": "025917b70f2ad372c1c4dc2ebb9eaee19cff9a32"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-employee-zh-CN-215434.txt",
+      "bytes": 846,
+      "sha256": "f2b0ee5f8ed2349d5f0eba73dc7910e7b590f3563ff4a8e704162837f1209be2",
+      "gitBlobId": "b53faee5a354bfa4bf4f9aa5aa89a0e9ea438fca"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-foreman-en-US-215705.txt",
+      "bytes": 858,
+      "sha256": "cea6d3d3974d7da145bcafc8e31e8f4bb7ec3bca3a6d65c9589f1a91b6256433",
+      "gitBlobId": "391e283f88045cdcf066360e0c9a0e5781a26d9c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-foreman-zh-CN-215617.txt",
+      "bytes": 858,
+      "sha256": "3981bfafbd0813b100f239d88688a27f3262cad74efa21cb33a6e1e6c8f3945c",
+      "gitBlobId": "b33e06e4dcc97b58b3f9e610743bbad6aa408c63"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-network-en-US-215901.txt",
+      "bytes": 837,
+      "sha256": "b42245461337772d5c783521536e99d0600696de6321172170fd7998cc092e34",
+      "gitBlobId": "f4d5a3846e55cbd18d2fe7310b6bc8be8cfa97bb"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-network-zh-CN-215830.txt",
+      "bytes": 838,
+      "sha256": "1c448af8c22e472243b7defb531d8168319331991b4ec3de665889e60f789b07",
+      "gitBlobId": "7eeed171738aacd54b4ba4ab6895c621d5174951"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-restricted-en-US-215756.txt",
+      "bytes": 848,
+      "sha256": "5489179915759c599b71fee665d9100dfc21f2080b88a69618d913e0b2e6f08e",
+      "gitBlobId": "c71e142d9088be1f7a15543fe17a9dc182e6c339"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-restricted-zh-CN-215732.txt",
+      "bytes": 848,
+      "sha256": "6ee3894226142cd8c4cc33c348049a67d738840644926db2e6b35f98f852f0ea",
+      "gitBlobId": "cf22cf3a4f81093b6669aecfe7eae32874ff0b44"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-revoke-en-US-220152.txt",
+      "bytes": 883,
+      "sha256": "f5d466fa7e029114f0b63393d085d1a050b41f70454ae9fc57dc3474125f4e43",
+      "gitBlobId": "7851c8df7e9b0118c2b678d167b34d09e17c86d6"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/logs/ui-revoke-zh-CN-220013.txt",
+      "bytes": 882,
+      "sha256": "3e53b1add6c54350c180186e2c6976f368e71214268b5b1f3e293ce0e35b8f25",
+      "gitBlobId": "90cb414b2562f6d20f1acb8c16c5809c13aecd19"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/manifest.json",
+      "bytes": 20171,
+      "sha256": "f165afe929453da93d74db76c927a9931cde38a6724a5da81015734f9e652364",
+      "gitBlobId": "dd5bd9cba1c29c5eea3ee0485aac354706ca6796"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/membership-control.json",
+      "bytes": 1469,
+      "sha256": "0d4f532c3bb53ccfdaf760c5c6975ad648bd651214627445b95a5b4fbf0e9bb3",
+      "gitBlobId": "e59af287ba012727402bb626e1e5f44a314fdb7c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/public-verification.json",
+      "bytes": 309,
+      "sha256": "b9ac8c53e07466f4ed213afbf4a512b63947b0066581d02ce5c51f894ec3d223",
+      "gitBlobId": "7c8146ebd6a3e6b6f3e554d163a53345e1624ac4"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-adjustment-explanation.png",
+      "bytes": 187182,
+      "sha256": "f5b6255a010efeb2c5d4029cd76eca922cc8bae425d7879c4ba5e57c33415147",
+      "gitBlobId": "fbfcfd02fc2b467b73686f6d784581809937dbf6"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-0-occurrence.png",
+      "bytes": 186101,
+      "sha256": "62f5d49d96cb546f2cddebd9ed5b9c9f8fccf231728663b31705420ac37b2a20",
+      "gitBlobId": "796aafa0ae030d1ab4537fbfb496470b977690c2"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-1-occurrence.png",
+      "bytes": 184020,
+      "sha256": "53f7bc22f53de75f2d9351cd074ec5c2036afd81b9b55e1124386fdf67f69250",
+      "gitBlobId": "108b849b0f96c22e218f87f5548b9311b988e41c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-10-fixed_period.png",
+      "bytes": 192139,
+      "sha256": "953dbfb33379bc03f572331ba9e31f1dfcc2e28241cc0edf348631e4bff5e11d",
+      "gitBlobId": "31cdc5a66818349fe9f3acc4805254c86faf6777"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-2-occurrence.png",
+      "bytes": 184020,
+      "sha256": "53f7bc22f53de75f2d9351cd074ec5c2036afd81b9b55e1124386fdf67f69250",
+      "gitBlobId": "108b849b0f96c22e218f87f5548b9311b988e41c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-3-day.png",
+      "bytes": 190122,
+      "sha256": "6910af78c19a06fc9e93eb7987eda17046eb85d3e75c2f93454827085b585934",
+      "gitBlobId": "fad3f5ee54f88884af2baf9104267d76280df21d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-4-day.png",
+      "bytes": 190122,
+      "sha256": "6910af78c19a06fc9e93eb7987eda17046eb85d3e75c2f93454827085b585934",
+      "gitBlobId": "fad3f5ee54f88884af2baf9104267d76280df21d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-5-day.png",
+      "bytes": 187783,
+      "sha256": "e722029c7951ed1040f24d1dc9761e5566e44c692706e19e889ef102910079d9",
+      "gitBlobId": "e8b5e9985131d4f752811c85a1795ad6a16a1ab5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-6-hour.png",
+      "bytes": 172614,
+      "sha256": "e85e73ede7bcba012b7b2d3d56fa6c8a861bc4df98d1260da8ab8409177dbcdd",
+      "gitBlobId": "56e3deff88e11955249c42c049f6374c1a76e287"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-7-hour.png",
+      "bytes": 172614,
+      "sha256": "e85e73ede7bcba012b7b2d3d56fa6c8a861bc4df98d1260da8ab8409177dbcdd",
+      "gitBlobId": "56e3deff88e11955249c42c049f6374c1a76e287"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-8-hour.png",
+      "bytes": 184825,
+      "sha256": "9bff9ddf31d3f5864c03dfc38f72c458dcd45e3e0d9d9d51c5cf4929b49f35db",
+      "gitBlobId": "0c4ac8f8f70407b62562b631b9e113f5c7a330f8"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-allowance-9-fixed_period.png",
+      "bytes": 192139,
+      "sha256": "953dbfb33379bc03f572331ba9e31f1dfcc2e28241cc0edf348631e4bff5e11d",
+      "gitBlobId": "31cdc5a66818349fe9f3acc4805254c86faf6777"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-confirmed-frozen-result.png",
+      "bytes": 191930,
+      "sha256": "9f936e5492ae566ca136099963ea295775ced24d12aa776cbdc101e0c29bd466",
+      "gitBlobId": "0eb4a8c4f7ed2aea004989dd99cb044db1e4e9b1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-exact-approved-source.png",
+      "bytes": 110410,
+      "sha256": "4eb99d196bbb4afa247d3058de0b22184218ff060b1ac7a67ba437cea24c508e",
+      "gitBlobId": "a0b7bc765a6507351060749882a20731070d9ff5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-exact-replaced-history.png",
+      "bytes": 198670,
+      "sha256": "010b10d188e9106a301407b84cfc9176bf94a99a8df6335f6f5f5fef9e2b63e0",
+      "gitBlobId": "cda9183cabad9772207c843f9220d90dfa31fb78"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-exact-saved-calculation-source.png",
+      "bytes": 183296,
+      "sha256": "236e33a0d459f77f4d37a21d8b82e6f07b1a2864d3cee4ca81444a9c6f72ad55",
+      "gitBlobId": "5f660d0b0594bf7333d4b5a2707980838438c3ee"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-real-second-page.png",
+      "bytes": 211912,
+      "sha256": "712be5d1f10d3b5a27268b97b432c7f13b34e3abedc392a944a99a9b916abd82",
+      "gitBlobId": "bd00c91228fb2f23c240ab81234e11777bf85006"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-en-unknown-is-not-zero.png",
+      "bytes": 196868,
+      "sha256": "ce3b0f220b4be174360746f2d4a5b4c6026927b5208f7a443602f0d4112d02b5",
+      "gitBlobId": "f125eae712648383020394447d1f226b0844e9eb"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-adjustment-explanation.png",
+      "bytes": 196877,
+      "sha256": "244d36336f1251c89a0068935df95dcfc7d42123590ec2cc471200fde86acd60",
+      "gitBlobId": "eb988094b1c51a24bb2e15015f4931688fe99b5e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-0-occurrence.png",
+      "bytes": 188432,
+      "sha256": "e92a65b95ff28acee5a99afeaf43eb7ee631d9a3882f6df571e6543a93687647",
+      "gitBlobId": "1c6d60758ec94c53be1db98bf24429edc4d9790d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-1-occurrence.png",
+      "bytes": 190192,
+      "sha256": "207677269fa20d5bd143fdb20c2fdf55e53b44acd3b0b89796a6181e2596b3c1",
+      "gitBlobId": "0a979e64898218235faee02eaf195ed66d5e8924"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-10-fixed_period.png",
+      "bytes": 197450,
+      "sha256": "8d0c8f53360c907eaa2ea52dc9c78b146da99794697388040dc5ef337b7b0b03",
+      "gitBlobId": "44d9ac485980a3a17390f0ab184134ac85307734"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-2-occurrence.png",
+      "bytes": 193692,
+      "sha256": "181140fd8096cbb527119964659cf6aa3c34d36f66e838cdbed84bf446e9f16e",
+      "gitBlobId": "280c61d50b826f2c99c5a6ed6907be4e567d2c41"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-3-day.png",
+      "bytes": 191765,
+      "sha256": "dd38d00ae1037d7d818f09d214e7b6db455f4c3376b07aca1edc6f8b56f2e80e",
+      "gitBlobId": "e75b3e78c3445b9b419849628c63bcb726d62741"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-4-day.png",
+      "bytes": 185101,
+      "sha256": "9f0f9216f9f20718cb68b655be768e677a999dc5772854d0e558ac61ff82252d",
+      "gitBlobId": "0ba08f082a71d17350f9a4d8d5214d8c078f15a1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-5-day.png",
+      "bytes": 185115,
+      "sha256": "7ef72464066f0a0cdf99e5c86293b33ea7c936a0d4601b0aa47984a5520f40b4",
+      "gitBlobId": "cf7684e7bb3e3156b9fc1a6a873a8b935814dbeb"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-6-hour.png",
+      "bytes": 193512,
+      "sha256": "75809d547e4e79383d33ae8d1b459d4777830eaccaf05803f29b41a9988cd822",
+      "gitBlobId": "be570e5f75c534fc8c6d04b01be239ce89a429df"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-7-hour.png",
+      "bytes": 187393,
+      "sha256": "dd4ea90d9e036efa304dfdfc919fdc019b5def524d0eee005bfc3206197541bd",
+      "gitBlobId": "c74e2ce18b4ea31603655dffa4d57fe5860444d1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-8-hour.png",
+      "bytes": 187393,
+      "sha256": "dd4ea90d9e036efa304dfdfc919fdc019b5def524d0eee005bfc3206197541bd",
+      "gitBlobId": "c74e2ce18b4ea31603655dffa4d57fe5860444d1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-allowance-9-fixed_period.png",
+      "bytes": 200315,
+      "sha256": "958bba3ea5403e9f8bda3754893c84853c7d701b577c2668f39c5582636dbcb0",
+      "gitBlobId": "72c942e54cf366a2f489e6b70e150bd97d5a6ec6"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-confirmed-frozen-result.png",
+      "bytes": 203613,
+      "sha256": "f88f62573f31f97618a909c742e29818328f76cb8da3734a07e275b97341d865",
+      "gitBlobId": "2af291fadf47d5b6277a040f9b32fa50ca2587f1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-exact-approved-source.png",
+      "bytes": 106700,
+      "sha256": "603a1234f6c3e11b3e28c6112f9c8348540f22843959ea75479c2af37114c4b6",
+      "gitBlobId": "dbdad8e90fb70d197989c25a0a4f191c0255f21e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-exact-replaced-history.png",
+      "bytes": 204710,
+      "sha256": "624279f4d775bf99ae526d9451c817d5c9c536ab494a90726cee8049312bce73",
+      "gitBlobId": "69ebcf2b01a28ec96bc271acbc3eb277eefd3d4f"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-exact-saved-calculation-source.png",
+      "bytes": 215897,
+      "sha256": "0e563b91395647c7510e25ef7a4db4400f39ea7c93740295dec86797cddaa470",
+      "gitBlobId": "26b1a75d3a3b79f3c52929a0919f39e161240bc8"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-real-second-page.png",
+      "bytes": 226163,
+      "sha256": "89e8feda6bb13ec9316a716a6ef5f6fb4660df77e8491460d65af76b5394acb5",
+      "gitBlobId": "a887ebe219a8c134768514fd85369273ee70a1c5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-employee-zh-unknown-is-not-zero.png",
+      "bytes": 227040,
+      "sha256": "5b47f2ac596d795cb590482f52e9bf1aee772a2909fad192a42021b67117cb67",
+      "gitBlobId": "c1e1f0984da8584a0090814d8818803fedc85e11"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-foreman-en-rates-withheld-not-missing.png",
+      "bytes": 181072,
+      "sha256": "485010b9247af48296c859de539d44cbf832acdef3ae6e578f03e25bb0016afe",
+      "gitBlobId": "3616932b788a32d85bfe346e016e668e40756cc8"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-foreman-zh-rates-withheld-not-missing.png",
+      "bytes": 189266,
+      "sha256": "f081881cedac25a11a5d3abfdca220194c80bb0031b317c6430e3d45b306a367",
+      "gitBlobId": "f2190ea22c2fe4b1068dbd32dce96c5e22ca7846"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-network-en-exact-result-restored.png",
+      "bytes": 192410,
+      "sha256": "e987df04f729233c4d11ae4d8536a986872f39b165560c9cce10f230406d120f",
+      "gitBlobId": "3bcd6569f3124272fd16ae21bbd98237d4f676ef"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-network-en-tcp-error-old-rates-cleared.png",
+      "bytes": 78874,
+      "sha256": "d28f0ca808b687d47156767ea482badc7669836d14b056fea2d3f0a0ea56a332",
+      "gitBlobId": "36f5182ea2ebf7a4d0a22cf491f397d6e007b4cc"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-network-zh-exact-result-restored.png",
+      "bytes": 204028,
+      "sha256": "07a3621e6964c6cb4f4c2f7df8484049c6029316e1eb2dbc3c027b1e684fbd3d",
+      "gitBlobId": "ec8f85726ff14532633a57c77dbcb96685b0fc31"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-network-zh-tcp-error-old-rates-cleared.png",
+      "bytes": 85002,
+      "sha256": "74963b9aaa66d770d9ab040a1e1bb38b83377be828c510b60b19ba013a76d3dc",
+      "gitBlobId": "51188b9e656d51b8e8a475a0074f9b6acd62d9a9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-restricted-en-partial-scope-hidden-target.png",
+      "bytes": 186677,
+      "sha256": "313241ab84a187c7694bca86ac7124a8e466531b902b041c39a7398cd2fa4ba7",
+      "gitBlobId": "42a115dd7413ff0666862b2b1c74e683ea4554d3"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-restricted-zh-partial-scope-hidden-target.png",
+      "bytes": 185697,
+      "sha256": "4a7a45b84b0fa13b0af5b1284799c7a7d70362d1e273bc061df2565ce1d6c40b",
+      "gitBlobId": "8749f54924f8e8bb11be35edff1d7d2951dc5594"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-revoke-en-membership-revoked-detail-cleared.png",
+      "bytes": 80447,
+      "sha256": "b31ab8b38a6fe498cd8fa3f53d1e01153db4c2029c31a9352a63b59ca362fd3a",
+      "gitBlobId": "628fbfafe09dfa9eda02db9e596ad2ec07e0871b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-revoke-en-restored-fresh-authorized-read.png",
+      "bytes": 192483,
+      "sha256": "bcb1e62e059d52489f2aa6de2ab9ab2c596365205f77864e7851a844deb0f196",
+      "gitBlobId": "ef746e696592bd891d5a50fe59c3a74b68bebcba"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-revoke-zh-membership-revoked-detail-cleared.png",
+      "bytes": 78228,
+      "sha256": "df4ea81be8f33ebd99a5b5ffd3c582c0c657ba87b1a2732c3a2a53c5b40621c8",
+      "gitBlobId": "684f1b95e0b0b664f99a1caa67ecbb82dd673453"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/screenshots/qa-c3b-revoke-zh-restored-fresh-authorized-read.png",
+      "bytes": 203745,
+      "sha256": "9df9d2f1dad6c369cedf19ba145d20389702d647f7f8f991c0f23b4ed9e5fb08",
+      "gitBlobId": "15dc678a8c8d0cccde24b6b84b65378572560818"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/security-review.md",
+      "bytes": 7562,
+      "sha256": "f7984563d1aa8db989e57f7d775721210ed1c5de0ca162e07cd58108f9877023",
+      "gitBlobId": "39f86886928ac26baa3b64e3d5dc0e2b252d590d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/source-manifest.json",
+      "bytes": 29540,
+      "sha256": "fdf70faf82a97604cde601313401d3b7855325d6e77c9f29080873ea4a1cd82d",
+      "gitBlobId": "f42e4a7931f7e37a4b3e4257e54aa4b73aac2253"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/ui-attempts.json",
+      "bytes": 3099,
+      "sha256": "3ec437aee87934b56e885791db784570aad229a24b87104994f2ceddd3db7f60",
+      "gitBlobId": "9ef8d8605c4febda8c55ea0c99a08e3967a91427"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/android/ui-cases.json",
+      "bytes": 18335,
+      "sha256": "a7c57cc84dc8d5301f4f870c82551123d6d55a223959544b204ff9196f8f2c31",
+      "gitBlobId": "94b939d8ff2ad581abed9bc1154cc1bbc18a488a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend-results.json",
+      "bytes": 31460,
+      "sha256": "d8c6459e7893019e472f0e62ff65a5bdcd222aeb6ae5e376251903a9a59c22c7",
+      "gitBlobId": "d9d4b92e83120313f7e16797ca1d0c1ae1e7122b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend-results.md",
+      "bytes": 12068,
+      "sha256": "348e47ca8a9e7e2f851340d23707c87ecd557d77f8f3343476e38ffa2c2e73d6",
+      "gitBlobId": "79119c3254c7d1e9e5fd7e4df48e4cba8afc418d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend-security-review.md",
+      "bytes": 5524,
+      "sha256": "65e7fc3ae3f5fefa9d034bdf0b2b357476db2235fccb6459330587070efa4ca4",
+      "gitBlobId": "1bba26473b75516d475919be9f26b4e8e02e9633"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt",
+      "bytes": 4526,
+      "sha256": "7824e52260954582a62567e83d574e06fab80aca18f77e9dad40d47f304ba6a4",
+      "gitBlobId": "cb8f63e8d836c5c724a8048abc0e4cb3058ab0f8"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+      "bytes": 2367,
+      "sha256": "1fc861eaa4ba81512a8eab1adeff065a028e1a70323dd0c0573660132d345801",
+      "gitBlobId": "e3dc1bc14fdcea2a550b9ba9e06a7cc1c71bb157"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-d1-first.txt",
+      "bytes": 1625,
+      "sha256": "fd59753b93e84f89fdea5cd417da51e9403fc3940d31cb50320e1ef5f00f1fb1",
+      "gitBlobId": "8badd7fada0583e4663bae7be6c01f6a2147c47b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-format-final.txt",
+      "bytes": 136,
+      "sha256": "588073be74c7bd5c3d9b128eeca92f436f559c45d610c47449245745d6878c80",
+      "gitBlobId": "4a04e03a6ba6d6e92e26cfb6a73f31dce6c95c72"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-rich-d1-final.txt",
+      "bytes": 2245,
+      "sha256": "290ec9be8b4875b87f6257bc33e84e32a2d4565e86b887d43e3f002014fbb19e",
+      "gitBlobId": "ec8c7aaccf48c8e6b1b3879d85462039a06e0fd7"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-final.txt",
+      "bytes": 2106,
+      "sha256": "f626d373c196f02ba44f37993cebe99c492272d6041a3086e91378316d19e535",
+      "gitBlobId": "fa9bab204f5cf27cbc4ef4c8b2b1ebd77b79e0eb"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-first.txt",
+      "bytes": 10110,
+      "sha256": "8f6e1966e201923b519ad080d577e1d031ae1b19c8d1dca22bc51cda7d3d7f3e",
+      "gitBlobId": "271ef3121092a610d25f36fb47b437f0c5ce37db"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-second.txt",
+      "bytes": 2443,
+      "sha256": "15ca654454f26dc4cfcabb265ddf0f2f8ad438d7465b4deaf70ff74f20f9d075",
+      "gitBlobId": "cc73ff8a019de200a98aec1eb0a3888cfc17e077"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-third.txt",
+      "bytes": 1618,
+      "sha256": "7ad03497377881b02b628110d86911f586cddd16ed4747649d06586a0970eb18",
+      "gitBlobId": "3e28299e2582e0ba84179ecb12b57c372a0211f6"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/capacity-sqlite-first.txt",
+      "bytes": 1239,
+      "sha256": "dea86e93e4530d0c9bf4b25030cd48cd8f7e6803480e7f9ea296d46c6066a2ae",
+      "gitBlobId": "63a4a7636b9ee3b652b707f9b23d70d7ba98d7e7"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/capacity-sqlite-second.txt",
+      "bytes": 1059,
+      "sha256": "8bbea8eaf82c005f9022894ca95636c4b019985016d0e772c911e519ed48886a",
+      "gitBlobId": "7254ff173b18264ffe45e5509b230c72a4737438"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/finish-web-recovery-evidence.mjs.txt",
+      "bytes": 3457,
+      "sha256": "ec3487fd3401394d37cd0efd0427cabbf1982fe27d0d0af27381cd0b3c049ee7",
+      "gitBlobId": "b607fd5a1e2abd4f4a2a4c7f628e9990b18a2c7a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/migration-sqlite.txt",
+      "bytes": 460,
+      "sha256": "88a087f54d5bf1952b753759f3ccf656d47204a949dd2d2fe69f3910c571da05",
+      "gitBlobId": "94e0fdfdd897bd2cb1edf9bf655210025603f2d0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/prepare-web-quantity-fixtures.mjs.txt",
+      "bytes": 6327,
+      "sha256": "4971894330a3aff714e5036161883d85d2b06c2bbbb85ed9c0bbe8276a1c7ca3",
+      "gitBlobId": "41d279eaec85fe4c388f3f9b17897fbd3371bfaf"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/rich-capacity-d1-metrics-acceptance.json",
+      "bytes": 3203,
+      "sha256": "5803ab8391a53397e4cbb61e3b09c2884e5d58c02a4c89d19c12cdc656e9902e",
+      "gitBlobId": "ac4642560dd4756d434ed0b7ce49db9f1a7cb224"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/rich-capacity-sqlite-first.txt",
+      "bytes": 249,
+      "sha256": "3061afeacb41f649f86b07c102b414b0f1f0a8a7818329c12a41ff8d63c18564",
+      "gitBlobId": "5b453254618f7fbe10fdf571614d543ffec6dc8e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/verify-web-recovery.mjs.txt",
+      "bytes": 4525,
+      "sha256": "a16cffec48e54524d51e55b1e117c49217d6fbb560fe4fad2f5526b20a0b378e",
+      "gitBlobId": "dd63aa0870b74208a1cf8dd1717a0e34725eb5ae"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-fixture-run.txt",
+      "bytes": 3211,
+      "sha256": "baefa92c905132fb8b0cf02cb00427fb16547bca098f768fa88b257b88aade8b",
+      "gitBlobId": "7884bf940d5d6a897dc6c93d8dbe31590901a8c5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-fixtures.json",
+      "bytes": 6446,
+      "sha256": "5619db5243bcb10ac20bb2acec475e962d94fc8cd50d0140e3a65cc3e95a7b45",
+      "gitBlobId": "56762c6b9cd809bf86fbef234eb77b8f5aea875a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-preflight.txt",
+      "bytes": 2283,
+      "sha256": "62309f50e370ec6fa7413359ddb9cd20a5623df282fc183cb897067dd34da620",
+      "gitBlobId": "e73c72c880e3944efff0848911ff47b7fddabf6a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-followup-state-assertion.txt",
+      "bytes": 515,
+      "sha256": "29516d06dc12f097a175bb9a127ef18c25e96bbfeb84e2203174766d2ea5b1c8",
+      "gitBlobId": "222b8c6b9c92d449f53ad88d066e0954f5ee08b0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-forward-proxy.cjs.txt",
+      "bytes": 5946,
+      "sha256": "73edd1f59bd992f78e86485b3d62a52bfbac4fed9809dbcdfa1902058287de1e",
+      "gitBlobId": "2dd71cb0c82af3de1609a8d087fd650ce050a942"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proof.json",
+      "bytes": 3884,
+      "sha256": "127ba78e67c150daab1b57c71af46a0d005818be8052aa2a7c6dcbc4399c7952",
+      "gitBlobId": "7042ababbb679fdad58c92b9ac16abaca3141348"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proxy-note.md",
+      "bytes": 2904,
+      "sha256": "21b9b752375ea1028f254a89f17175558350234179494e13df0933d79eb77086",
+      "gitBlobId": "68adbc7215d5515d6bb54b8fd453d1fb45afd7f3"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proxy.ndjson",
+      "bytes": 1457,
+      "sha256": "0ad6ece7a8f0dc2d7cb7da6ade4e090fe5a80e30fcee44c7fd3dbb04bea53424",
+      "gitBlobId": "5883b05362839242e5d1b4613699e87ab14715b4"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/math-independent-review.md",
+      "bytes": 10909,
+      "sha256": "2b7ab74563e59d3c51e7caa28bf7207393419b3d2c0f3f03b048001d7711f636",
+      "gitBlobId": "09f8beab5688503e8d234c39f6630beca157f63d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/requirement-sources.json",
+      "bytes": 3748,
+      "sha256": "ab6b6e415a37f0ffa0785a5139b40fbad6c9572087b97d330a6256a0911f1991",
+      "gitBlobId": "241ca75052ede06837d4598a114ef193895b0ac8"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/requirements-scope.md",
+      "bytes": 16469,
+      "sha256": "ba7f27d34fbc42c1188a57d5195ae64558419f7ab359287950be118ad588d2d1",
+      "gitBlobId": "f51d8d4de6711256befb11d1fb12271c76d7bd21"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root-results.json",
+      "bytes": 17271,
+      "sha256": "e2721de28e8c162dc9839ae921d3253841e407d692086905bd07d989443af2fb",
+      "gitBlobId": "a76378ffbf7d04c425c87cbffc05823cdb7eed56"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root-security-review.md",
+      "bytes": 4308,
+      "sha256": "3a43502edcdf26b7bfa18781f09a52dfdeb082118486aa841d30e00763f5c473",
+      "gitBlobId": "728d757ee59e71c5d32a79d2f65f648921a53de0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/android-cases.json",
+      "bytes": 3399,
+      "sha256": "fd82125a7b72c5d8a132a8679b4f1f9d99c7dcd0462fe284a3459d0951e5f279",
+      "gitBlobId": "9422c4f216b29f8c7352d64a4ad0cd029bb8b9d1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/attendance-replay-d1-focused.txt",
+      "bytes": 238,
+      "sha256": "24824fddaa49c7433c8b285311500531d476d29032c5c80d523c0ed33d56df06",
+      "gitBlobId": "f245c486852c9b4cdcb4c7bd4559520aa17fbd5c"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/attendance-replay-focused.txt",
+      "bytes": 236,
+      "sha256": "8491284526ebc30c14d9c565b377407c28f7e9816f4745d8b09a2085365019ef",
+      "gitBlobId": "cd167da176a3338e53c640fe46247db475cfd017"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/build-candidate1-manifest.json",
+      "bytes": 8504,
+      "sha256": "a4e4dfddd66485e5e64a985b788092e0bda85f12c5056f45ce39c2a33c945bde",
+      "gitBlobId": "84280514bd7f6a3aa6428cf0ee281edbbd57d256"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/build-candidate1-sources-before.json",
+      "bytes": 7727,
+      "sha256": "9248ae578d61f1c508a5d9a8bb147b39e61ebd6d29870184a76d3caf7e6fd132",
+      "gitBlobId": "12e8beb13efe3df6d1d8c00196c6a1ca916acb1a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/build-candidate1.txt",
+      "bytes": 60347,
+      "sha256": "8e843cacec69c26c51420345fda0cb054b62d02b33ddf478cd2d8c34f84c8d62",
+      "gitBlobId": "edcc9268772e8c017b175086e220e352c8e7b0b9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/build-candidate2-manifest.json",
+      "bytes": 8504,
+      "sha256": "3ce620f35078670f127098c7b4643ed52bbd69c8d5d5cec33a4a46baa1496966",
+      "gitBlobId": "1d2f03930366b05bca16d213b7e0cc8a4a7e9cd7"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/build-candidate2-sources-before.json",
+      "bytes": 7727,
+      "sha256": "9b351dcd7ab3f1c52162bf021e710eef47990e600ce5c6ccfa4627d27f9f9f35",
+      "gitBlobId": "9e8ed6b88a9c97f82c56214f29031a4c492dfeac"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/build-candidate2.txt",
+      "bytes": 60635,
+      "sha256": "a24f4482309e3fc80b17b8899f681d255c77e6790c3874b16b87d9a0b45756b1",
+      "gitBlobId": "6cd73a61a7bd7b59a86455bd4f9e7f71b159c185"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/capacity-d1-first.txt",
+      "bytes": 2407,
+      "sha256": "168b73e92440ce9752cecf47ebf8ddfb312f8dc266a16bc929aa133430c71737",
+      "gitBlobId": "58605ccdf7095c5230bb82650e81bf5cf53ef748"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/capacity-sqlite-first.txt",
+      "bytes": 1239,
+      "sha256": "dea86e93e4530d0c9bf4b25030cd48cd8f7e6803480e7f9ea296d46c6066a2ae",
+      "gitBlobId": "63a4a7636b9ee3b652b707f9b23d70d7ba98d7e7"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/capacity-sqlite-second.txt",
+      "bytes": 1059,
+      "sha256": "8bbea8eaf82c005f9022894ca95636c4b019985016d0e772c911e519ed48886a",
+      "gitBlobId": "7254ff173b18264ffe45e5509b230c72a4737438"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/capacity-sqlite-third.txt",
+      "bytes": 258,
+      "sha256": "41e883c241992954535c8bd0df5f6bd6b0ba6409cf1b246cea773cd648963ade",
+      "gitBlobId": "750dbc03b0cbea9f8e6687e0de184d1ce35fdf03"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/capture-candidate.mjs.txt",
+      "bytes": 2535,
+      "sha256": "095c000ad34f434c59379fdd019cf0985e153961fa555237c9cdcf7bf3a9c816",
+      "gitBlobId": "eac0f1ed78997e299e3587aac1388fe5a6eb5a6e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/d1-migration-probe.ts.txt",
+      "bytes": 6420,
+      "sha256": "f57d3beb5199725b51c0f1bc412da0c127a960be3cc9c1d021f79097a38842ae",
+      "gitBlobId": "844b08dc1913a52d74f83a5457a5a79b8a222515"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/d1-migration.json",
+      "bytes": 722,
+      "sha256": "dbc747f815d850984b0b1ea4a8617d3f4871f38c17175afc5946b9bb3bb3fcd3",
+      "gitBlobId": "7cfd90b50e50ff1bc62924f450e7a7e7f9cd7bf9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/final-evidence.mjs.txt",
+      "bytes": 10371,
+      "sha256": "1165b552d0ee0fc33586c2577a5adcea06d01509a2fcda30f4a0b2d8c6c024a3",
+      "gitBlobId": "eae4505d3165d003695c95082a95dbcdc20d971f"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/hr-suite-candidate1.txt",
+      "bytes": 72511,
+      "sha256": "0136e893e79db0fec140af64ddc62783692eac58b7090d0678ff0ac9189c0459",
+      "gitBlobId": "396cde4f5645917bb34abc0500a7d699a31043e5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/hr-suite-final.txt",
+      "bytes": 71657,
+      "sha256": "f4888f7a0845f313e6eef2ed66a2c5879862b259f7d2eaf5b98ed87945b02e83",
+      "gitBlobId": "72e2fa215c3e46816af51737ec5acf5c89a546ad"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/http-acceptance-first.txt",
+      "bytes": 1080,
+      "sha256": "c4f89e111a5f9570afdd14efe0c753732bfc57dae9324e0b2a49b51d9f3ae9fe",
+      "gitBlobId": "4bc3f3547a3bc234e7778f2527dd30f4c86be5f6"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/http-acceptance.json",
+      "bytes": 2335,
+      "sha256": "2cbf8de24fee42bf79144aca6aa90ab58082a0544bd865152a904954726dbb10",
+      "gitBlobId": "af7baa981390799c0d5b46feb1e1660fcf57aa27"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/http-acceptance.mjs.txt",
+      "bytes": 9736,
+      "sha256": "5dbfb676232cbbeaeac54c304d03bc0efa9cfab2531cd1baa79e3ec7ebda92c0",
+      "gitBlobId": "7f233d630556061a306223511c283cf28f847204"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/http-final-first.txt",
+      "bytes": 680,
+      "sha256": "15bd504308b8be7a9c73c9cff56fa146d495cb4d9cbf02e2d7b51f31b84c7063",
+      "gitBlobId": "1e78ee746e76152a535301d8058aeb15e05e9164"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/http-final.json",
+      "bytes": 1798,
+      "sha256": "ce3f2df83c8090739220e557ed83be213b577d80842fff103b6ae71d56599145",
+      "gitBlobId": "343d6c55a1670106a756af006973eb3c7cdcd702"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/http-final.mjs.txt",
+      "bytes": 6881,
+      "sha256": "5679d73ec5adc7dba8c28d8886e0a2b95f5a8fea673aca125ad974f4b5336f4b",
+      "gitBlobId": "e7abc5208f76d326a6eb40aff764c7f570e10c65"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/http-final.txt",
+      "bytes": 1121,
+      "sha256": "5588cfc8fb6f83af7754b01685a728b68fc7d30483f3d1b6d5d699a16ac6fba1",
+      "gitBlobId": "7f3d5e4ec53f951519df1d9a89bed9affd373cbe"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/invariants-d1-final.txt",
+      "bytes": 516,
+      "sha256": "6ca87e5512af57a0efe64b9e0bbc5d0bf37f03bbda99530d40f769ab3b085cc5",
+      "gitBlobId": "71b3659a1d8026bb386b1b092017bd8defc1e40d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/invariants-d1-first.txt",
+      "bytes": 517,
+      "sha256": "825ad3969f998c741e46a0bec2eab40e29d29e61f781a8cc4b2adea1e33e1b80",
+      "gitBlobId": "f527dc2491456a57303250805e1470c4d010a589"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/invariants-sqlite-first.txt",
+      "bytes": 513,
+      "sha256": "c2c72c368b45cdb691330e26e9bc2a6cd53ed7192eb8f8a75f21d3a4727754e5",
+      "gitBlobId": "b8d9f38db126e44cb8e0bb464e92accb7f2ffe2e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/local-migration-apply.txt",
+      "bytes": 413,
+      "sha256": "b66a8a775de6e2a38426fc3a8f86e971d015b43f51666374257d724fb2261eb1",
+      "gitBlobId": "0c8968fae310e3889d9fba7d0155666e27e04679"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/local-migration.json",
+      "bytes": 551,
+      "sha256": "01faeb50b4adb93a8ee4a71a73b5b99811b60d5f47fd862fd58529d35d6b1a57",
+      "gitBlobId": "94a139b0b9a8555d9852f4acb53c5686be33893b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/math-fourth.txt",
+      "bytes": 2057,
+      "sha256": "4c3c9dbc2264537b514d2d9f78a3aa09bbeacd56f91d1910a4e2601e9cd38fef",
+      "gitBlobId": "07e1d9b404376c16d724c5ee763327874249f1f3"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/migrate-local.mjs.txt",
+      "bytes": 3676,
+      "sha256": "8342ee0ce76bd56178fd76b2ca9ebc7839fc18b87b781e93d07fcc4896cb6801",
+      "gitBlobId": "e98c8bcfa251d1aa71d4a7a554402e195dc88b2e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/migration-copy-probe.txt",
+      "bytes": 419,
+      "sha256": "62dcd15ad853ceb72ac69bd33769195ca6754f616e522bd9cb9e0b22f8a86859",
+      "gitBlobId": "63c708d11d5dedb96bf230b4382b347710dcca5f"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/migration-probe.json",
+      "bytes": 557,
+      "sha256": "d00c8fe8e92ae74847f10050ce2e6cab14f3df1b2776dacd0768fd52d7d70843",
+      "gitBlobId": "a2e9d5668dafccf4aaa389308ce33d334186dfe5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/test-sources.json",
+      "bytes": 1286,
+      "sha256": "9c55cf89accbe9ed189b04a9b7be5d95348f6d59e84d3e251ea935bc76b3ec58",
+      "gitBlobId": "e9725b6d49efb4595137ab643d4a4e1cd7992abb"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/typecheck-candidate1.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobId": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/root/typecheck-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobId": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web-manifest.json",
+      "bytes": 20032,
+      "sha256": "3e5fff8ad677598e3d3f3906b1cc9df465fb5b4f52a6423187b104f9e1f00a32",
+      "gitBlobId": "a68e14495b7a79df4e359eee430278580a70c801"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web-results.json",
+      "bytes": 15927,
+      "sha256": "533b6c5ef235373d6b850b8ba368735646b225c6b28fb78687be787d871f37ac",
+      "gitBlobId": "dd45b2aeaf802ff040c5fe9f8edd325a9812ff49"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web-results.md",
+      "bytes": 25861,
+      "sha256": "3e826f4848a78b54e4a04995d787d933697a4c15baa0ea89604afd00e14194b5",
+      "gitBlobId": "7fdb0a970e4d26a0b6b0a23f61d2f5788ffd20e7"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web-security-review.md",
+      "bytes": 8651,
+      "sha256": "c86baa7ec00e7c72150c84119edfc61d3460a9a1561f30b1c06ed749627ae8bc",
+      "gitBlobId": "bd0a977ea2309b950f0cf61d310bfb757f1283a1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/01-unconfigured-readonly.txt",
+      "bytes": 339,
+      "sha256": "0f2941ca8f8f7c1d09a912f78048beeb10ef940c63920c328b79de78af145fa2",
+      "gitBlobId": "ec90377405ffa1f31abef0c7be5a4f6f07c92fd9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/02-unconfigured-hr.jpg",
+      "bytes": 60969,
+      "sha256": "c71c980ae9c04cba8447dd8f3c09b0c5e5ebed04d560049e08b574990ff234be",
+      "gitBlobId": "fbb0458f7d6ab6937cc8839fc6fb4fb626459a76"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/02-unconfigured-hr.txt",
+      "bytes": 339,
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "gitBlobId": "8564116503ddbaee4a0c2a0cca07161bae29ea22"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/03-incomplete-publication-blocked.txt",
+      "bytes": 451,
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "gitBlobId": "5624693b9a49c8ca9b223b63f51857b8cd8f020a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/04-example-mismatch.jpg",
+      "bytes": 81040,
+      "sha256": "51d45f640f8c56b037a4c61615b4f52ec9926491c3f96418f2b9f493e930465f",
+      "gitBlobId": "cc26235e5d3e44044fdbc546fabc47467a8584e6"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/04-example-mismatch.txt",
+      "bytes": 451,
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "gitBlobId": "5624693b9a49c8ca9b223b63f51857b8cd8f020a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/05-example-pass.txt",
+      "bytes": 451,
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "gitBlobId": "5624693b9a49c8ca9b223b63f51857b8cd8f020a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/06-real-source-segment-preview.jpg",
+      "bytes": 79926,
+      "sha256": "56273341d616c273d7cee5c2e18ccbc2ff34eb2fa7d13fa785067546c3ffbc28",
+      "gitBlobId": "19ad06be751c66cccc2b7121962fcfceeb308698"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/06-real-source-segment-preview.txt",
+      "bytes": 3085,
+      "sha256": "d336adb7c74a02f6bded76c9afa64c5ec1509866d23290ad61c96ffd64b5577b",
+      "gitBlobId": "e0997142d763761154542a59117c4c871db4ee03"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/07-hour-example.txt",
+      "bytes": 339,
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "gitBlobId": "8564116503ddbaee4a0c2a0cca07161bae29ea22"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/08-day-example.txt",
+      "bytes": 339,
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "gitBlobId": "8564116503ddbaee4a0c2a0cca07161bae29ea22"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/09-three-units-preview.jpg",
+      "bytes": 82990,
+      "sha256": "221c4c519af055534d040eb1940819fb85e9a3763b9efb6bf4ea171b81d860ac",
+      "gitBlobId": "fdde2285df3e9a6410a01daa0723ba756697ecea"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/09-three-units-preview.txt",
+      "bytes": 339,
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "gitBlobId": "8564116503ddbaee4a0c2a0cca07161bae29ea22"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/10-partial-month-blocked.txt",
+      "bytes": 339,
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "gitBlobId": "8564116503ddbaee4a0c2a0cca07161bae29ea22"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/11-fixed-month-split.jpg",
+      "bytes": 75157,
+      "sha256": "c2270611087240f2de4fec0e3de373b4f51892c0d12ca1a9cec1459fc254057d",
+      "gitBlobId": "fc9ee9e6a7de47cdecc40d91f5517357aca0e647"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/11-fixed-month-split.txt",
+      "bytes": 339,
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "gitBlobId": "8564116503ddbaee4a0c2a0cca07161bae29ea22"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/12-fixed-confirmed.txt",
+      "bytes": 437,
+      "sha256": "03975c5b331d3aa075c9b0be0f3e150d60ae3a48c5aec0cd7662c398fe30b3dc",
+      "gitBlobId": "9563997f90e22d98787c83484d4cbda7709bb6d1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/13-unrelated-future-policy-still-current.txt",
+      "bytes": 437,
+      "sha256": "03975c5b331d3aa075c9b0be0f3e150d60ae3a48c5aec0cd7662c398fe30b3dc",
+      "gitBlobId": "9563997f90e22d98787c83484d4cbda7709bb6d1"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/14-unknown-confirm-response.txt",
+      "bytes": 437,
+      "sha256": "5764f1ecf2294a867f98e3ffb457df4aa1a6a9bd242cea5169faef24fe80c454",
+      "gitBlobId": "71c9042083ba9b1ad41c1b5a5b19be7bb59f8670"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/15-refresh-preserves-original-request.jpg",
+      "bytes": 85214,
+      "sha256": "4f38bedfd5c84305ad9e5df8e926337ed9ec56c58e3bcfab56f0a1628d5016bf",
+      "gitBlobId": "55fd35840c75d32487299ab3da96a3de29d9f18d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/15-refresh-preserves-original-request.txt",
+      "bytes": 437,
+      "sha256": "5764f1ecf2294a867f98e3ffb457df4aa1a6a9bd242cea5169faef24fe80c454",
+      "gitBlobId": "71c9042083ba9b1ad41c1b5a5b19be7bb59f8670"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/16-recovered-confirm-same-record.txt",
+      "bytes": 7701,
+      "sha256": "003bc7262e149172cec5bdd59df112fb0cb71d60a28d923eee18d35ba651cae5",
+      "gitBlobId": "9d436a75ba8ca9671125dd11510cd91f5f4fe405"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/17-offset-policy-test.txt",
+      "bytes": 451,
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "gitBlobId": "5624693b9a49c8ca9b223b63f51857b8cd8f020a"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/18-old-confirmed-stale.txt",
+      "bytes": 437,
+      "sha256": "0a2fb5c5c37ea50d6864652cc44f8efc1215989faac080df83bcc1087561429a",
+      "gitBlobId": "f28709ee94b1d43a32d92a5768f31139e0e5b4b0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/19-replacement-draft.txt",
+      "bytes": 437,
+      "sha256": "c93fa38e383a2cb751290ddb7f481de8cc8d6a52cdde1eb3a1706afd4f6a5aa9",
+      "gitBlobId": "1df995dd673245bed50005a8e677bfb9bea3eac6"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/20-old-still-confirmed-before-replacement.txt",
+      "bytes": 437,
+      "sha256": "0a2fb5c5c37ea50d6864652cc44f8efc1215989faac080df83bcc1087561429a",
+      "gitBlobId": "f28709ee94b1d43a32d92a5768f31139e0e5b4b0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/21-replacement-confirmed.txt",
+      "bytes": 7665,
+      "sha256": "a5ef9a58c6fd86fbc280580bff1b246a7958580dd8d67780a561104d5df7f118",
+      "gitBlobId": "098eaa317cbe61f1a398a413e36cfab16cc2f17d"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/22-old-superseded-after-confirmation.jpg",
+      "bytes": 88045,
+      "sha256": "4e8c96f7b32a51baf782373ddd7b94097c8a1247375995e4d0107528224de3f3",
+      "gitBlobId": "65d112c733d23198c07178128605c673fa486a0e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/22-old-superseded-after-confirmation.txt",
+      "bytes": 437,
+      "sha256": "0a2fb5c5c37ea50d6864652cc44f8efc1215989faac080df83bcc1087561429a",
+      "gitBlobId": "f28709ee94b1d43a32d92a5768f31139e0e5b4b0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/23-english-effective-date-preview.txt",
+      "bytes": 333,
+      "sha256": "1e6eabab81fbd0a2f6ec068f077b25fc9dd8a3cf60323e0174857086f15f222b",
+      "gitBlobId": "1ff0c2b659e55af2ac2558e78d30bedba6160038"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/24-english-confirmed.jpg",
+      "bytes": 101651,
+      "sha256": "671bacb0505e328ed82552ee3d25d75514c2feaef3a3c29504e674fea0e60f1e",
+      "gitBlobId": "3b1669b46f0f26ad699b2ee760634e16573c6977"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/24-english-confirmed.txt",
+      "bytes": 7994,
+      "sha256": "44c72746313684fc57e7246061322a518b70bec1596583e0d309144d6d91f5d7",
+      "gitBlobId": "127e57a4f4cf21af374b600d1c964b04a5126448"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/25-english-cancelled-history.txt",
+      "bytes": 7899,
+      "sha256": "83a94212ac7dd84f35144c5593e9f71daec7ba85022c0ce6f08803c6acb6ef7a",
+      "gitBlobId": "7a196bbdcc6019e677a67820932ff49d673ac2e9"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/26-employee-history-states.txt",
+      "bytes": 3531,
+      "sha256": "ecd7efc49b9e786f08d472d80f026867095d5bf9e3ddb20dbbfee63655662f8d",
+      "gitBlobId": "46bcb4b61d953ad47309a10cffaf1b179beea7df"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/27-employee-rate-visible-no-actions.jpg",
+      "bytes": 88845,
+      "sha256": "f010d72a09b73c57f916ccd8ba37b8fc4e83244a41adc8ed44475f3386bd7bca",
+      "gitBlobId": "94de84c76c29f4c6a9789b6bf128c5bcd00690cd"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/27-employee-rate-visible-no-actions.txt",
+      "bytes": 7762,
+      "sha256": "fdf845e2bfcc92007a53afe7f8f51a57050c7e96dc10c04b3d0ea207308a060d",
+      "gitBlobId": "2705f76d5dbc8a824e4ee3f2a27451cfaf5a0a38"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/28-employee-exact-source.txt",
+      "bytes": 8452,
+      "sha256": "d8cd578f89ee238f9353575fdf21a125184fc660e528ce970ca8b93144fd12a4",
+      "gitBlobId": "83417891a34c5cc31d786d22458a08ec9de55477"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/29-foreman-rate-withheld.txt",
+      "bytes": 7648,
+      "sha256": "ea5dd79b11b636577bece486f0c69eb34a2bab38b67940718d33cb886962d5cb",
+      "gitBlobId": "a1ebe1a4b008ba2487b55be6b86571f93e307fad"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/30-foreman-partial-scope-denied.jpg",
+      "bytes": 50725,
+      "sha256": "33272ef340a9d48be08c0548e24babbda0499732cda5f55ccdd98e0bd779fbe0",
+      "gitBlobId": "0c45e5e5ca00f876d765d62cebf8e99660306f87"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/30-foreman-partial-scope-denied.txt",
+      "bytes": 2022,
+      "sha256": "be75be69907cbf0c73d85b4ee257666d8079b00976114921e56818a507ebdc9f",
+      "gitBlobId": "62c13ee5628b37fdfcdafd402c59da727e4b0372"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/31-foreman-before-revoke.txt",
+      "bytes": 7648,
+      "sha256": "ea5dd79b11b636577bece486f0c69eb34a2bab38b67940718d33cb886962d5cb",
+      "gitBlobId": "a1ebe1a4b008ba2487b55be6b86571f93e307fad"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/32-revoked-company-clears-detail.jpg",
+      "bytes": 35019,
+      "sha256": "90d45582ccdf2717ed794988f96bccb776b2d9c2d9c48c85dbf0bbee0dadf50e",
+      "gitBlobId": "6c9411e03e1d9f1b9c4387ced54df383a9abcd9b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/32-revoked-company-clears-detail.txt",
+      "bytes": 1139,
+      "sha256": "84de66484e6f7b18b757e2069e63c5dc6c5375c9ca47de734ddd69ce34e8d2db",
+      "gitBlobId": "3c16f3ba88dbee930a544b043c680b8af13f4a47"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/33-restored-same-history.txt",
+      "bytes": 7093,
+      "sha256": "e6fc35832f174fcc28b876fb24e1c2b4b033ad99b7bae68a1f6e2e36d23240c1",
+      "gitBlobId": "3fc7f82841e344342694c31d98cdfef0ae1a760b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/34-hr-self-no-confirm.jpg",
+      "bytes": 76416,
+      "sha256": "da900eb3a054d716e3ef7937a0b953025bf6d1a981209d633cbfebd2088162df",
+      "gitBlobId": "5ce9c4d224569580213b9bf707864fcace9836a0"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/34-hr-self-no-confirm.txt",
+      "bytes": 5133,
+      "sha256": "ad6a89ab90afa737a14c52ef670c203d9a0fca69e0251c653df139da9fed94d6",
+      "gitBlobId": "2d7f1706d0d6958e85a8e3ae107f0763d468ec7b"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/35-missing-rich-source-not-zero.jpg",
+      "bytes": 83511,
+      "sha256": "bf66e99d4b0d476d14c393666bf8c696236c8114e215648d45ad4f81d6963229",
+      "gitBlobId": "f841d31c520ce24ba1ef04b00949b0ca38261355"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/35-missing-rich-source-not-zero.txt",
+      "bytes": 6064,
+      "sha256": "cca279e489a71eb397a2a44f9850484cf1e3d69a134ea9bca89b88a2127e0838",
+      "gitBlobId": "71ba4cfc891e17fec1ca58c5f5daa3db0779c1bb"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/36-paging-first-20-of-21.txt",
+      "bytes": 7562,
+      "sha256": "3e2b9b8c914061b4e3378ad7b717c32cb91fc0ea9ed14ae2b95eaa58a496dcaa",
+      "gitBlobId": "719796b5b545dff5e14d777706caa46087b55208"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/37-paging-second-exact-one.jpg",
+      "bytes": 71214,
+      "sha256": "341024c41d2bdbd6773d1ef58c67ae39a40be308ce6cfff850d1d92ae7a9a2b3",
+      "gitBlobId": "50d81011893ccdbda33e33bad036b2a6678b55c3"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/37-paging-second-exact-one.txt",
+      "bytes": 2812,
+      "sha256": "044be5117d2ad0c40fcb70ec83f25c8810e8d8a37dee6527f83033634c613dd8",
+      "gitBlobId": "6f2ab695fc0e280a034121714c71ab8f1f3727dc"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/38-second-page-exact-draft.txt",
+      "bytes": 5218,
+      "sha256": "b57595faeec38eaf05b02f158d62e091cfcea380d3327f3e5f0a3189fa497ba3",
+      "gitBlobId": "f94c5bca6c45bf85f036ed008a12a0fc27f79ea5"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/39-list-return-resets-filters-observation.txt",
+      "bytes": 7380,
+      "sha256": "2f2eb4b1a0b580ff37e945d710fa6decfd446fbcf7d9351f92c5bf1897f18cb5",
+      "gitBlobId": "341bb5a1451f1026b39ef8b72de63380a18dff05"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/40-return-preserves-company.txt",
+      "bytes": 3507,
+      "sha256": "f209175943f1094028e02b0dc5926ae12c8f77f1dd7c30eac5b18954873d1d7a",
+      "gitBlobId": "d5768b5a18d5b8e5c5620c410b0b71186dcc1071"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/41-final-old-month-current.txt",
+      "bytes": 5542,
+      "sha256": "2b5d67a1ea2fdd68e4d97786bdc63a0706739e5148b8bf02ec6ad204d42e5e3e",
+      "gitBlobId": "301602a9e580a3fa1929b1dc042391841b76ee95"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/42-final-published-rate-versions.txt",
+      "bytes": 3761,
+      "sha256": "362a129727f297a67969c549ad5314f14f04542b1437e0e226f96c954671876a",
+      "gitBlobId": "0db76262ab30137040e8aa14c8fba7d1c29fe892"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/client-tests.txt",
+      "bytes": 1233,
+      "sha256": "c0338cb5fe8658c245b46ee1cce2577cc45b45115689e0358cd485c5fcfded3a",
+      "gitBlobId": "4eabc3d31099b524aaa030d934bb3e24651d95cc"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/web/membership-control.json",
+      "bytes": 773,
+      "sha256": "6e24d274b3f9f10dee75451302e03e76d5de0d2d80cf00a24f18b392a444afea",
+      "gitBlobId": "3c35cd42adf4342ab6a0d30d5ca23d1ce832052c"
+    },
+    {
+      "path": "messages/en.json",
+      "bytes": 283043,
+      "sha256": "1d78e66f5579e0e1bb8f6f13190ec17c19e277b4e45571e4a14c4c4803686c14",
+      "gitBlobId": "1d04c48c5741eaf534e32b134b22181bfe4eba1f"
+    },
+    {
+      "path": "messages/zh.json",
+      "bytes": 272402,
+      "sha256": "915ea07360e4c288edde89bae7e242280aeb946e1d2d4253cea409a2616068c5",
+      "gitBlobId": "f968ed66a693283f388ec09ff8ee53af70c9ff35"
+    },
+    {
+      "path": "migrations/d1/0009_work_quantities.sql",
+      "bytes": 6619,
+      "sha256": "73af2e001678c293160f29af090191acf10c027a30844623f31d227768a5f11d",
+      "gitBlobId": "f45cf71f00f3dca2aced38d05fb00d6f43602f75"
+    },
+    {
+      "path": "mobile/android/README.md",
+      "bytes": 16171,
+      "sha256": "8cd0ce18ec9c484f7d06b80285a0e7d3a7353abff67b299b93c2183f39bf7974",
+      "gitBlobId": "3a76d69249c881c0128a6cbd21bdb3ff8e0b6d54"
+    },
+    {
+      "path": "mobile/android/app/build.gradle.kts",
+      "bytes": 2927,
+      "sha256": "f38c570aafeee3f9bce29b27b4db411da02b64d6560330f74401a4b8a0c9dc3e",
+      "gitBlobId": "c4fdee64a03cec4273f38d214120302c824225fa"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveWorkQuantityQaTest.kt",
+      "bytes": 15085,
+      "sha256": "0a52ece401a6d0e6d90559a3d4e939e329fa746213b903a1c7d671cf35e73bbd",
+      "gitBlobId": "de99aca1ebdd78777a28f182a2b0d04f4e139aea"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/workquantity/WorkQuantities.kt",
+      "bytes": 9295,
+      "sha256": "6bca1b5a74fdd0b72aead01d4c9203026633cad929bdae049110259f96aea7e5",
+      "gitBlobId": "27b5b2468210d98a25ba327660651782a811eb8e"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+      "bytes": 38814,
+      "sha256": "b9fb6bac871358381bb6d4adcdd0e3898e07dde06adf9d56b70639f93055a3dd",
+      "gitBlobId": "6542694f1a323415db2ba62b6ab8bbe50df23094"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+      "bytes": 36870,
+      "sha256": "589ce7e516f1e7f572e291655a1bae434e7b19c51cc9f51776896135d4b039d0",
+      "gitBlobId": "8201a3e9058f77b44254277ccdc5d1174ed4f31e"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/QuantityLabels.kt",
+      "bytes": 8336,
+      "sha256": "bc4ca683a57bff8a0d4a04ab67ccba2623cbb5901d71b9e9239a84e7df33baa4",
+      "gitBlobId": "fae57d8a58e546bad1e2bcdb033ab6c2e306f7a0"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/WorkQuantityController.kt",
+      "bytes": 10893,
+      "sha256": "611f532b0f3d5f9538386d7dfaae8499ef19741cc064462eda55c948f807deae",
+      "gitBlobId": "d2509201797198f92226a54fb298bfe5a05d71b3"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/WorkQuantityScreen.kt",
+      "bytes": 21257,
+      "sha256": "eecc77f8e276e38d62aa9e5ba8f1f32241adfe6cdc9c00f5e7aee927196c9562",
+      "gitBlobId": "cc0016d7d2ce337c66733013e079c0019224d109"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/WorkQuantityContractTest.kt",
+      "bytes": 19985,
+      "sha256": "eb22165a08cf26b6b481b774a2355a150b153fa96f722b79cfdf6ede01e41cd0",
+      "gitBlobId": "6aed32a15c7afbb481718c32f97e5ef583f5c2a7"
+    },
+    {
+      "path": "mobile/android/qa/run-c3b-local.ps1",
+      "bytes": 7526,
+      "sha256": "38c630f393e376ff20b63460a124405f79d5b5a489e44a956140de955f0c050e",
+      "gitBlobId": "1a2f46754135c1968aed2a236abe639424984258"
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "bytes": 11222,
+      "sha256": "cd455541b93913ac77efadddc4a53d8ceb7e8b964ca1b331bc0ade669a7db9d6",
+      "gitBlobId": "ba21e9d26030aed09b6c8a653ed558d8b08cd26b"
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "bytes": 20069,
+      "sha256": "95ccebd1332e2e0c6893366ace9ae580b43d917993f27c772ebf17cd2d3a3eea",
+      "gitBlobId": "ea75737671c370d9dbc1be41b102c9df7b7e9723"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities-workspace.tsx",
+      "bytes": 5661,
+      "sha256": "cc6bc6cd8d6feb654561388fc1a08b6818dce12af864b073d6cbae7946dd67b6",
+      "gitBlobId": "748c79be6ae2870374f7e2c5534cf460d54e9d08"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/adjustment-fields.tsx",
+      "bytes": 11979,
+      "sha256": "af8d244103ca9b218dc1bf838bdfb4b2efb9f0538776f5bde9e8c35988c2585c",
+      "gitBlobId": "6dc1c6ebd08aab8c23e0b3213fa633cc1d0ccc40"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/allowance-examples.tsx",
+      "bytes": 14634,
+      "sha256": "4c5e805a0f931d9a935cd7ebcf296a46dd3f80a0596f8b87c09d1520c223bafb",
+      "gitBlobId": "6ad8d446659592ab2a8354475cb978815a3ec21d"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/allowance-fields.tsx",
+      "bytes": 6607,
+      "sha256": "3cb0cbfcfd3a1bd3c81dafc88f39af4dcbbc8adba4d74eb0cdc25109ffe04da7",
+      "gitBlobId": "2b5e8ad2c6536ab38f5adb56061f1c24f843e0a7"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/common.tsx",
+      "bytes": 2219,
+      "sha256": "07798b7fbe357206d7e0c3b132a81a1b2c9af7a9786abcbcd591f70400ebbf03",
+      "gitBlobId": "aab3fc87d6e946355bcf8c6e8665b5c8b89e12db"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/company.tsx",
+      "bytes": 3858,
+      "sha256": "c265b37e8856150a7c1f7d417516e07e9fa9997a458078b43eeba6c6570a03f0",
+      "gitBlobId": "bc49d94e434a0aad4b5a2ad59e4bfa2dd4fc05c5"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/editor-fields.tsx",
+      "bytes": 4627,
+      "sha256": "1b90a7a0e8702c1ef52d3e2db6c0d320dc40be0b7e3ca906182accad617d4595",
+      "gitBlobId": "0e5b793ec68abe58f9f444f9cc6eeb5988da8af0"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/editor-model.ts",
+      "bytes": 3333,
+      "sha256": "9ecdacff07f3093aa7cddab950105fdd4421c088ac8743b3ebca2035ef3e1eec",
+      "gitBlobId": "8f4c618f600324951199e61b6531ba5098b77a62"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/person-picker.tsx",
+      "bytes": 2500,
+      "sha256": "1fdb53bd822c8550dfe4c51e3ffc8c29b874e66207652e08ef528404e402f5a7",
+      "gitBlobId": "5e6d38b32bc17939e05caec9d1698fdd14f72d82"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policies.tsx",
+      "bytes": 10368,
+      "sha256": "f2ad05080084f92c08fba6338348c17a05d4e3cdde4db55b98dc24795c6beb86",
+      "gitBlobId": "af18dee2c40ee99e91086413743201ffd0952e28"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policy-editor.tsx",
+      "bytes": 6209,
+      "sha256": "6e7b4eb28119685c289eb9af727eb4b17ef3222b44f14a4d8527dfe803296fa2",
+      "gitBlobId": "ed3c77544bfa47cc3080139048767382f9fba6c6"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policy-test.tsx",
+      "bytes": 3490,
+      "sha256": "312a0bf6722338e3a16d0eb0241f8478b01ddc14fe28a073c216af387df84f03",
+      "gitBlobId": "a7f09fdaaa708c7dbe7384c9b49885fa54bd68b8"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/preview.tsx",
+      "bytes": 6979,
+      "sha256": "6e7f1b3741a7205bee4230f28ad13776cfac52f131606749d71e76cadb0b9ccd",
+      "gitBlobId": "e4511c4256d222ca8cac989a82c19094455be0b0"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/recovery-cleanup.tsx",
+      "bytes": 864,
+      "sha256": "7fb4ffe30960b3bf238795efc0057e10f5a233b89f87932f38aba28fd549e8f9",
+      "gitBlobId": "acdd525fc56067ee13e3263126653e6c5b2fc7d8"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/recovery.ts",
+      "bytes": 2346,
+      "sha256": "695de47dcc63eb0547e08c95036a5f900dd29e4a88a02be92c8ecfe558c92a4e",
+      "gitBlobId": "d7b22dfae3982d95790e3fa059a8714212034c7c"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/result.tsx",
+      "bytes": 11114,
+      "sha256": "46e2553d7e51e9ed59babdadb1efcddde8f992c171c0bc1d20d60576cf4afbf0",
+      "gitBlobId": "79193b764c93bbfe556c97b2ed3f9044e1fadd9f"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/sources.tsx",
+      "bytes": 6767,
+      "sha256": "000731712e639b36245ea3e727e064c6b8f55d787d5a3f42cb5f07717ef3d341",
+      "gitBlobId": "6fb50c28e10f9da871c390ce4ca0fa91e3e44b1e"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/statements.tsx",
+      "bytes": 9754,
+      "sha256": "b01c944c1665442ec35ee8eec491c4219b37e1db28868542bb68d6ef68c5a242",
+      "gitBlobId": "c411f359e8cb0f2fbf1ab36ddeddc732b88785a4"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/use-quantities.tsx",
+      "bytes": 7970,
+      "sha256": "92962382ee93b9a3d5248f5b382687b225b5be3e8445a10670d44fd9abf12308",
+      "gitBlobId": "b20719e3f035b8658d538b7876cdd5d4aa860ae3"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "bytes": 12199,
+      "sha256": "d6640f69f7cafdf2946967a51ef8337a797b4e80953e52f9cc594d2480c95581",
+      "gitBlobId": "541fb1c471b06a9d221fe1b745de57faf0adbcb3"
+    },
+    {
+      "path": "src/config/db/hr-work-quantity-schema.ts",
+      "bytes": 5725,
+      "sha256": "a0cdd4bae9bd9d000d381c5eefd83cfc23638fbd3404240330c66d777b9175d9",
+      "gitBlobId": "54bb764a41a54175098d90bfd4d1b67d0d2e3c70"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "bytes": 27896,
+      "sha256": "c961ca75f318bef299b839a7ede60cdbffb1e97738449d70039362d6c4b169b1",
+      "gitBlobId": "e8f5e7f167aec52bd3f19c79f219eaf6e2c42f6e"
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "bytes": 3465,
+      "sha256": "e9cccec2781f1d2f69aa76281d63093a6537adb06724dedb4d326cdd40a3e348",
+      "gitBlobId": "403d166bf702ec11d7a64b115d37a68e46258b2e"
+    },
+    {
+      "path": "src/config/hr/work-quantities.ts",
+      "bytes": 10653,
+      "sha256": "b53fefa3d63cc19f61b4ad86fc9f09bf837c3d366edf511a9a5722c690bde649",
+      "gitBlobId": "2eb8746e025065d7bde1cc26ffa37a43cf0b34ce"
+    },
+    {
+      "path": "src/lib/api-client.ts",
+      "bytes": 5601,
+      "sha256": "e0155e8171e0fb88809fd590b8a789529762245d59778d4a22d9c4ead07e87b5",
+      "gitBlobId": "9b7596db8772a7a285aecc9f76a7f475a542b9b9"
+    },
+    {
+      "path": "src/lib/hr-work-quantities-client.ts",
+      "bytes": 670,
+      "sha256": "4b45081b245a3382ea795781fc343212cb45e97e4f40200507754a6b06c8765b",
+      "gitBlobId": "574cc8eb41cbccb1ecb7f9721535da4aa29e4e73"
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "bytes": 8326,
+      "sha256": "30e5501d67ced807e57a0faab99f389ed19ae31fb1af8ba94fde7ca36bec3509",
+      "gitBlobId": "c9b7949477a04f2b4440df640c7b0aa56098ecef"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/access.ts",
+      "bytes": 2361,
+      "sha256": "6873ad4e2949a55949ab9450ba5af235dc8c3789e887d66a1c87cb65d13d72c8",
+      "gitBlobId": "01aae2e63492ebf93a1b29a8f1678de9d5942bba"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/claims.ts",
+      "bytes": 3841,
+      "sha256": "a07357e501b4f8208f3145624bcd938f2bda08a3b75b3edad7236a2d0afe21f5",
+      "gitBlobId": "95ded9b496409f42b0c4fcb540bb7b352825e9e5"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/index.ts",
+      "bytes": 1832,
+      "sha256": "cbd3cb3cf89d15d562dc601daa611958b4b305be1345a8082765c978af059f7b",
+      "gitBlobId": "f43b0c4afbf6852a020d6e5b3054cfd1cb8cd989"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-adjustments.ts",
+      "bytes": 4697,
+      "sha256": "4163b775a1aea31738bb63fbbdc333821c69f15e7fbd0546a60a5aa7d38989b8",
+      "gitBlobId": "3fb940053d6b431c1c1b1331387e4db434c25e35"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-allowances.ts",
+      "bytes": 10983,
+      "sha256": "4f149c4b11792a3b350b4ddbd27bf1bc01234dd268bd7559020b511b23021ab2",
+      "gitBlobId": "7498e95ea9ce8da7509938a63cf9c43eb06f1d29"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-shared.ts",
+      "bytes": 4893,
+      "sha256": "9368b77f094f10fd9cd7d6e09d8dceedd9cff743f80b5f432b0b1274eb870404",
+      "gitBlobId": "18b0b80449a3351e5889a844129ad3d784536553"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-validation.ts",
+      "bytes": 8946,
+      "sha256": "764728bf13bda037e80740ab425eb8c1805ba9674a30aca6e34ba6010c3d4f1c",
+      "gitBlobId": "0a50058cbf02565513f2b6bf48b27a7ba81a58ad"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math.ts",
+      "bytes": 6499,
+      "sha256": "a68ff7b753bac07b85c03a5c81833e7cf552411c15302d792ba6729989830c02",
+      "gitBlobId": "7d1122c88c2e6a3ddcf5ea8883f970ac5b7a735a"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/persistence.ts",
+      "bytes": 3238,
+      "sha256": "c0d2305ad3d090403d8baf70adfdc072ec612f005e57c1eeb81b74317f9924c7",
+      "gitBlobId": "d31013ca2421e3b3466b6374c18df9a084cd8393"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/policies.ts",
+      "bytes": 11022,
+      "sha256": "e23ca74627be1d78d9345a1fc58a19b0e74fc8b8806617e1c847856d16006ffd",
+      "gitBlobId": "43fe4f47fa3ef25aa62cec543ae8d554a070f853"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/preview.ts",
+      "bytes": 5528,
+      "sha256": "62168e84ab4b5cf59122da287e704a0bc267ad86555417cb897c0462c9d45d8e",
+      "gitBlobId": "e2fbbe85e6e03dd04b6648e0e10d35a91ae8a1cf"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/reads.ts",
+      "bytes": 12211,
+      "sha256": "3c8325c506d6e26b56e3d5bbf1725ee8e865498197cd7d1f37c637db05ddceaf",
+      "gitBlobId": "327e76813e4a0af14afe7968a1d5798b08795b7b"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/shared.ts",
+      "bytes": 4132,
+      "sha256": "018f505ac55b2af9cc5af44bb51be63e5acfb607c750814aa400d55c57810366",
+      "gitBlobId": "9d3ac1bd2048a3e6718e75342f47e36e37a9df79"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/source-data.ts",
+      "bytes": 16209,
+      "sha256": "d89bb044dbc81f64cdd002c93c2781227cbe1e8acece829b5e833e94066b96eb",
+      "gitBlobId": "b0195d236fdda79df0fba5811778147399375fd9"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/source-rich.ts",
+      "bytes": 9895,
+      "sha256": "26f93c4aae26fc9cd09cca8e1671f1120e2c5f26aae0feeb3cbda51f1f56d3ea",
+      "gitBlobId": "f486e58bbb09ad33a646b923c8deb310d0aaa8d1"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/statements.ts",
+      "bytes": 11382,
+      "sha256": "8f08953d3ba817991f3a0c68af53a927a2eb385c566773faa97ceb68fd22f809",
+      "gitBlobId": "882e9a1210e5854dad32c3ead22feb9f899a144f"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "bytes": 8042,
+      "sha256": "d33561169a0bc2f605518871e499392a7745d11b57812ad7df9227242912ab1b",
+      "gitBlobId": "2a9032014d3e66115d97843925c30d48ee87f33a"
+    },
+    {
+      "path": "src/routes/api/hr/work-quantities.ts",
+      "bytes": 2163,
+      "sha256": "f39193cb11c0e457de97f799ab8dd67b49c3dabfb5f5ade51431a430bf8ad186",
+      "gitBlobId": "20a3fabe2549913e1bee1cd10b78d3629d35a343"
+    },
+    {
+      "path": "src/routes/hr-work-quantities.tsx",
+      "bytes": 245,
+      "sha256": "bc0e72230bf7f3a386c53d76391bd132ccd057060fcace106157426412ee69b0",
+      "gitBlobId": "262f61106faa127b4db9675573ac256c88dbed8d"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "bytes": 25936,
+      "sha256": "720486ec0aaf9e2fc049d9ad2badaa572edaa571d9c5d555d707c1491c50e87d",
+      "gitBlobId": "703ca11c1b31dd631ca8492d971b62ae43cbc46f"
+    },
+    {
+      "path": "src/server/hr/work-quantity-errors.ts",
+      "bytes": 4404,
+      "sha256": "da88a1e2c8939464bc10e897885e676e2f6dcaa6c23b5e2933cd2abe83f4a345",
+      "gitBlobId": "ac9e78a13ca175cabb94a896cf7d491d03031a25"
+    },
+    {
+      "path": "tests/helpers/hr-work-quantities-fixture.ts",
+      "bytes": 12291,
+      "sha256": "7d484f38528a3c6c11cb64a69dc0c0f01b946254f4caf4f61c828a6af564e9b0",
+      "gitBlobId": "0764086bc2b8f4dd1841176344178d6244c2271d"
+    },
+    {
+      "path": "tests/hr-attendance.test.ts",
+      "bytes": 49062,
+      "sha256": "5abe3a7f9441446fabd41bcba7a1e60bf6f68d89daee011c82c7d55525707d36",
+      "gitBlobId": "2efaeb34ab22acca3f9175abd890de2d092dffb3"
+    },
+    {
+      "path": "tests/hr-db-push.test.ts",
+      "bytes": 15271,
+      "sha256": "2a50c3b88c753bcbec0dd1fbc03c55e218940992d55a4dea801ab148218cc816",
+      "gitBlobId": "2aeb730c9f3f6d3d300c85edb339c01da5584058"
+    },
+    {
+      "path": "tests/hr-work-quantities-capacity.test.ts",
+      "bytes": 8762,
+      "sha256": "49f3ed3effadd7a8d0dac52fe4a4e09063de79441a55136371e8fdcc3040759e",
+      "gitBlobId": "0a2550d8c96d60c7e68d7501345b4d95384e9813"
+    },
+    {
+      "path": "tests/hr-work-quantities-invariants.test.ts",
+      "bytes": 12243,
+      "sha256": "29b7976fffe9e7ce9b171674c064d59956edbfc81e1fc9c2c461bbf8ebe3105b",
+      "gitBlobId": "cc9355568a39eaf6804eb7c3978bcab817c17d37"
+    },
+    {
+      "path": "tests/hr-work-quantities-math.test.ts",
+      "bytes": 19539,
+      "sha256": "dad26d5470315d6f2d3d45edf7374920cb5d6d6ab19507b5373eaf5dde937d8d",
+      "gitBlobId": "e1d430a09e61990fb4dbbf65a71d0d7992015c3e"
+    },
+    {
+      "path": "tests/hr-work-quantities-rich-capacity.test.ts",
+      "bytes": 5667,
+      "sha256": "e2ab326ab48951a052c54a61976580d781118fb47ebd1a4b89a5ee2cb4c99477",
+      "gitBlobId": "4f562da012834ed21532fa77daeeac6e209a0b91"
+    },
+    {
+      "path": "tests/hr-work-quantities-web.test.ts",
+      "bytes": 8355,
+      "sha256": "69e0952ebb6f248109aec97e8b4657eedbb40ddcc820109c768ef09494222730",
+      "gitBlobId": "4b00b41a3cc369f8de098b87bbbae3a40276f0c3"
+    },
+    {
+      "path": "tests/hr-work-quantities.test.ts",
+      "bytes": 22158,
+      "sha256": "89df66909a61572fd72217890ca639e3d06d1485fccc6501eb917c548fc305a8",
+      "gitBlobId": "84d0659fb46adb3ed26d49674016551d9e0aa195"
+    }
+  ],
+  "verificationCommand": "node work/m2c3b/final-evidence.mjs --verify",
+  "immutableSourceRule": "Runtime build and APK inputs are verified against frozen capture hashes before metadata refresh; they are never replaced with current hashes."
+}

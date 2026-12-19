@@ -1,0 +1,38 @@
+✔ bank exports require explicit authority and encryption without plaintext fallback (250.1374ms)
+✔ profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text (1086.2468ms)
+✔ revoking membership during an encrypted write rolls back the profile, receipt and audit together (216.6559ms)
+✔ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (1511.7941ms)
+✔ freezing reserves exact server remainder and blocks manual payment and payroll void (1172.4059ms)
+✔ concurrent batch creation and actual manual payments never overreserve or overpay (1360.2669ms)
+✔ concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment (1069.9336ms)
+✔ exported cancellation requires evidence; submitted status is not payment and needs bank cancellation (1272.6675ms)
+✔ evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment (1231.8311ms)
+✔ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (1240.7487ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (1359.1244ms)
+✔ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (1609.4508ms)
+✔ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (1861.5462ms)
+✔ competing cancellation and first export cannot release payroll and leave an active bank file together (683.2707ms)
+✔ revocation while downloading an encrypted export prevents release of the file (674.9824ms)
+✔ different idempotency keys racing to reconcile one item create exactly one ledger payment (905.7682ms)
+✔ many advances across many payrolls retain reversals and actual partial payments (2494.9586ms)
+✔ concurrent allocation, payment retries and reversals cannot overspend (1660.6847ms)
+✔ competing payments with different request keys cannot overpay a settlement (708.5292ms)
+✔ advance drafts can be corrected and disbursement reversal blocks settled money (1174.2352ms)
+✔ refund, release and void restore balances without deleting history (1541.4658ms)
+✔ company, person, role and revoked membership boundaries are enforced (820.7702ms)
+✔ foreman date/site scope, audit history, HR review and daily cap are enforced (1782.7817ms)
+✔ concurrent cross-site time entries cannot exceed one day (476.4928ms)
+✔ one worker can move between sites and return the same day; overlapping slots are rejected (1241.1618ms)
+✔ manual mobile forms may leave both clock times empty, but cannot save a half-filled interval (802.8476ms)
+✔ concurrent overlapping slots at different sites cannot both commit (464.6489ms)
+✔ only reviewers can void submitted or approved time, and corrections retain audit (629.7ms)
+✔ salary lines derive totals, edits are draft-only and approval snapshots remain immutable (634.4472ms)
+✔ advance disbursement rejects a partial amount instead of silently posting the whole advance (330.1284ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59203.94

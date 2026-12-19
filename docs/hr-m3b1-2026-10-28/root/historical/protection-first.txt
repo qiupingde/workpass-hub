@@ -1,0 +1,37 @@
+✔ WP01 approved first window protects actual covered dates while allowing later dates and its different posting month (1470.252ms)
+✔ WP02 an unadopted earlier draft cannot be submitted after its coverage is approved (934.6198ms)
+✔ WP03 ordinary leave approval uses actual window coverage and preserves the blocked pending request (908.6177ms)
+✔ WP04 legacy schedule assignments use the same new window boundary (904.2701ms)
+✔ WP05 roster preview sees covered dates and publishing rechecks a new intervening payroll window (902.873ms)
+✖ WP06 adopted overnight evidence protects its next-day dependency outside the window (356.3388ms)
+✔ WP07 existing M3A source-month approval retains whole-month protection (710.096ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22974.6535
+
+✖ failing tests:
+
+test at tests\hr-payroll-window-protection.test.ts:1:10332
+✖ WP06 adopted overnight evidence protects its next-day dependency outside the window (356.3388ms)
+  ZodError: [
+    {
+      "code": "custom",
+      "path": [
+        "premiumRates",
+        0,
+        "bucket"
+      ],
+      "message": "Canonical and detailed overtime buckets cannot be mixed."
+    }
+  ]
+      at parsePayrollPolicy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policy-validation.ts:141:34)
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:225:39)
+      at async fixture (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-window-protection.test.ts:87:19)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-window-protection.test.ts:373:13)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

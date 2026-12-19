@@ -1,0 +1,30 @@
+PLANNING_KERNEL_CAPACITY {"people":100,"days":31,"slots":1000,"nodes":1000,"checks":4100,"maxNodes":100000,"maxChecks":2000000,"rejectedChoices":{},"exhaustive":false,"optimalityClaimed":false}
+✔ C3C kernel unions breaks, splits midnight and preserves the input (2.3578ms)
+✔ C3C constraints are explicit and required context includes whole windows and previous-night sources (0.7814ms)
+✔ C3C solver backtracks through a greedy matching trap and fills distinct skill positions (10.2751ms)
+✔ C3C fixed work is retained and counted once, not duplicated or assigned to an unknown site (1.3125ms)
+✔ C3C fixed empty controls, inactive people and source ambiguity are not overwritten (0.7096ms)
+✔ C3C skill and site qualifications cover every overnight occupied date (0.9456ms)
+✔ C3C approved leave is compared against net work, including next-day work (0.8819ms)
+✔ C3C minimum rest considers the fixed previous and following outer duty boundaries (1.243ms)
+✔ C3C consecutive work counts positive actual-date slices instead of shift count (0.8148ms)
+✔ C3C day/week/month caps count all fixed sites and candidate contributions once (2.6211ms)
+✔ C3C an overnight duty crossing a month tests both actual-date cap windows (1.6133ms)
+✔ C3C fixed baseline contradictions are explained and not silently waived (0.36ms)
+✔ C3C true exhaustive failure is distinct from node or domain budget exhaustion (1.5658ms)
+✔ C3C whole-result validation rejects duplicate people, missing slots and borrowed fixed IDs (1.2307ms)
+✔ C3C 343 independent matching matrices agree with brute-force feasibility (277.881ms)
+✔ C3C forecast separates planned quantities, known empty dates and unknown sources (1.2711ms)
+✔ C3C forecast includes prior-night sources and complete out-of-range monthly work (0.5946ms)
+✔ C3C headcount symmetry retains a complete solution and deterministic input-order independence (1.6245ms)
+✔ C3C bounded solver handles 100 people and 1000 staffed slots across 31 days (2368.5433ms)
+✔ C3C rest boundary captures the prior origin of an overnight duty and unknown context (0.6821ms)
+✔ C3C overlapping adjacent-day roster sources produce unknown instead of duplicate forecast minutes (0.5328ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2982.1508

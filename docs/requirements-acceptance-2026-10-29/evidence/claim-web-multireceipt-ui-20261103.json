@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "productCodeBase": "eb6978c9",
+  "database": "isolated SQLite, synthetic company",
+  "client": "in-app browser, Chinese desktop",
+  "setup": "two-receipt draft and policy prepared by service; synthetic email accounts",
+  "observedUi": [
+    "uploaded two synthetic PNGs individually",
+    "linked first file to first receipt and second file to second receipt",
+    "duplicate warning reappeared after attachment changes",
+    "submission rejected without renewed duplicate review",
+    "saved review, reloaded and submitted",
+    "independent supervisor saw both receipts, attachments and review and approved"
+  ],
+  "databaseChecks": {
+    "status": "approved",
+    "differentApplicantAndReviewer": true,
+    "amountCents": 1500,
+    "paidCents": 0,
+    "twoReceiptMappingsAndFileHashesCorrect": true,
+    "auditActions": [
+      "draft.create",
+      "draft.edit",
+      "attachment.add",
+      "draft.edit",
+      "attachment.add",
+      "draft.edit",
+      "draft.edit",
+      "claim.submit",
+      "claim.approve"
+    ]
+  },
+  "limitations": [
+    "one synthetic tenant and one pair of PNGs",
+    "browser file chooser API used, native OS picker not verified",
+    "no other languages, mobile browser, real data, payment or production storage"
+  ]
+}

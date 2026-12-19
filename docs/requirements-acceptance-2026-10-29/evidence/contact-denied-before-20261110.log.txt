@@ -1,0 +1,161 @@
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.ContactStorageFaultIntegrationTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=permissionDeniedClearsEditDraft
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.ContactStorageFaultIntegrationTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+Error in permissionDeniedClearsEditDraft(com.workpasshub.android.ContactStorageFaultIntegrationTest):
+java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'contact-field-phone')
+Node found:
+Node #104 at (l=24.0, t=92.0, r=296.0, b=157.0)px, Tag: 'contact-field-phone'
+ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+EditableText = '222'
+Focused = 'true'
+ImeAction = 'Default'
+InputText = '222'
+IsEditable = 'true'
+Text = '[Phone]'
+TextSelectionRange = 'TextRange(3, 3)'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 7 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:101)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.deniedReadClearsDraft(ContactStorageFaultIntegrationTest.kt:186)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.permissionDeniedClearsEditDraft(ContactStorageFaultIntegrationTest.kt:195)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=permissionDeniedClearsEditDraft
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.ContactStorageFaultIntegrationTest
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'contact-field-phone')
+Node found:
+Node #104 at (l=24.0, t=92.0, r=296.0, b=157.0)px, Tag: 'contact-field-phone'
+ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+EditableText = '222'
+Focused = 'true'
+ImeAction = 'Default'
+InputText = '222'
+IsEditable = 'true'
+Text = '[Phone]'
+TextSelectionRange = 'TextRange(3, 3)'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 7 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:101)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.deniedReadClearsDraft(ContactStorageFaultIntegrationTest.kt:186)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.permissionDeniedClearsEditDraft(ContactStorageFaultIntegrationTest.kt:195)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=unavailableRequestClearsWithdrawalDraft
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.ContactStorageFaultIntegrationTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=2
+INSTRUMENTATION_STATUS: stream=
+Error in unavailableRequestClearsWithdrawalDraft(com.workpasshub.android.ContactStorageFaultIntegrationTest):
+java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'contact-cancel-reason')
+Node found:
+Node #303 at (l=24.0, t=70.0, r=296.0, b=135.0)px, Tag: 'contact-cancel-reason'
+ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+EditableText = 'Synthetic reason'
+Focused = 'true'
+ImeAction = 'Default'
+InputText = 'Synthetic reason'
+IsEditable = 'true'
+Text = '[Reason for withdrawal]'
+TextSelectionRange = 'TextRange(16, 16)'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 3 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:101)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.deniedReadClearsDraft(ContactStorageFaultIntegrationTest.kt:186)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.unavailableRequestClearsWithdrawalDraft(ContactStorageFaultIntegrationTest.kt:196)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=unavailableRequestClearsWithdrawalDraft
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.ContactStorageFaultIntegrationTest
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'contact-cancel-reason')
+Node found:
+Node #303 at (l=24.0, t=70.0, r=296.0, b=135.0)px, Tag: 'contact-cancel-reason'
+ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+EditableText = 'Synthetic reason'
+Focused = 'true'
+ImeAction = 'Default'
+InputText = 'Synthetic reason'
+IsEditable = 'true'
+Text = '[Reason for withdrawal]'
+TextSelectionRange = 'TextRange(16, 16)'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 3 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:101)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.deniedReadClearsDraft(ContactStorageFaultIntegrationTest.kt:186)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.unavailableRequestClearsWithdrawalDraft(ContactStorageFaultIntegrationTest.kt:196)
+
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 12.637
+There were 2 failures:
+1) permissionDeniedClearsEditDraft(com.workpasshub.android.ContactStorageFaultIntegrationTest)
+java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'contact-field-phone')
+Node found:
+Node #104 at (l=24.0, t=92.0, r=296.0, b=157.0)px, Tag: 'contact-field-phone'
+ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+EditableText = '222'
+Focused = 'true'
+ImeAction = 'Default'
+InputText = '222'
+IsEditable = 'true'
+Text = '[Phone]'
+TextSelectionRange = 'TextRange(3, 3)'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 7 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:101)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.deniedReadClearsDraft(ContactStorageFaultIntegrationTest.kt:186)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.permissionDeniedClearsEditDraft(ContactStorageFaultIntegrationTest.kt:195)
+2) unavailableRequestClearsWithdrawalDraft(com.workpasshub.android.ContactStorageFaultIntegrationTest)
+java.lang.AssertionError: Failed: assertDoesNotExist.
+Reason: Did not expect any node but found '1' node that satisfies: (TestTag = 'contact-cancel-reason')
+Node found:
+Node #303 at (l=24.0, t=70.0, r=296.0, b=135.0)px, Tag: 'contact-cancel-reason'
+ContentDataType = 'AndroidContentDataType(androidAutofillType=1)'
+EditableText = 'Synthetic reason'
+Focused = 'true'
+ImeAction = 'Default'
+InputText = 'Synthetic reason'
+IsEditable = 'true'
+Text = '[Reason for withdrawal]'
+TextSelectionRange = 'TextRange(16, 16)'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, InsertTextAtCursor, OnAutofillText, OnClick, OnLongClick, PasteText, PerformImeAction, RequestFocus, SetSelection, SetText, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 3 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.assertDoesNotExist(SemanticsNodeInteraction.kt:101)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.deniedReadClearsDraft(ContactStorageFaultIntegrationTest.kt:186)
+	at com.workpasshub.android.ContactStorageFaultIntegrationTest.unavailableRequestClearsWithdrawalDraft(ContactStorageFaultIntegrationTest.kt:196)
+
+FAILURES!!!
+Tests run: 2,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

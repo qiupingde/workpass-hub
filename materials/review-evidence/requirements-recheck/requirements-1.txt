@@ -1,0 +1,241 @@
+HR 管理系统　录入资料需求
+Employee Database Requirements
+NEWRICH DEVELOPMENT HOLDINGS PTE. LTD.　UEN 202400398H
+2026-10-14　编制：QiuShu（Ge Jiacheng, Director）
+说明：每个字段后面标注了信息从哪里来。来自 IPA 的字段，括号内为 IPA 上的英文原名，方便对照。IPA 上没有的字段标「手动录入」，由 HR 人工填写；标「系统计算」的由系统自动算出，不手填。
+1. Employee Basic Information　员工基本资料
+字段
+信息来源
+Employee ID 员工编号
+手动录入（沿用 NDHPRC / NDHNTS 编号）
+Full Name 姓名
+IPA（Name of Foreign Worker）
+Chinese Name 中文名
+手动录入（护照或身份证）
+Gender 性别
+IPA 工人版 第2页（Date of birth / Sex）
+Date of Birth 出生日期
+IPA 工人版 第2页（Date of birth / Sex）
+Nationality 国籍
+IPA 工人版 第2页（Nationality / Citizenship）
+Race 种族
+手动录入
+Marital Status 婚姻状况
+手动录入
+Mobile No. 手机号
+手动录入
+Email 邮箱
+手动录入
+Home Country Address 母国地址
+手动录入
+Singapore Address 新加坡地址
+手动录入
+Emergency Contact 紧急联系人
+手动录入
+
+2. Identity & Immigration　身份及移民资料
+字段
+信息来源
+FIN No.
+IPA 工人版 第2页（Work Permit number / FIN）
+Passport No. 护照号
+IPA（Passport No.）
+Passport Expiry 护照有效期
+手动录入
+Work Permit No. 准证号
+IPA（Work Permit No.）
+WP Issue / Expiry Date 签发日与到期日
+手动录入
+IPA Date of Application 申请日期
+IPA（Date of Application）
+IPA Expiry Date　IPA 到期日
+IPA 正文（以 myMOM 实时为准）
+Work Permit Type 准证类型
+手动录入
+Sector 行业
+IPA 工人版 第2页（Industry）
+Employer 雇主
+IPA 工人版 第2页（Name of employer）
+CPF Submission No. 雇主 CPF 编号
+IPA 雇主版（CPF Submission No）
+Previous Employer 原雇主
+手动录入
+Date of Arrival 入境日期
+手动录入
+Date of Employment 入职日期
+手动录入
+Monthly Levy Rate 月征费
+IPA 雇主版（Monthly Levy Rate）
+SB Transmission Ref No.
+IPA（SB Transmission Ref No）
+Security Bond 保证金
+默认 S$5,000（个别需手动调整）
+Onboard 预订
+手动录入
+
+3. Employment Information　雇佣资料
+字段
+信息来源
+Position / Occupation 职位
+IPA 工人版 第2页（Occupation）
+Department / Job Category 部门与岗位
+手动录入
+Employment Type 雇佣类型
+手动录入
+Start Date 入职日
+手动录入
+Confirmation Date 转正日
+手动录入
+Contract Start / End Date 合同起止
+手动录入
+Reporting Supervisor 直属主管
+手动录入
+Work Location / Project 工地／项目
+手动录入
+Main Contractor 主承包商
+手动录入
+Employment Status 雇佣状态
+手动录入
+
+4. Salary & Payroll　工资及薪资资料
+字段
+信息来源
+Basic Salary 基本工资
+IPA 工人版 第2页（Basic monthly salary）
+Fixed Monthly Allowances 固定津贴
+IPA 工人版 第2页（Fixed monthly allowances）
+Monthly Salary 月薪合计
+IPA 工人版 第2页（Monthly salary）
+Hourly Rate 每小时工资
+系统计算
+OT Rate 加班单价
+IPA 工人版 第2页（Rate of pay overtime work）
+Daily Rate 日工资
+IPA 工人版 第2页（Daily basic rate of pay）
+Normal Working Hours 每周工时
+IPA 工人版 第2页（Normal hours of work per week）
+Working Days per Week 每周工作天数
+IPA 工人版 第2页（Number of working days per week）
+Accommodation Deduction 宿舍扣款
+IPA 工人版 第2页（Monthly housing, amenities and services deductions）
+Other Deductions 其他扣款
+IPA 工人版 第2页（Monthly deduction for others）
+Salary Advance 工资预支
+手动录入
+Bank Name / Account 银行与账号
+手动录入
+CPF Applicable 是否缴 CPF
+系统计算（按准证类型）
+SDL 技能发展税
+系统计算
+Levy 征费
+IPA 雇主版（Monthly Levy Rate）
+Salary History 薪资历史
+手动录入
+Payslip 工资条
+系统生成
+
+5. Attendance & Shift　考勤及班次
+字段
+信息来源
+Site / Project 工地
+手动录入
+Shift Start / End 班次起止
+手动录入
+Clock In / Out 上下班打卡
+工人手机 GPS 打卡
+Break Time 休息时间
+手动录入
+Normal Working Hours 正常工时
+系统计算
+OT Hours 加班工时
+系统计算
+Sunday / Public Holiday 休息日与公共假期
+系统计算 + 公共假期表
+Late / Early / Absent 迟到早退缺勤
+系统计算
+MC / Leave 病假与休假
+手动录入
+
+6. Leave & MC　假期及病假
+字段
+信息来源
+Annual Leave 年假
+手动录入（系统按入职日累计）
+Sick Leave 病假
+手动录入
+Hospitalisation Leave 住院假
+手动录入
+No-Pay / Other Leave 其他假期
+手动录入
+Leave Balance 假期余额
+系统计算
+MC Date / Days / Clinic 病假单资料
+手动录入
+
+7. Medical / Insurance　医疗及保险
+字段
+信息来源
+Medical Examination 体检日期与结果
+手动录入
+6ME 半年体检（女工）
+手动录入
+PCP 初级保健计划
+手动录入
+Medical Insurance 医疗保险
+手动录入
+Policy No. / Start / Expiry 保单号与起止
+手动录入
+
+8. Training & Certificates　培训及证书
+字段
+信息来源
+CSOC
+手动录入
+SEC(K)
+手动录入
+Safety Orientation / BCA 培训
+手动录入
+Crane / Rigger / Forklift 操作证
+手动录入
+Work at Height / Lifting Supervisor 等
+手动录入
+证书名称 / 发证日 / 到期日 / 证书号
+手动录入
+
+9. Accommodation　宿舍资料
+字段
+信息来源
+Housing Provided 是否提供住宿
+IPA 工人版 第2页（Housing provided）
+Dormitory Name 宿舍名称
+手动录入
+Address / Room / Bed 地址与房号床位
+手动录入
+Check-in / Check-out Date
+手动录入
+Provider / Rent / Deposit 宿舍方、租金、押金
+手动录入
+Occupancy Status 入住状态
+手动录入
+
+10. Documents　文件资料（附件）
+字段
+信息来源
+Passport 护照
+手动上传
+Work Permit 工卡
+手动上传
+IPA（雇主版 / 工人版）
+手动上传
+Employment Contract 雇佣合同
+手动上传
+Medical / Insurance / 证书
+手动上传
+MC / Warning Letter / Resignation 等
+手动上传
+
+系统功能需求
+1. 证件到期前自动提醒：准证、IPA、护照、保险、Security Bond、PCP、证书、合同。
+2. 工人用手机 GPS 打卡上下班，系统自动算工时和加班。
+3. 系统自动计算工资，生成工资条。

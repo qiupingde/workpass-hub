@@ -1,0 +1,24 @@
+✔ server input draft and per-person overrides persist; saved time input survives later common template changes (939.2563ms)
+✔ selection rejects duplicates and cross-company employees and treats percent search literally (554.4538ms)
+✔ concurrent same-key creation captures one durable batch and different payload is rejected (339.2046ms)
+✔ concurrent unit replay and receipt recovery return the same targets and exactly one audit per saved row (812.1422ms)
+✔ template update invalidates an old unit manifest without creating any targets (716.5863ms)
+✔ incomplete input yields a durable blocked receipt; corrected complete overrides recover without fake zero time (1197.0843ms)
+✔ external time edits require explicit refresh; refresh preserves current numbers and submission does not restore old values (1297.1302ms)
+✔ membership revocation and dated assignment loss block execution; unavailable row can only be excluded (958.3811ms)
+✔ cancel versus save has one CAS winner and cancellation never deletes committed time (817.714ms)
+✔ prepared manual write cannot bypass payroll approved after preflight; approve and reject also freeze (633.7644ms)
+✔ invalid minutes and wrong-day intervals are blocked while explicit zero and 24:00 boundary retain exact intent (1583.7857ms)
+✔ database constraints reject accidental target rebinding and input-stage fake success (715.7486ms)
+✔ approved payroll blocks explicit attendance draft derivation without deleting its original evidence or saved calculation (2391.8397ms)
+✔ blocked receipts recheck every issue employee after assignment revocation on both GET and same-key POST (892.3403ms)
+✔ list and detail agree for revoked errors and all-excluded editable input drafts (860.3582ms)
+✔ refresh keeps current payroll blockers and only re-enables submit after the payroll is actually released (1470.726ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25454.8059

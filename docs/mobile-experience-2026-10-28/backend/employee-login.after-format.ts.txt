@@ -1,0 +1,507 @@
+import { createHash, randomBytes } from 'node:crypto';
+import { hashPassword, verifyPassword } from 'better-auth/crypto';
+import { and, eq, lt, ne, sql } from 'drizzle-orm';
+import { z } from 'zod';
+
+import { db } from '@/core/db';
+import { atomic, guard } from '@/core/db/atomic';
+import {
+  hrAuditLog,
+  hrCompany,
+  hrCompanyLogin,
+  hrEmployeeLogin,
+  hrLoginThrottle,
+  hrMembership,
+  hrPerson,
+} from '@/config/db/hr-core-schema';
+import { account, session, user } from '@/config/db/schema';
+import type { HrContext } from '@/config/hr/types';
+import { getUuid } from '@/lib/hash';
+
+import { auditLogValues } from './audit';
+import {
+  assertPermission,
+  HrError,
+  permissionGuard,
+  requirePerson,
+} from './context';
+import { versionGuard } from './persistence';
+
+export const employeeNumberSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(/^[A-Z0-9][A-Z0-9_-]{2,31}$/);
+export const publicCompanyCodeSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(/^[A-Z0-9][A-Z0-9-]{2,31}$/);
+const invalidCredentials = () =>
+  new HrError('Company, employee number or password is incorrect.', 401);
+export function assertEmployeeLoginManager(ctx: HrContext) {
+  if (ctx.role !== 'admin' && ctx.role !== 'hr')
+    throw new HrError(
+      'Only HR and company administrators can issue employee access.',
+      403
+    );
+}
+
+export async function employeeLoginSettings(ctx: HrContext) {
+  assertEmployeeLoginManager(ctx);
+  const [settings] = await db()
+    .select()
+    .from(hrCompanyLogin)
+    .where(eq(hrCompanyLogin.companyId, ctx.companyId));
+  const accounts = await db()
+    .select({
+      personId: hrEmployeeLogin.personId,
+      employeeNumber: hrEmployeeLogin.employeeNumber,
+      requiresPasswordChange: hrEmployeeLogin.requiresPasswordChange,
+    })
+    .from(hrEmployeeLogin)
+    .where(eq(hrEmployeeLogin.companyId, ctx.companyId));
+  return {
+    settings: settings ?? {
+      companyId: ctx.companyId,
+      publicCode: '',
+      enabled: false,
+      version: 0,
+    },
+    accounts,
+  };
+}
+
+export async function configureEmployeeLogin(ctx: HrContext, input: unknown) {
+  if (ctx.role !== 'admin')
+    throw new HrError(
+      'Only company administrators can publish the employee login directory.',
+      403
+    );
+  assertPermission(ctx, 'employee_access.configure');
+  const p = z
+    .object({
+      publicCode: publicCompanyCodeSchema,
+      enabled: z.boolean(),
+      version: z.number().int().min(0),
+    })
+    .parse(input);
+  const [old] = await db()
+    .select()
+    .from(hrCompanyLogin)
+    .where(eq(hrCompanyLogin.companyId, ctx.companyId));
+  if ((old?.version ?? 0) !== p.version)
+    throw new HrError(
+      'Company login settings changed. Reload and try again.',
+      409
+    );
+  const [company] = await db()
+    .select()
+    .from(hrCompany)
+    .where(eq(hrCompany.id, ctx.companyId));
+  const collision = await db()
+    .select({ id: hrCompanyLogin.companyId })
+    .from(hrCompanyLogin)
+    .where(
+      and(
+        eq(hrCompanyLogin.publicCode, p.publicCode),
+        ne(hrCompanyLogin.companyId, ctx.companyId)
+      )
+    );
+  if (collision.length)
+    throw new HrError('This public company code is already in use.', 409);
+  const next = {
+    companyId: ctx.companyId,
+    publicCode: p.publicCode,
+    enabled: p.enabled,
+    version: p.version + 1,
+    updatedAt: Date.now(),
+  };
+  await atomic((q) => [
+    permissionGuard(ctx),
+    versionGuard(ctx, hrCompany, company),
+    q
+      .update(hrCompany)
+      .set({ version: company.version + 1, updatedAt: Date.now() })
+      .where(eq(hrCompany.id, ctx.companyId)),
+    old
+      ? q
+          .update(hrCompanyLogin)
+          .set(next)
+          .where(eq(hrCompanyLogin.companyId, ctx.companyId))
+      : q.insert(hrCompanyLogin).values(next),
+    q.insert(hrAuditLog).values(
+      auditLogValues(ctx, {
+        entityType: 'company',
+        entityId: ctx.companyId,
+        action: 'company.employeeLogin.configure',
+        before: old ?? null,
+        after: next,
+        sensitivity: 'admin',
+      })
+    ),
+  ]);
+  return next;
+}
+
+/** Generates access for a person, never resets a pre-existing global account. */
+export async function issueEmployeeLogin(ctx: HrContext, input: unknown) {
+  assertEmployeeLoginManager(ctx);
+  assertPermission(ctx, 'employee_access.issue');
+  const p = z
+    .object({
+      personId: z.string().min(1).max(100),
+      version: z.number().int().positive(),
+    })
+    .parse(input);
+  const person = await requirePerson(ctx, p.personId);
+  if (person.version !== p.version)
+    throw new HrError('Person changed. Reload and try again.', 409);
+  if (person.status !== 'active')
+    throw new HrError(
+      'Activate the personnel profile before issuing employee access.',
+      409
+    );
+  const [existing] = await db()
+    .select()
+    .from(hrEmployeeLogin)
+    .where(
+      and(
+        eq(hrEmployeeLogin.companyId, ctx.companyId),
+        eq(hrEmployeeLogin.personId, person.id)
+      )
+    );
+  if (existing)
+    return {
+      personId: person.id,
+      employeeNumber: existing.employeeNumber,
+      initialPassword: null,
+      requiresPasswordChange: existing.requiresPasswordChange,
+      alreadyIssued: true,
+    };
+  const [company] = await db()
+    .select()
+    .from(hrCompany)
+    .where(eq(hrCompany.id, ctx.companyId));
+  const [member] = await db()
+    .select()
+    .from(hrMembership)
+    .where(
+      and(
+        eq(hrMembership.companyId, ctx.companyId),
+        eq(hrMembership.personId, person.id)
+      )
+    );
+  if (member && !member.active)
+    throw new HrError(
+      'Reactivate the company membership before issuing access.',
+      409
+    );
+  // HR may issue ordinary employee access. Existing privileged memberships need an administrator.
+  if (member && member.role !== 'employee' && ctx.role !== 'admin')
+    throw new HrError('An administrator must issue access for this role.', 403);
+  const parsedNumber = employeeNumberSchema.safeParse(
+    person.personnelCode.trim() ||
+      `EMP-${randomBytes(4).toString('hex').toUpperCase()}`
+  );
+  if (!parsedNumber.success)
+    throw new HrError(
+      'Edit the personnel code first: use 3 to 32 letters, digits, hyphens or underscores.'
+    );
+  const employeeNumber = parsedNumber.data;
+  const clashes = await db()
+    .select({ id: hrPerson.id })
+    .from(hrPerson)
+    .where(
+      and(
+        eq(hrPerson.companyId, ctx.companyId),
+        ne(hrPerson.id, person.id),
+        sql`upper(trim(${hrPerson.personnelCode}))=${employeeNumber}`
+      )
+    );
+  if (clashes.length)
+    throw new HrError(
+      'This personnel code is duplicated. Resolve it before issuing access.',
+      409
+    );
+  const userId = member?.userId ?? getUuid(),
+    t = Date.now();
+  if (member) {
+    const [credential] = await db()
+      .select({ id: account.id })
+      .from(account)
+      .innerJoin(user, eq(user.id, account.userId))
+      .where(
+        and(
+          eq(account.userId, userId),
+          eq(account.providerId, 'credential'),
+          eq(user.type, 'user'),
+          sql`${account.password} is not null`
+        )
+      );
+    if (!credential)
+      throw new HrError(
+        'This existing account has no password. Its owner must set a password first.',
+        409
+      );
+  }
+  const initialPassword = member
+    ? null
+    : `W${randomBytes(12).toString('base64url')}9!`;
+  const passwordHash = initialPassword
+    ? await hashPassword(initialPassword)
+    : null;
+  const login = {
+    id: getUuid(),
+    companyId: ctx.companyId,
+    personId: person.id,
+    userId,
+    employeeNumber,
+    managedAccount: !member,
+    requiresPasswordChange: !member,
+    createdAt: t,
+    createdBy: ctx.userId,
+  };
+  await atomic((q) => [
+    permissionGuard(ctx),
+    versionGuard(ctx, hrPerson, person),
+    versionGuard(ctx, hrCompany, company),
+    member && versionGuard(ctx, hrMembership, member),
+    guard({
+      table: hrPerson,
+      column: 'id',
+      where: eq(hrPerson.id, person.id),
+      require: sql`not exists(select 1 from ${hrPerson} p where p.company_id=${ctx.companyId} and p.id<>${person.id} and upper(trim(p.personnel_code))=${employeeNumber})`,
+      message: 'Employee number is already used.',
+    }),
+    q
+      .update(hrCompany)
+      .set({ version: company.version + 1, updatedAt: t })
+      .where(eq(hrCompany.id, ctx.companyId)),
+    q
+      .update(hrPerson)
+      .set({
+        personnelCode: employeeNumber,
+        version: person.version + 1,
+        updatedAt: t,
+      })
+      .where(eq(hrPerson.id, person.id)),
+    !member &&
+      q.insert(user).values({
+        id: userId,
+        name: person.fullName,
+        email: `${userId}@employee.workpass.invalid`,
+        emailVerified: false,
+        type: 'user',
+      }),
+    !member &&
+      q.insert(account).values({
+        id: getUuid(),
+        accountId: userId,
+        providerId: 'credential',
+        userId,
+        password: passwordHash,
+      }),
+    !member &&
+      q.insert(hrMembership).values({
+        id: getUuid(),
+        companyId: ctx.companyId,
+        userId,
+        personId: person.id,
+        role: 'employee',
+        active: true,
+        version: 1,
+        createdAt: t,
+        updatedAt: t,
+      }),
+    q.insert(hrEmployeeLogin).values(login),
+    q.insert(hrAuditLog).values(
+      auditLogValues(ctx, {
+        entityType: 'person',
+        entityId: person.id,
+        personId: person.id,
+        action: 'person.employeeLogin.issue',
+        after: { employeeNumber, userId, newAccount: !member },
+        sensitivity: 'person',
+      })
+    ),
+  ]);
+  return {
+    personId: person.id,
+    employeeNumber,
+    initialPassword,
+    requiresPasswordChange: !member,
+    alreadyIssued: false,
+  };
+}
+
+export async function searchLoginCompanies(search: string) {
+  const query = z.string().trim().min(2).max(80).parse(search);
+  const pattern = `%${query.replaceAll('\\', '\\\\').replaceAll('%', '\\%').replaceAll('_', '\\_')}%`;
+  return db()
+    .select({
+      id: hrCompany.id,
+      name: hrCompany.name,
+      code: hrCompanyLogin.publicCode,
+    })
+    .from(hrCompanyLogin)
+    .innerJoin(hrCompany, eq(hrCompany.id, hrCompanyLogin.companyId))
+    .where(
+      and(
+        eq(hrCompanyLogin.enabled, true),
+        sql`(${hrCompany.name} like ${pattern} escape '\\' or ${hrCompanyLogin.publicCode} like ${pattern} escape '\\')`
+      )
+    )
+    .orderBy(hrCompany.name, hrCompany.id)
+    .limit(10);
+}
+
+export async function resolveEmployeeLogin(companyId: string, number: string) {
+  const parsed = employeeNumberSchema.safeParse(number);
+  if (!parsed.success) return null;
+  const [row] = await db()
+    .select({
+      loginId: hrEmployeeLogin.id,
+      companyId: hrEmployeeLogin.companyId,
+      userId: hrEmployeeLogin.userId,
+      employeeNumber: hrEmployeeLogin.employeeNumber,
+      managedAccount: hrEmployeeLogin.managedAccount,
+      requiresPasswordChange: hrEmployeeLogin.requiresPasswordChange,
+    })
+    .from(hrEmployeeLogin)
+    .innerJoin(
+      hrCompanyLogin,
+      and(
+        eq(hrCompanyLogin.companyId, hrEmployeeLogin.companyId),
+        eq(hrCompanyLogin.enabled, true)
+      )
+    )
+    .innerJoin(
+      hrMembership,
+      and(
+        eq(hrMembership.companyId, hrEmployeeLogin.companyId),
+        eq(hrMembership.userId, hrEmployeeLogin.userId),
+        eq(hrMembership.personId, hrEmployeeLogin.personId),
+        eq(hrMembership.active, true)
+      )
+    )
+    .innerJoin(
+      hrPerson,
+      and(
+        eq(hrPerson.id, hrEmployeeLogin.personId),
+        eq(hrPerson.companyId, hrEmployeeLogin.companyId),
+        eq(hrPerson.personnelCode, hrEmployeeLogin.employeeNumber),
+        eq(hrPerson.status, 'active')
+      )
+    )
+    .innerJoin(
+      user,
+      and(eq(user.id, hrEmployeeLogin.userId), eq(user.type, 'user'))
+    )
+    .where(
+      and(
+        eq(hrEmployeeLogin.companyId, companyId),
+        eq(hrEmployeeLogin.employeeNumber, parsed.data)
+      )
+    );
+  return row ?? null;
+}
+
+export async function requiresEmployeePasswordChange(userId: string) {
+  const rows = await db()
+    .select({ id: hrEmployeeLogin.id })
+    .from(hrEmployeeLogin)
+    .where(
+      and(
+        eq(hrEmployeeLogin.userId, userId),
+        eq(hrEmployeeLogin.requiresPasswordChange, true)
+      )
+    )
+    .limit(1);
+  return rows.length > 0;
+}
+
+export async function changeEmployeePassword(
+  userId: string,
+  currentSessionId: string,
+  input: unknown
+) {
+  const p = z
+    .object({
+      currentPassword: z.string().min(1).max(128),
+      newPassword: z.string().min(12).max(128),
+    })
+    .parse(input);
+  if (p.currentPassword === p.newPassword)
+    throw new HrError('Choose a different password.');
+  const [login] = await db()
+    .select()
+    .from(hrEmployeeLogin)
+    .where(eq(hrEmployeeLogin.userId, userId));
+  if (
+    !login ||
+    !(await resolveEmployeeLogin(login.companyId, login.employeeNumber))
+  )
+    throw invalidCredentials();
+  const [credential] = await db()
+    .select()
+    .from(account)
+    .where(
+      and(eq(account.userId, userId), eq(account.providerId, 'credential'))
+    );
+  if (
+    !credential?.password ||
+    !(await verifyPassword({
+      hash: credential.password,
+      password: p.currentPassword,
+    }))
+  )
+    throw invalidCredentials();
+  const passwordHash = await hashPassword(p.newPassword);
+  await atomic((q) => [
+    guard({
+      table: account,
+      column: 'id',
+      where: eq(account.id, credential.id),
+      require: eq(account.password, credential.password!),
+      message: 'Password changed. Please sign in again.',
+    }),
+    q
+      .update(account)
+      .set({ password: passwordHash, updatedAt: new Date() })
+      .where(eq(account.id, credential.id)),
+    q
+      .update(hrEmployeeLogin)
+      .set({ requiresPasswordChange: false })
+      .where(eq(hrEmployeeLogin.userId, userId)),
+    q
+      .delete(session)
+      .where(and(eq(session.userId, userId), ne(session.id, currentSessionId))),
+  ]);
+  return { companyId: login.companyId };
+}
+
+export async function allowEmployeeAuth(
+  scope: string,
+  key: string,
+  limit: number,
+  windowMs: number,
+  time = Date.now()
+) {
+  const id = createHash('sha256').update(`${scope}:${key}`).digest('hex');
+  await db()
+    .delete(hrLoginThrottle)
+    .where(lt(hrLoginThrottle.expiresAt, time - windowMs));
+  const [bucket] = await db()
+    .insert(hrLoginThrottle)
+    .values({ id, count: 1, expiresAt: time + windowMs })
+    .onConflictDoUpdate({
+      target: hrLoginThrottle.id,
+      set: {
+        count: sql`case when ${hrLoginThrottle.expiresAt}<=${time} then 1 else ${hrLoginThrottle.count}+1 end`,
+        expiresAt: sql`case when ${hrLoginThrottle.expiresAt}<=${time} then ${time + windowMs} else ${hrLoginThrottle.expiresAt} end`,
+      },
+    })
+    .returning({ count: hrLoginThrottle.count });
+  return bucket.count <= limit;
+}

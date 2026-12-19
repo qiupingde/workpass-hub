@@ -1,0 +1,64 @@
+✔ offline four-event shift preserves both times, true breaks and closed shared clock (238.2953ms)
+✔ duplicate and mixed replay plus new offline events keep stable IDs and reject different payload (155.6509ms)
+✔ concurrent identical online event returns one durable event and the same receipt (162.5089ms)
+✔ late live capture remains review evidence and never opens a clock at upload time (153.8636ms)
+✔ separate offline session keys cannot overlap or bypass the canonical open clock (174.755ms)
+✔ online break state prevents out during break and permits inactive employee to finish (295.2804ms)
+✔ rebinding invalidates captured person and old context without reassigning queued evidence (149.7672ms)
+✔ required missing GPS is review evidence; non-self approval preserves location flags and raw values (277.1494ms)
+✖ real calculation save and explicit draft creation preserve minutes and reject employee writes (169.7353ms)
+✖ correction invalidates derived draft and same interval can generate a new version with changed breaks (150.5605ms)
+✔ submitted downstream time blocks correction approval and leaves immutable raw evidence (171.618ms)
+✔ source CAS rejects a prepared write after an independent raw event committed (169.0503ms)
+✔ historical face projection preserves 22 punches, cross-midnight grouping and idempotent import (689.981ms)
+✔ placeholder cancellation preserves original state once raw evidence exists (194.6895ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 12
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8218.677
+
+✖ failing tests:
+
+test at tests\hr-attendance.test.ts:1:13491
+✖ real calculation save and explicit draft creation preserve minutes and reject employee writes (169.7353ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "workWeek"
+      ],
+      "path": [
+        "definition"
+      ],
+      "message": "Unrecognized key: \"workWeek\""
+    }
+  ]
+      at configurationCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-management\configuration.ts:161:8)
+      at async schedule (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:36:845)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:49:136)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-attendance.test.ts:1:14597
+✖ correction invalidates derived draft and same interval can generate a new version with changed breaks (150.5605ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "workWeek"
+      ],
+      "path": [
+        "definition"
+      ],
+      "message": "Unrecognized key: \"workWeek\""
+    }
+  ]
+      at configurationCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-management\configuration.ts:161:8)
+      at async schedule (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:36:845)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:50:144)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

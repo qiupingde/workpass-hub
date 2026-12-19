@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-10-29T00:48:20.901693+00:00",
+  "status": "FINAL_INTEGRATION_PENDING",
+  "runtimeR2ManifestSha256": "cb77db668734ea0aed11ae09d936c29fc15aa2eca6f24894552f987df2e78468",
+  "evidence": [
+    {
+      "scope": "Web build + TypeScript",
+      "candidate": "final-r2",
+      "passed": true,
+      "inputs": 1335,
+      "changedInputs": 0,
+      "resultSha256": "872f5ea19077821d4f80c8a511e00e73246e1e88305db10e04b261ca542a9ca1"
+    },
+    {
+      "scope": "Node",
+      "candidate": "final-r2",
+      "hr": {
+        "code": 0,
+        "tests": 1268,
+        "pass": 1268,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "duration_ms": 235198.6818
+      },
+      "other": {
+        "code": 0,
+        "tests": 62,
+        "pass": 60,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 2,
+        "duration_ms": 34820.6072
+      },
+      "changedInputs": 0,
+      "resultSha256": "ad3c5d4cd60c5564b70dd6a452061d433e9f4adbd2165138fc4b3db5b26a835f"
+    },
+    {
+      "scope": "Eight-language HTTP",
+      "candidate": "final-r2",
+      "passed": true,
+      "checks": 93,
+      "languages": [
+        "en",
+        "zh",
+        "bn",
+        "ms",
+        "th",
+        "hi",
+        "my",
+        "ta"
+      ],
+      "resultSha256": "f5a03a839764a2ac7d24fb7151499b2423430bc8a0ecb6d9963347a2e67b44aa"
+    },
+    {
+      "scope": "Attendance manual HTTP",
+      "candidate": "final-r2",
+      "passed": true,
+      "groups": 8,
+      "newSyntheticPeople": 8,
+      "newSyntheticSites": 3,
+      "sharedDemoSitesMutated": false,
+      "resultSha256": "69002ad35e4e86da1b394c57db841aa0a26aa62c6c15dda827ccd1f4d64eaae7"
+    },
+    {
+      "scope": "Domain HTTP",
+      "candidate": "final-r2",
+      "passed": true,
+      "checks": 18,
+      "syntheticProofOnly": true,
+      "actualDnsOrTlsVerified": false,
+      "resultSha256": "db5d9c229253c459bd8babdf74614c5a0d34d3cf38177db3a0f4883b383f7a5a"
+    },
+    {
+      "scope": "Isolated migration original-data preservation",
+      "passed": true,
+      "originalTables": 140,
+      "currentTables": 148,
+      "foreignKeyViolations": 0,
+      "integrity": "ok",
+      "resultSha256": "14476418c7b72827e5666669f46b66f872177381e79c33ee602a03703d10ebcd"
+    }
+  ],
+  "limitations": [
+    "r2 evidence is not relabelled as r3.",
+    "Final APK, browser/native matrices, workflow and domain full chains are pending.",
+    "Entire HR objective is not complete."
+  ],
+  "androidLocalCandidate": {
+    "revision": "r21",
+    "finalAcceptance": false,
+    "buildResultSha256": "ddacd0c19b3dc0e7cdc087b1c68f320e09c1cc237372e76e6018d2f802ebd812",
+    "junit": [
+      {
+        "variant": "Debug",
+        "tests": 397,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "variant": "Release",
+        "tests": 397,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "lint": [
+      {
+        "variant": "debug",
+        "errors": 0,
+        "warnings": 72
+      },
+      {
+        "variant": "release",
+        "errors": 0,
+        "warnings": 75
+      }
+    ],
+    "apks": [
+      {
+        "name": "app-debug-androidTest.apk",
+        "bytes": 1469295,
+        "sha256": "965187b795f002a020485feaf6d1e470ef8f84aabd4962fc815510b2ed3e3eab"
+      },
+      {
+        "name": "app-debug.apk",
+        "bytes": 21427036,
+        "sha256": "476a77ffd824c939e6a2e8f6724fa85bd90babddef1c46c721129216b86c1ca9"
+      },
+      {
+        "name": "app-release-unsigned.apk",
+        "bytes": 7242230,
+        "sha256": "36a085b3d55e00ae120c0c2537b89ca79979deb9c763cc607f25c6c5850a46e4"
+      }
+    ],
+    "native": [
+      {
+        "sdk": 26,
+        "passed": true,
+        "mainSha256": "476a77ffd824c939e6a2e8f6724fa85bd90babddef1c46c721129216b86c1ca9",
+        "testSha256": "965187b795f002a020485feaf6d1e470ef8f84aabd4962fc815510b2ed3e3eab",
+        "resultSha256": "036a2ca260227b08a94814fdd609ef7cfe5a64cf0b2b4c8c7c0940ec6ec59401",
+        "tests": 30
+      },
+      {
+        "sdk": 36,
+        "passed": true,
+        "mainSha256": "476a77ffd824c939e6a2e8f6724fa85bd90babddef1c46c721129216b86c1ca9",
+        "testSha256": "965187b795f002a020485feaf6d1e470ef8f84aabd4962fc815510b2ed3e3eab",
+        "resultSha256": "ab6014a331f12b0e1472ac39d016c363666f2339b3eadcd88ce48e89bfb930ce",
+        "tests": 31
+      }
+    ],
+    "process": [
+      {
+        "sdk": 26,
+        "passed": true,
+        "mainSha256": "476a77ffd824c939e6a2e8f6724fa85bd90babddef1c46c721129216b86c1ca9",
+        "testSha256": "965187b795f002a020485feaf6d1e470ef8f84aabd4962fc815510b2ed3e3eab",
+        "resultSha256": "52082ad760f03852b4c482919f259e1f7b7dc7ad2ef9a63d1fd3abcf6cbd10ed",
+        "restoration": "verified",
+        "processEvidencePassed": true
+      },
+      {
+        "sdk": 36,
+        "passed": true,
+        "mainSha256": "476a77ffd824c939e6a2e8f6724fa85bd90babddef1c46c721129216b86c1ca9",
+        "testSha256": "965187b795f002a020485feaf6d1e470ef8f84aabd4962fc815510b2ed3e3eab",
+        "resultSha256": "ea55b3c2396dbd2ba70dc28102a23e1a879f105ff31d2dd620985a8564360127",
+        "restoration": "verified",
+        "processEvidencePassed": true
+      }
+    ],
+    "pending": "Actual final3318 four language matrices, same-record payroll/leave preview and dedicated nearby/workflow integration."
+  }
+}

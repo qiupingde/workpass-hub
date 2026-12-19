@@ -1,0 +1,80 @@
+"""Online SQLite snapshot and isolated restore; never write to the source database."""
+import base64, datetime, hashlib, json, pathlib, re, shutil, sqlite3, struct
+
+root = pathlib.Path.cwd().resolve()
+source = root / 'work/m3b2/database-candidate1.db'
+target = root / 'work/full-acceptance-2026-10-28/restore-01'
+public = root / 'docs/full-acceptance-2026-10-28/backend/restore'
+assert not target.exists(), 'Preserve earlier restore evidence; choose a new directory.'
+target.mkdir(parents=True); public.mkdir(parents=True, exist_ok=True)
+runtime = target / 'runtime'; runtime.mkdir()
+backup_path = target / 'backup.db'; restored_path = runtime / 'restored.db'
+sha = lambda b: hashlib.sha256(b).hexdigest()
+now = lambda: datetime.datetime.now(datetime.timezone.utc).isoformat()
+quote = lambda s: '"' + s.replace('"', '""') + '"'
+
+def cell(v):
+    if v is None: return ['null']
+    if isinstance(v, bytes): return ['blob', base64.b64encode(v).decode()]
+    if isinstance(v, int): return ['integer', str(v)]
+    if isinstance(v, float): return ['real', struct.pack('>d', v).hex()]
+    return ['text', v]
+
+def snapshot(con):
+    schema = list(con.execute('SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name'))
+    tables = []
+    for (name,) in con.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name"):
+        cols = [x[1] for x in con.execute('PRAGMA table_info(' + quote(name) + ')')]
+        encoded = sorted(json.dumps([cell(v) for v in row], ensure_ascii=False, separators=(',', ':')) for row in con.execute('SELECT * FROM ' + quote(name)))
+        digest = hashlib.sha256()
+        for row in encoded: digest.update(row.encode('utf-8') + b'\n')
+        tables.append({'name': name, 'columns': cols, 'rows': len(encoded), 'sha256': digest.hexdigest()})
+    return {'schemaSha256': sha(json.dumps(schema, ensure_ascii=False, separators=(',', ':')).encode()), 'schemaObjects': len(schema), 'tableCount': len(tables), 'tables': tables}
+
+started = now()
+con = sqlite3.connect(source.as_uri() + '?mode=ro', uri=True)
+con.execute('PRAGMA query_only=ON'); con.execute('BEGIN')
+con.execute('SELECT count(*) FROM sqlite_master').fetchone()
+with sqlite3.connect(backup_path) as backup:
+    con.backup(backup)
+    original = snapshot(con)
+    copied = snapshot(backup)
+    assert original == copied, 'Online snapshot differs from its held source read transaction'
+con.rollback(); con.close()
+with sqlite3.connect(backup_path) as backup, sqlite3.connect(restored_path) as restored:
+    backup.backup(restored)
+    result = snapshot(restored)
+    assert result == original, 'Restored canonical data differs from online backup'
+    integrity = restored.execute('PRAGMA integrity_check').fetchone()[0]
+    fk = list(restored.execute('PRAGMA foreign_key_check'))
+    assert integrity == 'ok' and not fk
+    refs = []
+    for t in result['tables']:
+        if 'storage_key' not in t['columns']: continue
+        restored.row_factory = sqlite3.Row
+        for row in restored.execute('SELECT * FROM ' + quote(t['name'])):
+            refs.append({'table': t['name'], 'row': dict(row)})
+        restored.row_factory = None
+
+file_results = []
+backup_files = target / 'backup-files'; backup_files.mkdir()
+restored_files = runtime / 'data/hr-files'; restored_files.mkdir(parents=True)
+for ref in refs:
+    row = ref['row']; key = row['storage_key']
+    item = {'table': ref['table'], 'referenceHash': sha((ref['table'] + ':' + row['id']).encode()), 'storageKeyHash': sha(key.encode())}
+    if not re.fullmatch(r'[a-f0-9-]{36}', key):
+        item['status'] = 'invalid-key'; file_results.append(item); continue
+    src = root / 'data/hr-files' / key
+    if not src.is_file():
+        item['status'] = 'missing-source'; file_results.append(item); continue
+    data = src.read_bytes(); (backup_files / key).write_bytes(data)
+    shutil.copyfile(backup_files / key, restored_files / key)
+    item.update(bytes=len(data), sha256=sha(data), sizeMatchesMetadata=len(data) == row['size'], shaMatchesMetadata=row.get('sha256') is None or sha(data) == row['sha256'], sourceStableDuringCopy=sha(src.read_bytes()) == sha(data), restoredBytesEqual=(restored_files / key).read_bytes() == data)
+    item['status'] = 'copied' if all(item[k] for k in ['sizeMatchesMetadata', 'shaMatchesMetadata', 'sourceStableDuringCopy', 'restoredBytesEqual']) else 'integrity-mismatch'
+    file_results.append(item)
+
+private = {'source': str(source), 'backup': str(backup_path), 'restored': str(restored_path), 'runtime': str(runtime), 'references': refs}
+(target / 'restore-private.json').write_text(json.dumps(private, ensure_ascii=False, indent=2), encoding='utf-8')
+report = {'startedAt': started, 'completedAt': now(), 'sourceMode': 'SQLite read-only connection, query_only, held read transaction plus online backup', 'sourceMutated': False, 'existingServicesStopped': False, 'sourceSnapshotMatchesBackup': original == copied, 'backupMatchesRestored': result == original, 'integrity': integrity, 'foreignKeyViolationCount': len(fk), 'canonicalization': 'Schema SQL preserved; row multisets sorted; each cell tagged null/integer/real-IEEE754/text/blob; text and blob contents retained exactly in canonical hash, without exposing rows', 'database': result, 'fileMetadataTables': [x['name'] for x in result['tables'] if 'storage_key' in x['columns']], 'referencedFiles': len(refs), 'files': file_results, 'allReferencedFilesRestored': all(x['status'] == 'copied' for x in file_results), 'backupDbSha256': sha(backup_path.read_bytes()), 'restoredDbSha256BeforeServer': sha(restored_path.read_bytes()), 'productionRecoveryCertified': False}
+(public / 'snapshot-results.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+print(json.dumps({k: report[k] for k in ['sourceSnapshotMatchesBackup', 'backupMatchesRestored', 'integrity', 'foreignKeyViolationCount', 'referencedFiles', 'allReferencedFilesRestored']}))

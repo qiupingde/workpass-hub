@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "capturedAt": "2026-10-27T21:01:51.137437+00:00",
+  "pathBase": "repository root",
+  "scope": "Independent pure amount/coverage review. No database, HTTP, UI, service authorization or time-allocation execution.",
+  "sourceVersion": "after root sumFractions correction; not first-probe original-source hashes",
+  "reviewedSources": [
+    {
+      "path": "src/config/hr/payroll-calculation.ts",
+      "sha256": "1c6aa060593f5cafcd51ed5cdf2edcbbf746940c4e32b1443c5928fd2eb9553e",
+      "bytes": 3834
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/math.ts",
+      "sha256": "314193af648333e74ba13f604b13b9dc0d27d0bf9e23697480c8782192394827",
+      "bytes": 3896
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/math-fractions.ts",
+      "sha256": "d90df319aa4fa1362d61b85b005cf2ada0a32d043661a959a0eb97a53ae1c586",
+      "bytes": 2792
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/math-coverage.ts",
+      "sha256": "a71e776cab26e6824e889916ba430622f2cf0b246138793d9ba37c21acde09e8",
+      "bytes": 3789
+    },
+    {
+      "path": "tests/hr-payroll-calculation.test.ts",
+      "sha256": "6667438aac929c93bf448c95cd6fb05a3b80361e776708de2e804e37d012cc4c",
+      "bytes": 15286
+    }
+  ],
+  "staticSupplement": [
+    {
+      "path": "src/modules/hr/payroll-settlement/math-time.ts",
+      "sha256": "48d28bfb563cad6e3d3cd48590f0f43aa3810e68e75361b02e9cff47af2c7449",
+      "bytes": 4717
+    },
+    {
+      "path": "src/modules/hr/attendance/time-bridge.ts",
+      "sha256": "c67f21493fa15d32fa1cad286b680e60c14026e276fbb8b1c7ec5b4ec3afe924",
+      "bytes": 8887
+    },
+    {
+      "path": "src/modules/hr/scheduling/calculation.ts",
+      "sha256": "ea167e8ca2eea91391d39cdd0200ed54c10f99ad927103fc60a45edd27514c12",
+      "bytes": 10647
+    },
+    {
+      "path": "src/modules/hr/attendance/calculation-history.ts",
+      "sha256": "5fcc8586f72b143a91d1d82d9b0a55ed0de2d336a776ab0859f95c38fe6e319d",
+      "bytes": 9312
+    },
+    {
+      "path": "src/modules/hr/work-quantities/source-rich.ts",
+      "sha256": "a32f322b0437e4ae41a7f1ae6a55f6b6d2a7138b7af9bc63514dc31d19d963f3",
+      "bytes": 10076
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "work/m3a/math-review.md",
+      "sha256": "8a42731134296b28235ddd63423278dbbaab17e41ad015651734c92739fd936b",
+      "bytes": 11230
+    },
+    {
+      "path": "work/m3a/math-independent-probe.ts",
+      "sha256": "506496eef278f4ee7748c96562750b006e384a4bd0bcabb7c5421eb811a3a70f",
+      "bytes": 4333
+    },
+    {
+      "path": "work/m3a/math-independent-probe.json",
+      "sha256": "383cf94a943623415f9f2407a845497f9eadf75998d068169261d5226fc6ba09",
+      "bytes": 420
+    },
+    {
+      "path": "work/m3a/math-independent-probe-second.ts",
+      "sha256": "667977b87c8961ea59f3171308bff03b875191291ea77ef1c0291e80ad8d9964",
+      "bytes": 4894
+    },
+    {
+      "path": "work/m3a/math-independent-probe-second.json",
+      "sha256": "2758bbc160ceeae88f4a42f0c7a17166b25554e6150d9cdc18a3e8727d5cb6b2",
+      "bytes": 687
+    }
+  ],
+  "executions": [
+    {
+      "command": "node --import tsx work/m3a/math-independent-probe.ts",
+      "result": "work/m3a/math-independent-probe.json",
+      "phase": "before root fix; original file retained",
+      "exitCode": 0
+    },
+    {
+      "command": "node --import tsx work/m3a/math-independent-probe-second.ts",
+      "result": "work/m3a/math-independent-probe-second.json",
+      "phase": "after root fix; independent rerun",
+      "exitCode": 0
+    }
+  ],
+  "rootTestClaim": {
+    "cases": 17,
+    "status": "passed",
+    "provenance": "root reports execution; this reviewer read tests but did not rerun suite"
+  },
+  "openBlockingFindings": []
+}

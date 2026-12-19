@@ -1,0 +1,35 @@
+✔ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (3852.66ms)
+✔ repeated SQLite push preserves the complete HR schema, CHECKs and existing records (4619.7657ms)
+✔ SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0 (4609.2595ms)
+✔ WL01 unconfigured remains explicit; save limits aggregate across sites and rollback rejected writes (367.6341ms)
+✔ WL02 submit stage reserves once; approval has zero delta; reject releases occupation (450.5248ms)
+✔ WL03 approval stage counts approved only; reductions stay allowed under a new stricter policy (382.7461ms)
+✔ WL04 new save without ID gets a fixed exception target, another reviewer, one consumption and exact replay (341.9436ms)
+✖ WL05 self review is forbidden both for requester and target-bound reviewer; revoked reviewer cannot execute (284.9727ms)
+✔ WL06 unrelated day preserves exception; same-day change and changing it back invalidate source (402.8955ms)
+✔ WL07 two prepared inserts cannot cross a shared cap; legal concurrent writes increment daily revision without loss (470.7362ms)
+✔ WL08 warn success and replay return transaction-time safe aggregates, not later totals (274.8833ms)
+✔ WL09 employee usage is exact and safe; cross company and withdrawn scope cannot read evaluation or receipt (424.0096ms)
+✔ WL10 exception privacy stays out of finance audit and replay payload conflicts cannot mutate history (264.6842ms)
+✔ WL11 revoked approver loses executable authorization while unchanged sources remain historically readable (301.8665ms)
+✔ WL12 a blocked tenth batch item rolls back the other nine; one exception consumes the complete unit (850.4402ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13612.832
+
+✖ failing tests:
+
+test at tests\hr-work-limits.test.ts:1:9579
+✖ WL05 self review is forbidden both for requester and target-bound reviewer; revoked reviewer cannot execute (284.9727ms)
+  Error [HrError]: An active employee account must be linked to a personnel profile
+      at administrationCommands (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\administration-commands.ts:219:13)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-limits.test.ts:99:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 400
+  }

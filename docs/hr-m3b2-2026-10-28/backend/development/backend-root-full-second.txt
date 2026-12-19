@@ -1,0 +1,35 @@
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+Error [TransformError]: Transform failed with 3 errors:
+C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\queries.ts:166:8: ERROR: The symbol "adoptedRows" has already been declared
+C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\queries.ts:167:8: ERROR: The symbol "balances" has already been declared
+C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\queries.ts:171:8: ERROR: The symbol "payablePeriods" has already been declared
+    at failureErrorWithLog (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1748:15)
+    at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:1017:50
+    at responseCallbacks.<computed> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:884:9)
+    at handleIncomingPacket (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:939:12)
+    at Socket.readFromStdout (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\esbuild@0.27.7\node_modules\esbuild\lib\main.js:862:7)
+    at Socket.emit (node:events:508:28)
+    at addChunk (node:internal/streams/readable:559:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:510:3)
+    at Readable.push (node:internal/streams/readable:390:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+
+Node.js v24.13.0
+✖ tests\hr-payroll-adjustment-legacy-guards.test.ts (6607.0541ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6613.494
+
+✖ failing tests:
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:1
+✖ tests\hr-payroll-adjustment-legacy-guards.test.ts (6607.0541ms)
+  'test failed'

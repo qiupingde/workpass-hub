@@ -1,0 +1,319 @@
+{
+  "candidate": "candidate3",
+  "snapshot": {
+    "cases": [
+      {
+        "name": "increase",
+        "id": "9453f196-8ce3-4ecb-9ad0-75ea27b7022e",
+        "version": 2,
+        "calculationId": "8267fce4-8ba1-46e8-80d3-d9d5faa91ec0",
+        "effect": {
+          "direction": "payable",
+          "amountCents": 20000,
+          "currency": "SGD"
+        },
+        "settlement": {
+          "availability": "available",
+          "earnedCents": 110000,
+          "settledAdvanceCents": 0,
+          "targetNetCents": 110000,
+          "paidCents": 110000,
+          "returnedCents": 10000,
+          "netCashCents": 100000,
+          "payableCents": 10000,
+          "bankReservedCents": 0,
+          "availableToPayCents": 10000,
+          "recoverableCents": 0,
+          "version": 10,
+          "canRecordReturn": false
+        },
+        "payablePayroll": {
+          "id": "78a6fa51-2f29-4216-8c43-94b429ea1bc4",
+          "version": 2,
+          "availableToPayCents": 0,
+          "bankReservedCents": 0
+        },
+        "publication": {
+          "id": "c599961e-51be-456e-9af0-8e3f3002dc04",
+          "version": 1,
+          "status": "published",
+          "acknowledgement": null
+        },
+        "lineHash": "70c4a621a60f0635562adf2983d9c5ab7d4b64f43f2697fa1124e63fe22429a2"
+      },
+      {
+        "name": "decrease_unpaid",
+        "id": "85836e7a-9c3b-4948-93bc-606351450aef",
+        "version": 2,
+        "calculationId": "a7f7b68d-8da7-4bc5-9a27-45f7cf71b2aa",
+        "effect": {
+          "direction": "recoverable",
+          "amountCents": 10000,
+          "currency": "SGD"
+        },
+        "settlement": {
+          "availability": "available",
+          "earnedCents": 110000,
+          "settledAdvanceCents": 0,
+          "targetNetCents": 110000,
+          "paidCents": 110000,
+          "returnedCents": 10000,
+          "netCashCents": 100000,
+          "payableCents": 10000,
+          "bankReservedCents": 0,
+          "availableToPayCents": 10000,
+          "recoverableCents": 0,
+          "version": 10,
+          "canRecordReturn": false
+        },
+        "payablePayroll": null,
+        "publication": {
+          "id": "db2befa1-2924-4bab-863d-c144366561a0",
+          "version": 1,
+          "status": "published",
+          "acknowledgement": null
+        },
+        "lineHash": "7bd74a84b04acf8c36cb253007152fb05219371c30b7c4d0a8cd907a4f491fa0"
+      },
+      {
+        "name": "recover",
+        "id": "5eecabb1-6ef1-4b42-bf77-f39c3663f501",
+        "version": 2,
+        "calculationId": "683d9cf0-83dd-4a6c-92ac-fe6388ec30b4",
+        "effect": {
+          "direction": "recoverable",
+          "amountCents": 20000,
+          "currency": "SGD"
+        },
+        "settlement": {
+          "availability": "available",
+          "earnedCents": 110000,
+          "settledAdvanceCents": 0,
+          "targetNetCents": 110000,
+          "paidCents": 110000,
+          "returnedCents": 10000,
+          "netCashCents": 100000,
+          "payableCents": 10000,
+          "bankReservedCents": 0,
+          "availableToPayCents": 10000,
+          "recoverableCents": 0,
+          "version": 10,
+          "canRecordReturn": false
+        },
+        "payablePayroll": null,
+        "publication": {
+          "id": "d69f7746-0073-4abc-ad0e-e47d7aaf26d3",
+          "version": 1,
+          "status": "published",
+          "acknowledgement": null
+        },
+        "lineHash": "15ed11cff988b6030c95f9975922880a17fe65d273fdd5bbfbb63370e7367d63"
+      },
+      {
+        "name": "release_recovery",
+        "id": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6",
+        "version": 2,
+        "calculationId": "0e2a0ea2-7544-443a-ab62-55e0a1947964",
+        "effect": {
+          "direction": "payable",
+          "amountCents": 10000,
+          "currency": "SGD"
+        },
+        "settlement": {
+          "availability": "available",
+          "earnedCents": 110000,
+          "settledAdvanceCents": 0,
+          "targetNetCents": 110000,
+          "paidCents": 110000,
+          "returnedCents": 10000,
+          "netCashCents": 100000,
+          "payableCents": 10000,
+          "bankReservedCents": 0,
+          "availableToPayCents": 10000,
+          "recoverableCents": 0,
+          "version": 10,
+          "canRecordReturn": false
+        },
+        "payablePayroll": null,
+        "publication": {
+          "id": "c1045de7-3c6c-4c15-be72-de37be152fe7",
+          "version": 1,
+          "status": "published",
+          "acknowledgement": null
+        },
+        "lineHash": "b9cb75c4c6f8c2310372f7807d985180c893fbb9be04c5a15d055ab7f4e815ea"
+      },
+      {
+        "name": "after_return",
+        "id": "16fb3644-2b47-4b63-89d6-716eb97dac30",
+        "version": 2,
+        "calculationId": "a1d3336d-c28f-42ff-97e7-2ad782682f91",
+        "effect": {
+          "direction": "payable",
+          "amountCents": 10000,
+          "currency": "SGD"
+        },
+        "settlement": {
+          "availability": "available",
+          "earnedCents": 110000,
+          "settledAdvanceCents": 0,
+          "targetNetCents": 110000,
+          "paidCents": 110000,
+          "returnedCents": 10000,
+          "netCashCents": 100000,
+          "payableCents": 10000,
+          "bankReservedCents": 0,
+          "availableToPayCents": 10000,
+          "recoverableCents": 0,
+          "version": 10,
+          "canRecordReturn": false
+        },
+        "payablePayroll": {
+          "id": "ab50543b-bef9-4022-8d0f-1ac56852fad5",
+          "version": 1,
+          "availableToPayCents": 10000,
+          "bankReservedCents": 0
+        },
+        "publication": {
+          "id": "1a32768d-0ee2-47dc-a187-93a9983ca797",
+          "version": 1,
+          "status": "published",
+          "acknowledgement": {
+            "id": "376840f9-f307-4345-b48d-b9b86b19f1c2",
+            "acknowledgedAt": 1793163628713,
+            "meaning": "read_only"
+          }
+        },
+        "lineHash": "565c368aafa882a07e63b1d74a57ab443b87d84601c8ea54ad2282d34740e394"
+      },
+      {
+        "name": "zero",
+        "id": "f0a3a650-012c-42c5-a890-96a35ed80c0a",
+        "version": 2,
+        "calculationId": "a2b771d1-5700-4be9-a347-6c0ae531b927",
+        "effect": {
+          "direction": "none",
+          "amountCents": 0,
+          "currency": "SGD"
+        },
+        "settlement": {
+          "availability": "available",
+          "earnedCents": 110000,
+          "settledAdvanceCents": 0,
+          "targetNetCents": 110000,
+          "paidCents": 110000,
+          "returnedCents": 10000,
+          "netCashCents": 100000,
+          "payableCents": 10000,
+          "bankReservedCents": 0,
+          "availableToPayCents": 10000,
+          "recoverableCents": 0,
+          "version": 10,
+          "canRecordReturn": false
+        },
+        "payablePayroll": null,
+        "publication": {
+          "id": "d82e9190-0218-4f22-9572-942774bd96b7",
+          "version": 1,
+          "status": "published",
+          "acknowledgement": null
+        },
+        "lineHash": "1a6eace41f73ba194babb99027fcd85cfd71b3578407fe49d07195dd56aa859f"
+      },
+      {
+        "name": "mixed",
+        "id": "7991fa99-ba7a-417a-9250-b7f9ac57c7dc",
+        "version": 2,
+        "calculationId": "06d86034-b635-4d53-8070-71361c145576",
+        "effect": {
+          "direction": "payable",
+          "amountCents": 10322,
+          "currency": "SGD"
+        },
+        "settlement": {
+          "availability": "available",
+          "earnedCents": 100000,
+          "settledAdvanceCents": 0,
+          "targetNetCents": 100000,
+          "paidCents": 100000,
+          "returnedCents": 0,
+          "netCashCents": 100000,
+          "payableCents": 0,
+          "bankReservedCents": 0,
+          "availableToPayCents": 0,
+          "recoverableCents": 0,
+          "version": 0,
+          "canRecordReturn": false
+        },
+        "payablePayroll": null,
+        "publication": null,
+        "lineHash": "63eeefea343f88f6bfb0f129225302b02f1f6a453bbf0ea5fff738800cbc7866"
+      }
+    ],
+    "originals": [
+      {
+        "id": "9e32172f-1e7d-4dd8-b1ed-e4d4a8b54ebf",
+        "version": 3,
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 100000,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 100000
+        },
+        "payment": {
+          "paidCents": 100000,
+          "bankReservedCents": 0,
+          "outstandingCents": 0,
+          "availableToPayCents": 0,
+          "status": "paid",
+          "canRecordPayment": false,
+          "canOpenPaymentRecords": true
+        }
+      },
+      {
+        "id": "0e703d9f-1d97-4d83-ab51-20e546b12b2b",
+        "version": 3,
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 100000,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 100000
+        },
+        "payment": {
+          "paidCents": 100000,
+          "bankReservedCents": 0,
+          "outstandingCents": 0,
+          "availableToPayCents": 0,
+          "status": "paid",
+          "canRecordPayment": false,
+          "canOpenPaymentRecords": true
+        }
+      }
+    ],
+    "cashHash": "ef3a0551000024d260c0159e7f39d462fdcbbff24a0d221ff1c262cb6229d58a",
+    "workspacePayables": [
+      {
+        "id": "0e703d9f-1d97-4d83-ab51-20e546b12b2b",
+        "version": 3,
+        "unpaidCents": 0
+      },
+      {
+        "id": "78a6fa51-2f29-4216-8c43-94b429ea1bc4",
+        "version": 2,
+        "unpaidCents": 0
+      },
+      {
+        "id": "9e32172f-1e7d-4dd8-b1ed-e4d4a8b54ebf",
+        "version": 3,
+        "unpaidCents": 0
+      },
+      {
+        "id": "ab50543b-bef9-4022-8d0f-1ac56852fad5",
+        "version": 1,
+        "unpaidCents": 10000
+      }
+    ]
+  }
+}

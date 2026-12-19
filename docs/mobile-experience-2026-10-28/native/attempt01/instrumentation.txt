@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveTenantLoginQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveTenantLoginQaTest:
+INSTRUMENTATION_STATUS: test=liveCompanyEmployeeLoginThemeAndRememberedCompany
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveTenantLoginQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 90000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveTenantLoginQaTest.waitForLogin(LiveTenantLoginQaTest.kt:59)
+	at com.workpasshub.android.LiveTenantLoginQaTest.logout(LiveTenantLoginQaTest.kt:113)
+	at com.workpasshub.android.LiveTenantLoginQaTest.liveCompanyEmployeeLoginThemeAndRememberedCompany(LiveTenantLoginQaTest.kt:193)
+
+INSTRUMENTATION_STATUS: stream=
+Error in liveCompanyEmployeeLoginThemeAndRememberedCompany(com.workpasshub.android.LiveTenantLoginQaTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 90000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveTenantLoginQaTest.waitForLogin(LiveTenantLoginQaTest.kt:59)
+	at com.workpasshub.android.LiveTenantLoginQaTest.logout(LiveTenantLoginQaTest.kt:113)
+	at com.workpasshub.android.LiveTenantLoginQaTest.liveCompanyEmployeeLoginThemeAndRememberedCompany(LiveTenantLoginQaTest.kt:193)
+
+INSTRUMENTATION_STATUS: test=liveCompanyEmployeeLoginThemeAndRememberedCompany
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 106.873
+There was 1 failure:
+1) liveCompanyEmployeeLoginThemeAndRememberedCompany(com.workpasshub.android.LiveTenantLoginQaTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 90000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveTenantLoginQaTest.waitForLogin(LiveTenantLoginQaTest.kt:59)
+	at com.workpasshub.android.LiveTenantLoginQaTest.logout(LiveTenantLoginQaTest.kt:113)
+	at com.workpasshub.android.LiveTenantLoginQaTest.liveCompanyEmployeeLoginThemeAndRememberedCompany(LiveTenantLoginQaTest.kt:193)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

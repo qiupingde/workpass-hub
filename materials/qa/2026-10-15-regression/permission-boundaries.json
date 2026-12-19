@@ -1,0 +1,51 @@
+[
+  {
+    "kind": "negative-confirmation",
+    "result": "PASS",
+    "case": "foreman-approved-void",
+    "businessStatus": "failed"
+  },
+  {
+    "kind": "negative-confirmation",
+    "result": "PASS",
+    "case": "expired-card"
+  },
+  {
+    "kind": "negative-confirmation",
+    "result": "PASS",
+    "case": "cancel-card"
+  },
+  {
+    "kind": "negative-confirmation",
+    "result": "PASS",
+    "case": "stale-person"
+  },
+  {
+    "kind": "negative-confirmation",
+    "result": "PASS",
+    "case": "role-binding"
+  },
+  {
+    "kind": "negative-confirmation",
+    "result": "PASS",
+    "case": "inactive-member"
+  },
+  {
+    "kind": "company-isolation",
+    "result": "PASS",
+    "case": "same-account-other-company-chat",
+    "status": 404
+  },
+  {
+    "kind": "company-isolation",
+    "result": "PASS",
+    "case": "same-account-other-company-person",
+    "status": 404
+  },
+  {
+    "kind": "foreman-scope",
+    "result": "PASS",
+    "financeHidden": true,
+    "unassignedWorkerHidden": true
+  }
+]

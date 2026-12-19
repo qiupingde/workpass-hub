@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {mkdtemp,readFile,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {createClient} from '@libsql/client';
+import {useLocalD1} from '../../tests/helpers/local-d1';
+import {cleanupHrTest} from '../../tests/helpers/hr-test-cleanup';
+
+const directory=await mkdtemp(join(tmpdir(),'workpass-c3b-migration-')),url=`file:${directory}/baseline.db`,client=createClient({url});
+let dispose:(()=>Promise<void>)|undefined;
+try{
+  for(const file of ['0000_lazy_sentinel.sql','0001_mobile_face.sql','0002_bank_payroll_exports.sql','0003_leave_management.sql','0004_scheduling.sql','0005_attendance.sql','0006_time_batches.sql','0007_roster.sql','0008_work_limits.sql'])await client.executeMultiple(await readFile(`migrations/d1/${file}`,'utf8'));
+  dispose=await useLocalD1(directory,url);const binding=(globalThis as any).__CF_ENV__.DB;
+  const seed=["INSERT INTO hr_company(id,name,created_at,updated_at) VALUES ('c','Synthetic existing company',1,1)","INSERT INTO hr_person(id,company_id,full_name,created_by,created_at,updated_at) VALUES ('p','c','Synthetic existing worker','actor',1,1)","INSERT INTO hr_site(id,company_id,name,created_at,updated_at) VALUES ('s','c','Existing synthetic site',1,1)","INSERT INTO hr_timesheet(id,company_id,person_id,site_id,date,normal_minutes,ot_minutes,status,remark,created_by,created_at,updated_at) VALUES ('old','c','p','s','2026-10-26',420,60,'approved','Historical text preserved','actor',1,1)","INSERT INTO hr_work_limit_day_revision(company_id,person_id,date,revision) VALUES ('c','p','2026-10-26',7)"];
+  await binding.batch(seed.map(s=>binding.prepare(s)));
+  const tables:string[]=(await binding.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name").all()).results.map((r:{name:string})=>r.name);
+  async function hashes(){const result:Record<string,string>={};for(const table of tables){assert.match(table,/^[a-zA-Z_][a-zA-Z0-9_]*$/);const rows=(await binding.prepare(`SELECT * FROM "${table}" ORDER BY rowid`).all()).results;result[table]=createHash('sha256').update(JSON.stringify(rows)).digest('hex');}return result;}
+  const before=await hashes(),migration=await readFile('migrations/d1/0009_work_quantities.sql','utf8'),statements=migration.split('--> statement-breakpoint').map(s=>s.trim()).filter(Boolean),added=['hr_work_adjustment_policy','hr_work_allowance_policy','hr_work_quantity_statement','hr_work_quantity_line','hr_work_quantity_claim'];
+  assert.equal(statements.length,13);assert.ok(statements.every(s=>/^CREATE (?:UNIQUE )?(?:TABLE|INDEX) `hr_work_(?:adjustment|allowance|quantity)_[a-z_]+`/.test(s)));
+  await binding.batch(statements.map(s=>binding.prepare(s)));assert.deepEqual(await hashes(),before);
+  for(const table of added)assert.equal((await binding.prepare(`SELECT count(*) n FROM ${table}`).first()).n,0);
+  const exec=(s:string)=>binding.prepare(s).run();
+  await exec("INSERT INTO hr_work_allowance_policy(id,company_id,policy_key,revision,effective_from,definition_json,created_by,created_at) VALUES ('rule','c','key',1,'2026-10-26','{}','actor',2)");
+  await assert.rejects(exec("INSERT INTO hr_work_allowance_policy(id,company_id,policy_key,revision,effective_from,definition_json,created_by,created_at) VALUES ('duplicate','c','key',1,'2026-10-26','{}','actor',2)"),/UNIQUE/);
+  await assert.rejects(exec("UPDATE hr_work_allowance_policy SET definition_json='invalid'"),/CHECK/);
+  await exec("INSERT INTO hr_work_quantity_statement(id,company_id,person_id,start_on,end_on,source_fingerprint,source_json,result_json,scope_json,created_by,created_at,updated_at) VALUES ('st','c','p','2026-10-26','2026-10-26','hash','{}','{}','[]','actor',3,3)");
+  await assert.rejects(exec("UPDATE hr_work_quantity_statement SET status='confirmed' WHERE id='st'"),/CHECK/);
+  await assert.rejects(exec("UPDATE hr_work_quantity_statement SET replaces_id='missing' WHERE id='st'"),/FOREIGN KEY/);
+  await assert.rejects(exec("UPDATE hr_work_quantity_statement SET person_id='missing' WHERE id='st'"),/FOREIGN KEY/);
+  await assert.rejects(exec("INSERT INTO hr_work_quantity_line(id,company_id,statement_id,line_index,kind,date,content_json) VALUES ('bad','c','st',0,'allowance','2026-10-26','{}')"),/CHECK/);
+  await exec("INSERT INTO hr_work_quantity_line(id,company_id,statement_id,line_index,kind,date,allowance_policy_id,content_json) VALUES ('line','c','st',0,'allowance','2026-10-26','rule','{}')");
+  await assert.rejects(exec("INSERT INTO hr_work_quantity_line(id,company_id,statement_id,line_index,kind,date,allowance_policy_id,content_json) VALUES ('duplicate-line','c','st',0,'allowance','2026-10-26','rule','{}')"),/UNIQUE/);
+  await exec("INSERT INTO hr_work_quantity_claim(id,company_id,person_id,statement_id,claim_key,source_json,created_at) VALUES ('claim','c','p','st','day-key','{}',4)");
+  await assert.rejects(exec("INSERT INTO hr_work_quantity_claim(id,company_id,person_id,statement_id,claim_key,source_json,created_at) VALUES ('duplicate-claim','c','p','st','day-key','{}',4)"),/UNIQUE/);
+  await exec("UPDATE hr_work_quantity_claim SET active=0 WHERE id='claim'");
+  await exec("INSERT INTO hr_work_quantity_claim(id,company_id,person_id,statement_id,claim_key,source_json,created_at) VALUES ('released-claim','c','p','st','day-key','{}',5)");
+  assert.deepEqual(await hashes(),before);assert.deepEqual((await binding.prepare('PRAGMA foreign_key_check').all()).results,[]);
+  const report={provider:'isolated-local-workerd-d1',migration:'migrations/d1/0009_work_quantities.sql',statements:13,oldTables:tables.length,oldDataUnchanged:true,newTablesInitiallyEmpty:true,foreignKeyViolations:0,constraints:['one revision per policy chain','valid policy JSON','confirmed requires actor and timestamp','replacement FK','person FK','line requires matching policy kind','line index unique','active claim unique','released claim reusable'],sourceSha256:createHash('sha256').update(await readFile('work/m2c3b/d1-migration-probe.ts')).digest('hex'),migrationSha256:createHash('sha256').update(migration).digest('hex'),passed:true};
+  await writeFile('work/m2c3b/d1-migration.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+}finally{await dispose?.();client.close();await cleanupHrTest(directory);}

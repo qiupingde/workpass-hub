@@ -1,0 +1,23 @@
+✔ manual translation editor is capability-gated and retains saved language values (20.0774ms)
+✔ old-editor compatibility errors have a translation in every supported locale (0.7017ms)
+✔ payroll detail displays a saved manual label in the current interface language (16.6639ms)
+✔ invalid unpaid-leave coverage has a specific message in all supported languages (64.2267ms)
+✔ system payroll labels localize calculated categories without replacing custom or legacy labels (0.4091ms)
+✔ payroll amount input parses cents without binary rounding and rejects silent coercion or limits (0.3024ms)
+✔ payroll dates and midnight are explicit and do not normalize invalid calendar input (1.2014ms)
+✔ policy mode compatibility prevents duplicate absence/adjustment or canonical/detailed premiums (1.363ms)
+✔ intent validation keeps manual/absence explanations and month ranges explicit (0.3069ms)
+✔ payroll journal freezes source and intent fingerprints and separates minimal finance command replay (0.5096ms)
+✔ minimal mutation receipts validate type and original action without restoring hidden amounts (0.1618ms)
+✔ unknown writes retain exact input across recovery rejection while initial validated rejections are definitive (16.4339ms)
+✔ payroll recovery envelope is origin user company isolated with bounded lifetime (0.5691ms)
+✔ payroll public state meanings have bilingual labels without conflating void, published and acknowledgement (13.3051ms)
+✔ roster unpaid preset remains optional, explicitly limited and translated (351.4203ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23529.9092

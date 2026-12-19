@@ -1,0 +1,138 @@
+package com.workpasshub.android.ui.payroll
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.workpasshub.android.data.payroll.*
+import com.workpasshub.android.ui.*
+
+@Composable fun PayrollScreen(model: WorkPassViewModel) {
+    val adjustments = model.adjustmentController.state.collectAsStateWithLifecycle().value
+    if (adjustments != null && adjustments.view != AdjustmentView.ORIGINAL) {
+        AdjustmentScreen(adjustments, model.adjustmentController) { model.adjustmentController.clear(); model.setMonth(adjustments.month) }
+        return
+    }
+    val c = model.payrollController
+    val s = c.state.collectAsStateWithLifecycle().value ?: return
+    var confirmAck by remember(s.identity, s.payrollId) { mutableStateOf(false) }
+    BackHandler(enabled = s.view != PayrollView.LIST) { c.back() }
+    if (confirmAck) AlertDialog(onDismissRequest = { confirmAck = false }, title = { Text(pt("Confirm read", "确认已阅")) },
+        text = { Text(pt("This records that you read this published version. It does not confirm receipt of payment, agreement with the amount, or waiver of any rights.", "仅记录您已阅读这个发布版本，不代表已收到付款、同意金额或放弃任何权利。")) },
+        confirmButton = { TextButton(onClick = { confirmAck = false; c.acknowledge() }, enabled = !s.loading, modifier = Modifier.testTag("payroll-ack-confirm")) { Text(pt("Confirm read", "确认已阅")) } },
+        dismissButton = { TextButton(onClick = { confirmAck = false }) { Text(pt("Cancel", "取消")) } })
+    Column(Modifier.fillMaxSize()) {
+        if (adjustments?.view == AdjustmentView.ORIGINAL) TextButton(onClick = { c.clear(); model.adjustmentController.back() }, enabled = !s.loading, modifier = Modifier.testTag("payroll-back-adjustment")) { Text(pt("Back to adjustment", "返回工资更正")) }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            if (s.view != PayrollView.LIST) TextButton(onClick = { c.back() }, enabled = !s.loading, modifier = Modifier.testTag("payroll-back")) { Text(pt("Back", "返回")) }
+            TextButton(onClick = { c.refresh() }, enabled = !s.loading, modifier = Modifier.testTag("payroll-refresh")) { Text(pt("Refresh", "刷新")) }
+        }
+        if (s.loading) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("payroll-loading"))
+        s.error?.let { Notice(payLabel(it)) }; s.message?.let { Notice(payLabel(it)) }
+        s.pending?.let { Column(Modifier.padding(horizontal = 20.dp)) {
+            Notice(pt("A previous read acknowledgement is awaiting confirmation. It stays tied to this account and company.", "上次已阅操作仍待确认，原请求仅属于当前账号和公司。"))
+            TextButton(onClick = { c.recover() }, enabled = !s.loading, modifier = Modifier.testTag("payroll-recover")) { Text(pt("Check original receipt", "核对原回执")) }
+            if (s.receiptMissing) TextButton(onClick = { c.retryOriginal() }, enabled = !s.loading, modifier = Modifier.testTag("payroll-retry-original")) { Text(pt("Retry the unchanged request", "重试不变的原请求")) }
+        } }
+        when (s.view) { PayrollView.LIST -> PayrollList(s, model); PayrollView.DETAIL -> PayrollDetails(s, c) { confirmAck = true }; PayrollView.RELATED -> PayrollRelated(s) }
+    }
+}
+@Composable private fun PayrollList(s: PayrollSettlementState, model: WorkPassViewModel) {
+    val c = model.payrollController
+    LazyColumn(Modifier.testTag("payroll-list"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Text(pt("Payroll", "工资"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold); Text(pt("Posting month filter", "按入账月筛选")); MonthSelector(s.month, model::setMonth, !s.loading) }
+        item { OutlinedButton(onClick = { c.clear(); model.adjustmentController.open(s.month) }, enabled = !s.loading, modifier = Modifier.testTag("payroll-adjustments")) { Text(pt("Payroll adjustments", "工资更正")) } }
+        s.configuration?.let { config -> item { Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (config.canReadMine) FilterChip(selected = s.scope == "mine", onClick = { c.list(scope = "mine") }, enabled = !s.loading, label = { Text(payLabel("mine")) }, modifier = Modifier.testTag("payroll-scope-mine"))
+            if (config.canReadManagement) FilterChip(selected = s.scope == "management", onClick = { c.list(scope = "management") }, enabled = !s.loading, label = { Text(payLabel("management")) }, modifier = Modifier.testTag("payroll-scope-management"))
+        } } }
+        item { Notice(pt("Your source-based payroll becomes visible after publication. Legacy manual payroll retains its existing visibility and has no invented publication date.", "来源计薪工资发布后本人可见。旧人工工资保留原有可见规则，不补造发布时间。")) }
+        item { Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            (if (s.scope == "management") listOf("", "draft", "approved", "void") else listOf("", "approved", "void")).forEach { status -> FilterChip(selected = s.status == status, onClick = { c.list(status = status) }, enabled = !s.loading, label = { Text(if (status.isEmpty()) pt("All readable statuses", "全部可读状态") else payLabel(status)) }, modifier = Modifier.testTag("payroll-status-${status.ifEmpty { "all" }}")) }
+        } }
+        if (s.records?.items?.isEmpty() == true && !s.loading && s.error == null) item { Notice(pt("No readable payroll for this posting month. This does not mean zero pay.", "此入账月暂无可读工资单，不代表工资为零。")) }
+        items(s.records?.items.orEmpty(), key = { it.id }) { row -> Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(row.personName, style = MaterialTheme.typography.titleMedium); row.windowPeriod?.let { PayrollWindowPeriodRows(it, compact = true) } ?: Text(row.period); Text(if(row.windowPeriod?.kind == "adjustment_payable") pt("Adjustment payable", "更正应付款") else payLabel(row.mode)); Text(payLabel(row.status)); Text(payLabel(row.publicationStatus)); PayrollTotalsCard(row.totals)
+            row.acknowledgedAt?.let { Text(pt("Read: ", "已阅时间：") + payrollTime(it, s.configuration?.timezone ?: "Asia/Singapore")) }
+            if (row.canOpenRecord) TextButton(onClick = { c.openSummary(row) }, enabled = !s.loading, modifier = Modifier.testTag("payroll-open-${row.id}")) { Text(pt("Read payroll details", "查看工资明细")) }
+        } } }
+        item { PayrollPager(s.records, s.loading, "payroll-list") { c.list(it) } }
+    }
+}
+@Composable private fun PayrollDetails(s: PayrollSettlementState, c: PayrollSettlementController, acknowledge: () -> Unit) {
+    val d = s.detail ?: return; val zone = d.periodDetails.timezone
+    Column {
+        Column(Modifier.padding(horizontal = 20.dp)) { Text(d.frozenIdentity?.personName ?: d.personName, style = MaterialTheme.typography.titleMedium); Text("${d.periodDetails.startOn} → ${d.periodDetails.endOn} · ${payLabel(d.status)}") }
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PayrollTab.entries.filter { it !in listOf(PayrollTab.SOURCES, PayrollTab.PROVENANCE, PayrollTab.SLICES) || d.canReadSources }.filter { it != PayrollTab.PAYMENTS || d.currentPayment.canOpenPaymentRecords }.filter { it !in listOf(PayrollTab.ROUNDING, PayrollTab.DEFERRED) || d.windowPeriod?.kind == "regular_window" }.forEach { tab -> FilterChip(selected = s.tab == tab, onClick = { c.tab(tab) }, enabled = !s.loading, label = { Text(payTab(tab)) }, modifier = Modifier.testTag("payroll-tab-${tab.name.lowercase()}")) }
+        }
+        LazyColumn(Modifier.testTag("payroll-detail"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            val sectionTotal = when(s.tab) {
+                PayrollTab.LINES -> s.lines?.total; PayrollTab.SOURCES -> s.sources?.total; PayrollTab.PROVENANCE -> s.provenances?.total
+                PayrollTab.SLICES -> s.slices?.total; PayrollTab.ALLOCATIONS -> s.allocations?.total; PayrollTab.PAYMENTS -> s.payments?.total
+                PayrollTab.ROUNDING -> s.roundingAllocations?.total; PayrollTab.DEFERRED -> s.deferredAllowances?.total
+                else -> null
+            }
+            if (sectionTotal == 0) item { Notice(pt("No records are available in this section.", "此部分暂无可读记录。")) }
+            when(s.tab) {
+                PayrollTab.SUMMARY -> {
+                    item { Text(if(d.windowPeriod?.kind == "adjustment_payable") pt("Adjustment payable", "更正应付款") else payLabel(d.mode)); Text(payLabel(d.publicationStatus)); d.windowPeriod?.let { PayrollWindowPeriodRows(it) } ?: Text(d.periodDetails.startOn + " → " + d.periodDetails.endOn); Text(zone); PayrollTotalsCard(d.totals)
+                        Notice(if (d.status == "draft") pt("Draft amounts have not been approved.", "草稿金额尚未批准。") else pt("These are the saved payroll amounts. Current payments are shown separately below.", "此处为工资单保存的金额，当前付款状态另列如下。"))
+                        d.frozenIdentity?.let { Text(it.companyName); Text(it.personCode); it.beneficiary?.let { beneficiary -> KeyValue(pt("Saved beneficiary", "保存的收款账户"), beneficiary.accountMasked) } }
+                        d.approvedAt?.let { KeyValue(pt("Approved at", "批准时间"), payrollTime(it, zone)) }
+                        d.sourceCurrent?.let { Notice(if(it) pt("Source evidence still matches this saved payroll.", "来源证据仍与此保存的工资一致。") else pt("Source evidence changed. The historical payroll amounts above are not recalculated here.", "来源证据已变化，此处不重算以上历史工资金额。")) }
+                    }
+                    item { Card { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(pt("Current payment status", "当前付款状态"), style = MaterialTheme.typography.titleMedium); KeyValue(pt("Observed at", "读取时点"), payrollTime(d.currentPayment.observedAt, zone))
+                        if(d.currentPayment.status == "unavailable") Text(pt("Settlement information is unavailable.", "当前结算信息不可用。"), modifier = Modifier.testTag("payroll-settlement-unavailable"))
+                        else {
+                            Text(payLabel(d.currentPayment.status)); KeyValue(pt("Paid", "已付"), payrollMoney(d.currentPayment.paidCents!!)); KeyValue(pt("Bank reserved", "银行占用"), payrollMoney(d.currentPayment.bankReservedCents!!)); KeyValue(pt("Outstanding", "待付"), payrollMoney(d.currentPayment.outstandingCents!!)); KeyValue(pt("Available to pay", "当前可付"), payrollMoney(d.currentPayment.availableToPayCents!!))
+                        }
+                        if (d.currentPayment.status == "not_payable") Notice(pt("This historical or draft payroll cannot currently be paid; its original net amount remains recorded above.", "此历史或草稿工资当前不应付，上方仍保留原净工资记录。"))
+                    } } }
+                    d.adjustmentSettlement?.let { item { AdjustmentSettlementCard(it) } }
+                    d.publication?.let { publication -> item {
+                        KeyValue(pt("Published at", "发布时间"), payrollTime(publication.publishedAt, zone)); Text(pt("Published content version: ", "发布内容版本：") + publication.contentVersion); publication.acknowledgement?.let { KeyValue(pt("Read at", "已阅时间"), payrollTime(it.acknowledgedAt, zone)) }
+                        Notice(pt("Read acknowledgement is not proof of payment, agreement to the amount, or waiver of rights.", "确认已阅不代表收到付款、同意金额或放弃权利。"))
+                        if (s.scope == "mine" && publication.canAcknowledge && d.status == "approved") Button(onClick = acknowledge, enabled = !s.loading && s.pending == null, modifier = Modifier.testTag("payroll-ack")) { Text(pt("Confirm read", "确认已阅")) }
+                    } }
+                    if (d.employeeNote.isNotBlank()) item { Text(d.employeeNote) }
+                    if (s.scope == "management" && !d.managementNote.isNullOrBlank()) item { Text(d.managementNote) }
+                    if (d.issueCodes.isNotEmpty()) item { Notice(pt("The service returned additional payroll checks. Ask finance to review the original records.", "服务返回额外的工资检查说明，请财务核对原始记录。")) }
+                    listOfNotNull(d.replacesPayrollId, d.replacedByPayrollId).distinct().forEach { linked -> item { TextButton(onClick = { c.detail(linked) }, enabled = !s.loading) { Text(pt("Read linked payroll history", "读取关联工资历史")) } } }
+                }
+                PayrollTab.LINES -> { items(s.lines?.items.orEmpty(), key = { it.id }) { PayrollLineCard(it, s, c) }; item { PayrollPager(s.lines, s.loading, "payroll-lines") { c.sectionPage(it) } } }
+                PayrollTab.SOURCES -> {
+                    item { Notice(pt("Saved adoption evidence stays separate from each source's current state. Opening a source checks its own permissions again.", "保存的采用证据与原单当前状态分别展示，打开原单会重新核对它的权限。")) }
+                    items(s.sources?.items.orEmpty(), key = { it.reference.key }) { PayrollSourceCard(it, s, c) }; item { PayrollPager(s.sources, s.loading, "payroll-sources") { c.sectionPage(it) } }
+                }
+                PayrollTab.PROVENANCE -> { items(s.provenances?.items.orEmpty(), key = { it.id }) { PayrollProvenanceCard(it, s, c) }; item { PayrollPager(s.provenances, s.loading, "payroll-provenances") { c.sectionPage(it) } } }
+                PayrollTab.SLICES -> { items(s.slices?.items.orEmpty(), key = { it.id }) { PayrollSliceCard(it, s) }; item { PayrollPager(s.slices, s.loading, "payroll-slices") { c.sectionPage(it) } } }
+                PayrollTab.ROUNDING -> { items(s.roundingAllocations?.items.orEmpty(), key = { it.id }) { PayrollRoundingAllocationCard(it, s) }; item { PayrollPager(s.roundingAllocations, s.loading, "payroll-rounding") { c.sectionPage(it) } } }
+                PayrollTab.DEFERRED -> { items(s.deferredAllowances?.items.orEmpty(), key = { "${it.statementId}:${it.occurrenceKey}:${it.code}" }) { PayrollDeferredAllowanceCard(it, s, c) }; item { PayrollPager(s.deferredAllowances, s.loading, "payroll-deferred") { c.sectionPage(it) } } }
+                PayrollTab.ALLOCATIONS -> {
+                    item { Notice(pt("Frozen adopted deductions and current allocation state are separate. An installment number appears only when a real schedule exists.", "冻结采用的抵扣额与分配当前状态分开显示，仅真实存在的分期计划才显示期数。")) }
+                    items(s.allocations?.items.orEmpty(), key = { it.id }) { PayrollAllocationCard(it, zone) }; item { PayrollPager(s.allocations, s.loading, "payroll-allocations") { c.sectionPage(it) } }
+                }
+                PayrollTab.PAYMENTS -> { items(s.payments?.items.orEmpty(), key = { it.id }) { PayrollPaymentCard(it, s.scope) }; item { PayrollPager(s.payments, s.loading, "payroll-payments") { c.sectionPage(it) } } }
+                PayrollTab.LEAVE -> {
+                    val snapshot = d.leaveSnapshot
+                    if (snapshot == null) item { Notice(pt("No leave-balance snapshot was recorded for this payroll. Current balances are not substituted.", "此工资未记录假额快照，不以当前余额补填历史。")) }
+                    else {
+                        item { Text(pt("Posted balance at approval: ", "批准时已入账余额：") + payrollTime(snapshot.asOf, zone)); Text(pt("Effective date: ", "有效日期：") + snapshot.effectiveDate); Notice(pt("Days and minutes remain separate. Unposted accrual, future and expired amounts are not added to posted available balances.", "天与分钟分别显示。未入账授额、未来额度及过期额度不合并为已入账可用额。")) }
+                        items(snapshot.balances, key = { it.accountId ?: (it.policyKey + ":" + it.year) }) { PayrollLeaveCard(it) }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+✔ selected multiple sites are allowed while an explicit empty selection denies new face sessions (981.2121ms)
+✔ revocation during recognition invalidates a pending legacy clock-in without weakening payroll safety (722.4389ms)
+✔ default company sites accept legacy raw attendance without assignment and never derive unauthorized payroll drafts (974.9149ms)
+✔ bound foreman without self-assignment closes their legacy face shift after site revocation and deactivation (1237.87ms)
+✔ bound foreman without self-assignment closes their evidence face shift after site revocation and deactivation (1579.8124ms)
+✔ evidence path accepts unassigned default site and keeps GPS and identity results separate (753.0104ms)
+✔ face sessions reject foreign or invented sites and inactive sites before inference (486.6465ms)
+✔ required location is checked at session creation for missing, denied, stale, low accuracy and outside fixes (884.6049ms)
+✔ session location evidence captured for a different employee is rejected before a session exists (765.4158ms)
+✔ omitting final location evidence cannot bypass a configured fence after a valid session (693.1113ms)
+✔ site deactivation during provider inference prevents a legacy clock-in commit (565.2849ms)
+✔ session atomic guard detects site deactivation after preparation but before insertion (302.3225ms)
+✔ stopped original site still closes a long cross-midnight unassigned shift; switching sites is denied (1154.2163ms)
+✔ final GPS evidence is re-evaluated and held separately even after an initially valid session (781.5053ms)
+✔ revocation during face recognition retains raw evidence for review without starting a clock or payroll input (887.102ms)
+✔ a GPS fix that expires after session creation cannot use a backdated capture time at final verification (773.2489ms)
+✔ final legacy atomic guard rejects revocation after preparation without partial writes (651.5724ms)
+✔ final evidence atomic guard rejects revocation after preparation without partial writes (789.4048ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34438.8824

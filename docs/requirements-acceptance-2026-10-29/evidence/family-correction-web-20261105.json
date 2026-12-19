@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-05",
+  "environment": "isolated SQLite, development server, synthetic users and family member; test gates enabled",
+  "firstFlow": [
+    "Employee signs in using synthetic fallback credentials",
+    "Employee submits a name correction through Chinese web UI",
+    "Independent HR loads the request, views old and proposed names, and approves",
+    "Before fix the family list still displayed the old name after approval"
+  ],
+  "secondFlow": [
+    "A second synthetic request was created through the internal service",
+    "HR approves through the Chinese web UI after the fix",
+    "The family list immediately displays the new synthetic name without manually refreshing"
+  ],
+  "databaseCheck": {
+    "approvedRequests": 2,
+    "activeFamilyRecordVersion": 3,
+    "activePayloadEncrypted": true
+  },
+  "limitations": [
+    "No production, real personal data, Android, other languages or physical devices",
+    "Second submission bypassed employee UI",
+    "No response loss or session revocation browser test",
+    "History and post-restart recovery not delivered"
+  ]
+}

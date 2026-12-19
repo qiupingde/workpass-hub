@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "environment": "local SQLite, Android 8 API 26 emulator, separate .withdrawlive app ID",
+  "test": "com.workpasshub.android.LiveLeaveWithdrawalConfirmationQaTest",
+  "tests": 1,
+  "failures": 0,
+  "skipped": 0,
+  "requestStatus": "cancelled",
+  "requestVersion": 2,
+  "ledgerEvents": [
+    {
+      "kind": "reserve",
+      "minutes": 480
+    },
+    {
+      "kind": "release",
+      "minutes": 480
+    }
+  ],
+  "appSha256": "8ffe0c12059dac82c62944eed5f8ba77bc465ae373ec71096e12a96c79c13265",
+  "testApkSha256": "8fd8cf10db7e50928ab1a732cfb2872edd568709ef41a31c446b298c10683f21",
+  "limits": [
+    "no real device",
+    "no production data",
+    "English or default locale only",
+    "single tenant and one synthetic request"
+  ]
+}

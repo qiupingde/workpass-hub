@@ -1,0 +1,335 @@
+{
+  "version": "0.8.0",
+  "versionCode": 9,
+  "cases": [
+    {
+      "id": "C3B-A01",
+      "title": "本人服务端分页与精确历史",
+      "status": "passed",
+      "assertions": [
+        "本人列表只读曾确认历史，23条，真实进入第2页。",
+        "按列表精确ID读取主单与 immediate superseded 历史，旧单 sourceCurrent=false，保存值不使用当前政策补写。"
+      ],
+      "methods": ["employee"],
+      "logs": [
+        "logs/ui-employee-zh-CN-215434.txt",
+        "logs/ui-employee-en-US-215533.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-employee-en-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-en-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-en-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-en-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-en-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-en-real-second-page.png",
+        "screenshots/qa-c3b-employee-en-unknown-is-not-zero.png",
+        "screenshots/qa-c3b-employee-zh-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-zh-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-zh-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-zh-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-zh-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-zh-real-second-page.png",
+        "screenshots/qa-c3b-employee-zh-unknown-is-not-zero.png"
+      ]
+    },
+    {
+      "id": "C3B-A02",
+      "title": "事实分钟与已保存调整解释分开",
+      "status": "passed",
+      "assertions": [
+        "两日 expected before/remaining/deducted/unapplied 与真实 API 回传精确相等。",
+        "395正常+60延后加班的保存基础，剩余395+30，已分配调整30、未分配0；没有发送 canonical timesheet 写入。",
+        "展开逐步解释，手机没有确认、审批、计薪写入口；本轮真实UI采用分段样例，未把它冒称所有抵消算法实测。"
+      ],
+      "methods": ["employee"],
+      "logs": [
+        "logs/ui-employee-zh-CN-215434.txt",
+        "logs/ui-employee-en-US-215533.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-employee-en-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-en-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-en-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-en-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-en-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-en-real-second-page.png",
+        "screenshots/qa-c3b-employee-en-unknown-is-not-zero.png",
+        "screenshots/qa-c3b-employee-zh-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-zh-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-zh-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-zh-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-zh-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-zh-real-second-page.png",
+        "screenshots/qa-c3b-employee-zh-unknown-is-not-zero.png"
+      ]
+    },
+    {
+      "id": "C3B-A03",
+      "title": "四种精确数量、本人费率与未算金额",
+      "status": "passed",
+      "assertions": [
+        "11条 occurrence/day/hour/fixed_period 与合成fixture独立期望一致。",
+        "小时19/12、日19/96与91/96、固定月15/31+16/31，冻结多版本费率逐行核对。",
+        "全部 amountStatus=not_calculated、amountMinorUnits=null，不执行数量乘费率。"
+      ],
+      "methods": ["employee"],
+      "logs": [
+        "logs/ui-employee-zh-CN-215434.txt",
+        "logs/ui-employee-en-US-215533.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-employee-en-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-en-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-en-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-en-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-en-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-en-real-second-page.png",
+        "screenshots/qa-c3b-employee-en-unknown-is-not-zero.png",
+        "screenshots/qa-c3b-employee-zh-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-zh-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-zh-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-zh-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-zh-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-zh-real-second-page.png",
+        "screenshots/qa-c3b-employee-zh-unknown-is-not-zero.png"
+      ]
+    },
+    {
+      "id": "C3B-A04",
+      "title": "精确来源与缺少详细来源不当零",
+      "status": "passed",
+      "assertions": [
+        "按精确来源ID打开只读规范工时和已保存考勤计算，再返回同一计量单。",
+        "Sep24合法已批手工95分钟，richDays=[]；UI明确详细桶未知，不伪造警告或归零。"
+      ],
+      "methods": ["employee"],
+      "logs": [
+        "logs/ui-employee-zh-CN-215434.txt",
+        "logs/ui-employee-en-US-215533.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-employee-en-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-en-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-en-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-en-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-en-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-en-real-second-page.png",
+        "screenshots/qa-c3b-employee-en-unknown-is-not-zero.png",
+        "screenshots/qa-c3b-employee-zh-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-zh-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-zh-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-zh-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-zh-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-zh-real-second-page.png",
+        "screenshots/qa-c3b-employee-zh-unknown-is-not-zero.png"
+      ]
+    },
+    {
+      "id": "C3B-A05",
+      "title": "完整与部分主管范围、费率不披露",
+      "status": "passed",
+      "assertions": [
+        "完整授权主管读取相同数量及调整，所有rate=null且rateVisibility=withheld，reason=null，无费率组件。",
+        "部分范围主管服务端分页中没有主单/旧主单；精确主单GET返回403或404（该子断言为仪器内API辅助）。",
+        "允许其他完整授权单据，不硬写整个团队列表必须为空。"
+      ],
+      "methods": ["foreman", "restricted"],
+      "logs": [
+        "logs/ui-foreman-zh-CN-215617.txt",
+        "logs/ui-foreman-en-US-215705.txt",
+        "logs/ui-restricted-zh-CN-215732.txt",
+        "logs/ui-restricted-en-US-215756.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-foreman-en-rates-withheld-not-missing.png",
+        "screenshots/qa-c3b-foreman-zh-rates-withheld-not-missing.png",
+        "screenshots/qa-c3b-restricted-en-partial-scope-hidden-target.png",
+        "screenshots/qa-c3b-restricted-zh-partial-scope-hidden-target.png"
+      ]
+    },
+    {
+      "id": "C3B-A06",
+      "title": "公司切换与注销清理",
+      "status": "passed",
+      "assertions": [
+        "实际UI切到另一已授权公司再返回，新计量controller均为空。",
+        "每阶段退出账号；未用旧身份快照恢复新公司内容。"
+      ],
+      "methods": ["employee"],
+      "logs": [
+        "logs/ui-employee-zh-CN-215434.txt",
+        "logs/ui-employee-en-US-215533.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-employee-en-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-en-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-en-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-en-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-en-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-en-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-en-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-en-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-en-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-en-real-second-page.png",
+        "screenshots/qa-c3b-employee-en-unknown-is-not-zero.png",
+        "screenshots/qa-c3b-employee-zh-adjustment-explanation.png",
+        "screenshots/qa-c3b-employee-zh-allowance-0-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-1-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-10-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-allowance-2-occurrence.png",
+        "screenshots/qa-c3b-employee-zh-allowance-3-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-4-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-5-day.png",
+        "screenshots/qa-c3b-employee-zh-allowance-6-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-7-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-8-hour.png",
+        "screenshots/qa-c3b-employee-zh-allowance-9-fixed_period.png",
+        "screenshots/qa-c3b-employee-zh-confirmed-frozen-result.png",
+        "screenshots/qa-c3b-employee-zh-exact-approved-source.png",
+        "screenshots/qa-c3b-employee-zh-exact-replaced-history.png",
+        "screenshots/qa-c3b-employee-zh-exact-saved-calculation-source.png",
+        "screenshots/qa-c3b-employee-zh-real-second-page.png",
+        "screenshots/qa-c3b-employee-zh-unknown-is-not-zero.png"
+      ]
+    },
+    {
+      "id": "C3B-A07",
+      "title": "真实TCP断开、清空旧费率与精确恢复",
+      "status": "passed",
+      "assertions": [
+        "停止仅本任务loopback透明代理，关闭已建立连接，业务3108服务不停止。",
+        "手机刷新后报错且旧statement=null，恢复代理后明确刷新精确相同记录。",
+        "finally关闭本任务代理并恢复adb reverse tcp3108到3108；不是写命令丢响应测试。"
+      ],
+      "methods": ["network"],
+      "logs": [
+        "logs/ui-network-zh-CN-215830.txt",
+        "logs/ui-network-en-US-215901.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-network-en-exact-result-restored.png",
+        "screenshots/qa-c3b-network-en-tcp-error-old-rates-cleared.png",
+        "screenshots/qa-c3b-network-zh-exact-result-restored.png",
+        "screenshots/qa-c3b-network-zh-tcp-error-old-rates-cleared.png"
+      ]
+    },
+    {
+      "id": "C3B-A08",
+      "title": "真实membership撤权后重新授权读取",
+      "status": "passed",
+      "assertions": [
+        "App先打开主管授权主单；外部管理员在独立QA公司实际member.save停用成员。",
+        "刷新返回不可用，statement/configuration/timesheet/calculation均null，records/sources为空。",
+        "外部管理员恢复成员后，App重新获取列表并精确读取原记录；服务侧前后version/active读回见membership-control.json。"
+      ],
+      "methods": ["revoke"],
+      "logs": [
+        "logs/ui-revoke-zh-CN-220013.txt",
+        "logs/ui-revoke-en-US-220152.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3b-revoke-en-membership-revoked-detail-cleared.png",
+        "screenshots/qa-c3b-revoke-en-restored-fresh-authorized-read.png",
+        "screenshots/qa-c3b-revoke-zh-membership-revoked-detail-cleared.png",
+        "screenshots/qa-c3b-revoke-zh-restored-fresh-authorized-read.png"
+      ]
+    }
+  ],
+  "screenshotCount": 48,
+  "note": "Eight requirement groups share five methods; groups/screenshots are not additional tests. Synthetic fixture creation and membership mutation are real HTTP assistance, not Android management UI."
+}

@@ -1,0 +1,93 @@
+{
+  "scope": "Real browser confirmation and unchanged retry through exact-company/exact-statement loopback fault proxy; subsequent database checks were query-only.",
+  "productionDeployment": false,
+  "statementId": "9b2a5f9f-cd6d-4086-9cf6-0e3174f5d4ac",
+  "first": {
+    "event": "response_truncated_after_upstream_commit",
+    "action": "statement.confirm",
+    "matchingResponse": 1,
+    "requestKeyHash": "74abcda509321d0d0933dcf05f9ed3963843e88f89ece5c652fb9dfa975d583f",
+    "forwardedBodyHash": "a002f7ab49bd5446af19d34132e4d65421690ff672ab5bae3b7d734799a7f82f",
+    "confirmedResultHash": "4df68654bcc31328a51d06edf0e0ed980f06159f8d319d99117eb803caddca3a",
+    "targetIdHash": "db18258a5423597e0c9a312efbdc958ef362ac6281e2b1a18acdf9ca7adfaa37",
+    "upstreamStatus": 200,
+    "at": "2026-10-27T14:03:33.252Z"
+  },
+  "replay": {
+    "event": "replayed_response_forwarded",
+    "action": "statement.confirm",
+    "matchingResponse": 2,
+    "requestKeyHash": "74abcda509321d0d0933dcf05f9ed3963843e88f89ece5c652fb9dfa975d583f",
+    "forwardedBodyHash": "a002f7ab49bd5446af19d34132e4d65421690ff672ab5bae3b7d734799a7f82f",
+    "confirmedResultHash": "4df68654bcc31328a51d06edf0e0ed980f06159f8d319d99117eb803caddca3a",
+    "targetIdHash": "db18258a5423597e0c9a312efbdc958ef362ac6281e2b1a18acdf9ca7adfaa37",
+    "upstreamStatus": 200,
+    "sameRequestKey": true,
+    "sameBody": true,
+    "sameResult": true,
+    "at": "2026-10-27T14:03:58.334Z"
+  },
+  "hashMatches": {
+    "requestKey": true,
+    "originalBody": true,
+    "confirmedResult": true
+  },
+  "database": {
+    "status": "confirmed",
+    "version": 2,
+    "confirmedAt": 1793109813233,
+    "confirmedAtUtc": "2026-10-27T14:03:33.233Z",
+    "confirmedActorHash": "64a525e11b0ed6a4664db3ce9c8c854eea4e877ed2277edecfd4c0aad7b75c34",
+    "confirmationReceiptCount": 1,
+    "confirmationAuditCount": 1,
+    "claimCount": 7,
+    "distinctClaimCount": 7,
+    "activeClaimCount": 7
+  },
+  "verifiedAt": "2026-10-27T14:05:26.027Z",
+  "sources": [
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-forward-proxy.cjs.txt",
+      "sha256": "73edd1f59bd992f78e86485b3d62a52bfbac4fed9809dbcdfa1902058287de1e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proxy.ndjson",
+      "sha256": "0ad6ece7a8f0dc2d7cb7da6ade4e090fe5a80e30fcee44c7fd3dbb04bea53424"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proxy-note.md",
+      "sha256": "21b9b752375ea1028f254a89f17175558350234179494e13df0933d79eb77086"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/verify-web-recovery.mjs.txt",
+      "sha256": "a16cffec48e54524d51e55b1e117c49217d6fbb560fe4fad2f5526b20a0b378e"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-followup-state-assertion.txt",
+      "sha256": "29516d06dc12f097a175bb9a127ef18c25e96bbfeb84e2203174766d2ea5b1c8"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/finish-web-recovery-evidence.mjs.txt",
+      "sha256": "ec3487fd3401394d37cd0efd0427cabbf1982fe27d0d0af27381cd0b3c049ee7"
+    }
+  ],
+  "followupObservation": {
+    "observedAt": "2026-10-27T14:08:09.759Z",
+    "reason": "After the first successful verification, the Web agent continued the separately authorized replacement UI scenario. Re-running the original confirmed-state assertion then correctly reported superseded. The original verifiedAt/database snapshot above is preserved, not rewritten.",
+    "status": "superseded",
+    "version": 3,
+    "replacementPresent": true,
+    "confirmationReceiptCount": 1,
+    "confirmationAuditCount": 1,
+    "confirmedAtUnchanged": true,
+    "retainedClaimCount": 7,
+    "activeClaimCount": 0
+  },
+  "proxyStopped": {
+    "pid": 51020,
+    "port": 3116,
+    "processAbsent": true,
+    "portNoLongerListening": true,
+    "mechanism": "owned exec session interrupt after Web agent completion"
+  }
+}

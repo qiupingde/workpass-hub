@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { api, base, directory, ensureAuth, observance, save, state, step } from './fixture-lib.mjs';
+
+// Execute only after root explicitly starts the migrated C3E candidate on 3158.
+// All company, calendar, policy and observation writes use real authenticated HTTP.
+await ensureAuth('admin');
+await ensureAuth('employee');
+const f = state.companies.android ??= { name: `C3E Android ${state.runId}`, steps: {}, people: {}, history: [] };
+save();
+if (!f.companyId) { f.companyId = (await step(f, 'company', 'command', 'company.create', { name: f.name })).id; save(); }
+if (!f.siteId) { f.siteId = (await step(f, 'site', 'command', 'site.save', { name: 'Synthetic personal holiday site' })).id; save(); }
+for (const [key, role] of [['hr', 'hr'], ['reviewer', 'foreman'], ['finance', 'finance']]) {
+  await step(f, `member-${key}`, 'command', 'member.save', { email: state.accounts[key].email, role, personId: null, active: true });
+}
+for (const key of ['primary', 'other']) {
+  if (!f.people[key]) {
+    f.people[key] = { id: (await step(f, `person-${key}`, 'command', 'person.save', {
+      fullName: `C3E synthetic ${key}`, personnelCode: `C3E-${key}`, status: 'active',
+    })).id }; save();
+  }
+  await step(f, `assignment-${key}`, 'command', 'assignment.save', { personId: f.people[key].id,
+    siteId: f.siteId, foremanUserId: state.accounts.reviewer.userId, startOn: '2026-01-01', endOn: '2027-12-31' });
+  await step(f, `employment-${key}`, 'command', 'employment.save', { personId: f.people[key].id,
+    employerName: f.name, jobTitle: 'Synthetic QA role', startOn: '2026-01-01', endOn: null,
+    status: 'active', notes: 'Local synthetic acceptance setup, not real employee data' });
+}
+await step(f, 'member-employee', 'command', 'member.save', { email: state.accounts.employee.email,
+  role: 'employee', personId: f.people.primary.id, active: true });
+await step(f, 'calendar', 'leave-management', 'calendar.save', { version: 0, definition: {
+  timezone: 'Asia/Singapore', holidays: ['2026-11-30', '2026-12-02', '2026-12-07', '2026-12-14'], workingDates: [],
+} });
+const workflow = await step(f, 'workflow', 'leave-management', 'workflow.save', { definition: {
+  name: 'C3E synthetic HR review', routes: [{ name: 'All configured leave', leaveTypes: [],
+    steps: [{ name: 'HR confirmation', mode: 'any', approvers: { kind: 'hr' } }] }],
+} });
+await step(f, 'workflow-publish', 'leave-management', 'workflow.publish', { id: workflow.id, version: 1 });
+const definition = { code: 'C3ELEGACYMINUTE', name: 'C3E Personal calendar leave', leaveType: 'other',
+  dailyMinutes: 540, dayStartTime: '09:00', workWeek: [1, 2, 3, 4, 5, 6, 7], entitlementMode: 'manual',
+  annualGrantMinutes: 0, monthlyAccrualMinutes: 0, allowNegative: false, allowedUnits: ['day', 'half_day', 'hours'] };
+const policy = await step(f, 'policy', 'leave-management', 'policy.save', { definition });
+await step(f, 'policy-publish', 'leave-management', 'policy.publish', { id: policy.id, version: 1 });
+await step(f, 'balance', 'leave-management', 'entitlement.adjust', { personId: f.people.primary.id,
+  policyId: policy.id, year: 2026, version: 0, mode: 'adjust', minutes: 10800,
+  reason: 'Explicit synthetic aggregate-minute balance; no entitlement-lot funding' });
+f.policy = { id: policy.id, name: definition.name }; save();
+async function occurrence(originalOn) {
+  const page = await api(`holiday-observances?${new URLSearchParams({ companyId: f.companyId, view: 'occurrences', from: originalOn, to: originalOn, pageSize: '50' })}`, f.companyId);
+  const found = page.items.find(item => item.originalOn === originalOn);
+  assert.ok(found?.canSelect); return found.id;
+}
+const root = await occurrence('2026-11-30');
+let current;
+for (let i = 0; i < 22; i++) {
+  current = await observance(f, `history-${i}`, root, i % 2 === 0 ? '2026-12-04' : '2026-12-01', current);
+  if (!f.history.some(item => item.id === current.id)) { f.history.push(current); save(); }
+}
+f.current = current; save();
+for (const [key, originalOn, observedOn] of [
+  ['leave-en', '2026-12-02', '2026-12-03'], ['recovery-zh', '2026-12-07', '2026-12-08'], ['recovery-en', '2026-12-14', '2026-12-15'],
+]) await observance(f, key, await occurrence(originalOn), observedOn);
+const applications = {
+  zh: { leave: { startOn: '2026-11-30', endOn: '2026-12-01', coverageMinutes: 540, includedDates: ['2026-11-30'], excludedDates: ['2026-12-01'] },
+    recovery: { startOn: '2026-12-07', endOn: '2026-12-08', coverageMinutes: 540, includedDates: ['2026-12-07'], excludedDates: ['2026-12-08'] } },
+  en: { leave: { startOn: '2026-12-02', endOn: '2026-12-03', coverageMinutes: 540, includedDates: ['2026-12-02'], excludedDates: ['2026-12-03'] },
+    recovery: { startOn: '2026-12-14', endOn: '2026-12-15', coverageMinutes: 540, includedDates: ['2026-12-14'], excludedDates: ['2026-12-15'] } },
+};
+const checks = [];
+for (const [locale, phases] of Object.entries(applications)) for (const [phase, input] of Object.entries(phases)) {
+  const preview = await api(`leave-management?${new URLSearchParams({ companyId: f.companyId, view: 'preview', policyId: policy.id,
+    leaveType: 'other', unit: 'day', startOn: input.startOn, endOn: input.endOn })}`, f.companyId, undefined, undefined, 'employee');
+  assert.equal(preview.canSubmit, true); assert.ok(preview.funding == null); assert.match(preview.previewFingerprint, /^[a-f0-9]{64}$/);
+  assert.equal(preview.durationMinutes, input.coverageMinutes);
+  assert.deepEqual(preview.dayExplanations.filter(day => day.chargeStatus === 'included').map(day => day.date), input.includedDates);
+  assert.deepEqual(preview.dayExplanations.filter(day => day.chargeStatus === 'excluded').map(day => day.date), input.excludedDates);
+  checks.push({ locale, phase, readOnlyPreview: true, durationMinutes: preview.durationMinutes, funding: null,
+    explanationCount: preview.dayExplanations.length, hasPreviewFingerprint: true });
+}
+const list = await api(`holiday-observances?${new URLSearchParams({ companyId: f.companyId, view: 'observances', scope: 'mine', from: '2026-11-01', to: '2026-11-30', page: '2', pageSize: '20' })}`, f.companyId, undefined, undefined, 'employee');
+assert.equal(list.total, 22); assert.equal(list.items.length, 2);
+const historyId = f.history[0].id;
+const history = await api(`holiday-observances?${new URLSearchParams({ companyId: f.companyId, view: 'observance', id: historyId })}`, f.companyId, undefined, undefined, 'employee');
+assert.equal(history.status, 'superseded'); assert.equal(history.sourceCurrent, false);
+assert.equal(history.managementReason, null); assert.equal(history.applicabilityBasis, null);
+const currentDetail = await api(`holiday-observances?${new URLSearchParams({ companyId: f.companyId, view: 'observance', id: current.id })}`, f.companyId, undefined, undefined, 'employee');
+assert.equal(currentDetail.status, 'confirmed'); assert.equal(currentDetail.sourceCurrent, true);
+const rawDays = await api(`holiday-observances?${new URLSearchParams({ companyId: f.companyId, view: 'days', from: '2026-11-30', to: '2026-12-01' })}`, f.companyId, undefined, undefined, 'employee');
+assert.ok(Array.isArray(rawDays)); assert.deepEqual(rawDays.map(day => day.date), ['2026-11-30', '2026-12-01']);
+assert.deepEqual(rawDays.map(day => day.holiday), [false, true]);
+assert.ok(rawDays[0].reasonCodes.includes('holiday_moved_to_personal_date'));
+assert.ok(rawDays[1].sources.some(source => source.observanceId === current.id && source.canOpenRecord));
+for (const record of [history, currentDetail]) {
+  for (const key of ['managementReason', 'applicabilityBasis', 'confirmedBy', 'cancelledBy', 'cancellationReason']) assert.equal(record[key], null);
+  for (const key of ['canEdit', 'canPreview', 'canConfirm', 'canCancel', 'canReplace']) assert.equal(record[key], false);
+}
+writeFileSync(`${directory}/fixture-employee-raw-readback.json`, JSON.stringify({
+  scope: 'Independent employee-authenticated raw GET data; synthetic company, no credential fields',
+  serverCandidate: state.serverCandidate, rawDays, currentDetail, historicalDetail: history, secondPage: list,
+}, null, 2) + '\n', 'utf8');
+const workspace = await api(`workspace?companyId=${f.companyId}`, f.companyId);
+f.memberships = Object.fromEntries(['employee', 'hr', 'reviewer', 'finance'].map(role => [role, workspace.members.find(member => member.userId === state.accounts[role].userId)]));
+assert.equal(f.memberships.employee.personId, f.people.primary.id);
+f.seedReady = true; save();
+const cases = { status: 'seeded-by-real-http', companyId: f.companyId, personId: f.people.primary.id, month: '2026-11',
+  originalOn: '2026-11-30', observedOn: '2026-12-01', currentObservanceId: current.id, historyId,
+  minimumHistoryRows: 22, managedPolicyId: policy.id, managedPolicyName: definition.name, applications };
+writeFileSync(`${directory}/cases.json`, JSON.stringify(cases, null, 2) + '\n', 'utf8');
+writeFileSync(`${directory}/private-args.json`, JSON.stringify({ server: 'http://127.0.0.1:3108', holidays: 'true',
+  employeeEmail: state.accounts.employee.email, password: state.password, companyId: f.companyId, companyName: f.name }, null, 2) + '\n', 'utf8');
+writeFileSync(`${directory}/fixture-readback.json`, JSON.stringify({ status: 'seeded-by-real-http', server: base,
+  serverCandidate: state.serverCandidate, companyId: f.companyId, observationsConfirmed: 25, visibleNovemberHistory: list.total,
+  page2Items: list.items.length, oldStatus: history.status, oldSourceCurrent: history.sourceCurrent, privateFieldsRedacted: true,
+  previewChecks: checks, scope: 'API-assisted fixture creation and GET assertions only, not native UI acceptance' }, null, 2) + '\n', 'utf8');
+console.log(JSON.stringify({ status: 'seeded-by-real-http', companyId: f.companyId, personalHistory: list.total, previewChecks: checks.length, nativeUiExecuted: false }));

@@ -1,0 +1,78 @@
+{
+  "scope": "API-assisted synthetic seed plus read-only transfer preview; no transfer confirmed",
+  "companyId": "910ececd-9fc9-4876-b848-0af2baa999a6",
+  "personId": "ebd9b761-e01b-4af9-8fd6-1c8c015e8761",
+  "legacyPolicyId": "7c8c485d-4cb3-41f8-9c8f-fd5672d28ff8",
+  "legacyPolicyKey": "8b9b8964-6161-43e8-b644-410d008f0640",
+  "targetPolicyId": "fc3bf22b-fff3-49a3-9e21-4a2d068d9fbf",
+  "leaveId": "1468416b-b350-4d04-9c6e-8bbfbe4b6181",
+  "leaveStatus": "approved",
+  "leaveCoverageMinutes": 540,
+  "expectedTransferMinutes": 540,
+  "expectedLaterApprovedRevocationRefundMinutes": 540,
+  "preview": {
+    "canConfirm": true,
+    "blockers": [],
+    "fingerprint": "b465464fd34366bcca06461791ddada1059dc2609271c7f7285629496b433849",
+    "person": {
+      "id": "ebd9b761-e01b-4af9-8fd6-1c8c015e8761",
+      "name": "Entitlement web primary",
+      "personCode": "C3D-primary"
+    },
+    "targetPolicy": {
+      "id": "fc3bf22b-fff3-49a3-9e21-4a2d068d9fbf",
+      "key": "57881521-c43b-4d34-9eed-c38c32ee64fd",
+      "code": "C3DWEBNEW",
+      "name": "C3D Web legacy successor",
+      "revision": 1,
+      "unit": "minute",
+      "ticksPerUnit": 1,
+      "entitlementMode": "manual",
+      "funding": {
+        "kind": "entitlement_lots",
+        "unit": "minute",
+        "grantTicks": 0,
+        "grantStartOn": "2027-01-01",
+        "automaticExpiry": {
+          "kind": "none"
+        },
+        "carry": {
+          "enabled": false,
+          "ratioBasisPoints": 0,
+          "capTicks": 0,
+          "validMonths": 6,
+          "maxGenerations": 0
+        },
+        "manualSourceKind": "manual_confirmation",
+        "electionGroup": "syntheticLegacyTransfer",
+        "applicabilityNote": "Synthetic isolated legacy transfer verification"
+      }
+    },
+    "targetAccountId": null,
+    "totalMinutes": 540,
+    "years": [
+      {
+        "year": 2025,
+        "balanceId": "ea306308-028d-4afb-b4d7-a509e23c333d",
+        "version": 2,
+        "availableMinutes": 120,
+        "reservedMinutes": 0,
+        "usedMinutes": 0,
+        "accrualDueMinutes": 0
+      },
+      {
+        "year": 2026,
+        "balanceId": "eebfcb0f-4a22-402f-a11a-89b105f56e54",
+        "version": 4,
+        "availableMinutes": 420,
+        "reservedMinutes": 0,
+        "usedMinutes": 540,
+        "accrualDueMinutes": 0
+      }
+    ],
+    "permanentlyClosesLegacyPolicyForPerson": true,
+    "automaticGrantStartOn": "2027-01-01",
+    "refundRule": "original_transfer_validity"
+  },
+  "scriptSha256": "fe671dbb85a512e3a07d5bd7b9ccce8c80c46b723b7157491a3379c4e53a1ad9"
+}

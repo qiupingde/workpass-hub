@@ -1,0 +1,18 @@
+✔ 26-person all-matching capture spans pages and remains fixed when site membership grows (181.4167ms)
+✔ the maximum accepted idempotency key remains usable for receipt lookup and exact recovery (116.5688ms)
+✔ 106-person preview resumes from persisted 50-row pages; blank input never creates zero-hour time (304.5979ms)
+✔ a conflict in unit two preserves unit one and retry receipts; cancellation leaves generated time intact (252.6781ms)
+✔ an excluded slot is frozen once its unit generates time, avoiding an unrecoverable saved/input mixture (221.3892ms)
+✔ approved leave warns during batch input and permits submission but prevents final time approval (181.0271ms)
+✔ a real conflict inserted after preflight aborts the tenth item and rolls back all ten generated rows and audits (215.3996ms)
+✔ approved payroll freezes both manual and bulk time transitions until payroll is explicitly voided (223.331ms)
+✔ assignment revocation redacts persisted inputs and prevents an old successful receipt leaking target IDs (148.0641ms)
+✔ 1000-person capture, 20-page preview, ten-person save/submit and 25-batch list respect measured D1 binding budgets (4822.9382ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11640.8619

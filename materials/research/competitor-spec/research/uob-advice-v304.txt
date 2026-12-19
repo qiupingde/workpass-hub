@@ -1,0 +1,1503 @@
+PAGE 1
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Transaction Banking  
+ 
+Bulk Payment and Collection Services 
+ 
+FAST/GIRO with Payment Advice 
+File Format Guide 
+ 
+For BIBPlus 
+ 
+ 
+ 
+PAGE 2
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 2 of 30 
+ 
+Table of Contents 
+ 
+1. Introduction ...................................................................................................................................... 3 
+2. Incoming File format (from customer to UOB) ............................................................................... 5 
+2.1 Batch Header ............................................................................................................................ 6 
+2.2 Batch Detail .............................................................................................................................. 8 
+2.3 Payment Advice Format (Free Text Advice) ......................................................................... 11 
+2.4 Batch Trailer........................................................................................................................... 12 
+3. Outgoing File format (from UOB to customer) ............................................................................. 13 
+3.1 Batch Header .......................................................................................................................... 14 
+3.2 Batch Detail ............................................................................................................................ 15 
+3.3 Batch Trailer........................................................................................................................... 16 
+4. Appendix 1 Value Date .................................................................................................................. 17 
+5. Appendix 2 Additional Info for Printing of Payment Advice ........................................................ 18 
+6. Appendix 3 Hash Algorithm .......................................................................................................... 23 
+7. Appendix 4 List of Return Codes .................................................................................................. 29 
+8. Appendix 5 List of Purpose Codes................................................................................................. 30 
+ 
+          
+PAGE 3
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 3 of 30 
+ 
+1. Introduction 
+ 
+This document describes the implementation guide for Bulk FAST/GIRO file in the Bank (UOB). 
+ 
+The purpose of this implementation guide is to provide guidance on how information is to be structured in 
+the exchange between the customer and UOB. 
+ 
+History 
+New release of the implementation guide is published as and when there are changes or clarifications. 
+Changes to the version numbers are made according to the following guidelines. The original version is 
+3.02. 
+ 
+ The last 2 digits are changed when the format descriptions are changed, for example to provide text 
+clarifications and examples. Format structured are not changed. Customers do not need to amend the 
+file structure.  
+ 
+ The first digit is changed (thus becoming a completely new version) if there is a structural change. 
+Customers need to amend the file structure in order to continue using the service. In this case, all 
+affected customers will be informed of the new version and changes involved. 
+ 
+Version Date Description  
+3.02 20 May 2015 Published 
+3.03 5 April 2016 Updated record size from 615 to 665 for outgoing file 
+3.04 28 Jun 2016 Changes 
+1) Page 8 – To disallow zero amount in “Amount” field. 
+2) Page 12 – To disallow any extra line after the Batch Trailer 
+3) Page 13 – Information pertaining to Carriage Return characters. 
+4) Page 16 – Information pertaining to extra line break after batch trailer 
+ 
+ 
+ 
+PAGE 4
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 4 of 30 
+ 
+LEGEND OF COLUMN 
+ 
+Column Name Explanation 
+FIELD DESCRIPTION  Indicates the field name. 
+ 
+PICTURE Indicates the field format. 
+1) “9” indicates a numeric field.  
+ Only numbers (0-9) are allowed to input.  
+ 
+2) “V” represents decimal place  
+ The decimal point should not be included the field.  
+ E.g. number 123.45 in format 9(13)V9(2) must be coded as 
+“000000000012345”. 
+ 
+3) “X” indicates it is a character field 
+ 
+POSITION Indicates the starting position of the field. 
+ 
+LENGTH Indicates the length of the field. 
+ 
+MANDATORY “Y” indicates a mandatory field  
+“N” indicates an optional field 
+“C” indicates fields which are conditional i.e. mandatory only if certain field are 
+used. We have indicated this scenario under Remarks column. 
+ 
+REMARKS List the possible values, constraints, further explanations, etc. 
+ 
+ 
+ 
+PAGE 5
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 5 of 30 
+ 
+2. Incoming File format (from customer to UOB) 
+ 
+Record Size   : 1055 
+ 
+File Name: UGAIddmmNN.txt 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+The NN can go up to “99” per day for each of the file type. That is, user  can submit a total of 
+up to 99 payment & collection instruction files per day. 
+ 
+e.g. UGAI251001.TXT 
+The above file name indicates that this is a FAST/ GIRO payment instruction with advice file 
+sequence number 01 and was created on the 25th of October.  
+ 
+Each FAST/GIRO Payment Instruction with Advice file will consist of: 
+ 1 Batch Header 
+ Transaction Detail Records and Beneficiary Advice Details (at least one record) 
+ 1 Batch Trailer 
+ 
+1          Batch Header 
+2.1       Detail Record Type 2  - Transaction Detail  Record with Payment Amount (debit amount) 
+2.1.1    Detail Record Type 4  - 1st Beneficiary Advice Details 
+2.1.2    Detail Record Type 4  - 2nd Beneficiary Advice Details 
+2.2       Detail Record Type 2  - Transaction Detail  Record with Payment Amount (debit amount) 
+9          Batch Trailer 
+ 
+ 
+U Mandatory code 
+GA FAST/GIRO Payment Instruction file with Payment Advice 
+I Incoming file (indicates that the file is being sent from customer to the bank) 
+ddmm Date and month that the file was created 
+NN Sequence number 
+PAGE 6
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 6 of 30 
+ 
+2.1 Batch Header   
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH MANDATORY REMARKS 
+Record Type 9(1) 1 1 Y  Must be "1". 
+ 
+File Name 
+ 
+X(10) 2 10 Y  Left justified with trailing spaces. 
+ Must match with filename excluding the 
+“.txt” extension: 
+e.g.  
+“UGAI251001”. 
+ 
+Payment Type 
+ 
+X(1) 12 1 Y  Must be either of the below: 
+“P” – Payment 
+“R” – Payroll 
+“C” – Collection 
+ 
+Service Type 
+ 
+X(10) 13 10 Y  Left justified with trailing spaces. 
+ Must be either of the below: 
+“EXPRESS” – GIRO Express Service. 
+“NORMAL” – GIRO Normal Service. 
+ Must be “NORMAL” if Processing Mode 
+is FAST 
+ For Express Service, all receiving 
+accounts must belong to UOB/FEB Bank 
+Group. 
+ For Normal Service, receiving accounts 
+can be both UOB/FEB and other bank 
+accounts. 
+  
+Processing Mode 
+ 
+X(1) 23 1 N  Customer will choose on screen 
+ Value here will be ignored 
+ “I” – Immediate (FAST) 
+ “B” – Batch (GIRO) 
+ 
+Company ID X(12) 24 12 N  Not validated (can be blank) 
+ 
+Originating BIC Code X(11) 36 11 Y  Originating Bank Identifier Code: 
+For UOB, use “UOVBSGSGXXX”. 
+For FEB, use “FAEASGSGXXX”. 
+ 
+Originating A/C No. 
+Currency 
+ 
+X(3) 47 3 Y  Must be “SGD”. 
+Originating A/C No. X(34) 50 34 Y  Left justified with trailing spaces. 
+ Must be the 10 digit UOB/FEB Account 
+Number only. 
+ 
+Originating A/C Name 
+ 
+X(140) 84 140 Y  Left justified with trailing spaces. 
+ 
+Creation Date 9(8) 224 8 Y  CCYYMMDD 
+ Must be numeric and a valid date. 
+ Must not be later than current date. 
+ 
+Value Date 9(8) 232 8 Y  CCYYMMDD 
+ Must be numeric and a valid date. 
+ Cannot be 30 calendar days later than 
+current date. 
+ Refer to Appendix 1 for more details. 
+ 
+PAGE 7
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 7 of 30 
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH MANDATORY REMARKS 
+Ultimate Originating 
+Customer 
+X(140) 240 140 N  Left justified with trailing spaces. 
+ Must be different from Originating A/C 
+Name. 
+ 
+Bulk Customer Reference X(16) 380 16 Y  Left justified with trailing spaces. 
+ Will be printed on Originating Bank 
+Account Statement. 
+ Below list of characters are not allowed 
+` ~ ! @ # $ % ^ & * _ = < > [ ] { } \ | 
+ 
+Software Label X(10) 396 10 N  Left justified with trailing spaces. 
+ Indicates Software Label or ODIS 
+Version. 
+ 
+Payment Advice Header 
+Line 1 
+ 
+X(105) 406 105 N  Refer to Appendix 2. 
+ 
+Payment Advice Header 
+Line 2 
+ 
+X(105) 511 105 N  Refer to Appendix 2. 
+Filler X(245) 811 245 N  To fill with spaces 
+ 
+ 
+Note: 
+1) File is rejected if there is a duplicate header record. 
+PAGE 8
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 8 of 30 
+ 
+2.2 Batch Detail   
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH MANDATORY REMARKS 
+Record Type 9(1) 1 1 Y  Must be "2”. 
+ 
+Receiving BIC Code X(11) 2 11 Y  Left justified with trailing spaces. 
+ Receiving Bank Identifier Code. 
+ 
+Receiving Bank A/C No. 
+ 
+X(34) 13 34 Y  Left justified with trailing spaces. 
+ Must be numeric. 
+ 
+Receiving A/C Name X(140) 47 140 Y  Left justified with trailing spaces. 
+ Name of receiving account. 
+ 
+Currency X(3) 187 3 Y  Must be “SGD”. 
+ 
+Amount 9(16)V9(2) 190 18 Y  Right justified with leading zeros. 
+ Maximum amount allowed is SGD 50,000 if the 
+Processing Mode is Immediate. 
+ Zero (0) amount is not allowed. 
+ 
+End to End ID 
+ 
+X(35) 208 35 Y  Left justified with trailing spaces. 
+ Reference to be printed on Receiving Bank A/C 
+Statement. 
+ To be printed on first page of advice as 
+Beneficiary ID. 
+ Below list of characters are not allowed 
+` ~ ! @ # $ % ^ & * _ = < > [ ] { } \ | 
+ 
+Mandate ID 
+ 
+X(35) 243 35 C  Left justified with trailing spaces. 
+ Mandatory if the Payment Type is “C”. 
+ DDA Reference: This is the reference that is 
+setup under the Direct Debit Authorisation. 
+ 
+Purpose Code 
+ 
+X(4)  278 4 Y  Left justified with trailing spaces. 
+ To be printed on Receiving Bank A/C 
+Statement. 
+ 
+Remittance Information 
+ 
+X(140) 282 140 N  Left justified with trailing spaces. 
+ Additional Payment Details. 
+ Below list of characters are not allowed 
+` ~ ! @ # $ % ^ & * _ = < > [ ] { } \ | 
+ 
+Ultimate 
+Payer/Beneficiary Name  
+X(140) 422 140 N  Left justified with trailing spaces. 
+ Must be different from Receiving Account 
+Name. 
+ 
+Customer Reference X(16) 562 16 N  Left justified with trailing spaces. 
+ For internal reference. 
+ To be printed on first page of advice as 
+Customer Reference Number. 
+ Below list of characters are not allowed 
+` ~ ! @ # $ % ^ & * _ = < > [ ] { } \ | 
+ 
+Payment Advice Indicator 
+ 
+X(1) 578 1 Y  To indicate if customer wants to send Payment 
+Advice to beneficiary via Email: 
+“Y” – To send Payment Advice 
+“N” – Do not send 
+ 
+Filler X(1) 579 1 N  To fill with spaces. 
+ 
+PAGE 9
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 9 of 30 
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH MANDATORY REMARKS 
+Delivery Mode X(1) 580 1 C  Must be “E”. 
+ Mandatory if Payment Advice Indicator is “Y”. 
+ Email delivery of the payment advice to 
+beneficiary. 
+  
+Filler X(1) 581 1 N  To fill with spaces. 
+ 
+Filler X(1) 582 1 N  To fill with spaces. 
+ 
+Advice Format X(1) 583 1 C  Must be “2” 
+ Mandatory if Payment Advice Indicator is “Y”. 
+ 
+Beneficiary Name  
+(Line 1) 
+X(35) 584 35 C  Left justified with trailing spaces. 
+ Mandatory if Payment Advice Indicator is “Y”. 
+ Will be printed on first page of payment advice. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Name  
+(Line 2) 
+X(35) 619 35 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Name  
+(Line 3) 
+X(35) 654 35 N  Left justified with trailing spaces. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Name  
+(Line 4) 
+X(35) 689 35 N  Left justified with trailing spaces. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Address 
+(Line 1) 
+X(35) 724 35 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Address 
+(Line 2) 
+X(35) 759 35 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Address 
+(Line 3) 
+X(35) 794 35 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Address 
+(Line 4) 
+X(35) 829 35 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ Refer to Appendix 2. 
+ 
+Beneficiary City X(17) 864 17 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ Refer to Appendix 2. 
+ 
+Beneficiary Country Code X(3) 881 3 N  Left justified with trailing spaces. 
+ Must use ISO country codes e.g. “SG”, “US” 
+ 
+Beneficiary Postal Code X(15) 884 15 C  Left justified with trailing spaces. 
+ For barcode printing only, not to be printed in 
+address lines. 
+ Mandatory if Country Code is “SG”. 
+ 
+Email Address of 
+Beneficiary 
+X(50) 899 50 C  Left justified with trailing spaces. 
+ Mandatory if Delivery Mode is “E”. 
+ Must be a valid email address. 
+ 
+Facsimile Number of 
+Beneficiary 
+X(20) 949 20 N  To fill with spaces. 
+ Not in use. 
+ 
+PAGE 10
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 10 of 30 
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH MANDATORY REMARKS 
+Payer’s Name (Line 1) X(35) 969 35 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ 
+Payer’s Name (Line 2) X(35) 1004 35 N  Left justified with trailing spaces. 
+ Will be printed on first page of payment advice. 
+ 
+Filler X(17) 1039 17 N  To fill with spaces. 
+ 
+ 
+PAGE 11
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 11 of 30 
+ 
+2.3 Payment Advice Format (Free Text Advice) 
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH Mandatory REMARKS 
+Record Type 9(1) 1 1 Y  Must be "4". 
+ 
+Spacing Lines  
+ 
+ 
+9(2) 2 2 Y  Value 00 to 50 only, any value greater than 50 
+will be defaulted to 50. 
+ Must be numeric. E.g. “03”. 
+ It is to indicate how many spacing lines to be 
+printed before this advice line. 
+ 
+Payment Advice Details 
+ 
+X(105) 4 105 Y  Payment Advice Detail Line to be printed. 
+ 
+Filler X(947) 109 947 N  To fill with spaces 
+ 
+ 
+PAGE 12
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 12 of 30 
+ 
+2.4 Batch Trailer   
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH MANDATORY REMARKS 
+Record Type 9(1) 1 1 Y  Must be "9". 
+ 
+Total Amount 
+ 
+9(16)V9(2) 2 18 Y  Right justified with leading zeros. 
+ 
+Total Number of 
+Transactions 
+9(7) 20 7 Y  Right justified with leading zeros. 
+ Total number of record with type “2”. 
+ 
+Hash Total 
+ 
+9(16) 27 16 Y  Right justified with leading zeros. 
+ File Check Summary for validating file 
+integrity. 
+ Refer to Appendix 3 for Hash Algorithm. 
+ 
+Filler X(573) 43 573 N  To fill with spaces. 
+ 
+ 
+Note:  
+1) Total transactions and total payment amount must tally with the trailer counts and total payment amount. 
+2) The incoming file should not contain any extra line below the Batch Trailer. 
+PAGE 13
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 13 of 30 
+ 
+3. Outgoing File format (from UOB to customer) 
+ 
+Record Size  : 665 
+ 
+File Name      : UGAOxxxxxxxxxxxxxx 
+ 
+ 
+ 
+Each FAST/GIRO output file will consist of: 
+ 1 Batch Header     
+ Transaction Detail Records (at least one record) 
+ 1 Batch Trailer 
+ 
+1     Batch Header 
+2.1  Transaction Detail Record 
+2.2  Transaction Detail Record 
+9     Batch Trailer 
+ 
+Kindly take note that the output file downloaded from BIBPlus does not contain Carriage Return 
+characters. 
+U Mandatory code 
+GA FAST/GIRO standard with advice file 
+O Outgoing file (indicates that the file is being sent from the bank to customer) 
+xxxxxxxxxxxxxx 14 digit BIBPlus Reference Number  
+PAGE 14
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 14 of 30 
+ 
+3.1 Batch Header   
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH REMARKS 
+Record Type 9(1) 1 1  Must be "1". 
+ 
+Payment Type 
+ 
+X(1) 2 1  Same as incoming file. 
+ 
+Service Level 
+ 
+X(10) 3 10  Same as incoming file. 
+ 
+Processing Mode 
+ 
+X(1) 13 1  Same as incoming file. 
+Company ID 
+ 
+X(12) 14 12  Same as incoming file. 
+Originating BIC Code X(11) 26 11  Same as incoming file. 
+ 
+Originating A/C No. 
+Currency 
+X(3) 37 3  Same as incoming file. 
+ 
+ 
+Originating A/C No. 9(34) 40 34  Same as incoming file. 
+ 
+Originating A/C Name X(140) 74 140  Same as incoming file. 
+ 
+Creation Date 9(8) 214 8  Same as incoming file. 
+ 
+Value Date 9(8) 222 8  Same as incoming file. 
+ 
+Ultimate Originating 
+Customer 
+X(140) 230 140  Same as incoming file. 
+ 
+ 
+Bulk Customer Reference X(16) 370 16  Same as incoming file. 
+ 
+Software Label X(10) 386 10  Same as incoming file. 
+ 
+Filler X(270) 396 270  To fill with spaces. 
+ 
+ 
+PAGE 15
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 15 of 30 
+ 
+3.2 Batch Detail 
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH REMARKS 
+Record Type 
+ 
+9(1) 1 1  Must be “2”. 
+Receiving BIC Code X(11) 2 11  Same as incoming file. 
+ 
+Receiving A/C No. 
+ 
+X(34) 13 34  Same as incoming file. 
+ 
+Receiving A/C Name 
+ 
+X(140) 47 140  Same as incoming file. 
+ 
+Currency 
+ 
+X(3) 187 3  Same as incoming file. 
+ 
+Amount 9(16)V9(2) 190 18  Same as incoming file. 
+ 
+End to End ID X(35) 208 35  Same as incoming file. 
+ 
+Mandate ID X(35) 243 35  Same as incoming file. 
+ 
+Purpose Code 
+ 
+X(4) 278 4  Same as incoming file. 
+ 
+Remittance Information 
+ 
+X(140) 282 140  Same as incoming file. 
+ 
+Ultimate 
+Payer/Beneficiary Name 
+ 
+X(140) 422 140  Same as incoming file. 
+ 
+Customer Reference 
+ 
+X(16) 562 16  Same as incoming file. 
+ 
+Return Code X(4) 
+ 
+578 4  Rejection code. 
+ Refer to Appendix 4 for list of Return Codes. 
+ 
+Clear Fate 
+ 
+9(1) 582 1  “0” – Item accepted 
+ “1” – Item rejected 
+ “2” – Item pending 
+ “3” – Item stopped 
+ 
+Reason of Not Sent 
+ 
+X(50) 583 50  States the reason why the advice cannot be sent. 
+ 
+Filler 
+ 
+X(33) 633 33  To fill with spaces. 
+ 
+PAGE 16
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+May 2016 Page 16 of 30 
+ 
+3.3 Batch Trailer 
+ 
+ 
+Note: 
+1) There will be one extra line break created after the batch trailer. 
+ 
+ 
+FIELD DESCRIPTION PICTURE POSITION LENGTH REMARKS 
+Record Type 
+ 
+9(1) 1 1  Must be “9”. 
+Total Amount 
+ 
+9(16)V9(2) 2 18  Total amount in the file. 
+ 
+Total Number of 
+Transactions 
+ 
+9(7) 20 7  Total number of records with type “2”. 
+ 
+Total Accepted Amount 
+ 
+9(16)V9(2) 27 18  Total amount of accepted transactions. 
+ 
+Total Accepted Number 
+of Transaction 
+ 
+9(7) 45 7  Total number of accepted transactions. 
+ 
+Total Rejected Amount 
+ 
+9(16)V9(2) 52 18  Total amount of rejected transactions. 
+ 
+Total Rejected Number 
+of Transaction 
+ 
+9(7) 70 7  Total number of rejected transactions. 
+ 
+Total Pending Amount 
+ 
+9(16)V9(2) 77 18  Total amount of pending transactions. 
+ 
+Total Pending Number of 
+Transaction 
+ 
+9(7) 95 7  Total number of pending transactions. 
+ 
+Total Stopped Amount 
+ 
+9(16)V9(2) 102 18  Total amount of stopped transactions. 
+ 
+Total Stopped Number of 
+Transaction 
+ 
+9(7) 120 7  Total number of stopped transactions. 
+ 
+Filler X(539) 127 539  To fill with spaces. 
+ 
+PAGE 17
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 17 of 30 
+ 
+4. Appendix 1 Value Date 
+ 
+Bulk Payment & Collection 
+Payment & 
+Collection via 
+ 
+Service Type 
+ 
+Cut-Off Date1 
+ 
+Cut-Off Time1 
+ 
+ 
+FAST 
+Normal 
+(V falls on business day)3 
+ 
+V2 falls on Mon to Fri 
+ 
+12:00 pm 
+Normal 
+(V falls on non-business day)4 
+ 
+V-1 falls on Mon to Fri 
+ 
+12:00 pm 
+ 
+ 
+ 
+GIRO 
+ 
+Normal5 
+V-1 falls on:  
+Mon to Fri 6:00 pm 
+Sat 6:00 am 
+ 
+Express6 
+V falls on:  
+Mon to Fri 11:30 am 
+Sat 6:00 am 
+ 
+Notes: 
+1 Cut-off date and cut-off time refer to the date and time by which the file instructions must be submitted to UOB. 
+2 “V” denotes Value Date  
+ 
+Examples of value date: 
+10 Jan 2014 
+(Friday) 
+11 Jan 2014 
+(Saturday) 
+12 Jan 2014 
+(Sunday) 
+13 Jan 2014 
+(Monday) 
+14 Jan 2014 
+(Tuesday) 
+15 Jan 2014 
+(Wednesday) 
+Business Day Non-Business Day Non-Business Day Business Day Business Day Business Day 
+ 
+Bulk FAST Payment/Collection: 
+3 Normal (V falls on Business Day)  
+ For Bulk Salary payment to be credited to staff accounts on 13 Jan 2014, file instruction must be submitted on or 
+before 13 Jan 2014 before cut-off time with value date 13 Jan 2014. 
+ For Bulk Collections, file instructions with value date 13 Jan 2014 submitted on or before on 13 Jan 2014 before cut-
+off time, good value of funds will be received on 13 Jan 2014.  
+ 
+4 Normal (V falls on Non-Business Day) 
+ For Bulk Salary payment to be credited to staff accounts on 12 Jan 2014, file instruction must be submitted on or 
+before on 10 Jan 2014 before cut-off time with value date 12 Jan 2014. 
+ For Bulk Collections, file instructions with value date 12 Jan 2014 must be submitted on or before on 10 Jan 2014 
+before cut-off time, for good value of funds received on 12 Jan 2014. 
+ 
+Bulk GIRO Payment/Collection 
+Important notes:  
+For GIRO Normal Service, value date cannot fall on Saturday, Sunday or public holiday.  
+For GIRO Express Service,, value date cannot fall on Sunday and public holiday. All receiving accounts must be maintained 
+with UOB Group 
+ 
+Please avoid submitting files too close to the cut-off time as this may result in file rejection. 
+5 Normal  
+ For Bulk Salary payment to be credited to staff accounts on 15 Jan 2014, file instruction must be submitted on or 
+before on 14 Jan 2014 before cut-off time with value date 15 Jan 2014. Staff accounts are credited by the receiving 
+banks during their end-of-day processing (which is typically around midnight). 
+ For Bulk Collections, file instructions with value date 14 Jan 2014 submitted on or before on 13 Jan 2014 before cut-
+off time, payers’ accounts will be debited on 14 Jan 2014. Good value of funds will be received by payee on 15 Jan 
+2014.  
+ 
+6 Express  
+ For Bulk Salary payment to be credited to staff account on 11 Jan 2014, file instruction must be submitted on or 
+before 11 Jan 2014 before cut-off time with value date 11 Jan 2014. 
+ For Bulk Collections, file instructions with value date 9 Jan 2014 submitted on or before on 9 Jan 2014 before cut-off 
+time, payers’ accounts will be debited on 9 Jan 2014 for good value of funds received on 10 Jan 2014. 
+PAGE 18
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 18 of 30 
+ 
+5. Appendix 2 Additional Info for Printing of Payment Advice 
+ 
+a) Mailing Name & Address Line 
+ 
+The Beneficiary/Mailing Name and Address Line of 35 characters each will be printed in the following format: 
+ 
+Beneficiary Name (Line 1) ----------------  
+Beneficiary Name (Line 2) ---------------- 
+ 
+  
+Beneficiary Address (Line 1) ------------- 
+Beneficiary Address (Line 2) ------------- 
+Beneficiary Address (Line 3) ------------- 
+Beneficiary Address (Line 4) ------------- 
+ 
+ There must be at least one line for Beneficiary 
+ Country and Postal code, where applicable must be part of Address Line  
+ For additional printing of Singapore Postal Bar Code, please also indicate the postal code number in the postal code 
+field and “SG” under Country Code field at the Batch Detail Record Type “2” 
+ 
+Example of Mailing Name & Address Line 
+ 
+PETER WONG 
+ABC CONSULTING PTE LTD 
+ 
+ 
+80 RAFFLES PLACE 
+#11-00 
+UOB PLAZA 1 
+SINGAPORE 048624 
+ 
+ 
+b) Payment Particulars 
+ 
+The following payment particulars will be printed on the advice: 
+ 
+ 
+FAST/GIRO PAYMENT PARTICULARS 
+Date (value)   : DD/MM/YYYY 
+Payer’s Name   : XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+                 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+Beneficiary ID : XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX 
+ 
+Reference No   : XXXXXXXXXXXXXXXX 
+Payment for the account of *******581 
+Amount         : SGD ***************9.99 
+ 
+ The “Date” refers to the Value Date  
+ Payer’s Name will be defaulted to Company Name unless specified in Batch Detail Record Type “2” using Payer’s 
+Name Line 1 & 2   
+ Beneficiary ID will be printed from Batch Detail Record Type “2” using End To End ID  
+ Reference No. will be printed from Batch Detail Record Type “2” using Customer’s Reference N umber 
+ Payment for the account of *******581 is the beneficiary account. Only the last 3 digits will be displayed 
+ 
+      
+PAGE 19
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 19 of 30 
+ 
+c) Payment Advice Details – Free Text Format 
+ 
+Customer can print Free Text Payment Advice. 
+ 
+ The “Payment Advice header line” to be provided in the file format under Batch Header Record Type “1” 
+ “Payment Advice header line”, if provided is to be printed in Bold in the beginning of each new page 
+ 2 “Payment Advice header line” of  105 characters each is allowed  
+ 
+ The “advice details” to be provided in the file format under Payment Advice format (Free Text) Type “4”  
+ 1 “detail line” of  105 characters each is allowed for each “advice details”  
+ A line skip indicator ( value 00 to 50 ) is used to control the spacing between each detail line  
+ “advice details” will be printed on additional pages where necessary 
+ 
+ 
+Examples of Free Text Payment Advice  
+ 
+S/NO     REFERENCE        ITEM               QUANTITY                 AMOUNT 
+         DATE                                UNIT PRICE                                   
+        
+1        A-001            HARDDISK 4GB              40                $10,000.00 
+         14/07/2004                               250.00                              
+ 
+2        B-002            KEYBOARD 101              20                 $3,600.00 
+         24/07/2004                               180.00                              
+ 
+3        C-003            MONITOR COLOR             10                 $2,300.00 
+         18/08/2004                               230.00                              
+ 
+ 
+Should you have any queries, please call our 24-Hour ABC hotline on 6666-9999. Please 
+notify us immediately if you find any discrepancies on this advice. Otherwise we will 
+understand that it is correct 21 days after the value date. 
+ 
+Thank you for transaction with ABC group. 
+ 
+ 
+This is computer generated letter. No signature is required. 
+ 
+PAGE 20
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 20 of 30 
+ 
+d) Actual Sample Files (the eMail) 
+       
+ 
+PAGE 21
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 21 of 30 
+ 
+e) The Actual eMail Attachment extract (Free format – Type “4”)  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+PAGE 22
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 22 of 30 
+ 
+f) The Actual Text File format (Free Format – Type “4”) 
+ 
+1UGAI220527PNORMAL    IRC198203257DUOVBSGS0XXXSGD3513220373                        GLS SEAFOOD                                                                                                                                 
+2015052220150525                                                                                                                                            BENELINE        
+ODIS2     PAYMENT FOR INVOICE 04011525                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+ 
+2UOVBSGS0XXX1023320075                        EARL                                                                                                                                        
+SGD000000000000012000BENE1                                                                 BEXPOFFICE                                                                                                                                      
+ABC COMPANY                                                                                                                                 230517          Y E  
+2ABC COMPANY                        FINANCE DEPARTMENT                                                                                       396 
+ALEXANDRA ROAD                 #16-05 AB BUILDING                                                                                       
+SINGAPORE        SG 119954         david.djuntijono@uobgroup.com                                         ANDREW WANG                                                                             
+ 
+400PAYMENT PERIOD: JAN TO MAR 2015                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              
+ 
+900000000000001200000000010000000000694767                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+ 
+ 
+ 
+ 
+g) The Actual Text Output File format 
+ 
+1PNORMAL    IRC198203257DUOVBSGS0XXXSGD3513220373                        GLS SEAFOOD                                                                                                                                 
+2015052220150525                                                                                                                                            BENELINE        
+ODIS2                                                                                                                                                                                                                                                                                    
+ 
+2UOVBSGS0XXX1023320075                        EARL                                                                                                                                        
+SGD000000000000012000BENE1                                                                 BEXPOFFICE                                                                                                                                      
+ABC COMPANY                                                                                                                                 230517              0                                                                                    
+ 
+90000000000000120000000001000000000000012000000000100000000000000000000000000000000000000000000000
+0000000000000000000000000000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+                                                                                                                                                                
+ 
+PAGE 23
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 23 of 30 
+ 
+6. Appendix 3 Hash Algorithm 
+ 
+The algorithm describes in this appendix is to be used for computing the ‘Hash Total’ value as 
+required in the Batch Trailer for the File Format. 
+ 
+The computation will only include the Batch Header Record and ALL the Batch Detail Records. 
+ 
+For Batch Header Record: 
+ 
+1) Originating BIC Code: 
+ Set Hash Index = 11 
+ Compute Field Check Summary Total as Sum1 
+ 
+2) Originating Account No.: 
+ Set Hash Index = 34 
+ Compute Field Check Summary Total as Sum2 
+ 
+3) Originating Account Name: 
+ Set Hash Index = 140 
+ Compute Field Check Summary Total as Sum3 
+ 
+4) Total1 = Sum1 + Sum2 + Sum3 
+       
+5) Set Hash Code to Zero 
+ 
+6) If Payment Type = “P” 
+ 
+Set Payment Code to 20 
+ 
+      Else If Payment Type = “R” 
+ 
+Set Payment Code to 22 
+ 
+      Else if Payment Type = “C” 
+ 
+Set Payment Code to 30      
+ 
+  
+PAGE 24
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 24 of 30 
+ 
+For Each Detail Records: 
+ 
+If Hash Code = 9  
+         Set Hash Code to 1 
+      Else    
+Add 1 to Hash Code  
+      End If   
+ 
+1) Receiving BIC Code 
+ Set Hash Index = 11 
+ Compute Field Check Summary Total as Sum1 
+     
+2) Receiving Account Number 
+ Set Hash Index = 34 
+ Compute Field Check Summary Total as Sum2 
+ Sum2 = Sum2 * Hash Code 
+ 
+3) Receiving Account Name 
+ Set Hash Index = 140 
+ Compute Field Check Summary Total as Sum3 
+ Sum3 = Sum3 * Hash Code 
+ 
+4) Currency  
+ Set Hash Index = 3 
+ Compute Field Check Summary Total as Sum4 
+ 
+5) Amount  
+ Set Hash Index = 18 
+ Compute Field Check Summary Total as Sum5  
+ 
+6) Purpose Code 
+ Set Hash Index = 4 
+ Compute Field Check Summary Total as Sum6 
+ 
+ 
+7) Sum7 = Sum1 + Sum2 + Sum3 + Sum4 + Sum5 + Sum6 + (Payment Code * Hash Code)  
+ 
+8) Total2 = Total2 + Sum7 (i.e. accumulate Sum7 to Total2) 
+ 
+PAGE 25
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 25 of 30 
+ 
+For Batch Trailer Record: 
+ 
+ Final Check Sum = Total1 + Total2 
+ This Final Check Sum will be the New Hash Total at the trailer. 
+ 
+Compute Field Check Summary Total: 
+ 
+Set COLUMN NUMBER to 1. 
+ 
+Loop 1 
+If COLUMN NUMBER not > Hash Index  
+  
+         Retrieve the ASCII VALUE of the COLUMN NUMBER.   (refer Notes pt. 2 below ) 
+  
+         Compute SUM = SUM + COLUMN NUMBER x ASCII VALUE   
+  
+   Increase COLUMN NUMBER by 1. 
+  
+Go to Loop1. 
+ 
+The SUM  will be the field check summary Total.  
+ 
+Notes 
+ 
+1. COLUMN NUMBER represents a single position in one field ranging between 1 to max 140 depending on the field 
+size. 
+ 
+2. The BYTE CODE is the ASCII value of the byte regardless of the operating system. For example, OS/400 operation 
+system uses EBCDIC code; it must be converted to ASCII code value to compute the check summary. This is to avoid 
+the algorithm to be platform dependent. Refer to ASCII Table below for a list of ASCII values. 
+For example, if the byte contains the character “A”, the ASCII value is 65. 
+ 
+3. All Numeric fields must be filled leading Zeroes. 
+ 
+ 
+ 
+ 
+                                                 
+ 
+PAGE 26
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 26 of 30 
+ 
+Example of Check Summary Computation: 
+ 
+Fields Header Detail Line 1 Detail Line 2 Detail Line 3 
+ 
+BIC Code 
+(Sum1) 
+ 
+UOVBSGSGXXX 
+(5,395) 
+Refer to 1 for detailed 
+calculation 
+DBSSSGSGXXX 
+(5,411) 
+OCBCSGSGXXX 
+(5,309) 
+HSBCSGSGXXX 
+(5,334) 
+Account 
+Number 
+(Sum2) 
+ 
+1013320075 
+(20,076) 
+301234567 
+(19,959) 
+50140399867195 
+(42,610) 
+234908439123 
+(61,779) 
+Account 
+Name 
+(Sum3) 
+ 
+ABC SINGAPORE PTE 
+LTD 
+(324,369) 
+Tan Ah Kow  
+(318,778)  
+ 
+Ronald Lee  
+(637,986) 
+Susan Wong Sui Cheng 
+(984,168) 
+Payment 
+Type 
+P 20*1 
+(20) 
+ 
+20*2 
+(40) 
+20*3 
+(60) 
+Currency 
+(Sum4) 
+ 
+N.A. SGD 
+(429) 
+SGD 
+(429) 
+SGD 
+(429) 
+Amount 
+(Sum5) 
+ 
+N.A. 000000000000120000 
+(8249) 
+Refer to 2 for detailed 
+calculation 
+000000000000240050 
+(8375) 
+000000000000321030 
+(8,341) 
+Purpose 
+Code 
+(Sum6) 
+ 
+N.A. COMM 
+(764) 
+BONU 
+(798) 
+COMM 
+(764) 
+Summary 
+Total 
+ 
+349,840 (Total 1) 353,610 (Sum7) 695,547 (Sum7) 1,060,875 (Sum7) 
+ 
+Total2 = Summation of all Sum7  
+= 353,610 + 695,547 + 1,060,875 = 2,110,032 
+ 
+Final Check Summary Total = Total1 + Total2  
+= 349,840 + 2,110,032 = 2,459,872 
+ 
+1UOVBSGSGXXX  
+Column  No. 1 2 3 4 5 6 7 8 9 10 11 
+BIC Code U O V B S G S G X X X 
+ASCII 85 79 86 66 83 71 83 71 88 88 88 
+Column x 
+ASCII 85 158 258 264 415 426 581 568 792 880 968 
+SUM 1 5,395 = 85 + 158 + 258 + 264 + 415 + 426 + 581 + 568 + 792 + 880 + 968 
+ 
+ 
+2 000000000000120000 
+Column  No. 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 
+Amt 0 0 0 0 0 0 0 0 0 0 0 0 1 2 0 0 0 0 
+ASCII 48 48 48 48 48 48 48 48 48 48 48 48 49 50 48 48 48 48 
+Column x 
+ASCII 48 96 144 192 240 288 336 384 432 480 528 576 637 700 720 768 816 864 
+SUM 5 8,249 = 48 + 96 + 144 + 192 + 240 + 288 + 336 + 384 + 432 + 480 + 528 + 576 + 637 + 700 + 720 + 768 + 816 + 864 
+PAGE 27
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 27 of 30 
+ 
+ ASCII Table 
+ 
+ 
+Hash Code Value Table  
+ 
+ 
+ASCII Symbol Description 
+32   Space 
+33 ! Exclamation mark 
+34 " Double quotes (or speech marks) 
+35 # Number 
+36 $ Dollar 
+37 % Percent 
+38 & Ampersand 
+39 ' Single quote 
+40 ( Open parenthesis (or open bracket) 
+41 ) Close parenthesis (or close bracket) 
+42 * Asterisk 
+43 + Plus 
+44 , Comma 
+45 - Hyphen 
+46 . Period, dot or full stop 
+47 / Slash or divide 
+48 0 Zero 
+49 1 One 
+50 2 Two 
+51 3 Three 
+52 4 Four 
+53 5 Five 
+54 6 Six 
+55 7 Seven 
+56 8 Eight 
+57 9 Nine 
+58 : Colon 
+59 ; Semicolon 
+60 <  Less than (or open angled bracket) 
+61 = Equals 
+ASCII Symbol Description 
+62 >  Greater than (or close angled bracket) 
+63 ? Question mark 
+64 @ At symbol 
+65 A Uppercase A 
+66 B Uppercase B 
+67 C Uppercase C 
+68 D Uppercase D 
+69 E Uppercase E 
+70 F Uppercase F 
+71 G Uppercase G 
+72 H Uppercase H 
+73 I Uppercase I 
+74 J Uppercase J 
+75 K Uppercase K 
+76 L Uppercase L 
+77 M Uppercase M 
+78 N Uppercase N 
+79 O Uppercase O 
+80 P Uppercase P 
+81 Q Uppercase Q 
+82 R Uppercase R 
+83 S Uppercase S 
+84 T Uppercase T 
+85 U Uppercase U 
+86 V Uppercase V 
+87 W Uppercase W 
+88 X Uppercase X 
+89 Y Uppercase Y 
+90 Z Uppercase Z 
+91 [ Opening bracket 
+PAGE 28
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 28 of 30 
+ 
+ASCII Symbol Description 
+92 \ Backslash 
+93 ] Closing bracket 
+94 ^ Caret - circumflex 
+95 _ Underscore 
+96 ` Grave accent 
+97 a Lowercase a 
+98 b Lowercase b 
+99 c Lowercase c 
+100 d Lowercase d 
+101 e Lowercase e 
+102 f Lowercase f 
+103 g Lowercase g 
+104 h Lowercase h 
+105 i Lowercase i 
+106 j Lowercase j 
+107 k Lowercase k 
+108 l Lowercase l 
+109 m Lowercase m 
+110 n Lowercase n 
+111 o Lowercase o 
+112 p Lowercase p 
+113 q Lowercase q 
+114 r Lowercase r 
+115 s Lowercase s 
+116 t Lowercase t 
+117 u Lowercase u 
+118 v Lowercase v 
+119 w Lowercase w 
+120 x Lowercase x 
+121 y Lowercase y 
+122 z Lowercase z 
+123 { Opening brace 
+124 | Vertical bar 
+ASCII Symbol Description 
+125 } Closing brace 
+126 ~ Equivalency sign - tilde 
+127   Delete 
+PAGE 29
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 29 of 30 
+ 
+7. Appendix 4 List of Return Codes 
+ 
+S/N Reason Code Description 
+1 1010 Invalid Receiving Account Number 
+2 1041 DDA has been terminated 
+3 1042 Invalid Originating Account Number 
+4 1051 Refer to receiving party 
+5 1160 Receiving account closed 
+6 1161 Refer to receiving party 
+7 1169 Refer to receiving party 
+8 1170 Refer to receiving party 
+9 1172 Refer to receiving party 
+10 1202 Refer to receiving party 
+11 1207 Amount exceeded limit 
+12 1208 Refer to receiving party 
+13 1219 Cancelled by receiving party 
+14 1237 DDA expired 
+15 1243 No such DDA 
+16 1252 Duplicate DDA 
+17 1261 Refer to receiving party 
+18 1262 Invalid BIC 
+19 1267 Refer to receiving party 
+20 Others Please contact bank for assistance 
+ 
+PAGE 30
+FAST/GIRO with Payment Advice File Format Guide for BIBPlus (v3.04) 
+Functional Specification – File Format Definition 
+ 
+ 
+    Page 30 of 30 
+ 
+8. Appendix 5 List of Purpose Codes 
+ 
+Purpose Code Description 
+BEXP Business Expenses 
+BONU Bonus Payment 
+CBTV Cable TV Bill 
+CCRD  Credit Card Payment  
+CHAR Charity Payment 
+COLL Collection Payment 
+COMM Commission 
+CPKC Carpark Charges 
+CSDB Cash Disbursement 
+DCRD Debit Card Payment 
+DIVD Dividend 
+DNTS Dental Services 
+EDUC Education 
+FCPM Payment of Fees and Charges 
+FWLV Foreign Worker Levy 
+GDDS Purchase Sale Of Goods 
+GOVI Government Insurance 
+GSTX Goods & Services Tax 
+HSPC Hospital Care 
+IHRP Instalment Hire Purchase Agreement 
+INSU Insurance Premium 
+INTC Intra Company Payment 
+INTE Interest 
+Purpose Code Description 
+INVS Investment & Securities 
+IVPT Invoice Payment 
+LOAN Loan 
+MDCS Medical Services 
+NITX Net Income Tax 
+OTHR Other 
+PHON Telephone Bill 
+PTXP Property Tax 
+RDTX Road Tax 
+REBT Rebate 
+REFU Refund 
+RENT Rent 
+SALA Salary Payment 
+STDY Study 
+SUPP Supplier Payment 
+TAXS Tax Payment 
+TBIL Telco Bill 
+TCSC Town Council Service Charges 
+TRAD Trade Services 
+TREA Treasury Payment 
+TRPT Transport 
+UBIL Utilities 
+WHLD With Holding 
+ 

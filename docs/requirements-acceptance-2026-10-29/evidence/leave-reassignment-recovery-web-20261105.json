@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-05",
+  "environment": "isolated SQLite and test-gated local Vite server, synthetic company and users",
+  "scenario": "proxy dropped first successful reassignment response; administrator retried using retained browser action",
+  "observed": {
+    "successful_responses_dropped": 1,
+    "reassignment_http_attempts": 2,
+    "matching_reassignment_records": 1,
+    "matching_operation_receipts": 1,
+    "old_and_replacement_tasks_present": true,
+    "browser_showed_uncertain_state_then_saved": true
+  },
+  "limitations": [
+    "single tenant and one OR-sign approval task",
+    "proxy did not record request bodies",
+    "no production deployment, real data, Android or full concurrency test",
+    "in-memory pending request is lost on forced close or permission loss"
+  ]
+}

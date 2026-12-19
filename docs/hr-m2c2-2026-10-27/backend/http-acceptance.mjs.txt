@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+if (!process.argv.includes('--run')) {
+  console.log('Prepared only. Add --run after the root confirms the final local build is ready.');
+  process.exit(0);
+}
+const base = 'http://127.0.0.1:3108';
+const fixture = JSON.parse(readFileSync('work/m2c2/private-fixture.json', 'utf8'));
+const f = fixture.companies.http, day = '2026-11-09', personId = f.people[0].id;
+const statePath = 'work/m2c2/http-state-final.json';
+const state = existsSync(statePath) ? JSON.parse(readFileSync(statePath, 'utf8')) : { operations: {} };
+const persist = () => writeFileSync(statePath, JSON.stringify(state, null, 2));
+const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const report = { startedAt: new Date().toISOString(), base, scope: 'Actual local production-build HTTP, dedicated synthetic http company. No browser/device/PAD claim. No credentials retained in this report.', checks: [] };
+const save = () => writeFileSync('work/m2c2/http-final.json', JSON.stringify(report, null, 2));
+const endpoint = '/api/hr/roster';
+const query = (view, values = {}, companyId = f.companyId, path = endpoint) => path + '?' + new URLSearchParams({ companyId, view, ...values });
+const body = (action, data, companyId = f.companyId) => ({ companyId, action, data });
+async function request(path, { role = 'hr', body, origin = base, locale = 'en', crossSite = false } = {}) {
+  const headers = { Origin: origin, 'X-HR-Locale': locale };
+  if (role) headers.Cookie = fixture.accounts[role].cookie;
+  if (body) headers['Content-Type'] = 'application/json';
+  if (crossSite) headers['Sec-Fetch-Site'] = 'cross-site';
+  const r = await fetch(base + path, { method: body ? 'POST' : 'GET', headers, body: body ? JSON.stringify(body) : undefined });
+  let json; try { json = await r.json(); } catch { json = { message: 'Response was not JSON' }; }
+  return { status: r.status, cache: r.headers.get('cache-control'), ...json };
+}
+async function api(path, options) {
+  const r = await request(path, options);
+  assert.equal(r.status, 200, `HTTP ${r.status}: ${r.message}`); assert.equal(r.code, 0, r.message);
+  return r.data;
+}
+async function operation(name, action, data, role = 'hr', path = endpoint) {
+  state.operations[name] ??= { path, role, body: body(action, { ...data, idempotencyKey: randomUUID() }) }; persist();
+  const op = state.operations[name];
+  // Persist the original payload before sending. A lost response reuses it unchanged.
+  const result = await api(op.path, { role: op.role, body: op.body });
+  op.result = result; persist(); return result;
+}
+async function check(name, fn) {
+  try { const details = await fn(); report.checks.push({ name, status: 'passed', ...details }); save(); }
+  catch (error) { report.checks.push({ name, status: 'failed', error: String(error.message).slice(0, 500) }); report.finishedAt = new Date().toISOString(); save(); throw error; }
+}
+async function deny(name, path, options, statuses = [403, 404], message) {
+  await check(name, async () => { const r = await request(path, options); assert.ok(statuses.includes(r.status), `HTTP ${r.status}: ${r.message}`); if (message) assert.match(r.message, message); return { http: r.status }; });
+}
+const getPlan = id => api(query('plan', { id }));
+async function publish(name, id) {
+  let p = await getPlan(id);
+  if (p.status === 'published') return p;
+  while (!p.previewComplete) { await operation(`${name}-preview-${p.version}`, 'plan.preview', { id, version: p.version }); p = await getPlan(id); }
+  assert.equal(p.counts.errors, 0); assert.equal(p.ready, true);
+  await operation(`${name}-publish`, 'plan.publish', { id, version: p.version, manifestHash: p.manifestHash });
+  return getPlan(id);
+}
+await deny('HTTP01 anonymous roster reads require a session', query('configuration'), { role: null }, [401]);
+for (const role of ['employee', 'reviewer', 'finance'])
+  await deny(`HTTP02-${role} cannot use roster management writes`, endpoint, { role, body: body('team.save', { code: 'DENIED', name: 'Must not persist', status: 'active', idempotencyKey: randomUUID() }) }, [403]);
+await deny('HTTP03 cross-origin cookie write is rejected', endpoint, { origin: 'https://attacker.example.invalid', body: body('team.save', {}) }, [403]);
+await deny('HTTP04 cross-site fetch is rejected even with local Origin', endpoint, { crossSite: true, body: body('team.save', {}) }, [403]);
+await check('HTTP05 employee capabilities and private cache are projected by current membership', async () => { const r = await request(query('configuration'), { role: 'employee' }); assert.equal(r.status, 200); assert.equal(r.data.canManage, false); assert.equal(r.data.personId, personId); assert.equal(r.cache, 'private, no-store'); return { canManage: false, privateNoStore: true }; });
+await deny('HTTP06 employee cannot read another employee day', query('day', { personId: f.people[2].id, businessDate: day }), { role: 'employee' }, [404]);
+await deny('HTTP07 foreign company person cannot be used in this company', query('day', { personId: fixture.companies.web.people[0].id, businessDate: day }), { role: 'admin' }, [404]);
+await deny('HTTP08 foreman must have the exact selected date scope', query('day', { personId: f.people[1].id, businessDate: day }), { role: 'reviewer' }, [404]);
+await check('HTTP09 candidate pagination reaches all 26 eligible personal-source people', async () => { const a = await api(query('candidates', { sourceKind: 'person', startOn: day, endOn: day, page: 1, pageSize: 20 })), b = await api(query('candidates', { sourceKind: 'person', startOn: day, endOn: day, page: 2, pageSize: 20 })); assert.equal(a.total, 26); assert.equal(a.items.length, 20); assert.equal(b.items.length, 6); assert.equal(new Set([...a.items, ...b.items].map(x => x.id)).size, 26); return { total: 26, sizes: [20, 6] }; });
+let plan;
+await check('HTTP10 all-matching capture is a persistent 26-person input draft', async () => { plan = await operation('create-plan', 'plan.create', { name: 'Synthetic HTTP C2 fixed roster', sourceKind: 'person', startOn: day, endOn: day, selection: { mode: 'all_matching', search: '', excludedPersonIds: [] }, exclusions: { dates: [], weekdays: [], locked: false }, template: { kind: 'shift', shiftId: f.shifts.DAY.id }, reason: 'Synthetic isolated HTTP acceptance' }); const p = await getPlan(plan.id); assert.equal(p.counts.people, 26); assert.equal(p.counts.personDays, 26); return { people: 26, personDays: 26 }; });
+await check('HTTP11 original payload replay and exact receipt return the same plan', async () => { const op = state.operations['create-plan']; const r = await api(endpoint, { role: 'hr', body: op.body }), receipt = await api(query('receipt', { requestKey: op.body.data.idempotencyKey })); assert.equal(r.id, plan.id); assert.equal(receipt.id, plan.id); assert.equal(r.replayed, true); return { sameId: true }; });
+await deny('HTTP12 same key with different payload is rejected', endpoint, { body: { ...state.operations['create-plan'].body, data: { ...state.operations['create-plan'].body.data, name: 'Different payload' } } }, [409]);
+await deny('HTTP13 another company cannot read the exact plan ID', query('plan', { id: plan.id }, fixture.companies.web.companyId), { role: 'admin' }, [404]);
+await deny('HTTP14 another manager cannot recover the original actors receipt', query('receipt', { requestKey: state.operations['create-plan'].body.data.idempotencyKey }), { role: 'admin' }, [404]);
+await check('HTTP15 preview and publish persist all 26 sources atomically', async () => { const p = await publish('main-plan', plan.id); assert.equal(p.status, 'published'); assert.equal(p.counts.active, 26); return { businessStatus: p.status, active: 26 }; });
+let selected;
+await check('HTTP16 employee and authorized foreman can read the precise selected source', async () => { const d = await api(query('day', { businessDate: day }), { role: 'employee' }); selected = d.scheduleSource.selected; assert.equal(d.scheduleSource.status, 'scheduled'); assert.equal(selected.planId, plan.id); for (const role of ['employee', 'reviewer']) { const source = await api(query('source', { personId, businessDate: day, recordType: selected.recordType, id: selected.id }), { role }); assert.equal(source.source.id, selected.id); assert.equal(source.reason, null); } return { recordType: selected.recordType, exactIdMatch: true, reasonRedacted: true }; });
+await deny('HTTP17 exact source cannot be read under another company', query('source', { personId, businessDate: day, recordType: selected.recordType, id: selected.id }, fixture.companies.web.companyId), { role: 'admin' }, [404]);
+let snapshot;
+await check('HTTP18 saved snapshot hides HR lock reason and capabilities from the employee', async () => { let d = await api(query('day', { personId, businessDate: day })); if (!d.dayControl.locked) await operation('lock', 'day.lock', { personId, businessDate: day, version: d.dayControl.version, reason: 'Synthetic private HR lock note' });
+  const input = { personId, businessDate: day, observed: [{ startMinute: 540, endMinute: 1080 }], actualBreaks: [], earlyOvertimeConfirmed: false, lateOvertimeConfirmed: false };
+  const preview = await api('/api/hr/scheduling', { body: body('preview', input) }); assert.equal(preview.source.kind, 'manual_simulation'); assert.equal(preview.buckets.normalMinutes, 480);
+  snapshot = await operation('snapshot', 'snapshot.save', { input, expectedFingerprint: preview.fingerprint }, 'hr', '/api/hr/scheduling');
+  const exact = await api(query('snapshots', { id: snapshot.id }, f.companyId, '/api/hr/scheduling'), { role: 'employee' }); assert.equal(exact.items[0].id, snapshot.id); assert.equal(exact.items[0].preview.source.dayControl.reason, null); assert.equal(exact.items[0].preview.source.dayControl.canUnlock, false); assert.equal(exact.items[0].preview.canSaveSnapshot, false);
+  return { noMonthRequired: true, reasonRedacted: true, mutationCapabilitiesFalse: true, normalMinutes: 480 }; });
+await check('HTTP19 employee month keeps the existing status and source kind contracts', async () => { const month = await api(query('month', { month: '2026-11' }, f.companyId, '/api/hr/scheduling'), { role: 'employee' }); const d = month.days.find(x => x.businessDate === day); assert.equal(d.status, 'scheduled'); assert.equal(d.snapshotId, snapshot.id); return { businessStatus: d.status, historicalSnapshotReachable: true }; });
+await check('HTTP20 old assignment API preserves Schedule changed on stale versions', async () => { const a = await operation('legacy-assignment', 'assignment.save', { personId: f.people[2].id, shiftId: f.shifts.SHORT.id, startOn: '2026-11-10', endOn: '2026-11-10' }, 'hr', '/api/hr/scheduling'); const r = await request('/api/hr/scheduling', { body: body('assignment.cancel', { id: a.id, version: 99, reason: 'Synthetic stale API check', idempotencyKey: randomUUID() }) }); assert.equal(r.status, 409); assert.equal(r.message, 'Schedule changed. Refresh and try again.'); return { http: 409, stableError: true }; });
+await check('HTTP21 withdrawal leaves immutable history accessible with no current schedule', async () => { const d = await api(query('day', { personId, businessDate: day })); if (d.dayControl.locked) await operation('unlock', 'day.unlock', { personId, businessDate: day, version: d.dayControl.version, reason: 'Synthetic explicit unlock for withdrawal' }); const withdrawal = await operation('withdraw', 'plan.withdraw', { sourcePlanId: plan.id, name: 'Synthetic HTTP withdraw', startOn: day, endOn: day, selection: { mode: 'all_matching', search: '', excludedPersonIds: [] }, exclusions: { dates: [], weekdays: [], locked: false }, reason: 'Synthetic historical access acceptance' }); await publish('withdrawal', withdrawal.id);
+  const now = await api(query('day', { businessDate: day }), { role: 'employee' }); assert.equal(now.scheduleSource.status, 'unassigned'); assert.equal(now.latestSnapshotId, snapshot.id);
+  const history = await api(query('history', { businessDate: day, page: 1, pageSize: 20 }), { role: 'employee' }); assert.ok(history.items.some(x => x.id === snapshot.id)); const exact = await api(query('snapshots', { id: snapshot.id }, f.companyId, '/api/hr/scheduling'), { role: 'employee' }); assert.equal(exact.items[0].preview.source.assignmentId, selected.assignmentId); return { currentStatus: 'unassigned', oldSnapshotReadable: true }; });
+await check('HTTP22 actual company membership revocation blocks both receipt and original mutation replay', async () => {
+  async function membership() { return (await api('/api/hr/workspace?' + new URLSearchParams({ companyId: f.companyId }), { role: 'admin' })).members.find(m => m.userId === fixture.accounts.hr.userId); }
+  const original = await membership(); assert.ok(original);
+  try {
+    await api('/api/hr/command', { role: 'admin', body: body('member.save', { id: original.id, email: fixture.accounts.hr.email, role: 'hr', personId: original.personId, version: original.version, active: false }) });
+    const receipt = await request(query('receipt', { requestKey: state.operations['create-plan'].body.data.idempotencyKey })), replay = await request(endpoint, { body: state.operations['create-plan'].body }); assert.equal(receipt.status, 403); assert.equal(replay.status, 403);
+  } finally { const now = await membership(); if (!now.active) await api('/api/hr/command', { role: 'admin', body: body('member.save', { id: now.id, email: fixture.accounts.hr.email, role: 'hr', personId: original.personId, version: now.version, active: true }) }); }
+  assert.equal((await api(query('receipt', { requestKey: state.operations['create-plan'].body.data.idempotencyKey }))).id, plan.id); return { receiptDenied: 403, replayDenied: 403, membershipRestored: true };
+});
+report.finishedAt = new Date().toISOString(); report.counts = { passed: report.checks.filter(x => x.status === 'passed').length, failed: report.checks.filter(x => x.status === 'failed').length }; report.scriptSha256 = createHash('sha256').update(readFileSync('work/m2c2/http-acceptance.mjs')).digest('hex'); save();
+console.log(JSON.stringify({ report: 'work/m2c2/http-final.json', counts: report.counts }));

@@ -1,0 +1,35 @@
+✔ pending face clock discovery is tenant scoped, unambiguous and guarded against stale evidence (2101.8009ms)
+✔ multiple unresolved face clock-ins are never guessed as one provisional shift (1771.4965ms)
+✔ unapproved face clock-in can capture clock-out without creating payable time until independent review (3633.8453ms)
+✔ a concurrent approval during pending clock-out aborts the stale write without partial evidence (3034.8219ms)
+✔ face review policy isolates companies, rejects legacy bypass, and holds modern attendance (6422.7689ms)
+✔ selected multiple sites are allowed while an explicit empty selection denies new face sessions (1598.5913ms)
+✔ revocation during recognition invalidates a pending legacy clock-in without weakening payroll safety (1044.5783ms)
+✔ default company sites accept legacy raw attendance without assignment and never derive unauthorized payroll drafts (1607.6865ms)
+✔ bound foreman without self-assignment closes their legacy face shift after site revocation and deactivation (2031.8508ms)
+✔ bound foreman without self-assignment closes their evidence face shift after site revocation and deactivation (2418.1823ms)
+✔ evidence path accepts unassigned default site and keeps GPS and identity results separate (1331.6448ms)
+✔ face sessions reject foreign or invented sites and inactive sites before inference (834.9544ms)
+✔ required location is checked at session creation for missing, denied, stale, low accuracy and outside fixes (1567.1968ms)
+✔ session location evidence captured for a different employee is rejected before a session exists (1463.4838ms)
+✔ omitting final location evidence cannot bypass a configured fence after a valid session (1068.3874ms)
+✔ site deactivation during provider inference prevents a legacy clock-in commit (734.2492ms)
+✔ session atomic guard detects site deactivation after preparation but before insertion (604.259ms)
+✔ stopped original site still closes a long cross-midnight unassigned shift; switching sites is denied (2240.0854ms)
+✔ final GPS evidence is re-evaluated and held separately even after an initially valid session (1281.1024ms)
+✔ revocation during face recognition retains raw evidence for review without starting a clock or payroll input (1409.0615ms)
+✔ held face clock-in requires independent correction before the same shift can close (3639.2565ms)
+✔ a GPS fix that expires after session creation cannot use a backdated capture time at final verification (1454.662ms)
+✔ final legacy atomic guard rejects revocation after preparation without partial writes (1011.0288ms)
+✔ final evidence atomic guard rejects revocation after preparation without partial writes (1214.235ms)
+✔ face policy changes after legacy preparation abort without a partial clock (1146.0555ms)
+✔ face policy changes after evidence preparation abort without a partial clock (1104.4378ms)
+✔ policy changed from review to automatic during preparation does not silently apply the old decision (1155.6233ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71040.697

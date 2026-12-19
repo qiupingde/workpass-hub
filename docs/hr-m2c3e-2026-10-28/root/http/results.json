@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "server": "http://127.0.0.1:3158",
+  "candidate": "candidate1",
+  "scope": "Real authenticated local HTTP on independent synthetic company; not native UI coverage or production deployment.",
+  "companyId": "e5b48320-e354-4caf-8f50-89426529f766",
+  "cases": [
+    {
+      "name": "anonymous route rejected",
+      "passed": true,
+      "at": "2026-10-27T20:09:32.855Z"
+    },
+    {
+      "name": "cross origin mutation rejected",
+      "passed": true,
+      "at": "2026-10-27T20:09:34.565Z"
+    },
+    {
+      "name": "wrong content type rejected",
+      "passed": true,
+      "at": "2026-10-27T20:09:36.277Z"
+    },
+    {
+      "name": "employee cannot manage personal holiday",
+      "passed": true,
+      "at": "2026-10-27T20:09:37.994Z"
+    },
+    {
+      "name": "reviewer cannot manage personal holiday",
+      "passed": true,
+      "at": "2026-10-27T20:09:39.713Z"
+    },
+    {
+      "name": "finance cannot manage personal holiday",
+      "passed": true,
+      "at": "2026-10-27T20:09:41.425Z"
+    },
+    {
+      "name": "employee cannot read unpublished draft",
+      "passed": true,
+      "at": "2026-10-27T20:09:41.431Z"
+    },
+    {
+      "name": "employee cannot read another person days",
+      "passed": true,
+      "at": "2026-10-27T20:09:41.435Z"
+    },
+    {
+      "name": "unknown company cannot reuse record ID",
+      "passed": true,
+      "at": "2026-10-27T20:09:41.438Z"
+    },
+    {
+      "name": "employee current source and private field redaction",
+      "passed": true,
+      "at": "2026-10-27T20:09:44.740Z"
+    },
+    {
+      "name": "private responses prohibit caching",
+      "passed": true,
+      "at": "2026-10-27T20:09:44.747Z"
+    },
+    {
+      "name": "new preview changes excluded dates despite same total minutes",
+      "passed": true,
+      "at": "2026-10-27T20:09:44.766Z"
+    },
+    {
+      "name": "old APK cannot submit changed personal dates without fingerprint",
+      "passed": true,
+      "at": "2026-10-27T20:09:46.477Z"
+    },
+    {
+      "name": "same-quantity stale preview cannot be submitted",
+      "passed": true,
+      "at": "2026-10-27T20:09:48.194Z"
+    },
+    {
+      "name": "seen preview submit and exact original receipt replay",
+      "passed": true,
+      "at": "2026-10-27T20:09:51.453Z"
+    },
+    {
+      "name": "receipt key cannot change its request",
+      "passed": true,
+      "at": "2026-10-27T20:09:53.166Z"
+    },
+    {
+      "name": "adopted charged leave blocks calendar cancellation",
+      "passed": true,
+      "at": "2026-10-27T20:09:54.787Z"
+    }
+  ],
+  "requestProofFile": "fixture-http-proof.ndjson",
+  "seedWriteCount": 19,
+  "legacyFunding": true,
+  "sourceClaim": "No payroll, bank or biometric adoption asserted."
+}

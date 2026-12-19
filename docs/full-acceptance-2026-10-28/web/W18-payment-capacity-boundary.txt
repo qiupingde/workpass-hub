@@ -1,0 +1,135 @@
+- main:
+  - link "返回":
+    - /url: /zh/hr?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+    - text: 返回
+  - button "English"
+  - heading "工资结算" [level=1]:
+    - text: 工资结算
+  - paragraph: 复核工时、津贴与假期来源，审核后明确发布冻结工资明细。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+  - navigation "工资结算":
+    - button "工资记录"
+    - button "建立来源工资"
+    - button "计薪政策"
+    - button "刷新"
+    - link "打开工资更正":
+      - /url: /zh/hr-payroll-adjustments?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&scope=management
+  - heading "M3B2 Web employee" [level=2]
+  - paragraph: 更正应付 · 已批准 · 已发布
+  - paragraph: 2026-09-01 – 2026-09-30 · 更正应付期间
+  - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-28"
+  - term: 收入合计
+  - definition: SGD 100.00
+  - term: 其他扣款合计
+  - definition: SGD 0.00
+  - term: 预支抵扣
+  - definition: SGD 0.00
+  - term: 核定／计算净额
+  - definition: SGD 100.00
+  - paragraph: 此记录是工资更正新增的应付义务。核定差额与冻结来源计算请查看关联更正。
+  - generic "身份与核定信息"
+  - paragraph: "当前来源核验: 尚未核验／未记录"
+  - paragraph: "管理内部备注: 本轮网页验收：九月标准调整至 SGD 1,200；已阅不表示同意扣款。"
+  - heading "当前付款状态" [level=3]
+  - paragraph: 核定金额保持冻结；付款、冲正及银行占用为当前观察值。
+  - term: 状态
+  - definition: 未付款
+  - term: 已付金额
+  - definition: SGD 0.00
+  - term: 银行处理中占用
+  - definition: SGD 0.00
+  - term: 尚未支付金额
+  - definition: SGD 100.00
+  - term: 当前可付款金额
+  - definition: SGD 100.00
+  - paragraph: "观察时点: 2026/10/28 15:43:57"
+  - heading "本原工资链的当前结算" [level=3]
+  - paragraph: 这些余额包含本原工资链已批准的更正与实际交易，不修改已冻结工资条，也不代表银行已转账。
+  - term: 最新核定收入减扣项
+  - definition: SGD 1,200.00
+  - term: 原已结预支抵扣
+  - definition: SGD 0.00
+  - term: 最新净权益
+  - definition: SGD 1,200.00
+  - term: 净现金流出
+  - definition: SGD 1,000.00
+  - term: 实际已付
+  - definition: SGD 1,100.00
+  - term: 实际已退回
+  - definition: SGD 100.00
+  - term: 尚未支付义务
+  - definition: SGD 200.00
+  - term: 银行预留
+  - definition: SGD 0.00
+  - term: 当前可支付
+  - definition: SGD 200.00
+  - term: 尚待回收
+  - definition: SGD 0.00
+  - paragraph: "查询时间: 2026/10/28 15:43:57"
+  - link "查看关联更正":
+    - /url: /zh/hr-payroll-adjustments?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&id=12ad7471-47b0-4aad-9311-4ab0e85b63cf&scope=management
+  - button "记录付款"
+  - paragraph: 仅记录真实付款，发布或已阅工资明细不代表付款。
+  - generic: 金额（SGD）
+  - textbox "金额（SGD）" [active]: "100.00"
+  - generic: 付款日期
+  - textbox "付款日期"
+  - generic: 付款方式
+  - combobox "付款方式":
+    - option "银行转账" [selected]
+    - option "现金"
+    - option "PayNow"
+    - option "其他"
+  - generic: 参考信息
+  - textbox "参考信息": Synthetic UI overpay rejection only; no bank transfer
+  - checkbox "我确认该付款实际发生，且金额未超过当前可付款余额。"
+  - generic: 我确认该付款实际发生，且金额未超过当前可付款余额。
+  - button "确认" [disabled]
+  - paragraph: 批准、发布、已阅和付款相互独立。已阅不代表收到工资。
+  - list:
+    - listitem: 所需来源暂不可用，请刷新并核对单据后继续。
+  - button "付款历史"
+  - paragraph: 本页暂无记录
+  - generic: "总计: 0 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - button "刷新"
+- region "Notifications alt+T"

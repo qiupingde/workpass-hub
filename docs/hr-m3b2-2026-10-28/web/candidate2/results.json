@@ -1,0 +1,69 @@
+{
+  "candidate": "candidate2",
+  "base": "http://127.0.0.1:3218",
+  "productionInputManifest": "3391e196987753a4ffc03d94db6113b7fd37244a7bfa129214b74a66f77f7cf2",
+  "scope": "Same-database follow-up after atomic financial guard fix; C1 scenario execution remains C1 evidence",
+  "receiptReads": 30,
+  "exactOriginalPostReplays": 30,
+  "businessFactsUnchanged": true,
+  "oneCentOverpayRejected": 409,
+  "employeeManagementScopeRejected": 403,
+  "sourceBytes": {
+    "files": 39,
+    "beforeAndAfterCombinedSha256": "1758d37363815e4d78727db3f5ef7993c13213f07762b90f6366a08034968680"
+  },
+  "nativeWebVerified": false,
+  "limitations": [
+    "No native browser interaction or visual acceptance. See candidate1/web-computer-use-limitation.json.",
+    "Receipt replays are verified as preserving prior business facts, not claimed as new executions of C1 scenarios.",
+    "Synthetic local data only; no external transfer."
+  ],
+  "secretScan": {
+    "exactPrivatePasswordCookiesAndEmailsChecked": true,
+    "privateFilesExcluded": true
+  },
+  "files": [
+    {
+      "file": "http-results.json",
+      "source": "work/m3b2/web-candidate2/results.json",
+      "size": 12651,
+      "sha256": "4b254d004745d7b1495f939d945632e1d4c9e471a7f7a15945860c4a57063afa"
+    },
+    {
+      "file": "readback.json",
+      "source": "work/m3b2/web-candidate2/readback.json",
+      "size": 9740,
+      "sha256": "577defda4fee45561b213e788dd7da2d5efa34f8156c18d6fc7823c5782b95b3"
+    },
+    {
+      "file": "http-proof.ndjson",
+      "source": "work/m3b2/web-candidate2/http-proof.ndjson",
+      "size": 35132,
+      "sha256": "be66fb923cddf8a28d6aeac966b3f484b069e972a6337a58b50369272cb9dfdc"
+    },
+    {
+      "file": "executed-followup.mjs.txt",
+      "source": "work/m3b2/web-candidate2/executed-followup.mjs.txt",
+      "size": 8128,
+      "sha256": "a2a0fe1bbac5a2bdc82df3f9be8da5f07eef06bb737024b74e975524ca24fb06"
+    },
+    {
+      "file": "web-followup-candidate2.txt",
+      "source": "work/m3b2/web-followup-candidate2.txt",
+      "size": 124,
+      "sha256": "1a586662b1284710bd7133dee46543602992caa09551ee9d5d88537a66d93a7d"
+    },
+    {
+      "file": "web-candidate2-before-followup-source-manifest.json",
+      "source": "work/m3b2/web-candidate2-before-followup-source-manifest.json",
+      "size": 4868,
+      "sha256": "7e7fa84ab68c06269f960b798085b50940c754ffaa1d4c41e33772eaf72111b6"
+    },
+    {
+      "file": "web-candidate2-after-followup-source-manifest.json",
+      "source": "work/m3b2/web-candidate2-after-followup-source-manifest.json",
+      "size": 4867,
+      "sha256": "b71080d59c1e68ffcdcb37f459ba5aafa9eb3da25cae008af8805ef62bcca470"
+    }
+  ]
+}

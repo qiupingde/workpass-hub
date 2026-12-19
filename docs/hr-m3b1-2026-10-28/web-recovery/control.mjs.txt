@@ -1,0 +1,22 @@
+// Explicit QA transport control; writes only local target/arm files, never HTTP.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url));
+const [mode,value]=process.argv.slice(2);
+assert.ok(['target','publish','receipt-network','status'].includes(mode));
+const filename=path.join(dir,'target.json');
+if(mode==='target'){
+  assert.match(value,/^[a-f0-9-]{36}$/i);
+  assert.ok(!fs.existsSync(filename),'Target is immutable for this QA run');
+  fs.writeFileSync(filename,JSON.stringify({companyId:'a8dbbe6b-52bf-465b-8b8f-aa41eea60b69',action:'publication.publish',id:value},null,2)+'\n',{flag:'wx'});
+}else if(mode!=='status'){
+  const target=JSON.parse(fs.readFileSync(filename,'utf8'));
+  const log=fs.existsSync(path.join(dir,'proxy.ndjson'))?fs.readFileSync(path.join(dir,'proxy.ndjson'),'utf8'):'';
+  assert.ok(log.includes('proxy_ready'),'Proxy is not ready');
+  if(mode==='publish')assert.ok(!log.includes('response_truncated_after_upstream_commit'),'Confirmation fault already consumed');
+  if(mode==='receipt-network'){assert.ok(log.includes('response_truncated_after_upstream_commit'),'Capture confirmation key first');assert.ok(!log.includes('receipt_body_truncated_once'),'Receipt fault already consumed');}
+  fs.writeFileSync(path.join(dir,`${mode}.arm`),JSON.stringify({targetId:target.id,armedAt:new Date().toISOString()})+'\n',{flag:'wx'});
+}
+console.log(JSON.stringify({mode,targetConfigured:fs.existsSync(filename),publishArmed:fs.existsSync(path.join(dir,'publish.arm')),receiptArmed:fs.existsSync(path.join(dir,'receipt-network.arm'))}));

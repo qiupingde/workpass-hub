@@ -1,0 +1,186 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createClient } from '@libsql/client';
+
+import { cleanupHrTest } from '../../tests/helpers/hr-test-cleanup';
+import { useLocalD1 } from '../../tests/helpers/local-d1';
+import { measureD1, type D1Metrics } from '../../tests/helpers/d1-metrics';
+
+// No business module, configured application DB, environment file or main DB is loaded.
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+assert.equal(resolve(process.cwd()), root);
+const directory = await mkdtemp(join(tmpdir(), 'workpass-c3e-migration-'));
+assert.ok(resolve(directory).startsWith(resolve(tmpdir()) + '\\') || resolve(directory).startsWith(resolve(tmpdir()) + '/'));
+const url = `file:${directory}/baseline.db`;
+const client = createClient({ url });
+const target = '0012_holiday_observances.sql';
+const expectedMigrationHash = 'f2304730a161f660058fea328ebf40e948c935670263ed5ffedd7d4dbbc5ee57';
+const hash = (text: string | Uint8Array) => createHash('sha256').update(text).digest('hex');
+const quote = (id: string) => {
+  assert.match(id, /^[a-zA-Z_][a-zA-Z0-9_]*$/);
+  return `"${id}"`;
+};
+const literal = (text: string) => `'${text.replaceAll("'", "''")}'`;
+type Row = Record<string, unknown>;
+type Snapshot = Record<string, { rows: number; sha256: string }>;
+const tableQuery = "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name";
+const newTables = ['hr_holiday_component_election', 'hr_holiday_occurrence', 'hr_personal_calendar_day_revision', 'hr_personal_holiday_observance'].sort();
+let dispose: (() => Promise<void>) | undefined;
+const metrics: Array<D1Metrics & { elapsedMs: number }> = [];
+const startedAt = new Date().toISOString();
+try {
+  const baseline = (await readdir(join(root, 'migrations/d1'))).filter(name => /^\d{4}.*\.sql$/.test(name) && name < target).sort();
+  assert.equal(baseline.length, 12);
+  for (const name of baseline) await client.executeMultiple(await readFile(join(root, 'migrations/d1', name), 'utf8'));
+  await client.execute('PRAGMA foreign_keys=ON');
+  const history = {
+    leave: ' { "policy": {"revision":1}, "history":["原审批", "unchanged"], "coverageMinutes":330 } ',
+    calculation: ' { "businessDate":"2026-10-28", "rawBuckets":{"publicHolidayMinutes":120}, "history":"保留完整原字节" } ',
+    calculationSource: ' { "calendarVersion":4, "frozen": [" old source ",1] } ',
+    quantity: ' { "allowances":[{"quantity":{"num":1,"den":2},"rate":null}], "history":"原计量" } ',
+    quantitySource: ' { "sourceIds": ["original-time"], "opaqueLegacy": true } ',
+    calendar: ' { "timezone":"Asia/Singapore", "holidays":["2026-10-28","2026-10-28","2026-12-25"], "workingDates":["2026-12-26"] } ',
+    calendarTwo: ' { "timezone":"Asia/Singapore", "holidays":["2026-10-28","2026-10-28","2027-01-01"], "workingDates":[] } ',
+  };
+  // Synthetic, structurally legal historical rows test byte preservation. They
+  // are not presented as business-service creation or approval acceptance.
+  const seed = [
+    "INSERT INTO hr_company(id,name,created_at,updated_at) VALUES('c','Synthetic C3E migration company',1,1)",
+    "INSERT INTO hr_company(id,name,created_at,updated_at) VALUES('c2','Synthetic independent company',1,1)",
+    "INSERT INTO hr_person(id,company_id,full_name,created_by,created_at,updated_at) VALUES('p','c','Synthetic old employee','actor',1,1)",
+    "INSERT INTO hr_leave_policy(id,company_id,key,revision,status,is_current,definition_json,created_at,updated_at,created_by,code) VALUES('policy','c','old-policy',1,'published',1,'{}',1,1,'actor','OLD')",
+    "INSERT INTO hr_leave_workflow(id,company_id,key,revision,status,is_current,definition_json,created_at,updated_at,created_by) VALUES('flow','c','old-flow',1,'published',1,'{}',1,1,'actor')",
+    "INSERT INTO hr_leave_balance(id,company_id,person_id,policy_key,year,granted_minutes,accrued_minutes,adjusted_minutes,reserved_minutes,used_minutes,accrued_through,annual_granted,version,updated_at) VALUES('balance','c','p','old-policy',2026,1440,720,-120,330,660,3,1,7,1)",
+    "INSERT INTO hr_leave_request(id,company_id,person_id,user_id,leave_type,start_on,end_on,reason,status,review_reason,reviewed_by,reviewed_at,version,created_at,updated_at) VALUES('request','c','p','applicant','annual','2026-10-28','2026-10-28','Synthetic historical leave','approved','Original reason','reviewer',1,4,1,1)",
+    `INSERT INTO hr_leave_managed_request(request_id,company_id,policy_id,policy_key,policy_name,workflow_id,balance_id,current_step,step_count,duration_minutes,unit,year,snapshot_json) VALUES('request','c','policy','old-policy','Old policy','flow','balance',1,2,330,'half_day',2026,${literal(history.leave)})`,
+    "INSERT INTO hr_leave_ledger(id,company_id,balance_id,event_key,kind,minutes,reason,request_id,actor_id,created_at) VALUES('ledger','c','balance','old-consume','consume',330,'Preserve history','request','reviewer',1)",
+    `INSERT INTO hr_attendance_calculation(id,company_id,person_id,business_date,timezone,stream_version,fingerprint,result_json,source_json,created_by,created_at) VALUES('calculation','c','p','2026-10-28','Asia/Singapore',7,'old-calculation',${literal(history.calculation)},${literal(history.calculationSource)},'actor',1)`,
+    `INSERT INTO hr_work_quantity_statement(id,company_id,person_id,start_on,end_on,version,status,source_fingerprint,source_json,result_json,scope_json,created_by,created_at,confirmed_by,confirmed_at,updated_at) VALUES('quantity','c','p','2026-10-28','2026-10-28',3,'confirmed','old-quantity',${literal(history.quantitySource)},${literal(history.quantity)},'[]','actor',1,'reviewer',2,2)`,
+    `INSERT INTO hr_leave_calendar(company_id,definition_json,version,updated_at) VALUES('c',${literal(history.calendar)},4,123)`,
+    `INSERT INTO hr_leave_calendar(company_id,definition_json,version,updated_at) VALUES('c2',${literal(history.calendarTwo)},2,456)`,
+  ];
+  await client.batch(seed, 'write');
+  const oldTables = (await client.execute(tableQuery)).rows.map(r => String(r.name));
+  assert.equal(oldTables.length, 113);
+  const columns: Record<string, string[]> = {};
+  for (const table of oldTables) columns[table] = (await client.execute(`PRAGMA table_info(${quote(table)})`)).rows.map(r => String(r.name));
+  const snapshot = async (rows: (s: string) => Promise<Row[]>): Promise<Snapshot> => {
+    const result: Snapshot = {};
+    for (const table of oldTables) {
+      const data = (await rows(`SELECT ${columns[table].map(quote).join(',')} FROM ${quote(table)}`))
+        .map(row => JSON.stringify(columns[table].map(column => row[column]), (_, v) => typeof v === 'bigint' ? v.toString() : v)).sort();
+      result[table] = { rows: data.length, sha256: hash(data.join('\n')) };
+    }
+    return result;
+  };
+  const sqliteBefore = await snapshot(async s => (await client.execute(s)).rows as Row[]);
+  assert.deepEqual((await client.execute('PRAGMA foreign_key_check')).rows, []);
+
+  // This helper copies DDL, not data; explicitly replay the exact synthetic seed
+  // into workerd and compare all original columns before exercising migration.
+  dispose = await useLocalD1(directory, url);
+  const raw = (globalThis as { __CF_ENV__?: { DB: unknown } }).__CF_ENV__?.DB;
+  assert.ok(raw);
+  const meter = measureD1(raw), binding = meter.binding;
+  const rows = async (s: string): Promise<Row[]> => (await binding.prepare(s).all()).results;
+  const run = (s: string): Promise<unknown> => binding.prepare(s).run();
+  const batch = (s: string[]): Promise<unknown> => binding.batch(s.map(v => binding.prepare(v)));
+  const measure = async <T>(label: string, task: () => Promise<T>): Promise<T> => {
+    const start = performance.now();
+    return (await meter.run(label, task, m => metrics.push({ ...m, elapsedMs: performance.now() - start }))).result;
+  };
+  await run('PRAGMA foreign_keys=ON');
+  await batch(seed);
+  const before = await snapshot(rows);
+  assert.deepEqual(before, sqliteBefore);
+  const schemaBefore = await rows("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY type,name");
+  assert.deepEqual(await rows('PRAGMA foreign_key_check'), []);
+  const migration = await readFile(join(root, 'migrations/d1', target), 'utf8');
+  assert.equal(hash(migration), expectedMigrationHash);
+  const statements = migration.split('--> statement-breakpoint').map(s => s.replace(/^--.*$/gm, '').trim()).filter(Boolean);
+  assert.equal(statements.length, 9);
+  await measure('failed-tail-migration', async () => {
+    await assert.rejects(batch([...statements, "UPDATE hr_leave_request SET status='invalid-migration-tail' WHERE id='request'"]), /CHECK/i);
+  });
+  assert.deepEqual(await rows("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY type,name"), schemaBefore);
+  assert.deepEqual((await rows(tableQuery)).map(r => String(r.name)), oldTables);
+  assert.deepEqual(await snapshot(rows), before);
+  await measure('successful-migration', () => batch(statements));
+  assert.deepEqual((await rows(tableQuery)).map(r => String(r.name)).filter(name => !oldTables.includes(name)), newTables);
+  assert.deepEqual(await snapshot(rows), before);
+  const anchors = await rows('SELECT company_id,original_on,legacy_anchor_on,version,status,first_calendar_version,last_calendar_version,created_at,updated_at FROM hr_holiday_occurrence ORDER BY company_id,original_on');
+  const expectedAnchors = [
+    {company_id:'c', original_on:'2026-10-28', legacy_anchor_on:'2026-10-28', version:1, status:'active', first_calendar_version:4, last_calendar_version:4, created_at:123, updated_at:123},
+    {company_id:'c', original_on:'2026-12-25', legacy_anchor_on:'2026-12-25', version:1, status:'active', first_calendar_version:4, last_calendar_version:4, created_at:123, updated_at:123},
+    {company_id:'c2', original_on:'2026-10-28', legacy_anchor_on:'2026-10-28', version:1, status:'active', first_calendar_version:2, last_calendar_version:2, created_at:456, updated_at:456},
+    {company_id:'c2', original_on:'2027-01-01', legacy_anchor_on:'2027-01-01', version:1, status:'active', first_calendar_version:2, last_calendar_version:2, created_at:456, updated_at:456},
+  ];
+  assert.deepEqual(anchors, expectedAnchors);
+  for (const table of newTables.filter(t => t !== 'hr_holiday_occurrence')) assert.equal(Number((await rows(`SELECT count(*) n FROM ${quote(table)}`))[0].n), 0);
+  const historicalJsonChecks = [
+    ['leave', 'SELECT snapshot_json value FROM hr_leave_managed_request WHERE request_id=\'request\'', history.leave],
+    ['calculation', 'SELECT result_json value FROM hr_attendance_calculation WHERE id=\'calculation\'', history.calculation],
+    ['calculationSource', 'SELECT source_json value FROM hr_attendance_calculation WHERE id=\'calculation\'', history.calculationSource],
+    ['quantity', 'SELECT result_json value FROM hr_work_quantity_statement WHERE id=\'quantity\'', history.quantity],
+    ['quantitySource', 'SELECT source_json value FROM hr_work_quantity_statement WHERE id=\'quantity\'', history.quantitySource],
+    ['calendar', 'SELECT definition_json value FROM hr_leave_calendar WHERE company_id=\'c\'', history.calendar],
+    ['calendarTwo', 'SELECT definition_json value FROM hr_leave_calendar WHERE company_id=\'c2\'', history.calendarTwo],
+  ];
+  for (const [, query, value] of historicalJsonChecks) assert.equal((await rows(query))[0].value, value);
+  const constraints: string[] = [];
+  const reject = async (name: string, sql: string, pattern = /CHECK|UNIQUE|FOREIGN KEY|NOT NULL/i) => {
+    await assert.rejects(run(sql), pattern); constraints.push(name);
+  };
+  const occurrenceId = String((await rows("SELECT id FROM hr_holiday_occurrence WHERE company_id='c' AND original_on='2026-10-28'"))[0].id);
+  const otherRoot = String((await rows("SELECT id FROM hr_holiday_occurrence WHERE company_id='c' AND original_on='2026-12-25'"))[0].id);
+  const observation = (id: string, rootId = occurrenceId, original = '2026-10-28', observed = '2026-10-29') =>
+    `INSERT INTO hr_personal_holiday_observance(id,company_id,person_id,occurrence_id,original_on,observed_on,occurrence_version,calendar_version,applicability_basis,management_reason,created_by,created_at,updated_at) VALUES(${literal(id)},'c','p',${literal(rootId)},${literal(original)},${literal(observed)},1,4,'Synthetic basis','Synthetic reason','actor',1,1)`;
+  await reject('malformed occurrence date cannot pass CHECK as NULL', `UPDATE hr_holiday_occurrence SET original_on='2099-99-99',legacy_anchor_on='2099-99-99' WHERE id=${literal(occurrenceId)}`, /CHECK/);
+  await reject('one stable company/date anchor', `INSERT INTO hr_holiday_occurrence SELECT 'duplicate-anchor',company_id,original_on,legacy_anchor_on,version,status,first_calendar_version,last_calendar_version,created_at,updated_at FROM hr_holiday_occurrence WHERE id=${literal(occurrenceId)}`, /UNIQUE/);
+  await reject('anchor original date equals legacy claim identity', `UPDATE hr_holiday_occurrence SET legacy_anchor_on='2026-10-29' WHERE id=${literal(occurrenceId)}`, /CHECK/);
+  await reject('malformed personal revision date cannot pass CHECK as NULL', "INSERT INTO hr_personal_calendar_day_revision VALUES('c','p','2099-99-99',1,1)", /CHECK/);
+  await reject('day revision must be positive', "INSERT INTO hr_personal_calendar_day_revision VALUES('c','p','2026-10-29',0,1)", /CHECK/);
+  await run(observation('observation'));
+  await run(observation('draft2'));
+  await reject('malformed observed date', "UPDATE hr_personal_holiday_observance SET observed_on='2099-99-99' WHERE id='observation'", /CHECK/);
+  await reject('replacement ID cannot omit its frozen version', "UPDATE hr_personal_holiday_observance SET replaces_id='observation',replaces_version=NULL WHERE id='draft2'", /CHECK/);
+  await reject('cancelled record needs nonnull reason', "UPDATE hr_personal_holiday_observance SET status='cancelled',cancelled_at=1,cancelled_by='actor',cancellation_reason=NULL WHERE id='draft2'", /CHECK/);
+  await reject('confirmed record needs actor and timestamp', "UPDATE hr_personal_holiday_observance SET status='confirmed' WHERE id='draft2'", /CHECK/);
+  await run("UPDATE hr_personal_holiday_observance SET status='confirmed',confirmed_at=2,confirmed_by='actor' WHERE id='observation'");
+  await reject('one current observance per occurrence/person', "UPDATE hr_personal_holiday_observance SET status='confirmed',confirmed_at=2,confirmed_by='actor',observed_on='2026-10-30' WHERE id='draft2'", /UNIQUE/);
+  await run(observation('target-conflict', otherRoot, '2026-12-25'));
+  await reject('one current observation per target date', "UPDATE hr_personal_holiday_observance SET status='confirmed',confirmed_at=2,confirmed_by='actor' WHERE id='target-conflict'", /UNIQUE/);
+  await run(`INSERT INTO hr_holiday_component_election(company_id,person_id,occurrence_id,component_key,version,kind,observance_id,created_at,updated_at) VALUES('c','p',${literal(occurrenceId)},'synthetic-ph',1,'observance','observation',2,2)`);
+  await reject('component election XOR requires matching target kind', "UPDATE hr_holiday_component_election SET kind='lot'", /CHECK/);
+  await reject('component election XOR rejects both targets', "UPDATE hr_holiday_component_election SET lot_id='missing-lot'", /CHECK/);
+  await reject('election references an actual observation', "UPDATE hr_holiday_component_election SET observance_id='missing-observation'", /FOREIGN KEY/);
+  await reject('one component election key per person and occurrence', "INSERT INTO hr_holiday_component_election SELECT * FROM hr_holiday_component_election", /UNIQUE/);
+  await run(`UPDATE hr_holiday_occurrence SET status='retired',version=2,last_calendar_version=5 WHERE id=${literal(occurrenceId)}`);
+  await run(`UPDATE hr_holiday_occurrence SET status='active',version=3,last_calendar_version=6 WHERE id=${literal(occurrenceId)}`);
+  assert.equal((await rows("SELECT id FROM hr_holiday_occurrence WHERE company_id='c' AND original_on='2026-10-28'"))[0].id, occurrenceId);
+  await assert.rejects(batch(statements), /already exists/i);
+  assert.deepEqual(await snapshot(rows), before);
+  assert.deepEqual(await rows('PRAGMA foreign_key_check'), []);
+  assert.deepEqual(await rows('PRAGMA integrity_check'), [{integrity_check:'ok'}]);
+  const report = {
+    passed:true, provider:'isolated-local-workerd-d1', startedAt, completedAt:new Date().toISOString(),
+    baselineMigrations:baseline, migration:`migrations/d1/${target}`, migrationSha256:hash(migration), statements:statements.length,
+    scriptSha256:hash(await readFile(fileURLToPath(import.meta.url))), oldTableCount:oldTables.length,
+    oldColumnsBefore:before, oldColumnsAfter:await snapshot(rows), oldOriginalColumnValuesUnchanged:true,
+    rollbackRestoredExactSchemaAndData:true, baselineSeedCopiedExactlyToD1:true, syntheticSeedStatementCount:seed.length,
+    historicalJsonByteChecks:historicalJsonChecks.map(([name,,value])=>({name,sha256:hash(value),bytes:Buffer.byteLength(value,'utf8')})),
+    newTables, anchoredCompanyDates:anchors, duplicateCalendarEntriesPreserved:true, otherNewTablesInitiallyEmpty:true,
+    constraints, retiredReactivatedSameAnchor:true, repeatMigrationRejected:true, foreignKeyViolations:0, integrity:'ok', metrics,
+    counting:'One standalone work probe; not an additional Node test in the frozen whole-HR run.',
+  };
+  await writeFile(join(root,'work/m2c3e/d1-migration-probe-result.json'),JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify({passed:true,provider:report.provider,oldTables:oldTables.length,anchors:anchors.length,constraints:constraints.length,statements:statements.length,rollback:true,migrationSha256:report.migrationSha256,scriptSha256:report.scriptSha256,metrics}));
+} finally {
+  await dispose?.();
+  client.close();
+  await cleanupHrTest(directory);
+}

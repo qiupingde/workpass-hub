@@ -1,0 +1,18 @@
+✔ company precheck starts a fresh person window without copying financial facts (2.2929ms)
+✔ date templates require an explicit cutoff and respect actual leap and short months (0.3379ms)
+✔ inclusive actual dates can span three months and reject rolling or overlong calendar input (0.2352ms)
+✔ posting month and planned payment are explicit and never substitute for actual coverage (0.3313ms)
+✔ manual absence validates against covered dates rather than the posting month and retains interval guards (0.4818ms)
+✔ unknown original M3A and V2 envelopes preserve their endpoint and full immutable payload (0.3006ms)
+✔ corrupt endpoint metadata cannot reroute policy, finance or unsupported actions (0.1316ms)
+✔ V2 client transmits independent filters and exact preview dates without deriving a month (14.3304ms)
+✔ rendered current-only rounding hides prior totals and displays signed adjustment without input limits (22.3571ms)
+✔ validated upgrade failure keeps only the stable upgrade code and no invented replacement instruction (1.0063ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20131.4906

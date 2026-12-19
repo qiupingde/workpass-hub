@@ -1,0 +1,854 @@
+{
+  "date": "2026-10-26",
+  "gitHead": "0fab8b471771d6f56a6d6e4e954d36057c5bfe14",
+  "scope": "跨模块实际业务一致性；截图主审由其他成员负责。无生产DB、无外部通知、无真实银行调用、未重启3108、未commit。",
+  "changedFiles": {
+    "src/modules/hr/core/context.ts": "df76adcd9ea23bea5216132715c6b0d7826b7f1e17cd59f2cb4a39cdb6c0baee",
+    "src/modules/hr/leave.ts": "a8db8651af66cf30536b43ae0ace8e3659609397225bd016d19ee1f3e2ebb0c5",
+    "src/modules/hr/face/service.ts": "c168f08a6e6c12476be961c2648b7691231ec941d705eeab4a46a26d2ef4322e",
+    "src/modules/hr/face/clock.ts": "dfb04e98670e8591ec828fb104b5e2167059b9c4111571d09990a7f34d35388e",
+    "src/server/hr/error-localization.ts": "1b0f7a2b6ae5fd454bb32371e115b040818deb7f72daa24e72bc943d42a1a08c",
+    "tests/hr-face.test.ts": "1f94969105390f7207a3726cd0c30694ec7db9984f3bc3fae5bc5d9b1c563c2d",
+    "tests/hr-business-consistency.test.ts": "e065f8244ab1ad221bc2b1ff53d88223e15d33f2e0580467dc5a425c13091acc"
+  },
+  "findings": [
+    {
+      "id": "FIX-01",
+      "status": "fixed-and-retested",
+      "scope": "人员 inactive 与新增本人自助操作",
+      "before": "inactive 人员仍可申请新假期、登记人脸与签到，推理期间停用仍能提交打卡。",
+      "fix": "requireActivePerson 与 activePersonGuard 在读取和原子写入时确认当前公司人员状态；人脸会话创建、processing 与最终提交均检查。保留历史读取、待审撤回和既有 clock-out。",
+      "evidence": [
+        "inactive personnel retain history and pending withdrawal but cannot submit new leave",
+        "inactive personnel cannot start new enrollment or attendance, but may finish an existing clock",
+        "person deactivation while recognition is running prevents a new clock-in from committing"
+      ]
+    },
+    {
+      "id": "FIX-02",
+      "status": "fixed-and-retested",
+      "scope": "工地停用与已有签到收尾",
+      "before": "工地从 active 改 inactive 后，clockSite 和最终 active site guard 将已签到用户的 clock-out 也拒绝。",
+      "fix": "新签到仍必须 active；既有当前公司/本人/原工地 clock-out 可关闭，身份/登记/版本/成员权限均保留；已失效派工的日期不会生成工时草稿。",
+      "evidence": [
+        "site deactivation blocks new attendance but preserves clock-out for a shift already open",
+        "ending assignment after clock-in preserves raw clock-out but does not create unauthorized work drafts"
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "GAP-01",
+      "status": "gap-confirmed-by-execution",
+      "scope": "离职/停用规则",
+      "detail": "employment ended 仅保存雇佣历史；person.status 和 membership.active 不随之变化。已结束雇佣的 active 档案+active 账号仍可申请新请假。需要明确离职生效日、结算/历史自助可见期、账号停用及在途任务处理。prospect/active 状态也没有绑定完整入职资格判断。",
+      "test": "documented gap: ending employment alone does not deactivate the employee membership or profile"
+    },
+    {
+      "id": "GAP-02",
+      "status": "gap-confirmed-by-execution",
+      "scope": "请假/出勤/算薪协同",
+      "detail": "整日请假和同日8小时工时可以均为approved；人工工资可继续按完整金额核定。没有冲突队列、假额账本、工作日/节假日、半天小时、无薪假自动扣薪或已批后更正规则。不能简单禁止所有同日工作，需先定义撤假/返岗/异常处理。",
+      "test": "documented gap: approved whole-day leave and approved attendance may coexist without automatic payroll deductions"
+    },
+    {
+      "id": "GAP-03",
+      "status": "gap-confirmed-by-execution",
+      "scope": "工资账期封存与重复结算",
+      "detail": "批准只冻结该工资记录；同员工同月可再建第二笔结算，且可新增该月工时。未定义常规/补发批次、员工期间唯一结算规则或封账/重开。不同幂等key的新结算不会被去重；投入实际发薪前须确定重复结算策略。",
+      "test": "documented gap: a payroll approval freezes that record but does not close the month or prevent another settlement"
+    },
+    {
+      "id": "GAP-04",
+      "status": "static-gap",
+      "scope": "多时区与公司政策",
+      "detail": "当前流程以Asia/Singapore与SGD为默认，工时拆日读取company.timezone，但人工日期/默认月份/时间线多处固定Singapore。UI/API未提供完整多时区、币种、政策配置；不能由schema字段存在推导多时区已验收。"
+    }
+  ],
+  "coverage": [
+    {
+      "rule": "人员停用、新自助提交、历史读取/撤回",
+      "verification": "新增隔离测试，SQLite与本地D1；人脸用本地HTTP stub验证业务状态，不证明识别性能",
+      "result": "FIX-01"
+    },
+    {
+      "rule": "工地停用/派工终止与已有clock-out",
+      "verification": "新增隔离face测试；工地停用仍保留结束打卡，派工日期失效不生成越界草稿",
+      "result": "FIX-02"
+    },
+    {
+      "rule": "人脸与手工工时同日冲突",
+      "verification": "本轮重新执行 hr-face 的 clock-out never overwrites or duplicates existing manually entered time；现实现保留原始打卡，已有非void日工时则不重复自动建草稿",
+      "result": "保守防重复已验证；缺少独立冲突处理/补卡流程"
+    },
+    {
+      "rule": "同人跨工地重叠、单日总量、版本与审核",
+      "verification": "本轮 hr-operations 具体用例覆盖同日多段/跨工地重叠/24小时总量及并发；hr-leave覆盖审批撤回与双审批竞争",
+      "result": "现有断言通过，不推导排班或迟到/旷工规则存在"
+    },
+    {
+      "rule": "请假、工时、工资联动",
+      "verification": "新增同一员工同日leave approved + time approved + payroll approved完整执行",
+      "result": "GAP-02，测试通过代表确认缺口"
+    },
+    {
+      "rule": "工资核定快照、预支、分次付款、退款/冲正",
+      "verification": "本轮hr-operations测试多预支跨工资、并发抵扣/付款、分次付款/冲正/退还/作废及不可变快照；新增approved工资拒绝编辑",
+      "result": "记录级金额守恒/历史留存已验证；账期级封存为GAP-03"
+    },
+    {
+      "rule": "银行在途余额与人工付款/冲正",
+      "verification": "静态检查 payment.create 含bankReservedCents、payroll.void要求0在途、bank-linked generic reversal被阻止；reopen reconciliation回补在途余额。共享银行模块正在由另一任务维护，未编辑也未把本专项当银行联调验收",
+      "result": "仅静态一致性检查；银行测试与接口验收归原任务"
+    },
+    {
+      "rule": "同一账号/护照在两个公司",
+      "verification": "新增隔离双公司，同账号不同personId；相同护照可分公司存档；请假和已批工资不跨公司；停用A成员仍可使用B",
+      "result": "已验证隔离，未建立跨公司的物理人员全局工时冲突规则"
+    },
+    {
+      "rule": "日期时区/跨午夜/区间上限",
+      "verification": "本轮hr-face重跑跨午夜每日草稿、未派工日不建草稿、倒序/超过36h拒绝；leave重跑1–31日/无效日期/包含端点重叠",
+      "result": "现有Singapore与整日规则已验证；多时区完整政策为GAP-04"
+    }
+  ],
+  "runs": [
+    {
+      "name": "related-sqlite-regression",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-face.test.ts tests/hr-business-consistency.test.ts tests/hr-leave.test.ts tests/hr-mobile.test.ts tests/hr-mobile-inbox.test.ts tests/hr-core.test.ts tests/hr-operations.test.ts",
+      "counts": {
+        "tests": 78,
+        "failed": 0,
+        "passed": 78,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 78,
+        "suites": 0
+      },
+      "durationMs": 22116.3327,
+      "log": "work/screenshot-audit-2026-10-26/consistency-final.tap",
+      "cases": [
+        {
+          "name": "inactive personnel retain history and pending withdrawal but cannot submit new leave",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 251.5828,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "documented gap: ending employment alone does not deactivate the employee membership or profile",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 234.0398,
+          "interpretation": "gap-confirmed-not-requirement-accepted"
+        },
+        {
+          "name": "documented gap: approved whole-day leave and approved attendance may coexist without automatic payroll deductions",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 348.2682,
+          "interpretation": "gap-confirmed-not-requirement-accepted"
+        },
+        {
+          "name": "documented gap: a payroll approval freezes that record but does not close the month or prevent another settlement",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 285.3199,
+          "interpretation": "gap-confirmed-not-requirement-accepted"
+        },
+        {
+          "name": "the same account and passport across companies have separate bindings, leave and approved payroll views",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 377.5184,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "explicit company membership; a company administrator cannot access another tenant",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 14.7424,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "foreman reads only assigned minimal personnel and cannot grant roles or read payroll",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 64.6637,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "last active administrator is protected, including concurrent demotions",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 90.2648,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "submitted application preserves a snapshot and status cannot be edited through generic save",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 135.6732,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "optimistic concurrent edits commit once and timeline is in the same atomic batch",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 38.8583,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "documents and medical histories are role-filtered; storage keys never enter workspace DTOs",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 90.263,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "IPA extensions and permit renewal issuance produce distinct dated events",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 90.8186,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "closing an assignment preserves recorded responsibilities, including a concurrent time entry",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 202.0264,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "dedicated audit rows reconstruct edits, identify actors and respect sensitive scopes",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 93.3191,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "HR and caseworkers can maintain application salary terms without payroll privileges",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 68.9044,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "company-defined categories allow many per worker and retain archived assignment history",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 260.6604,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "category mutations enforce company, role and optimistic concurrency boundaries",
+          "file": "tests/hr-core.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 127.4985,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "inactive personnel cannot start new enrollment or attendance, but may finish an existing clock",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 456.1738,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "site deactivation blocks new attendance but preserves clock-out for a shift already open",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 379.5816,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "person deactivation while recognition is running prevents a new clock-in from committing",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 275.953,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "ending assignment after clock-in preserves raw clock-out but does not create unauthorized work drafts",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 368.726,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "consent precedes provider calls; templates and review images are encrypted and absent from self/audit payloads",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 162.9652,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "HR must confirm identity; employees cannot review and HR cannot approve their own face",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 224.6669,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "sessions and reviews are bound to company, account and employee identity",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 302.1331,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "disabled or unavailable liveness fails before capture sessions are created",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 71.3849,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "failed identity or PAD never creates a punch, even if the provider accepted flag is inconsistent",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 302.2163,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "same-session concurrent verification commits once and completed replay returns the original result",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 225.6107,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "competing independent clock-in sessions create only one open clock and one punch",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 249.4737,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "revocation during inference invalidates the prepared result and erases stored face material",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 176.7503,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "expired sessions and changed employee bindings cannot write attendance",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 159.8288,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 241.0655,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "cross-midnight day without assignment keeps the clock-out but creates no draft for that day",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 208.8254,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "clock-out never overwrites or duplicates existing manually entered time",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 170.1777,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "clock splitting rejects inverted/long intervals and face errors retain specific Chinese messages",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.4435,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "admin pages reach old pending registrations and open clocks beyond 100 records without leaking templates or foreign records",
+          "file": "tests/hr-face.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 9486.2999,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "submit binds the caller, paginates and handles concurrent retries with one audit",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 42.8147,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "overlap races, inclusive endpoints, invalid dates and date-range limit are enforced",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 59.4586,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "withdrawal and rejection release dates; approval is final and creates no payroll or time",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 158.1152,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 148.192,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "competing review and withdrawal commit one final state and transition audit",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 56.7592,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "revoked membership and changed employee binding cannot commit a request or receipt",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 69.1534,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 3674.9248,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "adjacent assignments cover every leave date, and withdrawing coverage removes review authority",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 138.284,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "two reviewers cannot approve and reject the same version or repeat a terminal transition",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 39.5154,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "revoked reviewer role blocks a stale context without a transition or audit",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 41.7541,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "rebinding and promoting an applicant does not allow self approval or idempotency key reuse",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 62.0304,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "HTTP refreshes company access and employee binding on an existing authenticated session",
+          "file": "tests/hr-leave.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 92.8429,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "inbox exposes a bounded safe projection, stable pagination and current unread count without dispatch",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 696.582,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "mark-read persists only the caller notice, clears its unread count and never approves a timesheet",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 258.2047,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "another user or company cannot mark someone else notice read",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 379.3642,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "changed membership/source invalidates old notice access even with a stale caller context",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 222.5972,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "foreman inbox obeys assignment scope and removes read notices after reassignment",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 210.5372,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "employee sees an honest empty inbox when no current source is authorized, and malformed queries are rejected",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 131.4578,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "real leave submission produces reviewer inbox work and approved results for only the employee; reading is never approval",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 329.6723,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "leave result window is 30 days and old result/changed employee bindings cannot be marked read",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 215.7512,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "leave reviewer notifications reuse complete dated assignment scope and exclude self review",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 199.8272,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "cancelling leave removes reviewer work and produces only an employee result without an external delivery",
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 187.148,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "employee binding is explicit, tenant scoped, unique, and unavailable to employees",
+          "file": "tests/hr-mobile.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 7.3011,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "employee cannot use legacy workspace or person APIs to read coworkers or financial admin data",
+          "file": "tests/hr-mobile.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 3.2111,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "mobile roster is minimal and obeys dated foreman assignments, with bounded stable pages",
+          "file": "tests/hr-mobile.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 7.3693,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "mobile time command retries are idempotent and approval preserves role and version checks",
+          "file": "tests/hr-mobile.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 191.1069,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "employees receive only their approved payroll amounts, not drafts or snapshots",
+          "file": "tests/hr-mobile.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 20.2122,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "competing account bindings cannot attach one person twice",
+          "file": "tests/hr-mobile.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 33.2221,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "binding changes invalidate stale write context and bootstrap reports scoped identity",
+          "file": "tests/hr-mobile.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 83.0698,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "many advances across many payrolls retain reversals and actual partial payments",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 636.244,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "concurrent allocation, payment retries and reversals cannot overspend",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 460.2039,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "competing payments with different request keys cannot overpay a settlement",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 275.1439,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "advance drafts can be corrected and disbursement reversal blocks settled money",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 361.3213,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "refund, release and void restore balances without deleting history",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 379.3063,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "company, person, role and revoked membership boundaries are enforced",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 395.6031,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "foreman date/site scope, audit history, HR review and daily cap are enforced",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 295.7571,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "concurrent cross-site time entries cannot exceed one day",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 134.727,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "one worker can move between sites and return the same day; overlapping slots are rejected",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 192.2531,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "manual mobile forms may leave both clock times empty, but cannot save a half-filled interval",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 146.2707,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "concurrent overlapping slots at different sites cannot both commit",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 126.7468,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "only reviewers can void submitted or approved time, and corrections retain audit",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 174.7317,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "salary lines derive totals, edits are draft-only and approval snapshots remain immutable",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 185.5666,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "advance disbursement rejects a partial amount instead of silently posting the whole advance",
+          "file": "tests/hr-operations.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 136.4031,
+          "interpretation": "asserted-behavior"
+        }
+      ]
+    },
+    {
+      "name": "business-consistency-local-d1",
+      "command": "$env:HR_CONSISTENCY_D1='1'; $env:WRANGLER_SEND_METRICS='false'; npx --yes pnpm@10.20.0 exec tsx --test tests/hr-business-consistency.test.ts",
+      "counts": {
+        "tests": 6,
+        "failed": 0,
+        "passed": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 6,
+        "suites": 0
+      },
+      "durationMs": 9807.0133,
+      "log": "work/screenshot-audit-2026-10-26/consistency-d1.tap",
+      "cases": [
+        {
+          "name": "inactive personnel retain history and pending withdrawal but cannot submit new leave",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 392.97,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "a bound active foreman can request personal leave without a supervisory assignment to himself",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 321.6164,
+          "interpretation": "asserted-behavior"
+        },
+        {
+          "name": "documented gap: ending employment alone does not deactivate the employee membership or profile",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 351.6045,
+          "interpretation": "gap-confirmed-not-requirement-accepted"
+        },
+        {
+          "name": "documented gap: approved whole-day leave and approved attendance may coexist without automatic payroll deductions",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 588.652,
+          "interpretation": "gap-confirmed-not-requirement-accepted"
+        },
+        {
+          "name": "documented gap: a payroll approval freezes that record but does not close the month or prevent another settlement",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 463.3275,
+          "interpretation": "gap-confirmed-not-requirement-accepted"
+        },
+        {
+          "name": "the same account and passport across companies have separate bindings, leave and approved payroll views",
+          "file": "tests/hr-business-consistency.test.ts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 559.9785,
+          "interpretation": "asserted-behavior"
+        }
+      ]
+    }
+  ],
+  "typecheck": {
+    "exitCode": 0,
+    "log": "work/screenshot-audit-2026-10-26/typecheck.log"
+  },
+  "rootIntegrationRun": {
+    "log": "work/screenshot-audit-2026-10-26/full-tests.tap",
+    "executor": "root",
+    "counts": {
+      "tests": 340,
+      "passed": 338,
+      "failed": 0,
+      "skipped": 2
+    },
+    "note": "已读最终摘要；包括其他任务银行等测试。不是本专项新增需求覆盖数。根任务另完成build.log生产构建。"
+  },
+  "reproductionsBeforeFix": [
+    {
+      "log": "work/screenshot-audit-2026-10-26/face-consistency-before.tap",
+      "failed": 3,
+      "passed": 0
+    },
+    {
+      "log": "work/screenshot-audit-2026-10-26/business-before.tap",
+      "failed": 1,
+      "passed": 4
+    }
+  ],
+  "intermediateFailure": "consistency-regression.tap记录一次新增helper导入位置错误，已修正；最终7套件78通过。之后补充foreman本人无派工用例在D1六项及root全量中执行通过。",
+  "interpretation": "三条 documented gap 测试是状态刻画，技术断言通过说明缺口被证实，不是需求验收通过。"
+}

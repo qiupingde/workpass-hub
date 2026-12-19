@@ -1,0 +1,13 @@
+import { forecastRosterPerson } from '../../src/modules/hr/roster-planning/forecast';
+import { requiredPlanningContext, solveRosterPlanning } from '../../src/modules/hr/roster-planning/solver';
+import type { PlanningKernelInput } from '../../src/modules/hr/roster-planning/kernel-contract';
+const constraints={weekStartsOn:1,minRestMinutes:600,maxConsecutiveDays:null,maxNetMinutesPerDay:null,maxNetMinutesPerWeek:null,maxNetMinutesPerMonth:null};
+const person={id:'P',active:true,sites:[{siteId:'site',startOn:'2026-01-01',endOn:null}],qualifications:[],unavailable:[],unknownDates:[]};
+const context=requiredPlanningContext('2026-06-01','2026-06-01',constraints);
+const input:PlanningKernelInput={startOn:'2026-06-01',endOn:'2026-06-01',contextStartOn:context.startOn,contextEndOn:context.endOn,people:[person],demands:[{id:'d',businessDate:'2026-06-01',siteId:'site',shiftId:'day',requiredSkillIds:[],headcount:1,rule:{startMinute:0,endMinute:480,breaks:[]}}],fixedDuties:[],absences:[],constraints};
+console.log(JSON.stringify({case:'lookback-source-capture',requiredContext:context,explanation:'A May30 23:59..May31 23:59 fixed duty leaves one minute before the Jun1 midnight demand; May30 lies outside requested context',returned:solveRosterPlanning(input).status}));
+const broader:PlanningKernelInput=structuredClone(input);broader.contextStartOn='2026-05-29';broader.people[0].unknownDates=[{date:'2026-05-30',codes:['source_conflict']}];
+console.log(JSON.stringify({case:'unknown-prior-night-rest',returned:solveRosterPlanning(broader).status,expected:'not feasible because an ambiguous previous-night source can violate the minimum rest'}));
+const overlapping:PlanningKernelInput={...structuredClone(input),startOn:'2026-11-02',endOn:'2026-11-02',contextStartOn:'2026-10-31',contextEndOn:'2026-11-30',demands:[],fixedDuties:[{id:'night',personId:'P',businessDate:'2026-11-01',siteId:'site',shiftId:'night',rule:{startMinute:1320,endMinute:2040,breaks:[]}},{id:'day',personId:'P',businessDate:'2026-11-02',siteId:'site',shiftId:'day',rule:{startMinute:540,endMinute:1020,breaks:[]}}]};
+const result=forecastRosterPerson(overlapping,'P');
+console.log(JSON.stringify({case:'known-overlapping-current-sources',planned:result.totalPlannedNetMinutes,days:result.days,expected:'Unknown conflict, or if valid union semantics were intended 1020 rather than duplicated 1080'}));

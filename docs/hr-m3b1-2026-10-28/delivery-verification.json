@@ -1,0 +1,123 @@
+{
+  "batch": "M3B1",
+  "baselineCommit": "6959017644496d0fe1338701997c4a81ae77c2ef",
+  "scope": "Accepted explicit regular windows only; full M1-M6 goal remains active. Actual operation candidates are preserved.",
+  "productionDeployment": false,
+  "originalDatabaseMigrated": false,
+  "oldServicesStopped": false,
+  "currentFullRegressionInputs": {
+    "fileCount": 1087,
+    "allMatch": true,
+    "manifest": "root/inputs/candidate2-hr-before.json"
+  },
+  "builds": [
+    {
+      "candidate": "candidate1",
+      "changedSources": 84,
+      "productionInputs": 958,
+      "artifact": {
+        "fileCount": 434,
+        "bytes": 88573501,
+        "sortedFileManifestSha256": "4628d90b276b87d3fe6c588ecc54595cd659bff76f53a54f06ee87119cdb6eb8"
+      }
+    },
+    {
+      "candidate": "candidate2",
+      "changedSources": 84,
+      "productionInputs": 958,
+      "artifact": {
+        "fileCount": 434,
+        "bytes": 88573731,
+        "sortedFileManifestSha256": "2c38ba02fb5f485daba777057b1a335ed89796e54867644a5799b209add84093"
+      }
+    }
+  ],
+  "finalLocalService": {
+    "candidate": "candidate2",
+    "url": "http://127.0.0.1:3198",
+    "databaseSnapshot": "root/migration/candidate2-snapshot.json"
+  },
+  "tests": {
+    "fullHr": {
+      "candidate": "candidate2",
+      "pass": 995,
+      "fail": 0,
+      "skipped": 0,
+      "capacityFlags": 8
+    },
+    "other": {
+      "candidate": "candidate1",
+      "pass": 59,
+      "fail": 0,
+      "skipped": 2,
+      "skipReason": "POSIX permission semantics unavailable on Windows"
+    },
+    "http": {
+      "candidate1": 72,
+      "candidate2": 72,
+      "distinctAssertions": 72
+    },
+    "windowProtectionAndCapacityD1": {
+      "candidate": "candidate1",
+      "pass": 10,
+      "fail": 0,
+      "skipped": 0
+    },
+    "oldBehaviorAfterMessageFixD1": {
+      "candidate": "candidate2",
+      "pass": 32,
+      "fail": 0,
+      "skipped": 0
+    },
+    "legacyCapacityD1": {
+      "pass": 2,
+      "fail": 0,
+      "skipped": 1,
+      "skipReason": "Window-only PC03 not part of old monthly mode; separately passed in window mode"
+    },
+    "independentFractionAllocations": 662
+  },
+  "android": {
+    "versionName": "0.13.0",
+    "versionCode": 14,
+    "candidate": "06-status-label",
+    "delivery": {
+      "file": "WorkPassHub-Android-0.13.0-debug.apk",
+      "bytes": 17468121,
+      "sha256": "81f51b4ade9d5941f7792399db2cb397eca4d41f1a734b5a857e9652da2795b5"
+    },
+    "distinctJvmTests": 308,
+    "variantsPassed": [
+      "debug",
+      "release"
+    ],
+    "keystorePassed": 4,
+    "native": {
+      "candidate1": {
+        "methods": 10,
+        "languages": 2,
+        "stages": 20
+      },
+      "candidate2ReadOnlyStages": 4,
+      "legacyApkGateStages": 4,
+      "legacy012To05bRecoveryStages": 2,
+      "early05bReadOnlyStages": 4
+    },
+    "lint": {
+      "debugErrors": 0,
+      "releaseErrors": 0,
+      "debugWarnings": 35,
+      "releaseWarnings": 36
+    },
+    "manifestSha256": "c65dc1a8fad3917a537dec3abd44ee9fb1163f47ac1ee96a4f6594a2b2b51e82",
+    "sourceManifestSha256": "7b8416a9faf50beb702a20af2878623ceae6ade29a303ba1a1c7414175579680"
+  },
+  "evidence": {
+    "root": "root/archive-manifest.json",
+    "backend": "backend/evidence-manifest.json",
+    "android": "android/manifest.json",
+    "web": "web-results.md",
+    "requirements": "requirements-scope.json"
+  },
+  "gate": "Requires final worktree/staged security scan and unchanged post-hook source/evidence checks before commit delivery. Final commit SHA is recorded outside the repository to avoid a self-reference."
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "mode": "Actual local workerd D1 with schema-only B1 predecessor",
+  "copiedApplicationRows": 0,
+  "oldTables": 128,
+  "statements": 1,
+  "newTables": [
+    "hr_payroll_adjustment",
+    "hr_payroll_adjustment_acknowledgement",
+    "hr_payroll_adjustment_calculation",
+    "hr_payroll_adjustment_publication",
+    "hr_payroll_cash_return",
+    "hr_payroll_lineage",
+    "hr_payroll_obligation",
+    "hr_payroll_obligation_event",
+    "hr_payroll_valuation_event"
+  ],
+  "originalColumnsAndJsonUnchanged": true,
+  "newReferencesNull": true,
+  "tailFailureAllDdlRollback": true,
+  "repeatRefusedWithoutChange": true,
+  "invalidDateConstraintsRejected": 4,
+  "foreignKeyFailureRollsBackPriorInsert": true,
+  "foreignKeyViolations": 0,
+  "migrationSha256": "3c6a3a44fb287e43d9c66b022de12e296221483815a4f72ea27915b4cae9cd16",
+  "scriptSha256": "5f135f4946bb74816222892cfa52774880c66c975b189df3a548b2d615fa7844",
+  "productionDeployment": false,
+  "stoppedStorageIntegrity": "ok",
+  "readonlyIntegrityCheckLeftBytesUnchanged": true
+}

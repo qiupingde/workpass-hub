@@ -1,0 +1,18 @@
+D1 time-wage-1 metrics: {"label":"time-wage-1","calls":26,"batches":3,"statements":37,"maxStatementsPerBatch":8,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":7905,"totalBoundBytes":67697,"failedCalls":0}
+✔ canonical payroll claim and project time evidence reconcile without inventing pay (13831.7779ms)
+D1 time-wage-20 metrics: {"label":"time-wage-20","calls":224,"batches":21,"statements":365,"maxStatementsPerBatch":82,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":6575,"totalBoundBytes":549864,"failedCalls":0}
+Synthetic 20-payroll summary elapsed: 2016 ms
+D1 combined-wage-20 metrics: {"label":"combined-wage-20","calls":249,"batches":23,"statements":474,"maxStatementsPerBatch":84,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":28841,"totalBoundBytes":876659,"failedCalls":0}
+Synthetic 20-payroll combined summary elapsed: 2481 ms
+✔ project time wage summary verifies the twenty payroll boundary without silently truncating (39228.3928ms)
+D1 combined-wage-2 metrics: {"label":"combined-wage-2","calls":37,"batches":5,"statements":64,"maxStatementsPerBatch":12,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":26659,"totalBoundBytes":209667,"failedCalls":0}
+D1 combined-http-2 metrics: {"label":"combined-http-2","calls":44,"batches":5,"statements":81,"maxStatementsPerBatch":16,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":26659,"totalBoundBytes":211043,"failedCalls":0}
+✔ combined project wage preview reconciles fixed and time wages and rejects cross-summary changes (7139.0118ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82925.6596

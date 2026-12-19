@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-19",
+  "timezone": "Asia/Singapore",
+  "hrTests": {
+    "passed": 186,
+    "failed": 0
+  },
+  "typecheck": "PASS",
+  "productionBuild": "PASS",
+  "productionMobileSmoke": "PASS",
+  "liveAI": {
+    "result": "PASS",
+    "provider": "local explicitly enabled Codex trial",
+    "model": "gpt-6-luna",
+    "roles": 5,
+    "turns": 15,
+    "realDelivery": "disabled and network guarded"
+  },
+  "layoutChecks": 25,
+  "directFormRoleChecks": 5,
+  "channelWizardChecks": 10,
+  "ipaCopies": [
+    {
+      "copy": "ipa_employer",
+      "autoDetected": true,
+      "identityFieldsExtracted": true,
+      "manualCopySelectionRequired": false,
+      "result": "PASS"
+    },
+    {
+      "copy": "ipa_worker",
+      "autoDetected": true,
+      "identityFieldsExtracted": true,
+      "manualCopySelectionRequired": false,
+      "result": "PASS"
+    }
+  ],
+  "businessUIActions": 73,
+  "businessActionsCovered": 31,
+  "serverPermissionDenialsDuringSetup": 86,
+  "crossPersonNavigationChecks": 23,
+  "databaseVerification": {
+    "completedBusinessProposals": 73,
+    "pendingBusinessProposals": 0,
+    "deliveryMode": "disabled",
+    "syntheticFailedDeliveryRows": 305,
+    "attemptedDeliveries": 0,
+    "encryptedDraftReceivers": 5
+  },
+  "limitations": [
+    "Live notification chat tested using the explicitly enabled local gpt-6-luna trial; no live production DeepSeek call.",
+    "Real email/WhatsApp sending, provider onboarding and real-device iOS were not performed.",
+    "Database execution in this run used isolated local SQLite; no production Postgres/D1 execution.",
+    "73 business UI actions used declared deterministic model fixtures; 15 notification chat turns used the real model."
+  ]
+}

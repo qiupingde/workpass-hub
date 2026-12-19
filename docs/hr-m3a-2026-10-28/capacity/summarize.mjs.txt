@@ -1,0 +1,48 @@
+import { createHash } from 'node:crypto';
+import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const root = process.cwd();
+const folder = 'work/m3a/capacity';
+const logs = ['sqlite-first.txt', 'sqlite-second.txt', 'sqlite-third.txt', 'd1-first.txt', 'd1-final.txt'];
+const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const records = [];
+for (const name of logs) {
+  const relativePath = `${folder}/${name}`;
+  const data = await readFile(path.join(root, relativePath));
+  const text = data.toString('utf8');
+  const metrics = text.split(/\r?\n/).filter((line) => line.startsWith('PAYROLL_SETTLEMENT_CAPACITY ')).map((line) => JSON.parse(line.slice('PAYROLL_SETTLEMENT_CAPACITY '.length)));
+  const facts = text.split(/\r?\n/).filter((line) => line.startsWith('PAYROLL_CAPACITY_FACTS ')).map((line) => JSON.parse(line.slice('PAYROLL_CAPACITY_FACTS '.length)));
+  const totals = Object.fromEntries(['tests', 'pass', 'fail', 'skipped'].map((key) => [key, Number(text.match(new RegExp(`(?:ℹ |# )${key} (\\d+)`))?.[1] ?? NaN)]));
+  const maxima = Object.fromEntries(['calls', 'statements', 'maxStatementsPerBatch', 'maxSqlBytes', 'maxBindingsPerStatement', 'maxBoundValueBytes', 'totalBoundBytes'].map((key) => [key, Math.max(0, ...metrics.map((row) => row[key]))]));
+  records.push({ path: relativePath, sha256: sha(data), bytes: data.length, totals, metrics, metricMaximaPerMeasuredServiceCall: maxima, facts });
+}
+const sourcePaths = [
+  'tests/hr-payroll-settlement-capacity.test.ts',
+  'tests/helpers/d1-metrics.ts',
+  'tests/helpers/local-d1.ts',
+  'tests/helpers/hr-test-cleanup.ts',
+  'tests/helpers/hr-work-quantities-fixture.ts',
+  'tests/helpers/hr-payroll-policy-fixture.ts',
+  'src/config/hr/payroll-settlement.ts',
+  'src/config/hr/payroll-calculation.ts',
+  'src/config/db/hr-payroll-settlement-schema.ts',
+];
+for (const file of await readdir(path.join(root, 'src/modules/hr/payroll-settlement'))) if (file.endsWith('.ts')) sourcePaths.push(`src/modules/hr/payroll-settlement/${file}`);
+const sources = [];
+for (const relativePath of sourcePaths.sort()) {
+  const data = await readFile(path.join(root, relativePath));
+  sources.push({ path: relativePath, bytes: (await stat(path.join(root, relativePath))).size, sha256: sha(data) });
+}
+const report = {
+  generatedAt: new Date().toISOString(),
+  state: 'development-service-capacity-evidence',
+  sourceSnapshotTiming: 'This 37-file focused snapshot is captured after execution. The original pre-optimization snapshot remains capacity-results-pre-optimization.json; final-inputs-before.json plus final-inputs-verification.json separately attest all 1009 non-generated source/test/config inputs across the final D1 run. Neither statement is an HTTP/UI or production build acceptance claim.',
+  databaseIsolation: 'Each node:test invocation selects a fresh temporary SQLite database before dynamic runtime imports; the D1 invocation copies this schema into an isolated local workerd binding.',
+  fixtureScope: 'Approved canonical time rows are synthetic SQL seeds. Policies, managed leave, C3B statements, payroll preview/create/independent approve/publication/read/replay are real service operations, not HTTP or browser acceptance.',
+  metricsScope: 'Real local D1 binding calls inside labelled service operations only. Fixture setup and HTTP authentication are excluded. Maxima are per labelled operation, not a complete request budget.',
+  attempts: records,
+  sourceSnapshot: sources,
+};
+await writeFile(path.join(root, folder, 'capacity-results.json'), JSON.stringify(report, null, 2) + '\n');
+console.log(JSON.stringify({ attempts: records.map((r) => ({ path: r.path, totals: r.totals, metrics: r.metrics.length, maxima: r.metricMaximaPerMeasuredServiceCall })), sourceSnapshotCount: sources.length }));

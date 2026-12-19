@@ -1,0 +1,121 @@
+{
+  "testedAt": "2026-10-27T03:39:00.175Z",
+  "syntheticDataOnly": true,
+  "companyId": "eb4b39a9-58fd-49b8-9e05-e5e6540273c6",
+  "request": {
+    "id": "1b8b45f5-78fd-4b3c-a8d9-5d895897b2ec",
+    "personId": "3ac0a9b8-aa61-40b5-9a38-b5ae1e61b49c",
+    "personName": "M1 web 员工甲",
+    "leaveType": "annual",
+    "startOn": "2026-11-03",
+    "endOn": "2026-11-03",
+    "reason": "M1 网页半日两级审批验收",
+    "status": "approved",
+    "reviewReason": "M1 网页 HR 终审通过",
+    "version": 3,
+    "createdAt": 1793071682244,
+    "canCancel": false,
+    "canReview": false,
+    "managed": true,
+    "policyId": "9d84f7c0-57ce-4dd7-a4bf-63b348ef526d",
+    "policyName": "M1 网页学习假",
+    "durationMinutes": 240,
+    "dailyMinutes": 480,
+    "unit": "half_day",
+    "currentStep": 2,
+    "stepCount": 2,
+    "workflowRevision": 1,
+    "policyRevision": 1,
+    "stages": [
+      {
+        "index": 1,
+        "name": "指定财务初审",
+        "mode": "any",
+        "status": "completed",
+        "approvers": [
+          {
+            "userId": "d608dcf8-cb2e-41c9-ba1a-2888d6245344",
+            "name": "M1 finance",
+            "decision": "approved",
+            "reason": "M1 网页首审通过，交 HR 复核",
+            "decidedAt": 1793071775772
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "name": "HR 终审",
+        "mode": "any",
+        "status": "completed",
+        "approvers": [
+          {
+            "userId": "986de80f-3781-4ce4-b902-f6af69220d9b",
+            "name": "M1 hr",
+            "decision": "approved",
+            "reason": "M1 网页 HR 终审通过",
+            "decidedAt": 1793071832924
+          },
+          {
+            "userId": "a31fe97c-82aa-4701-9912-51ef3c58f8d1",
+            "name": "M1 admin",
+            "decision": "pending",
+            "reason": ""
+          }
+        ]
+      }
+    ]
+  },
+  "balances": {
+    "adjustedMinutes": 4800,
+    "reservedMinutes": 0,
+    "usedMinutes": 240,
+    "availableMinutes": 4560,
+    "ledgerKinds": ["use", "reserve", "adjust"]
+  },
+  "calendar": {
+    "id": "1b8b45f5-78fd-4b3c-a8d9-5d895897b2ec",
+    "personId": "3ac0a9b8-aa61-40b5-9a38-b5ae1e61b49c",
+    "personName": "M1 web 员工甲",
+    "leaveType": "annual",
+    "startOn": "2026-11-03",
+    "endOn": "2026-11-03",
+    "status": "approved",
+    "policyName": "M1 网页学习假",
+    "unit": "half_day",
+    "durationMinutes": 240,
+    "segments": [
+      {
+        "date": "2026-11-03",
+        "startMinute": 540,
+        "endMinute": 780,
+        "chargeMinutes": 240
+      }
+    ]
+  },
+  "checks": {
+    "employeeSeesApprovedRequest": true,
+    "reviewersKeepCompletedHistory": true,
+    "calendarOmitsReasons": true,
+    "financeCannotReadAnotherBalance": true,
+    "financeWorkspaceCannotBypassLeavePrivacy": true
+  },
+  "browserSteps": [
+    "HR saved and published two-stage workflow",
+    "HR saved and published manual day/half_day/hours policy",
+    "HR adjusted 4800 minutes with reason",
+    "Employee previewed and submitted 240 minute half day",
+    "Finance reviewed stage one through browser",
+    "HR reviewed final stage through browser",
+    "Browser showed reserved 0 / used 240 / available 4560",
+    "Browser month calendar showed approved 2026-11-03 without reason"
+  ],
+  "finalBrowserRegression": {
+    "adjacentMonthLoadsActualRecords": true,
+    "annual480ToManualSavesNewDraft": true,
+    "publishedV1RemainsCurrent": true,
+    "evidence": [
+      "screenshots/web-calendar-final.png",
+      "screenshots/web-policy-revision.png"
+    ]
+  }
+}

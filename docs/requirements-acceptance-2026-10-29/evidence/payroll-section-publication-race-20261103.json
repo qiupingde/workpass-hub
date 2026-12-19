@@ -1,0 +1,7 @@
+{
+  "problem": "A section read captured a payroll calculation, but its final authorization only checked whether some publication remained accessible. Withdrawal followed by republication during the read could return data obtained under the earlier publication instead of rejecting the changed version.",
+  "reproduction": "Before the fix, four isolated SQLite interleavings for employee lines, sources, time provenance and time slices reached withdrawal and republication but returned normally rather than the expected conflict.",
+  "fix": "Employee source sections now capture the exact published revision and check that publication, payroll snapshot, current calculation, tenant and current employee payslip authorization together before returning. Management section reads reject a changed payroll version, status or current calculation. No migration.",
+  "tests": "Targeted interleavings on SQLite and local D1 cover four section types, historical allocations, a person-level access revocation immediately before the final guard, and a draft refresh during a management section read. Employee V4 detail/list publication races and the SQLite legacy access suite were also run.",
+  "limitations": "Tests use synthetic isolated databases and controlled interleavings, not production concurrency. Each request is protected individually; separate paginated requests are not a single transaction and callers still need to pin and verify their requested calculation and report snapshot."
+}

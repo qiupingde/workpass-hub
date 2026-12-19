@@ -1,0 +1,82 @@
+{
+  "companyId": "06ba02d8-a61b-468e-9287-51192870d539",
+  "origin": "http://127.0.0.1:3108",
+  "transport": "actual authenticated loopback HTTP",
+  "preparation": "API-assisted synthetic QA fixtures, not UI-created statements and not product adoption",
+  "period": {
+    "startOn": "2026-12-01",
+    "endOn": "2026-12-31"
+  },
+  "results": [
+    {
+      "name": "restricted full-month preflight",
+      "status": "passed",
+      "sourceCount": 2,
+      "allowanceLines": 2,
+      "policies": [
+        {
+          "id": "88565a92-ea1e-48aa-9047-cd2b02737e9c",
+          "code": "WEBFIX",
+          "revision": 1,
+          "effectiveFrom": "2026-12-01",
+          "effectiveUntil": "2026-12-31"
+        },
+        {
+          "id": "91f14082-0fae-4ec3-9424-10f663e57be6",
+          "code": "WEBFIX",
+          "revision": 2,
+          "effectiveFrom": "2026-12-16",
+          "effectiveUntil": "2026-12-31"
+        }
+      ],
+      "siteCount": 2
+    },
+    {
+      "name": "selfTarget full-month preflight",
+      "status": "passed",
+      "sourceCount": 1,
+      "allowanceLines": 2,
+      "policies": [
+        {
+          "id": "88565a92-ea1e-48aa-9047-cd2b02737e9c",
+          "code": "WEBFIX",
+          "revision": 1,
+          "effectiveFrom": "2026-12-01",
+          "effectiveUntil": "2026-12-31"
+        },
+        {
+          "id": "91f14082-0fae-4ec3-9424-10f663e57be6",
+          "code": "WEBFIX",
+          "revision": 2,
+          "effectiveFrom": "2026-12-16",
+          "effectiveUntil": "2026-12-31"
+        }
+      ],
+      "siteCount": 1
+    },
+    {
+      "name": "primary full-month preflight",
+      "status": "passed",
+      "sourceCount": 1,
+      "allowanceLines": 2,
+      "policies": [
+        {
+          "id": "88565a92-ea1e-48aa-9047-cd2b02737e9c",
+          "code": "WEBFIX",
+          "revision": 1,
+          "effectiveFrom": "2026-12-01",
+          "effectiveUntil": "2026-12-31"
+        },
+        {
+          "id": "91f14082-0fae-4ec3-9424-10f663e57be6",
+          "code": "WEBFIX",
+          "revision": 2,
+          "effectiveFrom": "2026-12-16",
+          "effectiveUntil": "2026-12-31"
+        }
+      ],
+      "siteCount": 1
+    }
+  ],
+  "statements": {}
+}

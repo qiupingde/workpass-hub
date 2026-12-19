@@ -1,0 +1,15 @@
+{
+  "environment": "API 26 Android emulator and isolated local SQLite service, separate employee and finance-reviewer accounts, synthetic tenant, payroll and payment.",
+  "preparation": "Service fixtures published an unpaid leave policy and a one-step workflow naming the finance reviewer, created and paid the synthetic September 2030 payroll, enabled the company directory and issued employee-number login. No request or correction was pre-created.",
+  "journey": "The employee searched for the company and signed in by employee number, selected the leave date using Android date pickers, entered a reason, previewed and submitted from the UI. The separate designated reviewer signed in and attempted normal final approval. The Android test asserted the precise service message that approved payroll must be resolved before approval.",
+  "readOnlyDatabaseAssertions": {
+    "leaveCount": 1,
+    "leaveStatus": "pending",
+    "payrollStatus": "approved",
+    "paidCents": 100000,
+    "paymentCount": 1,
+    "leaveCorrectionCount": 0
+  },
+  "validation": "One full instrumented journey passed with an explicit exact error assertion on a fresh synthetic fixture; a previous independent run also reached a failure and retained pending state but asserted only that an error occurred.",
+  "limitations": "The test did not create or approve a payroll correction; those steps have separate web evidence. Only one synthetic tenant, English, one API 26 emulator and local SQLite were exercised, not physical devices, actual banks, production or every language."
+}

@@ -1,0 +1,16 @@
+✔ self accrual uses the current binding, never an injected or previous manager target, and removes access after unbinding (1.4385ms)
+✔ manager accrual permits an explicit target, but a revoked manager cannot retain the earlier target (0.186ms)
+✔ entitlement form quantities preserve minutes and half-days without a minutes-per-day conversion (0.3619ms)
+✔ funding forms distinguish zero carry cap from unlimited, exact percentage and disabled carry (1.3674ms)
+✔ unknown funded leave submit freezes complete original intent and funding fingerprint under an action/company allowlist (0.278ms)
+✔ entitlement write receipts require versions while M1 submit and policy receipts retain their actual id-only contract (0.136ms)
+✔ bounded entitlement recovery is isolated by user/company and expires without creating a replacement key (0.4641ms)
+✔ truncated or malformed entitlement write responses retain unknown outcome; only validated application rejection is definitive (21.3948ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 367.2871

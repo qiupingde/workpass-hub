@@ -1,0 +1,224 @@
+{
+  "baselineCommit": "f175c4aa6750908ebab65557c9cc67b5fdb9b1db",
+  "build": "candidate1",
+  "deployment": "local loopback production build, not a production deployment",
+  "sources": [
+    {
+      "path": "messages/en.json",
+      "sha256": "1d78e66f5579e0e1bb8f6f13190ec17c19e277b4e45571e4a14c4c4803686c14"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "915ea07360e4c288edde89bae7e242280aeb946e1d2d4253cea409a2616068c5"
+    },
+    {
+      "path": "migrations/d1/0009_work_quantities.sql",
+      "sha256": "73af2e001678c293160f29af090191acf10c027a30844623f31d227768a5f11d"
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "cd455541b93913ac77efadddc4a53d8ceb7e8b964ca1b331bc0ade669a7db9d6"
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "sha256": "95ccebd1332e2e0c6893366ace9ae580b43d917993f27c772ebf17cd2d3a3eea"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities-workspace.tsx",
+      "sha256": "cc6bc6cd8d6feb654561388fc1a08b6818dce12af864b073d6cbae7946dd67b6"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/adjustment-fields.tsx",
+      "sha256": "af8d244103ca9b218dc1bf838bdfb4b2efb9f0538776f5bde9e8c35988c2585c"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/allowance-examples.tsx",
+      "sha256": "4c5e805a0f931d9a935cd7ebcf296a46dd3f80a0596f8b87c09d1520c223bafb"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/allowance-fields.tsx",
+      "sha256": "3cb0cbfcfd3a1bd3c81dafc88f39af4dcbbc8adba4d74eb0cdc25109ffe04da7"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/common.tsx",
+      "sha256": "07798b7fbe357206d7e0c3b132a81a1b2c9af7a9786abcbcd591f70400ebbf03"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/company.tsx",
+      "sha256": "c265b37e8856150a7c1f7d417516e07e9fa9997a458078b43eeba6c6570a03f0"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/editor-fields.tsx",
+      "sha256": "1b90a7a0e8702c1ef52d3e2db6c0d320dc40be0b7e3ca906182accad617d4595"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/editor-model.ts",
+      "sha256": "9ecdacff07f3093aa7cddab950105fdd4421c088ac8743b3ebca2035ef3e1eec"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/person-picker.tsx",
+      "sha256": "1fdb53bd822c8550dfe4c51e3ffc8c29b874e66207652e08ef528404e402f5a7"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policies.tsx",
+      "sha256": "f2ad05080084f92c08fba6338348c17a05d4e3cdde4db55b98dc24795c6beb86"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policy-editor.tsx",
+      "sha256": "6e7b4eb28119685c289eb9af727eb4b17ef3222b44f14a4d8527dfe803296fa2"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policy-test.tsx",
+      "sha256": "312a0bf6722338e3a16d0eb0241f8478b01ddc14fe28a073c216af387df84f03"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/preview.tsx",
+      "sha256": "6e7f1b3741a7205bee4230f28ad13776cfac52f131606749d71e76cadb0b9ccd"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/recovery-cleanup.tsx",
+      "sha256": "7fb4ffe30960b3bf238795efc0057e10f5a233b89f87932f38aba28fd549e8f9"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/recovery.ts",
+      "sha256": "695de47dcc63eb0547e08c95036a5f900dd29e4a88a02be92c8ecfe558c92a4e"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/result.tsx",
+      "sha256": "46e2553d7e51e9ed59babdadb1efcddde8f992c171c0bc1d20d60576cf4afbf0"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/sources.tsx",
+      "sha256": "000731712e639b36245ea3e727e064c6b8f55d787d5a3f42cb5f07717ef3d341"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/statements.tsx",
+      "sha256": "b01c944c1665442ec35ee8eec491c4219b37e1db28868542bb68d6ef68c5a242"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/use-quantities.tsx",
+      "sha256": "92962382ee93b9a3d5248f5b382687b225b5be3e8445a10670d44fd9abf12308"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "d6640f69f7cafdf2946967a51ef8337a797b4e80953e52f9cc594d2480c95581"
+    },
+    {
+      "path": "src/config/db/hr-work-quantity-schema.ts",
+      "sha256": "a0cdd4bae9bd9d000d381c5eefd83cfc23638fbd3404240330c66d777b9175d9"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "c961ca75f318bef299b839a7ede60cdbffb1e97738449d70039362d6c4b169b1"
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "sha256": "e9cccec2781f1d2f69aa76281d63093a6537adb06724dedb4d326cdd40a3e348"
+    },
+    {
+      "path": "src/config/hr/work-quantities.ts",
+      "sha256": "b53fefa3d63cc19f61b4ad86fc9f09bf837c3d366edf511a9a5722c690bde649"
+    },
+    {
+      "path": "src/lib/api-client.ts",
+      "sha256": "e0155e8171e0fb88809fd590b8a789529762245d59778d4a22d9c4ead07e87b5"
+    },
+    {
+      "path": "src/lib/hr-work-quantities-client.ts",
+      "sha256": "4b45081b245a3382ea795781fc343212cb45e97e4f40200507754a6b06c8765b"
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "sha256": "30e5501d67ced807e57a0faab99f389ed19ae31fb1af8ba94fde7ca36bec3509"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/access.ts",
+      "sha256": "6873ad4e2949a55949ab9450ba5af235dc8c3789e887d66a1c87cb65d13d72c8"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/claims.ts",
+      "sha256": "a07357e501b4f8208f3145624bcd938f2bda08a3b75b3edad7236a2d0afe21f5"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/index.ts",
+      "sha256": "cbd3cb3cf89d15d562dc601daa611958b4b305be1345a8082765c978af059f7b"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-adjustments.ts",
+      "sha256": "4163b775a1aea31738bb63fbbdc333821c69f15e7fbd0546a60a5aa7d38989b8"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-allowances.ts",
+      "sha256": "4f149c4b11792a3b350b4ddbd27bf1bc01234dd268bd7559020b511b23021ab2"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-shared.ts",
+      "sha256": "9368b77f094f10fd9cd7d6e09d8dceedd9cff743f80b5f432b0b1274eb870404"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-validation.ts",
+      "sha256": "764728bf13bda037e80740ab425eb8c1805ba9674a30aca6e34ba6010c3d4f1c"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math.ts",
+      "sha256": "a68ff7b753bac07b85c03a5c81833e7cf552411c15302d792ba6729989830c02"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/persistence.ts",
+      "sha256": "c0d2305ad3d090403d8baf70adfdc072ec612f005e57c1eeb81b74317f9924c7"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/policies.ts",
+      "sha256": "e23ca74627be1d78d9345a1fc58a19b0e74fc8b8806617e1c847856d16006ffd"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/preview.ts",
+      "sha256": "7a5e1e26a3090a3415ad646f06b41ed7cfdeb26a31e62ce5dd14cd1db24f52c0"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/reads.ts",
+      "sha256": "3c8325c506d6e26b56e3d5bbf1725ee8e865498197cd7d1f37c637db05ddceaf"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/shared.ts",
+      "sha256": "018f505ac55b2af9cc5af44bb51be63e5acfb607c750814aa400d55c57810366"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/source-data.ts",
+      "sha256": "d89bb044dbc81f64cdd002c93c2781227cbe1e8acece829b5e833e94066b96eb"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/source-rich.ts",
+      "sha256": "26f93c4aae26fc9cd09cca8e1671f1120e2c5f26aae0feeb3cbda51f1f56d3ea"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/statements.ts",
+      "sha256": "8f08953d3ba817991f3a0c68af53a927a2eb385c566773faa97ceb68fd22f809"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "d33561169a0bc2f605518871e499392a7745d11b57812ad7df9227242912ab1b"
+    },
+    {
+      "path": "src/routes/api/hr/work-quantities.ts",
+      "sha256": "f39193cb11c0e457de97f799ab8dd67b49c3dabfb5f5ade51431a430bf8ad186"
+    },
+    {
+      "path": "src/routes/hr-work-quantities.tsx",
+      "sha256": "bc0e72230bf7f3a386c53d76391bd132ccd057060fcace106157426412ee69b0"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "720486ec0aaf9e2fc049d9ad2badaa572edaa571d9c5d555d707c1491c50e87d"
+    },
+    {
+      "path": "src/server/hr/work-quantity-errors.ts",
+      "sha256": "da88a1e2c8939464bc10e897885e676e2f6dcaa6c23b5e2933cd2abe83f4a345"
+    }
+  ],
+  "artifact": {
+    "fileCount": 401,
+    "bytes": 86190118,
+    "sortedFileManifestSha256": "dbfa3d9b7294c880897a7d1f857845bc684f2da8c23e72df88f2525fd0be4f7c"
+  }
+}

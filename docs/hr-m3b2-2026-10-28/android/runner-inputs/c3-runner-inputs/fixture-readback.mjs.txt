@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {writeFileSync,readFileSync} from 'node:fs';
+import {base,directory,get,hash,state} from './fixture-lib.mjs';
+import {caseRead,f} from './fixture-business.mjs';
+const label=process.argv[2];assert.match(label??'',/^[a-z0-9-]+$/);
+const expectations={positive:{effect:20000,direction:'payable',payable:10000,recoverable:0},negative:{effect:10000,direction:'recoverable',payable:0,recoverable:10000},zero:{effect:0,direction:'none',payable:10000,recoverable:0}};
+const records=[];
+for(const [key,expected] of Object.entries(expectations)) {
+ const d=await caseRead(f.adjustments[key].id,'employee');assert.equal(d.effect.amountCents,expected.effect);assert.equal(d.effect.direction,expected.direction);assert.equal(d.currentSettlement.payableCents,expected.payable);assert.equal(d.currentSettlement.recoverableCents,expected.recoverable);assert.equal(d.currentSettlement.paidCents,100000);assert.equal(d.currentSettlement.returnedCents,0);assert.equal(d.timezone,'Asia/Singapore');assert.equal(d.intent,null);assert.equal(d.managementReason,null);assert.equal(d.payablePayroll,null);assert.equal(d.sourceFingerprint,'');assert.equal(d.intentFingerprint,'');
+ records.push({kind:key,detailHash:hash(d),frozenEffect:d.effect,currentPayableCents:d.currentSettlement.payableCents,currentRecoverableCents:d.currentSettlement.recoverableCents});
+}
+for(const key of ['unavailable','original-hidden']) {const d=await caseRead(f.adjustments[key].id,'employee');assert.equal(d.currentSettlement.availability,'unavailable');assert.equal(d.currentSettlement.version,null);for(const [name,value] of Object.entries(d.currentSettlement)){if(name.endsWith('Cents'))assert.equal(value,null);}if(key==='original-hidden')assert.equal(d.originalPayroll,null);records.push({kind:key,detailHash:hash(d),availability:'unavailable',numericFieldsAllNull:true});}
+const d=await caseRead(f.adjustments.positive.id,'employee');const lines=await get('payroll-adjustments',f,{view:'lines',scope:'mine',id:d.id,calculationId:d.calculationId,page:1,pageSize:50},'employee');assert.equal(lines.items[0].rate,null);assert.equal(lines.items[0].rateSegments.length,2);assert.equal(lines.items[0].beforeCents,null);assert.equal(lines.items[0].targetCents,null);
+const pages=[];for(const page of [1,2])pages.push(await get('payroll-adjustments',f,{view:'cases',scope:'mine',postingMonth:'2026-08',page,pageSize:20},'employee'));assert.equal(pages[0].total,22);assert.equal(pages[0].items.length,20);assert.equal(pages[1].items.length,2);assert.equal(new Set(pages.flatMap(p=>p.items.map(x=>x.id))).size,22);
+const report={scope:'Actual HTTP readback only; native UI evidence is separate',label,serverCandidate:state.serverCandidate,serviceBase:base,at:new Date().toISOString(),companyId:f.companyId,records,mixedEffectiveDateRates:2,actualPages:[20,2],caseFileSha256:hash(readFileSync(`${directory}/cases.json`,'utf8')),nativeUiExecuted:false};writeFileSync(`${directory}/readback-${label}.json`,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({label,readbackPassed:true,actualPages:[20,2],nativeUiExecuted:false}));

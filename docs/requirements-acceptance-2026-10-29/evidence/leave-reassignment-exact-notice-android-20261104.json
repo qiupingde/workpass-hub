@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "device": "Android 8 API 26 emulator",
+  "service": "test-gated local Vite and isolated SQLite",
+  "journey": "reviewer opens exact reassigned request from in-app notice and approves",
+  "requestStatus": "approved",
+  "noticeMarkedRead": true,
+  "reservedMinutes": 0,
+  "usedMinutes": 480,
+  "instrumentationTests": 1,
+  "failures": 0,
+  "serverPaginationTest": "51 synthetic requests, exact target from second page, SQLite and local D1",
+  "limitations": [
+    "the Android test had one preseeded request; 51-item test used direct service calls",
+    "test gate only; notice candidate projection remains bounded at 200",
+    "scope-control busy guard not exercised in an on-device concurrency test",
+    "no physical phone, production deployment, web notification or external push"
+  ]
+}

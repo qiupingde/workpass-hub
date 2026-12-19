@@ -1,0 +1,32 @@
+✔ configured components preserve exact quantity, currency, gross, deductions and advance recovery (1.5278ms)
+✔ rate per fractional day is applied as a rational quantity without minute conversion (0.2305ms)
+✔ rounding is explicit, including ties and zero (0.7766ms)
+✔ a component aggregates fractions before rounding and is invariant to splitting and order (0.3219ms)
+✔ large products use exact integer arithmetic and amount caps reject rather than clamp (0.2786ms)
+✔ deductions and separate advance recovery cannot create negative net or duplicate automatic recovery (0.1296ms)
+✔ duplicate source rows, duplicate components, unsafe integers and zero divisors fail closed (0.2618ms)
+✔ currency and unit mismatch are not silently converted (0.1316ms)
+✔ 5000 quantity rows are complete, 5001 and excessive fraction precision are explicit capacity errors (4.1772ms)
+✔ calculations do not mutate source quantities or return references to mutable rate input (0.2579ms)
+✔ precision capacity is independent of row order, including complementary prime-denominator fractions (1.406ms)
+✔ small rational matrix matches independent safe-number cross multiplication and rounding oracle (8.674ms)
+✔ approved unpaid leave owns overlap and removes it from absence exactly once (1.894ms)
+✔ coverage uses half-open intervals and deduplicates repeated portions of the same source (0.3434ms)
+✔ absence is never inferred from missing work, and dates/intervals cannot normalize silently (8.4352ms)
+✔ cross-day coverage retains exact dates and source identifiers without charging midnight twice (0.4017ms)
+✔ coverage limits apply across the entire request, not only each day (1.6227ms)
+✔ whole-business-day adjustment is allocated once before selecting the payroll month (9.3757ms)
+✔ date allocation order is explicit and changes only the distribution, never total work or deductions (0.5957ms)
+✔ input order and caller-side object mutation cannot change the frozen original slices (0.1948ms)
+✔ partial cross-month sets, duplicates and changed original bucket amounts cannot be adopted (0.7166ms)
+✔ invalid intervals, unaccounted minutes and overlapping site slices fail closed (0.2306ms)
+✔ zero deductions preserve every source and full deductions remove only eligible buckets (0.1799ms)
+✔ small independent two-date distribution matrix preserves bucket conservation and configured direction (34.4804ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 375.8597

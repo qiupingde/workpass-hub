@@ -1,0 +1,47 @@
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+groups = {
+    'schema_and_protocol': [
+        'src/config/hr/payroll-windows.ts',
+        'src/config/db/hr-payroll-window-schema.ts',
+        'src/config/db/hr-operations-schema.ts',
+        'src/config/db/schema.sqlite.ts',
+        'migrations/d1/0014_payroll_windows.sql',
+    ],
+    'window_service': [f'src/modules/hr/payroll-windows/{name}.ts' for name in [
+        'compatibility', 'control', 'drafts', 'frozen-rounding', 'index',
+        'ledger', 'reads', 'rounding', 'sources', 'validation'
+    ]],
+    'shared_payroll_integration': [f'src/modules/hr/payroll-settlement/{name}.ts' for name in [
+        'approval', 'calculation-store', 'drafts', 'period', 'publications',
+        'read-payrolls', 'read-sections', 'reads', 'source-data', 'source-money',
+        'source-quantities', 'source-time', 'sources', 'voids'
+    ]],
+    'api_and_internal_consumers': [
+        'src/routes/api/hr/payroll-windows.ts',
+        'src/modules/hr/operations/queries.ts',
+        'src/server/hr/agent-tools/records.ts',
+        'src/server/hr/notifications/candidates.ts',
+        'src/server/hr/http.ts',
+        'src/server/hr/payroll-settlement-errors.ts',
+    ],
+}
+files = []
+for group, paths in groups.items():
+    for name in paths:
+        raw = Path(name).read_bytes()
+        files.append({'path': name, 'group': group, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()})
+tests = ['tests/hr-payroll-windows.test.ts', 'tests/hr-payroll-settlement.test.ts', 'tests/hr-operations.test.ts', 'tests/hr-bank-export.test.ts', 'tests/hr-business-consistency.test.ts']
+result = {
+    'capturedAt': datetime.now(timezone.utc).isoformat(),
+    'scope': 'Manual review of mobile_backend-owned M3B1 increment; root/product-owned protection and quantity lifecycle reviewed separately by their owners.',
+    'sourceCount': len(files),
+    'files': files,
+    'testSources': [{'path': n, 'sha256': hashlib.sha256(Path(n).read_bytes()).hexdigest()} for n in tests],
+    'limits': 'Current review metadata, not a substitute for before/after execution manifests or the final root commit security scan.'
+}
+Path('work/m3b1/backend-security-source-hashes.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+print(json.dumps({'sourceCount': len(files), 'testSourceCount': len(tests)}))

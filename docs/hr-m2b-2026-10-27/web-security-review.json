@@ -1,0 +1,277 @@
+{
+  "baselineCommit": "66afe34c3dddb3991a90b8ac49a9d55e6b4dded0",
+  "scope": "M2-B added Web runtime, route, navigation hunks and hr.attendance.* translations; server/Android/deterministic scan owned separately.",
+  "checklist": ".claude/skills/security-scan/references/checklist.md",
+  "files": [
+    {
+      "path": "src/blocks/hr/attendance-workspace.tsx",
+      "sha256": "d4fa2b8e92ce14d93e0d4b6584cd2ad502c048653f2ca23eddf2801dc2591f36",
+      "coverage": "会话门控、companyId URL优先、user/company query key、切公司卸载、返回URL固定本地路由；bootstrap错误不保留旧内容。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/attachments.tsx",
+      "sha256": "a852502d16f177d673219f6ba86298945ea1eb4fb6280781d015ecfb86984b34",
+      "coverage": "只构造固定同源私有下载路径，URLSearchParams编码；文件名React文本；上传company/person/date/purpose固定上下文，体积/MIME客户端检查及后端再次判定；晚响应只触达原已卸载表单。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/calculation.tsx",
+      "sha256": "de7e2ccf032cd88f359c994aa3b75b0f9f8960f24a2ecbe981bd4f3db7992bb8",
+      "coverage": "真实来源POST查询按user/company/person/date/flags键隔离；禁止客户端提交observed；按钮依当前结果canSave/canCreateDrafts；旧数据refetch时隐藏；金额不在客户端计算。 本次sourceCurrent为独立服务事实，保存结果顶部明确来源仍有效/变化；字段缺失保持旧兼容说明，不从canCreateDrafts推断。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/clock.tsx",
+      "sha256": "8bd9f8fee75b5c15ee986927541732c70bd183093eabba204c837c4e449f7d53",
+      "coverage": "原事件payload固定重试；expectedPersonId/serverClock/version明确；区分accepted/review/rejected；localStorage仅随机安装ID，无GPS/照片/凭据；无Web持久离线成功假象。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/common.tsx",
+      "sha256": "8c3fcf3563e63b5dc296aaa3152e6c136885283aa54c14841b6fdb03101c4b7e",
+      "coverage": "QueryBody在pending/refetch/error隐藏旧数据，错误不继续显示详情；代码只映射静态翻译并通用兜底；React节点输出无HTML解释。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/company.tsx",
+      "sha256": "4409ad8fc20cce76cf94dda79c5db93e410000165f8fe1bea8118a404e494a93",
+      "coverage": "按服务capability展示本人/团队/维护入口；公司卸载清状态；本轮修复personId/能力变化key重挂载，清旧receipt/pending/forms/details/location。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/correction-form.tsx",
+      "sha256": "b00658e51e49634b54378c9376f005fee0e4303b342617f7a6cfc60f9d071b0e",
+      "coverage": "冻结base指纹、原操作与目标版本；指纹变化禁提交；附件尚未上传/进行中禁提交；supersedesId仅跟随已有批准更正；原因文本且限长。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/corrections.tsx",
+      "sha256": "d4bfd2c7c3702da54d6ad902c8947658d78b450187b0cff187edce64910ec84a",
+      "coverage": "精确id重新读，canReview/canCancel能力与pending状态由后端；理由版本必填；同源固定命令，403等使查询重验并清旧显示。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/days.tsx",
+      "sha256": "925a1031d03076c7f45909678637e24e0d68cb893c778bec9781e19e002c4c82",
+      "coverage": "按授权month/date读取，outside_scope无动作；逐行占位/更正capability；source事件与工时精确导航；筛选改为后端实际具体码及综合待核，移除永远空的类别。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/event-evidence.tsx",
+      "sha256": "28a613aa833ad25622b5300570d7d90f420b8ce49e51f499264d85203b2192c0",
+      "coverage": "原始/有效分别展示，位置仅canReadPreciseLocation允许；文本/数字React输出；附件不隐式加载；人脸与活体状态单列不等于GPS证明。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/events.tsx",
+      "sha256": "b2f758536dffa098f82044a5ae26c9377c5e7993966b8f561297a692c1eaf663",
+      "coverage": "服务分页/total与精确id；month/date/person/site/disposition固定字段，变筛选回页1；只canOpen展示详情，授权重验。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/fences.tsx",
+      "sha256": "961a628893d5fde2c778690224af311f62fd0217f8c345acd86a69589532296f",
+      "coverage": "管理入口由父capability控制，服务再次授权；草稿/发布采用id+CAS，站点在链内固定；明确数字范围，0坐标有效，版本与发布修订文案不混同。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/location.tsx",
+      "sha256": "c100d2600cd780e626da90377628dfc4e20ede658493cc1c4615e04d4d781cd9",
+      "coverage": "仅用户点击调用前台geolocation；卸载/generation拒晚回调；monotonic年龄增加；无第三方位置请求，精确坐标仅授权详情；记录版本与发布修订区分。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/operation-editor.tsx",
+      "sha256": "aea32df1feb3d7c28d68a8fb41136bc1f2b5e5aae16abd4766b8f489b2f9244c",
+      "coverage": "分页选择真实原事件/组，保存outcomeVersion和固定clientRef；不传客户端before；公司本地时区唯一映射，DST gap/fold拒猜；服务重验日期工地。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/person-picker.tsx",
+      "sha256": "249d34e3b1ead2e99421b87ce3b13d7d2279405667dc2b477075f8d707fa2f2e",
+      "coverage": "人员候选服务器按月份范围分页，query key含上下文；选择只使用返回id；字符串文本显示。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/site-picker.tsx",
+      "sha256": "10ddd41980b35c187406045839c43232851272ce4fa1f2e00dac0b4556c171fb",
+      "coverage": "工地候选服务器按人员/日期分页，已选id精确加载，不扫描首20条；参数固定与编码，关闭旧范围错误时不加载详情。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/time-detail.tsx",
+      "sha256": "04b48d2ef48120d594b0f147ddba719b57256a0bf313307ec47d596e480a8c9d",
+      "coverage": "mobile/timesheets?id精确读取现有鉴权，user/company/id键，无权空态；既有can*决定更正/审批/作废，变版本后重验考勤；正常/OT/休息取服务字段。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/time.ts",
+      "sha256": "60374fd0da11328872cec5cf2f5f4dfb735ce829ef0c191d4c6ebfd11d34a819",
+      "coverage": "严格日期分钟形状，公司时区offset候选唯一才接受；无shell/URL/HTML；8项日期边界测试为独立算法证据。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/attendance-workspace/use-attendance.ts",
+      "sha256": "e0ca822c63cc7ac9eb9a8b3915741be975be900d7b5700837c713263fe33f2b2",
+      "coverage": "所有query按user/company/view/params隔离+AbortSignal+gcTime0；写固定同源API和payload幂等；卸载不刷新别的上下文；权限/版本错误重验当前prefix。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/routes/hr-attendance.tsx",
+      "sha256": "1539df5e548fa948f254080b7a3e669373d2db52de5366142d547f2d6ac637f2",
+      "coverage": "只挂载固定工作台，不信URL公司为权限；认证由UI入口/后端共同实施，无重定向拼接任意域。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "d2b1afe1f0bcbb04e2e290ad137c85ee1296d653119d80266f6b8ade6a6a9ad5",
+      "coverage": "仅本批导航diff：固定/hr-attendance且编码当前companyId；实际访问权限由目的页API决定。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "sha256": "4ddb05a1084ac6341a1e6ccf78211b28865d152bf7444bb33c7315328881341d",
+      "coverage": "仅本批导航diff：存在当前company才展示，固定本地route和编码companyId；不授予额外团队范围。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "9773ddaf4525f8332a4283091b87582e54da1fd39ab642f14b386435f3da7af6",
+      "coverage": "仅本批导航diff：固定本地route及当前companyId；finance点入仍由configuration/API拒绝无绑定考勤数据。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "messages/en.json",
+      "sha256": "826fbabe459ccea1b74b0e4fb33517abe85048aa088d26cb4451e13439c1ef37",
+      "coverage": "仅本批hr.attendance.*新增/更新键；纯静态提示，无凭据、外部URL或HTML执行；人工/GPS/识别/模拟状态区分。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "5e5274b4a04df3ca05c2665e120968673f731513a24f10f6202555522d415a22",
+      "coverage": "与en考勤键成对；状态/用途/版本/未知值均有中文，说明非现场身份与非自动扣薪；翻译键数不作为UI验收数。",
+      "result": "reviewed_no_remaining_high_or_medium_in_scope"
+    }
+  ],
+  "remainingHigh": 0,
+  "remainingMedium": 0,
+  "fixedFindings": [
+    {
+      "id": "WEB-SEC-01",
+      "severity": "MEDIUM",
+      "file": "src/blocks/hr/attendance-workspace/company.tsx",
+      "trigger": "Same signed-in user and company is rebound to another employee or changes capability while Panels remains mounted.",
+      "before": "Prior receipt, pending payload, selected details and local form could remain after refreshed configuration.",
+      "after": "Panels key includes current personId and capabilities; React unmount resets all nested local state.",
+      "verification": "Static branch inspection + TypeScript; actual browser rebinding is pending root verification, not claimed passed."
+    }
+  ],
+  "correctnessFixes": [
+    "Only backend-returned concrete anomaly codes and evidence_review_required are selectable.",
+    "Fence record version differs from published revision; both labels explicit.",
+    "Attendance uses rounded minutes label, not manual simulation label.",
+    "Exact generated timesheet exposes authoritative normal/OT/break minutes.",
+    "approved_manual_correction explicitly says approved; it no longer falls back to an unresolved-record notice.",
+    "Saved calculation explicitly displays sourceCurrent at the top; capabilities are not interpreted as source freshness."
+  ],
+  "reasonCodeCoverage": {
+    "checkedCodes": [
+      "absence_candidate",
+      "ambiguous_attendance",
+      "ambiguous_timestamp",
+      "approved_leave_overlap",
+      "approved_manual_correction",
+      "assignment_conflict",
+      "assignment_missing",
+      "attendance_device_signals_not_identity_proof",
+      "break_outside_observed_ignored",
+      "break_union",
+      "break_without_open",
+      "calendar_day_split",
+      "calendar_unconfigured",
+      "capture_in_future",
+      "capture_offline",
+      "capture_too_old",
+      "clock_version_changed",
+      "dst_transition_requires_review",
+      "duplicate_in",
+      "duplicate_out",
+      "early",
+      "early_minimum",
+      "early_rounding",
+      "employee_inactive",
+      "event_key_or_version_conflict",
+      "evidence_review_required",
+      "fence_not_configured",
+      "fence_version_mismatch",
+      "grace_anomaly_only",
+      "holiday_minimum",
+      "holiday_rounding",
+      "identity_or_scope_changed",
+      "interval_too_long",
+      "late",
+      "late_minimum",
+      "late_rounding",
+      "leave_deduction",
+      "legacy_face_evidence",
+      "location_accuracy_missing",
+      "location_boundary_uncertain",
+      "location_coordinates_missing",
+      "location_denied",
+      "location_from_future",
+      "location_low_accuracy",
+      "location_mock_reported",
+      "location_not_requested",
+      "location_outside",
+      "location_review_required",
+      "location_stale",
+      "location_time_missing",
+      "location_unavailable",
+      "max_work_exceeded",
+      "missing_break_end",
+      "missing_calendar_day",
+      "missing_in",
+      "missing_observations",
+      "missing_out",
+      "nested_break",
+      "no_assignment",
+      "no_closed_work_intervals",
+      "no_complete_work_minutes",
+      "no_work_observations",
+      "observed_union",
+      "open_session",
+      "orphan_break_end",
+      "orphan_out",
+      "out_during_break",
+      "outside_business_window",
+      "planned_minutes",
+      "rest_minimum",
+      "rest_rounding",
+      "session_closed",
+      "session_identity_mismatch",
+      "session_overlap",
+      "shift_not_effective",
+      "short_work",
+      "site_inactive",
+      "site_mismatch",
+      "stale_live_capture",
+      "subminute_truncated",
+      "timezone_changed",
+      "too_many_intervals",
+      "unconfirmed_early_overtime",
+      "unconfirmed_late_overtime",
+      "upload_not_committed"
+    ],
+    "count": 85,
+    "missing": [],
+    "unknownFallbackPreserved": true
+  },
+  "translationPairs": 369,
+  "limitations": [
+    "No new browser/API runtime action was performed by this audit.",
+    "Application server and Android security review plus deterministic staged/worktree scan are separate.",
+    "Already-displayed authorized data cannot be remotely erased before a fresh response; failed/refetching queries hide stale detail and backend rechecks writes."
+  ],
+  "latestVerification": "Web sourceCurrent display: static branch review and tsc exit 0; final browser read is separately reported."
+}

@@ -1,0 +1,107 @@
+- main:
+  - link "返回":
+    - /url: /zh/hr
+    - text: 返回
+  - button "English"
+  - heading "工资结算" [level=1]:
+    - text: 工资结算
+  - paragraph: 复核工时、津贴与假期来源，审核后明确发布冻结工资明细。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - navigation "工资结算":
+    - button "工资记录"
+    - button "建立来源工资"
+    - button "计薪政策"
+    - button "刷新"
+    - link "打开工资更正":
+      - /url: /zh/hr-payroll-adjustments?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&scope=management
+  - paragraph: 归属月与实际覆盖月同时填写时，列表仅显示同时符合两者的单据。
+  - generic: 工资归属月份
+  - textbox "工资归属月份"
+  - generic: 实际覆盖月份
+  - textbox "实际覆盖月份"
+  - generic: 状态
+  - combobox "状态":
+    - option "全部" [selected]
+    - option "草稿"
+    - option "已批准"
+    - option "已作废"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 100.00
+    - paragraph: 2026-09-01 – 2026-09-30 · 更正应付期间
+    - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-28"
+    - paragraph: 更正应付 · 已批准 · 尚未发布
+    - button "查看明细"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 100.00
+    - paragraph: 2026-09-01 – 2026-09-30 · 更正应付期间
+    - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-28"
+    - paragraph: 更正应付 · 已批准 · 尚未发布
+    - button "查看明细"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 200.00
+    - paragraph: 2026-09-01 – 2026-09-30 · 更正应付期间
+    - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-28"
+    - paragraph: 更正应付 · 已批准 · 尚未发布
+    - button "查看明细"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 1,000.00
+    - paragraph: 2026-08-01 – 2026-08-31 · 常规日期范围
+    - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-20"
+    - paragraph: 来源工资 · 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 12:57:57"
+    - button "查看明细"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 1,000.00
+    - paragraph: 2026-09-01 – 2026-09-30 · 常规日期范围
+    - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-20"
+    - paragraph: 来源工资 · 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 12:57:48"
+    - button "查看明细"
+  - generic: "总计: 5 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+- region "Notifications alt+T"

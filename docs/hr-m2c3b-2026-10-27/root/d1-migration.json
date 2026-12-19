@@ -1,0 +1,23 @@
+{
+  "provider": "isolated-local-workerd-d1",
+  "migration": "migrations/d1/0009_work_quantities.sql",
+  "statements": 13,
+  "oldTables": 98,
+  "oldDataUnchanged": true,
+  "newTablesInitiallyEmpty": true,
+  "foreignKeyViolations": 0,
+  "constraints": [
+    "one revision per policy chain",
+    "valid policy JSON",
+    "confirmed requires actor and timestamp",
+    "replacement FK",
+    "person FK",
+    "line requires matching policy kind",
+    "line index unique",
+    "active claim unique",
+    "released claim reusable"
+  ],
+  "sourceSha256": "f57d3beb5199725b51c0f1bc412da0c127a960be3cc9c1d021f79097a38842ae",
+  "migrationSha256": "73af2e001678c293160f29af090191acf10c027a30844623f31d227768a5f11d",
+  "passed": true
+}

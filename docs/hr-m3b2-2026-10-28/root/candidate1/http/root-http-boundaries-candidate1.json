@@ -1,0 +1,105 @@
+{
+  "candidate": "candidate1",
+  "base": "http://127.0.0.1:3208",
+  "scope": "Real HTTP authorization/transport boundary probes; no browser or successful business writes",
+  "results": [
+    {
+      "name": "anonymous configuration",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "cacheControl": "private, no-store",
+      "bodySha256": "eaa2c9a6e7cc812f35afb4c68be0305118e2e7b5a0b385be9d645c87058f49d2",
+      "passed": true
+    },
+    {
+      "name": "anonymous POST",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "cacheControl": "private, no-store",
+      "bodySha256": "eaa2c9a6e7cc812f35afb4c68be0305118e2e7b5a0b385be9d645c87058f49d2",
+      "passed": true
+    },
+    {
+      "name": "foreign Origin",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "cacheControl": "private, no-store",
+      "bodySha256": "279c02f4df25dbd2783c13a338049f467554bf14a01d469c61dfc0840af72037",
+      "passed": true
+    },
+    {
+      "name": "cross-site fetch",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "cacheControl": "private, no-store",
+      "bodySha256": "307fdd062ea440c01450061c60ed53693fe622edc75d2aa70f7ddf74055c2dff",
+      "passed": true
+    },
+    {
+      "name": "employee configuration permissions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "cacheControl": "private, no-store",
+      "bodySha256": "81010b67f1d6ae797152f1957d6f29289a0a69e97398b697b8bb35519277c251",
+      "passed": true
+    },
+    {
+      "name": "HR cannot read finance originals",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "cacheControl": "private, no-store",
+      "bodySha256": "8cb9eed711cf257cf57fe28cddea9a14f61fa7c26c5d4f6d59fc3d11fc0a5f18",
+      "passed": true
+    },
+    {
+      "name": "foreman cannot read management cases",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "cacheControl": "private, no-store",
+      "bodySha256": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "passed": true
+    },
+    {
+      "name": "employee cannot read original management valuation",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "cacheControl": "private, no-store",
+      "bodySha256": "8cb9eed711cf257cf57fe28cddea9a14f61fa7c26c5d4f6d59fc3d11fc0a5f18",
+      "passed": true
+    },
+    {
+      "name": "unowned company denied",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "cacheControl": "private, no-store",
+      "bodySha256": "298b6b624d1cdbf27b708677605ea616eefd771e7890d51c3211dfd0b184147c",
+      "passed": true
+    },
+    {
+      "name": "missing acknowledgement receipt",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "cacheControl": "private, no-store",
+      "bodySha256": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "passed": true
+    },
+    {
+      "name": "non-JSON content type",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "cacheControl": "private, no-store",
+      "bodySha256": "ae1faec42a8ff72bde1882253cbcc6453e93b6b2d28526aec83a08472eb15641",
+      "passed": true
+    },
+    {
+      "name": "request beyond 1 MiB",
+      "expectedStatus": 413,
+      "actualStatus": 413,
+      "cacheControl": "private, no-store",
+      "bodySha256": "c73a9818e008eb1f98c4b4316bfaefa94cb0e073a5da713e87b12933e6fb07b5",
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "capturedAt": "2026-10-28T04:59:34.183Z"
+}

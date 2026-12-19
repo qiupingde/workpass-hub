@@ -1,0 +1,61 @@
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ candidate form labels exist in all supported languages (1.3639ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ family correction retries the original request after lost (258.8617ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ family correction retries the original request after invalid receipt (10.3686ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ permission denial after a lost response hides sensitive form data (9.6881ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ an explicit validation failure keeps the draft protected until cancel (9.6867ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ submission does not reach the server if recovery metadata cannot be stored (7.071ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✖ opening correction after the family record changes uses the latest values (6.9996ms)
+✖ an open correction submits the version it was based on if the record changes (8.6588ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 6
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53055.2136
+
+✖ failing tests:
+
+test at tests\hr-family-correction-candidate-ui.test.tsx:1:5860
+✖ opening correction after the family record changes uses the latest values (6.9996ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'Old name'
+  - 'Updated name'
+
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-family-correction-candidate-ui.test.tsx:259:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'Old name',
+    expected: 'Updated name',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-family-correction-candidate-ui.test.tsx:1:6618
+✖ an open correction submits the version it was based on if the record changes (8.6588ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  2 !== 1
+
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-family-correction-candidate-ui.test.tsx:285:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

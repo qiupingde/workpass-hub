@@ -1,0 +1,17 @@
+✔ bank cash operations reject non-SGD historical data and concurrent currency changes (1793.0597ms)
+✔ test-only payment review gate blocks bank payment pathways without affecting other tenants (662.7937ms)
+✔ in-flight recovery candidate requires prior artifact, submission and an independent checker (715.1361ms)
+✔ in-flight recovery drafts reject beneficiaries and can be independently closed (309.5557ms)
+✔ in-flight recovery rejects damage to another frozen item even after preflight (466.2235ms)
+✔ in-flight freeze captures export that commits immediately before the enable transaction (336.0314ms)
+✔ in-flight freeze retains a submission racing either side of enabling review (438.026ms)
+✔ payment review gate never queries candidate storage outside its test-only switch (0.9415ms)
+✔ test-only review mode races fail closed for bank creation, export, download and reconciliation (636.4532ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20570.9734

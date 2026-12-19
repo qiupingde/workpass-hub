@@ -1,0 +1,56 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveManagedLeaveQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveManagedLeaveQaTest:
+INSTRUMENTATION_STATUS: test=policyPreviewWithdrawalStagesBalancesAndPrivateCalendar
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveManagedLeaveQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'leave-approve-31b68cf7-9394-475f-8e84-3b0aa4b87984')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.approve(LiveManagedLeaveQaTest.kt:49)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(LiveManagedLeaveQaTest.kt:93)
+
+INSTRUMENTATION_STATUS: stream=
+Error in policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(com.workpasshub.android.LiveManagedLeaveQaTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'leave-approve-31b68cf7-9394-475f-8e84-3b0aa4b87984')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.approve(LiveManagedLeaveQaTest.kt:49)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(LiveManagedLeaveQaTest.kt:93)
+
+INSTRUMENTATION_STATUS: test=policyPreviewWithdrawalStagesBalancesAndPrivateCalendar
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 50.236
+There was 1 failure:
+1) policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(com.workpasshub.android.LiveManagedLeaveQaTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (TestTag = 'leave-approve-31b68cf7-9394-475f-8e84-3b0aa4b87984')
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.approve(LiveManagedLeaveQaTest.kt:49)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(LiveManagedLeaveQaTest.kt:93)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

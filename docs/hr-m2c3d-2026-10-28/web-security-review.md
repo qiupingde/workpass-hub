@@ -1,0 +1,53 @@
+# C3D Web 人工安全复核
+
+按照仓库[security-scan技能](../../.claude/skills/security-scan/SKILL.md)及[检查清单](../../.claude/skills/security-scan/references/checklist.md)复核本批Web改动。覆盖32个运行文件和1个客户端测试文件；逐项SHA见[冻结输入](web-source-manifest.json)。这是本方Web差异复核，不替代root确定性扫描、后端和Android报告。
+
+## 结论及已修复发现
+
+本方复核范围没有待修HIGH/MEDIUM。发现的可达恢复缺口已修并在C5真实复验：C4已成功授额但回包丢失，恢复查询遇真实403后删除原信封，重新授权只能回空表。Webv5区分首次拒绝与未知后的恢复；临时公司失权仅隐藏旧私密内容，原请求仍在origin/user/company限定存储中，恢复原身份后才允许核对。显式退出、换人、过期仍清理。C5实际网络截断→403→撤权时reload→恢复身份→reload→原POST重试回原lot，代理及数据库确认三hash一致且单次入账；[Web W12](web-results.json)、[独立证明](backend/web-entitlement-recovery-c5-results.json)。C4失败证据不覆盖。
+
+此外C3本人应计错误管理门禁及选人接口已改为当前绑定；C4本人实际入账通过。工资blocker仍允许HR驳回，真实W11及独立HTTP读回无退款。上述都是具体复现路径，不把工具扫描clean等同于没有所有风险。
+
+## 逐文件覆盖
+
+| 文件                                                                                                                 | 手工检查重点与结论                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [messages/en.json](../../messages/en.json)                                                                           | 双语纯文本；未知/来源未核验/已入账与尚未预占明确，不含凭据、真实人员或运行配置。React插值转义；没有执行指令。                                                                                       |
+| [messages/zh.json](../../messages/zh.json)                                                                           | 双语纯文本；未知/来源未核验/已入账与尚未预占明确，不含凭据、真实人员或运行配置。React插值转义；没有执行指令。                                                                                       |
+| [src/blocks/hr/conflicts/record-detail.tsx](../../src/blocks/hr/conflicts/record-detail.tsx)                         | 导航/接点保留当前companyId并编码；渲染当前会话能力。未引入任意HTML、外部URL、LLM动作、命令/SQL执行或新依赖；入口不代替API权限。                                                                     |
+| [src/blocks/hr/employee-workspace.tsx](../../src/blocks/hr/employee-workspace.tsx)                                   | 导航/接点保留当前companyId并编码；渲染当前会话能力。未引入任意HTML、外部URL、LLM动作、命令/SQL执行或新依赖；入口不代替API权限。                                                                     |
+| [src/blocks/hr/foreman-workspace.tsx](../../src/blocks/hr/foreman-workspace.tsx)                                     | 导航/接点保留当前companyId并编码；渲染当前会话能力。未引入任意HTML、外部URL、LLM动作、命令/SQL执行或新依赖；入口不代替API权限。                                                                     |
+| [src/blocks/hr/leave-entitlements-workspace.tsx](../../src/blocks/hr/leave-entitlements-workspace.tsx)               | 导航/接点保留当前companyId并编码；渲染当前会话能力。未引入任意HTML、外部URL、LLM动作、命令/SQL执行或新依赖；入口不代替API权限。                                                                     |
+| [src/blocks/hr/leave-entitlements/accounts.tsx](../../src/blocks/hr/leave-entitlements/accounts.tsx)                 | lots/ledger/cycles服务器分页，精确ID新读取，账户数值直接使用服务投影；不从前20条求余额。管理原因/动作按服务可见字段；本人无年度管理权。                                                             |
+| [src/blocks/hr/leave-entitlements/common.tsx](../../src/blocks/hr/leave-entitlements/common.tsx)                     | React转义所有说明/理由，不使用HTML执行；QueryBody先检查fetch/error后渲染；day/minute独立，合法0与unknown不同，分配不直显技术lot UUID。                                                              |
+| [src/blocks/hr/leave-entitlements/company.tsx](../../src/blocks/hr/leave-entitlements/company.tsx)                   | 按当前configuration能力控制管理页/本人页；加载/错误隐藏旧内容。self accrual与manager picker区分，绑定变化重建，当前公司键隔离。                                                                     |
+| [src/blocks/hr/leave-entitlements/funding-editor.tsx](../../src/blocks/hr/leave-entitlements/funding-editor.tsx)     | 原生字段编辑、政策key单位/模式冻结，明确有效期/结转上限/代数，输入由validation与服务器共同限制；不是JSON执行器。                                                                                    |
+| [src/blocks/hr/leave-entitlements/grants.tsx](../../src/blocks/hr/leave-entitlements/grants.tsx)                     | HR才使用选人；本人应计使用当前person绑定。授额/应计先服务端预览，提交原字段+fingerprint，未知写不换key；来源候选非自由执行指令。                                                                    |
+| [src/blocks/hr/leave-entitlements/legacy-transfer.tsx](../../src/blocks/hr/leave-entitlements/legacy-transfer.tsx)   | 明确全部年度永久关账影响，目标仅minute；预览完整input+fingerprint再确认，不能前端改旧余额。C5真实转入和旧approved退款已验。                                                                         |
+| [src/blocks/hr/leave-entitlements/maintenance.tsx](../../src/blocks/hr/leave-entitlements/maintenance.tsx)           | 维护为显式预览/确认，金额来自服务；过期子carry明确显示，GET不触发维护。C4迟办2天立即过期实际通过。                                                                                                  |
+| [src/blocks/hr/leave-entitlements/pickers.tsx](../../src/blocks/hr/leave-entitlements/pickers.tsx)                   | person/PH候选真实授权分页；canSelect=false禁选，候选加载失败不借缓存旧条；所有查询参数URL编码。                                                                                                     |
+| [src/blocks/hr/leave-entitlements/preview.tsx](../../src/blocks/hr/leave-entitlements/preview.tsx)                   | 无副作用POST预览；输入JSON完整匹配才展示可提交结果，abort前一预览/卸载；401/403/404重验配置。                                                                                                       |
+| [src/blocks/hr/leave-entitlements/recovery-cleanup.tsx](../../src/blocks/hr/leave-entitlements/recovery-cleanup.tsx) | 显式退出/换用户或会话身份无效清旧恢复项；暂时公司membership403不等于会话换人。清理仅本模块前缀，无跨模块Storage删除。                                                                               |
+| [src/blocks/hr/leave-entitlements/recovery.ts](../../src/blocks/hr/leave-entitlements/recovery.ts)                   | 动作allowlist、company及key长度验证、JSON深拷贝；首次合法4xx才确定拒绝，恢复错误始终未知。复用origin/user/company、24小时/512KiB限制，不保存凭据或响应。                                            |
+| [src/blocks/hr/leave-entitlements/revocations.tsx](../../src/blocks/hr/leave-entitlements/revocations.tsx)           | canReview/canCancel权威；工资blocker只禁approved不禁rejected，理由必填。实际非自审/本人→HR批准及工资拒绝退款两路径已验。                                                                            |
+| [src/blocks/hr/leave-entitlements/source-record.tsx](../../src/blocks/hr/leave-entitlements/source-record.tsx)       | 仅服务端canOpenRecord显示精确ID请求；原leave/calculation API再鉴权，QueryBody在加载/错误时不显示上次详情；不构造任意URL，不把不可读当零。                                                           |
+| [src/blocks/hr/leave-entitlements/use-entitlements.tsx](../../src/blocks/hr/leave-entitlements/use-entitlements.tsx) | 单飞写入、明确首次发送/未知恢复阶段；原载荷/键先存再发。恢复GET或原样POST失败均不能否定先前执行；成功回执才清。临时公司失权隐藏内容，信封仅原identity隔离保留。C5真实403→恢复→reload→同键POST已验。 |
+| [src/blocks/hr/leave-entitlements/validation.ts](../../src/blocks/hr/leave-entitlements/validation.ts)               | 纯字段校验及准确整数tick处理，日期往返验证、单位无默认换算；self/manager目标切换测试防旧target残留。                                                                                                |
+| [src/blocks/hr/leave-workspace.tsx](../../src/blocks/hr/leave-workspace.tsx)                                         | 导航/接点保留当前companyId并编码；渲染当前会话能力。未引入任意HTML、外部URL、LLM动作、命令/SQL执行或新依赖；入口不代替API权限。                                                                     |
+| [src/blocks/hr/leave-workspace/balances.tsx](../../src/blocks/hr/leave-workspace/balances.tsx)                       | 新funding从服务端账户投影展示，旧legacy保留原口径；closed旧policy隐藏通用调额和应计，不能由客户端重开。                                                                                             |
+| [src/blocks/hr/leave-workspace/policy-draft.tsx](../../src/blocks/hr/leave-workspace/policy-draft.tsx)               | 原生策略表单复用funding规则；服务版本及同链字段限制不由客户端伪造，草稿保存与发布分别明确。发布旧批次不回填当前配置。                                                                               |
+| [src/blocks/hr/leave-workspace/policy-editor.tsx](../../src/blocks/hr/leave-workspace/policy-editor.tsx)             | 原生策略表单复用funding规则；服务版本及同链字段限制不由客户端伪造，草稿保存与发布分别明确。发布旧批次不回填当前配置。                                                                               |
+| [src/blocks/hr/leave-workspace/request-card.tsx](../../src/blocks/hr/leave-workspace/request-card.tsx)               | 根据服务canRequestRevocation/摘要canOpen提供精确入口，pending撤回与approved撤销独立；不以角色硬编码替代当前capability。                                                                             |
+| [src/blocks/hr/leave-workspace/request-form.tsx](../../src/blocks/hr/leave-workspace/request-form.tsx)               | M1预览变化即失效，提交绑定fundingFingerprint；完整原动作进恢复层，未前端乐观扣余额。组件以user/company重建，无跨身份迟到响应复用。                                                                  |
+| [src/blocks/hr/leave-workspace/requests.tsx](../../src/blocks/hr/leave-workspace/requests.tsx)                       | M1预览变化即失效，提交绑定fundingFingerprint；完整原动作进恢复层，未前端乐观扣余额。组件以user/company重建，无跨身份迟到响应复用。                                                                  |
+| [src/blocks/hr/workspace/navigation.tsx](../../src/blocks/hr/workspace/navigation.tsx)                               | 导航/接点保留当前companyId并编码；渲染当前会话能力。未引入任意HTML、外部URL、LLM动作、命令/SQL执行或新依赖；入口不代替API权限。                                                                     |
+| [src/lib/hr-leave-entitlements-client.ts](../../src/lib/hr-leave-entitlements-client.ts)                             | typed通用apiGet/apiPost；固定内部endpoint、URLSearchParams编码、AbortSignal用于读取/预览；无裸fetch/服务器凭据/任意外部URL。                                                                        |
+| [src/routes/\_\_root.tsx](../../src/routes/__root.tsx)                                                               | 只增加全局身份恢复清理组件，不改变认证或权限模型；其他功能仍原入口。                                                                                                                                |
+| [src/routes/hr-leave-entitlements.tsx](../../src/routes/hr-leave-entitlements.tsx)                                   | 路由只挂载页面，实际会话/公司和服务端鉴权保持；没有把搜索参数当权限授权。                                                                                                                           |
+| [tests/hr-leave-entitlements-web.test.ts](../../tests/hr-leave-entitlements-web.test.ts)                             | 9项合成测试：单位/FEFO载荷冻结、当前绑定、损坏响应、首次vs恢复4xx及有界隔离。没有真实账户、主DB或外发调用；真实浏览器不由此替代。                                                                   |
+
+## 复验边界
+
+[9项客户端测试](web/web-client-tests-recovery-v5.txt)、[v5类型检查](web/web-tsc-recovery-v5.txt)通过。C5浏览器只针对最终修复与legacy完整链复验；C4其他实际流程保留其时点，没有冒称全量C5重复。普通原生表单字段没有HTML注入执行点；本批没有新增上传、外发、支付、动态执行或第三方包。敏感请求在同源同标签sessionStorage有界保存，不承诺抵御同源XSS或本机恶意扩展；服务器每次重新鉴权。
+
+未知恢复是手动核对/原样重试，不会因为GET404或现在403/409就判定先前没有提交。暂时公司权限失效期间不提供恢复操作，也不显示原载荷；恢复当前身份后仍由服务重新鉴权。跨站/跨人/真实生产环境攻击演练不在本报告宣称范围内。

@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './script-fonts.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Latin fonts retain their existing imports; script subsets are self-hosted
+   through script-fonts.css. Chinese retains the existing local font stack. */
+:root {
+  --font-script-fallback:
+    'Noto Sans Bengali', 'Noto Sans Myanmar', 'Noto Sans Thai',
+    'Noto Sans Devanagari', 'Noto Sans Tamil';
+  --font-app-sans:
+    'Inter Variable', 'Inter', var(--font-script-fallback), -apple-system,
+    'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif;
+  --font-serif-display: 'Libre Baskerville', serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-app-sans);
+  /* CJK serif glyphs use locally-installed fonts — a Chinese serif webfont
+     ships 300+ @font-face subsets (~100KB render-blocking CSS on every page)
+     and is not worth it for headings. */
+  --font-serif:
+    var(--font-serif-display), var(--font-script-fallback), ui-serif, Georgia,
+    Cambria, 'Times New Roman', 'Noto Serif SC', 'Source Han Serif SC',
+    'Songti SC', 'SimSun', Times, serif;
+}
+
+/* Inherited :lang matches also cover popovers and form controls. Tracking
+   utilities must not separate combining marks or connected script glyphs. */
+:where(:lang(bn), :lang(my), :lang(th), :lang(hi), :lang(ta)) {
+  letter-spacing: normal;
+  font-synthesis: none;
+}
+
+@layer base {
+  :root {
+    --background: #f5f8f7;
+    --foreground: #192a38;
+    --card: #ffffff;
+    --card-foreground: #192a38;
+    --popover: #ffffff;
+    --popover-foreground: #192a38;
+    --primary: #08756b;
+    --primary-foreground: #ffffff;
+    --secondary: #dce9ed;
+    --secondary-foreground: #24434d;
+    --muted: #eaf0f1;
+    --muted-foreground: #4c6268;
+    --accent: #d3f4ec;
+    --accent-foreground: #124d45;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: #d9e5e1;
+    --input: #afc1bc;
+    --ring: #08756b;
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.714);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.75rem;
+    --sidebar: oklch(0.988 0.003 75);
+    --sidebar-foreground: oklch(0.275 0.007 60);
+    --sidebar-primary: #08756b;
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.948 0.006 75);
+    --sidebar-accent-foreground: oklch(0.275 0.007 60);
+    --sidebar-border: oklch(0.908 0.005 75);
+    --sidebar-ring: oklch(0.708 0 0);
+  }
+
+  .dark {
+    --background: #101c24;
+    --foreground: #e5edf2;
+    --card: #182630;
+    --card-foreground: #e5edf2;
+    --popover: #182630;
+    --popover-foreground: #e5edf2;
+    --primary: #75d8c7;
+    --primary-foreground: #003c35;
+    --secondary: #2b4651;
+    --secondary-foreground: #d7ecf4;
+    --muted: #263c46;
+    --muted-foreground: #b9ccc9;
+    --accent: #005048;
+    --accent-foreground: #b0f5e6;
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: #3b504f;
+    --input: #678582;
+    --ring: #75d8c7;
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.18 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.205 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Only the inherited prose baseline changes. Component leading utilities,
+     table row metrics and input sizes continue to control their own layout. */
+  body:where(:lang(bn), :lang(my), :lang(th), :lang(hi), :lang(ta)) {
+    line-height: 1.75;
+  }
+
+  @keyframes drift-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(6%, -4%, 0) scale(1.1);
+    }
+  }
+  @keyframes drift-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-5%, 5%, 0) scale(0.95);
+    }
+  }
+  @keyframes drift-c {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(4%, 6%, 0) scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-drift-a,
+    .animate-drift-b,
+    .animate-drift-c {
+      animation: none !important;
+    }
+  }
+}

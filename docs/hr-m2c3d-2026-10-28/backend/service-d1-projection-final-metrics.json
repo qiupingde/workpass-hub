@@ -1,0 +1,54 @@
+{
+  "provider": "local-workerd-d1",
+  "scope": "Actual service calls; excludes HTTP authentication and production latency/CPU guarantees.",
+  "measurements": [
+    {
+      "label": "funding-preview-300-live-capacity",
+      "calls": 13,
+      "batches": 3,
+      "statements": 16,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 1340,
+      "maxBindingsPerStatement": 5,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 1173,
+      "failedCalls": 0
+    },
+    {
+      "label": "funding-preview-300-live-prefix240",
+      "calls": 13,
+      "batches": 3,
+      "statements": 16,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 1340,
+      "maxBindingsPerStatement": 5,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 1173,
+      "failedCalls": 0
+    },
+    {
+      "label": "funding-submit-240-allocations",
+      "calls": 19,
+      "batches": 4,
+      "statements": 1003,
+      "maxStatementsPerBatch": 982,
+      "maxSqlBytes": 1340,
+      "maxBindingsPerStatement": 18,
+      "maxBoundValueBytes": 38959,
+      "totalBoundBytes": 234507,
+      "failedCalls": 0
+    },
+    {
+      "label": "funding-cancel-240-allocations",
+      "calls": 8,
+      "batches": 2,
+      "statements": 740,
+      "maxStatementsPerBatch": 731,
+      "maxSqlBytes": 1086,
+      "maxBindingsPerStatement": 18,
+      "maxBoundValueBytes": 18721,
+      "totalBoundBytes": 156010,
+      "failedCalls": 0
+    }
+  ]
+}

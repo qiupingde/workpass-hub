@@ -1,0 +1,17 @@
+✔ bound correction attachments follow the real parent scope and freeze once bound (2491.4501ms)
+✔ competing correction submissions can bind an attachment to only one parent (1479.5754ms)
+✔ review/cancel race commits exactly one decision and never a partial effective event view (1711.2ms)
+✔ replace_event cannot import a site from a different company even when HR reviews (2428.4006ms)
+✔ a new correction can explicitly supersede an approved one while preserving original evidence (2895.9716ms)
+✔ later evidence invalidates an old pending correction instead of being overwritten (3447.9959ms)
+✔ manual capture cannot claim a verified face source or a different employee (592.0689ms)
+✔ a correction with unchanged start/end invalidates the old draft and can create a new source version (5122.3185ms)
+✔ submitted attendance sources cannot be changed underneath the timesheet approval flow (3104.1546ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35664.2376

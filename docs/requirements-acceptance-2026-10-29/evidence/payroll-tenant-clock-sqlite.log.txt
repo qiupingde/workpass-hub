@@ -1,0 +1,12 @@
+✔ payment civil date handles DST transitions and a 45-minute time-zone offset (17.7447ms)
+✔ tenant local date controls payment and reversal; invalid zones fail closed but old receipts replay (428.7392ms)
+✔ payment rejects a tenant timezone change between preflight and atomic write (258.0489ms)
+✔ manual payroll payment and reversal reject future business dates while historical receipts still replay (257.1632ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11698.48

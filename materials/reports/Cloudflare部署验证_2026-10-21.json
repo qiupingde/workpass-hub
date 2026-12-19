@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-21",
+  "url": "https://workpass-hub-preview.kify.workers.dev/zh/hr",
+  "worker": "workpass-hub-preview",
+  "versionId": "a7bbad8f-ca15-4c5d-bb86-961224deb144",
+  "database": "Cloudflare D1 / workpass-hub-preview-db",
+  "files": "private R2 / workpass-hub-preview-files",
+  "hrTestsPassed": 189,
+  "externalSending": "disabled",
+  "ai": "DeepSeek adapter; API key not configured",
+  "smoke": [
+    "admin registration/login: passed",
+    "foreman registration/login: passed",
+    "D1 atomic company/person/site/member/assignment/manual time: passed",
+    "foreman denied person writes: passed",
+    "Workers PDF extraction and employer auto-detection: passed",
+    "private R2 original PDF round-trip: passed",
+    "R2 anonymous/foreman isolation: passed",
+    "notification centre query: passed",
+    "unconfigured DeepSeek remains unavailable without affecting HR: passed"
+  ],
+  "finance": [
+    "D1 payroll/advance/payment atomic writes passed",
+    "One advance linked to two payrolls passed",
+    "Payment and advance retry idempotency passed"
+  ],
+  "responsiveWidths": [
+    320,
+    390,
+    844,
+    1440
+  ]
+}

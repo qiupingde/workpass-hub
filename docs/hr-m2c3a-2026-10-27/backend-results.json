@@ -1,0 +1,1161 @@
+{
+  "phase": "M2-C3A actual work limits and one-use exceptions",
+  "baseline": "60f51e711a30238ed2dda8a1d866c6165e16e0d4",
+  "generatedAtUtc": "2026-10-27T12:18:35.349014+00:00",
+  "owner": "mobile_backend",
+  "scope": "Backend service tests and static review; no browser/device/production acceptance is inferred.",
+  "status": "passed",
+  "uniqueMainTests": 18,
+  "mainExecutions": 36,
+  "runs": [
+    {
+      "name": "main-sqlite-final",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-work-limits.test.ts",
+      "environment": {
+        "HR_WORK_LIMITS_D1": "unset"
+      },
+      "backend": "isolated temporary SQLite",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 13214.2967,
+      "log": "backend/backend-sqlite-final.txt",
+      "phase": "pre-capacity-optimization"
+    },
+    {
+      "name": "main-d1-final",
+      "command": "$env:HR_WORK_LIMITS_D1=1; npx --yes pnpm@10.20.0 exec tsx --test tests/hr-work-limits.test.ts; Remove-Item Env:HR_WORK_LIMITS_D1",
+      "backend": "real local Cloudflare D1/workerd via tests/helpers/local-d1.ts",
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 51561.6534,
+      "log": "backend/backend-d1-final.txt",
+      "phase": "pre-capacity-optimization"
+    },
+    {
+      "name": "incremental-migration-and-repeat-push",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-db-push.test.ts tests/hr-work-limits.test.ts",
+      "backend": "isolated temporary SQLite",
+      "testsInMigrationFile": 3,
+      "passedInMigrationFile": 3,
+      "failedInMigrationFile": 0,
+      "log": "backend/backend-sqlite-third.txt",
+      "note": "The archived combined intermediate run was 14 passed / 1 failed, from a main-suite fixture that tried to unbind an active employee. All three migration tests passed. The fixture was corrected without relaxing the employee binding invariant; the final main runs above pass.",
+      "phase": "pre-capacity-optimization"
+    },
+    {
+      "name": "typecheck-evidence",
+      "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+      "exitCode": 0,
+      "log": "backend/backend-tsc-evidence.txt",
+      "executionMetadata": "backend/backend-tsc-evidence.json",
+      "phase": "pre-capacity-optimization"
+    },
+    {
+      "name": "optimized-capacity-sqlite",
+      "phase": "post-capacity-optimization",
+      "backend": "isolated SQLite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-work-limits-capacity.test.ts",
+      "environment": {
+        "HR_WORK_LIMIT_CAPACITY": "1"
+      },
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 39657.637,
+      "log": "backend/capacity-sqlite-final.txt"
+    },
+    {
+      "name": "optimized-capacity-d1",
+      "phase": "post-capacity-optimization",
+      "backend": "real local D1/workerd",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-work-limits-capacity.test.ts",
+      "environment": {
+        "HR_WORK_LIMIT_CAPACITY": "1",
+        "HR_WORK_LIMITS_D1": "1",
+        "HR_WORK_LIMIT_METRICS_PATH": "work/m2c3/capacity-d1-metrics-final.json"
+      },
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 42714.6958,
+      "log": "backend/capacity-d1-final.txt"
+    },
+    {
+      "name": "optimized-affected-scope-d1",
+      "phase": "post-capacity-optimization",
+      "backend": "real local D1/workerd",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-work-limits.test.ts tests/hr-attendance.test.ts tests/hr-attendance-reads.test.ts tests/hr-attendance-integration.test.ts tests/hr-attendance-files.test.ts tests/hr-scheduling.test.ts tests/hr-roster-history.test.ts tests/hr-roster-source-regressions.test.ts tests/hr-leave-management.test.ts",
+      "environment": {
+        "HR_WORK_LIMITS_D1": "1",
+        "HR_ATTENDANCE_D1": "1",
+        "HR_ATTENDANCE_READS_D1": "1",
+        "HR_ATTENDANCE_INTEGRATION_D1": "1",
+        "HR_ATTENDANCE_FILES_D1": "1",
+        "HR_ROSTER_INTEGRATION_D1": "1",
+        "HR_ROSTER_SOURCES_D1": "1",
+        "HR_SCHEDULING_D1": "1",
+        "HR_LEAVE_MANAGEMENT_D1": "1"
+      },
+      "tests": 120,
+      "passed": 120,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 514916.1269,
+      "log": "backend/capacity-scope-d1-final.txt"
+    }
+  ],
+  "cases": [
+    {
+      "id": "WL01",
+      "title": "unconfigured remains explicit; save limits aggregate across sites and rollback rejected writes",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL02",
+      "title": "submit stage reserves once; approval has zero delta; reject releases occupation",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL03",
+      "title": "approval stage counts approved only; reductions stay allowed under a new stricter policy",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL04",
+      "title": "new save without ID gets a fixed exception target, another reviewer, one consumption and exact replay",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL05",
+      "title": "self review is forbidden both for requester and target-bound reviewer",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL06",
+      "title": "unrelated day preserves exception; same-day change and changing it back invalidate source",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL07",
+      "title": "two prepared inserts cannot cross a shared cap; legal concurrent writes increment daily revision without loss",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL08",
+      "title": "warn success and replay return transaction-time safe aggregates, not later totals",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL09",
+      "title": "employee usage is exact and safe; cross company and withdrawn scope cannot read evaluation or receipt",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL10",
+      "title": "exception privacy stays out of finance audit and replay payload conflicts cannot mutate history",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL11",
+      "title": "revoked approver loses executable authorization while unchanged sources remain historically readable",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL12",
+      "title": "a blocked tenth batch item rolls back the other nine; one exception consumes the complete unit",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL13",
+      "title": "authorized original save payload can omit optional defaults without changing the intent hash",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL14",
+      "title": "approval and cancellation racing on one pending exception cannot both commit",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL15",
+      "title": "new stricter policy permits reductions; unchanged work total cannot conceal increased overtime",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL16",
+      "title": "one whole atomic unit evaluates net deltas after every change rather than blocking its temporary intermediate total",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL17",
+      "title": "a policy published after preparation blocks the old no-policy plan and leaves no source revision",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "WL18",
+      "title": "paginated history is a safe summary; no cached source freshness, private reasons or execution tokens",
+      "sqlite": "passed",
+      "d1": "passed"
+    }
+  ],
+  "casePrecisionNotes": {
+    "WL03": "Verifies approve-stage occupation and release by void; stricter-policy replacement is actually exercised in WL15. The raw test title is preserved verbatim."
+  },
+  "fixesVerified": [
+    "Qualified warning SQL aliases so post-commit receipt reads no longer fail with ambiguous id.",
+    "Normalized optional save defaults before exception target lookup.",
+    "Current reviewer eligibility is included in canExecute and authorization projection.",
+    "Whole-unit net deltas are evaluated after all original writes, within the same atomic batch.",
+    "History list summaries avoid per-record full source recomputation and expose null freshness until exact detail is opened."
+  ],
+  "earlierRuns": [
+    {
+      "log": "backend/backend-sqlite-first.txt",
+      "status": "failed",
+      "detail": "2/10 passed; includes a real warning-response SQL ambiguity after the write had committed, plus a synthetic binding-fixture issue. Not rollback evidence."
+    },
+    {
+      "log": "backend/backend-sqlite-second.txt",
+      "status": "failed",
+      "detail": "9/10 passed; remaining synthetic binding-fixture issue."
+    },
+    {
+      "log": "backend/backend-sqlite-third.txt",
+      "status": "failed",
+      "detail": "14/15 passed across migration and main files; active employee unbinding fixture rejected correctly."
+    },
+    {
+      "log": "backend/backend-d1-first.txt",
+      "status": "passed_superseded",
+      "detail": "12/12 passed before the six final boundary cases were added; final D1 evidence is 18/18."
+    }
+  ],
+  "limitations": [
+    "Company policy is explicit configuration, not statutory compliance or default legal thresholds.",
+    "This is actual canonical-time enforcement; roster forecasts, automatic constraint scheduling, allowance quantities and segmented deductions remain later scope.",
+    "SQLite and local D1 are exercised; PostgreSQL/MySQL HR schema and production D1 CPU, latency and plan quotas are not validated.",
+    "Cross-site totals are intentionally disclosed only from an already authorized precise time/evaluation; other-site row IDs, site names and remarks are not included.",
+    "Exception source revisions require all supported writes to use the shared guarded paths; direct SQL edits are unsupported.",
+    "Capability and usage GETs are point-in-time projections; concurrent changes after response are rejected again at the atomic write.",
+    "Historical evaluations are retained; summary lists intentionally do not claim current source validity.",
+    "The dedicated post-commit read-failure path returns 503 with same-request retry instructions. The earlier actual SQL failure and subsequent successful replays are recorded; an independent injected transport failure is outside this suite."
+  ],
+  "runtimeAndMigrationFiles": [
+    {
+      "path": "migrations/d1/0008_work_limits.sql",
+      "sha256": "6b4b5b3e3bf5300ccdd4144837336355e2fdd514b69652c2a7b43b071ef66405",
+      "bytes": 3814,
+      "testCaptureSha256": "6b4b5b3e3bf5300ccdd4144837336355e2fdd514b69652c2a7b43b071ef66405",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/config/db/hr-work-limit-schema.ts",
+      "sha256": "d18e74b72e7719dde8f08c7df1b484f783bce1fdd488bf405730e09f0bcbe4ca",
+      "bytes": 4031,
+      "testCaptureSha256": "d18e74b72e7719dde8f08c7df1b484f783bce1fdd488bf405730e09f0bcbe4ca",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "99eb34206fa859d66c52525d2daf5b09ddcafcabdd178f9aa30b014440be15b1",
+      "bytes": 27853,
+      "testCaptureSha256": "99eb34206fa859d66c52525d2daf5b09ddcafcabdd178f9aa30b014440be15b1",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "sha256": "1f8f55623a2563c633f1b4b581d1a4b6528d3f2531a1616000e3b3b583cdf756",
+      "bytes": 3347,
+      "testCaptureSha256": "1f8f55623a2563c633f1b4b581d1a4b6528d3f2531a1616000e3b3b583cdf756",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/config/hr/work-limits.ts",
+      "sha256": "b82d923ac1dd44c4b789d0ec36b5ec2ad705fbadcb9d920d065d8c513e1a22c7",
+      "bytes": 8095,
+      "testCaptureSha256": "b82d923ac1dd44c4b789d0ec36b5ec2ad705fbadcb9d920d065d8c513e1a22c7",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/attendance/access.ts",
+      "sha256": "22ebe949ee42064993058346c8ceba4e7f8736dd17e28ad25297728f2f241eb9",
+      "bytes": 11317,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "22ebe949ee42064993058346c8ceba4e7f8736dd17e28ad25297728f2f241eb9",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/attendance/calculation-history.ts",
+      "sha256": "04f16cdade49f11ab933eb7f55b65ce4e23ff74256dd90a7f772d891d8f9684a",
+      "bytes": 8638,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "04f16cdade49f11ab933eb7f55b65ce4e23ff74256dd90a7f772d891d8f9684a",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/attendance/calculations.ts",
+      "sha256": "dd98ad6c47ee68219d0ea4a55e691cd9cea173ed5b7e022b1bbd889999bb8ac8",
+      "bytes": 28145,
+      "testCaptureSha256": "75c034f59ffd0380c46c02302151bf7e2c19c946dabe804f0173f5cff1887eed",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/attendance/corrections.ts",
+      "sha256": "786f2e017bc94b1c906b07aafd2a4e8efcaa90dc9582ee42111935bcb5f1b99f",
+      "bytes": 32511,
+      "testCaptureSha256": "786f2e017bc94b1c906b07aafd2a4e8efcaa90dc9582ee42111935bcb5f1b99f",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/attendance/reads.ts",
+      "sha256": "fab5bbae441670f13b7725548b1a0a79db054d4e47c53404be3c814f2aafcbc8",
+      "bytes": 26746,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "fab5bbae441670f13b7725548b1a0a79db054d4e47c53404be3c814f2aafcbc8",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/attendance/shared.ts",
+      "sha256": "917e6cb4af46a8cf6e7f99c651c4fbfd5c144036a405fcc3f8902a46015db916",
+      "bytes": 12806,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "917e6cb4af46a8cf6e7f99c651c4fbfd5c144036a405fcc3f8902a46015db916",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "sha256": "9e01c9163908e821960de1394ddfde614662493ec560ea2175b403e6c5e46f46",
+      "bytes": 8281,
+      "testCaptureSha256": "9e01c9163908e821960de1394ddfde614662493ec560ea2175b403e6c5e46f46",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/face/clock.ts",
+      "sha256": "0dcc08fc2325a4b11a0a4dcd038ad34753778bcc1ef36b0a7cc7a7192e0ba656",
+      "bytes": 13216,
+      "testCaptureSha256": "0dcc08fc2325a4b11a0a4dcd038ad34753778bcc1ef36b0a7cc7a7192e0ba656",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/face/service.ts",
+      "sha256": "4b70a0d5dcb1633a94b8fcfa78685a0786f578d08c07f0218e0473d58fdeba84",
+      "bytes": 23279,
+      "testCaptureSha256": "8335675f7dd45e58fd0b402ededeafa0b20914f7d5abdcd5251847edc90c3756",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/leave-management/configuration.ts",
+      "sha256": "97cd02d2d6d4aebab6dab0eef2a75f2c1596ab35fd302eba2a49bd6ced2d9911",
+      "bytes": 11155,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "97cd02d2d6d4aebab6dab0eef2a75f2c1596ab35fd302eba2a49bd6ced2d9911",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/operations/time-commands.ts",
+      "sha256": "8f365a8ae69f6bfd24933bed41b439ad26a87f5c7e9ae2a4f0e6f6cf42b687a6",
+      "bytes": 9059,
+      "testCaptureSha256": "8f365a8ae69f6bfd24933bed41b439ad26a87f5c7e9ae2a4f0e6f6cf42b687a6",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/operations/time-plan.ts",
+      "sha256": "5b0471bbe3afc22ac2114d2a15eae31cff0d1e05ba05c41cfdfa2890c9716e49",
+      "bytes": 9437,
+      "testCaptureSha256": "5b0471bbe3afc22ac2114d2a15eae31cff0d1e05ba05c41cfdfa2890c9716e49",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/operations/write.ts",
+      "sha256": "e5db4f006481fae08454c6d75f53a1e118ea0ca058b6494ed615d2309921de9d",
+      "bytes": 8191,
+      "testCaptureSha256": "e5db4f006481fae08454c6d75f53a1e118ea0ca058b6494ed615d2309921de9d",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/read-batch.ts",
+      "sha256": "e77943afb54a842c9db9958c211529ededd2022bd50ace50af2c80599a8e5ff7",
+      "bytes": 590,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "e77943afb54a842c9db9958c211529ededd2022bd50ace50af2c80599a8e5ff7",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/scheduling/preview.ts",
+      "sha256": "4550b61042f2284fff8b6cc56c9bcbade8fd8a4ed6d8100f6518aa0429dce2b4",
+      "bytes": 11178,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "4550b61042f2284fff8b6cc56c9bcbade8fd8a4ed6d8100f6518aa0429dce2b4",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/scheduling/shared.ts",
+      "sha256": "3d4755b5dc70d356a6ade2c55bde3770d4cd99f12fb00f074f9baee13390cabb",
+      "bytes": 7957,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "3d4755b5dc70d356a6ade2c55bde3770d4cd99f12fb00f074f9baee13390cabb",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "src/modules/hr/time-batches/commands.ts",
+      "sha256": "c7194d9cc04bcafba1920c09fe78ce867645e7db9938cb9cd620527a7118f3dc",
+      "bytes": 24651,
+      "testCaptureSha256": "c7194d9cc04bcafba1920c09fe78ce867645e7db9938cb9cd620527a7118f3dc",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/access.ts",
+      "sha256": "667f56aa06895779b8441ab02174fbe04ee450824ec44b89ed4747aa04b3185a",
+      "bytes": 2958,
+      "testCaptureSha256": "667f56aa06895779b8441ab02174fbe04ee450824ec44b89ed4747aa04b3185a",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/evaluations.ts",
+      "sha256": "3f4d0485095e772dcb8efffb6a9be43f1195bf35f708c790a9db00632aa95897",
+      "bytes": 11434,
+      "testCaptureSha256": "d9427af5a1223487c235da3b18fdfea7e84365927a8aa954849be51006ae3171",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/index.ts",
+      "sha256": "5809466f4774a973f51114291e2f9a27fe17a7b0c408ea7c9224d049787c1602",
+      "bytes": 9884,
+      "testCaptureSha256": "9c56584c236b8a76b0254e6d1e528c460c62848a59c5235466fc9641613ab53f",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/intent.ts",
+      "sha256": "c054edaa007e36d038ebfcf45ffcee5036ea0fdd1a64f0e9d89c28fb362902f9",
+      "bytes": 5383,
+      "testCaptureSha256": "06821112e288d10ab2101baae8cae103fcb6be2395f7462aac85a49cf5bcc9d2",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/math.ts",
+      "sha256": "1e12e941b5a2b3883d2be18109927c7a5ee9ea2b0518ed6156156daeec84af12",
+      "bytes": 8001,
+      "testCaptureSha256": "1e12e941b5a2b3883d2be18109927c7a5ee9ea2b0518ed6156156daeec84af12",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/persistence.ts",
+      "sha256": "92af86d0c4f1e4b9dc60b498a5ad87d16b2d1fcaa58e36857911dbbcab0a8e8f",
+      "bytes": 2878,
+      "testCaptureSha256": "21fb61af319403e41213fb2d6864976dcc0c94c479c37fc2d5261812fc359b8b",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/plan.ts",
+      "sha256": "d7eb72dac4bc3ceed1c938665f6c0522d826c52771fcbb7850bf8926bf8a5b95",
+      "bytes": 14520,
+      "testCaptureSha256": "a20bd9acde67ff093a38f4c2b718e14f2c91891c476402b1112a5e7733f30cce",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/policies.ts",
+      "sha256": "93ec99a5701feb38a26a0149f09c117d43ba89afbc4d2aabad896c9b8686ec4e",
+      "bytes": 7053,
+      "testCaptureSha256": "249ae35dec0e1485b00438a0d47191897c46c42d9e3e2a4c7246828a71944f58",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/shared.ts",
+      "sha256": "016df0bb6c982348def3ef3440eb20df175cb0ea0f2275289e0db118f0b4990a",
+      "bytes": 4815,
+      "testCaptureSha256": "016df0bb6c982348def3ef3440eb20df175cb0ea0f2275289e0db118f0b4990a",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/modules/hr/work-limits/source.ts",
+      "sha256": "5dc26a968815eedf1fd397d4347499dea3bfb0004b18971e7293dee283a06a2d",
+      "bytes": 4896,
+      "testCaptureSha256": "6c8000880ed5ddeea2790e11400bbd02d731c115ef5d9f4c921f8e32f37a8205",
+      "changedSinceTestCapture": true,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/routes/api/hr/work-limits.ts",
+      "sha256": "131106d5fc8a308dd7a3b84694087d3bf45543a928207d8b828a09bbc11d7d29",
+      "bytes": 1969,
+      "testCaptureSha256": "131106d5fc8a308dd7a3b84694087d3bf45543a928207d8b828a09bbc11d7d29",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "763be38272c516b320e4bfa5d2549f119b749f4bbb8738a14c77ef41b723d9a9",
+      "bytes": 25850,
+      "testCaptureSha256": "763be38272c516b320e4bfa5d2549f119b749f4bbb8738a14c77ef41b723d9a9",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/server/hr/http.ts",
+      "sha256": "a610fca51aac08c25b3e7f183bce851619589f4fddf402b58529249fd122d16c",
+      "bytes": 3980,
+      "testCaptureSha256": "a610fca51aac08c25b3e7f183bce851619589f4fddf402b58529249fd122d16c",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "src/server/hr/work-limit-errors.ts",
+      "sha256": "55f99eacd4b4fda32113897236855d953cab64a7591a94140b1f4a3f0534cc2c",
+      "bytes": 2836,
+      "testCaptureSha256": "55f99eacd4b4fda32113897236855d953cab64a7591a94140b1f4a3f0534cc2c",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "tests/hr-attendance-files.test.ts",
+      "sha256": "24c8f77ac627b321540632792f99c03732a9564bd70672d419b200403ba708f1",
+      "bytes": 14330,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "24c8f77ac627b321540632792f99c03732a9564bd70672d419b200403ba708f1",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-attendance-integration.test.ts",
+      "sha256": "7a178901113acd5a3b7274ac7a1a69c3aef325bb08df4179b760ab179f4743f6",
+      "bytes": 18122,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "7a178901113acd5a3b7274ac7a1a69c3aef325bb08df4179b760ab179f4743f6",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-attendance-reads.test.ts",
+      "sha256": "48af64917b9f54006b0d2aba9c9da0f6414e1a57372b0114dc09193f4fd01bcd",
+      "bytes": 21448,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "48af64917b9f54006b0d2aba9c9da0f6414e1a57372b0114dc09193f4fd01bcd",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-attendance.test.ts",
+      "sha256": "caaf5f3adad7832d7e12881e41a0fbb9ba195027054464bbe71e276384e1ddc0",
+      "bytes": 48799,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "caaf5f3adad7832d7e12881e41a0fbb9ba195027054464bbe71e276384e1ddc0",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-db-push.test.ts",
+      "sha256": "d5168f940d002cbe8f572e67d50ec38f207cb741bc163b30d6c0cde0f954dacc",
+      "bytes": 14991,
+      "testCaptureSha256": "d5168f940d002cbe8f572e67d50ec38f207cb741bc163b30d6c0cde0f954dacc",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    },
+    {
+      "path": "tests/hr-leave-management.test.ts",
+      "sha256": "0d8c9bd76bc6ef7b6e1a4a4575d964adc9b1af3d7f39235f2193de0556ef92f2",
+      "bytes": 35359,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "0d8c9bd76bc6ef7b6e1a4a4575d964adc9b1af3d7f39235f2193de0556ef92f2",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-roster-history.test.ts",
+      "sha256": "0e9bdcd576993f69c3e0903a5680247c93e346bbd328037ccf7bc72297200c6b",
+      "bytes": 13119,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "0e9bdcd576993f69c3e0903a5680247c93e346bbd328037ccf7bc72297200c6b",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-roster-source-regressions.test.ts",
+      "sha256": "abba4c0604b9132a87be05a1176e4cc96408b954520777c1683ef9190fecc846",
+      "bytes": 10674,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "abba4c0604b9132a87be05a1176e4cc96408b954520777c1683ef9190fecc846",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-scheduling.test.ts",
+      "sha256": "1aedb39e2a94e9acf7f11499303c64e44d01a55db6c63534daf830555117c71b",
+      "bytes": 22571,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "1aedb39e2a94e9acf7f11499303c64e44d01a55db6c63534daf830555117c71b",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-work-limits-capacity.test.ts",
+      "sha256": "c8a32029b55217fc9f06d38b9f63c759dae51c3da703fcb64926179217440027",
+      "bytes": 16553,
+      "testCapturePhase": "optimized-capacity-and-scope",
+      "testCaptureSha256": "c8a32029b55217fc9f06d38b9f63c759dae51c3da703fcb64926179217440027",
+      "changedSinceTestCapture": false
+    },
+    {
+      "path": "tests/hr-work-limits.test.ts",
+      "sha256": "151aecade6868c21c0a66e13acf89ac9148d689b329ce938c3268e8d94bc7c5d",
+      "bytes": 29282,
+      "testCaptureSha256": "151aecade6868c21c0a66e13acf89ac9148d689b329ce938c3268e8d94bc7c5d",
+      "changedSinceTestCapture": false,
+      "testCapturePhase": "initial-18-case-main"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-d1-final.txt",
+      "sha256": "3d3b5d0352727328111cc740a5467752fd441d5edff62867ddea166533360284",
+      "bytes": 2246
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-d1-first.txt",
+      "sha256": "60b48680f1e55de9285df450b8f0433e5841d289db108f5f3851c017df3cd263",
+      "bytes": 1555
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-format.txt",
+      "sha256": "661071991c1bd846f2e8f02887c256a492c978e8f34d4cb4328f8e8b659d0a12",
+      "bytes": 794
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-final.txt",
+      "sha256": "f3e386df7081d1931418834c3767a28958da1382237ce4215cef00f6402669a0",
+      "bytes": 2229
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-first.txt",
+      "sha256": "f9434c69d222f2410c0b2e2742e4069e6436debe9a68695edaba5f6ba8b37f5d",
+      "bytes": 45066
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-second.txt",
+      "sha256": "067087504d82dcb104668af32363494865016dcd24e020e73cb5111637ab6d1f",
+      "bytes": 2074
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-third.txt",
+      "sha256": "ec6ec74b0a9a677288dd1c7490fd3010b7aaf3d25529b0d6ff56ca3e2e58dd54",
+      "bytes": 2658
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-tsc-evidence.json",
+      "sha256": "f2df7b7f62cf6bfcdaed37c0e398d093eac42b0975febdf02283348317609942",
+      "bytes": 118
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-tsc-evidence.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/migration-generate.txt",
+      "sha256": "b53efb1260c50ac157096f08b87f91cbcdf8bbeaca7277d6dbb8ac8e4f45eb6d",
+      "bytes": 4415
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/refresh-manifest.py",
+      "sha256": "c9862b92d3ed717fe129ad236162fa3a619318033e663e63e162d0feebd85880",
+      "bytes": 2016
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-sqlite-first.txt",
+      "sha256": "750cf4a66160e929f5dc99854680cca50029a04dfaa725d352a28cfff62c0cc7",
+      "bytes": 2181
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-sqlite-second.txt",
+      "sha256": "eef9f5b91eb68d41aa52efe4bcf47a3b90694f0009145a2856bc6e0b8fd3f521",
+      "bytes": 393
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-sqlite-final.txt",
+      "sha256": "c21a873126cee3b27dd6f19911d656990c6b41b38cea09274d42dd35be1c81d6",
+      "bytes": 391
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-first.txt",
+      "sha256": "2a769d536634216228b81438b030a44a51f265469ab5ca53380388910301adef",
+      "bytes": 395
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics.json",
+      "sha256": "2519e5ddea612a4fe19d8b2d9395054a779d502ded065d123db598cdd03ec33f",
+      "bytes": 4253
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt1.txt",
+      "sha256": "11f6ecbac26cc942f59fb06abc8a4dfdcd5ea0a3c289e96daeaa6dc2d04284ae",
+      "bytes": 393
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt1.json",
+      "sha256": "d16395c443f4e7abaad361e2b1703227dc07ad87d7ff449a530c6f1367dadd1a",
+      "bytes": 4213
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt2.txt",
+      "sha256": "fd1d58faf22c83c7f4af9dc5111cbdacadcb99c7e516c41264b63dd0d3f24e04",
+      "bytes": 3328
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt2.json",
+      "sha256": "b8dc828dd4d7dd39f7adee44d08e7c7cf84c140dddc4b96e8d24ccb8ebda6bd2",
+      "bytes": 835
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt3.txt",
+      "sha256": "191966967a65531825f8a3538c1d6882f1108a8e74bb0d8537debe189716f940",
+      "bytes": 393
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt3.json",
+      "sha256": "f00b4db64d11cdcbc943f47fda0732b24fde95d2cb06284925ee01a1582d0595",
+      "bytes": 4213
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt4.txt",
+      "sha256": "730e95f145d5a3ccc49022cff3d8406f0d6f9625b1fd0894733c9a1ee87ff583",
+      "bytes": 393
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt4.json",
+      "sha256": "71768f18da5d2eaaef13835cd97d76c5f2cf38cc4716a49ca55ee2ca168fa798",
+      "bytes": 4213
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-final.txt",
+      "sha256": "48ba471877a227281dcfd3fb65306b12fcd972d7ad203464bc125767772f37f2",
+      "bytes": 392
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-final.json",
+      "sha256": "e25ab95398bcb4d0219929c076672d99b1b2e72bc9258e61695fd898c3f81f1a",
+      "bytes": 5140
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-scope-sqlite.txt",
+      "sha256": "488647af2607632ffd467b891bd0e1346f5e4e5a3cd619f3854ddc0b95b199d0",
+      "bytes": 11475
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-scope-d1-final.txt",
+      "sha256": "231d61db0b67c88911c1367811cb36a92e4b244ffa032ec960eceb5d9bbdfbfd",
+      "bytes": 13767
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-scope-d1-final.json",
+      "sha256": "8b66e6cacb9b11129339f6655f3c7bbacf1ae6862726252a718f1b6aa90a8f52",
+      "bytes": 61
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-final-format.txt",
+      "sha256": "8bc71f59fa6718b4a5d416f705e2f82fc7ff89cae91e9256da0990bb57fc5f4c",
+      "bytes": 867
+    }
+  ],
+  "externalEvidence": "Root owns independent policy/math/derived/attendance/migration probes, global regression, production build and HTTP/UI acceptance. Their results are not added to the 18-case main total.",
+  "documentFiles": [
+    {
+      "path": "UPGRADING.md",
+      "sha256": "04f24a217e9e119bae96b75ed1217280e088a4dd4ae11877619081202d41ee1d",
+      "bytes": 42030
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend-results.md",
+      "sha256": "83ee74ce75d1732cbe125e457376d700b96db4b3ed6a51b22a84e6bfe994809e",
+      "bytes": 12449
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend-security-review.md",
+      "sha256": "e70246f960f43f866e4eb6b9a0ce387070bd2d317a2f03e55e96c243ddf2bc52",
+      "bytes": 13888
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend-capacity.md",
+      "sha256": "6413285939c4842915054b3ab2e9486b1e693f6ab6d5c55d3e586a2bcba6983e",
+      "bytes": 8947
+    }
+  ],
+  "capacityValidation": {
+    "status": "passed_local_binding_budget",
+    "uniqueCases": 2,
+    "sqlite": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 39657.637
+    },
+    "d1": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 42714.6958
+    },
+    "cases": [
+      {
+        "id": "WLC01",
+        "title": "actual 64-target derivation with six rules crosses month windows, blocks atomically, and consumes one precise exception",
+        "scope": "One person, two actual dates, 64 targets, six rules, ten deduplicated window assessments, 59 source days; full execute/replay/current exception detail paths."
+      },
+      {
+        "id": "WLC02",
+        "title": "65 actual targets are rejected without splitting, receipts, links, revisions or partial timesheets",
+        "scope": "130 original evidence rows retained; no target writes, revisions, evaluation or execution receipt."
+      }
+    ],
+    "metrics": "backend/capacity-d1-metrics-final.json",
+    "report": "backend-capacity.md",
+    "maxServiceBindingCalls": 40,
+    "maxSqlStatements": 384,
+    "maxBindingsPerStatement": 20,
+    "maxSqlBytes": 3091,
+    "maxBoundValueBytes": 32188,
+    "httpAuthenticationContextCallsSeparatelyMeasuredByRoot": 4,
+    "combinedBudgetEstimate": 44,
+    "combinationIsFullHttpMeasurement": false,
+    "productionCpuVerified": false,
+    "officialLimitSource": {
+      "url": "https://developers.cloudflare.com/d1/platform/limits/",
+      "consultedOn": "2026-10-27",
+      "lastUpdated": "2026-10-24",
+      "batchCountsAsOneInvocationQuery": true
+    },
+    "priorFailure": "First D1 suite was logically green but exceeded service/query budgets (maximum 1533 calls); opt2 also exposed a real D1 nested join batch mapping failure. Both failures are preserved, not counted as final acceptance."
+  },
+  "manifestRefreshedAtUtc": "2026-10-27T12:29:07.775658+00:00",
+  "mainExecutionsNote": "36 initial main-suite executions are retained; the final optimized D1 scope run also repeats the same 18 main tests. Do not sum repeated executions as unique requirements.",
+  "optimizedScopeRegression": {
+    "status": "passed",
+    "files": [
+      "tests/hr-work-limits.test.ts",
+      "tests/hr-attendance.test.ts",
+      "tests/hr-attendance-reads.test.ts",
+      "tests/hr-attendance-integration.test.ts",
+      "tests/hr-attendance-files.test.ts",
+      "tests/hr-scheduling.test.ts",
+      "tests/hr-roster-history.test.ts",
+      "tests/hr-roster-source-regressions.test.ts",
+      "tests/hr-leave-management.test.ts"
+    ],
+    "summary": {
+      "tests": 120,
+      "pass": 120,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "duration_ms": 514916.1269
+    },
+    "log": "backend/capacity-scope-d1-final.txt",
+    "note": "Includes the same 18 work-limit main cases plus existing attachment, attendance, scheduling, leave and historical range regressions. This count is execution coverage, not new requirements.",
+    "fileCaseCounts": {
+      "tests/hr-work-limits.test.ts": 18,
+      "tests/hr-attendance.test.ts": 25,
+      "tests/hr-attendance-reads.test.ts": 13,
+      "tests/hr-attendance-integration.test.ts": 9,
+      "tests/hr-attendance-files.test.ts": 12,
+      "tests/hr-scheduling.test.ts": 11,
+      "tests/hr-roster-history.test.ts": 6,
+      "tests/hr-roster-source-regressions.test.ts": 6,
+      "tests/hr-leave-management.test.ts": 20
+    }
+  },
+  "validationSnapshots": [
+    {
+      "name": "post-capacity-optimization-final",
+      "capturedAtUtc": "2026-10-27T12:18:35.134991+00:00",
+      "runs": [
+        "optimized-capacity-sqlite",
+        "optimized-capacity-d1",
+        "optimized-affected-scope-d1"
+      ],
+      "scopeNote": "Snapshot of integrated backend bytes; run-specific test files above define coverage, not a claim that every file was independently exercised.",
+      "files": [
+        {
+          "path": "migrations/d1/0008_work_limits.sql",
+          "sha256": "6b4b5b3e3bf5300ccdd4144837336355e2fdd514b69652c2a7b43b071ef66405",
+          "bytes": 3814
+        },
+        {
+          "path": "src/config/db/hr-work-limit-schema.ts",
+          "sha256": "d18e74b72e7719dde8f08c7df1b484f783bce1fdd488bf405730e09f0bcbe4ca",
+          "bytes": 4031
+        },
+        {
+          "path": "src/config/db/schema.sqlite.ts",
+          "sha256": "99eb34206fa859d66c52525d2daf5b09ddcafcabdd178f9aa30b014440be15b1",
+          "bytes": 27853
+        },
+        {
+          "path": "src/config/hr/permissions.ts",
+          "sha256": "1f8f55623a2563c633f1b4b581d1a4b6528d3f2531a1616000e3b3b583cdf756",
+          "bytes": 3347
+        },
+        {
+          "path": "src/config/hr/work-limits.ts",
+          "sha256": "b82d923ac1dd44c4b789d0ec36b5ec2ad705fbadcb9d920d065d8c513e1a22c7",
+          "bytes": 8095
+        },
+        {
+          "path": "src/modules/hr/attendance/access.ts",
+          "sha256": "22ebe949ee42064993058346c8ceba4e7f8736dd17e28ad25297728f2f241eb9",
+          "bytes": 11317
+        },
+        {
+          "path": "src/modules/hr/attendance/calculation-history.ts",
+          "sha256": "04f16cdade49f11ab933eb7f55b65ce4e23ff74256dd90a7f772d891d8f9684a",
+          "bytes": 8638
+        },
+        {
+          "path": "src/modules/hr/attendance/calculations.ts",
+          "sha256": "dd98ad6c47ee68219d0ea4a55e691cd9cea173ed5b7e022b1bbd889999bb8ac8",
+          "bytes": 28145
+        },
+        {
+          "path": "src/modules/hr/attendance/corrections.ts",
+          "sha256": "786f2e017bc94b1c906b07aafd2a4e8efcaa90dc9582ee42111935bcb5f1b99f",
+          "bytes": 32511
+        },
+        {
+          "path": "src/modules/hr/attendance/reads.ts",
+          "sha256": "fab5bbae441670f13b7725548b1a0a79db054d4e47c53404be3c814f2aafcbc8",
+          "bytes": 26746
+        },
+        {
+          "path": "src/modules/hr/attendance/shared.ts",
+          "sha256": "917e6cb4af46a8cf6e7f99c651c4fbfd5c144036a405fcc3f8902a46015db916",
+          "bytes": 12806
+        },
+        {
+          "path": "src/modules/hr/core/workspace.ts",
+          "sha256": "9e01c9163908e821960de1394ddfde614662493ec560ea2175b403e6c5e46f46",
+          "bytes": 8281
+        },
+        {
+          "path": "src/modules/hr/face/clock.ts",
+          "sha256": "0dcc08fc2325a4b11a0a4dcd038ad34753778bcc1ef36b0a7cc7a7192e0ba656",
+          "bytes": 13216
+        },
+        {
+          "path": "src/modules/hr/face/service.ts",
+          "sha256": "4b70a0d5dcb1633a94b8fcfa78685a0786f578d08c07f0218e0473d58fdeba84",
+          "bytes": 23279
+        },
+        {
+          "path": "src/modules/hr/leave-management/configuration.ts",
+          "sha256": "97cd02d2d6d4aebab6dab0eef2a75f2c1596ab35fd302eba2a49bd6ced2d9911",
+          "bytes": 11155
+        },
+        {
+          "path": "src/modules/hr/operations/time-commands.ts",
+          "sha256": "8f365a8ae69f6bfd24933bed41b439ad26a87f5c7e9ae2a4f0e6f6cf42b687a6",
+          "bytes": 9059
+        },
+        {
+          "path": "src/modules/hr/operations/time-plan.ts",
+          "sha256": "5b0471bbe3afc22ac2114d2a15eae31cff0d1e05ba05c41cfdfa2890c9716e49",
+          "bytes": 9437
+        },
+        {
+          "path": "src/modules/hr/operations/write.ts",
+          "sha256": "e5db4f006481fae08454c6d75f53a1e118ea0ca058b6494ed615d2309921de9d",
+          "bytes": 8191
+        },
+        {
+          "path": "src/modules/hr/read-batch.ts",
+          "sha256": "e77943afb54a842c9db9958c211529ededd2022bd50ace50af2c80599a8e5ff7",
+          "bytes": 590
+        },
+        {
+          "path": "src/modules/hr/scheduling/preview.ts",
+          "sha256": "4550b61042f2284fff8b6cc56c9bcbade8fd8a4ed6d8100f6518aa0429dce2b4",
+          "bytes": 11178
+        },
+        {
+          "path": "src/modules/hr/scheduling/shared.ts",
+          "sha256": "3d4755b5dc70d356a6ade2c55bde3770d4cd99f12fb00f074f9baee13390cabb",
+          "bytes": 7957
+        },
+        {
+          "path": "src/modules/hr/time-batches/commands.ts",
+          "sha256": "c7194d9cc04bcafba1920c09fe78ce867645e7db9938cb9cd620527a7118f3dc",
+          "bytes": 24651
+        },
+        {
+          "path": "src/modules/hr/work-limits/access.ts",
+          "sha256": "667f56aa06895779b8441ab02174fbe04ee450824ec44b89ed4747aa04b3185a",
+          "bytes": 2958
+        },
+        {
+          "path": "src/modules/hr/work-limits/evaluations.ts",
+          "sha256": "3f4d0485095e772dcb8efffb6a9be43f1195bf35f708c790a9db00632aa95897",
+          "bytes": 11434
+        },
+        {
+          "path": "src/modules/hr/work-limits/index.ts",
+          "sha256": "5809466f4774a973f51114291e2f9a27fe17a7b0c408ea7c9224d049787c1602",
+          "bytes": 9884
+        },
+        {
+          "path": "src/modules/hr/work-limits/intent.ts",
+          "sha256": "c054edaa007e36d038ebfcf45ffcee5036ea0fdd1a64f0e9d89c28fb362902f9",
+          "bytes": 5383
+        },
+        {
+          "path": "src/modules/hr/work-limits/math.ts",
+          "sha256": "1e12e941b5a2b3883d2be18109927c7a5ee9ea2b0518ed6156156daeec84af12",
+          "bytes": 8001
+        },
+        {
+          "path": "src/modules/hr/work-limits/persistence.ts",
+          "sha256": "92af86d0c4f1e4b9dc60b498a5ad87d16b2d1fcaa58e36857911dbbcab0a8e8f",
+          "bytes": 2878
+        },
+        {
+          "path": "src/modules/hr/work-limits/plan.ts",
+          "sha256": "d7eb72dac4bc3ceed1c938665f6c0522d826c52771fcbb7850bf8926bf8a5b95",
+          "bytes": 14520
+        },
+        {
+          "path": "src/modules/hr/work-limits/policies.ts",
+          "sha256": "93ec99a5701feb38a26a0149f09c117d43ba89afbc4d2aabad896c9b8686ec4e",
+          "bytes": 7053
+        },
+        {
+          "path": "src/modules/hr/work-limits/shared.ts",
+          "sha256": "016df0bb6c982348def3ef3440eb20df175cb0ea0f2275289e0db118f0b4990a",
+          "bytes": 4815
+        },
+        {
+          "path": "src/modules/hr/work-limits/source.ts",
+          "sha256": "5dc26a968815eedf1fd397d4347499dea3bfb0004b18971e7293dee283a06a2d",
+          "bytes": 4896
+        },
+        {
+          "path": "src/routes/api/hr/work-limits.ts",
+          "sha256": "131106d5fc8a308dd7a3b84694087d3bf45543a928207d8b828a09bbc11d7d29",
+          "bytes": 1969
+        },
+        {
+          "path": "src/server/hr/error-localization.ts",
+          "sha256": "763be38272c516b320e4bfa5d2549f119b749f4bbb8738a14c77ef41b723d9a9",
+          "bytes": 25850
+        },
+        {
+          "path": "src/server/hr/http.ts",
+          "sha256": "a610fca51aac08c25b3e7f183bce851619589f4fddf402b58529249fd122d16c",
+          "bytes": 3980
+        },
+        {
+          "path": "src/server/hr/work-limit-errors.ts",
+          "sha256": "55f99eacd4b4fda32113897236855d953cab64a7591a94140b1f4a3f0534cc2c",
+          "bytes": 2836
+        },
+        {
+          "path": "tests/hr-attendance-files.test.ts",
+          "sha256": "24c8f77ac627b321540632792f99c03732a9564bd70672d419b200403ba708f1",
+          "bytes": 14330
+        },
+        {
+          "path": "tests/hr-attendance-integration.test.ts",
+          "sha256": "7a178901113acd5a3b7274ac7a1a69c3aef325bb08df4179b760ab179f4743f6",
+          "bytes": 18122
+        },
+        {
+          "path": "tests/hr-attendance-reads.test.ts",
+          "sha256": "48af64917b9f54006b0d2aba9c9da0f6414e1a57372b0114dc09193f4fd01bcd",
+          "bytes": 21448
+        },
+        {
+          "path": "tests/hr-attendance.test.ts",
+          "sha256": "caaf5f3adad7832d7e12881e41a0fbb9ba195027054464bbe71e276384e1ddc0",
+          "bytes": 48799
+        },
+        {
+          "path": "tests/hr-db-push.test.ts",
+          "sha256": "d5168f940d002cbe8f572e67d50ec38f207cb741bc163b30d6c0cde0f954dacc",
+          "bytes": 14991
+        },
+        {
+          "path": "tests/hr-leave-management.test.ts",
+          "sha256": "0d8c9bd76bc6ef7b6e1a4a4575d964adc9b1af3d7f39235f2193de0556ef92f2",
+          "bytes": 35359
+        },
+        {
+          "path": "tests/hr-roster-history.test.ts",
+          "sha256": "0e9bdcd576993f69c3e0903a5680247c93e346bbd328037ccf7bc72297200c6b",
+          "bytes": 13119
+        },
+        {
+          "path": "tests/hr-roster-source-regressions.test.ts",
+          "sha256": "abba4c0604b9132a87be05a1176e4cc96408b954520777c1683ef9190fecc846",
+          "bytes": 10674
+        },
+        {
+          "path": "tests/hr-scheduling.test.ts",
+          "sha256": "1aedb39e2a94e9acf7f11499303c64e44d01a55db6c63534daf830555117c71b",
+          "bytes": 22571
+        },
+        {
+          "path": "tests/hr-work-limits-capacity.test.ts",
+          "sha256": "c8a32029b55217fc9f06d38b9f63c759dae51c3da703fcb64926179217440027",
+          "bytes": 16553
+        },
+        {
+          "path": "tests/hr-work-limits.test.ts",
+          "sha256": "151aecade6868c21c0a66e13acf89ac9148d689b329ce938c3268e8d94bc7c5d",
+          "bytes": 29282
+        }
+      ]
+    }
+  ]
+}

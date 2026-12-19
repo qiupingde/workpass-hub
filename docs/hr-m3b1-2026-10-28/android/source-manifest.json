@@ -1,0 +1,982 @@
+{
+  "versionName": "0.13.0",
+  "scope": "Current source, QA and documentation; immutable compiled/instrumentation inputs remain separate",
+  "count": 195,
+  "files": [
+    {
+      "path": "mobile/android/.gitignore",
+      "bytes": 79,
+      "sha256": "db476170a10e90f06ee26fd8071f8defee656c22f2ce9c1c28e3ed7d71f3eb8b"
+    },
+    {
+      "path": "mobile/android/README.md",
+      "bytes": 21226,
+      "sha256": "68c80b656981ca696d742bf3c11d9bcbdbe45f45a3325413dce32bf9056f3784"
+    },
+    {
+      "path": "mobile/android/app/build.gradle.kts",
+      "bytes": 2929,
+      "sha256": "8f0fe90406cf7736892e3ea38a74cf55c7c32310c25c9986723f2ae718632b3e"
+    },
+    {
+      "path": "mobile/android/app/proguard-rules.pro",
+      "bytes": 136,
+      "sha256": "59d1ef7efb5c9531c75dc305687c41840d5815b3437c9a83e3cca201f24c60ba"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/AttendancePersistenceTest.kt",
+      "bytes": 4022,
+      "sha256": "f60ac16270dc3c1bfb95357a5f1ac0abf1424a2c0e770c0a1a402d043736bef3"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/AttendanceSyncPersistenceTest.kt",
+      "bytes": 9600,
+      "sha256": "81b981d94f35bea9d0a8e1d0d53fab95f68bce7d890eb02e9c2b130b4b7c40c6"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/BatchJournalPersistenceTest.kt",
+      "bytes": 3355,
+      "sha256": "d6f8cb474d01c77689bb9208e12ebd97524c0640be81c7612f15f241267af6b3"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/ConnectionErrorSmokeTest.kt",
+      "bytes": 1387,
+      "sha256": "6382b75b18d10018e5091f667a8cc7489bed6a8cc35bc27cd3e3722d97772bdd"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/EntitlementJournalTest.kt",
+      "bytes": 4957,
+      "sha256": "0c7b944f08d216df66730a5864e4ac980b65905537707b9803846b7a228c6e59"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveAttendanceCorrectionQaTest.kt",
+      "bytes": 11910,
+      "sha256": "70e4757ee31a9279876a30d5db60e366ba8d1bbbaff6f31c0566628cff524cd0"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveAttendanceGpsQaTest.kt",
+      "bytes": 6379,
+      "sha256": "7b8f911313336df881ebfee595174d17daa18a79799fbbb6cd4333e33dd469bd"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveAttendanceQaTest.kt",
+      "bytes": 11500,
+      "sha256": "a824c914ba19bb902e0bdd1a6b66cb787a7580a071fdd021c3cfefb115c75322"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveCameraSmokeTest.kt",
+      "bytes": 5285,
+      "sha256": "e976234302eaf878f9b2c632b4e2c5d1bbff455c70676730d8b359eece6c3cd8"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveConflictQaTest.kt",
+      "bytes": 5528,
+      "sha256": "c58edfe08ffcf3ce4444ca4055f15ccb59bd584c00b5ab121255522980215cb9"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveEmployeeSmokeTest.kt",
+      "bytes": 3267,
+      "sha256": "dc8caf02170814d299c9ba5a8efb67a3a329aea48b8cb978d149979dfa640610"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveEntitlementQaTest.kt",
+      "bytes": 21976,
+      "sha256": "bd14f0963df30fc87024844834ddf1d6cc52f9184188f42d1f43e0295a7d23ab"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveHolidayQaTest.kt",
+      "bytes": 14885,
+      "sha256": "28e43a6cc2467c3435212f08ef1a2d560aef8d9991ebd8e74621926ea3681bf5"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveInboxQaTest.kt",
+      "bytes": 3062,
+      "sha256": "cd75b67506f9620d3a7bedd4203fdeb8e7c9e33ffd8626e1acfe8f29ff34cda9"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveLeaveSmokeTest.kt",
+      "bytes": 6481,
+      "sha256": "3e1a1115fbc2137e7b3fec2a6c0f718eb471e849bef1eba346260644e7c0f9a9"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveLegacyWorkLimitQaTest.kt",
+      "bytes": 2968,
+      "sha256": "b2fe99300144f3842cf5ed3be8fb544ab0c9a597c9de3718352c1119cbd87b4d"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveManagedLeaveQaTest.kt",
+      "bytes": 6746,
+      "sha256": "dd3e3162e42759e7ea2dc8c88e29b68237aa712a8196b980d97c1d254ff85fb1"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollSettlementQaTest.kt",
+      "bytes": 16570,
+      "sha256": "b895832a23ef21f79bd865428e0dac5993e5857baeb6703984427629d2c0dba3"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollWindowsQaTest.kt",
+      "bytes": 19210,
+      "sha256": "898b0f3e3de1a14326718525aa6cf3085aacedcd2800ffe51979833f177a3f8f"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePlanningQaTest.kt",
+      "bytes": 13348,
+      "sha256": "2551049f9a21dd9093cef5cde880318b8f32bc5a7ccfa47e110add84df778dae"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveRolesQaTest.kt",
+      "bytes": 2354,
+      "sha256": "f4906d44fd20f839ee5990d4425ae3c3ec18755580844627acc4fb6572429672"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveRosterQaTest.kt",
+      "bytes": 15434,
+      "sha256": "a2ed633c2c102f5a69fca00cc28e0e4b1fff2ab4904b80ae44b0bb95d945fc89"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveSchedulingQaTest.kt",
+      "bytes": 8283,
+      "sha256": "4db74b9a57ecb99b8fef205fafc9bcd9388664c0a0e28e8c85a997972d4cbc74"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveSessionPersistenceQaTest.kt",
+      "bytes": 3516,
+      "sha256": "048da21e04fd12ae319de21266f0fc10f475f28a727aeb236d57751ee4e713be"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveTimeBatchQaTest.kt",
+      "bytes": 16544,
+      "sha256": "c025faf4ba5a21ec65fbf4e411fbcf3fe6efdd9dbb9fc31e95d59918ea925672"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveTimeQaTest.kt",
+      "bytes": 3402,
+      "sha256": "9f09d8ff672a5f04407930c717e24e4be258285d7232717a27e765c2a0ad9492"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveWorkLimitQaTest.kt",
+      "bytes": 19140,
+      "sha256": "f460c2445350b13d40adc1d028f7e7ff0d13d1728c0cc75ea265b621f32ab2bc"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveWorkQuantityQaTest.kt",
+      "bytes": 15085,
+      "sha256": "0a52ece401a6d0e6d90559a3d4e939e329fa746213b903a1c7d671cf35e73bbd"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/PayrollJournalTest.kt",
+      "bytes": 4643,
+      "sha256": "79b854e9f48ee50aee6ec6108504d72c005218338cc6434647b1642115d158e0"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/PayrollLegacyCompatibilityQaTest.kt",
+      "bytes": 4896,
+      "sha256": "4153a2c3365c922326dafeff394498d6e8552e77ee279742e4d7eab20cfa0ff7"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/QaUi.kt",
+      "bytes": 4306,
+      "sha256": "43b07307fbe0c65eebc6a6f6cf4c4d5288a750f1006205a21e1f4b2dcf6fbdcb"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/SessionEpochTest.kt",
+      "bytes": 3081,
+      "sha256": "9d19e780d94d020508a6522bcb1517471bcd31c7046794ce2cb4d367256a85cc"
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/WorkLimitJournalTest.kt",
+      "bytes": 4649,
+      "sha256": "b12099ae3c3d7f944d51fbbcc03f327638740038a844063a9afc12d202861335"
+    },
+    {
+      "path": "mobile/android/app/src/debug/AndroidManifest.xml",
+      "bytes": 269,
+      "sha256": "c5e796f73ccc0ed5588b08afb25d5b796b0f14779c9fd8edf67048594ca53a37"
+    },
+    {
+      "path": "mobile/android/app/src/main/AndroidManifest.xml",
+      "bytes": 1532,
+      "sha256": "4404a87e1989cd64bee097343bdf0e7135c2c146feab946d650d521a25f13a2d"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/MainActivity.kt",
+      "bytes": 651,
+      "sha256": "ea3669fbd3a98d355218378af955d13b69f19909a8807b92b775a493998838a3"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/WorkPassApplication.kt",
+      "bytes": 610,
+      "sha256": "e1953bd40d40900be949fc2baefe8618f0813a10e49b3acf9b8268c86884a29c"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/CancellableTransport.kt",
+      "bytes": 2118,
+      "sha256": "cc6150987226f3619a947b398810510d1cbbb48450119785f23838f19a04fa00"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Conflicts.kt",
+      "bytes": 1024,
+      "sha256": "e7d169fb2efcb2ed29a77f971e29c32747515367d795b789db794568c340333b"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Inbox.kt",
+      "bytes": 645,
+      "sha256": "7646be63d12eb4c7272670e6a712783ce095e78598feb9c0e34b5db6f2eab3a5"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Leave.kt",
+      "bytes": 4124,
+      "sha256": "2c49383a3611cd778967a3ad06a88f9efb76e0c00896b6167fc9a3854de965b5"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/LeaveManagement.kt",
+      "bytes": 5528,
+      "sha256": "402fd422ffcd79eb76e2ef42c51a3114f8dc65868b78461a24622cb5875da316"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Models.kt",
+      "bytes": 4690,
+      "sha256": "bece4dca9725a113e004b2de55b653a6906b4f56cabd7ce83fe146dbf1ed0a44"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Roster.kt",
+      "bytes": 5485,
+      "sha256": "85867324c43a9060f1ccf350ddb03d0d064c3b1d6b4ce342adf1d556c131a323"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Scheduling.kt",
+      "bytes": 6357,
+      "sha256": "735d062320b88711fdaa29cdc570bf8d487b09c9d903ef19b4ec547d43bc005c"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/ServerAddress.kt",
+      "bytes": 1121,
+      "sha256": "a1971dbff3528912711f355fba627eb755eeb29d72f9cb28aea9a8c4f45b1952"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/SessionStore.kt",
+      "bytes": 5273,
+      "sha256": "3d6983d9b63a018cdf44dd9b4476f526216f7b2bc47a63229b4112b832f49615"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/WorkPassApi.kt",
+      "bytes": 12392,
+      "sha256": "6afebe590790a2bd598f432df4e06122e4299db6b8657758b9f3db126c91fe24"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/attendance/AttendanceApi.kt",
+      "bytes": 1527,
+      "sha256": "a1f17496d40bd363ba07bba88c74f7456346c9b21ffc8b03d1ae1cc10e7b3ede"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/attendance/AttendanceCrypto.kt",
+      "bytes": 1945,
+      "sha256": "66246885ecbf60c5f032c1d55e0c6c424b98c7c111c6ed9478f9e83faff09f49"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/attendance/AttendanceModels.kt",
+      "bytes": 8698,
+      "sha256": "baa230eb87e8fd63bd06581ecb108797331188e10ea952f1386e1c69da947afa"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/attendance/AttendanceOutbox.kt",
+      "bytes": 7420,
+      "sha256": "6b2d74f714d524aaa0b95f4708cca4b1894518b6ba4170000236015e4481dac1"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/attendance/OfflineIdentityCache.kt",
+      "bytes": 1603,
+      "sha256": "ceff8b3c43b481ad580bbcf4cc079f1b110e8f06537fa2e5ff5f4da4df5d0b0f"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/attendance/OutboxModels.kt",
+      "bytes": 2128,
+      "sha256": "ccbe692abff89d00677ab6054b0b04e0cbfea77740432194cfef0f1e5c8c62ff"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/entitlement/EntitlementJournal.kt",
+      "bytes": 4482,
+      "sha256": "19eb6615c058be352843582780b48b0e10c24c16d21024df8e453ac401a41024"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/entitlement/Entitlements.kt",
+      "bytes": 13774,
+      "sha256": "14ca08056d50e33f69bcb4fc70ee3effa3d68a32db2938dc2a18ecdd21628791"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/holiday/Holidays.kt",
+      "bytes": 6215,
+      "sha256": "f93a10be3fb71860e3f7cdeabf82f304ec081a6f71c683591aba509874611be5"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/payroll/PayrollJournal.kt",
+      "bytes": 4696,
+      "sha256": "54f5a76f0aae594e36429e585878d817a715afd8ad85a36c13571cd48c181b86"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/payroll/PayrollSettlement.kt",
+      "bytes": 18425,
+      "sha256": "fda17af11c9aeb04c80458ccbd070df1f93003838dca7ec7d8323a406d814083"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/payroll/PayrollWindows.kt",
+      "bytes": 9504,
+      "sha256": "c1c6e19f296bb893ff598a27bc5bb836ca35c23d333ba6557cc6edf970bf081a"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/planning/Planning.kt",
+      "bytes": 8289,
+      "sha256": "22023575f7d84d5aae4380dbebe4972934cd896a2c6cd9ba2710eeb9734c8707"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/timebatch/BatchCommandJournal.kt",
+      "bytes": 3124,
+      "sha256": "2809c52e7c0b8731fb5dd09e05f7768b2392b8ca8b3f0c1f04b0654500d8e67d"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/timebatch/TimeBatchApi.kt",
+      "bytes": 613,
+      "sha256": "dffb45f0c628b9c287274b76c7ab7c7cada5a50a59f6f5d5aff5722ea517127b"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/timebatch/TimeBatchModels.kt",
+      "bytes": 7030,
+      "sha256": "615b677c8f9865cc75ace78f6888ccb4310cea49fa588faef4e1b95996e01674"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/worklimit/LimitJournal.kt",
+      "bytes": 5027,
+      "sha256": "34a2196ade8f88b6cc2596bd039eeae92b6e32f4c291ff2967139245fc9217da"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/worklimit/WorkLimits.kt",
+      "bytes": 7460,
+      "sha256": "e70dc6de8553cf29d87da453d78c26076813fd40d26e470017cd4e98ed15ff14"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/workquantity/WorkQuantities.kt",
+      "bytes": 9634,
+      "sha256": "37e2b8ece78b6794343e4ff4e2669f6020b6954443836e1760b709274a094163"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/location/ForegroundLocationReader.kt",
+      "bytes": 3604,
+      "sha256": "4ab306a3f48a0cae96e1e92f53cd709e166900f524fed7aa26d64e7308607a55"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/location/LocationEvidence.kt",
+      "bytes": 1189,
+      "sha256": "57091d60b50c51114ce7dc7e35b8457f24e49ad96ef64d8e32fa2d963dc4f5ef"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/sync/ActiveIdentityCoordinator.kt",
+      "bytes": 2849,
+      "sha256": "d6e018364cbbfa78196d3b0c34e9272881b845307aeb32f202f637939ae7f6bc"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/sync/AttendanceRuntime.kt",
+      "bytes": 11676,
+      "sha256": "44efb3fd8ca9918d9cd409cbb86e92248d8fd5f18cdcee1032841608e3614ec1"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceController.kt",
+      "bytes": 26207,
+      "sha256": "0ad3cf12ab0f480bdf551cfa7ff70ddc86bc4c08151ff99b33842bb9f76e3f0b"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceCorrections.kt",
+      "bytes": 14039,
+      "sha256": "bd51fc5d03f89a5bf4f8d6110d014420244751ece1a63cc3915f0667ec5055be"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceDetails.kt",
+      "bytes": 12132,
+      "sha256": "9b747d15d8c6903fdb5f0b7dcf7fa6cb8e3eb24385e872e186b09fed455c74cc"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceLabels.kt",
+      "bytes": 9817,
+      "sha256": "10e09bfa128d0cd9562ae995a95c7b1f61d49412539b711176213a421f6bc5da"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceScreen.kt",
+      "bytes": 16963,
+      "sha256": "047bdeff90ac66d85ec20cbd3ea8ca81d2ff2c110ed4db395757d6acd2c87898"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/ConflictController.kt",
+      "bytes": 6032,
+      "sha256": "ce2192187d766f0dad4a382c211c4d867da003bd71681c4c55a20486f81ba703"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/ConflictsScreen.kt",
+      "bytes": 9405,
+      "sha256": "0ce733c99263cb79428b8bd6ccc26718f1efc319f12bc3619f66dfe597ba7669"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/FaceCaptureScreen.kt",
+      "bytes": 11141,
+      "sha256": "6714f4b170cef527c93af11f36366b0e91ca63028e204521faa3f8739a46cdeb"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/InboxScreen.kt",
+      "bytes": 3810,
+      "sha256": "170e59b386ac678d46b9a966e6f4c75bbe4a93c068f83d8f206be77def165e12"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveDetails.kt",
+      "bytes": 6552,
+      "sha256": "ab8c6793e34763121ae4e0989f71f93e7b02a501738c3dc8043ed0392d873a17"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveEditor.kt",
+      "bytes": 7737,
+      "sha256": "6eaefccd6f1bad981845a88fd74896b01ea3faae819d805b0550d8433f0294ba"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveOverview.kt",
+      "bytes": 9768,
+      "sha256": "3be4eb0ff1ef07bbff53ed74a13404d55437faa93e4bb85e1e8b83c1580f275d"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveScreen.kt",
+      "bytes": 8013,
+      "sha256": "bebd3c53b94756b098a0ce9413654e646574ebb0f7d9bdf7250b7092909e3e8e"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/ScheduleController.kt",
+      "bytes": 7439,
+      "sha256": "da8c58afa0bd7cfa537bbd507679baa9d3381c9569a3595d37d1e88ae4b37e6a"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/SchedulePreviewCard.kt",
+      "bytes": 9511,
+      "sha256": "d11c3fc485ae9193eccb49dc0fcf41cbbe22d91696bf3424da504782232caba0"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/ScheduleScreen.kt",
+      "bytes": 13626,
+      "sha256": "97e3a465165da359b302d439d2c8318b011d7e6d0934ff9eff05051c658b06c0"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/ScheduleSimulation.kt",
+      "bytes": 6879,
+      "sha256": "864e9cd04cce833112e31cabc25338f62796d715087a72d8631d3ffdab9bd743"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/TimeEditor.kt",
+      "bytes": 8028,
+      "sha256": "d7f927567e92fe735093b72a9bf9673bb6d84cd8dd63d8aae2a6886fcb02bc72"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+      "bytes": 37601,
+      "sha256": "63527ac6bd3359bf7f82918f4d660dcb3f62dd232180e05d72f84bb6186b63ac"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassTheme.kt",
+      "bytes": 1775,
+      "sha256": "c9b4149df541d51928aa3d59bf1b283dd67ca32e17dad5c7f42f5a961f45869b"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+      "bytes": 42239,
+      "sha256": "4903410240f2813d1eaea4c475d1f4680f5c2ad20d2077a4f30da22a3a2725c7"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/EntitlementController.kt",
+      "bytes": 19955,
+      "sha256": "16d6e34ed688332e2b068c66024c183c33525d5198f874e25b54e6205c361b3a"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/EntitlementLabels.kt",
+      "bytes": 5850,
+      "sha256": "10ef35bcb15ea25569cad0a6945461af07cc67d01f59268e3ee3cf41718398ad"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/EntitlementScreen.kt",
+      "bytes": 24550,
+      "sha256": "05b70b0e599641b334d1361a80a4393026911efbf657fd406c869f922e685462"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/FundingCard.kt",
+      "bytes": 3087,
+      "sha256": "d5a33be657305d6438141b01b5124bda42506da5be2bf992a1d04f59caf2ff68"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/holiday/HolidayController.kt",
+      "bytes": 9029,
+      "sha256": "15a79ac4fc41ceb96ffe9cb43de4624b1c9cf9ebb8dc53a072beca1592edd3dc"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/holiday/HolidayScreen.kt",
+      "bytes": 14456,
+      "sha256": "3c2aa5a64a2738b906d42455ed64a06d417d5b0740d39fa5798436ccf10ce703"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollComponents.kt",
+      "bytes": 8760,
+      "sha256": "d21679f9f94318f85ef9893e1cdfc541e11d6a3278c4c579b4b08615e43d2ee2"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollDetails.kt",
+      "bytes": 13767,
+      "sha256": "c13c028c7864ab1e521ee28c134adc90fd19899826156deda214fda15688d00a"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollDisclosure.kt",
+      "bytes": 2033,
+      "sha256": "4f3b5d49d690a98ae9324b8343f2399ff8b297c9410d95769c0c20c667ee2f41"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollScreen.kt",
+      "bytes": 15859,
+      "sha256": "b59a0105949b5fd95b02a873339b94c9aeb1aaa47c4d04cb7f7fb21bf964e535"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollSettlementController.kt",
+      "bytes": 23000,
+      "sha256": "9df49d136d52b0ec434f71dcba11fe62886194b55548ae0c51cb93e5cf64cf4a"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollText.kt",
+      "bytes": 1334,
+      "sha256": "cc8d20cb8a8459a50b923e8053e826f849cc127bf713416d95c6086035962cde"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollWindowCards.kt",
+      "bytes": 5383,
+      "sha256": "b0925f47ed9410d43b881f20ae4354ce1182b9f7c375669b3f023a7a0b9956ca"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/planning/PlanningController.kt",
+      "bytes": 9415,
+      "sha256": "6322813fb8002c40f5927ee27c71b074cfc7e01f729e6d93dca2ab90a6f08767"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/planning/PlanningLabels.kt",
+      "bytes": 2978,
+      "sha256": "89fec08cdad2c098c20d5917f448187cb9e7201a822e1d7681816c6b7f4c7cde"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/planning/PlanningScreen.kt",
+      "bytes": 13409,
+      "sha256": "b779c1b20bf674a9aa3d2c04c05cf578dfd2c1c4919b50245e8c5ac817a21aff"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/roster/RosterComponents.kt",
+      "bytes": 7123,
+      "sha256": "3fd59627156c73d355f3444d553c29ce1c529a5c6fe2c0ce0d9764b162af8746"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/roster/RosterController.kt",
+      "bytes": 10504,
+      "sha256": "f072970de82b296f2f1d8ef24687419f238fb20ae516e036cc327548b7e0eccc"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/roster/RosterScreen.kt",
+      "bytes": 10899,
+      "sha256": "870b074c1979daf73b6daeb28385a25412befabfc1a4135f8fa9633dc54c081d"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/timebatch/BatchDetailScreen.kt",
+      "bytes": 9242,
+      "sha256": "435d82be4c0441730f2858f3f94736f9f5b6b7cbe14a0f54f1b837cc665bb583"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/timebatch/BatchEditors.kt",
+      "bytes": 5305,
+      "sha256": "ee4517da58c3e65ae866842995ad98ca1eed7ed10f9e19a1f5a9e180e49644d2"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/timebatch/BatchLabels.kt",
+      "bytes": 3054,
+      "sha256": "32f67c583fffe1014932dc7856e84f1f8e6946ed1822abe7d9c10e2891c73e2a"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/timebatch/TimeBatchController.kt",
+      "bytes": 16745,
+      "sha256": "563972a9c767466c57dad57e9a0f603daab6b43af89d9094e00a8637863064aa"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/timebatch/TimeBatchScreen.kt",
+      "bytes": 9400,
+      "sha256": "eb957c89bdd183e49d5f7000c7e9956ce0b104b1b8e1cb63b9d010cb66ca1e10"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/worklimit/WorkLimitController.kt",
+      "bytes": 22725,
+      "sha256": "2f6925faaf81d53c061e20cdaf190b1d168c8fc0423b4c81fd4d9d69316c9ded"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/worklimit/WorkLimitScreen.kt",
+      "bytes": 22160,
+      "sha256": "cf35f7b51435bb27575da7a18070d2b2838b48cc6a3550166d22517e3a01c3ed"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/QuantityLabels.kt",
+      "bytes": 8336,
+      "sha256": "bc4ca683a57bff8a0d4a04ab67ccba2623cbb5901d71b9e9239a84e7df33baa4"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/WorkQuantityController.kt",
+      "bytes": 10893,
+      "sha256": "611f532b0f3d5f9538386d7dfaae8499ef19741cc064462eda55c948f807deae"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/WorkQuantityScreen.kt",
+      "bytes": 21610,
+      "sha256": "ba17332e02db56a55c6186f8c6f498c061be13bd00ab09aec979693e968726ef"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/ic_workpass.xml",
+      "bytes": 523,
+      "sha256": "74b0db9f323a3944587eccbb28d1868fa29e1cd132623806124e59e3e8a86326"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-zh/conflicts.xml",
+      "bytes": 1504,
+      "sha256": "83da23d9960747f7e4d75c9319a40b4408355e90cac986d4607cc448170a85c8"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-zh/leave-management.xml",
+      "bytes": 4412,
+      "sha256": "e2b3187ebe31483dd77c995f8f86ac308e06362d2db9e3f3613f547bf47b5058"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-zh/scheduling.xml",
+      "bytes": 8188,
+      "sha256": "5d7ca7e4cf06d2c08d6268e5c908f60c73354a059f77828a93a42271da266095"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-zh/strings.xml",
+      "bytes": 12753,
+      "sha256": "7a04c242f546df7867f3391a7616682bc46bd44943d7d2406f6ad2180c678e11"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/conflicts.xml",
+      "bytes": 1600,
+      "sha256": "edf37e3fae95e54c03e21232ab87916ce4a0278fbabc76295b67665a46d09c93"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/leave-management.xml",
+      "bytes": 4527,
+      "sha256": "f20b2a711f60ac1ef5570425a10d19298d37c3315c585d6f0ed1e7c43151499b"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/scheduling.xml",
+      "bytes": 8622,
+      "sha256": "5b3999b2b17887a355c8d189760b6cc065a7935bdd3ed7affad936b3b1bcea51"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/strings.xml",
+      "bytes": 12849,
+      "sha256": "8591970505b080eabfdad37b288b2afa9ba51e845098d16fe272f0cb72df7f7f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/themes.xml",
+      "bytes": 470,
+      "sha256": "8ee60a677e299821978d690eaf873dfd3fc38e7bb5999d5b3e9072eee4330611"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/xml/data_extraction_rules.xml",
+      "bytes": 630,
+      "sha256": "eda9dddce1e895de1efd716fe75e244187bf8f91a3bb7444c6ea1731e51c74a8"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/AttendanceContractTest.kt",
+      "bytes": 11591,
+      "sha256": "4cd5ab5fca1a51d687c5b9c4bc442545e0615bbcf7921c686631f0751881e934"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/AttendanceFoundationTest.kt",
+      "bytes": 7300,
+      "sha256": "87518148506471184b7e554c44fdc37cac775f980335a398d28f4498fa1b1866"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/ConflictContractTest.kt",
+      "bytes": 10560,
+      "sha256": "d5c921195a60570848bedefda4396d019b1c60b0c84dc1d49cc0490fbda7bf66"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/EntitlementContractTest.kt",
+      "bytes": 30643,
+      "sha256": "cdc5a7cd73191bf9670a193e46bbf52b1560adbd287be8f762400216afc40173"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/HolidayContractTest.kt",
+      "bytes": 14110,
+      "sha256": "dae61191a5ed45b32b0421d20fcc8940ab4584b1ef4698551ebca9e18db09491"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/LeaveContractTest.kt",
+      "bytes": 1811,
+      "sha256": "075a7223a8753e6058713931d1a15b55f481a3d29a7d0ae0532662daa4b0dbc8"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/LeaveManagementContractTest.kt",
+      "bytes": 8882,
+      "sha256": "2245fcfccbb4e6c853dfcf0fb9b5446810bae8f273be9d5594ae48425a32fba2"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/MobileContractTest.kt",
+      "bytes": 2295,
+      "sha256": "a1354e91dbbcc3d2c611904cde0f67f20723386ce9ab2ea844e3d71bea29b7a1"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/MobileTransportTest.kt",
+      "bytes": 4965,
+      "sha256": "1882483f338d02320b8fb8eee3156399b7b0345849daebe6b3cc1d5c2afcd7c5"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollDisclosureTest.kt",
+      "bytes": 2589,
+      "sha256": "282fed383f61ca6f6e5b074d32aa298c36aa5ff92ec24399f7feb96fd26879d2"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementFixtures.kt",
+      "bytes": 8578,
+      "sha256": "11b256ab14d81b2c3b576c93b089ba7da951584167763bb3fdc58ff322232a96"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementRaceTest.kt",
+      "bytes": 5412,
+      "sha256": "68645196c097f24dc7eca83389bd677096cf03d6022782efad40ce4c8bc13cba"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementTest.kt",
+      "bytes": 18445,
+      "sha256": "0d6763253ce4420ee6867a524c6ceca3d9cfc544bbf303887beb5b9aa715c2be"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollTextTest.kt",
+      "bytes": 3189,
+      "sha256": "0dc701d1e108fc8380720662cd023a1ed8a01355ff1326d702e0992519ed65f3"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollWindowsTest.kt",
+      "bytes": 13508,
+      "sha256": "212b056a879f8d027c19f9115b46dd2559ef9cb627587325ce8f2bad5183369d"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PlanningContractTest.kt",
+      "bytes": 16727,
+      "sha256": "596f2affb3f2462d156d18c3cdd8a90b246bdcdf532020081c04f5285f18916b"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/RosterContractTest.kt",
+      "bytes": 18985,
+      "sha256": "0d532976dc96956f82b218f5bc4027f4fc66d6dde02bd18a34e7cd4bc717071e"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/SchedulingContractTest.kt",
+      "bytes": 12579,
+      "sha256": "6dcadbf8a655f60b91a93b6802dc72fdfc9a724014a6be614b18c18fd7229b9f"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/ServerAddressTest.kt",
+      "bytes": 1210,
+      "sha256": "a9b896f6a6ccd6b4786e854534a4bfa0c44afdaba4c67e191da827e30c49fd7c"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/TimeBatchTest.kt",
+      "bytes": 18605,
+      "sha256": "7f4e444b1d94d6c80f887fa861776ac84b943c78019327c3207af011c7f83de8"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/TimeValidationTest.kt",
+      "bytes": 1682,
+      "sha256": "bab9cb4f74f9c49649baaf9ae2b12e5a3bb3ead9703f67f897d06b4f05ec874f"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/WorkLimitContractTest.kt",
+      "bytes": 24327,
+      "sha256": "67a9b3822b07f46367bec12e3f89a4797c9aea0d6164c396412be0205b4e173a"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/WorkQuantityContractTest.kt",
+      "bytes": 21408,
+      "sha256": "d648e9c4d8196a14e6a8923ef26846c62b34cbfe79d8f45ffe7b03347c8bb458"
+    },
+    {
+      "path": "mobile/android/build.gradle.kts",
+      "bytes": 299,
+      "sha256": "786580cef13b0207e470ee3358102b3d2d9ae91c7951f534664d80556c4589c6"
+    },
+    {
+      "path": "mobile/android/gradle.properties",
+      "bytes": 158,
+      "sha256": "0449021373b9161767f7104773e2b94acc428a12e10693f4449c739254ac0b01"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.jar",
+      "bytes": 43705,
+      "sha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "bytes": 338,
+      "sha256": "771795cf9eded83bfe7d538887684504469545246afa414b08c25b38fd6afcf8"
+    },
+    {
+      "path": "mobile/android/gradlew",
+      "bytes": 8774,
+      "sha256": "c76f16038b4e70b84ed0b3b9e08e82a8ecaf66ec0efdfdecdece92520fa3cecb"
+    },
+    {
+      "path": "mobile/android/gradlew.bat",
+      "bytes": 2894,
+      "sha256": "0f3ed8f03b50934cb8c48b15a470d5c20a30a5385825e48b55bcc8ea3d8f8e18"
+    },
+    {
+      "path": "mobile/android/qa/M1-RESULTS.md",
+      "bytes": 7649,
+      "sha256": "b56cfe06721068eebe47d4033f4b34a859a343ae3ef0159fdf7c90855127ff75"
+    },
+    {
+      "path": "mobile/android/qa/M2A-RESULTS.md",
+      "bytes": 9240,
+      "sha256": "018286963d7b8a44d2510207d0d64fde1812e9802cfa0d4b0ca1eb655c3d09de"
+    },
+    {
+      "path": "mobile/android/qa/README.md",
+      "bytes": 3024,
+      "sha256": "c4a7408bb905233e1d6b5dba59b5db8eb0d5e5ad45de2ae752ecd4009038c9b3"
+    },
+    {
+      "path": "mobile/android/qa/c3-drop-response-proxy.cjs",
+      "bytes": 5185,
+      "sha256": "1fa04c6c06cc6f1cd3844362b03f9aea03a069ff60d750a894a9091f8c522027"
+    },
+    {
+      "path": "mobile/android/qa/c3d-drop-response-proxy.cjs",
+      "bytes": 5274,
+      "sha256": "6a132ace7095002da3e18d3118ed191f7cad3f0aedcf1884121bd336e5c87c8d"
+    },
+    {
+      "path": "mobile/android/qa/c3d-read-network-proxy.cjs",
+      "bytes": 1437,
+      "sha256": "74d3692b772afad3f159eef90903d831337b04c556f8536678500a797ab9c53c"
+    },
+    {
+      "path": "mobile/android/qa/c3e-drop-response-proxy.cjs",
+      "bytes": 5101,
+      "sha256": "320f1d7b6dd1622524609533fe736061118e152b37b1c23c4e885639b83306f5"
+    },
+    {
+      "path": "mobile/android/qa/c3e-read-network-proxy.cjs",
+      "bytes": 1468,
+      "sha256": "deb387730ec96f9ec906870fe2176de301d0cb8709e6d420d031a927a7118887"
+    },
+    {
+      "path": "mobile/android/qa/drop-response-proxy.cjs",
+      "bytes": 4488,
+      "sha256": "df10442b26fc4ef29bc004c9c3372b1acb801662cf4febc508549a9b34799ae4"
+    },
+    {
+      "path": "mobile/android/qa/m3a-drop-response-proxy.cjs",
+      "bytes": 5119,
+      "sha256": "5ce39909037299094cf5660262237142d05e9c1595bc4f67178334def9e206a0"
+    },
+    {
+      "path": "mobile/android/qa/m3a-read-network-proxy.cjs",
+      "bytes": 1468,
+      "sha256": "5399a1f3c2bb42f7d83d850de5346b3f355ce5cdccb7ed9779f965d1c2ec484a"
+    },
+    {
+      "path": "mobile/android/qa/m3b1-drop-response-proxy.cjs",
+      "bytes": 5136,
+      "sha256": "d5426595b4f4f6f355529092cd17c9e650bed4e6d31c62e352b835f31fbb210c"
+    },
+    {
+      "path": "mobile/android/qa/m3b1-read-network-proxy.cjs",
+      "bytes": 1451,
+      "sha256": "ea978e18880b5bf6dc09a7108a0dcc8330f1b03526e0e94a7bd3e38454a4d314"
+    },
+    {
+      "path": "mobile/android/qa/read-network-proxy.cjs",
+      "bytes": 1257,
+      "sha256": "40706e236475744109462d08f1a0261d71cc3d253443a7b756eef0468c420338"
+    },
+    {
+      "path": "mobile/android/qa/run-c1-local.ps1",
+      "bytes": 3984,
+      "sha256": "8ceec0992179b6745d2152956447f68854738407a2bbcd6ec17a8ac9e17bf339"
+    },
+    {
+      "path": "mobile/android/qa/run-c2-local.ps1",
+      "bytes": 6985,
+      "sha256": "dd551e43d8279b923709b1ae2eecef56307c300414865c58285d60b6c882da32"
+    },
+    {
+      "path": "mobile/android/qa/run-c3-local.ps1",
+      "bytes": 9803,
+      "sha256": "75fc2eab1f0e761ab06beed350414bc261b3357d83cc0d2e09cbcd51e39ab8a6"
+    },
+    {
+      "path": "mobile/android/qa/run-c3b-local.ps1",
+      "bytes": 7526,
+      "sha256": "38c630f393e376ff20b63460a124405f79d5b5a489e44a956140de955f0c050e"
+    },
+    {
+      "path": "mobile/android/qa/run-c3c-local.ps1",
+      "bytes": 8000,
+      "sha256": "769a13e3a10398d4d21c2dcfbeaa156fb63458e0eddf4ba4f396eb5c7853a2b9"
+    },
+    {
+      "path": "mobile/android/qa/run-c3d-local.ps1",
+      "bytes": 12951,
+      "sha256": "334839204c325332a16c6f306436bbe3c8dd2e94fd10ebfe3a6536a15b569c3c"
+    },
+    {
+      "path": "mobile/android/qa/run-c3e-local.ps1",
+      "bytes": 12372,
+      "sha256": "2ef81f91f0766aafd06cc7dc4108360c97c70cd8975aa3ddfc7b4e38f17f4ed9"
+    },
+    {
+      "path": "mobile/android/qa/run-conflicts-local.ps1",
+      "bytes": 2879,
+      "sha256": "0ec31aba9b8ddee3a8d3c069fcd32c18bcf2e89fe0a48a039ba77298f6da2127"
+    },
+    {
+      "path": "mobile/android/qa/run-local.ps1",
+      "bytes": 2681,
+      "sha256": "811a5ffb67a7d16c4948705a81c033d2276e060d3212f6f5ae34807e17d316c9"
+    },
+    {
+      "path": "mobile/android/qa/run-m2a-local.ps1",
+      "bytes": 2533,
+      "sha256": "14f305981e4106197295785df688a534e476b254f999e174a738690871239b44"
+    },
+    {
+      "path": "mobile/android/qa/run-m2b-local.ps1",
+      "bytes": 4158,
+      "sha256": "e3298def426e33d79e33de3475adaacfbf374c54e59021752b0f5aba71dfd658"
+    },
+    {
+      "path": "mobile/android/qa/run-m3a-local.ps1",
+      "bytes": 12511,
+      "sha256": "4b61c3770c3b51e7afa843db10c8e35980aef3a8477feda1ae23a695ebb6ae05"
+    },
+    {
+      "path": "mobile/android/qa/run-m3b1-local.ps1",
+      "bytes": 14915,
+      "sha256": "c7ae95e28a4e6e747fc521d3987e8b320c5a87eb4d06b9483298f2b8c2651f46"
+    },
+    {
+      "path": "mobile/android/qa/run-managed-local.ps1",
+      "bytes": 2678,
+      "sha256": "4dbf412ce5bc7a6adec8f56cd4df6a52f9b3b8b34215ae19e3d6072055de7004"
+    },
+    {
+      "path": "mobile/android/qa/seed-local.mjs",
+      "bytes": 7407,
+      "sha256": "a031d421639661c043fb03cc0fd3199ccc7d9d31e5a201eb9efcf1bf94dbadd0"
+    },
+    {
+      "path": "mobile/android/settings.gradle.kts",
+      "bytes": 329,
+      "sha256": "f43e7864f7413454ac82e6f69bb8892d3a6539dcae2fca4e63c25d51c6c8b2fc"
+    }
+  ]
+}

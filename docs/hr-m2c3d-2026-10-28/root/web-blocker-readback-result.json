@@ -1,0 +1,82 @@
+{
+  "scope": "Independent GET-only C4 readback after native Web HR rejection",
+  "companyId": "910ececd-9fc9-4876-b848-0af2baa999a6",
+  "leaveId": "5821a68b-50ba-4851-a548-913c3f445335",
+  "leaveStatus": "approved",
+  "revocationId": "d64427c2-a5cf-479f-9580-4ffe14f169be",
+  "revocationStatus": "rejected",
+  "accountId": "d973b30b-769e-4cab-8510-f14bf83ef307",
+  "account": {
+    "usedTicks": 2,
+    "availableTicks": 0,
+    "reservedTicks": 0
+  },
+  "ledger": {
+    "items": [
+      {
+        "id": "bc96e276-fa91-41e8-91c7-ef1c5067edb6",
+        "accountId": "d973b30b-769e-4cab-8510-f14bf83ef307",
+        "lotId": "2e988f0e-4e1e-44c7-adf7-05de8538a29f",
+        "kind": "reserve",
+        "unit": "day",
+        "ticksPerUnit": 2,
+        "grantedDelta": 0,
+        "reservedDelta": 2,
+        "usedDelta": 0,
+        "expiredDelta": 0,
+        "revokedDelta": 0,
+        "transferredOutDelta": 0,
+        "requestId": "5821a68b-50ba-4851-a548-913c3f445335",
+        "relatedEventId": null,
+        "transferId": null,
+        "createdAt": 1793126344075,
+        "description": "Reserved for leave",
+        "managementReason": ""
+      },
+      {
+        "id": "63baed39-c7cb-4a05-aab1-9a9e9f567643",
+        "accountId": "d973b30b-769e-4cab-8510-f14bf83ef307",
+        "lotId": "2e988f0e-4e1e-44c7-adf7-05de8538a29f",
+        "kind": "use",
+        "unit": "day",
+        "ticksPerUnit": 2,
+        "grantedDelta": 0,
+        "reservedDelta": -2,
+        "usedDelta": 2,
+        "expiredDelta": 0,
+        "revokedDelta": 0,
+        "transferredOutDelta": 0,
+        "requestId": "5821a68b-50ba-4851-a548-913c3f445335",
+        "relatedEventId": null,
+        "transferId": null,
+        "createdAt": 1793126345223,
+        "description": "Used by approved leave",
+        "managementReason": ""
+      },
+      {
+        "id": "3abb69d3-fc9e-4b1c-8d8e-432d1c2a76eb",
+        "accountId": "d973b30b-769e-4cab-8510-f14bf83ef307",
+        "lotId": "2e988f0e-4e1e-44c7-adf7-05de8538a29f",
+        "kind": "manual_confirmation",
+        "unit": "day",
+        "ticksPerUnit": 2,
+        "grantedDelta": 2,
+        "reservedDelta": 0,
+        "usedDelta": 0,
+        "expiredDelta": 0,
+        "revokedDelta": 0,
+        "transferredOutDelta": 0,
+        "requestId": null,
+        "relatedEventId": null,
+        "transferId": null,
+        "createdAt": 1793126342922,
+        "description": "Manual grant",
+        "managementReason": "API assisted UI acceptance fixture"
+      }
+    ],
+    "total": 3,
+    "page": 1,
+    "pageSize": 20
+  },
+  "scriptSha256": "682f9c75dfed7814955dfd5f57c02a9a78320aea46796a2bca13590db6910e05"
+}

@@ -1,0 +1,18 @@
+✔ PL01 approval projection is finance-only, read-only and keeps unposted annual entitlement separate (2216.8239ms)
+✔ PL02 legacy posted arithmetic excludes unposted monthly accrual and uses confirmed full employment coverage (1151.6433ms)
+✔ PL03 lot balances preserve all posted counters, future, expired eligibility and day/minute units independently (2274.252ms)
+✔ PL04 unresolvable automatic accrual is explicitly unknown while posted balances remain precise (1582.9564ms)
+✔ PL05 automatic lot accrual counts completed unposted periods only and never grants them in the snapshot (1327.6411ms)
+✔ PL06 closed legacy balance stays explanatory and is not counted again with its receiving account (1535.7507ms)
+✔ PL07 new-account and new-current-policy phantoms invalidate a previously empty snapshot (1394.469ms)
+✔ PL08 same-count counter change invalidates snapshot even without a version bump and preserves the captured object (1485.5232ms)
+✔ PL09 posted automatic event and employment phantom are protected independently of account versions (1427.0883ms)
+✔ PL10 effective date uses the captured leave calendar timezone and its absent-row guard (1263.6392ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29744.9626

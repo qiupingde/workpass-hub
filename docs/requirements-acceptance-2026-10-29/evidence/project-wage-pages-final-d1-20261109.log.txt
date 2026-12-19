@@ -1,0 +1,18 @@
+D1 time-wage-20 metrics: {"label":"time-wage-20","calls":224,"batches":21,"statements":365,"maxStatementsPerBatch":82,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":6575,"totalBoundBytes":549864,"failedCalls":0}
+Synthetic 20-payroll summary elapsed: 2254 ms
+D1 combined-wage-20 metrics: {"label":"combined-wage-20","calls":249,"batches":23,"statements":474,"maxStatementsPerBatch":84,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":28841,"totalBoundBytes":876659,"failedCalls":0}
+Synthetic 20-payroll combined summary elapsed: 2906 ms
+D1 combined-page-1 metrics: {"label":"combined-page-1","calls":21,"batches":4,"statements":37,"maxStatementsPerBatch":8,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":6575,"totalBoundBytes":46051,"failedCalls":0}
+✔ project time wage summary verifies the twenty payroll boundary without silently truncating (48409.369ms)
+D1 combined-wage-2 metrics: {"label":"combined-wage-2","calls":37,"batches":5,"statements":64,"maxStatementsPerBatch":12,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":26659,"totalBoundBytes":209667,"failedCalls":0}
+D1 combined-http-2 metrics: {"label":"combined-http-2","calls":44,"batches":5,"statements":81,"maxStatementsPerBatch":16,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":26659,"totalBoundBytes":211043,"failedCalls":0}
+D1 combined-page-http-1 metrics: {"label":"combined-page-http-1","calls":28,"batches":4,"statements":51,"maxStatementsPerBatch":11,"maxSqlBytes":4643,"maxBindingsPerStatement":52,"maxBoundValueBytes":6575,"totalBoundBytes":50183,"failedCalls":0}
+✔ combined project wage preview reconciles fixed and time wages and rejects cross-summary changes (8490.6942ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83452.2955

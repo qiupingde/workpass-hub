@@ -1,0 +1,50 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveAttendanceCorrectionQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveAttendanceCorrectionQaTest:
+INSTRUMENTATION_STATUS: test=correctionWithdrawReviewAndRealEvidenceCalculation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveAttendanceCorrectionQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<4> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.workpasshub.android.LiveAttendanceCorrectionQaTest.request(LiveAttendanceCorrectionQaTest.kt:50)
+	at com.workpasshub.android.LiveAttendanceCorrectionQaTest.correctionWithdrawReviewAndRealEvidenceCalculation(LiveAttendanceCorrectionQaTest.kt:93)
+
+INSTRUMENTATION_STATUS: stream=
+Error in correctionWithdrawReviewAndRealEvidenceCalculation(com.workpasshub.android.LiveAttendanceCorrectionQaTest):
+java.lang.AssertionError: expected:<4> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.workpasshub.android.LiveAttendanceCorrectionQaTest.request(LiveAttendanceCorrectionQaTest.kt:50)
+	at com.workpasshub.android.LiveAttendanceCorrectionQaTest.correctionWithdrawReviewAndRealEvidenceCalculation(LiveAttendanceCorrectionQaTest.kt:93)
+
+INSTRUMENTATION_STATUS: test=correctionWithdrawReviewAndRealEvidenceCalculation
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 33.276
+There was 1 failure:
+1) correctionWithdrawReviewAndRealEvidenceCalculation(com.workpasshub.android.LiveAttendanceCorrectionQaTest)
+java.lang.AssertionError: expected:<4> but was:<3>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.workpasshub.android.LiveAttendanceCorrectionQaTest.request(LiveAttendanceCorrectionQaTest.kt:50)
+	at com.workpasshub.android.LiveAttendanceCorrectionQaTest.correctionWithdrawReviewAndRealEvidenceCalculation(LiveAttendanceCorrectionQaTest.kt:93)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,76 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - button "English"
+  - heading "考勤与补卡" [level=1]:
+    - text: 考勤与补卡
+  - paragraph: 记录出勤，查看定位证据，申请和审核补卡。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - paragraph: "时区: Asia/Singapore"
+  - button "刷新"
+  - navigation "考勤与补卡":
+    - button "原始打卡"
+    - button "每日考勤"
+    - button "异常待处理"
+    - button "补卡申请"
+    - button "工地定位规则"
+  - heading "工地定位规则" [level=2]
+  - button "新建定位规则"
+  - generic: 状态
+  - combobox "状态":
+    - option "已发布" [selected]
+    - option "草稿"
+  - button "刷新":
+  - table:
+    - rowgroup:
+      - row "规则名称 纬度、经度 半径（米） 定位无法确认时 操作":
+        - columnheader "规则名称"
+        - columnheader "纬度、经度"
+        - columnheader "半径（米）"
+        - columnheader "定位无法确认时"
+        - columnheader "操作"
+    - rowgroup:
+      - row "此状态暂无定位规则。":
+        - cell "此状态暂无定位规则。"
+  - paragraph: 共 0 条记录
+- region "Notifications alt+T"

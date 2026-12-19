@@ -1,0 +1,330 @@
+✖ AL01 unpaid reduction constrains old payment.create, frozen original and exact old receipt remain intact (904.1777ms)
+✖ AL02 partial pay then downward revaluation releases unpaid first; old payment reversal renormalizes recovery (445.7287ms)
+✖ AL03 repeated fully-paid revaluation cancels unpaid supplement, never pays original target twice (371.8343ms)
+✖ AL04 actual cash return and exact reversal are distinct from old payment reversal and settle opposite obligations (459.5012ms)
+✖ AL05 fixed advance can exceed new entitlement; payment.reverse then old void cannot release adopted allocation (559.2656ms)
+✖ AL06 new correction payable refuses all regular editing and advance allocation paths (416.34ms)
+✖ AL07 disclosure gating hides unavailable current money and legacy authorized collection upgrades without leaking other employees (382.2727ms)
+✖ AL08 bank reserve uses reduced obligation, rejects revaluation and manual overpayment, release restores only real outstanding (406.8007ms)
+✖ AL09 bank-linked payment after revaluation cannot reopen an oversized frozen instruction or use generic reversal (550.7878ms)
+✖ AL10 first adoption and old payment race serialize with no cash/liability drift (629.3215ms)
+✖ AL11 adjusted bank settlement and permitted exact instruction reopen maintain the whole-lineage equation (580.283ms)
+✖ AL12 bank candidates and one batch with sibling adjustment payables use each real obligation and one lineage transition (560.3929ms)
+✖ AL13 actual return reversal cannot invalidate an existing bank instruction; normal release permits the smaller payable (562.3305ms)
+✖ AL14 a final event insert failure rolls back adoption, valuation heads, payable, receipt and original cash facts (588.3918ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 0
+ℹ fail 14
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14038.4407
+
+✖ failing tests:
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:5086
+✖ AL01 unpaid reduction constrains old payment.create, frozen original and exact old receipt remain intact (904.1777ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:169:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:5810
+✖ AL02 partial pay then downward revaluation releases unpaid first; old payment reversal renormalizes recovery (445.7287ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:190:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:6567
+✖ AL03 repeated fully-paid revaluation cancels unpaid supplement, never pays original target twice (371.8343ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:214:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:7475
+✖ AL04 actual cash return and exact reversal are distinct from old payment reversal and settle opposite obligations (459.5012ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:240:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:8948
+✖ AL05 fixed advance can exceed new entitlement; payment.reverse then old void cannot release adopted allocation (559.2656ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:291:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:10023
+✖ AL06 new correction payable refuses all regular editing and advance allocation paths (416.34ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:339:13)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:11173
+✖ AL07 disclosure gating hides unavailable current money and legacy authorized collection upgrades without leaking other employees (382.2727ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:388:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:13631
+✖ AL08 bank reserve uses reduced obligation, rejects revaluation and manual overpayment, release restores only real outstanding (406.8007ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:502:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:14621
+✖ AL09 bank-linked payment after revaluation cannot reopen an oversized frozen instruction or use generic reversal (550.7878ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:572:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:16282
+✖ AL10 first adoption and old payment race serialize with no cash/liability drift (629.3215ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async Object.draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:603:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:17012
+✖ AL11 adjusted bank settlement and permitted exact instruction reopen maintain the whole-lineage equation (580.283ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:635:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:18513
+✖ AL12 bank candidates and one batch with sibling adjustment payables use each real obligation and one lineage transition (560.3929ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:701:13)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:19853
+✖ AL13 actual return reversal cannot invalidate an existing bank instruction; normal release permits the smaller payable (562.3305ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async Object.revalue (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:252:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:757:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-payroll-adjustment-legacy-guards.test.ts:1:21125
+✖ AL14 a final event insert failure rolls back adoption, valuation heads, payable, receipt and original cash facts (588.3918ms)
+  ZodError: [
+    {
+      "origin": "number",
+      "code": "too_big",
+      "maximum": 50,
+      "inclusive": true,
+      "path": [
+        "pageSize"
+      ],
+      "message": "Too big: expected number to be <=50"
+    }
+  ]
+      at getPayrollAdjustments (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-adjustments\reads.ts:32:241)
+      at async newIntent (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:188:20)
+      at async Object.draft (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-payroll-adjustment-root-fixture.ts:221:20)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-legacy-guards.test.ts:804:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

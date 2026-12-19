@@ -1,0 +1,44 @@
+✔ event pagination counts only rows readable at both original and corrected scopes (585.3981ms)
+✔ cross-date raw session rows are expanded as a whole and never paired from a visible fragment (369.5586ms)
+✔ 32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination (531.5925ms)
+✔ a caller session-key collision across two people cannot merge exact session details (363.2145ms)
+✔ month marks a mixed unauthorized source day outside scope without failing other days (622.6416ms)
+✔ live month metrics and anomaly filtering work before any calculation is saved (3587.4675ms)
+✔ a mid-shift actual break remains short work despite equal total minutes and no late or early boundary (1677.4579ms)
+✔ absence candidates require past planned work; rest, full approved leave and future days do not become absence (2743.4268ms)
+✔ held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics (1114.5486ms)
+✔ correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots (1272.9827ms)
+✔ revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access (579.1301ms)
+✔ a previous-business-date overnight shift is not an absence candidate before its scheduled end (1742.042ms)
+✔ day-source collection read rejects a concurrent stream revision change (274.1258ms)
+✔ offline four-event shift preserves both times, true breaks and closed shared clock (427.9353ms)
+✔ duplicate and mixed replay plus new offline events keep stable IDs and reject different payload (273.8201ms)
+✔ concurrent identical online event returns one durable event and the same receipt (343.1255ms)
+✔ late live capture remains review evidence and never opens a clock at upload time (286.1509ms)
+✔ offline continuation retains one captured clock version across separately uploaded breaks and out (379.7692ms)
+✔ competing manual clock-ins retain both evidence receipts with only one canonical open session (351.3307ms)
+✔ separate offline session keys cannot overlap or bypass the canonical open clock (345.7135ms)
+✔ online break state prevents out during break and permits inactive employee to finish (576.7459ms)
+✔ rebinding invalidates captured person and old context without reassigning queued evidence (253.8664ms)
+✔ required missing GPS is review evidence; non-self approval preserves location flags and raw values (473.2356ms)
+✔ real calculation save and explicit draft creation preserve minutes and reject employee writes (1081.1872ms)
+✔ correction invalidates derived draft and same interval can generate a new version with changed breaks (2399.6665ms)
+✔ submitted downstream time blocks correction approval and leaves immutable raw evidence (375.5961ms)
+✔ source CAS rejects a prepared write after an independent raw event committed (313.0404ms)
+✔ historical face projection preserves 22 punches, cross-midnight grouping and idempotent import (910.5173ms)
+✔ placeholder cancellation preserves original state once raw evidence exists (294.1103ms)
+✔ event attachment scope covers a missing middle day and atomically detects later source collection changes (342.6363ms)
+✔ next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict (2972.4552ms)
+✔ same-day new evidence still invalidates pending correction and preserves immutable calculation history (1814.2999ms)
+✔ placeholder creation and withdrawal change only their own day business fingerprint (348.6857ms)
+✔ pre-upgrade pending correction hashes tolerate another day but not a later same-day state change (916.366ms)
+✔ calculation timesheet dependencies cover actual dates only, including the next date for overnight work (1453.9553ms)
+✔ pre-upgrade calculation remains readable with its original hashes and requires a new calculation before draft creation (1209.3297ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31092.0403

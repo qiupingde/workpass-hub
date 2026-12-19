@@ -1,0 +1,42 @@
+{
+  "provider": "local-workerd-d1",
+  "scope": "isolated service workflows; not HTTP authentication or production CPU",
+  "measurements": [
+    {
+      "label": "correction-approve-2026-05-20",
+      "calls": 26,
+      "batches": 1,
+      "statements": 46,
+      "maxStatementsPerBatch": 21,
+      "maxSqlBytes": 2009,
+      "maxBindingsPerStatement": 23,
+      "maxBoundValueBytes": 185,
+      "totalBoundBytes": 8356,
+      "failedCalls": 0
+    },
+    {
+      "label": "correction-approve-2026-06-10",
+      "calls": 26,
+      "batches": 1,
+      "statements": 46,
+      "maxStatementsPerBatch": 21,
+      "maxSqlBytes": 2009,
+      "maxBindingsPerStatement": 23,
+      "maxBoundValueBytes": 185,
+      "totalBoundBytes": 8237,
+      "failedCalls": 0
+    },
+    {
+      "label": "refund-later-actual-date",
+      "calls": 11,
+      "batches": 2,
+      "statements": 29,
+      "maxStatementsPerBatch": 17,
+      "maxSqlBytes": 1939,
+      "maxBindingsPerStatement": 28,
+      "maxBoundValueBytes": 165,
+      "totalBoundBytes": 4837,
+      "failedCalls": 0
+    }
+  ]
+}

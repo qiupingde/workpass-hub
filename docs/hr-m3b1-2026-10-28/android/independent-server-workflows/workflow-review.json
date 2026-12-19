@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-10-28T00:00:15.841579+00:00",
+  "scope": "Independent M3B1 actual-coverage workflow review, isolated synthetic SQLite and real local workerd D1; not HTTP/native acceptance.",
+  "result": "No reproduced production defect in the reviewed pathways.",
+  "cases": [
+    {
+      "id": "WW01",
+      "observations": [
+        "actual-window date correction submit rejected",
+        "pending pre-window correction cannot be approved after window approval; evidence and no receipt preserved",
+        "rejection remains possible",
+        "same-month later and different posting-month correction approvals succeed with fixed-request replay"
+      ]
+    },
+    {
+      "id": "WW02",
+      "observations": [
+        "batch preview and save identify actual-date payroll freeze",
+        "later actual date and posting-month date save/submit succeed",
+        "real independent payroll approval between preflight and batch execution aborts the whole two-person unit; zero target rows, unchanged input states, durable blocked replay"
+      ]
+    },
+    {
+      "id": "WW03",
+      "observations": [
+        "funded revocation exact and list agree on actual coverage blockers",
+        "blocked approval preserves used funding",
+        "same-month later leave refunds original lot once and replays",
+        "covered leave may still have revocation rejected without changing original approval"
+      ]
+    },
+    {
+      "id": "WW04",
+      "observations": [
+        "real payroll approval covering refund-today after preflight blocks the entire refund transaction",
+        "original approved leave and used ticks remain unchanged, no success receipt",
+        "list/exact report blocker and rejection remains allowed"
+      ]
+    }
+  ],
+  "execution": {
+    "sqlite": {
+      "passed": 4,
+      "failed": 0
+    },
+    "localD1": {
+      "passed": 4,
+      "failed": 0
+    },
+    "retainedSetupFailure": "attempt01 failed before test execution because the new test used a nonexistent import; corrected to attendance/reads without changing production."
+  },
+  "limits": [
+    "Only three individual operations were instrumented for D1 metrics (max 28 bindings); this is not a complete route or production resource budget.",
+    "No production database, Android runtime or live HTTP service was changed.",
+    "Real transaction seam calls the normal independent payroll service before the original SQL batch; no database result or rollback is mocked."
+  ],
+  "files": [
+    {
+      "path": "src/modules/hr/attendance/corrections.ts",
+      "bytes": 32375,
+      "sha256": "f7e98ab5eaaa800e77524b21e000be4574383fe5b6491fb084457b3545aecca5"
+    },
+    {
+      "path": "src/modules/hr/time-batches/shared.ts",
+      "bytes": 14767,
+      "sha256": "221d7d1e3b033e72b80a2ee483626b441a0502bdbef3fc2f5638fd0c15ef545d"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/revocations.ts",
+      "bytes": 18981,
+      "sha256": "7f1bed8a9d954130702f46595f9dc5600a5fdddac2f6354ccb4ae7eb93c0d9ad"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/protection.ts",
+      "bytes": 3133,
+      "sha256": "48ddd505a43d7902c376727803c689abb50d21c0c2fe237a3ccb3a389a48aa08"
+    },
+    {
+      "path": "src/modules/hr/operations/time-adoption.ts",
+      "bytes": 4332,
+      "sha256": "6a35c00a414ee1ede91d768363611859eb1d3421cce96da6c649dacb9d554fdf"
+    },
+    {
+      "path": "tests/hr-payroll-window-workflows.test.ts",
+      "bytes": 21245,
+      "sha256": "f8836f6adbd008b26cdc4b35ca303d13a6b03889d5c87279391f0ba528b12fdf"
+    },
+    {
+      "path": "work/m3b1/android/workflows-sqlite-attempt01.txt",
+      "bytes": 2031,
+      "sha256": "9d2f53aa43989f48f76b00783f062adffc818e2eef454f9c6ce6945e6e5b5e34"
+    },
+    {
+      "path": "work/m3b1/android/workflows-sqlite-attempt02.txt",
+      "bytes": 694,
+      "sha256": "ed9a4ea2332812c92183befe10fed37fba2de0a36c818bf243e422dd2d9c5e3b"
+    },
+    {
+      "path": "work/m3b1/android/workflows-d1-attempt01.txt",
+      "bytes": 699,
+      "sha256": "df20ec8efac750af042668005ab6207e3ce70985cd2e4fc23497f3275ff45590"
+    },
+    {
+      "path": "work/m3b1/android/workflows-d1-metrics.json",
+      "bytes": 1069,
+      "sha256": "ba932976ce5263b09ecde00447088b450baaaef243545a9957d96a3eb01fee36"
+    }
+  ]
+}

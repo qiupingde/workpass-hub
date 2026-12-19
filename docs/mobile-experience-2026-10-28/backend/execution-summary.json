@@ -1,0 +1,56 @@
+{
+  "kind": "reviewed execution summary, not an original tool transcript",
+  "r4": {
+    "build": {
+      "command": "pnpm build",
+      "observedExitCode": 0,
+      "rawLog": "build-r4.txt"
+    },
+    "typecheck": {
+      "command": "pnpm exec tsc --noEmit",
+      "observedExitCode": 0,
+      "rawLog": "typecheck-r4.txt",
+      "emptyStdout": true
+    },
+    "runtimeCopy": {
+      "files": 448,
+      "byteIdentical": true,
+      "scope": "immutable runtime-r4 copy versus r4 build output at capture time"
+    }
+  },
+  "r5": {
+    "format": {
+      "target": "src/modules/hr/core/employee-login.ts",
+      "syntaxTreeEquivalent": true
+    },
+    "build": {
+      "command": "pnpm build",
+      "exitCode": 0,
+      "rawLog": "build-r5.txt"
+    },
+    "typecheckInitial": {
+      "exitCode": 2,
+      "cause": "Evidence source copies had .ts extension and were included by project tsconfig; their relative imports were invalid from work directory.",
+      "rawLog": "typecheck-r5-initial-failed.txt"
+    },
+    "typecheckFinal": {
+      "command": "pnpm exec tsc --noEmit",
+      "exitCode": 0,
+      "rawLog": "typecheck-r5-final.txt",
+      "emptyStdout": true,
+      "correction": "Renamed evidence copies to .ts.txt; no application code or tsconfig changed."
+    },
+    "runtimeComparison": {
+      "files": 448,
+      "byteIdenticalFiles": 446,
+      "byteIdentical": false,
+      "onlyBuildMetadataDiffers": true,
+      "runtimeR4NotRestarted": true
+    }
+  },
+  "limits": [
+    "Targeted auth/migration tests were not rerun solely for documentation archive.",
+    "Full final application regression belongs to parent delivery evidence.",
+    "Origin HTTP and Android runs target runtime-r4, not a redeployed r5 bundle."
+  ]
+}

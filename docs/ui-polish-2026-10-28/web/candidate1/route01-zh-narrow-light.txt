@@ -1,0 +1,61 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - button "English"
+  - heading "批量工时" [level=1]:
+    - text: 批量工时
+  - paragraph: 固定人员名单，保存输入草稿，再分组生成工时并提交审核。批次不会自动批准工时或计算工资。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - button "服务器批次与草稿"
+  - button "新建批次"
+  - heading "服务器批次与草稿" [level=2]
+  - generic: 批次状态
+  - combobox "批次状态":
+    - option "全部状态" [selected]
+    - option "未取消"
+    - option "已取消剩余项目"
+  - generic: 暂无可恢复批次。可新建一批并先保存空输入草稿。
+  - button "上一页" [disabled]
+  - generic: 页 1 / 1 · 共 0
+  - button "下一页" [disabled]
+- region "Notifications alt+T"

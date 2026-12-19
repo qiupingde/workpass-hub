@@ -1,0 +1,199 @@
+{
+  "parserFixtures": [
+    {
+      "actual": true,
+      "name": "one-real-method",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "actual": true,
+      "name": "class-all-methods",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "ignored-minus3",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "assumption-minus4-even-OK",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "failure-minus2",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "error-minus1",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "zero-tests",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "summary-only",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "wrong-method",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "wrong-class",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "missing-start",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "incomplete-method",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "summary-count-mismatch",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "reported-count-mismatch",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "duplicate-completion",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "abort-after-success",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "actual": false,
+      "name": "missing-final-code",
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "officialRunnerAdapters": [
+    {
+      "runner": "run-c1-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "'com.workpasshub.android.LiveTimeBatchQaTest'"
+    },
+    {
+      "runner": "run-c2-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LiveRosterQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-c3-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.$testClass#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-c3b-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LiveWorkQuantityQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-c3c-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LivePlanningQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-c3d-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LiveEntitlementQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-c3e-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LiveHolidayQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-conflicts-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.$Class\""
+    },
+    {
+      "runner": "run-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.$Class\""
+    },
+    {
+      "runner": "run-m2a-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "'com.workpasshub.android.LiveSchedulingQaTest'"
+    },
+    {
+      "runner": "run-m2b-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "$class"
+    },
+    {
+      "runner": "run-m3a-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LivePayrollSettlementQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-m3b1-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LivePayrollWindowsQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-m3b2-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.LivePayrollAdjustmentsQaTest#$($methods[$Phase])\""
+    },
+    {
+      "runner": "run-managed-local.ps1",
+      "validAccepted": true,
+      "assumptionRejected": true,
+      "selectorExpression": "\"com.workpasshub.android.$Class\""
+    }
+  ],
+  "passed": true
+}

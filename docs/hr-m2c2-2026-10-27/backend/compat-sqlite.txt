@@ -1,0 +1,46 @@
+✔ publishing a new shift revision does not invalidate the exact older revision still assigned to the day (235.7227ms)
+✔ renaming a company or person keeps business fingerprints stable while atomic authorization claims still reject an old prepared write (197.6053ms)
+✔ an unassigned day retains a currently authorized route to the exact immutable historical preview (198.2271ms)
+✔ legacy assignment creation also rejects an adjacent business-day overnight overlap (168.7184ms)
+✔ legacy schedule writes cannot silently change a month whose payroll is already approved (187.1567ms)
+✔ an explicit replacement of the adopted shift changes the business fingerprint and retains old snapshot content (794.6147ms)
+✔ BE01: company and role boundaries reject foreign sources and prevent employee or finance management (563.7354ms)
+✔ BE02: exact same-team membership intervals cannot overlap or rebind identities (247.5919ms)
+✔ BE03: 5001-plus person-days and duplicate fixed selections fail before creating a draft (230.9948ms)
+✔ BE04: copying an expired exact shift blocks target dates without promoting the source layer (913.4287ms)
+✔ BE05: missing copy sources are excluded by default and require an explicit highest-level unassigned choice (411.5143ms)
+✔ BE06: an explicit versioned same-level replacement changes both item and materialized assignment atomically (375.7539ms)
+✔ BE07: stale replacement references and cross-layer removal cannot silently replace sources (361.0788ms)
+✔ BE08: materialized assignments cannot bypass plan lifecycle through old replace or cancel commands (268.9552ms)
+✔ BE09: inactive team and employee remain selectable for explicit withdrawal without granting new capture eligibility (398.7966ms)
+✔ BE10: saved snapshot reasons and historic mutation capabilities are redacted without altering stored JSON (310.0029ms)
+✔ BE11: plan editing invalidates every preview page and old publish manifests cannot be reused (352.5092ms)
+✔ BE12: cancellation only closes an input draft and list/detail counts stay identical for excluded inputs (295.3477ms)
+✔ BE13: unlock does not release approved payroll protection on an otherwise unassigned date (318.545ms)
+✔ BE14: idempotency keys retain their full 120 character range and reject different payloads (193.3005ms)
+✔ BE15: database constraints reject non-boolean flags and fake materialized assignment links (237.8971ms)
+✔ BE16: membership metadata changes invalidate captured publish guards until explicit re-preview, without expanding fixed dates (344.9011ms)
+✔ BE17: copied day patterns drive actual preview minutes rather than the target weekday in the original shift (300.4991ms)
+✔ BE18: history uses real bounded pages and exact old snapshots remain reachable after withdrawal (346.4111ms)
+✔ BE19: same-source late approved payroll guard rolls back all materialized targets and the receipt (217.557ms)
+✔ BE20: literal search and strict payload bounds cannot turn candidate selection into a wildcard or extra-field command (149.5724ms)
+✔ BE21: candidate SQL pages before loading windows and bounded all-matching capture applies exclusions before its 1000-person limit (307.2194ms)
+✔ published shifts and existing assignments freeze their exact revision; copies never overwrite history (415.8733ms)
+✔ concurrent overlapping schedules and concurrent replacements have one winner and preserve reasoned history (454.8494ms)
+✔ company, bound identity and current supervisor date ranges constrain every schedule read and write (1125.8082ms)
+✔ overnight previews and month details require supervisor coverage of both actual calendar dates (569.0948ms)
+✔ empty or absent data is explicitly blocked, invalid definitions reject, and inactive employees cannot receive new schedules or snapshots (323.7481ms)
+✔ saved simulation snapshots are idempotent immutable and never create attendance or expose management audit to finance (328.2532ms)
+✔ M1 approved leave supplies only minimal intervals and blocks conflicting observed time without silently deleting work (324.3474ms)
+✔ atomic snapshot source claims reject calendar, assignment, employee and newly approved leave changes after planning (1219.5849ms)
+✔ server pagination preserves scoped person and shift discovery rather than silently truncating candidates (629.6072ms)
+✔ authenticated scheduling route refuses anonymous, cross-company and employee maintenance; preview remains a simulation (4266.4996ms)
+✔ a real managed hourly leave uses its frozen segment rather than blocking the whole scheduled date (298.1135ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18120.9689

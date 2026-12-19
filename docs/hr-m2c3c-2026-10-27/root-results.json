@@ -1,0 +1,316 @@
+{
+  "status": "root-automated-verification-passed-ui-evidence-separate",
+  "baselineCommit": "7728b4fcc88968c8670d857c991e701687613075",
+  "finalRuntimeCandidate": "candidate4",
+  "hr": {
+    "tests": 734,
+    "pass": 734,
+    "fail": 0,
+    "skipped": 0,
+    "flags": [
+      "HR_ROSTER_CAPACITY",
+      "HR_WORK_LIMIT_CAPACITY",
+      "HR_WORK_QUANTITY_CAPACITY",
+      "HR_WORK_QUANTITIES_RICH_CAPACITY",
+      "HR_ROSTER_PLANNING_CAPACITY"
+    ],
+    "executedCandidate": "candidate3"
+  },
+  "affectedExistingLocalD1": {
+    "tests": 33,
+    "pass": 33,
+    "fail": 0,
+    "skipped": 0
+  },
+  "newBackendDistinct": {
+    "main": 15,
+    "catalog": 12,
+    "capacity": 1,
+    "readBridgesAndAtomicPermissionRace": 1,
+    "totalPerProvider": 29,
+    "providers": ["SQLite", "isolated local workerd D1"],
+    "notProductionD1": true
+  },
+  "math": {
+    "nodeTests": 21,
+    "independentMatchingOracleCombinations": 343,
+    "combinationsAreNotExtraTests": true,
+    "peerReproductionsFixed": 2
+  },
+  "http": {
+    "final": 15,
+    "fail": 0,
+    "resumed": false,
+    "earlierCandidate1": 14,
+    "earlierRunResumedAfterDriverFix": true,
+    "notSummedAsDistinctCases": true,
+    "mutationAcceptanceCandidate": "candidate3",
+    "finalWebOnlyCandidateReadSmoke": {
+      "candidate": "candidate4",
+      "passed": 4,
+      "fail": 0
+    }
+  },
+  "migration": {
+    "oldTables": 103,
+    "newTables": 4,
+    "nullableColumns": 3,
+    "statements": 13,
+    "oldOriginalValuesUnchanged": true,
+    "localBackupCreated": true,
+    "productionDeployed": false,
+    "d1ConstraintProbes": 11,
+    "constraintProbesAreNotNodeTests": true
+  },
+  "capacity": {
+    "people": 100,
+    "dates": 31,
+    "demands": 200,
+    "slots": 1000,
+    "maxServiceD1Calls": 24,
+    "maxStatementBindings": 31,
+    "maxBoundValueBytes": 863815,
+    "boundedFeasibleSampleNotUniversalSolverOrProductionSLA": true
+  },
+  "evidence": [
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/affected-d1-candidate3.txt",
+      "sha256": "82396992d9f9779d0fee6d315a9bdc9e079785b84ee68a7e0394c18736818ec7"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/bridge-d1-atomic-final-metrics.json",
+      "sha256": "51ece775096a3b52c63aa37e834e43d61fa870ad256a0b381d4cfb97a7d58338"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/bridge-d1-atomic-final.txt",
+      "sha256": "400d6078e8d6ddeabdb24c65c41a1b7fb41462f68e50ef2b69cfc650037501d2"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/bridge-sqlite-atomic-final.txt",
+      "sha256": "5e1a20eb7a0fa44f452ff06478f7917f67c5ad805268fcd66e1ef470520eb2cf"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/bridge-sqlite-atomic.txt",
+      "sha256": "a8b5e1f9c127637ff0d7a5cc73320aa85d2f01e74f8eca876e8858824e1af034"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/bridge-sqlite-first.txt",
+      "sha256": "0c42506f3ad914a34b7f08a205601d409c48c35fa203dadd7c53db795865a246"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/bridge-sqlite-second.txt",
+      "sha256": "9cb5a9909c48cf8f1c8decdc970b9bc410cec23113d5432c8b68adb70378911c"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/build-candidate3-manifest.json",
+      "sha256": "8f31068094fa25621089eeb3b86f16e4c74081dffc49bab7c8c0e0a3c5e256e6"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/build-candidate3-sources-before.json",
+      "sha256": "1e66283652f008fcea79c3defa716994119d170b1e78bdc6d779e0ecf639fe7f"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/build-candidate3.txt",
+      "sha256": "f4c71ce55a9d3e76f285c25b2463437cff8912556a8db2f0a2844770a58e9c7e"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/capacity-d1-first.txt",
+      "sha256": "b183d21077ab265be57583654409b4b80133a83c8094c5027c18ce4921ce6078"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/capacity-d1-metrics.json",
+      "sha256": "af3e345e8bfa5ac7dff847b85b2b9a4e309efb551d9e843ca1a108b1a6efe5bd"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/capacity-sqlite-first.txt",
+      "sha256": "39f4e892aecbfe890f31d42815d515073a12a8319cb48d870a5385855d0c280f"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/capture-candidate.mjs.txt",
+      "sha256": "bfd8af3ae5d0d0d32a6143772d920a3e396f6b32cfe7fedf7017ec53c1834f94"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/catalog-d1-first.txt",
+      "sha256": "b03fd25168163a2708a0305f988734f1c3a559bf78356572c8de13601cc3cf84"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/catalog-sqlite-first.txt",
+      "sha256": "d11aaccc8e8a6028bcac8d412284541dec7a46711265e5acb6353f3366721a77"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/catalog-sqlite-second.txt",
+      "sha256": "19cbcd948884d1f0a6eb658463c9b6582f193d36b936f479829522f98cdc8792"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/d1-migration-probe.ts.txt",
+      "sha256": "a03ed46ed3e4c3f936edb325aa43d81f72cdacf7c7af8a9c0c7feaae96b930a0"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/d1-migration-probe.txt",
+      "sha256": "fd28a5dd7894c35090b3d4ae12feb7307167b539cc9746cb4ec2f02b1f05e97c"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/d1-migration.json",
+      "sha256": "c0b45a95feeb2258b2d754c6470845075e70ce7e00ce295b8c70858ac45be8ca"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/fixture-core.mjs.txt",
+      "sha256": "a66b288458e159d4dfe3e0817dae2ac083124538e3047a253ef9c413100c3cd3"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/fixture-lib.mjs.txt",
+      "sha256": "0d68548b8e94820a9f542b8d482c8c701477cec0e47ea60f9e532fe032fe6740"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/hr-suite-candidate3.txt",
+      "sha256": "4ae33ea4c3ac4537b739fb8f9c315f3c2fb7e326f3500538d9144ac163ff57c6"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-acceptance.mjs.txt",
+      "sha256": "3c60ad52386844db7ac1f86c8b2cb7dfb0a44905a7484fa5d17e2fb574d8d76f"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate1-attempt1.json",
+      "sha256": "7a30e3f3bca9b49653f1bbdc2e3d2f824ca02517ea07f88481af9f56a6d2263d"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate1-resumed.mjs.txt",
+      "sha256": "42680db0b2df3f01f03cc8bbd5a29e0a92b94c7d90f5095847dc754500d20918"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate1-resumed.txt",
+      "sha256": "35ac7a35f39f0f353652580856d0452d0e9a5558c17f2119ba215e129342ed61"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate1.json",
+      "sha256": "037aa8f513ada3740613f24b3102a2fdf86db8928cf63d13be912f49478c73a7"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate1.txt",
+      "sha256": "f866b1a22c717ca8b2e78ce5708a7461e839968c88d4023b1f6b2298200733ee"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate3.json",
+      "sha256": "7709e4b7ee494496a7213b66bcbba994f846d824726691d070ed7d1d41472531"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate3.txt",
+      "sha256": "8e8b079a6598ff8610379f3f02bfaaa94533f691d42bead83d48af8dc8c4cb4b"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/local-migration.json",
+      "sha256": "83b3388bdf11f22f09b89f84db64d0c45631369f7291273740efa67ea53a90c5"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/math-peer-fixed-check.ts.txt",
+      "sha256": "4fccc68ede44945b9c7448d2922b1ac38b01e934e53971c0750d9768d4fcdd59"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/math-peer-fixed-check.txt",
+      "sha256": "5df6fa6042d07b2554aedebe44f0f91ca82c7915fc9c891583ec6e182db7b02b"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/math-peer-fixed.txt",
+      "sha256": "eb1f5ac86de08e77100d229c8a818698a2879d2ef34c122786c255950c0c015a"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/math-peer-repro-after.txt",
+      "sha256": "63fd358374f68606ce06c70454d2fb53c11bf90271902d0492c3309656053eab"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/math-peer-repro.ts.txt",
+      "sha256": "b8743d5b8ca6e8142ecbbeebce47fee381b6dc1e8924d457291963ef179ab0cf"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/math-peer-repro.txt",
+      "sha256": "3fb31e90b6de0a274d7c2a7ebeb04cf802d64b6412bbafae7bfd3e7b3e01fbfc"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/migrate-local.mjs.txt",
+      "sha256": "943b004e71fae37c659bfd81bf4fd8519e1e37245574a27d3be3b8e4f29450dc"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/migration-probe.json",
+      "sha256": "b1fe7e8a2ba019d059c314e14ef098b0a752822463980a69638c9392cdb44339"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/migration-sqlite-first.txt",
+      "sha256": "42e6c4718a838a7b87e4c389e5548e58d78abdf2ae652569f27877a4722d7184"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/test-sources.json",
+      "sha256": "4b5b1f35250dd94fa5356429875c59e8736015ee3547066644d6114c0769e9a3"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/tsc-candidate3.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/build-candidate4-manifest.json",
+      "sha256": "cbdff207ad2899ee72451a26a9c0e95c517bfb3f16f03b379c70297ccf07e829"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/build-candidate4-sources-before.json",
+      "sha256": "b81b8be72c1fe5c400c22f3bb6004c2709590116cbd522842322a5208c31a37f"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/build-candidate4.txt",
+      "sha256": "646aa924078df53be6e6dc584fc886bd38cc8cf81a464ae18b9b0b58abcfae89"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/candidate3-to-candidate4.json",
+      "sha256": "1aa3b1aa3b48f5cadef86a8fc22888daebca77ac873adabb71dc2899fa8a3092"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/final-evidence.mjs.txt",
+      "sha256": "ef9818e25ecd80917d970313224fc40edc95e9c7401fb9a3427707c6d2fa1bac"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate4-read.json",
+      "sha256": "f84087b9cf9493b733e4196a325d7818e1058fb34c16c7771617d512ce6cdd8e"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-candidate4-read.txt",
+      "sha256": "dfb1377085fdb96cb49a01395745738a9d7effeaa7ac9e1200f37cb6ad177ed9"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/http-read-final.mjs.txt",
+      "sha256": "cfaaba877ad381cc09dac445004111f4bc85a8768230784df841a3611c2c8af5"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/tsc-candidate4.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/web-client-tests-candidate4.txt",
+      "sha256": "c68a96171153fc4448275e8d76c337c48a1273313aa1f251d33a94189dca2306"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/web-test-final-source.json",
+      "sha256": "e6dcb83ed3c967fdcd06eda3187f2e63aa355e534e1e9e20f7eded669607e845"
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/root/security-worktree-final.txt",
+      "sha256": "d9502b316ea8e2247647c188665d23e7f6d5f8dc5fb2d268715cdb1c9955af3c"
+    }
+  ],
+  "boundary": "Tests exercise implemented cases only. Web and Android reports independently distinguish real UI, API assistance, earlier candidates and final candidate. Full HR goal remains active.",
+  "evidenceFormattingNote": "Public JSON/Markdown formatting updates only artifact byte hashes; executed raw logs/scripts and frozen build input hashes are preserved. No additional test execution is inferred.",
+  "finalWebCorrection": {
+    "nodeTests": 7,
+    "serverBusinessSourcesIdenticalToCandidate3": true,
+    "changedRuntimeFiles": [
+      "messages/en.json",
+      "messages/zh.json",
+      "src/blocks/hr/roster-planning/solution.tsx",
+      "src/blocks/hr/roster-planning/validation.ts"
+    ],
+    "note": "One helper test added after HR734; seven final Web tests are not added to the earlier full-run count."
+  },
+  "securityWorktree": {
+    "scannedFiles": 405,
+    "findings": 0,
+    "log": "docs/hr-m2c3c-2026-10-27/root/security-worktree-final.txt",
+    "note": "Staged scan is a separate pre-commit gate after the public log is added."
+  }
+}

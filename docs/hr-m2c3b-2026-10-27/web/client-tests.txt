@@ -1,0 +1,18 @@
+✔ malformed work-limit response bodies never prove rejection at 409, 200 or 503 (16.3632ms)
+✔ only a complete application error envelope proves a business rejection; valid success remains unchanged (1.0776ms)
+✔ quantity writes capture one immutable full JSON payload and allow only dedicated persistent actions (0.6613ms)
+✔ malformed 409/200/503 write responses retain unknown result while a valid business rejection is definitive (18.4985ms)
+✔ only a complete id/version receipt is treated as a committed quantity mutation (0.1808ms)
+✔ nonpersistent preview and policy test accept AbortSignal without changing existing POST bodies (0.8182ms)
+✔ pending quantity recovery isolates origin/user/company and expires or rejects oversized inputs (1.794ms)
+✔ unsupported adjusted/site/session and fixed/site combinations are cleared by actual editor transitions (0.2088ms)
+✔ example day totals use all site sources without collapsing IDs or turning missing numbers into zero (0.2134ms)
+✔ moving targets preserves every distinct bucket and rejects movement outside list bounds (0.1292ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 317.2518

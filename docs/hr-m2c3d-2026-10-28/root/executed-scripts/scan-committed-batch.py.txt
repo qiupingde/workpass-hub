@@ -1,0 +1,17 @@
+import importlib.util,pathlib,subprocess,json
+root=pathlib.Path.cwd()
+spec=importlib.util.spec_from_file_location('repository_security_scan',root/'.claude/skills/security-scan/scripts/scan_staged.py')
+scanner=importlib.util.module_from_spec(spec);spec.loader.exec_module(scanner)
+baseline='ea6b37c2de3206945a2da45140b4d557061846ef'
+def git(*args):return subprocess.check_output(['git',*args],encoding='utf-8')
+files=git('diff',baseline,'HEAD','--name-only').splitlines()
+diff=git('diff',baseline,'HEAD','--unified=0','--no-color')
+scanner.check_staged_filenames(files)
+scanner.check_secrets(diff)
+scanner.check_gitignore_coverage()
+scanner.check_tracked_files()
+scanner.check_dockerignore(root)
+scanner.check_file_sizes(files,root)
+for finding in scanner.findings:print(finding)
+assert not scanner.findings,'Committed changes must pass all unchanged repository scanner checks'
+print(json.dumps({'committedHead':git('rev-parse','HEAD').strip(),'baseline':baseline,'files':len(files),'checks':'all six original repository scan checks; scanner file unmodified','findings':0}))

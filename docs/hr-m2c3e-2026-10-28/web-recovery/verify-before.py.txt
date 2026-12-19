@@ -1,0 +1,79 @@
+"""Exact synthetic target proof using SQLite URI mode=ro; no business imports or writes."""
+import argparse
+import hashlib
+import json
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument('phase', choices=['before', 'final'])
+args = parser.parse_args()
+directory = Path(__file__).resolve().parent
+root = directory.parents[2]
+sha = lambda value: hashlib.sha256(value if isinstance(value, bytes) else value.encode()).hexdigest()
+target = json.loads((directory / 'target.json').read_text(encoding='utf-8'))
+assert target['companyId'] == 'cc3f5684-6a13-4184-ae6d-daecd65ff939'
+assert target['id'] == '0122f099-493d-4be1-a18f-b46034293e13'
+db_path = (root / 'data/local.db').resolve(strict=True)
+assert db_path.parent == root / 'data'
+con = sqlite3.connect(db_path.as_uri()+'?mode=ro', uri=True)
+con.row_factory = sqlite3.Row
+con.execute('PRAGMA query_only=ON')
+assert con.execute('PRAGMA query_only').fetchone()[0] == 1
+con.execute('BEGIN')
+row = con.execute('SELECT * FROM hr_personal_holiday_observance WHERE company_id=? AND id=?', (target['companyId'], target['id'])).fetchone()
+assert row is not None
+assert row['person_id'] == '328de7e2-fc28-4405-8f9a-9d6f5a6319eb'
+assert (row['original_on'], row['observed_on']) == ('2027-01-18', '2027-01-20')
+revision_rows = con.execute('SELECT date,version FROM hr_personal_calendar_day_revision WHERE company_id=? AND person_id=? AND date IN (?,?) ORDER BY date', (row['company_id'], row['person_id'], row['original_on'], row['observed_on'])).fetchall()
+revisions = {r['date']: r['version'] for r in revision_rows}
+for date in (row['original_on'], row['observed_on']):
+    revisions.setdefault(date, 0)
+times = con.execute('SELECT id,version,status,normal_minutes,ot_minutes FROM hr_timesheet WHERE company_id=? AND person_id=? AND date IN (?,?) ORDER BY id', (row['company_id'], row['person_id'], row['original_on'], row['observed_on'])).fetchall()
+time_hash = sha(json.dumps([dict(r) for r in times], separators=(',', ':'), ensure_ascii=False))
+base = {'companyHash': sha(row['company_id']), 'targetIdHash': sha(row['id']), 'personHash': sha(row['person_id']), 'version': row['version'], 'status': row['status'], 'dayRevisions': revisions, 'canonicalTimeRows': len(times), 'canonicalTimeSha256': time_hash}
+if args.phase == 'before':
+    assert row['status'] == 'draft'
+    assert not (directory / 'before.json').exists()
+    proof = {'phase':'before', **base}
+else:
+    before = json.loads((directory/'before.json').read_text())
+    records = [json.loads(line) for line in (directory/'proxy.ndjson').read_text().splitlines() if line]
+    commits = [r for r in records if r['event']=='response_truncated_after_upstream_commit']
+    replays = [r for r in records if r['event']=='matching_response_forwarded_after_drop']
+    assert len(commits)==1 and len(replays)==1
+    commit = commits[0]
+    assert replays[0]['sameRequestKey'] and replays[0]['sameBody'] and replays[0]['sameResult']
+    assert row['status']=='confirmed' and row['version']==before['version']+1
+    assert row['confirmed_by'] and row['confirmed_at']
+    assert time_hash==before['canonicalTimeSha256']
+    assert all(revisions[d]==before['dayRevisions'][d]+1 for d in revisions)
+    receipts = con.execute('SELECT request_key,result_json,actor_id FROM hr_operation_receipt WHERE company_id=? AND action=? AND json_extract(result_json,\'$.id\')=?', (row['company_id'], 'holiday.observance.confirm', row['id'])).fetchall()
+    assert len(receipts)==1
+    receipt=receipts[0]
+    result=json.loads(receipt['result_json'])
+    assert result=={'id':row['id'],'version':row['version']}
+    assert sha(receipt['request_key'])==commit['requestKeyHash']
+    assert sha(json.dumps(result,separators=(',',':'),ensure_ascii=False))==commit['resultHash']
+    assert receipt['actor_id']==row['confirmed_by']
+    audit_count=con.execute('SELECT count(*) FROM hr_audit_log WHERE company_id=? AND entity_id=? AND action=? AND actor_user_id=?', (row['company_id'],row['id'],'holiday.observance.confirm',receipt['actor_id'])).fetchone()[0]
+    assert audit_count==1
+    elections=con.execute('SELECT kind,lot_id,observance_id,component_key,version FROM hr_holiday_component_election WHERE company_id=? AND person_id=? AND occurrence_id=?', (row['company_id'],row['person_id'],row['occurrence_id'])).fetchall()
+    assert len(elections)==1 and elections[0]['kind']=='observance' and elections[0]['observance_id']==row['id'] and elections[0]['lot_id'] is None
+    assert elections[0]['component_key']=='C3E_WEB_PH'
+    members=[json.loads(line) for line in (directory/'membership.ndjson').read_text().splitlines() if line]
+    complete=[r for r in members if r['event']=='membership_session_complete']
+    assert len(complete)==1 and complete[0]['active'] is True
+    receipt_errors=[r for r in records if r['event']=='receipt_response_forwarded' and r.get('upstreamStatus')==403]
+    network_errors=[r for r in records if r['event']=='receipt_body_truncated_once']
+    assert len(network_errors)==1 and receipt_errors
+    proof={'phase':'final', 'status':'passed', **base, 'confirmedAt':row['confirmed_at'], 'counts':{'confirmReceipts':len(receipts),'confirmAudits':audit_count,'componentElections':len(elections),'successfulUnchangedPostReplays':len(replays),'receiptBodyTruncations':len(network_errors),'realReceipt403':len(receipt_errors)},'requestKeyHash':commit['requestKeyHash'],'forwardedBodyHash':commit['forwardedBodyHash'],'resultHash':commit['resultHash'],'membershipFinalVersion':complete[0]['version'], 'membershipRestored':True}
+con.rollback()
+con.close()
+proof.update({'at':datetime.now(timezone.utc).isoformat(),'candidate':'C3E-candidate1','upstreamPort':3158,'method':'SQLite URI mode=ro + query_only=ON; one read transaction, no application imports/business writes','scriptSha256':sha(Path(__file__).read_bytes()),'proxyScriptSha256':sha((directory/'proxy.cjs').read_bytes()),'limitation':'Transport and database proof only; visible native-browser acceptance is separately recorded by the Web agent.'})
+if args.phase=='final':
+    proof['proxyLogSha256']=sha((directory/'proxy.ndjson').read_bytes())
+    proof['membershipLogSha256']=sha((directory/'membership.ndjson').read_bytes())
+(directory/f'{args.phase}.json').write_text(json.dumps(proof,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+print(json.dumps({'phase':args.phase,'status':proof['status'],'counts':proof.get('counts'),'businessWrites':False}))

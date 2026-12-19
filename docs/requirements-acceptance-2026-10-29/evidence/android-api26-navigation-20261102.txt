@@ -1,0 +1,7 @@
+2026-11-02 Android API 26 emulator, isolated test device
+Scope: AppearanceSettingsTest and NavigationReadabilityTest, plus testDebugUnitTest.
+Initial instrumentation: 9 tests, 3 failures due to navigation label truncation.
+After short-label change and separate full accessibility-name assertion: 9 tests, 0 failures, 0 skipped.
+After change, Android local unit results: 60 suites, 470 tests, 0 failures, 0 errors, 0 skipped.
+Gradle BUILD SUCCESSFUL; test-only device stopped. No real user, live backend, camera or physical device was tested.
+Debug APK SHA-256: E8082A7339204EB2EACDA491D8888EA346652252645BAFD4482E0E7896DAEC8C.

@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "appSourceBase": "3582b1c2 plus ClaimScreen refresh fix",
+  "device": "fresh Android 8.0 API 26 emulator",
+  "service": "isolated local SQLite and production-built web service",
+  "debugApkSha256": "4C56719E8C4D3C0036BF50156A828F9BFB999FE2C5BD1BB6C0B60A1E9DA21F63",
+  "testApkSha256": "2975097E88CA3337F59ACB41F918CF9F1EC113C35EEE81851718065DB8CFAA90",
+  "instrumentation": "ClaimMultiReceiptApprovalLiveQaTest.multiReceiptSubmissionAndIndependentReview",
+  "result": "passed",
+  "verified": [
+    "employee login using company search and employee number",
+    "create and edit two receipts, refresh preserves detail",
+    "select two distinct synthetic PNGs using Android system picker",
+    "link each image to its receipt, submit",
+    "employee review and nonexistent tenant access rejected",
+    "independent supervisor sees and approves"
+  ],
+  "databaseChecks": [
+    "one approved SGD 15.88 request",
+    "distinct applicant and reviewer",
+    "two receipt links and source image hashes match",
+    "paid amount zero",
+    "approval audit exists"
+  ],
+  "priorAttempts": [
+    "first attempt failed before login due to local origin configuration",
+    "second attempt reproduced lost selection on refresh in prior Android code",
+    "three subsequent attempts reached submitted state but the test attempted supervisor UI operations before loading; test waits were corrected"
+  ],
+  "limitations": [
+    "one isolated tenant and a nonexistent foreign tenant, not two real tenants",
+    "synthetic PNGs, not photographs or OCR",
+    "no physical handset, other Android versions or languages",
+    "no production storage or actual payment"
+  ]
+}

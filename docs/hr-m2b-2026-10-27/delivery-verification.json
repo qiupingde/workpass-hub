@@ -1,0 +1,68 @@
+{
+  "recordedAtUtc": "2026-10-27T07:16:47.599Z",
+  "baselineCommit": "66afe34c3dddb3991a90b8ac49a9d55e6b4dded0",
+  "batch": "M2-B",
+  "acceptance": "passed_with_documented_scope",
+  "totalGoal": "active; M1 extensions, M2-C and M3-M6 remain",
+  "repositoryStage": "ready_for_commit_after_exact_staged_scan",
+  "runtime": {
+    "build": "work/m2b/build-acceptance",
+    "sourceFiles": 49,
+    "productionBuildExit": 0,
+    "typecheckExit": 0,
+    "manifest": "root/frozen-web-runtime.json",
+    "manifestSha256": "2e8277759b9f5c32049324ba40bc23159c5f77f1d70382a170775588c8617a8c",
+    "serverEntrySha256": "bd5f48579cd95ddaa139ae751a79404b33ccbbec27caf8abfbbe4bac314ac88f"
+  },
+  "tests": {
+    "hr": { "passed": 496, "failed": 0, "skipped": 0 },
+    "other": { "passed": 48, "failed": 0, "skipped": 2 },
+    "atomic": { "passed": 11, "failed": 0, "skipped": 0 },
+    "finalFocusedSqlite": 36,
+    "finalFocusedLocalD1": 36,
+    "httpBoundaryChecks": 22,
+    "httpFinalStateReads": 7,
+    "note": "Component and HTTP evidence overlap. Counts are not summed into requirement coverage."
+  },
+  "android": {
+    "version": "0.4.0",
+    "versionCode": 5,
+    "debugApk": "WorkPassHub-Android-0.4.0-debug.apk",
+    "sha256": "98ff4655d64f9ffcceb25f75f08cd7a0f825d626b1e9f53db8fd66271a21f476",
+    "distinctJvmTests": 83,
+    "variants": ["debug", "release"],
+    "foundationInstrumentTests": 11,
+    "finalBusinessStages": 11,
+    "historicalBusinessAttempts": 19,
+    "historicalFailedAttempts": 5,
+    "lintErrors": 0,
+    "lintWarningsPerVariant": 29,
+    "environment": "Dedicated Android 36 x86_64 emulator; synthetic location and accounts. Not a physical-device or real face/PAD acceptance."
+  },
+  "web": {
+    "report": "web-results.md",
+    "screenshots": 9,
+    "actualOperations": "Original event details; correction/attachment/non-self approval; 480 to 420 minutes; approved 420/60/0 timesheet; fence revision; required missing location held; cancellation; company/language changes; historical calculation recovery in Chinese and English."
+  },
+  "security": {
+    "worktreeScan": "root/security-worktree-final.txt",
+    "worktreePassed": true,
+    "exactStagedScan": "root/security-staged-final.txt",
+    "exactStagedPassed": true,
+    "manualReview": "root-security-review.md",
+    "knownRemainingHighOrMedium": 0
+  },
+  "evidence": {
+    "rootManifest": "root/manifest.json",
+    "rootManifestSha256": "81616d41365cf0f986aecfd65ac769b39d07722ca6db18795a1d7ad39e6536f7",
+    "backendManifest": "backend-results.json",
+    "backendManifestSha256": "0fe56acaa46b31cc80d0aae837a7ceaac9e789e5402f8fee91b887cf674924d6",
+    "androidManifest": "android/manifest.json",
+    "androidManifestSha256": "478a027fbfe5a912d578af8b7430af3fae0aeba13db7922f74f9a61d57f253bc"
+  },
+  "limitations": [
+    "No production migration/deployment, bank live transfer, physical-device GPS accuracy or real biometric attack acceptance.",
+    "Web has no persistent offline capture. Android offline queue stores original attendance evidence only.",
+    "Full requirement scope remains in HR-COMPLETION-PLAN.md and requirements-scope.md."
+  ]
+}

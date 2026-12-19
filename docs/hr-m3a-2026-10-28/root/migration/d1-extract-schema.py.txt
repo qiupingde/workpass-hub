@@ -1,0 +1,30 @@
+"""Read schema metadata only from the pre-migration backup; never copy user rows."""
+import hashlib
+import json
+from pathlib import Path
+import sqlite3
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = ROOT / "work/m3a/backups/pre0013-candidate1.db"
+OUT = ROOT / "work/m3a/migration-d1/run-01"
+OUT.mkdir(exist_ok=False)
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+before = sha(SOURCE)
+source = sqlite3.connect(SOURCE.resolve().as_uri() + "?mode=ro", uri=True)
+source.execute("PRAGMA query_only=ON")
+# This is the only source SQL query: schema metadata, no application table reads.
+metadata = source.execute("SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__drizzle%' ORDER BY type='index',type,name").fetchall()
+source.close()
+assert sha(SOURCE) == before
+assert sum(x[0] == "table" for x in metadata) == 117
+target = sqlite3.connect(OUT / "schema-only.db")
+for kind, name, table, ddl in metadata:
+    target.execute(ddl)
+target.commit()
+table_names = [x[1] for x in metadata if x[0] == "table"]
+assert all(target.execute('SELECT COUNT(*) FROM "' + name + '"').fetchone()[0] == 0 for name in table_names)
+assert target.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+target.close()
+payload = {"source": str(SOURCE.relative_to(ROOT)).replace("\\", "/"), "sourceSha256": before, "sourceSha256After": sha(SOURCE), "sourceAccess": "SQLite mode=ro + query_only; sqlite_master metadata only", "applicationRowsCopied": 0, "tableCount": 117, "schemaObjects": len(metadata), "schemaMetadataSha256": hashlib.sha256(json.dumps(metadata, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest(), "schemaOnlySha256": sha(OUT / "schema-only.db"), "extractScriptSha256": sha(Path(__file__)), "schemaOnlyIntegrity": "ok"}
+(OUT / "schema-provenance.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(payload, ensure_ascii=False))

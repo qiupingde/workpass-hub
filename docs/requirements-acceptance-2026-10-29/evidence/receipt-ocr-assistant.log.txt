@@ -1,0 +1,23 @@
+✔ acceptance links are reciprocal and department source has its own checkpoint (10.0558ms)
+✔ editing multiple manual receipts retains linked file and clears stale duplicate review (13.9435ms)
+✔ editing requires confirmation, positive currency precision, and at most ten receipts (0.6282ms)
+✔ draft editor copy covers eight locales (0.2365ms)
+✔ foreign receipt uses exact minor-unit conversion and requires separately confirmed rate (26.2914ms)
+✔ only active linked PNG and JPEG images offer local reading (17.7743ms)
+✔ all supported locales explain that candidates require checking (0.2177ms)
+✔ receipt images require bounded matching PNG or JPEG headers before decoding (7.2517ms)
+✔ cancelled image decoding releases a late bitmap without starting recognition (2.9891ms)
+✔ only labelled candidates are returned without raw receipt text (2.4939ms)
+✔ ambiguous or invalid dates, amounts and unlabeled numbers are not guessed (0.601ms)
+✔ clearly formatted totals retain multiple distinct choices without assuming one is correct (0.3337ms)
+✔ only unambiguous numeric dates are normalized (0.2607ms)
+Estimating resolution as 549
+✔ bundled offline Tesseract recognizes one synthetic receipt into unconfirmed candidates (704.4219ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1220.1711

@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+import {
+  api,
+  directory,
+  ensureAuth,
+  get,
+  payroll,
+  save,
+  state,
+  step,
+} from './fixture-lib.mjs';
+
+const mode = process.argv[2];
+assert.ok(
+  ['withdraw-recovery-en', 'revoke', 'restore', 'assert-active'].includes(mode)
+);
+const f = state.companies.android;
+assert.ok(f?.seedReady);
+const cases = JSON.parse(readFileSync(`${directory}/cases.json`, 'utf8'));
+assert.equal(cases.companyId, f.companyId);
+assert.equal(cases.personId, f.people.primary.id);
+await ensureAuth('admin');
+if (mode === 'withdraw-recovery-en') {
+  const original = cases.recovery.en,
+    d = await payroll(f, original.payrollId);
+  assert.equal(d.publication.id, original.publicationId);
+  // Require successful employee ack already committed before withdrawing its content.
+  assert.ok(
+    d.publication.acknowledgement?.acknowledgedAt,
+    'Run the actual lost-response phase before withdrawal'
+  );
+  await step(
+    f,
+    'recovery-en-withdraw-after-ack',
+    'payroll-windows',
+    'publication.withdraw',
+    {
+      publicationId: d.publication.id,
+      version: d.publication.version,
+      reason:
+        'Synthetic post-ack publication withdrawal to verify minimal original receipt recovery',
+    }
+  );
+  await api(
+    `payroll-windows?${new URLSearchParams({ companyId: f.companyId, view: 'payroll', scope: 'mine', id: original.payrollId })}`,
+    f.companyId,
+    undefined,
+    undefined,
+    'employee',
+    404
+  );
+  console.log(
+    JSON.stringify({
+      status: 'withdrawn-after-real-ack',
+      phase: 'recovery-en',
+      minimalReceiptMustRemainRecoverable: true,
+    })
+  );
+} else {
+  const workspace = await api(
+      `workspace?companyId=${f.companyId}&payrollRepresentation=windows_v2`,
+      f.companyId
+    ),
+    member = workspace.members.find(
+      (m) => m.userId === state.accounts.employee.userId
+    );
+  assert.ok(member);
+  assert.equal(member.id, f.memberships.employee.id);
+  assert.equal(member.personId, f.people.primary.id);
+  assert.equal(member.role, 'employee');
+  if (mode === 'assert-active') {
+    assert.equal(member.active, true);
+    console.log(
+      JSON.stringify({
+        status: 'active-synthetic-member-confirmed',
+        version: member.version,
+      })
+    );
+  } else {
+    const active = mode === 'restore';
+    assert.equal(
+      member.active,
+      !active,
+      'Must start from the expected current membership state'
+    );
+    const change = await step(
+      f,
+      `member-${mode}-v${member.version}`,
+      'command',
+      'member.save',
+      {
+        id: member.id,
+        version: member.version,
+        email: state.accounts.employee.email,
+        role: 'employee',
+        personId: f.people.primary.id,
+        active,
+      }
+    );
+    const after = (
+      await api(`workspace?companyId=${f.companyId}&payrollRepresentation=windows_v2`, f.companyId)
+    ).members.find((m) => m.id === member.id);
+    assert.equal(after.active, active);
+    assert.equal(after.personId, member.personId);
+    assert.equal(after.version, member.version + 1);
+    f.controlProof ??= [];
+    f.controlProof.push({
+      mode,
+      companyId: f.companyId,
+      memberId: member.id,
+      beforeVersion: member.version,
+      afterVersion: after.version,
+      active,
+      personBindingUnchanged: true,
+    });
+    save();
+    writeFileSync(
+      `${directory}/membership-control-proof.json`,
+      JSON.stringify(
+        {
+          scope: 'Synthetic Android company only; no credentials',
+          actions: f.controlProof,
+        },
+        null,
+        2
+      ) + '\n',
+      'utf8'
+    );
+    console.log(
+      JSON.stringify({
+        status: mode,
+        version: after.version,
+        active,
+        personBindingUnchanged: true,
+      })
+    );
+  }
+}

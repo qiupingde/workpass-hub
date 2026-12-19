@@ -1,0 +1,139 @@
+- main:
+  - link "返回":
+    - /url: /zh/hr?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+    - text: 返回
+  - button "English"
+  - heading "工资结算" [level=1]:
+    - text: 工资结算
+  - paragraph: 复核工时、津贴与假期来源，审核后明确发布冻结工资明细。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - navigation "工资结算":
+    - button "工资记录"
+    - button "建立来源工资"
+    - button "计薪政策"
+    - button "刷新"
+    - link "打开工资更正":
+      - /url: /zh/hr-payroll-adjustments?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&scope=management
+  - heading "M3B2 Web employee" [level=2]
+  - paragraph: 来源工资 · 已批准 · 已发布
+  - paragraph: 2026-09-01 – 2026-09-30 · 常规日期范围
+  - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-20"
+  - term: 收入合计
+  - definition: SGD 1,000.00
+  - term: 其他扣款合计
+  - definition: SGD 0.00
+  - term: 预支抵扣
+  - definition: SGD 0.00
+  - term: 核定／计算净额
+  - definition: SGD 1,000.00
+  - generic "身份与核定信息"
+  - paragraph: "当前来源核验: 来源仍一致"
+  - paragraph: Synthetic published original wage
+  - paragraph: "管理内部备注: Synthetic private original note"
+  - heading "当前付款状态" [level=3]
+  - paragraph: 核定金额保持冻结；付款、冲正及银行占用为当前观察值。
+  - term: 状态
+  - definition: 已付清
+  - term: 已付金额
+  - definition: SGD 1,000.00
+  - term: 银行处理中占用
+  - definition: SGD 0.00
+  - term: 尚未支付金额
+  - definition: SGD 0.00
+  - term: 当前可付款金额
+  - definition: SGD 0.00
+  - paragraph: "观察时点: 2026/10/28 16:49:54"
+  - heading "本原工资链的当前结算" [level=3]
+  - paragraph: 这些余额包含本原工资链已批准的更正与实际交易，不修改已冻结工资条，也不代表银行已转账。
+  - term: 最新核定收入减扣项
+  - definition: SGD 1,200.00
+  - term: 原已结预支抵扣
+  - definition: SGD 0.00
+  - term: 最新净权益
+  - definition: SGD 1,200.00
+  - term: 净现金流出
+  - definition: SGD 1,000.00
+  - term: 实际已付
+  - definition: SGD 1,100.00
+  - term: 实际已退回
+  - definition: SGD 100.00
+  - term: 尚未支付义务
+  - definition: SGD 200.00
+  - term: 银行预留
+  - definition: SGD 0.00
+  - term: 当前可支付
+  - definition: SGD 200.00
+  - term: 尚待回收
+  - definition: SGD 0.00
+  - paragraph: "查询时间: 2026/10/28 16:49:54"
+  - link "重估此工资":
+    - /url: /zh/hr-payroll-adjustments?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&originalPayrollId=9e32172f-1e7d-4dd8-b1ed-e4d4a8b54ebf&scope=management
+  - paragraph: 批准、发布、已阅和付款相互独立。已阅不代表收到工资。
+  - list:
+    - listitem: 本单的月内舍入已有后续分配，当前不能直接作废或重开。
+    - listitem: 本工资已有已批准的更正，不能直接作废或重开。进一步更正请查看更正历史。
+  - paragraph: "发布时间: 2026/10/28 12:57:48 · 已发布 · 发布版本 1"
+  - button "撤回公开"
+  - button "工资明细"
+  - button "来源记录"
+  - button "完整业务日计算"
+  - button "实际日期分配"
+  - button "预支抵扣"
+  - button "付款历史"
+  - button "假额快照"
+  - button "月内舍入分配记录"
+  - button "本期未采用的固定月津贴"
+  - button "计算历史"
+  - article:
+    - strong: 固定月薪
+    - generic: 收入 · SGD 1,000.00
+    - paragraph: 固定月薪
+    - paragraph: 1 工资月份 × SGD 1,000.00 / 1 工资月份
+    - paragraph: "本期分配金额: SGD 1,000.00 · 本期舍入调节: SGD 0.00"
+    - generic "展开计算、日期与政策"
+    - generic "月内累计舍入说明 · 2026-09"
+    - paragraph: 固定月薪
+  - generic: "总计: 1 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - button "刷新"
+- region "Notifications alt+T"

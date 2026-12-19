@@ -1,0 +1,102 @@
+{
+  "provider": "local-workerd-d1",
+  "scope": "Actual service calls; excludes HTTP authentication and production latency/CPU guarantees.",
+  "measurements": [
+    {
+      "label": "C3E impacts 5000 prepare",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 3203,
+      "maxBindingsPerStatement": 18,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 462,
+      "failedCalls": 0
+    },
+    {
+      "label": "C3E impacts 5000 last SQL page",
+      "calls": 3,
+      "batches": 2,
+      "statements": 5,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 6634,
+      "maxBindingsPerStatement": 37,
+      "maxBoundValueBytes": 440001,
+      "totalBoundBytes": 442757,
+      "failedCalls": 0
+    },
+    {
+      "label": "C3E impacts 5000 unchanged atomic guard",
+      "calls": 1,
+      "batches": 1,
+      "statements": 2,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 6675,
+      "maxBindingsPerStatement": 37,
+      "maxBoundValueBytes": 440001,
+      "totalBoundBytes": 441451,
+      "failedCalls": 0
+    },
+    {
+      "label": "C3E impacts 5000 stale version rollback",
+      "calls": 1,
+      "batches": 1,
+      "statements": 3,
+      "maxStatementsPerBatch": 3,
+      "maxSqlBytes": 6675,
+      "maxBindingsPerStatement": 37,
+      "maxBoundValueBytes": 440001,
+      "totalBoundBytes": 441501,
+      "failedCalls": 1
+    },
+    {
+      "label": "C3E impacts 5001 explicit limit",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 3203,
+      "maxBindingsPerStatement": 18,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 462,
+      "failedCalls": 0
+    },
+    {
+      "label": "C3E impacts 5001 phantom atomic guard",
+      "calls": 1,
+      "batches": 1,
+      "statements": 2,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 6675,
+      "maxBindingsPerStatement": 37,
+      "maxBoundValueBytes": 440001,
+      "totalBoundBytes": 441451,
+      "failedCalls": 1
+    },
+    {
+      "label": "C3E 25 readable plus hidden page 1",
+      "calls": 3,
+      "batches": 2,
+      "statements": 5,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 6634,
+      "maxBindingsPerStatement": 37,
+      "maxBoundValueBytes": 2056,
+      "totalBoundBytes": 5585,
+      "failedCalls": 0
+    },
+    {
+      "label": "C3E 25 readable plus hidden page 2",
+      "calls": 3,
+      "batches": 2,
+      "statements": 5,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 6634,
+      "maxBindingsPerStatement": 37,
+      "maxBoundValueBytes": 2056,
+      "totalBoundBytes": 5002,
+      "failedCalls": 0
+    }
+  ]
+}

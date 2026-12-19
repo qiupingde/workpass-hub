@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "status": "approved",
+  "version": 3,
+  "amountCents": 1350,
+  "currency": "SGD",
+  "originalCurrency": "JPY",
+  "originalCents": 1500,
+  "fx": {
+    "numerator": 90,
+    "denominator": 100,
+    "confirmed": true,
+    "reference": "Synthetic rate reference"
+  },
+  "createdBy": "journey-worker",
+  "reviewedBy": "journey-supervisor",
+  "audit": [
+    {
+      "actor_user_id": "journey-worker",
+      "action": "draft.create"
+    },
+    {
+      "actor_user_id": "journey-worker",
+      "action": "claim.submit"
+    },
+    {
+      "actor_user_id": "journey-supervisor",
+      "action": "claim.approve"
+    }
+  ]
+}

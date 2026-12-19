@@ -1,0 +1,24 @@
+{
+  "scope": "Synthetic English/Tamil heading and amount; Android 8 API 26 emulator; Chrome WebView 69.0.3497.100; bundled Lohit Tamil font; CSS disables optional liga/clig features",
+  "pdfSha256": "55c7745fbfc177271f0d070efe2d398176d51b2956241fb190babd2905a8c319",
+  "pdfBytes": 38449,
+  "pages": 1,
+  "englishTitle": true,
+  "amount": true,
+  "pypdfTamilHeading": false,
+  "pdfplumberTamilHeading": false,
+  "pypdfNullCount": 3,
+  "pdfplumberNullCount": 3,
+  "visual": "English, Tamil and amount visible; no native-language proofreading",
+  "result": "FAIL: disabling optional ligatures does not repair extraction",
+  "limits": [
+    "One synthetic sample and old emulator WebView",
+    "Not a full payroll document, real device, physical printer or other languages",
+    "Instrumentation only opens the print UI; PDF saved while instrumentation was still running"
+  ],
+  "debugApplicationId": "com.workpasshub.android.fontprobe20261110",
+  "debugApkSha256": "af9d7f557efae4c81dab454cfc25f3427c3b0235af5254314aa92e5a0ee452c8",
+  "instrumentationApkSha256": "029886454b5b4c32a1200ae49f94d992cf58fd884a380dba37029088eddfda3c1",
+  "pypdfVersion": "6.10.0",
+  "pdfplumberVersion": "0.11.9"
+}

@@ -1,0 +1,21 @@
+{
+  "environment": "isolated local SQLite, synthetic actors and data",
+  "interface": "Chinese browser with real local HTTP service",
+  "preparation": "Real service configured and published a synthetic unpaid-leave policy and approval workflow; synthetic employee submitted the request; the maker created the correction draft. A synthetic earlier employment spell was added to satisfy the current-date employment gate.",
+  "maker": "Draft and -SGD 60 estimate visible; no approval button.",
+  "independentReviewer": "Approved the draft, recording SGD 60 recoverable; registered a synthetic SGD 40 actual return and reversed it; displayed recoverable returned to SGD 60.",
+  "readOnlyDatabaseAssertions": {
+    "leaveStatus": "approved",
+    "originalPayrollPaidCents": 100000,
+    "originalPostedPaymentCents": 100000,
+    "correctionDeltaCents": -6000,
+    "recoverableAfterReversalCents": 6000,
+    "returnedAfterReversalCents": 0,
+    "returnEventCents": 4000,
+    "returnStatus": "reversed",
+    "reversalEventCents": 4000,
+    "reversalStatus": "posted",
+    "reversalReferencesOriginal": true
+  },
+  "limitations": "The original draft was created through the service fixture; only the maker and reviewer were tested on the web, using synthetic data and simulated recorded cash. This was not a real payment, a real bank transaction, production migration verification, Android end-to-end testing, multi-tenant verification, or a test of all payroll correction scenarios."
+}

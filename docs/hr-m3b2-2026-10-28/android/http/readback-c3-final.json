@@ -1,0 +1,62 @@
+{
+  "scope": "Actual HTTP readback only; native UI evidence is separate",
+  "label": "c3-final",
+  "serverCandidate": "candidate3",
+  "serviceBase": "http://127.0.0.1:3228",
+  "at": "2026-10-28T05:36:29.646Z",
+  "companyId": "f9b70b86-8e32-439a-b655-21aa8106a236",
+  "records": [
+    {
+      "kind": "positive",
+      "detailHash": "d30d8965b7dcb36dfc9841c6081a45fe42236f3253c914a37d44084a3bf4e47f",
+      "frozenEffect": {
+        "direction": "payable",
+        "amountCents": 20000,
+        "currency": "SGD"
+      },
+      "currentPayableCents": 10000,
+      "currentRecoverableCents": 0
+    },
+    {
+      "kind": "negative",
+      "detailHash": "a55165e2f392d5211e88beed8d21cb6d7176db6d450a914785476f22f9008d95",
+      "frozenEffect": {
+        "direction": "recoverable",
+        "amountCents": 10000,
+        "currency": "SGD"
+      },
+      "currentPayableCents": 0,
+      "currentRecoverableCents": 10000
+    },
+    {
+      "kind": "zero",
+      "detailHash": "bcf5bdbcfb96d23738517cd14cb98664480cdb62b4754b87bbd97b33d3086ec3",
+      "frozenEffect": {
+        "direction": "none",
+        "amountCents": 0,
+        "currency": "SGD"
+      },
+      "currentPayableCents": 10000,
+      "currentRecoverableCents": 0
+    },
+    {
+      "kind": "unavailable",
+      "detailHash": "eaea12963553cba6323d6e0e142b9cb656f53edd1e12e2f741440268addd21cd",
+      "availability": "unavailable",
+      "numericFieldsAllNull": true
+    },
+    {
+      "kind": "original-hidden",
+      "detailHash": "a73b4b5ae0e46c30837c8e138d8ee2b2a30ae4db35d3dcea77a1ba5df6f9d1fa",
+      "availability": "unavailable",
+      "numericFieldsAllNull": true
+    }
+  ],
+  "mixedEffectiveDateRates": 2,
+  "actualPages": [
+    20,
+    2
+  ],
+  "caseFileSha256": "8b2adc11a6ccc9f265480d6e993a7bac7c7ca48408c664a52161787b68c2068e",
+  "nativeUiExecuted": false
+}

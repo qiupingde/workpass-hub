@@ -1,0 +1,137 @@
+- complementary:
+  - paragraph: WorkPass Hub
+  - paragraph: 外来务工人员管理
+  - paragraph: 工作空间
+  - navigation:
+    - button:
+      - text: 工作台
+    - button:
+      - text: 到期提醒
+    - button:
+      - text: 人员档案
+    - button:
+      - text: 申请办理
+    - button:
+      - text: 工时管理
+    - button:
+      - text: 文件资料
+    - button:
+      - text: 团队与工地
+    - button:
+      - text: 变更日志
+    - link:
+      - /url: /zh/hr-time-batches?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 批量工时
+    - link:
+      - /url: /zh/hr-attendance?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 考勤与补卡
+    - link:
+      - /url: /zh/hr-work-limits?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 工时上限与例外
+    - link:
+      - /url: /zh/hr-work-quantities?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 计量与津贴
+    - link:
+      - /url: /zh/hr-roster-planning?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 自动排班与计划工时
+    - link:
+      - /url: /zh/hr-leave-entitlements?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 休假权益与账户
+    - link:
+      - /url: /zh/hr-holiday-observances?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 个人公假日期
+    - link:
+      - /url: /zh/hr-roster?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班计划与团队
+    - link:
+      - /url: /zh/hr-scheduling?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班与工时模拟
+    - link:
+      - /url: /zh/hr-leave?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 请假申请与审批
+    - link:
+      - /url: /zh/hr-face?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 人脸考勤
+  - paragraph: 新加坡业务
+  - paragraph: 新加坡时间 SGT · 新加坡元 SGD
+  - generic: M1 hr
+  - button:
+- banner:
+  - button:
+  - combobox: M3B2 Web mvrn7tiz
+  - button:
+  - text: HR 人事
+  - button: EN
+  - button:
+- main:
+  - generic: WorkPass Hub
+  - generic: 人员档案
+  - heading [level=1]: 人员档案
+  - paragraph: 从护照或 IPA 开始建档，持续维护同一份人员档案。
+  - textbox:
+    - /placeholder: 搜索当前列表…
+  - heading [level=2]: 人员档案
+  - paragraph: 管理外来务工人员，也包括尚在准备申请、未正式入职的人员。
+  - button:
+    - text: 识别护照建档
+  - button:
+    - text: 导入 IPA 建档
+  - button:
+    - text: 建档草稿
+  - button:
+    - text: 建立人员档案
+  - table:
+    - rowgroup:
+      - row:
+        - columnheader: 护照姓名
+        - columnheader: 国籍
+        - columnheader: 人员标签
+        - columnheader: 护照号码
+        - columnheader: FIN
+        - columnheader: 状态
+        - columnheader: 建档来源
+        - columnheader: 操作
+    - rowgroup:
+      - row:
+        - cell:
+          - button:
+            - generic: M3
+            - text: M3B2 Web employee
+            - generic: 人员档案
+        - cell: —
+        - cell
+        - cell: —
+        - cell: —
+        - cell:
+          - generic: 有效 / 在职
+        - cell: 人工登记
+        - cell:
+          - button:
+            - text: 查看档案
+  - paragraph: 共 1 条记录
+  - generic: WorkPass Hub · 外来务工人员管理
+  - generic: 新加坡时间 SGT · 新加坡元 SGD
+- button:
+  - generic: AI 助手
+- region "Notifications alt+T"
+- dialog "通知中心":
+  - heading "通知中心" [level=2]
+  - paragraph: 重要的事，及时处理。
+  - paragraph: M3B2 Web mvrn7tiz
+  - button "刷新提醒":
+    - text: 刷新提醒
+  - tablist:
+    - tab "提醒" [selected]
+    - tab "接收方式"
+    - tab "发送记录"
+  - tabpanel "提醒":
+    - button "全部"
+    - button "未读"
+    - button "重要"
+    - textbox "搜索人员或日期"
+    - paragraph: 当前筛选下没有待处理提醒。
+    - generic: 0 项 · 1/1
+    - button "上一步" [disabled]:
+    - button "下一步" [disabled]:
+  - button "Close" [active]:
+    - generic: Close

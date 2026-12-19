@@ -1,0 +1,14 @@
+✔ legacy whole-day leave blocks attendance approval while preserving the submitted source (166.1654ms)
+✔ approved attendance blocks leave until the conflicting entry is explicitly voided (138.3345ms)
+✔ racing leave and attendance approvals cannot both commit (131.7637ms)
+✔ hour and half-day leave use real segments; exact adjacent intervals are allowed (180.8428ms)
+✔ minute overlap and unknown positive attendance intervals block managed leave (323.4813ms)
+✔ zero attendance and another tenant do not consume a leave interval (234.2997ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6218.9053

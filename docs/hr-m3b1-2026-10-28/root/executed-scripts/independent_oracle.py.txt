@@ -1,0 +1,94 @@
+"""Independent M3B1 reference: Python Fraction, no application imports or database.
+
+These are arithmetic expectations, not execution evidence for the application.
+The payroll service must still prove identities, authorized sources and atomic writes.
+"""
+from calendar import monthrange
+from datetime import date, timedelta
+from fractions import Fraction
+from pathlib import Path
+import json
+
+OUT = Path(__file__).with_name("independent-oracle.json")
+
+
+def round_minor(value, mode):
+    q, r = divmod(value.numerator, value.denominator)
+    if mode == "down":
+        return q
+    if mode == "up":
+        return q + (r != 0)
+    if mode == "half_up":
+        return q + (2 * r >= value.denominator)
+    raise ValueError(mode)
+
+
+def exact(value):
+    return {"numerator": str(value.numerator), "denominator": str(value.denominator)}
+
+
+def allocate(values, mode):
+    total = Fraction(0)
+    distributed = 0
+    result = []
+    for value in values:
+        before = total
+        total += value
+        cumulative = round_minor(total, mode)
+        result.append({"exactBefore": exact(before), "exactThis": exact(value),
+                       "exactAfter": exact(total), "centsBefore": distributed,
+                       "amountCents": cumulative - distributed, "centsAfter": cumulative})
+        distributed = cumulative
+    assert sum(r["amountCents"] for r in result) == round_minor(sum(values), mode)
+    assert all(r["amountCents"] >= 0 for r in result)
+    return result
+
+
+vectors = []
+for days, parts in [(28, [14, 14]), (29, [14, 15]), (30, [15, 15]),
+                    (31, [15, 16]), (31, [16, 15]), (31, [1, 14, 16]),
+                    (31, [1] * 31)]:
+    for amount in [1, 2, 123457, 300000]:
+        for mode in ["half_up", "down", "up"]:
+            rows = allocate([Fraction(amount * n, days) for n in parts], mode)
+            assert rows[-1]["centsAfter"] == amount
+            vectors.append({"kind": "monthly_salary", "monthDays": days,
+                            "monthlyCents": amount, "partitionDaysInApprovalOrder": parts,
+                            "rounding": mode, "events": rows})
+
+# A single 31-date window can cover three distinct natural months.
+cross_month = []
+for start, end in [("2027-01-31", "2027-03-02"), ("2028-01-31", "2028-03-01"),
+                   ("2026-12-16", "2027-01-15")]:
+    groups = {}
+    current, last = date.fromisoformat(start), date.fromisoformat(end)
+    while current <= last:
+        month = current.isoformat()[:7]
+        groups.setdefault(month, {"dates": [], "value": Fraction(0)})
+        groups[month]["dates"].append(current.isoformat())
+        groups[month]["value"] += Fraction(123457, monthrange(current.year, current.month)[1])
+        current += timedelta(days=1)
+    assert sum(len(g["dates"]) for g in groups.values()) == 31
+    cross_month.append({"from": start, "to": end, "monthlyCents": 123457,
+                        "monthlyGroups": [{"month": k, "dates": v["dates"],
+                                           "exactMinorUnits": exact(v["value"]),
+                                           "amountCents": round_minor(v["value"], "half_up")}
+                                          for k, v in groups.items()]})
+
+# Non-salary fractions use the same monthly economic component, not display name.
+fractions = []
+for quantities in [[Fraction(1, 3)] * 3, [Fraction(91, 12), Fraction(5, 12)],
+                   [Fraction(1, 2)] * 2, [Fraction(1, 7)] * 7]:
+    for rate in [Fraction(1), Fraction(125), Fraction(2, 3)]:
+        for mode in ["half_up", "down", "up"]:
+            fractions.append({"quantities": [exact(q) for q in quantities],
+                              "normalizedRateMinorUnits": exact(rate), "rounding": mode,
+                              "events": allocate([q * rate for q in quantities], mode)})
+
+payload = {"purpose": "Independent arithmetic expectations; not application pass evidence",
+           "backend": "Python standard-library Fraction", "monthlyVectors": vectors,
+           "crossMonthVectors": cross_month, "quantityVectors": fractions,
+           "counts": {"monthlyVectors": len(vectors), "crossMonthVectors": len(cross_month),
+                      "quantityVectors": len(fractions)}}
+OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(payload["counts"]))

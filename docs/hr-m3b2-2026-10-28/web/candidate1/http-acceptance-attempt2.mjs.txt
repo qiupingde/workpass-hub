@@ -1,0 +1,236 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { appendFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
+import { api, base, directory, ensureAuth, get, hash, save, state, step } from './lib.mjs';
+
+assert.equal(process.argv[2], 'accept');
+const f = state.companies.web;
+assert.ok(f?.dependenciesReady, 'Prepare independent prerequisites first');
+for (const role of ['admin', 'finance', 'employee', 'hr', 'reviewer']) await ensureAuth(role);
+const run = f.httpAcceptance ??= { checks: {}, cases: {}, originalFrozenHashes: Object.fromEntries(Object.entries(f.originals).map(([month, value]) => [month, hash(value.frozen.totals)])) };
+save();
+const report = (value) => appendFileSync(`${directory}/acceptance-proof.ndjson`, JSON.stringify({ at: new Date().toISOString(), serverCandidate: state.serverCandidate, ...value }) + '\n');
+const endpoint = 'payroll-adjustments';
+const detail = (id, role = 'finance') => get(f, endpoint, { view: 'case', scope: role === 'employee' ? 'mine' : 'management', id }, role);
+const readOriginal = (month = '2026-09', role = 'finance', modern = true) => get(f, 'payroll-windows', { view: 'payroll', id: f.originals[month].id, scope: role === 'employee' ? 'mine' : 'management', ...(modern ? { settlementRepresentation: 'adjustments_v3' } : {}) }, role);
+async function check(name, execute) {
+  if (run.checks[name]?.passedAt) return;
+  try { await execute(); run.checks[name] = { passedAt: new Date().toISOString() }; save(); report({ check: name, outcome: 'pass', kind: 'real HTTP, not native UI' }); }
+  catch (error) { report({ check: name, outcome: 'fail', reason: String(error.message).slice(0, 2000) }); throw error; }
+}
+async function probe(queryOrAction, data, role, expected, path = endpoint) {
+  const mutation = typeof queryOrAction === 'string';
+  const route = mutation ? path : path + '?' + new URLSearchParams({ companyId: f.companyId, ...queryOrAction });
+  const body = mutation ? JSON.stringify({ companyId: f.companyId, action: queryOrAction, data }) : undefined;
+  if (mutation) await new Promise(done => setTimeout(done, 1600));
+  const response = await fetch(`${base}/api/hr/${route}`, {
+    method: mutation ? 'POST' : 'GET', headers: { Origin: base, Cookie: state.accounts[role].cookie, 'Content-Type': 'application/json', 'X-HR-Locale': 'en' }, body, signal: AbortSignal.timeout(45000),
+  });
+  const text = await response.text();
+  report({ probe: mutation ? queryOrAction : queryOrAction.view, role, status: response.status, requestHash: hash(body ?? route), responseHash: hash(text) });
+  assert.ok(expected.includes(response.status), `${mutation ? queryOrAction : queryOrAction.view}: expected ${expected}, got ${response.status}`);
+  return JSON.parse(text);
+}
+function assertSettlement(value, { E, N, P, R, paid, returned }) {
+  assert.equal(value.availability, 'available');
+  assert.equal(value.earnedCents, E); assert.equal(value.netCashCents, N);
+  assert.equal(value.payableCents, P); assert.equal(value.recoverableCents, R);
+  assert.equal(value.bankReservedCents, 0); assert.equal(value.availableToPayCents, P);
+  assert.equal(value.targetNetCents, N + P - R);
+  if (paid !== undefined) assert.equal(value.paidCents, paid);
+  if (returned !== undefined) assert.equal(value.returnedCents, returned);
+}
+function assertUnavailable(value) {
+  assert.equal(value.availability, 'unavailable');
+  for (const key of ['earnedCents','settledAdvanceCents','targetNetCents','paidCents','returnedCents','netCashCents','payableCents','bankReservedCents','availableToPayCents','recoverableCents','version']) assert.equal(value[key], null, key);
+  assert.equal(value.canRecordReturn, false);
+  assert.deepEqual(Object.keys(value).sort(), ['availability','observedAt','earnedCents','settledAdvanceCents','targetNetCents','paidCents','returnedCents','netCashCents','payableCents','bankReservedCents','availableToPayCents','recoverableCents','version','canRecordReturn'].sort());
+}
+async function draft(key, target, month = '2026-09', range) {
+  if (!run.cases[key]) {
+    const original = f.originals[month];
+    const input = {
+      kind: 'revaluation', originalPayrollId: original.id, postingMonth: '2026-10', scheduledPayOn: '2026-10-28',
+      rateChanges: original.originalLines.items.filter(line => line.category === 'monthly_salary').map(line => ({
+        originalLineId: line.originalLineId, effectiveFrom: range?.[0] ?? original.frozen.period.startOn,
+        effectiveUntil: range?.[1] ?? original.frozen.period.endOn, rate: { ...line.rate, minorUnits: target },
+        employeeExplanation: `Synthetic exact rate ${target} cents`,
+      })), employeeNote: `Synthetic HTTP adjustment ${key}`, managementReason: `PRIVATE M3B2 HTTP ${key}`,
+    };
+    const preview = await api(endpoint, f.companyId, 'preview', { intent: input, pageSize: 20 }, 'finance');
+    assert.equal(preview.status, 'ready', JSON.stringify(preview.blockerCodes));
+    const result = await step(f, `http-draft-${key}`, endpoint, 'draft.create', { intent: input, expectedSourceFingerprint: preview.sourceFingerprint, expectedIntentFingerprint: preview.intentFingerprint }, 'finance');
+    run.cases[key] = { id: result.id, input, preview, draft: result }; save();
+  }
+  return detail(run.cases[key].id);
+}
+async function approve(key) {
+  const d = await detail(run.cases[key].id);
+  await step(f, `http-approve-${key}`, endpoint, 'approve', { id: d.id, version: d.version, calculationId: d.calculationId, expectedSourceFingerprint: d.sourceFingerprint, reason: 'Independent synthetic HTTP approval' }, 'admin');
+  return detail(d.id);
+}
+async function publish(key, revision = 'first') {
+  const d = await detail(run.cases[key].id);
+  await step(f, `http-publish-${key}-${revision}`, endpoint, 'publication.publish', { id: d.id, version: d.version, calculationId: d.calculationId }, 'finance');
+  return detail(d.id);
+}
+async function returnCash(key, caseKey, cents) {
+  const d = await detail(run.cases[caseKey].id);
+  return step(f, `http-return-${key}`, endpoint, 'cashReturn.create', { caseId: d.id, lineageVersion: d.currentSettlement.version, amountCents: cents, occurredOn: '2026-10-28', method: 'cash', reference: 'Synthetic actual return; no external transfer', reason: 'Independent cash return service acceptance' }, 'finance');
+}
+
+await check('roles_configuration_and_no_cross_scope', async () => {
+  const manager = await get(f, endpoint, { view: 'configuration' }, 'finance');
+  assert.equal(manager.canCreate, true); assert.equal(manager.canReadManagement, true);
+  const employee = await get(f, endpoint, { view: 'configuration' }, 'employee');
+  assert.equal(employee.canCreate, false); assert.equal(employee.canReadMine, true);
+  await probe({ view: 'original', id: f.originals['2026-09'].id }, undefined, 'employee', [403]);
+  await probe({ view: 'cases', scope: 'management' }, undefined, 'reviewer', [403]);
+});
+await check('positive_draft_independent_approval_and_hidden_before_publication', async () => {
+  const d = await draft('increase', 120000);
+  assert.equal(d.canApprove, false);
+  await probe('approve', { id: d.id, version: d.version, calculationId: d.calculationId, expectedSourceFingerprint: d.sourceFingerprint, reason: 'Self approval must fail', idempotencyKey: randomUUID() }, 'finance', [403,409]);
+  const approved = await approve('increase');
+  assertSettlement(approved.currentSettlement, { E:120000,N:100000,P:20000,R:0 });
+  await probe({ view: 'case', id: d.id, scope: 'mine' }, undefined, 'employee', [403,404]);
+  const hiddenOriginal = await readOriginal('2026-09','employee');
+  assertUnavailable(hiddenOriginal.adjustmentSettlement);
+  assert.equal(hiddenOriginal.currentPayment.outstandingCents, null);
+  const published = await publish('increase');
+  assert.ok(published.payablePayroll?.id);
+  const own = await detail(d.id,'employee');
+  assert.equal(own.managementReason,null); assert.equal(own.intent,null); assert.equal(own.payablePayroll,null);
+  assert.equal(own.effect.amountCents,20000); assert.equal(own.timezone,'Asia/Singapore');
+});
+await check('successor_hidden_settlement_then_same_original_net_payable', async () => {
+  await draft('decrease_unpaid',110000); await approve('decrease_unpaid');
+  const oldVisible = await detail(run.cases.increase.id,'employee');
+  assert.equal(oldVisible.effect.amountCents,20000); assertUnavailable(oldVisible.currentSettlement);
+  assert.deepEqual(oldVisible.blockerCodes,[]);
+  await publish('decrease_unpaid');
+  const first = await detail(run.cases.increase.id), second = await detail(run.cases.decrease_unpaid.id);
+  assertSettlement(first.currentSettlement,{E:110000,N:100000,P:10000,R:0});
+  assert.equal(first.payablePayroll.availableToPayCents,10000);
+  assert.equal(second.effect.direction,'recoverable'); assert.equal(second.effect.amountCents,10000);
+  assert.equal(second.currentSettlement.recoverableCents,0);
+  const payable = await get(f,'payroll-windows',{view:'payroll',id:first.payablePayroll.id,scope:'management',settlementRepresentation:'adjustments_v3'},'finance');
+  assert.equal(payable.period.kind,'adjustment_payable'); assert.equal(payable.period.startOn,'2026-09-01'); assert.equal(payable.period.endOn,'2026-09-30');
+  await probe('payment.create',{payrollId:payable.id,version:payable.version,amountCents:10001,paidOn:'2026-10-28',method:'cash',reference:'Overpay must fail',idempotencyKey:randomUUID()},'finance',[400,409],'command');
+  await step(f,'http-pay-increase','command','payment.create',{payrollId:payable.id,version:payable.version,amountCents:10000,paidOn:'2026-10-28',method:'cash',reference:'Synthetic actual supplement'},'finance');
+  assertSettlement((await detail(first.id)).currentSettlement,{E:110000,N:110000,P:0,R:0});
+  await probe({view:'payroll',id:f.originals['2026-09'].id,scope:'management'},undefined,'finance',[409],'payroll-windows');
+});
+await check('real_return_then_cross_case_reversal_keeps_original_receipt_identity',async()=>{
+  await draft('recover',90000); await approve('recover'); await publish('recover');
+  assertSettlement((await detail(run.cases.recover.id)).currentSettlement,{E:90000,N:110000,P:0,R:20000});
+  const returned=await returnCash('partial','recover',10000);
+  await draft('release_recovery',100000); await approve('release_recovery'); await publish('release_recovery');
+  const later=await detail(run.cases.release_recovery.id);
+  assertSettlement(later.currentSettlement,{E:100000,N:100000,P:0,R:0,paid:110000,returned:10000});
+  const history=await get(f,endpoint,{view:'cashReturns',scope:'management',id:later.id,pageSize:'50'},'finance');
+  const originalReturn=history.items.find(item=>item.id===returned.id);
+  assert.equal(originalReturn.caseId,run.cases.recover.id); assert.equal(originalReturn.canReverse,true);
+  const reversed=await step(f,'http-reverse-cross-case',endpoint,'cashReturn.reverse',{id:originalReturn.id,version:originalReturn.version,lineageVersion:later.currentSettlement.version,occurredOn:'2026-10-28',reason:'Exact original return reversed from a later case history'},'finance');
+  assert.equal(reversed.caseId,originalReturn.caseId);
+  const recovered=await get(f,endpoint,{view:'receipt',idempotencyKey:f.steps['http-reverse-cross-case'].data.idempotencyKey},'finance');
+  assert.deepEqual(recovered,reversed);
+  assertSettlement((await detail(later.id)).currentSettlement,{E:100000,N:110000,P:0,R:10000,paid:110000,returned:0});
+  await returnCash('replacement','release_recovery',10000);
+  await draft('after_return',110000); await approve('after_return'); await publish('after_return');
+  assertSettlement((await detail(run.cases.after_return.id)).currentSettlement,{E:110000,N:100000,P:10000,R:0,paid:110000,returned:10000});
+  const immutable=await get(f,endpoint,{view:'cashReturns',scope:'management',id:later.id,pageSize:'50'},'finance');
+  assert.equal(immutable.items.filter(item=>item.kind==='cash_return').length,2);
+  assert.equal(immutable.items.filter(item=>item.kind==='cash_return_reversal').length,1);
+  await probe({view:'cashReturns',scope:'mine',id:later.id},undefined,'employee',[403]);
+});
+await check('zero_effect_does_not_create_zero_payment',async()=>{
+  const zero=await draft('zero',110000); await approve('zero'); const published=await publish('zero');
+  assert.equal(published.effect.direction,'none'); assert.equal(published.effect.amountCents,0); assert.equal(published.payablePayroll,null);
+  assertSettlement((await detail(zero.id)).currentSettlement,{E:110000,N:100000,P:10000,R:0});
+});
+await check('mixed_effective_dates_and_stale_calculation_pages',async()=>{
+  const d=await draft('mixed',120000,'2026-08',['2026-08-16','2026-08-31']);
+  const lines=await get(f,endpoint,{view:'lines',scope:'management',id:d.id,calculationId:d.calculationId,pageSize:'50'},'finance');
+  const salary=lines.items.find(line=>line.category==='monthly_salary');
+  assert.equal(salary.rate,null); assert.equal(salary.rateSegments.length,2);
+  assert.deepEqual(salary.rateSegments.map(s=>s.actualDates.length).sort((a,b)=>a-b),[15,16]);
+  const refreshedIntent={...d.intent,employeeNote:'Refresh creates another frozen calculation'};
+  const p=await api(endpoint,f.companyId,'preview',{intent:refreshedIntent,caseId:d.id,expectedVersion:d.version},'finance');
+  await step(f,'http-refresh-mixed',endpoint,'draft.refresh',{id:d.id,version:d.version,intent:refreshedIntent,expectedSourceFingerprint:p.sourceFingerprint,expectedIntentFingerprint:p.intentFingerprint},'finance');
+  for(const view of ['lines','sources'])await probe({view,scope:'management',id:d.id,calculationId:d.calculationId},undefined,'finance',[409]);
+  const fresh=await detail(d.id);
+  assert.notEqual(fresh.calculationId,d.calculationId);
+  const a=await get(f,endpoint,{view:'sources',scope:'management',id:d.id,calculationId:fresh.calculationId,page:'1',pageSize:'1'},'finance');
+  if(a.total>1){const b=await get(f,endpoint,{view:'sources',scope:'management',id:d.id,calculationId:fresh.calculationId,page:'2',pageSize:'1'},'finance');assert.notDeepEqual(a.items,b.items);}
+});
+
+// This proxy affects one explicit synthetic HTTP request, not a browser session.
+// It waits for a committed upstream success then destroys only the downstream
+// response socket. Both the exact request and later minimal receipt are preserved.
+async function dropAcknowledgement(entry) {
+  if(entry.dropConfirmed)return;
+  let served;
+  const handled=new Promise((resolve,reject)=>{served={resolve,reject};});
+  const server=createServer(async(req,res)=>{
+    try {
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);
+      const body=Buffer.concat(chunks).toString('utf8');
+      assert.equal(hash(body),entry.bodyHash);
+      const upstream=await fetch(`${base}/api/hr/${endpoint}`,{method:'POST',headers:{Origin:base,Cookie:state.accounts.employee.cookie,'Content-Type':'application/json'},body,signal:AbortSignal.timeout(45000)});
+      const text=await upstream.text();assert.equal(upstream.status,200);
+      const parsed=JSON.parse(text);assert.equal(parsed.code,0);
+      entry.upstreamResult=parsed.data;entry.dropConfirmed=true;save();
+      report({probe:'acknowledgement_response_drop',kind:'real HTTP socket loss, not UI',upstreamStatus:200,requestHash:entry.bodyHash,responseHash:hash(text)});
+      res.destroy();served.resolve();
+    }catch(error){res.destroy();served.reject(error);}
+  });
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const address=server.address();
+  try{await assert.rejects(fetch(`http://127.0.0.1:${address.port}/single-synthetic-request`,{method:'POST',body:entry.body,signal:AbortSignal.timeout(50000)}));await handled;}
+  finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+}
+await check('lost_ack_response_withdrawal_revocation_and_exact_original_recovery',async()=>{
+  const own=await detail(run.cases.after_return.id,'employee');
+  if(!run.unknownAckV2){const data={id:own.publication.id,version:own.publication.version,caseId:own.id,contentVersion:own.publication.contentVersion,idempotencyKey:randomUUID()};const body=JSON.stringify({companyId:f.companyId,action:'acknowledge',data});run.unknownAckV2={data,body,bodyHash:hash(body)};save();}
+  await dropAcknowledgement(run.unknownAckV2);
+  const d=await detail(own.id);
+  await step(f,'http-withdraw-unknown-ack-v2',endpoint,'publication.withdraw',{id:d.publication.id,version:d.publication.version,reason:'Synthetic visibility recovery test'},'finance');
+  const withdrawnReceipt=await get(f,endpoint,{view:'receipt',idempotencyKey:run.unknownAckV2.data.idempotencyKey},'employee');
+  assert.deepEqual(withdrawnReceipt,run.unknownAckV2.upstreamResult);
+  assert.deepEqual(Object.keys(withdrawnReceipt).sort(),['entity','id','version','caseId'].sort());
+  const withdrawnReplay=await api(endpoint,f.companyId,'acknowledge',run.unknownAckV2.data,'employee');
+  assert.deepEqual(withdrawnReplay,withdrawnReceipt);
+  await probe({view:'case',scope:'mine',id:own.id},undefined,'employee',[403,404]);
+  await publish('after_return','republished-v2');
+  const workspace=await get(f,'workspace',{section:'base'});
+  const membership=workspace.members.find(m=>m.userId===state.accounts.employee.userId);assert.ok(membership);
+  await step(f,'http-revoke-employee-v2','command','member.save',{id:membership.id,email:state.accounts.employee.email,role:'employee',personId:f.people.primary.id,active:false,version:membership.version});
+  await probe({view:'receipt',idempotencyKey:run.unknownAckV2.data.idempotencyKey},undefined,'employee',[403]);
+  await step(f,'http-restore-employee-v2','command','member.save',{id:membership.id,email:state.accounts.employee.email,role:'employee',personId:f.people.primary.id,active:true,version:membership.version+1});
+  const receipt=await get(f,endpoint,{view:'receipt',idempotencyKey:run.unknownAckV2.data.idempotencyKey},'employee');
+  assert.deepEqual(receipt,run.unknownAckV2.upstreamResult);
+  const replay=await api(endpoint,f.companyId,'acknowledge',run.unknownAckV2.data,'employee');assert.deepEqual(replay,receipt);
+  await probe('acknowledge',{...run.unknownAckV2.data,contentVersion:'0'.repeat(64)},'employee',[409]);
+  const current=await detail(own.id,'employee');assert.equal(current.publication.acknowledgement,null);assert.notEqual(current.publication.id,run.unknownAckV2.data.id);
+  await step(f,'http-ack-republished-v2',endpoint,'acknowledge',{id:current.publication.id,version:current.publication.version,caseId:current.id,contentVersion:current.publication.contentVersion},'employee');
+  const confirmed=await detail(own.id,'employee');assert.equal(confirmed.publication.acknowledgement.meaning,'read_only');
+  assert.equal(hash(run.unknownAckV2.body),run.unknownAckV2.bodyHash);
+});
+await check('frozen_original_and_read_models_remain_coherent',async()=>{
+  for(const month of Object.keys(f.originals)){
+    const original=await readOriginal(month);assert.equal(hash(original.totals),run.originalFrozenHashes[month]);
+    assert.equal(original.totals.netCents,100000);
+  }
+  const first=await detail(run.cases.after_return.id);
+  const again=await detail(first.id);
+  assert.equal(first.version,again.version);assert.equal(first.calculationId,again.calculationId);
+  assert.equal(first.currentSettlement.version,again.currentSettlement.version);
+  const rows=await get(f,'workspace',{section:'finance',payrollRepresentation:'windows_v2',settlementRepresentation:'adjustments_v3'},'finance');
+  const adjustments=rows.payrolls.filter(p=>p.adjustmentCaseId);
+  assert.ok(adjustments.length>0);assert.equal(adjustments.filter(p=>p.unpaidCents>0).reduce((sum,p)=>sum+p.unpaidCents,0),10000);
+});
+writeFileSync(`${directory}/http-results.json`,JSON.stringify({schemaVersion:1,kind:'real HTTP acceptance; no native Web page operations',base,serverCandidate:state.serverCandidate,companyId:f.companyId,checks:run.checks,caseIds:Object.fromEntries(Object.entries(run.cases).map(([key,value])=>[key,value.id])),unknownResponse:{committedThenSocketDestroyed:run.unknownAckV2?.dropConfirmed===true,originalBodyHash:run.unknownAckV2?.bodyHash},limitations:['No native Web rendering or interactive browser action verified.','Seed and acceptance commands use isolated synthetic local records; no external payment occurs.']},null,2)+'\n');
+console.log(JSON.stringify({passed:Object.keys(run.checks).length,kind:'real HTTP acceptance only',nativeWebVerified:false}));

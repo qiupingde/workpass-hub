@@ -1,0 +1,47 @@
+✔ WB01 explicit window draft/approval/publication/employee safe rounding and original acknowledgement receipt (740.3877ms)
+✔ WB02 two halves share one monthly component; stale draft rejects, refresh allocates remainder and inverse order is mandatory (649.7945ms)
+✔ WB03 actual coverage blocks cross-mode overlaps but same posting month and adjacent windows remain independent (316.0892ms)
+✔ WB04 immutable coverage and real three-month salary denominators; 32 days or hidden defaults rejected (330.8615ms)
+✔ WB05 V1 upgrade gate only follows visibility and never leaks unposted or another employee window (385.8539ms)
+✔ WB06 competing overlapping drafts and same-head approvals cannot pass a read-before-write race (424.886ms)
+✔ WB07 approved missing allocation history fails closed without release or receipt; clean draft can void (409.7918ms)
+✔ WB08 old financial actions keep separate same-posting-window obligations; paid window cannot void until reversal (611.3013ms)
+✔ WB09 final atomic head mutation rejects all approval side effects and keeps external competing change (392.2768ms)
+✔ WB10 V1 workspace upgrade does not block internal notifications or agent exact-range records (486.3976ms)
+✔ WB11 corrupted saved rounding cannot be read as employee or manager and cannot release a head (571.6365ms)
+✖ WB12 original approval receipt survives V1 upgrade routing and changed sources, but never revoked actor permissions (356.161ms)
+✔ WB13 two approved windows for one posting month reserve separately in one real synthetic bank batch and block all payment bypasses (639.6812ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13195.9841
+
+✖ failing tests:
+
+test at tests\hr-payroll-windows.test.ts:1:22499
+✖ WB12 original approval receipt survives V1 upgrade routing and changed sources, but never revoked actor permissions (356.161ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /access denied|Permission/. Input:
+  
+  'HrError: Membership changed. Reload and try again.'
+  
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-windows.test.ts:870:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HrError: Membership changed. Reload and try again.
+        at current (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-management\shared.ts:177:13)
+        at async getPayrollSettlement (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\reads.ts:38:3)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-windows.test.ts:870:3)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7),
+    expected: /access denied|Permission/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

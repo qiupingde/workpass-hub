@@ -1,0 +1,51 @@
+{
+  "comparedCandidate": "candidate5",
+  "candidate3ManifestSha256": "e9f303c9a8c273313b6c7e06ecaaf7c6ed969c201aac330d0f92d8cce7142e38",
+  "comparedManifestSha256": "d4ad78cca2fe9819c2a5155186de9e529010e1f130009ba001f4bf5bca48a610",
+  "allPathsIdentical": true,
+  "totalFiles": 434,
+  "byteIdenticalFiles": 432,
+  "metadataDifferences": [
+    {
+      "path": "nitro.json",
+      "field": "date",
+      "before": "2026-10-27T22:29:23.183Z",
+      "after": "2026-10-27T23:02:40.098Z"
+    },
+    {
+      "path": "server/index.mjs",
+      "scope": "Only the generated public-assets object entry order and mtime values differ; all other metadata fields and all other bytes of the entry point are identical.",
+      "entries": 186,
+      "entryPointOutsideMetadataSha256": "00d49b128ff2f8c5c1462bce1e98a16db89a749fc7f306587937cf853cebcf07"
+    }
+  ],
+  "actualNativeAndHttpExecution": "C3 full regression, native and HTTP executions retain their original candidate labels. The compared rebuild changes only generated build/asset timestamps and asset metadata ordering; all business modules and public assets are byte-identical.",
+  "differences": [
+    {
+      "path": "nitro.json",
+      "before": {
+        "path": "nitro.json",
+        "sha256": "38a5383a6f0c4547814763fb96b1a62e6d3c5514ef68d158d4b2bdca3e020be1",
+        "bytes": 335
+      },
+      "after": {
+        "path": "nitro.json",
+        "sha256": "181feb492f645389ee1b67c8c9b21f9e1a098fe036dff7c42c98695d48168b10",
+        "bytes": 335
+      }
+    },
+    {
+      "path": "server/index.mjs",
+      "before": {
+        "path": "server/index.mjs",
+        "sha256": "2e504dd52d5b1598aa047c2629c9d1fd18cafd19885a987483119b22398b49e4",
+        "bytes": 55778
+      },
+      "after": {
+        "path": "server/index.mjs",
+        "sha256": "7858cba757027e14f7da6c4900c01be7e12879c737d5015284531996c31a8e40",
+        "bytes": 55778
+      }
+    }
+  ]
+}

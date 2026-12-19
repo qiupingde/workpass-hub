@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "sourceBaselineSha256": "f5831068ef183b91916b9456faade7a2b908e4568ab78aaeb64ea03392a7668c",
+  "migration": "migrations/d1/0014_payroll_windows.sql",
+  "migrationSha256": "771940d65b77be53f83a8fa61c3732cb029d30128ad0f01987d6bbfa61c9c5b8",
+  "scriptSha256": "a8db3b1211ea8fd778b3add0cd74e3f52ace0ea7b5c3e517b1660709495597e0",
+  "statementCount": 15,
+  "existingTableCount": 124,
+  "newTables": [
+    "hr_payroll_component_allocation",
+    "hr_payroll_month_component",
+    "hr_payroll_window",
+    "hr_payroll_window_month"
+  ],
+  "existingColumnsAndJsonUnchanged": true,
+  "oldWindowReferencesRemainNull": true,
+  "newTablesEmpty": true,
+  "lastStepFailureRollsBackAllDdl": true,
+  "repeatedMigrationRejectedWithoutChanges": true,
+  "foreignKeyViolations": 0,
+  "integrity": "ok",
+  "sourceBaselineUnchanged": true,
+  "productionDeployment": false,
+  "privateReportSha256": "af1e0b69125ca8d40e4fc82428cdfdf554c77d6f5a05bedc80d7c1e2bfb4f1cf",
+  "privateRowsAndDatabaseIncluded": false
+}

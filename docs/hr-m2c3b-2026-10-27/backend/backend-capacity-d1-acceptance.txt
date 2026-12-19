@@ -1,0 +1,35 @@
+WORK_QUANTITY_CAPACITY {"label":"preview-1000-sources-2000-lines","calls":8,"batches":2,"statements":19,"maxStatementsPerBatch":7,"maxSqlBytes":3091,"maxBindingsPerStatement":8,"maxBoundValueBytes":404,"totalBoundBytes":2639,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"create-2000-lines","calls":9,"batches":3,"statements":76,"maxStatementsPerBatch":57,"maxSqlBytes":3091,"maxBindingsPerStatement":16,"maxBoundValueBytes":1245342,"totalBoundBytes":2911724,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"confirm-2000-lines","calls":13,"batches":3,"statements":123,"maxStatementsPerBatch":100,"maxSqlBytes":3091,"maxBindingsPerStatement":13,"maxBoundValueBytes":824001,"totalBoundBytes":3182646,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"confirm-exact-replay","calls":4,"batches":0,"statements":4,"maxStatementsPerBatch":0,"maxSqlBytes":392,"maxBindingsPerStatement":3,"maxBoundValueBytes":36,"totalBoundBytes":290,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"detail-2000-lines","calls":13,"batches":4,"statements":25,"maxStatementsPerBatch":7,"maxSqlBytes":4002,"maxBindingsPerStatement":8,"maxBoundValueBytes":39001,"totalBoundBytes":42133,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"replace-2000-lines","calls":11,"batches":3,"statements":79,"maxStatementsPerBatch":58,"maxSqlBytes":3091,"maxBindingsPerStatement":16,"maxBoundValueBytes":1245342,"totalBoundBytes":2911987,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"confirm-replacement-2000-lines","calls":15,"batches":3,"statements":128,"maxStatementsPerBatch":103,"maxSqlBytes":3091,"maxBindingsPerStatement":13,"maxBoundValueBytes":824001,"totalBoundBytes":3183259,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"cancel-2000-lines","calls":6,"batches":1,"statements":12,"maxStatementsPerBatch":7,"maxSqlBytes":392,"maxBindingsPerStatement":12,"maxBoundValueBytes":156,"totalBoundBytes":1661,"failedCalls":0}
+WORK_QUANTITY_CAPACITY {"label":"preview-reject-over-2000-lines","calls":8,"batches":2,"statements":19,"maxStatementsPerBatch":7,"maxSqlBytes":3091,"maxBindingsPerStatement":8,"maxBoundValueBytes":404,"totalBoundBytes":2639,"failedCalls":0}
+✔ 1000 canonical sources and 2000 output lines support real lifecycle, exact replay and whole-input capacity rejection (28160.4682ms)
+✔ 31 complete rich business-days remain set-based through preview/create/confirm/history/replay/replacement (139132.1884ms)
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (5472.0783ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (2658.0632ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (5460.2027ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (6149.1094ms)
+✔ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (8330.5369ms)
+✔ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (7753.216ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (4248.1662ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (6870.7818ms)
+✔ BE09 confirming bound self is forbidden even when a different HR created the statement (4208.3187ms)
+✔ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (9598.8913ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (6672.5966ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (6529.6224ms)
+✔ BE13 a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit (2550.581ms)
+✔ BE14 confirmation and cancellation race has one CAS winner and claims follow the committed state (2489.2738ms)
+✔ BE15 next-actual-month approved payroll freezes confirm/replacement/cancel without deleting historical claims (6440.0921ms)
+✔ BE16 work-quantity reasons remain in manager audit only, not finance time-read/audit-read workspace (2267.034ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 157823.8587

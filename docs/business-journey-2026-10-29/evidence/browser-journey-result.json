@@ -1,0 +1,89 @@
+{
+  "baseline": "6cf5318785ca0739c3737d59e94ce47ee502ff5e",
+  "date": "2026-10-29",
+  "transport": "real browser UI via CUA against localhost HTTP and isolated SQLite",
+  "synthetic": true,
+  "origin": "http://127.0.0.1:3260",
+  "actors": [
+    "company admin",
+    "employee via company search and employee number",
+    "foreman",
+    "HR"
+  ],
+  "companyId": "484ba72f-52b7-4008-8032-aa76c2fe7261",
+  "approvedRequestId": "ccbbd0c3-e5e2-44ba-8af7-5e52e4644786",
+  "steps": [
+    {
+      "name": "Admin views existing workflow v1, creates a new draft, renames, saves and publishes v2",
+      "status": "passed",
+      "evidence": "web-workflow-v2.png"
+    },
+    {
+      "name": "Employee searches company JOURNEY2026, selects company, logs in using employee number WK-1001",
+      "status": "passed"
+    },
+    {
+      "name": "Employee selects Nov 16–18 and previews three working days (1440 minutes), routed through foreman then HR under workflow v2",
+      "status": "passed",
+      "evidence": "web-employee-preview.png"
+    },
+    {
+      "name": "Employee submits request; request remains at approval stage 1/2; earlier requests retain workflow v1",
+      "status": "passed"
+    },
+    {
+      "name": "Pending leave is discoverable in supervisor unified Web notification center",
+      "status": "failed",
+      "actual": "Notification center shows 0 while leave page contains the pending request",
+      "evidence": "web-pending-leave-notification-empty.png"
+    },
+    {
+      "name": "Supervisor opens leave page manually, enters review comment and approves stage 1; request advances to stage 2/2",
+      "status": "passed",
+      "evidence": "web-supervisor-approved-stage.png"
+    },
+    {
+      "name": "HR signs in independently, enters review comment and approves stage 2; request becomes approved",
+      "status": "passed",
+      "evidence": "web-final-approved-history.png"
+    },
+    {
+      "name": "Expanded approval history shows both stages completed with the correct actors and comments",
+      "status": "passed",
+      "evidence": "web-final-approved-history.png"
+    },
+    {
+      "name": "HR verifies balance after two approved three-day requests (one HTTP journey, one browser journey)",
+      "status": "passed",
+      "actual": {
+        "adjustmentMinutes": 4800,
+        "usedMinutes": 2880,
+        "reservedMinutes": 0,
+        "availableMinutes": 1920
+      },
+      "evidence": "web-final-balance.png"
+    },
+    {
+      "name": "Team calendar shows approved leave on November 2, 4, 5, 16, 17, 18 and excludes configured November 3 non-working day; reasons are not displayed",
+      "status": "passed",
+      "evidence": "web-final-calendar.png"
+    }
+  ],
+  "observations": [
+    {
+      "priority": "P2",
+      "issue": "Leave preview uses monetary-sounding labels 逐日收费 / 休假收费 for leave quota consumption; should use clear leave-duration terminology"
+    },
+    {
+      "kind": "automation limitation",
+      "detail": "Playwright date fill did not persist the React value; native keyboard editing worked and preview then reflected the correct dates. This was not classified as a product defect."
+    }
+  ],
+  "limits": [
+    "Only synthetic users and local data",
+    "No Android emulator or physical device in this run",
+    "No live biometric provider or bank transaction",
+    "Approved-request revocation was covered by service regression tests, not exercised through this browser session",
+    "This is a core business journey audit, not all requirements or all browser/platform combinations"
+  ]
+}

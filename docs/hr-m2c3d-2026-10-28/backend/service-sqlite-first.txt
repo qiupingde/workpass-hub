@@ -1,0 +1,240 @@
+✖ ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance (304.6157ms)
+✖ ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice (236.2776ms)
+✖ ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate (270.1093ms)
+✖ ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once (232.6021ms)
+✖ ED05 annual carry freezes one account-year cap across policy revisions and settles only once (200.5063ms)
+✖ ED06 automatic periods post zero or configured ticks once, and a funded submit posts due and reserves atomically (192.4187ms)
+✖ ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance (234.2466ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26018.5349
+
+✖ failing tests:
+
+test at tests\hr-leave-entitlements.test.ts:1:3433
+✖ ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance (304.6157ms)
+  Error: Failed query: select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)
+  params: 5a101a31-1319-43a3-8475-f6c31156bf2b,b56469da-85f3-4c81-a39b-d89d2a3420dc,90ad30ec-19da-440c-b488-2c11c0bd2435
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async findAccount (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\shared.ts:56:93)
+      at async loadState (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\state.ts:11:16)
+      at async prepareGrant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:17:105)
+      at async grantCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:26:38)
+      at async leaveEntitlementCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\index.ts:32:79)
+      at async grant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:19:361)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:23:153) {
+    query: 'select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)',
+    params: [ '5a101a31-1319-43a3-8475-f6c31156bf2b', 'b56469da-85f3-4c81-a39b-d89d2a3420dc', '90ad30ec-19da-440c-b488-2c11c0bd2435' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: no such table: hr_leave_entitlement_account
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }
+
+test at tests\hr-leave-entitlements.test.ts:1:4758
+✖ ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice (236.2776ms)
+  Error: Failed query: select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)
+  params: df441331-8166-4805-ba84-8963dd26a708,d4b26c0a-44fc-40a5-81f0-0d844937a2a9,c97ee79b-d42f-4e12-a449-23d00e44fbaf
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async findAccount (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\shared.ts:56:93)
+      at async loadState (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\state.ts:11:16)
+      at async prepareGrant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:17:105)
+      at async grantCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:26:38)
+      at async leaveEntitlementCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\index.ts:32:79)
+      at async grant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:19:361)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:24:210) {
+    query: 'select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)',
+    params: [ 'df441331-8166-4805-ba84-8963dd26a708', 'd4b26c0a-44fc-40a5-81f0-0d844937a2a9', 'c97ee79b-d42f-4e12-a449-23d00e44fbaf' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: no such table: hr_leave_entitlement_account
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }
+
+test at tests\hr-leave-entitlements.test.ts:1:5660
+✖ ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate (270.1093ms)
+  Error: Failed query: select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)
+  params: 5b8ffe0c-79fd-4c41-9b7f-58b26898459d,525210fb-aef1-4aa1-93d8-7a1bd6004a04,33a0f88b-688e-42fa-9dfc-1b0a89fcaa50
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async findAccount (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\shared.ts:56:93)
+      at async loadState (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\state.ts:11:16)
+      at async prepareGrant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:17:105)
+      at async grantCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:26:38)
+      at async leaveEntitlementCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\index.ts:32:79)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:25:625)
+      at async Test.run (node:internal/test_runner/test:1113:7) {
+    query: 'select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)',
+    params: [ '5b8ffe0c-79fd-4c41-9b7f-58b26898459d', '525210fb-aef1-4aa1-93d8-7a1bd6004a04', '33a0f88b-688e-42fa-9dfc-1b0a89fcaa50' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: no such table: hr_leave_entitlement_account
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }
+
+test at tests\hr-leave-entitlements.test.ts:1:6897
+✖ ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once (232.6021ms)
+  Error: Failed query: select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)
+  params: d148aabe-f031-46b1-b3ee-2bc481f12611,da516157-e6f3-427a-8101-415ccb61d336,a3e9d60b-f87e-4710-b690-47b5711025bf
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async findAccount (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\shared.ts:56:93)
+      at async loadState (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\state.ts:11:16)
+      at async prepareGrant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:17:105)
+      at async grantCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:26:38)
+      at async leaveEntitlementCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\index.ts:32:79)
+      at async grant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:19:361)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:26:157) {
+    query: 'select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)',
+    params: [ 'd148aabe-f031-46b1-b3ee-2bc481f12611', 'da516157-e6f3-427a-8101-415ccb61d336', 'a3e9d60b-f87e-4710-b690-47b5711025bf' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: no such table: hr_leave_entitlement_account
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }
+
+test at tests\hr-leave-entitlements.test.ts:1:8300
+✖ ED05 annual carry freezes one account-year cap across policy revisions and settles only once (200.5063ms)
+  Error: Failed query: select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)
+  params: bc218ed9-9f3d-4b91-b99d-3269ccf63fe2,1ca7ae5d-4f22-40bb-af1c-3475a6f2f70c,a39095ba-f4c0-4881-9396-ec6b18fabf8a
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async findAccount (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\shared.ts:56:93)
+      at async loadState (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\state.ts:11:16)
+      at async prepareGrant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:17:105)
+      at async grantCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\grants.ts:26:38)
+      at async leaveEntitlementCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\index.ts:32:79)
+      at async grant (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:19:361)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:27:133) {
+    query: 'select "id", "company_id", "person_id", "policy_key", "unit", "ticks_per_unit", "version", "automatic_grant_start_on", "legacy_policy_key", "legacy_coverage_json", "closure_json", "created_at", "updated_at" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."policy_key" = ?)',
+    params: [ 'bc218ed9-9f3d-4b91-b99d-3269ccf63fe2', '1ca7ae5d-4f22-40bb-af1c-3475a6f2f70c', 'a39095ba-f4c0-4881-9396-ec6b18fabf8a' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: no such table: hr_leave_entitlement_account
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }
+
+test at tests\hr-leave-entitlements.test.ts:1:9262
+✖ ED06 automatic periods post zero or configured ticks once, and a funded submit posts due and reserves atomically (192.4187ms)
+  Error: Failed query: insert into hr_employment(id,company_id,person_id,status,start_on,created_at,updated_at) values(?,?,?,'active','2026-02-01',1,1)
+  params: 1c78bb47-c68a-44e6-a734-f82ab6619700,0444a122-9e88-4267-96fc-2bc2dd499d40,9829ff79-97c3-457b-a3c1-1d185e43ff31
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:10)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:28:253)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    query: "insert into hr_employment(id,company_id,person_id,status,start_on,created_at,updated_at) values(?,?,?,'active','2026-02-01',1,1)",
+    params: [ '1c78bb47-c68a-44e6-a734-f82ab6619700', '0444a122-9e88-4267-96fc-2bc2dd499d40', '9829ff79-97c3-457b-a3c1-1d185e43ff31' ],
+    cause: Error [LibsqlError]: SQLITE_CONSTRAINT_NOTNULL: NOT NULL constraint failed: hr_employment.employer_name
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:199:57)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:21)
+        at LibSQLSession.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:269:74)
+        at QueryPromise.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\db.ts:537:30)
+        at QueryPromise.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_CONSTRAINT_NOTNULL',
+      rawCode: 1299,
+      [cause]: { code: 'SQLITE_CONSTRAINT_NOTNULL', rawCode: 1299 }
+    }
+  }
+
+test at tests\hr-leave-entitlements.test.ts:1:10156
+✖ ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance (234.2466ms)
+  Error: Failed query: select "id" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."legacy_policy_key" = ?)
+  params: ef0bcb28-11ea-456a-bec1-fd67296dd31d,857b38aa-829f-432f-9518-a2344ac66dec,6791b54c-57f5-41dc-8879-75bc8f8b70bb
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async assertLegacyOpen (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-entitlements\shared.ts:62:98)
+      at async adjustEntitlement (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-management\balances.ts:343:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-entitlements.test.ts:29:213)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    query: 'select "id" from "hr_leave_entitlement_account" where ("hr_leave_entitlement_account"."company_id" = ? and "hr_leave_entitlement_account"."person_id" = ? and "hr_leave_entitlement_account"."legacy_policy_key" = ?)',
+    params: [ 'ef0bcb28-11ea-456a-bec1-fd67296dd31d', '857b38aa-829f-432f-9518-a2344ac66dec', '6791b54c-57f5-41dc-8879-75bc8f8b70bb' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: no such table: hr_leave_entitlement_account
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }

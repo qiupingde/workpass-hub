@@ -1,0 +1,93 @@
+{
+  "capturedAt": "2026-10-27T22:35:37.509647+00:00",
+  "version": "0.12.0",
+  "versionCode": 13,
+  "phase": "candidate04-main-system-label-display-only-fix",
+  "artifacts": [
+    {
+      "kind": "debug",
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+      "candidateArchive": "work/m3a/android/candidate04-main/app-debug.apk",
+      "bytes": 17151606,
+      "sha256": "a2c52e029a23db30f15bff4307dd27cdf5f192f39d7693f2589dc4fbf3f97c50"
+    },
+    {
+      "kind": "release-unsigned",
+      "path": "mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "candidateArchive": "work/m3a/android/candidate04-main/app-release-unsigned.apk",
+      "bytes": 3789066,
+      "sha256": "c0be12035c2870d5d297057ba5cf8454870de7a8ac52583e7e571d96592c7339"
+    },
+    {
+      "kind": "instrumentation",
+      "path": "mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "candidateArchive": "work/m3a/android/candidate04-main/app-debug-androidTest.apk",
+      "bytes": 1878158,
+      "sha256": "6aafdaeb0a1909e2d6b6032f2393602b72969e9894fe198b2e6a58bc14c51bf4"
+    }
+  ],
+  "jvm": {
+    "debug": {
+      "tests": 290,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "release": {
+      "tests": 290,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "lint": {
+    "debug": {
+      "severities": {
+        "Warning": 35
+      },
+      "ids": {
+        "AndroidGradlePluginVersion": 1,
+        "GradleDependency": 11,
+        "NewerVersionAvailable": 4,
+        "PluralsCandidate": 1,
+        "UnusedResources": 12,
+        "UseKtx": 6
+      }
+    },
+    "release": {
+      "severities": {
+        "Warning": 36
+      },
+      "ids": {
+        "AndroidGradlePluginVersion": 1,
+        "GradleDependency": 11,
+        "NewerVersionAvailable": 4,
+        "PluralsCandidate": 1,
+        "UnusedResources": 13,
+        "UseKtx": 6
+      }
+    }
+  },
+  "runtimeChangesSinceCandidate01": [
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollComponents.kt",
+      "before": "92a957ff342b628b5bf7970b41f78cc5caf967f09e5d20d160e66e1db9a332f3",
+      "after": "6aeb9f0fdff5702425879894bf3a3a381c24988536de3ba9ac0057494c37fcb1"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollDetails.kt",
+      "before": "128336bebea7c086973f063a2c0add12635dd535da7a9ea9c91a1bf279ceac88",
+      "after": "038cfb6bfac370847cfc4c7669a8e13d5be62ebb43816edc97adfb2528001d11"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollText.kt",
+      "before": null,
+      "after": "cc8d20cb8a8459a50b923e8053e826f849cc127bf713416d95c6086035962cde"
+    }
+  ],
+  "compiledInputsVerifiedAfterBuild": {
+    "runtime": 103,
+    "jvm": 21,
+    "instrumentation": 31
+  }
+}

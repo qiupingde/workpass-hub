@@ -1,0 +1,58 @@
+✔ ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday (7997.8752ms)
+✔ ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance (2851.7883ms)
+✔ ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice (2419.7287ms)
+✔ ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate (2410.3244ms)
+✔ server day, half-day and hours previews match charged segments and exclude holidays (3880.1998ms)
+✔ concurrent distinct applications cannot spend the same balance and retry cannot reserve twice (2133.9201ms)
+✔ approval versus withdrawal and repeated rejection release or consume one reservation only (2740.9965ms)
+✔ 24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits (2645.1755ms)
+✖ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (5794.7347ms)
+✖ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (4158.9286ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (5258.1962ms)
+✔ BE13 a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit (2324.8ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54908.8669
+
+✖ failing tests:
+
+test at tests\hr-work-quantities.test.ts:1:10705
+✖ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (5794.7347ms)
+  AssertionError [ERR_ASSERTION]: {"adjustments":[],"allowances":[],"blockers":[{"code":"quantity_rich_source_unavailable","date":"2026-10-18","policyId":"c6a15b79-1f10-491a-9cc8-d9bd80724d16"},{"code":"quantity_session_source_unavailable","date":"2026-10-18","policyId":"d5dd338b-73d1-4dcc-b813-8afa64775e61"}],"warnings":[{"code":"quantity_rich_algorithm_changed","date":null,"policyId":null}],"personId":"ecca2add-4991-4641-91a6-a4ab41b6d58b","personName":"Synthetic worker","period":{"startOn":"2026-10-18","endOn":"2026-10-18"},"timezone":"Asia/Singapore","status":"blocked","sourceFingerprint":"9ab936534625f18f89ed7ab3ee53217f4caf718fb042665d9fa0ea2810f6571a","sourceReferences":[{"type":"timesheet","id":"5468d94c-1bb6-4933-ae45-8997f5ff13c9","date":"2026-10-18","version":3,"canOpen":true},{"type":"attendance_calculation","id":"1c31ba2b-4092-41e1-8734-5adb1c287bab","date":"2026-10-18","version":null,"canOpen":true}],"policyReferences":[{"kind":"adjustment","id":"c6a15b79-1f10-491a-9cc8-d9bd80724d16","key":"0a97af2f-ed28-450c-8848-7a183b4944fe","revision":1,"code":"LATE","name":"Explicit late segment","effectiveFrom":"2026-10-18","effectiveUntil":null,"basis":"counted","steps":[{"id":"late","kind":"segment","sourceMetric":"late_arrival","thresholdMinutes":0,"excludeThreshold":true,"segmentMinutes":15,"segmentMode":"started","deductMinutesPerSegment":15,"maximumDeductionMinutes":null,"targetOrder":["late_ot","normal"]}]},{"kind":"allowance","id":"d5dd338b-73d1-4dcc-b813-8afa64775e61","key":"690aa396-c376-4883-8bf2-60127de68c31","revision":1,"code":"HOURS","name":"Explicit test hours","effectiveFrom":"2026-10-18","effectiveUntil":null,"allowance":{"measurement":"canonical_work","unit":"occurrence","occurrence":"attendance_session","perSite":false,"minimumMinutes":1,"dayMode":"whole","dailyMinutes":480,"fixedPeriod":"calendar_month","proration":"calendar_days","maximumQuantity":null,"stackingGroup":"hours","allowStacking":false}}],"sources":{"period":{"startOn":"2026-10-18","endOn":"2026-10-18"},"days":[{"date":"2026-10-18","normalMinutes":470,"overtimeMinutes":30,"timesheetIds":["5468d94c-1bb6-4933-ae45-8997f5ff13c9"],"sites":[{"siteId":"9ced5e4d-bf06-4f8f-b6d6-2dbb7220eff2","normalMinutes":470,"overtimeMinutes":30,"timesheetIds":["5468d94c-1bb6-4933-ae45-8997f5ff13c9"]}]}],"richDays":[{"businessDate":"2026-10-18","calculationId":"1c31ba2b-4092-41e1-8734-5adb1c287bab","actualDates":["2026-10-18"],"timesheetIds":["5468d94c-1bb6-4933-ae45-8997f5ff13c9"],"status":"unavailable","reasonCodes":["quantity_rich_algorithm_changed"],"raw":null,"counted":null}],"sessions":[],"reasonCodes":["quantity_rich_algorithm_changed"]},"sourceCurrent":true,"canCreate":false,"canonicalTimeChanged":false,"payrollAdoption":"not_implemented"}
+  
+  'blocked' !== 'ready'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:468:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'blocked',
+    expected: 'ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-work-quantities.test.ts:1:12221
+✖ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (4158.9286ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:502:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

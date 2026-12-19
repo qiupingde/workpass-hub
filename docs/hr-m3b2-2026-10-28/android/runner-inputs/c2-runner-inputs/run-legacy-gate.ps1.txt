@@ -1,0 +1,40 @@
+param([Parameter(Mandatory=$true)][string]$AdbPath,[ValidateSet('0.13.0')][string]$Version='0.13.0',[ValidateSet('zh-CN','en-US')][string]$Locale='zh-CN',[string]$ServerCandidate='candidate1',[ValidateSet(3208,3218)][int]$HostPort=3208)
+$ErrorActionPreference='Stop'
+$repo=(Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
+Set-Location $repo
+$directory=Join-Path $repo 'work/m3b2/android'
+$settings=Get-Content -LiteralPath (Join-Path $directory 'private-args.json') -Raw|ConvertFrom-Json
+$cases=Get-Content -LiteralPath (Join-Path $directory 'cases.json') -Raw|ConvertFrom-Json
+if($settings.server -ne 'http://127.0.0.1:3108' -or $cases.companyId -ne $settings.companyId -or $cases.status -ne 'seeded-by-real-http'){throw 'Explicit independent fixture required'}
+if((& $AdbPath -s emulator-5554 shell getprop ro.kernel.qemu).Trim() -ne '1'){throw 'Emulator only'}
+$main=Join-Path (Split-Path $repo) "WorkPassHub-Android-$Version-debug.apk"
+$expected='81f51b4ade9d5941f7792399db2cb397eca4d41f1a734b5a857e9652da2795b5'
+if((Get-FileHash -LiteralPath $main -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected){throw 'Archived APK differs'}
+$test=Join-Path $repo 'mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk'
+if(-not(Test-Path -LiteralPath $test)){throw 'Current compatibility test APK required'}
+& $AdbPath -s emulator-5554 install -r -d $main
+if($LASTEXITCODE -ne 0){throw 'Old main APK install failed'}
+& $AdbPath -s emulator-5554 install -r $test
+if($LASTEXITCODE -ne 0){throw 'Compatibility test APK install failed'}
+& $AdbPath -s emulator-5554 shell am force-stop com.workpasshub.android.debug
+& $AdbPath -s emulator-5554 shell cmd locale set-app-locales com.workpasshub.android.debug --user 0 --locales $Locale
+& $AdbPath -s emulator-5554 reverse tcp:3108 "tcp:$HostPort"
+$attempt=Get-Date -Format 'yyyyMMdd-HHmmss'
+$log=Join-Path $directory "legacy-$Version-$Locale-$attempt.txt"
+$arguments=@('am','instrument','-w','-r','-e','class','com.workpasshub.android.PayrollLegacyCompatibilityQaTest#visibleWindowRefusesTheOldMonthlyRepresentationWithoutDisplayingFakeMoney','-e','legacyPayrollCompatibility','true','-e','expectedVersion',$Version,'-e','postingMonth',[string]$cases.legacyCompatibility.postingMonth,'-e','forbiddenDisplayedAmount',[string]$cases.legacyCompatibility.forbiddenDisplayedAmount,'-e','attempt',$attempt)
+foreach($key in @('server','employeeEmail','password','companyId','companyName')){$arguments+=@('-e',$key,[string]$settings.$key)}
+$arguments+='com.workpasshub.android.debug.test/androidx.test.runner.AndroidJUnitRunner'
+$remote=($arguments|ForEach-Object{if($_.Contains("'") -or $_.Contains('"')){throw 'Quotes unsupported in local QA arguments'};"'$_'"}) -join ' '
+# Private local credentials are never printed in the command or evidence.
+$output=& $AdbPath -s emulator-5554 shell $remote
+$output|Set-Content -LiteralPath $log
+$output|Write-Output
+$passed=(($output -join "`n") -match 'OK \(1 test\)')
+$external='/sdcard/Android/data/com.workpasshub.android.debug/files'
+$evidence=Join-Path $directory "legacy-$Version-$Locale-$attempt-evidence"
+New-Item -ItemType Directory -Path $evidence -Force|Out-Null
+$names=@(& $AdbPath -s emulator-5554 shell ls "$external/"|ForEach-Object{$_.Trim()}|Where-Object{$_.StartsWith("qa-m3b2-legacy-$Version-$attempt-") -and $_ -match '^qa-[A-Za-z0-9_.-]+\.png$'})
+foreach($name in $names){& $AdbPath -s emulator-5554 pull "$external/$name" (Join-Path $evidence $name)|Out-Null}
+if($names.Count -eq 0){$passed=$false}
+[ordered]@{attempt=$attempt;phase='legacy-upgrade-gate';passed=$passed;version=$Version;locale=$Locale;hostPort=$HostPort;serverCandidate=$ServerCandidate;mainSha256=$expected;instrumentationSha256=(Get-FileHash -LiteralPath $test -Algorithm SHA256).Hash.ToLowerInvariant();screenshotCount=$names.Count;scope='Actual archived main APK UI and auxiliary actual V2 HTTP error code. The immutable 0.13 APK has its pre-existing generic 409 text.'}|ConvertTo-Json -Compress|Add-Content (Join-Path $directory 'legacy-attempts.ndjson')
+if(-not $passed){throw 'Archived APK gate check failed; evidence retained'}

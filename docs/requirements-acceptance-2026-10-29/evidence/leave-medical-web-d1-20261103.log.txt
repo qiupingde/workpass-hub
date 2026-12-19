@@ -1,0 +1,20 @@
+✔ employee uploads after submission; ciphertext is private and same key safely retries (679.8454ms)
+✔ medical metadata list is audited without private content and rechecks access after decryption (247.0922ms)
+✔ upload and retry recheck the request after decrypting returned medical metadata (1473.6663ms)
+✔ old clients omit medical fields; malformed and duplicate metadata is rejected (236.0267ms)
+✔ authenticated multipart HTTP carries manually entered metadata and denies other workers (1691.1993ms)
+✔ only the owner and authorized leave reviewer can see proof; other people, finance and tenants cannot (664.3122ms)
+✔ encrypted file tampering is rejected and missing encryption configuration fails closed (239.5085ms)
+✔ cancelled or non-sick requests cannot receive a medical attachment (593.5168ms)
+✔ managed workflow restricts proof to its current reviewer; later stage becomes eligible only after advancement (3741.2733ms)
+✔ medical proof reminder uses the tenant local date and conservatively escalates an invalid zone (1.2413ms)
+✔ a frozen company proof rule blocks only final approval until the employee supplies evidence (9736.2415ms)
+✔ multi-stage reviewers can progress and reject without proof, but the final approval requires it (1677.2109ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47230.5286

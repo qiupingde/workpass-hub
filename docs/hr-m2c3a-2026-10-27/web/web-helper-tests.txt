@@ -1,0 +1,16 @@
+✔ work limit intent captures only exact allowlisted original POST endpoints and business actions (0.5884ms)
+✔ work limit intent snapshots the actual input and removes old authorization and execution key (0.1108ms)
+✔ original endpoint mapping preserves namespaced batch and attendance actions without creating a new execution path (0.5481ms)
+✔ only the two fixed reason codes enable work-limit assistance, not an error-supplied action or nested payload (0.0878ms)
+✔ late work-limit responses cannot reopen input after switching company or returning to the original company (0.2238ms)
+✔ logout, account change, and stale component cleanup cannot reuse or clear the current identity generation (0.101ms)
+✔ successful warning receipts are display only and blocked or late receipts cannot emit success (0.3518ms)
+✔ warning renderer accepts bounded aggregate fields and rejects negative, unsafe and arbitrary kinds (1.0367ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.5642

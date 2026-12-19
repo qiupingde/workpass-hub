@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "baseline": "b8eb762",
+  "stage": "M2-C2 backend",
+  "status": "isolated-validation-passed",
+  "scope": "Service, migration and 24 actual HTTP checks. Root owns production build, full regression, Web/Android integration and final security scanner. Local D1 is genuine workerd, not production capacity certification.",
+  "runs": [
+    {
+      "id": "sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-roster.test.ts",
+      "environment": {},
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "log": "backend/sqlite.txt",
+      "revisionNote": "Before final legacy Schedule changed error-message compatibility fix; main assertions are rerun in the final 38-case compatibility runs."
+    },
+    {
+      "id": "d1",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-roster.test.ts",
+      "environment": {
+        "HR_ROSTER_INTEGRATION_D1": "1"
+      },
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "log": "backend/d1.txt",
+      "revisionNote": "Before final legacy Schedule changed error-message compatibility fix; main assertions are rerun in the final 38-case compatibility runs."
+    },
+    {
+      "id": "sqlite-migration",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-db-push.test.ts",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": "backend/sqlite-migration.txt"
+    },
+    {
+      "id": "d1-migration",
+      "command": "npx --yes pnpm@10.20.0 exec tsx work/m2c2/d1-migration-probe.ts",
+      "passedChecks": [
+        "89 old tables preserve old-column content hashes",
+        "5 new tables empty",
+        "legacy origin is null",
+        "foreign key check zero",
+        "boolean/unique/real FK constraints"
+      ],
+      "log": "backend/d1-migration.txt",
+      "result": "backend/d1-migration.json"
+    },
+    {
+      "id": "typecheck",
+      "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+      "exitCode": 0,
+      "log": "backend/tsc.txt",
+      "revisionNote": "Before final legacy Schedule changed error-message compatibility fix; main assertions are rerun in the final 38-case compatibility runs."
+    },
+    {
+      "id": "compat-sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-scheduling.test.ts tests/hr-roster-source-regressions.test.ts tests/hr-roster.test.ts",
+      "environment": {},
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "log": "backend/compat-sqlite.txt",
+      "composition": {
+        "existingScheduling": 11,
+        "sourceRegressions": 6,
+        "backendMain": 21
+      },
+      "revisionNote": "Final compatibility fix included; test assertions unchanged."
+    },
+    {
+      "id": "compat-d1",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-scheduling.test.ts tests/hr-roster-source-regressions.test.ts tests/hr-roster.test.ts",
+      "environment": {
+        "HR_SCHEDULING_D1": "1",
+        "HR_ROSTER_SOURCES_D1": "1",
+        "HR_ROSTER_INTEGRATION_D1": "1"
+      },
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "log": "backend/compat-d1.txt",
+      "composition": {
+        "existingScheduling": 11,
+        "sourceRegressions": 6,
+        "backendMain": 21
+      },
+      "revisionNote": "Final compatibility fix included; test assertions unchanged."
+    },
+    {
+      "id": "http-candidate3",
+      "command": "node work/m2c2/http-acceptance.mjs --run",
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "log": "backend/http-acceptance.txt",
+      "result": "backend/http-final.json",
+      "script": "backend/http-acceptance.mjs.txt",
+      "build": "root candidate3 at http://127.0.0.1:3108",
+      "scope": "Actual HTTP and API-only business writes in the dedicated synthetic http company; snapshot date 2026-11-09, old assignment 2026-11-10. Membership restored after revocation check. No Web/Android company changes."
+    }
+  ],
+  "cases": [
+    {
+      "id": "BE01",
+      "title": "BE01: company and role boundaries reject foreign sources and prevent employee or finance management",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE02",
+      "title": "BE02: exact same-team membership intervals cannot overlap or rebind identities",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE03",
+      "title": "BE03: 5001-plus person-days and duplicate fixed selections fail before creating a draft",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE04",
+      "title": "BE04: copying an expired exact shift blocks target dates without promoting the source layer",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE05",
+      "title": "BE05: missing copy sources are excluded by default and require an explicit highest-level unassigned choice",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE06",
+      "title": "BE06: an explicit versioned same-level replacement changes both item and materialized assignment atomically",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE07",
+      "title": "BE07: stale replacement references and cross-layer removal cannot silently replace sources",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE08",
+      "title": "BE08: materialized assignments cannot bypass plan lifecycle through old replace or cancel commands",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE09",
+      "title": "BE09: inactive team and employee remain selectable for explicit withdrawal without granting new capture eligibility",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE10",
+      "title": "BE10: saved snapshot reasons and historic mutation capabilities are redacted without altering stored JSON",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE11",
+      "title": "BE11: plan editing invalidates every preview page and old publish manifests cannot be reused",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE12",
+      "title": "BE12: cancellation only closes an input draft and list/detail counts stay identical for excluded inputs",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE13",
+      "title": "BE13: unlock does not release approved payroll protection on an otherwise unassigned date",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE14",
+      "title": "BE14: idempotency keys retain their full 120 character range and reject different payloads",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE15",
+      "title": "BE15: database constraints reject non-boolean flags and fake materialized assignment links",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE16",
+      "title": "BE16: membership metadata changes invalidate captured publish guards until explicit re-preview, without expanding fixed dates",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE17",
+      "title": "BE17: copied day patterns drive actual preview minutes rather than the target weekday in the original shift",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE18",
+      "title": "BE18: history uses real bounded pages and exact old snapshots remain reachable after withdrawal",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE19",
+      "title": "BE19: same-source late approved payroll guard rolls back all materialized targets and the receipt",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE20",
+      "title": "BE20: literal search and strict payload bounds cannot turn candidate selection into a wildcard or extra-field command",
+      "sqlite": "passed",
+      "d1": "passed"
+    },
+    {
+      "id": "BE21",
+      "title": "BE21: candidate SQL pages before loading windows and bounded all-matching capture applies exclusions before its 1000-person limit",
+      "sqlite": "passed",
+      "d1": "passed"
+    }
+  ],
+  "runtimeSources": {
+    "src/modules/hr/roster/capture.ts": "944b7258b45c8970919a41f470ca42f226b09fc5801bb37bc02008ba1f5136ca",
+    "src/modules/hr/roster/commands.ts": "a1ef9c788d1ec90e50d163474be89f511e92da80d97be31e8fb4c3fd8c6350da",
+    "src/modules/hr/roster/data.ts": "e38499bea255f7f91daa5981fd23610f041b6d2bf3414dfd263bb6541d957cc7",
+    "src/modules/hr/roster/eligibility.ts": "2660cadf59d098fd207c4150ab1165198832acc990b673ae7de84851bd5ef940",
+    "src/modules/hr/roster/index.ts": "a7c4536fe72a7cf9541ea4955363c4f0398eeecef5886bb2e4f5e560816c4479",
+    "src/modules/hr/roster/legacy.ts": "f8fd14ce95ad5e4dde55ab579e1346cb58ce7cdf78f40788f33db1ee45fd63d7",
+    "src/modules/hr/roster/preview.ts": "3d374def79a1df40ce882f69de231862993fd36269f1cfd0d96f1718aa34fbc2",
+    "src/modules/hr/roster/protection.ts": "8d49e6e16e748fa4041dc88d463eff4d0e444bec36de5c5bea92cf1a96fb8069",
+    "src/modules/hr/roster/reads.ts": "36900914d52ce17847dd175719546ecbfbef35a824a257a023b93abc7816b8e4",
+    "src/modules/hr/roster/resolution.ts": "8dec206a48ace9412745832abe33f05f7e7bb6cb9737563f28a26b0f829b5467",
+    "src/modules/hr/roster/shared.ts": "1dd16311ab6085a682b7963632c6df293ae446b8ed6bb00fe8b384abc58ce424",
+    "src/modules/hr/roster/teams.ts": "fe15181728cf8356b5f84e77267fac42659d546be4b19e75cdb7a6f38e497bb1",
+    "src/config/hr/roster.ts": "b30b8ddc84aab938ff0709e9a463248ebf5e30952fe97b674dbaae63068138b3",
+    "src/config/hr/scheduling.ts": "03a84018c73b7d1fd47249d1abe2bc09f39eb7d2371795e261e2ea8ec536ba8e",
+    "src/config/hr/attendance.ts": "bbc26bcd162ebae9786e7e5e318f9bb55cc24b4a34fe141892a12c45d02e035e",
+    "src/config/db/hr-roster-schema.ts": "c4a8ae12a7dae3c8b885b13393b15fb40cecce484ac085a2030fcb4c93a18428",
+    "src/config/db/hr-scheduling-schema.ts": "94d9bebbb12e77a6c6436fec1528ddfc456c8b4efd5e25e0f7f8e6c2f6f468de",
+    "src/config/db/schema.sqlite.ts": "c3b860cada3ecce60b140260fa1f17af720b6b07817d51c3e8a512bfbd3e2ea4",
+    "src/modules/hr/scheduling/commands.ts": "c862aa92341fa17fec0df6aa05a100856c25648bb7700e4c71e152e613922f54",
+    "src/modules/hr/scheduling/preview.ts": "faa19790c17b154faf7bae8c4906f0699eb69e23d48e32c0b0551dc27c364fc4",
+    "src/modules/hr/scheduling/reads.ts": "404634287ba380a85e0b65138a48cbfa4412f6d56717b27b098ad158d93f98cd",
+    "src/modules/hr/attendance/reads.ts": "be8b2c9f6f7a88d53a9ee86bdfc7762762480d476c0bd6dcb22f8550cfacd16d",
+    "src/modules/hr/attendance/calculations.ts": "fe2bc2ab85493bacf1d2b8dfed7fe684e4758ddf8ee2a38a13b24f1bd2e7a515",
+    "src/modules/hr/attendance/calculation-history.ts": "42602d10c91375d3f136aba3e402d28efcdf1824d96a42ce472c416aaabbc4a5",
+    "src/routes/api/hr/roster.ts": "a6a21bbfec5dac174ed6cac50b51b3e1331ed2b8b3b3d333f0d7175ae3f4fa5a",
+    "src/server/hr/roster-errors.ts": "ab7ecc6f4a4cec531d9704ea7ef8a35875b2b088d97d5c23eeb768695da9adc0",
+    "src/server/hr/error-localization.ts": "5ef05561a189f923e3b2e9fe70357be39c4b84ad1ef48a61c4bdbaee375ba546",
+    "migrations/d1/0007_roster.sql": "8dd36d7197b71af4c4179628c91d5ac719a0efb264cf6a0bce773a8d1a7a8620"
+  },
+  "testSources": {
+    "tests/hr-scheduling.test.ts": "1aedb39e2a94e9acf7f11499303c64e44d01a55db6c63534daf830555117c71b",
+    "tests/hr-roster-source-regressions.test.ts": "abba4c0604b9132a87be05a1176e4cc96408b954520777c1683ef9190fecc846",
+    "tests/hr-roster.test.ts": "81e31ce867d2e48d98bc233f185d3831c4ce52c555ed4684cc0036636604dec3",
+    "tests/helpers/hr-roster-fixture.ts": "60f221012e6f47393a0dfdf1060fe6a314300e30164c420f6c220fc6dea1a21a",
+    "tests/hr-db-push.test.ts": "f0db595e12f8bf382597ef1b11f3587b1447ab98f4b1881bc59fe162afe552ed"
+  },
+  "evidence": {
+    "backend/http-final.json": "cdac50c937a0dfdad52a045445c9cf3fae34c0004513a96c034b6ba9cfe8fcc3",
+    "backend/http-acceptance.txt": "fc3138de57c526edceafae5869be842d7741f67d6bbdceeb01cbf815ca8cc85c",
+    "backend/http-acceptance.mjs.txt": "92df72e028b639dfe70870f416ae9e90a181fcbcbcf41b03961ef89f5cdc9154",
+    "backend/compat-sqlite.txt": "cb9a9daec1b2056d6d93701b3469467ae4277e97a2734838bdaa59c80a454e5b",
+    "backend/compat-d1.txt": "0586d4be567cb8c90a93209bf5b658a4de1e3ebbe474eefa606ef026232bd25d",
+    "backend/sqlite.txt": "90b0dc87682f8fb887a5e579a64a5e46047e673a5c71e57eff921952f20c1dcf",
+    "backend/d1.txt": "66d36d61b1cc2b0a8741e340709c7a93e23618550ef8126afe6e573bd2fe881f",
+    "backend/sqlite-migration.txt": "81cb0975a4a45c63391e5874f30c22c8d7e2215b119a27c9801249695f698f65",
+    "backend/d1-migration.txt": "b01ac910c9643b26d9982211505b3c918640ef06424fa2cdc60463bf6b0ab7f3",
+    "backend/d1-migration.json": "451d233b1f1f3e28bcfcbb7f4a9cd619c47c0737870c860a9a772d79ba77e8d4",
+    "backend/d1-migration-probe.ts.txt": "46fe74c680775890600ecbf91d53dd02c8826f4c91055274ab13ebfa78426f67",
+    "backend/tsc.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": [
+    "No PostgreSQL/MySQL HR schema or production D1 verification",
+    "5000 application capacity and independent resolution/history/integration results are owned by the root report, not counted in these 21 tests",
+    "No automatic constraint solver, allowance quantities or cross-site period cap engine in C2",
+    "No payroll-calculation/adoption engine; existing approved-payroll-month protection remains conservative",
+    "Legacy historical calculation authorization can conservatively require HR; old JSON is not rewritten",
+    "HTTP/CSRF execution evidence is separate; this service suite does not itself prove browser or mobile behavior"
+  ],
+  "archiveNote": "The exact D1 probe is preserved as .ts.txt to avoid TypeScript compiling an archive at a different relative import depth. It ran from work/m2c2 as stated. Recopy as work/m2c2/d1-migration-probe.ts to reproduce. No fixture secrets or database files are archived.",
+  "integrationRegression": "Root full HR first run had one old API error-text regression (Schedule changed vs Roster changed). sourceGuards now accepts the old caller error text without changing SQL predicates or weakening tests. Root owns final full HR evidence.",
+  "httpCases": [
+    {
+      "name": "HTTP01 anonymous roster reads require a session",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP02-employee cannot use roster management writes",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP02-reviewer cannot use roster management writes",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP02-finance cannot use roster management writes",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP03 cross-origin cookie write is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP04 cross-site fetch is rejected even with local Origin",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP05 employee capabilities and private cache are projected by current membership",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP06 employee cannot read another employee day",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP07 foreign company person cannot be used in this company",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP08 foreman must have the exact selected date scope",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP09 candidate pagination reaches all 26 eligible personal-source people",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP10 all-matching capture is a persistent 26-person input draft",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP11 original payload replay and exact receipt return the same plan",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP12 same key with different payload is rejected",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP13 another company cannot read the exact plan ID",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP14 another manager cannot recover the original actors receipt",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP15 preview and publish persist all 26 sources atomically",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP16 employee and authorized foreman can read the precise selected source",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP17 exact source cannot be read under another company",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP18 saved snapshot hides HR lock reason and capabilities from the employee",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP19 employee month keeps the existing status and source kind contracts",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP20 old assignment API preserves Schedule changed on stale versions",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP21 withdrawal leaves immutable history accessible with no current schedule",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP22 actual company membership revocation blocks both receipt and original mutation replay",
+      "status": "passed"
+    }
+  ]
+}

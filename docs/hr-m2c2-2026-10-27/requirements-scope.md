@@ -1,0 +1,87 @@
+# M2-C2 需求范围与验收矩阵
+
+2026-10-27；实施基线 `b8eb762`。当前状态：**后端专项及下表限定Web子条件已实际验证，candidate5最终中英文历史文案已回读，Android三种只读业务方法各中英文共六组实际执行通过；未执行的UI条件明确保留，不声明所有C2子条件或全HR已完成。** 本文件只补本批子条件，不重写 181 检查点及旧截图报告的历史结论。详见 [接口契约](../HR-M2C2-CONTRACT.md)、[类型](../../src/config/hr/roster.ts)及[机器可读矩阵](requirements-scope.json)。
+
+## 依据与归因
+
+- [原始 Word 矩阵](../qa-2026-10-26/ORIGINAL-REQUIREMENTS.md)：ORI-057（W1:T09:R003、W2:T05:R003）只直接要求手动班次起止/休息。ORI-059–063要求休息、正常/OT、日类型和迟到早退缺勤进入计算；没有规定团队优先级、五张表或原子发布。
+- [181 检查点](../qa-2026-10-26/CHECKPOINT-MATRIX.md)：SHR-009（W3:T10:R010）与SHR-012（W3:T10:R013）明确补充个人/团队/工地、生效/复制/冲突、批量排除/锁/影响人数天数及历史保护。两条是本批主要验收对象。
+- [S01–S11 图像审计](../screenshot-audit-2026-10-26/S01-S11.md)：S05能确认员工/组排班及自动排班菜单；S10能确认复制、班次配置与部分排除选项；S11能确认周日型/时段/休息。截图看不到服务端优先级、完整约束、工资算法或发布事务。S07定位图由M2-B承接，不把GPS证据计作C2排班验收。
+- 四层优先级、固定名单/资格窗、5000人日上限、整计划原子性、已发布后显式撤下，均是本产品明确设计，不宣称逆向证实INFOTECH后台实现。
+
+## 本批逐条子条件
+
+下表按具体子条件区分服务测试与真实Web；其后单列Android适用范围。UI只通过已记录的操作，不用总测试数量填满；未执行部分继续明确。
+
+| 编号/来源                                                                | C2实现与代码                                                                                                                                                                                                          | 直接证据                                                                                                | 实际UI边界                                                                                                                     |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| C2-01<br>SHR-009<br>W3:T10:R010；S05                                     | 团队及成员有效期，成员窗不重叠；退队/停用不暗中撤下已发布安排。<br>[界面](../../src/blocks/hr/roster/teams.tsx) · [服务](../../src/modules/hr/roster/teams.ts)                                                        | [后端](backend-results.json) BE02/BE09/BE16；[Web](web-results.md) WEB-C2-01。                          | 实际团队新增与1成员；未做退队/停用/重叠窗UI。                                                                                  |
+| C2-02<br>SHR-009、SHR-012<br>W3:T10:R010/R013                            | 人员/团队/工地来源固定跨页全选与排除，保存完整资格日期窗。<br>[界面](../../src/blocks/hr/roster/create.tsx) · [服务](../../src/modules/hr/roster/capture.ts)                                                          | [后端](backend-results.json) BE03/BE20/BE21；[Web](web-results.md) WEB-C2-02。                          | 实际全匹配固定25人125人日跨页；非26人显式选择、非5000浏览器容量。                                                              |
+| C2-03<br>SHR-009<br>W3:T10:R010；S05只证明入口                           | 日例外>个人>团队>工地；同层冲突阻断；物化assignment不能再次提升为个人来源。<br>[界面](../../src/blocks/hr/roster/source-summary.tsx) · [服务](../../src/modules/hr/roster/resolution.ts)                              | [后端](backend-results.json) BE06/BE07/BE08；[Web](web-results.md) WEB-C2-03/WEB-C2-04/WEB-C2-05。      | 实际团队覆盖工地后撤下回落；四层全部/同层冲突UI尚未逐项执行。                                                                  |
+| C2-04<br>SHR-001、SHR-009<br>W3:T10:R002/R010；S10                       | 按来源周期复制weekly_rule，用目标星期解析精确发布班次，不追改原版。<br>[界面](../../src/blocks/hr/roster/create.tsx) · [服务](../../src/modules/hr/roster/capture.ts)                                                 | [后端](backend-results.json) BE04；本子条件无实际Web记录；专项见下方。                                  | weekly_rule实际Web未执行；BE04和根双库复制专项为后端证据。                                                                     |
+| C2-05<br>SHR-002、SHR-009<br>W3:T10:R003/R010；S10/S11                   | day_pattern复制来源实际日规则；自定义日时段本身不提升优先级；实际计算使用覆盖规则。<br>[界面](../../src/blocks/hr/roster/target-editor.tsx) · [服务](../../src/modules/hr/scheduling/preview.ts)                      | [后端](backend-results.json) BE17；[Web](web-results.md) WEB-C2-11。                                    | 实际day_pattern三日重复到五日，保持site层并核对11/20日时段；特殊班次与缺来源UI未执行。                                         |
+| C2-06<br>SHR-009<br>W3:T10:R010，本产品明确选择语义                      | 来源无安排默认排除；明确unassigned须显式最高日例外；conflict不能当无来源。<br>[界面](../../src/blocks/hr/roster/create.tsx) · [服务](../../src/modules/hr/roster/capture.ts)                                          | [后端](backend-results.json) BE05；本子条件无实际Web记录；专项见下方。                                  | 无来源/显式unassigned/休息日三态为专项证据；本次未完整Web对照。                                                                |
+| C2-07<br>SHR-012<br>W3:T10:R013；S10                                     | 排除日期/星期/已锁日及逐人日例外，原项目保留；预览人数、人日和具体错误。<br>[界面](../../src/blocks/hr/roster/items.tsx) · [服务](../../src/modules/hr/roster/commands.ts)                                            | [后端](backend-results.json) BE11/BE12；[Web](web-results.md) WEB-C2-04。                               | 实际撤下草稿逐项排除首日并重预览；日期/星期/锁排除及重开全部UI未执行。                                                         |
+| C2-08<br>SHR-012<br>W3:T10:R013                                          | 每次POST最多100项，GET只读；Web自动POST→GET新version继续，关闭/停止后从服务器游标恢复。<br>[界面](../../src/blocks/hr/roster/preview-runner.ts) · [服务](../../src/modules/hr/roster/commands.ts)                     | [后端](backend-results.json) BE11；[Web](web-results.md) WEB-C2-02。                                    | 125项完整POST推进已实际通过；关闭/未知响应后恢复的浏览器故障注入未执行。                                                       |
+| C2-09<br>SHR-012<br>W3:T10:R013；原子性为本产品实现决定                  | 完整无错预览后整计划原子发布；末项失效全部回滚；全排除/零真实变化不发布。<br>[界面](../../src/blocks/hr/roster/plans.tsx) · [服务](../../src/modules/hr/roster/commands.ts)                                           | [后端](backend-results.json) BE19；[Web](web-results.md) WEB-C2-02/WEB-C2-03/WEB-C2-04/WEB-C2-11。      | 实际确认后发布125/3/2/5项；末项故障回滚及5000容量为服务测试，不冒充Web。                                                       |
+| C2-10<br>SHR-009、SHR-012<br>W3:T10:R010/R013                            | 精确替换id/version及原因；已发布计划撤下先建草稿并预览下层回落；draft取消不撤已发布源。<br>[界面](../../src/blocks/hr/roster/items.tsx) · [服务](../../src/modules/hr/roster/commands.ts)                             | [后端](backend-results.json) BE06/BE07/BE09/BE12；[Web](web-results.md) WEB-C2-04/WEB-C2-05/WEB-C2-10。 | 实际撤下草稿排除首日、两日回落；停用后撤下和draft取消仅后端已测。                                                              |
+| C2-11<br>SHR-012、ATT-013<br>W3:T10:R013；W3:T09:R014                    | 精确日期锁含未安排日；旧入口亦守锁；工资、提交/批准工时、考勤派生草稿独立保护。<br>[界面](../../src/blocks/hr/roster/day.tsx) · [服务](../../src/modules/hr/roster/protection.ts)                                     | [后端](backend-results.json) BE08/BE13/BE19；[Web](web-results.md) WEB-C2-05。                          | 实际锁已有安排日；未安排锁、解锁后工资保护为BE13/根专项，未做同条Web。                                                         |
+| C2-12<br>SHR-002、SHR-009、ATT-010<br>W3:T10:R003/R010；W3:T09:R011      | 相邻业务日按完整跨夜占用含休息核对，边界相接允许；读取和写入完整跨度。<br>[界面](../../src/blocks/hr/roster/day.tsx) · [服务](../../src/modules/hr/roster/resolution.ts)                                              | [Web](web-results.md) WEB-C2-08。                                                                       | 实际主管因当前跨夜缺次日权限不可读；相邻重叠与跨月变更为服务专项。                                                             |
+| C2-13<br>SHR-001、SHR-012<br>W3:T10:R002/R013                            | 旧来源/快照独立精确ID可达；旧JSON不回填；当前来源变更不重写历史。<br>[界面](../../src/blocks/hr/roster/history.tsx) · [服务](../../src/modules/hr/roster/reads.ts)                                                    | [后端](backend-results.json) BE10/BE18；[Web](web-results.md) WEB-C2-07/WEB-C2-08/WEB-C2-13。           | 实际22条三页、旧DAY480精确读取；candidate5中英保存时结果只读与保存工地来源已回读。全部旧格式/缺字段变体未逐个Web重测。         |
+| C2-14<br>ATT-010、ACC-006<br>W3:T09:R011；W3:T07:R007（ORI-038/097延伸） | 实际计算按冻结日期/工地读范围；旧格式保守历史sites×span；列表COUNT与exact同权限。<br>[界面](../../src/blocks/hr/roster/history.tsx) · [服务](../../src/modules/hr/attendance/calculation-history.ts)                  | [Web](web-results.md) WEB-C2-12。                                                                       | 实际旧工地480/stale与新团队480/current历史正向读取均只读；无权原生跨夜新旧格式site×date负例仍为root历史D1专项，不冒充Web负测。 |
+| C2-15<br>SHR-009、SHR-012<br>W3:T10:R010/R013，本产品可靠性决策          | 结果未知原请求同key/载荷恢复；跨用户/公司隔离；撤权不可重放旧管理资料。<br>[界面](../../src/blocks/hr/roster/use-roster.tsx) · [服务](../../src/modules/hr/roster/shared.ts)                                          | [后端](backend-results.json) BE01/BE14；[Web](web-results.md) WEB-C2-09。                               | 实际切公司/返回HR保留上下文；同key未知写恢复有helper/服务验证，无浏览器响应截断证明。                                          |
+| C2-16<br>ACC-006、ATT-010<br>W3:T07:R007；W3:T09:R011                    | 员工及授权工头只读当前来源/日锁/旧历史；团队成员关系不授工作权限。<br>[界面](../../mobile/android/app/src/main/java/com/workpasshub/android/ui/roster/RosterScreen.kt) · [服务](../../src/modules/hr/roster/reads.ts) | [后端](backend-results.json) BE01/BE10/BE18；[Web](web-results.md) WEB-C2-08。                          | 真实Web主管仅日期历史且当前无权/旧有权分开；Android实际适用范围见后表，不将手机只读等同管理操作。                              |
+| C2-17<br>ACC-012、UX-006<br>W3:T07:R013；W3:T18:R007                     | 中英管理/只读页面、错误/空态、服务器时区及跨夜说明。<br>[界面](../../messages/zh.json) · [服务](../../src/server/hr/error-localization.ts)                                                                            | [Web](web-results.md) WEB-C2-03/WEB-C2-06/WEB-C2-10/WEB-C2-13。                                         | 中英published页、最终中文发布快照标签及中英只读历史通过；全部表单校验与取消态未逐项Web验证。                                   |
+
+## Android实际适用范围
+
+最终candidate5由三个不同instrumentation方法分别执行中英文，共六组通过；不是六个不同方法，也不把全部尝试或JVM数量当需求覆盖。以下依据[正式报告](android/README.md)、[具体断言](android/ui-cases.json)与[实际测试脚本](../../mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveRosterQaTest.kt)。
+
+| 需求行 | 实际Android覆盖                                                                          | 尚未覆盖或不适用                                                                                                                                                                                                             |
+| ------ | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C2-01  | 无本行管理或复制UI验收                                                                   | 本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。                                                                                                     |
+| C2-02  | 无本行管理或复制UI验收                                                                   | 本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。                                                                                                     |
+| C2-03  | [C2-A01](android/ui-cases.json)，中/英最终通过                                           | 中英实际读取site/team/person/day_override四类来源，精确来源ID/人员与规则一致，HR reason脱敏；未在手机发布或制造同层冲突，冲突投影仅有协议测试。                                                                              |
+| C2-04  | 无本行管理或复制UI验收                                                                   | 本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。                                                                                                     |
+| C2-05  | 无本行管理或复制UI验收                                                                   | 复制/编辑仍为桌面操作。手机实际验证一般手工模拟与真实考勤采用同一resolver来源/规则；该断言不充当day_pattern周期复制的移动UI证明。                                                                                            |
+| C2-06  | [C2-A02](android/ui-cases.json)，中/英最终通过                                           | 中英明确不安排explicit且rule=null，与无来源no_source且已锁的日期分别读取；锁理由脱敏且无解锁能力。未手测所有休息日/冲突三态组合或复制缺来源设置。                                                                            |
+| C2-07  | 无本行管理或复制UI验收                                                                   | 本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。                                                                                                     |
+| C2-08  | 无本行管理或复制UI验收                                                                   | 本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。                                                                                                     |
+| C2-09  | 无本行管理或复制UI验收                                                                   | 本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。                                                                                                     |
+| C2-10  | 无本行管理或复制UI验收                                                                   | 本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。                                                                                                     |
+| C2-11  | [C2-A02](android/ui-cases.json)，中/英最终通过                                           | 中英实际读取未安排日锁、无解锁能力/无HR锁理由，以及保护日期attendance_adopted说明；未在手机执行锁写、工资封账或排班变更，阻断写入仍由服务专项证明。                                                                          |
+| C2-12  | [C2-A05/C2-A06](android/ui-cases.json)，中/英最终通过                                    | 中英工头当前10/31夜班缺11/1范围，页面outside_scope且无规则，精确API拒绝403/404；另一授权夜班22:00至次06:00可读，actualDates跨两日。模拟计划净450，含11/1公假且公假桶大于0；不是断言公假桶等于450，也不是移动端发布相邻冲突。 |
+| C2-13  | [C2-A03/C2-A05](android/ui-cases.json)，中/英最终通过                                    | 中英历史22条按20+2翻页，精确旧site模拟不回填新person，返回仍第2页；当前无权跨夜的工头仍可读有权旧白班480。旧格式所有变体未逐条移动复测。                                                                                     |
+| C2-14  | [C2-A04](android/ui-cases.json)，中/英最终通过                                           | 中英精确旧actual为site/sourceCurrent=false，新actual为team/true，员工canCreateDrafts=false；真实来源与手工模拟的resolver来源/规则一致。无权原生夜班site×date/COUNT负例仍是根服务专项；手机没有以正向读取替代该负测。         |
+| C2-15  | [C2-A06/C2-A07](android/ui-cases.json)，中/英最终通过                                    | 中英切公司清roster及schedule状态；真实loopback代理停止TCP服务后刷新产生错误并清精确snapshot，恢复后重读同ID成功。这是只读失败/恢复，不是管理写入丢回执同key重放，也不代替跨账号迟到响应专项。                                |
+| C2-16  | [C2-A01/C2-A02/C2-A03/C2-A04/C2-A05/C2-A06/C2-A07](android/ui-cases.json)，中/英最终通过 | 员工与有权工头中英只读来源、日锁、历史；跨夜完整范围与有权旧白班分离；公司切换/请求失败清详情和恢复精确目标均实际通过。团队成员授予权限的负向变更仍为后端专项。                                                              |
+| C2-17  | [C2-A01/C2-A02/C2-A03/C2-A04/C2-A05/C2-A06/C2-A07](android/ui-cases.json)，中/英最终通过 | employee/foreman/network三个方法各中英执行，最终candidate5六组通过；包含精确来源、历史、跨夜、公假、错误与恢复。未覆盖手机不存在的管理表单，也不声称实体真机或所有错误文案均手测。                                           |
+
+管理CRUD、固定名单、复制、草稿编辑、批量预览和原子发布由桌面提供；Android仅读取结果。真实断连接案例是精确详情读取恢复，不能称为发布命令丢回执恢复。跨夜模拟的450为计划净分钟，公假桶断言仅为大于0。
+
+## 已有与待补证据分开记录
+
+- [真实HTTP记录](backend/http-final.json)：candidate3共24条断言通过，属于真实HTTP而非浏览器操作；Web只按[逐步报告](web-results.md)的13组实际断言映射。
+- [后端逐例记录](backend-results.json)：BE01–BE21在SQLite/真实本地D1分别21/21；SQLite增量迁移3例；D1增量探针为5组检查，不能混算为5个Node用例。此证据不包含真实浏览器操作。
+- [最终历史站点/日期专项D1](root/history-site-scope-d1.txt)6/6：包括无correctionIds历史形状的新旧格式负例；[历史/整体集成D1](root/history-integration-d1.txt)保留具体标题。最终CTE避免D1深度100限制，旧JSON不回填。不同轮重跑不能重复累计为独立用例。
+- [Web helper与atomic合并日志](root/atomic-web.txt)中10个Web helper通过，仅证明日期/推进/恢复逻辑，不是浏览器TCP故障注入；最新标签改动后tsc通过。
+- [Android最终报告](android/README.md)：candidate5员工/工头/网络三方法×中英文共六组实际通过；123个不同JVM×两变体和5项Keystore/epoch基础instrument单独计数。所有尝试/失败保留在该报告，不用六组成功覆盖此前失败；实体真机未验收。
+- [来源D1回归](root/sources-d1.txt)6/6；[SQLite5000人日](root/capacity-sqlite.txt)与[真实D1 5000人日](root/capacity-d1.txt)分别通过一个完整服务用例（包含末项撤下并发失败整批回滚）。[容量观测](root/capacity-summary.json)的failedCalls=1是预期故障注入，不是生产延迟/CPU保证。以上不是Web5000人日操作。
+
+## 需保留的完整目标与边界
+
+| 检查点/目标                          | C2状态及后续边界                                                                                               |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| SHR-001/002、ORI-057                 | 复用M2-A的版本与七日规则；C2补来源、复制和日例外，不新建第二套分钟算法。全部相关边界仍以对应专项与UI记录为准。 |
+| SHR-003/004/005/006、ORI-059–063/095 | 复用既有正常/OT/休息及日类型计量；本批不新增法定倍率、罚款、工资金额。源变化必须进入同一模拟/实际考勤计算。    |
+| SHR-007                              | 不默认启用迟到抵消OT、公假抵消；可审议规则及适用例仍保留待做。                                                 |
+| SHR-008                              | 公司周期/滚动窗口、跨工地累计上限、提示/阻断阶段、例外审批仍待后续；5000人日数据容量不是员工法定工时上限。     |
+| SHR-010                              | 技能/人数/工地/休息约束求解与无解说明未在C2实现；复制计划不能称自动排班。                                      |
+| SHR-011、EMP-017                     | 津贴资格次数/天数/小时、版本费率及剩余标准工时/类别适用策略继续保留。                                          |
+| PAY-008、M3                          | 精确工资采用、来源防重、结算后调整与封账仍待做；排班发布不等于出勤、工时批准或工资支付。                       |
+| ATT-011/012                          | C1是最多10项单元原子、整批部分成功的手工工时流；C2是整计划发布原子。两种事务边界不能混写。                     |
+| M1扩展、M3–M6及其余181项             | 目标保持active；C2通过也只补本表子条件，不代表完整M2-C或全HR完成。                                             |
+
+一个人/业务日仍只有一个选中计划日规则；多段实际出勤由M2-B配对，不能把同层冲突当作多个合法计划班段。移动端本批读取排班/来源/历史，桌面承担管理，不声称手机已有团队/计划编辑。旧无精确历史readScopes的记录采用保守站点×跨度鉴权，必要时由HR查看，原JSON不改写。
+
+待最终验收回填时只追加真实步骤、断言、运行版本、截图/日志链接和观察；失败尝试保留，不能用后续成功覆盖前次失败的事实。

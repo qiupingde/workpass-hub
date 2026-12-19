@@ -1,0 +1,655 @@
+{
+  "scope": "M2-C3C backend service / C2 bridge / isolated migration; no UI, HTTP, production or statutory acceptance implied",
+  "baseline": "7728b4f",
+  "generatedAt": "2026-10-27T16:01:29.737317+00:00",
+  "final": {
+    "sqlite": {
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-roster-planning.test.ts",
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt"
+    },
+    "localD1": {
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-roster-planning.test.ts",
+      "env": {
+        "HR_ROSTER_INTEGRATION_D1": "1",
+        "HR_ROSTER_METRICS_PATH": "work/m2c3c/backend-d1-final-metrics.json"
+      },
+      "counts": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+    },
+    "existingC2RegressionLocalD1": {
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-roster-planning.test.ts tests/hr-roster-integration.test.ts",
+      "env": {
+        "HR_ROSTER_INTEGRATION_D1": "1"
+      },
+      "counts": {
+        "tests": 24,
+        "pass": 24,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "composition": {
+        "priorMainCases": 12,
+        "existingC2Cases": 12
+      },
+      "note": "Run before the diagnostics-only candidate2 extraction. Its 12 prior main cases are not additional unique cases.",
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-d1-candidate1.txt"
+    },
+    "migrationSQLite": {
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-db-push.test.ts",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "docs/hr-m2c3c-2026-10-27/backend/migration-sqlite-first.txt"
+    },
+    "typecheck": {
+      "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+      "exitCode": 0,
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-tsc-final.txt"
+    }
+  },
+  "cases": [
+    {
+      "id": "PS01",
+      "title": "real generate-review-publish retains one C2 plan and replay; forecast stays separate from actual",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS02",
+      "title": "generated C2 plans cannot bypass review through any ordinary mutation",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS03",
+      "title": "skill revocation after review makes the exact source stale and leaves no schedule/receipt",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS04",
+      "title": "a new approved leave phantom invalidates the reviewed problem and full regeneration proves no solution",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS05",
+      "title": "manual occupied unknown-site source and explicit day lock cannot be overwritten",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS06",
+      "title": "cross-company demand and non-manager writes are rejected without widening membership",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS07",
+      "title": "full all-matching selection is fixed across pages and 101 people is rejected without truncation",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS08",
+      "title": "failed final atomic guard leaves no partial C2 assignments or publication receipt",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS09",
+      "title": "actual usage remains a separate current reference; private other-site work is withheld from the foreman",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS10",
+      "title": "published historical forecast survives an explicit C2 withdrawal without inventing current assignments",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS11",
+      "title": "historical overnight scope requires the original site on both dates, not a different next-day site",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS12",
+      "title": "simultaneous reviewed runs cannot both occupy the same person and date",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS13",
+      "title": "failed skill eligibility has stable bilingual manager diagnostics without exposing candidate reasons to readers",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS14",
+      "title": "combined search failure explains minimum rest without treating rejected choices as employee counts or publishing a partial plan",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    },
+    {
+      "id": "PS15",
+      "title": "fixed public search budget persists search_exhausted rather than claiming infeasibility or publishing a partial suggestion",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+        "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt"
+      ]
+    }
+  ],
+  "independentRootCapacity": {
+    "owner": "root independent PX01, one Node test case per database",
+    "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-roster-planning-capacity.test.ts",
+    "env": {
+      "HR_ROSTER_PLANNING_CAPACITY": "1",
+      "HR_ROSTER_INTEGRATION_D1": "1"
+    },
+    "sqlite": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "localD1": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "limitsExercised": {
+      "people": 100,
+      "rangeDays": 31,
+      "demands": 200,
+      "slots": 1000
+    },
+    "measurementFile": "docs/hr-m2c3c-2026-10-27/backend/capacity-d1-metrics.json",
+    "maxima": {
+      "calls": 24,
+      "statements": 176,
+      "maxStatementsPerBatch": 145,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 31,
+      "maxBoundValueBytes": 863815
+    },
+    "scope": "Actual local workerd D1 service calls and SQL. Excludes HTTP auth/getContext, deployment latency, production CPU, adversarial worst-case search proof and daily account quotas.",
+    "note": "Capacity fixture is fully feasible and manager executed. Later rejected-choice diagnostics, event-loop yield and additional non-manager source-read checks do not alter its solver/atomic write path. No capacity claim is inferred from counting inner SQL statements as test cases."
+  },
+  "failuresRetained": [
+    {
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-third.txt",
+      "cause": "PS09 test fixture used expectedCurrentPolicyId instead of existing expectedCurrentId; test-only fix; strict runtime schema unchanged"
+    },
+    {
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-tsc-candidate2.txt",
+      "cause": "PS09 unknown return type; final test-only WorkLimitMutationResult annotation; executable semantics unchanged"
+    },
+    {
+      "log": "docs/hr-m2c3c-2026-10-27/backend/source-scope-before.txt",
+      "cause": "Confirmed MEDIUM legacy C2 exact-source bypass of new planning overnight site scope; fixed by shared predicate at exact/day/history entry points"
+    },
+    {
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-search-exhausted-d1.txt",
+      "cause": "Local bridge ECONNRESET after synchronous search, before persistence; repeated once then fixed by event-loop yield, without write retry"
+    },
+    {
+      "log": "docs/hr-m2c3c-2026-10-27/backend/backend-search-exhausted-d1-retry.txt",
+      "cause": "Same pre-persistence transport issue reproduced; retained, not counted as a business assertion pass"
+    }
+  ],
+  "reviewedRuntimeFiles": [
+    {
+      "path": "src/config/hr/roster-planning.ts",
+      "sha256": "06227feaf370d895fe125c3119506f6ec82b112b53897b2c78a42740a8b0efbb",
+      "bytes": 9111
+    },
+    {
+      "path": "src/config/hr/roster.ts",
+      "sha256": "cec2ebb8fa69568c43726f32ee4dc9e2934b27ea5cb30740e754a99e5bbdef9d",
+      "bytes": 9273
+    },
+    {
+      "path": "src/config/db/hr-roster-planning-schema.ts",
+      "sha256": "0b1d6649366bd5f51c7f711c395884702751018d2f18a8f3563cdaa0fadde9a4",
+      "bytes": 5695
+    },
+    {
+      "path": "src/config/db/hr-roster-schema.ts",
+      "sha256": "56895e8c4fb43d1b87e286ce37cd85f5b150088eebbf634eb6a162c82209b2c0",
+      "bytes": 8099
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "abc47a4172e0fdbc1b87b78f97046397c7901b99953dff2ed46d34964986f6cc",
+      "bytes": 27941
+    },
+    {
+      "path": "migrations/d1/0010_roster_planning.sql",
+      "sha256": "dea4c3168970c87b12089515c54b5c29c9d072282fd5135e75728a50cc3b8ddf",
+      "bytes": 5940
+    },
+    {
+      "path": "src/routes/api/hr/roster-planning.ts",
+      "sha256": "9da87faf5fca36c45f56aab7f06ef0ff9a36d41797e647c281c96182398030c8",
+      "bytes": 2376
+    },
+    {
+      "path": "src/server/hr/roster-planning-errors.ts",
+      "sha256": "5c75c2c83e25dc8333f9fc1c76f1d062eb2f5d4376150ff345f940056ac2259a",
+      "bytes": 6617
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "44e08b0bb73dcf8c3e8cef5e672c836dc1059763d8a71a9f56dfd24c71f152c0",
+      "bytes": 26028
+    },
+    {
+      "path": "src/modules/hr/roster-planning/access.ts",
+      "sha256": "a3ad1c4a2b90d83bdd11668e33d699825ea20c484b30e44714f98b24efe20d0a",
+      "bytes": 3407
+    },
+    {
+      "path": "src/modules/hr/roster-planning/diagnostics.ts",
+      "sha256": "51c2cda92cd61f550a0dc67ee1f0e7a26d242ef1a2f3f4e4cad9f85b2a699218",
+      "bytes": 3858
+    },
+    {
+      "path": "src/modules/hr/roster-planning/forecasts.ts",
+      "sha256": "67ed637887e36151e5fa05f878568ed82f7673b449671e336768b317eec42be5",
+      "bytes": 6975
+    },
+    {
+      "path": "src/modules/hr/roster-planning/index.ts",
+      "sha256": "039a8d4519885c75e67a97acc4715a08dcbe3a605bc41871e55189fb3ef1553d",
+      "bytes": 1827
+    },
+    {
+      "path": "src/modules/hr/roster-planning/plans.ts",
+      "sha256": "044e76c06355c2cc352a0fd43b65d09b815766e9ebeee6cc8f5b4754ec3d1a4d",
+      "bytes": 5572
+    },
+    {
+      "path": "src/modules/hr/roster-planning/reads.ts",
+      "sha256": "fed444d47cef6e217334b01398d60874544e7d2889587e313720c87faccf2f65",
+      "bytes": 19657
+    },
+    {
+      "path": "src/modules/hr/roster-planning/runs.ts",
+      "sha256": "212cbe772ab60c7b797cb8f9ee16c32d60faa70045f09214661c3c7bf00c4b1c",
+      "bytes": 14180
+    },
+    {
+      "path": "src/modules/hr/roster-planning/shared.ts",
+      "sha256": "7e20e7f94b91f86f312ceb0d5f50dbb5de7218164834e4e5add28dbbf93c3a8d",
+      "bytes": 6780
+    },
+    {
+      "path": "src/modules/hr/roster-planning/snapshot-semantics.ts",
+      "sha256": "28d196f8cf09781fa968977e5ee31eebc8e01a800109d1537150a4735ba4ca3e",
+      "bytes": 1156
+    },
+    {
+      "path": "src/modules/hr/roster-planning/sources.ts",
+      "sha256": "c51b8291fd9c6dc359bc2a52a17ead4f3ea9c5d4300471537a6f76b301b1cffd",
+      "bytes": 16907
+    },
+    {
+      "path": "src/modules/hr/roster/capture.ts",
+      "sha256": "4c6ea25b8af1f7afdc3000cb1144cd36554cde8239c2cdcc03e4eb6b59045046",
+      "bytes": 11182
+    },
+    {
+      "path": "src/modules/hr/roster/commands.ts",
+      "sha256": "437a55e4912f472f584a8e629c81d80f04dd36964d79b787f8606a2c55be841f",
+      "bytes": 15846
+    },
+    {
+      "path": "src/modules/hr/roster/data.ts",
+      "sha256": "50b011d9e9c37af3a6df054007583d3d26a7e4b51565f949a58b6ece4732c9a4",
+      "bytes": 13307
+    },
+    {
+      "path": "src/modules/hr/roster/preview.ts",
+      "sha256": "091984a6826cc5f084d27ac1edd1516a3886a1a1af657c1c3d2ae58e76a38d55",
+      "bytes": 10394
+    },
+    {
+      "path": "src/modules/hr/roster/shared.ts",
+      "sha256": "16390e265d7e70ba93ea3ae2226a71c027cf439027c050e846ae5fe6fe9ce143",
+      "bytes": 8577
+    },
+    {
+      "path": "src/modules/hr/roster/reads.ts",
+      "sha256": "66a07dc506665ea071a8a944d5f65f6e90300341818462532df442b82fbc7fae",
+      "bytes": 28253
+    },
+    {
+      "path": "src/modules/hr/roster/read-access.ts",
+      "sha256": "9c652871d12044cdecf5a1aa75c25c2dc72bf679026ff0a1e923312054b62e63",
+      "bytes": 3567
+    }
+  ],
+  "kernelCatalogDependencyFilesRootOwned": [
+    {
+      "path": "src/modules/hr/roster-planning/catalog-commands.ts",
+      "sha256": "a4d06353cbe618074ec21db837d1fe553e061d6d7f43ad25bf2e87fc1b8eb6ff",
+      "bytes": 12553
+    },
+    {
+      "path": "src/modules/hr/roster-planning/catalog-reads.ts",
+      "sha256": "e625b1d2d9cf65e54231ccbe6c4e7218e2176439f8d98eae63e77dd2ac7f918f",
+      "bytes": 7304
+    },
+    {
+      "path": "src/modules/hr/roster-planning/catalog.ts",
+      "sha256": "05637a24d0d20af55d6beab791d31f4bf21d7f67f449058fb35bac88c3367f4b",
+      "bytes": 136
+    },
+    {
+      "path": "src/modules/hr/roster-planning/forecast.ts",
+      "sha256": "60d1005e5c3ab3bdb0031aefbff0cd8b2e4910aa52903cdd0d234d58021fc9bb",
+      "bytes": 4373
+    },
+    {
+      "path": "src/modules/hr/roster-planning/kernel-contract.ts",
+      "sha256": "3c1f772f58363dbdb65a14238661e1b04330daaef11fde02f1dbb887e32b09b8",
+      "bytes": 4882
+    },
+    {
+      "path": "src/modules/hr/roster-planning/kernel-shared.ts",
+      "sha256": "6b5dfb082f9c06c6a878600bb6e18e7eb388925f11e4ae58902be95923253a94",
+      "bytes": 12021
+    },
+    {
+      "path": "src/modules/hr/roster-planning/kernel-validation.ts",
+      "sha256": "8b5c6e3d75acc282724f8a5366c7b137daa737e1b082de9451afc565c5edc757",
+      "bytes": 7691
+    },
+    {
+      "path": "src/modules/hr/roster-planning/solver.ts",
+      "sha256": "5d7192be9f1c62578815464855c29aeba7b0e90ff2646543e53a682837545cb7",
+      "bytes": 8006
+    }
+  ],
+  "sharedReadBridgeFilesRootOwned": [
+    {
+      "path": "src/modules/hr/roster/planning-scope-sql.ts",
+      "sha256": "555ffe99c92ef5b196a1cdbaa35293d9b34a860d3eb224e25c173942204432d1",
+      "bytes": 1840
+    },
+    {
+      "path": "src/modules/hr/scheduling/reads.ts",
+      "sha256": "a00a0fad038b5943af56ec1a9f74edd5d387cfedbdee9282440ac81514ca2606",
+      "bytes": 16419
+    },
+    {
+      "path": "src/modules/hr/scheduling/preview.ts",
+      "sha256": "8a069d97973fdb24283c5ab84d462282e0a2741ca86f41e26dde56a808c062d1",
+      "bytes": 12099
+    },
+    {
+      "path": "src/modules/hr/attendance/calculation-history.ts",
+      "sha256": "5fcc8586f72b143a91d1d82d9b0a55ed0de2d336a776ab0859f95c38fe6e319d",
+      "bytes": 9312
+    },
+    {
+      "path": "tests/hr-roster-planning-read-bridges.test.ts",
+      "sha256": "f42fc6e4f9f01873078ed03651effc8f9c091d9c990c630657c8b2931fe35866",
+      "bytes": 11756
+    }
+  ],
+  "testFiles": [
+    {
+      "path": "tests/hr-roster-planning.test.ts",
+      "sha256": "b4111063042d9889cda945074828dab94ef6b16bc8c97577266ad33d0b4df119",
+      "bytes": 25238
+    },
+    {
+      "path": "tests/hr-db-push.test.ts",
+      "sha256": "22864b2f9e1782bf4e2e2fac07296768875a03d79876cc79eef9cabe6eb6bd22",
+      "bytes": 15383
+    },
+    {
+      "path": "tests/hr-roster-integration.test.ts",
+      "sha256": "8bb2a7fa76ddcd5ae3724ccc34486283de5d7f1cb81043e285383b9474283a42",
+      "bytes": 21728
+    },
+    {
+      "path": "tests/hr-roster-planning-capacity.test.ts",
+      "sha256": "76d968f2dbaed157e07e4e8c4c08e59e59f4122d0c03341ffc8f766538619515",
+      "bytes": 7629
+    },
+    {
+      "path": "tests/helpers/hr-roster-fixture.ts",
+      "sha256": "60f221012e6f47393a0dfdf1060fe6a314300e30164c420f6c220fc6dea1a21a",
+      "bytes": 10700
+    },
+    {
+      "path": "tests/helpers/d1-metrics.ts",
+      "sha256": "e7e537170c3963be9093c72ca8944cfb4b0f37e93b877fbd38e49a4281bcffd7",
+      "bytes": 3949
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-final.txt",
+      "sha256": "3af09e90926a4c6e15abf7a4ffd7b971e48a0b211767690ccca6d6c5f7a1302d",
+      "bytes": 1913
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final.txt",
+      "sha256": "3186ac3769ec18321cd83bb2b144531e34ef10ad9c976f3238d55e40f5799d05",
+      "bytes": 1929
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-d1-final-metrics.json",
+      "sha256": "53c6b45fa6a9a947eaafaebe25a959140ac7e613a33e45cd18d82bed0ea6d078",
+      "bytes": 1768
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-d1-candidate1.txt",
+      "sha256": "e95f6f33336b7a5c064daecf0e70f59a7b15de9fc8ca26633ed5ec48c98a2256",
+      "bytes": 3058
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/migration-sqlite-first.txt",
+      "sha256": "42e6c4718a838a7b87e4c389e5548e58d78abdf2ae652569f27877a4722d7184",
+      "bytes": 461
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-sqlite-third.txt",
+      "sha256": "2c4420e5eb082e811c0f36e4db42752d2de0daa238dd3c0f3f2eed642e237dd9",
+      "bytes": 2570
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-tsc-candidate2.txt",
+      "sha256": "f0cfacebe6152973f45f3de515fd2432299f162aa06d0cd26c6608590a5a850d",
+      "bytes": 88
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-tsc-final.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-format-candidate2.txt",
+      "sha256": "e7a7530f7ecae7f384a5fbf784f2efb3cace1a85b57387fec12c9c27f357335e",
+      "bytes": 227
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-format-tests-final.txt",
+      "sha256": "c71d77d72fef587f64b9f9d75e4e11f44ddd3fe3be8c4d243fb0d39b18fc4377",
+      "bytes": 52
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/capacity-sqlite-first.txt",
+      "sha256": "39f4e892aecbfe890f31d42815d515073a12a8319cb48d870a5385855d0c280f",
+      "bytes": 279
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/capacity-d1-first.txt",
+      "sha256": "b183d21077ab265be57583654409b4b80133a83c8094c5027c18ce4921ce6078",
+      "bytes": 279
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/capacity-d1-metrics.json",
+      "sha256": "af3e345e8bfa5ac7dff847b85b2b9a4e309efb551d9e843ca1a108b1a6efe5bd",
+      "bytes": 3920
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/source-scope-before.txt",
+      "sha256": "c7d9b28343376946858292feb0ed1372248229b3f9f51b237d55b6187b9e2258",
+      "bytes": 1008
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/source-scope-after.txt",
+      "sha256": "1be4493998e06772c6a2cf4cb028b3a229720aef8cd1c3a872f65f5a708c2c71",
+      "bytes": 253
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-source-scope-sqlite.txt",
+      "sha256": "855c631a287e73fe5e1f2fcfe1d09ba6220208273fd2641602966acda18d5664",
+      "bytes": 244
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-source-scope-d1.txt",
+      "sha256": "03aed9971491a2104bca37c2e64b094963807f7f92d5388100bf8da5dd5bb910",
+      "bytes": 246
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-search-exhausted-d1.txt",
+      "sha256": "044bcb38d9d4b0b49f63c0b8d48c6678a84d666a2bb2c2188dd9fbccece95e1f",
+      "bytes": 5535
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-search-exhausted-d1-retry.txt",
+      "sha256": "b485a243a7e07707ec363c10ce0aa829c05d6652db5c55a19aea9470bdec1716",
+      "bytes": 5534
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-search-exhausted-sqlite-yield.txt",
+      "sha256": "32a036fc0f9f0438566feec41742e2e063d9acdd8366ff8fb545ae8e9ba09174",
+      "bytes": 271
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-search-exhausted-d1-yield.txt",
+      "sha256": "762a688a43916b6439d907211ab0e23a4f9d96ab8ed961d7889df9b325dfa354",
+      "bytes": 271
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/backend-tsc-rootguard.txt",
+      "sha256": "d08fe9f09583cdded761d23b6fe145e5fbfcb6f10daf3b09610b6fd2f935693b",
+      "bytes": 94
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend/source-scope-probe.test.ts.txt",
+      "sha256": "a50922451edab590ca5336f51fca609f71b5fe7f8c941001047b0ecdfe29ef3e",
+      "bytes": 2672
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend-security-review.md",
+      "sha256": "b281806e5f4dabd64bc0ba3ae5d3e19e75a2dae2f477c0573f9bf1aa8e20cea6",
+      "bytes": 4945
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/backend-results.md",
+      "sha256": "e70cae79fccac11283ba9fb9a12e2dc145327f924139b3749abd264bb7f8cbdb",
+      "bytes": 4999
+    }
+  ],
+  "limitations": [
+    "One bounded feasible capacity fixture does not prove worst-case search performance or optimality.",
+    "Actual local D1 service measurement excludes authentication, production latency/CPU and account quotas.",
+    "Planned local-clock minutes are separate from actual canonical usage; no payroll or legal defaults.",
+    "Read views are multiple bounded queries, not a serializable historical transaction across every read.",
+    "Root owns global build/HTTP/migration preservation/scanner and frontend agents own their UI evidence."
+  ],
+  "refreshCommand": "python work/m2c3c/archive-backend.py"
+}

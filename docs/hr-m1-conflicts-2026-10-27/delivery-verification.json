@@ -1,0 +1,309 @@
+{
+  "date": "2026-10-27",
+  "baseline": "63cecdd88708d505572c758badf97f2d7affa228",
+  "status": "verified_with_scope_limits",
+  "runtime": {
+    "finalFiles": 35,
+    "allHashesMatch": true,
+    "changedBetweenBuilds": [
+      "src/blocks/hr/workspace/state.tsx",
+      "src/blocks/hr/face-workspace.tsx",
+      "src/blocks/hr/leave-workspace.tsx"
+    ],
+    "backendAndAndroidUnchangedBetweenBuilds": true,
+    "build": "pass",
+    "typecheck": "pass"
+  },
+  "backend": {
+    "hr": {
+      "tests": 317,
+      "pass": 317,
+      "fail": 0,
+      "skip": 0
+    },
+    "other": {
+      "tests": 61,
+      "pass": 59,
+      "fail": 0,
+      "skip": 2
+    },
+    "total": {
+      "tests": 378,
+      "pass": 376,
+      "fail": 0,
+      "skip": 2
+    },
+    "newConflictCases": 12,
+    "newConflictExecutions": 26,
+    "sqliteAndRealLocalD1": "pass"
+  },
+  "http": {
+    "beforeUiAssertions": 26,
+    "afterUiAssertions": 26,
+    "finalBuildAfterUiRerun": "pass",
+    "countAsIndependent52Tests": false
+  },
+  "android": {
+    "version": "0.2.1",
+    "versionCode": 3,
+    "sourceHashCount": 68,
+    "distinctJvmTests": 45,
+    "jvmExecutions": 90,
+    "lintErrors": 0,
+    "lintWarningsPerVariant": 26,
+    "instrumentDistinctMethods": 1,
+    "instrumentExecutions": 2,
+    "firstRun": "failed_test_locator_before_business_write",
+    "secondRun": "passed",
+    "debugApkSha256": "759864ea1b5ff8fdc3aa9ac664c5920da6374dda1fc0dc867852abdafb3b2aa7",
+    "releaseUnsignedSha256": "ee9d8cb9a1f17fe87b78962c1f516363fb731376842a5077aaeb6ced4bc89d5d"
+  },
+  "notes": [
+    "Only local synthetic company data was mutated.",
+    "Production migration/deployment, physical devices and complete competitor parity are not claimed.",
+    "M2 design is prepared, implementation has not started in this batch.",
+    "Raw logs retain their original bytes; hashes are filesystem hashes, not Git object IDs."
+  ],
+  "evidence": [
+    {
+      "path": "android/build-final.txt",
+      "bytes": 11520,
+      "sha256": "13e875b16a7d456c573c65085a840dc14e487b9d9242c06f1a8059c1809f6812"
+    },
+    {
+      "path": "android/build-results.json",
+      "bytes": 636,
+      "sha256": "bd689d7f38bab9f2fce91ecd312a83c75214788d2ee676f260ca6d4543a2a55d"
+    },
+    {
+      "path": "android/instrument-build.txt",
+      "bytes": 4383,
+      "sha256": "adfa58c59602aa74f7a6abe98425c428ae7b5ab678e1b521888d21f37c718de6"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-121740.txt",
+      "bytes": 3330,
+      "sha256": "32974041626189404eefb4e893a932a3c488c36aedc6dc455b21d2c3db31309f"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-122036-evidence/qa-conflicts-cleared.png",
+      "bytes": 120217,
+      "sha256": "c37ab53205f1cff35fd09c8f00c5fe82ad551555c29b52088f9c86e22f72dabb"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-122036-evidence/qa-conflicts-exact-timesheet.png",
+      "bytes": 73981,
+      "sha256": "4c16403cc5e27005a4325c2ea3727a26c5e9efc79326e120a2939884acdda564"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-122036-evidence/qa-conflicts-final-approval-blocked.png",
+      "bytes": 155298,
+      "sha256": "7bf14fae8bcfee0c70c18dbf4f241dd24927d3773d76eaa622df50167b422a26"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-122036-evidence/qa-conflicts-leave-approved.png",
+      "bytes": 77011,
+      "sha256": "6fe1b8ba72be49e38cae9e2bb56e5dc6ec00fc373f6e863744197f0eeccec7c6"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-122036-evidence/qa-conflicts-reverse-approved-leave.png",
+      "bytes": 75373,
+      "sha256": "2ba17a26ab425cb402ae5d81a4079351d725b9cbf9183a51380d5f9dfae83672"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-122036-evidence/qa-conflicts-reviewer-summary.png",
+      "bytes": 154588,
+      "sha256": "f25bf049ac6e9fe12549b6ede1155304f6289ec4c553d04f49e2e81ef0ee782e"
+    },
+    {
+      "path": "android/LiveConflictQaTest-zh-CN-122036.txt",
+      "bytes": 820,
+      "sha256": "93a93348e4f2305d4239f3cd504f238ff861b0e3f4bddf7d2626c8e818951142"
+    },
+    {
+      "path": "android/manifest.json",
+      "bytes": 2371,
+      "sha256": "a8fd71446bf928a2434f89ec7976c456efb910607e5bc166ec8fd115509657e7"
+    },
+    {
+      "path": "android/README.md",
+      "bytes": 6197,
+      "sha256": "db593b7f1110be72ee3f3f14fd833e5e9fcb7ff32a66b42ac933f927862dd21e"
+    },
+    {
+      "path": "android/results.ndjson",
+      "bytes": 458,
+      "sha256": "24e581c6efdb056c71baf62acd0693b936f98dfbf765e6d309b2a0901bdd42f1"
+    },
+    {
+      "path": "android/source-manifest.json",
+      "bytes": 11526,
+      "sha256": "f2e5f30bb84d215acd978dec6d1a3bda1b3eb0197d3cfd5b5c88a3a70c28d0c0"
+    },
+    {
+      "path": "backend/backend-d1-source-refresh.txt",
+      "bytes": 244,
+      "sha256": "6a983cc8e8124a477d6de91a39ac248b6e142a08114cd5fb0f3e2dcfa2a8cb0d"
+    },
+    {
+      "path": "backend/backend-d1.txt",
+      "bytes": 1583,
+      "sha256": "7261a529b2d60f9614e44e48edde871ffb4b13afec6b73ebbc225ca46e507da7"
+    },
+    {
+      "path": "backend/backend-format.txt",
+      "bytes": 68,
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    },
+    {
+      "path": "backend/backend-sqlite-initial.txt",
+      "bytes": 1574,
+      "sha256": "095582c8926347b788f85a52b835e6f1bf77c440edd4b6b1e254dcd6a2640049"
+    },
+    {
+      "path": "backend/backend-sqlite-source-refresh.txt",
+      "bytes": 244,
+      "sha256": "7c2c50f5770cb1ec21bdf51bf9f32c518b9fdd9d5598fd0f34ef7cbc777d74c9"
+    },
+    {
+      "path": "backend/backend-typecheck.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend-results.json",
+      "bytes": 12165,
+      "sha256": "cc08d9f98a46b3c49f061176b8b6ce7d7f7c1effc87b2ce01e6147e6728ee46b"
+    },
+    {
+      "path": "backend-results.md",
+      "bytes": 10259,
+      "sha256": "ce98c0fe6a3d03b358550b7804e4f553cf1bc36dd445bb2fefcd77bdfabe8101"
+    },
+    {
+      "path": "evidence/all-hr-tests.txt",
+      "bytes": 32670,
+      "sha256": "e44e28e1d6b9742ec3abd2d5501cb21acec45443b5580465f3043165868f18bb"
+    },
+    {
+      "path": "evidence/before-context-runtime.json",
+      "bytes": 4112,
+      "sha256": "b661d00ca963bc0759807ac6f5e339c6827b3693533b7fef8c7aa33506ae8a0e"
+    },
+    {
+      "path": "evidence/build-before-context.txt",
+      "bytes": 63919,
+      "sha256": "8267f2fa22e31926371a8965af3ea0a944981bec244b256e95b23006eb28d2eb"
+    },
+    {
+      "path": "evidence/build-final.txt",
+      "bytes": 64347,
+      "sha256": "594559a71dd4852f129ff19c6710ebbd97022cff788968991e5f0670dad7966f"
+    },
+    {
+      "path": "evidence/frozen-runtime.json",
+      "bytes": 4329,
+      "sha256": "f53e7214f466a91cd491378f2bfd54f09ed80701f979df2093f7700c97f5b864"
+    },
+    {
+      "path": "evidence/http-after-ui.json",
+      "bytes": 1430,
+      "sha256": "675bc90d517bb1e918e90c59bf8a2f46a4496b7a0f379c6992c1f5215351da3f"
+    },
+    {
+      "path": "evidence/http-before-ui.json",
+      "bytes": 1421,
+      "sha256": "e6d000168d609a7949147ff2d0168c6a119f9737bb7285290286ec5579774ba5"
+    },
+    {
+      "path": "evidence/other-tests.txt",
+      "bytes": 10537,
+      "sha256": "fd3d9e4d0ed842da5fd5778cf6df9d98377c232d0dd55fa6ac91c46522af3a2c"
+    },
+    {
+      "path": "evidence/typecheck-before-context.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "evidence/typecheck-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6170,
+      "sha256": "ebe0c0622abdc99259847d0cb824caeed42b9d523abd03e01581507e2b54cdd6"
+    },
+    {
+      "path": "requirements-scope.md",
+      "bytes": 16835,
+      "sha256": "3c4cf3afe4b64aac3485b5250359f21754df0870150a0dfb826435fba2a019eb"
+    },
+    {
+      "path": "screenshots/web-blocked-approval.png",
+      "bytes": 72754,
+      "sha256": "a2bec6b0ab140df537a1a2b8f95cb5b6f0d6849fa11690f50817d41acb68e8cc"
+    },
+    {
+      "path": "screenshots/web-company-return.png",
+      "bytes": 54387,
+      "sha256": "d6db3ebf12a2cf05fed1ed964d9d05254984f84ecd0c3be55448f42b334b51da"
+    },
+    {
+      "path": "screenshots/web-conflict-resolved.png",
+      "bytes": 42930,
+      "sha256": "2c4e3489261bc9cfff09f8d52d14992e2ac474bf706831c9f2ebb6aa189bb698"
+    },
+    {
+      "path": "screenshots/web-exact-time.png",
+      "bytes": 46556,
+      "sha256": "a4ec25c5b52d3e165c7b61857f2e8aca3592eaf9df1c35943d8460ecc7c6b3fb"
+    },
+    {
+      "path": "screenshots/web-face-company-return.png",
+      "bytes": 54387,
+      "sha256": "d6db3ebf12a2cf05fed1ed964d9d05254984f84ecd0c3be55448f42b334b51da"
+    },
+    {
+      "path": "screenshots/web-final-approved.png",
+      "bytes": 72397,
+      "sha256": "96f065812e13d4a02dc99e6f831f7b18af61eba827a2e6e7aa5d9e42e2fb032f"
+    },
+    {
+      "path": "screenshots/web-final-build-approved.png",
+      "bytes": 72397,
+      "sha256": "96f065812e13d4a02dc99e6f831f7b18af61eba827a2e6e7aa5d9e42e2fb032f"
+    },
+    {
+      "path": "screenshots/web-invalid-company.png",
+      "bytes": 34483,
+      "sha256": "44624cd0a5deee0f436babeb16b5fd3f39fdbd3b078dd3ca26d67d3cb99af2b3"
+    },
+    {
+      "path": "screenshots/web-reverse-leave-detail.png",
+      "bytes": 82002,
+      "sha256": "1fbed318949b3ee05f328fb817b81b229637f538f54936c5a12b1913d6ebb086"
+    },
+    {
+      "path": "screenshots/web-reviewer-summary.png",
+      "bytes": 53362,
+      "sha256": "1c239c3c8e4050ab469d5f0fba9fc9e9d83234bb9b3e65e923d4abe08b9823cd"
+    },
+    {
+      "path": "screenshots/web-revoked-detail.png",
+      "bytes": 26276,
+      "sha256": "96066ee550286029a6cf3f5a78c3787e65d643922bffd2aff9e0bc814f2a6855"
+    },
+    {
+      "path": "screenshots/web-time-void.png",
+      "bytes": 49375,
+      "sha256": "2a6a1f02d35e6eb118bd2e2d2c9103ecfa57f029524851e7e0f220fbfd9f3583"
+    },
+    {
+      "path": "web-results.json",
+      "bytes": 4957,
+      "sha256": "c347fe98ba5090ab64565b65c903151b05fe4d562fdfc8b0e3bf4b1e66d6efcb"
+    }
+  ]
+}

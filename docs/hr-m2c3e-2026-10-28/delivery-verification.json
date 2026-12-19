@@ -1,0 +1,26 @@
+{
+  "batch": "M2-C3E",
+  "passed": true,
+  "manualReviewFiles": 119,
+  "rootExecutionArtifacts": 65,
+  "finalProductionInputs": 877,
+  "fullSuiteCandidate1Inputs": 988,
+  "differenceFromFullSuite": "Only messages/zh.json, exactly two verified literal translations; final candidate2 has separate build/tsc/eight focused tests and actual old-snapshot Chinese read verification.",
+  "localReportLinksChecked": 147,
+  "requirements": {
+    "originals": 103,
+    "checkpoints": 181,
+    "screenshots": 32,
+    "implementedSubconditionsInThisBatch": 15
+  },
+  "apk": {
+    "file": "WorkPassHub-Android-0.11.0-debug.apk",
+    "sha256": "0783c2f76c6fe3a534b4e42e8a7f08ea288c80df5364682a97c2d25414dce132"
+  },
+  "boundaries": [
+    "843/843 full HR tests belong to candidate1, not retrospectively to candidate2.",
+    "Android main03 passed 12 bilingual business stages; main04 only changed four Chinese labels and separately passed two bilingual read checks, build and JVM/lint.",
+    "Local synthetic accounts and simulator testing do not establish real-device, production bank or biometric attack acceptance.",
+    "The complete M1–M6 goal remains active."
+  ]
+}

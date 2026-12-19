@@ -1,0 +1,374 @@
+{
+  "baselineCommit": "6959017644496d0fe1338701997c4a81ae77c2ef",
+  "build": "candidate1",
+  "deployment": "local loopback production build, not a production deployment",
+  "sources": [
+    {
+      "path": "messages/en.json",
+      "sha256": "73a63e542767d11383ea94825dc35d79e61dd560f621fc9fa907dc4b99d0c96f"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "659e0db1d0c44f9e8f1ec4f5c1ec7c1e1ada7a52e2e1602e3e76fed25436150d"
+    },
+    {
+      "path": "migrations/d1/0014_payroll_windows.sql",
+      "sha256": "771940d65b77be53f83a8fa61c3732cb029d30128ad0f01987d6bbfa61c9c5b8"
+    },
+    {
+      "path": "src/blocks/hr/assistant.tsx",
+      "sha256": "95d4bd2d717b45f9819cbd9439093c5457271e81fbed4ac0d5f3048cfe2c36b5"
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "a3b7b3de8e89efc807c3bce06acb7eaa7cfe155465a496916cd4bc8e17be685b"
+    },
+    {
+      "path": "src/blocks/hr/notification-center/state.tsx",
+      "sha256": "5b76ac3b6c8720a97468d96949a2bd53cdfc4503432808e87c9a16099ea02a73"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/actions.tsx",
+      "sha256": "9ed3953ea922ca4f83c6b4fccd9f5b7df93030ba068ecb762091888fe176540e"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/advance-allocation.tsx",
+      "sha256": "b4de1dd5ee7a69f0f2a441c3e352c1cd618d1c4a0ef35d52a9ff6a9b945f8e1a"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/calculation-history.tsx",
+      "sha256": "b24895357d96fc3892888765d13fe74691127e9f0e3648a6d55743d3c9d307ce"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/detail.tsx",
+      "sha256": "655ef92a599980f7bda4b9283106739aa7919a81ab21c10863be0b0cea51e715"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/finance-actions.tsx",
+      "sha256": "d5b9f42ad1c65a6165f9f0b9b73736ca11515288f8d7f07635ac13da6da0a4f0"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/intent-fields.tsx",
+      "sha256": "7aaf56fb94660cb919fcc27cabde36e5efde60c3d835f54fc2e5b3f9d9066a51"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/list.tsx",
+      "sha256": "d7273150a0c6afcff1af2c62dfea3b4ac56a443d14589de6c3918b03982b12e0"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/preview.tsx",
+      "sha256": "a1c0e2b39ba75dc063937e659db0064ea5e1179ffc53ac5395b11c104c1d6c87"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/quantity-picker.tsx",
+      "sha256": "657c6522e6370ad5eceb4af6baa38c3f44e10ac8660b626e37ec95bf85af7127"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/recovery.ts",
+      "sha256": "53cb938f3ba2f7a08ef34dc7f86ed16fceed894c3a5a292c2e214ea057f73077"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/results.tsx",
+      "sha256": "28215dfcfff73ed11347b9bbdea28ae05fbbfb4828c36c93236c71441dbefafd"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/use-payroll.tsx",
+      "sha256": "054a996d3d011261a00ce3c181325135e81b93bb54b202714054b9c307855427"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/window-fields.tsx",
+      "sha256": "2f2c7826a5e9b9a23ffa50ea8efb019065ec710485114774b0db57f2edb502bd"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/window-results.tsx",
+      "sha256": "8940c54b0f4beb0e36011a853d5ba6b9134a4adf02d3e0ab725331bf82919568"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/window-validation.ts",
+      "sha256": "788a625329269dccb42d6808e1d6206adc33984c450c27c24225ae6e40c8d6fd"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/preview.tsx",
+      "sha256": "7e9c9169d8e5438bb6f5cc5591ed1cc27eaa1966a353882d1cab31868c39c547"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/recovery.ts",
+      "sha256": "5ee6432d4c79c566659983fd3e19ad60fb257845b92233c858f2fb35525b6e39"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/result.tsx",
+      "sha256": "2922a18b0832eb77c75f055e0cb0ee94752f45be347d85324abb1970e10160e7"
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/use-quantities.tsx",
+      "sha256": "a28c0ee28c4be60fd138b0132c19a98d683d21eac609f3be69cafdb2f7ec7b5b"
+    },
+    {
+      "path": "src/blocks/hr/workspace/finance.tsx",
+      "sha256": "84fc21f59dc64c6c378c6f9cf1dbce1265b5d937e41444e29e56e5c1abf7ecf1"
+    },
+    {
+      "path": "src/blocks/hr/workspace/source-actions.tsx",
+      "sha256": "5a59fe9ca2d321b3b4044f0073d26983c22a36488510c64f289a85dbbd8a8724"
+    },
+    {
+      "path": "src/blocks/hr/workspace/state.tsx",
+      "sha256": "0bb308f5227221a81ad04da282aed202a6cafc9ac0fe876e529132bb995e1cc3"
+    },
+    {
+      "path": "src/blocks/hr/workspace/types.tsx",
+      "sha256": "ade264cc72357afd47f467b634a7df9acc1ecc63950c2121e46675399fbb972e"
+    },
+    {
+      "path": "src/config/db/hr-operations-schema.ts",
+      "sha256": "13c61f39e9681b2f281b2a56442b16c7aaebf8cbb072b37a98849456aceb3d28"
+    },
+    {
+      "path": "src/config/db/hr-payroll-window-schema.ts",
+      "sha256": "ce7eada11bd37aec43d88869fbf990e4ff2bfc13104989bea71c6f8c38963c17"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "eb0ffb7e9f2bce1bc97608666a86837dcaf7de3a34a7c0aaf87ff629209f8302"
+    },
+    {
+      "path": "src/config/hr/payroll-windows.ts",
+      "sha256": "44edcc7301868110fc35fe527cd7fdb28c849a5eba5854035f8b0d47a8af2d63"
+    },
+    {
+      "path": "src/config/hr/work-quantities.ts",
+      "sha256": "76bf9d05e5c070e73e91af122ef6a1b296d6d60e6984a5c4ad2a2c84b11d29d1"
+    },
+    {
+      "path": "src/lib/api-client.ts",
+      "sha256": "b46f5d75d93fd2903080b26bbf327e17d5b59e8de0753d35fe38dab6ff03b711"
+    },
+    {
+      "path": "src/lib/hr-payroll-windows-client.ts",
+      "sha256": "38ac4edc08307daafd1569c104aeb8ce25dc734dbfc2cd7c4ae77d25339103b6"
+    },
+    {
+      "path": "src/lib/hr-payroll-workspace.ts",
+      "sha256": "83244f686881aa2c2bdb94bb4d4d328bc150932ff7c2d03ed5207c58802156da"
+    },
+    {
+      "path": "src/lib/hr-source-navigation.ts",
+      "sha256": "2b2194b5cdc36c569591f03d6658737faf5e91093d510c8b15dc8cb657856a8b"
+    },
+    {
+      "path": "src/modules/hr/attendance/corrections.ts",
+      "sha256": "f7e98ab5eaaa800e77524b21e000be4574383fe5b6491fb084457b3545aecca5"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/revocations.ts",
+      "sha256": "7f1bed8a9d954130702f46595f9dc5600a5fdddac2f6354ccb4ae7eb93c0d9ad"
+    },
+    {
+      "path": "src/modules/hr/mobile.ts",
+      "sha256": "ea903ffdd97e79918a3dcd466b532e04bca7b5566256d9b37341950cfdaf3c50"
+    },
+    {
+      "path": "src/modules/hr/operations/queries.ts",
+      "sha256": "7a20a6640745b8e31a5308eff5a958580814904b1e510206405b72db471322e5"
+    },
+    {
+      "path": "src/modules/hr/operations/time-adoption.ts",
+      "sha256": "6a35c00a414ee1ede91d768363611859eb1d3421cce96da6c649dacb9d554fdf"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/approval.ts",
+      "sha256": "37030a3279303bf29ccd83e5a23008dc768f92b56cd2758dbe1dc14b7af313ec"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/calculation-store.ts",
+      "sha256": "db98639ebddb4eca4e4b915e79a9594f718f66dddc011e77b7a84a7e63906452"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/drafts.ts",
+      "sha256": "a4dc47d7f9610b6c004520cd7c12ab5441a9428d0404c91547bce6b6ab31c587"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/leave-adoption.ts",
+      "sha256": "72f859569ca68375c0394cee491107347a4be20de7d18fb1a8706a1676938569"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/period.ts",
+      "sha256": "a1ca8466db653fca3831135cc09cf7fd2483f94db6abad013179c0b8970fb2ec"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/publications.ts",
+      "sha256": "abecf3f0cd22de03e6a5b557aa31162ca8e79a93885918ee057048c7395ea7f4"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-payrolls.ts",
+      "sha256": "4fe240b21360903be5efff52dbeb99e90a53c0c71a8fbae2cbf39c556742caca"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-sections.ts",
+      "sha256": "4fe25c5408f5cdfb468dc7a89498a690ad675d670a8ed05c61adadb4fe5cdbc6"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/reads.ts",
+      "sha256": "a7c6d35272ee78d0aeabe353db59e7dfa67f658dc164c1e4c2bc8de640761557"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-data.ts",
+      "sha256": "f75743e876ba722794382641811910929cbca269d892a89916bd857838087e4c"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-money.ts",
+      "sha256": "dacbd3d58c12a0086f5c566463db1ee5959716a19aa3c6a91c1507db191f1a7d"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-quantities.ts",
+      "sha256": "9466bd8b025cbd27294937c1dd5a92601dafa258a19a6c26aa5caeef3cfd0f7f"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-time.ts",
+      "sha256": "ebeba0a1dd55593954ba47f018e11d827bde78b4376cefbd091657c9ac7dbd92"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/sources.ts",
+      "sha256": "ea0ce374b168a6b2ea1cadafa11914eca2141ea5178dfab342e6eeaa01e5f2a5"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/voids.ts",
+      "sha256": "9ac8f70bd5ddf44027dd21f31535d6bdc99d4827110fa2615fc711a34e30f4bd"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/compatibility.ts",
+      "sha256": "46eb8ec25ab804334cae1c68bdeabf6969079539332ea1a69d80e07123a10738"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/control.ts",
+      "sha256": "3a5a9610784e7cd5d9beec4571ce0711e1099f99f080bf4e008ccc50399258d8"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/drafts.ts",
+      "sha256": "1a5f8ca4603c8bf546778708376a9a72a7e512dbbe617db6327d55b85960d3cd"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/frozen-rounding.ts",
+      "sha256": "808a7635540ef34b1660c9620a2ddc143006395a987afc18f111b996d0fe1426"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/index.ts",
+      "sha256": "75f17c1751d43b6b379d3b673795f95e21fdfe11f12a2ae9b2f06dac9af0d158"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/ledger.ts",
+      "sha256": "0e6aaa51f1d85709f266c41e187b8547c68968285960ec1958c701b954a064c6"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/protection.ts",
+      "sha256": "48ddd505a43d7902c376727803c689abb50d21c0c2fe237a3ccb3a389a48aa08"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/reads.ts",
+      "sha256": "1ef248ea0508e3bceff152a811ae33d8c822bfe90488849a77ca917261a591b6"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/rounding.ts",
+      "sha256": "6d68414db81823ec93e265ff63401aa5c59e7fbae82a33f2c4b3188e59cb9430"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/sources.ts",
+      "sha256": "86311da04b007fbae68a9a58c4e136d88e6182b5ba84d2f2a2b5759f2c49670d"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/validation.ts",
+      "sha256": "26ea36d50bd3123bd17f555f052b353192ff2b1b3a7ede9d124faeaae79e91b0"
+    },
+    {
+      "path": "src/modules/hr/roster/protection.ts",
+      "sha256": "d87bface2616fa9a366519e22c3ace543ced367df482aca9824a525894ed8737"
+    },
+    {
+      "path": "src/modules/hr/time-batches/shared.ts",
+      "sha256": "221d7d1e3b033e72b80a2ee483626b441a0502bdbef3fc2f5638fd0c15ef545d"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/payroll-protection.ts",
+      "sha256": "06ab124f33a95f6b114130c3f5f37fdbbe38e46475c46b56fb4d958459f8a049"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/preview.ts",
+      "sha256": "0150b82e707ec92d5347f71aaed994fd0bfab52e620442bf77777fa2531c4a76"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/reads.ts",
+      "sha256": "56c4b816017d078562ef4050f0ac52137815925f160e11cd443f3e9073a851f6"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/shared.ts",
+      "sha256": "0476f4229f7573c2bb26e45ebfe30e1f70c33053a1515fb47a7791f4e2b0945c"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/statements.ts",
+      "sha256": "271df73fc05c07bd7bec92d24ce7468353ab206ac9783bfa25536c6d7b97152b"
+    },
+    {
+      "path": "src/routes/api/hr/payroll-windows.ts",
+      "sha256": "b71eaf3b55cb73cb13aae365565c490f36b46df885adc359f712263e36300f1d"
+    },
+    {
+      "path": "src/routes/api/hr/workspace.ts",
+      "sha256": "06f6afdcaf360ae0c13b3e9af7e221f1a84cd29a421ce736ef71c1a34d0ecd0d"
+    },
+    {
+      "path": "src/server/hr/agent-tools/records.ts",
+      "sha256": "05e50d296e310940ba88d2487c8b1629c80a73d255502209a337753c1d65750d"
+    },
+    {
+      "path": "src/server/hr/http.ts",
+      "sha256": "f2c9ec4340a1a726a98dc9822c60547efcfde50f00bb9bd3a5f268907bfd32ee"
+    },
+    {
+      "path": "src/server/hr/notifications/candidates.ts",
+      "sha256": "f600bddf1caa24763af85928ac2a74960c13eace46316356a09dbba2e88c1d15"
+    },
+    {
+      "path": "src/server/hr/payroll-settlement-errors.ts",
+      "sha256": "ec8970752209a795000424c633ab5f296d987181495e8ff2a1dcfcab2acff0a7"
+    },
+    {
+      "path": "src/server/hr/payslip-read.ts",
+      "sha256": "dfa1c7e908b2145e4a1468f10fd39a30ef1720303b38c97f05dda1dd0c13ce4d"
+    },
+    {
+      "path": "src/server/hr/time-batch-errors.ts",
+      "sha256": "83ebc000c7b0555dc8612b7f9504f193eb3aa3f1a6a3fbe0a26866151c394ffe"
+    }
+  ],
+  "buildInputs": [
+    {
+      "path": "package.json",
+      "sha256": "73d0fc480bd5e6cac883c4048857302182bf9c9aec3acd657f87c219cc84c8a5"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "06d09e3175cc9ff0bbe9ddc0aeef62d6ad2abe7b6c0a151c65068d2c2825f2f1"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "4ca6ad4369b029be1c1e62c22fb35ec332d84add60f39f40bea9d5da3ed94bea"
+    },
+    {
+      "path": "scripts/db-setup.mjs",
+      "sha256": "60af1291ee699577226674b70509a92a0a3f5196ce3a1679c04507c4a79bece8"
+    },
+    {
+      "path": "scripts/prepare-ocr.mjs",
+      "sha256": "05ac674715077596e9ec65837abafbd4106a1eb5759ac1b4f851126ff15e19d8"
+    },
+    {
+      "path": "patches/drizzle-kit@0.31.10.patch",
+      "sha256": "f69264c5980077ae859f4119867d70c366ac8cd3da0a69909244281a3774b865"
+    }
+  ],
+  "artifact": {
+    "fileCount": 434,
+    "bytes": 88573501,
+    "sortedFileManifestSha256": "4628d90b276b87d3fe6c588ecc54595cd659bff76f53a54f06ee87119cdb6eb8"
+  }
+}

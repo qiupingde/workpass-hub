@@ -1,0 +1,43 @@
+{
+  "jvmDistinct": 260,
+  "priorDistinct": 240,
+  "newDistinct": 20,
+  "jvmExecutions": 520,
+  "jvm": [
+    {
+      "variant": "Debug",
+      "reportFiles": 17,
+      "tests": 260,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "variant": "Release",
+      "reportFiles": 17,
+      "tests": 260,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "lint": {
+    "Error": 0,
+    "Warning": 29,
+    "Fatal": 0
+  },
+  "lintBoundary": "29 existing warnings, no new production changes after candidate03 lint",
+  "keystore": {
+    "tests": 4,
+    "status": "passed",
+    "testApkCandidate": "03",
+    "boundary": "Unchanged EntitlementJournalTest, real emulator Keystore; not live HR service UI"
+  },
+  "earlyBuildBoundary": "Early build attempts include Windows Unix socket tempdir, Kotlin scope reference and Compose StateFlow lint errors; retained logs are not counted as passing attempts.",
+  "liveUi": {
+    "methods": 6,
+    "finalPass": 12,
+    "allAttempts": 13,
+    "earlyFailure": "Fixed-toolbar performScrollTo instrument helper; preserved earlier test APK/source hashes, main APK unchanged"
+  }
+}

@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { calculatePayrollAmounts } from '../../src/modules/hr/payroll-settlement/math';
+import { payrollDeductionCoverage } from '../../src/modules/hr/payroll-settlement/math-coverage';
+import type { PayrollMoneyComponent } from '../../src/config/hr/payroll-calculation';
+
+const q=(numerator:number,denominator=1)=>({numerator,denominator});
+const component=(quantities:PayrollMoneyComponent['quantities'],rounding:PayrollMoneyComponent['rounding']='half_up',price=1):PayrollMoneyComponent=>({key:'component',label:'Synthetic configured amount',type:'earning',unit:'period',rate:{currency:'SGD',minorUnits:price,per:q(7,3)},rounding,quantities});
+const amount=(c:PayrollMoneyComponent[])=>calculatePayrollAmounts({currency:'SGD',components:c,allocatedCents:0});
+let moneyCases=0;
+for(let a=0;a<=4;a++)for(let b=0;b<=4;b++)for(const da of [1,2,3,4,6])for(const db of [1,2,3,4,6])for(const price of [0,1,7,31])for(const mode of ['half_up','down','up'] as const){
+  // Independent fixed common-unit oracle: every quantity is in twelfths.
+  const twelfths=a*(12/da)+b*(12/db), n=twelfths*price*3, d=12*7;
+  const expected=mode==='down'?Math.floor(n/d):mode==='up'?Math.ceil(n/d):Math.floor((2*n+d)/(2*d));
+  const c=component([{sourceKey:'a',quantity:q(a,da)},{sourceKey:'b',quantity:q(b,db)}],mode,price);
+  const out=amount([c]);
+  assert.equal(out.grossCents,expected);
+  assert.equal(BigInt(out.lines[0].exactMinorUnits.numerator)*BigInt(d),BigInt(out.lines[0].exactMinorUnits.denominator)*BigInt(n));
+  assert.deepEqual(out,amount([{...c,quantities:[...c.quantities].reverse()}]));
+  moneyCases++;
+}
+
+const spans:Array<{startMinute:number,endMinute:number}>=[];
+for(let s=0;s<4;s++)for(let e=s+1;e<=4;e++)spans.push({startMinute:s,endMinute:e});
+let coverageCases=0;
+for(const u1 of spans)for(const u2 of spans)for(const a1 of spans)for(const a2 of spans){
+  // Endpoint sweep, not the kernel's per-minute arrays.
+  const endpoints=[...new Set([u1,u2,a1,a2].flatMap(x=>[x.startMinute,x.endMinute]))].sort((a,b)=>a-b);
+  let u=0,a=0,overlap=0;
+  for(let i=1;i<endpoints.length;i++){
+    const s=endpoints[i-1],e=endpoints[i];
+    const inU=[u1,u2].some(x=>x.startMinute<=s&&x.endMinute>=e);
+    const inA=[a1,a2].some(x=>x.startMinute<=s&&x.endMinute>=e);
+    if(inU)u+=e-s;if(inA)a+=e-s;if(inU&&inA)overlap+=e-s;
+  }
+  const [out]=payrollDeductionCoverage([{date:'2027-01-05',unpaid:[{...u1,sourceKey:'same-leave'},{...u2,sourceKey:'same-leave'}],absence:[a1,a2]}]);
+  assert.deepEqual([out.unpaidMinutes,out.originalAbsenceMinutes,out.overlapRemovedMinutes,out.absenceMinutes,out.totalDeductibleMinutes],[u,a,overlap,a-overlap,u+a-overlap]);
+  assert.equal(out.slices.reduce((sum,x)=>sum+x.endMinute-x.startMinute,0),u+a-overlap);
+  coverageCases++;
+}
+let attributionCases=0;
+for(const a of spans)for(const b of spans){
+  const run=()=>payrollDeductionCoverage([{date:'2027-01-05',unpaid:[{...a,sourceKey:'one'},{...b,sourceKey:'two'}],absence:[]}]);
+  if(Math.max(a.startMinute,b.startMinute)<Math.min(a.endMinute,b.endMinute))assert.throws(run,{code:'payroll_overlapping_unpaid_sources'});
+  else assert.equal(run()[0].unpaidMinutes,a.endMinute-a.startMinute+b.endMinute-b.startMinute);
+  attributionCases++;
+}
+
+const primes=[100000007,100000037,100000039,100000049,100000073,100000081,100000123,100000127,100000193,100000213,100000217,100000223,100000231,100000237,100000259];
+const left=primes.map((p,i)=>({sourceKey:'left'+i,quantity:q(1,p)}));
+const right=primes.map((p,i)=>({sourceKey:'right'+i,quantity:q(p-1,p)}));
+const interleaved=left.flatMap((x,i)=>[x,right[i]]);
+const runPrecision=(rows:typeof left)=>{try{return {status:'accepted',amountCents:amount([{...component(rows),rate:{currency:'SGD',minorUnits:1,per:q(1)}}]).grossCents};}catch(e){return {status:'rejected',code:(e as {code:string}).code};}};
+const precisionObservation={sameExactQuantity:15,interleaved:runPrecision(interleaved),grouped:runPrecision([...left,...right])};
+const result={scope:'independent pure probes only; no business DB/service/UI',moneyCases,coverageCases,attributionCases,allOracleAssertionsPassed:true,precisionObservation};
+writeFileSync('work/m3a/math-independent-probe.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result));

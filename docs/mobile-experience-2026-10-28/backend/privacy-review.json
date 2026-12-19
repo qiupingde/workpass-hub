@@ -1,0 +1,22 @@
+{
+  "kind": "reviewed archive privacy summary, not a security scan certification or original test log",
+  "checkedAtUtc": "2026-10-28T11:51:48.647Z",
+  "candidateFilesBeforeCopy": 24,
+  "privateFixtureFilesRead": 9,
+  "environmentFilesRead": 1,
+  "distinctSensitiveValuesCompared": 14,
+  "matchingMethod": "Exact values under password/secret/cookie/token keys in current private fixtures plus sensitive local environment values (minimum six characters); explicit credential-header/private-key patterns; contents checked before copy. Matched values are never printed.",
+  "exactSecretMatches": 0,
+  "credentialPatternMatches": 0,
+  "excluded": [
+    "database files",
+    "private fixture JSON",
+    "actual passwords",
+    "actual session cookies",
+    "actual authentication secrets"
+  ],
+  "limitations": [
+    "This is a bounded archive-content check, not proof of absence of every possible secret or a production security audit.",
+    "Historical raw build logs contain local filesystem paths, which are intentionally retained as provenance."
+  ]
+}

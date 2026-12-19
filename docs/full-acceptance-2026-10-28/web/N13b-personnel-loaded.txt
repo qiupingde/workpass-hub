@@ -1,0 +1,120 @@
+- complementary:
+  - paragraph: WorkPass Hub
+  - paragraph: 外来务工人员管理
+  - paragraph: 工作空间
+  - navigation:
+    - button "工作台":
+      - text: 工作台
+    - button "到期提醒":
+      - text: 到期提醒
+    - button "人员档案" [active]:
+      - text: 人员档案
+    - button "申请办理":
+      - text: 申请办理
+    - button "工时管理":
+      - text: 工时管理
+    - button "文件资料":
+      - text: 文件资料
+    - button "团队与工地" [expanded]:
+      - text: 团队与工地
+    - navigation "团队与工地":
+      - button "工地列表"
+      - button "人员安排"
+      - button "团队成员"
+      - button "人员分类"
+    - button "变更日志":
+      - text: 变更日志
+    - link "批量工时":
+      - /url: /zh/hr-time-batches?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 批量工时
+    - link "考勤与补卡":
+      - /url: /zh/hr-attendance?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 考勤与补卡
+    - link "工时上限与例外":
+      - /url: /zh/hr-work-limits?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 工时上限与例外
+    - link "计量与津贴":
+      - /url: /zh/hr-work-quantities?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 计量与津贴
+    - link "自动排班与计划工时":
+      - /url: /zh/hr-roster-planning?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 自动排班与计划工时
+    - link "休假权益与账户":
+      - /url: /zh/hr-leave-entitlements?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 休假权益与账户
+    - link "个人公假日期":
+      - /url: /zh/hr-holiday-observances?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 个人公假日期
+    - link "排班计划与团队":
+      - /url: /zh/hr-roster?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班计划与团队
+    - link "排班与工时模拟":
+      - /url: /zh/hr-scheduling?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班与工时模拟
+    - link "请假申请与审批":
+      - /url: /zh/hr-leave?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 请假申请与审批
+    - link "人脸考勤":
+      - /url: /zh/hr-face?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 人脸考勤
+  - paragraph: 新加坡业务
+  - paragraph: 新加坡时间 SGT · 新加坡元 SGD
+  - generic: M1 hr
+  - button "退出登录":
+- banner:
+  - button "通知中心":
+  - combobox "选择公司": M3B2 Web mvrn7tiz
+  - button "创建公司工作空间":
+  - text: HR 人事
+  - button "EN"
+  - button "刷新":
+- main:
+  - generic: WorkPass Hub
+  - generic: 人员档案
+  - heading "人员档案" [level=1]
+  - paragraph: 从护照或 IPA 开始建档，持续维护同一份人员档案。
+  - textbox "搜索当前列表…"
+  - heading "人员档案" [level=2]
+  - paragraph: 管理外来务工人员，也包括尚在准备申请、未正式入职的人员。
+  - button "识别护照建档":
+    - text: 识别护照建档
+  - button "导入 IPA 建档":
+    - text: 导入 IPA 建档
+  - button "建档草稿":
+    - text: 建档草稿
+  - button "建立人员档案":
+    - text: 建立人员档案
+  - table:
+    - rowgroup:
+      - row "护照姓名 国籍 人员标签 护照号码 FIN 状态 建档来源 操作":
+        - columnheader "护照姓名"
+        - columnheader "国籍"
+        - columnheader "人员标签"
+        - columnheader "护照号码"
+        - columnheader "FIN"
+        - columnheader "状态"
+        - columnheader "建档来源"
+        - columnheader "操作"
+    - rowgroup:
+      - row "M3 M3B2 Web employee 人员档案 — — — 有效 / 在职 人工登记 查看档案":
+        - cell "M3 M3B2 Web employee 人员档案":
+          - button "M3 M3B2 Web employee 人员档案":
+            - generic: M3
+            - text: M3B2 Web employee
+            - generic: 人员档案
+        - cell "—"
+        - cell
+        - cell "—"
+        - cell "—"
+        - cell "有效 / 在职":
+          - generic: 有效 / 在职
+        - cell "人工登记"
+        - cell "查看档案":
+          - button "查看档案":
+            - text: 查看档案
+  - paragraph: 共 1 条记录
+  - generic: WorkPass Hub · 外来务工人员管理
+  - generic: 新加坡时间 SGT · 新加坡元 SGD
+- button "AI 助手":
+  - generic: AI 助手
+- region "Notifications alt+T"

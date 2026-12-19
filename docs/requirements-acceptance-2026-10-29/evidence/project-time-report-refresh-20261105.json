@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "locale": "zh",
+  "role": "admin",
+  "environment": "isolated SQLite copy and local production build",
+  "serverEntrySha256": "f5f4b75d024f5de8f9fa299b9abce1197e3948a32ef501319d4895d807fe6753",
+  "serverEntryHashScope": "server entry only, not the entire build",
+  "beforeFix": "Saved an allocation from 180/120 to 170/130, closed the editor and observed the summary still showed 180/120.",
+  "afterFix": "Saved 160/140; the open report refreshed to 160/140. The test proxy dropped the first successful HTTP response; the page reported success. The browser or network stack may have retried; the exact cause was not established.",
+  "faultInjection": "The proxy replaced the first successful save response with HTTP 502 after the server committed 150/150. The report was hidden, the user interface requested retry of the same save, and after retry the summary showed 150/150.",
+  "database": "One active allocation revision 7 at 150/150; revision 6 at 160/140 was superseded. The retried 150/150 did not create a second revision.",
+  "limitations": "One synthetic company and admin, Chinese browser, local proxy and SQLite. The pending marker and retry command are in browser memory, not durable across reload, process termination, other tabs or devices. Changes made by others can make a previously read report stale. Production, real network outages, other roles and languages were not tested."
+}

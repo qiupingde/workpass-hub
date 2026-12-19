@@ -1,0 +1,12 @@
+PAYROLL_CAPACITY_FACTS {"case":"PC01","syntheticApprovedTimeRows":1000,"originalTimeIdsReadExactly":1000,"sourcePages":20,"activeClaims":1000,"singleApprovalReceipt":true,"overflowRows":1001,"overflowNoPayrollFacts":true}
+PAYROLL_CAPACITY_FACTS {"case":"PC02","realPublishedPayrollPolicyRevisions":31,"realPublishedAllowanceChains":77,"realConfirmedQuantityStatements":1,"realApprovedManagedLeaveSegments":31,"syntheticApprovedTimeRows":31,"configuredComponents":{"monthly_salary":31,"premium_time":31,"unpaid_leave":31,"absence":31,"allowance":77,"bonus":49},"fullLinePages":5,"legalManualCountAtOverflow":50,"rejectedComponents":251,"rejectedCreateNoFacts":true}
+✔ PC01 1000 synthetic approved canonical sources use real payroll lifecycle, full source paging and exact replay; 1001 is rejected (3736.3178ms)
+✔ PC02 250 reachable configured components complete real lifecycle and full paging; legal 251-component intent writes nothing (4853.5799ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15392.305

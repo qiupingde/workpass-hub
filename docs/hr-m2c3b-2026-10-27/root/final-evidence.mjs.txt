@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { readFile, writeFile, readdir, stat, copyFile } from 'node:fs/promises';
+import { resolve, relative, dirname } from 'node:path';
+import * as prettier from 'prettier';
+
+// Only refreshes public C3B file metadata. Never executes business mutations,
+// changes frozen runtime/input hashes, or touches earlier evidence archives.
+const baseline = 'f175c4aa6750908ebab65557c9cc67b5fdb9b1db';
+const base = 'docs/hr-m2c3b-2026-10-27';
+const verifyOnly = process.argv.includes('--verify');
+const hash = data => createHash('sha256').update(data).digest('hex');
+const sha = async path => hash(await readFile(path));
+const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
+const git = args => execFileSync('git', args, {encoding:'utf8', stdio:['ignore','pipe','ignore']});
+async function writeJson(path, data) {
+  const output = await prettier.format(JSON.stringify(data), {...await prettier.resolveConfig(path), filepath:path});
+  await writeFile(path, output);
+}
+async function walk(folder) {
+  const result = [];
+  for (const entry of await readdir(folder, {withFileTypes:true})) {
+    const path = `${folder}/${entry.name}`;
+    if (entry.isDirectory()) result.push(...await walk(path));
+    else if (entry.isFile()) result.push(path);
+  }
+  return result.sort();
+}
+async function rows(paths, root='.') {
+  return Promise.all(paths.map(async path => ({path, bytes:(await stat(resolve(root,path))).size, sha256:await sha(resolve(root,path))})));
+}
+async function verifyRows(items, root='.') {
+  for (const item of items) {
+    const path = resolve(root,item.path);
+    assert.equal(await sha(path), item.sha256, `Hash mismatch: ${path}`);
+    if (item.bytes !== undefined) assert.equal((await stat(path)).size,item.bytes,`Size mismatch: ${path}`);
+  }
+}
+async function refreshRows(items, root='.') {
+  for (const item of items) {
+    item.sha256 = await sha(resolve(root,item.path));
+    if (item.bytes !== undefined) item.bytes = (await stat(resolve(root,item.path))).size;
+  }
+}
+const frozen = await readJson('work/m2c3b/build-candidate2-manifest.json');
+const compiled = await readJson(`${base}/android/compiled-inputs.json`);
+await verifyRows(frozen.sources);
+await verifyRows(compiled.files);
+assert.equal(frozen.sources.length,53);
+assert.equal(compiled.files.length,83);
+const artifactDir = 'work/m2c3b/build-candidate2';
+const artifactFiles = await rows((await walk(artifactDir)).map(path=>relative(artifactDir,path).replaceAll('\\','/')),artifactDir);
+artifactFiles.sort((a,b)=>a.path.localeCompare(b.path));
+// Match the original capture script's property insertion order exactly.
+const artifactDigest = hash(JSON.stringify(artifactFiles.map(row=>({path:row.path,sha256:row.sha256,bytes:row.bytes}))));
+assert.equal(artifactDigest,frozen.artifact.sortedFileManifestSha256);
+assert.equal(artifactFiles.length,frozen.artifact.fileCount);
+assert.equal(artifactFiles.reduce((sum,row)=>sum+row.bytes,0),frozen.artifact.bytes);
+const apk = await readJson(`${base}/android/apk.json`);
+await verifyRows(apk.files);
+assert.equal(await sha(resolve('..',apk.delivery.file)),apk.delivery.sha256);
+assert.equal(await sha('../WorkPassHub-Android-0.7.0-debug.apk'),'2c9120ae7a577875351cc84fddf2d5db6cf73618ac5b92abd382b093dbb7eb33');
+assert.equal(git(['diff','--name-only',baseline,'--','docs/hr-m2c3a-2026-10-27']).trim(),'');
+const web=await readJson(`${base}/web-manifest.json`);
+await verifyRows(web.runtime);
+await verifyRows(web.artifacts,base);
+
+const fixture = await readJson('work/m2c3b/private-fixture.json');
+const secrets = [fixture.password,...Object.values(fixture.accounts).flatMap(account=>[account.email,account.cookie,...account.cookie.split(';').map(part=>part.trim().split('=').slice(1).join('='))])].filter(v=>typeof v==='string'&&v.length>=8);
+const publicFiles = await walk(base);
+const textFiles = publicFiles.filter(path=>/\.(?:md|json|txt|ndjson|ts|mjs|cjs|ps1)$/.test(path));
+const leaks = [];
+for (const path of textFiles) {
+  const text = await readFile(path,'utf8');
+  if (secrets.some(value=>text.includes(value))) leaks.push(path);
+}
+assert.equal(leaks.length,0,`Private fixture values found in: ${leaks.join(', ')}`);
+
+if (!verifyOnly) {
+  for (const [file,field] of [['backend/web-recovery-proof.json','sources'],['backend/web-assisted-fixtures.json','evidence']]) {
+    const path=`${base}/${file}`, json=await readJson(path);
+    await refreshRows(json[field]);
+    await writeJson(path,json);
+  }
+  const androidSourcePath=`${base}/android/source-manifest.json`;
+  const androidSources=await readJson(androidSourcePath);
+  const sourcePaths=git(['ls-files','--cached','--others','--exclude-standard','-z','mobile/android']).split('\0').filter(Boolean).sort();
+  androidSources.files=await rows([...new Set(sourcePaths)]);
+  androidSources.count=androidSources.files.length;
+  await writeJson(androidSourcePath,androidSources);
+
+  const testManifest=`${base}/root/test-sources.json`;
+  const tests=await readJson(testManifest);
+  await refreshRows(tests);
+  await writeJson(testManifest,tests);
+  const backendPath=`${base}/backend-results.json`, backend=await readJson(backendPath);
+  for (const list of Object.values(backend.manifests)) await refreshRows(list);
+  backend.finalSourceNote='Hashes describe final formatted sources. Final formatting changed only whitespace in the main backend test file, not its logic or the already-executed test count; no new test run is inferred.';
+  await writeJson(backendPath,backend);
+  const rootPath=`${base}/root-results.json`, root=await readJson(rootPath);
+  for (const path of [`${base}/root/local-migration.json`,`${base}/root/migration-probe.json`,testManifest,`${base}/math-independent-review.md`]) {
+    if (!root.evidence.some(row=>row.path===path)) root.evidence.push({path,sha256:await sha(path)});
+  }
+  await refreshRows(root.evidence);
+  root.finalSourceNote=backend.finalSourceNote;
+  await writeJson(rootPath,root);
+  const androidManifestPath=`${base}/android/manifest.json`, androidManifest=await readJson(androidManifestPath);
+  androidManifest.files=await rows((await walk(`${base}/android`)).filter(path=>path!==androidManifestPath).map(path=>path.slice(`${base}/android/`.length)),`${base}/android`);
+  androidManifest.count=androidManifest.files.length;
+  await writeJson(androidManifestPath,androidManifest);
+}
+
+const backend=await readJson(`${base}/backend-results.json`);
+for (const list of Object.values(backend.manifests)) await verifyRows(list);
+const root=await readJson(`${base}/root-results.json`);
+await verifyRows(root.evidence);
+await verifyRows(await readJson(`${base}/root/test-sources.json`));
+for (const [file,field] of [['backend/web-recovery-proof.json','sources'],['backend/web-assisted-fixtures.json','evidence']]) await verifyRows((await readJson(`${base}/${file}`))[field]);
+await verifyRows((await readJson(`${base}/android/source-manifest.json`)).files);
+await verifyRows((await readJson(`${base}/android/manifest.json`)).files,`${base}/android`);
+
+const deliveryPath=`${base}/delivery-verification.json`;
+if (!verifyOnly) {
+  const scriptArchive=`${base}/root/final-evidence.mjs.txt`;
+  await copyFile('work/m2c3b/final-evidence.mjs',scriptArchive);
+  const changed=[...new Set([...git(['diff','--name-only','-z',baseline]).split('\0'),...git(['ls-files','--others','--exclude-standard','-z']).split('\0')])].filter(Boolean).sort();
+  const selected=changed.filter(path=>path!==deliveryPath);
+  const delivery={
+    scope:'C3B batch final formatted source/evidence integrity; complete HR goal remains active',
+    baselineCommit:baseline,
+    verifiedAt:new Date().toISOString(),
+    status:'batch-verified-not-production-deployed',
+    runtime:{candidate:'candidate2',sources:frozen.sources.length,artifact:frozen.artifact},
+    android:{version:'0.8.0',versionCode:9,compiledInputs:compiled.files.length,delivery:apk.delivery,signature:'development'},
+    checks:{hr:678,failed:0,skipped:0,newBackendD1Distinct:21,mathTests:19,mathOracleCombinations:240,httpFinal:16,androidJvmDistinct:178,androidLiveStagesPassed:10,androidLiveStagesAttempted:11},
+    evidenceBoundary:'Web cases separately record passed/partial/not-run UI groups and compact AX limitations; screenshot count is not a test count. Refer to web-results.json. Source hashes after formatting do not claim an extra test run.',
+    privacy:{publicTextFilesScanned:textFiles.length,actualFixturePrivateValueMatches:0,secretValuesRecorded:false},
+    retained:{c3aArchiveDiffFiles:0,android070Sha256:'2c9120ae7a577875351cc84fddf2d5db6cf73618ac5b92abd382b093dbb7eb33'},
+    sourceLineEndingConvention:'SHA256 records the actual local build/evidence bytes. Source files retain repository Git line-ending conversion; gitBlobId additionally identifies the exact cleaned content to be committed. The C3B evidence directory has -text attributes so its captured bytes are preserved across checkouts.',
+    files:await rows(selected),
+    verificationCommand:'node work/m2c3b/final-evidence.mjs --verify',
+    immutableSourceRule:'Runtime build and APK inputs are verified against frozen capture hashes before metadata refresh; they are never replaced with current hashes.',
+  };
+  const blobIds=execFileSync('git',['hash-object','--stdin-paths'],{input:selected.join('\n')+'\n',encoding:'utf8',stdio:['pipe','pipe','ignore']}).trim().split(/\r?\n/);
+  assert.equal(blobIds.length,delivery.files.length);
+  delivery.files.forEach((row,index)=>{row.gitBlobId=blobIds[index];});
+  await writeJson(deliveryPath,delivery);
+}
+const delivery=await readJson(deliveryPath);
+await verifyRows(delivery.files);
+if(process.argv.includes('--staged')) {
+  const index=new Map(git(['ls-files','--stage','-z']).split('\0').filter(Boolean).map(line=>{const [meta,path]=line.split('\t');return [path,meta.split(' ')[1]];}));
+  for(const row of delivery.files) assert.equal(index.get(row.path),row.gitBlobId,`Staged blob mismatch: ${row.path}`);
+}
+console.log(JSON.stringify({mode:verifyOnly?'verify':'refresh-and-verify',runtimeSources:53,androidCompiledInputs:83,artifactFiles:artifactFiles.length,publicTextFilesScanned:textFiles.length,privateValueMatches:0,deliveryFiles:delivery.files.length,retainedC3aUnchanged:true,apkSha256:apk.delivery.sha256},null,2));

@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-27T08:14:40.889Z",
+  "scope": "Final production-build read verification of root actual Web flow",
+  "checks": [
+    {
+      "name": "Complete persisted batch matches actual UI",
+      "selected": 26,
+      "excluded": 1,
+      "saved": 25,
+      "submitted": 25
+    },
+    {
+      "name": "Successful first unit IDs survive second-unit conflict and retry",
+      "targetsSha256": "d9d2d2e172e488ccfdf19b1b4f65b66432b3c424b50a5c25f82dc78255c62281"
+    },
+    {
+      "name": "Exactly 25 distinct submitted targets and one independently voided conflict",
+      "submitted": 25,
+      "void": 1
+    },
+    {
+      "name": "Precise original record retains individual override",
+      "normalMinutes": 420,
+      "breakMinutes": 60,
+      "startTime": "09:00",
+      "endTime": "17:00",
+      "status": "submitted"
+    },
+    {
+      "name": "Excluded slot remains empty and frozen after unit generation",
+      "ordinal": 25,
+      "target": null,
+      "canEdit": false,
+      "canExclude": false
+    },
+    {
+      "name": "Bound employee cannot read the HR bulk batch",
+      "http": 403
+    }
+  ],
+  "status": "passed",
+  "count": 6
+}

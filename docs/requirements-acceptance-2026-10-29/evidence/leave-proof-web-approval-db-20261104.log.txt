@@ -1,0 +1,10 @@
+with-proof
+request [{"status":"approved","reviewed_by":"journey-hr","version":2}]
+attachments [{"count":1}]
+approval task [{"user_id":"journey-hr","decision":"approved"}]
+ledger [{"kind":"reserve","minutes":480,"actor_id":"journey-worker"},{"kind":"use","minutes":480,"actor_id":"journey-hr"}]
+missing-proof
+request [{"status":"pending","reviewed_by":null,"version":1}]
+attachments [{"count":0}]
+approval task [{"user_id":"journey-hr","decision":"pending"}]
+ledger [{"kind":"reserve","minutes":480,"actor_id":"journey-worker"}]

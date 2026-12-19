@@ -1,0 +1,86 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { randomUUID } from 'node:crypto';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { eq } from 'drizzle-orm';
+
+import type { PayrollAdjustmentDetail } from '../src/config/hr/payroll-adjustments';
+import type { PayrollWindowsDetail } from '../src/config/hr/payroll-windows';
+import { adjustmentRootFixture } from './helpers/hr-payroll-adjustment-root-fixture';
+import { cleanupHrTest } from './helpers/hr-test-cleanup';
+
+// Independent reviewer-owned database: never opens the candidate service database.
+const directory = await mkdtemp(join(tmpdir(), 'workpass-adjustment-read-review-'));
+Object.assign(process.env, {
+  DATABASE_PROVIDER: 'sqlite', DATABASE_URL: `file:${directory}/test.db`, NODE_ENV: 'test',
+  AUTH_SECRET: 'synthetic-adjustment-read-review-only', CONFIG_ENCRYPTION_KEY: 'synthetic-adjustment-read-review-bank-key',
+});
+execFileSync(process.execPath, ['node_modules/drizzle-kit/bin.cjs', 'push', '--dialect=sqlite', '--schema=src/config/db/schema.sqlite.ts', `--url=${process.env.DATABASE_URL}`, '--force'], { env: process.env, stdio: 'pipe' });
+const { db } = await import('../src/core/db');
+const { hrPayrollObligation } = await import('../src/config/db/hr-payroll-adjustment-schema');
+const { getOperations } = await import('../src/modules/hr/operations');
+const { getBankExports } = await import('../src/modules/hr/bank-export');
+after(async () => cleanupHrTest(directory, db()));
+
+test('AR01 original payroll with missing obligation cannot resurrect frozen-net money in operations or bank candidates', async () => {
+  const f = await adjustmentRootFixture();
+  await f.pay(60000);
+  await f.revalue(50000);
+  const before = (await f.originalState()).currentSettlement;
+  assert.equal(before.payableCents, 0); assert.equal(before.recoverableCents, 10000);
+  await db().delete(hrPayrollObligation).where(eq(hrPayrollObligation.payrollId, f.original.id));
+  const observed: Array<{ path: string; rejected: boolean; amount?: number }> = [];
+  try {
+    const operations = await getOperations(f.admin, { finance: true, payrollRepresentation: 'windows_v2', settlementRepresentation: 'adjustments_v3' });
+    observed.push({ path: 'operations', rejected: false, amount: operations.payrolls.find((p: { id: string }) => p.id === f.original.id)?.unpaidCents ?? undefined });
+  } catch { observed.push({ path: 'operations', rejected: true }); }
+  try {
+    const bank = await getBankExports(f.admin);
+    observed.push({ path: 'bank', rejected: false, amount: bank.eligiblePayrolls.find((p: { id: string }) => p.id === f.original.id)?.availableCents });
+  } catch { observed.push({ path: 'bank', rejected: true }); }
+  console.log('AR01 observed', JSON.stringify(observed));
+  await assert.rejects(() => f.originalDetail(), /cannot be verified|changed/);
+  await assert.rejects(() => f.pay(1), /cannot be verified|changed/);
+  assert.deepEqual(observed, [{ path: 'operations', rejected: true }, { path: 'bank', rejected: true }]);
+});
+
+test('AR02 original V3 payroll rechecks employee settlement disclosure after a concurrent adjustment withdrawal', async () => {
+  const f = await adjustmentRootFixture();
+  await f.pay(100000);
+  const lower = await f.revalue(90000);
+  await f.adjustment(f.admin, 'publication.publish', { id: lower.detail.id, version: lower.detail.version, calculationId: lower.detail.calculationId, idempotencyKey: randomUUID() });
+  const published = await f.adjustmentDetail(lower.detail.id);
+  assert.ok(published.publication);
+  const client = db().$client;
+  const originalExecute = client.execute;
+  let disclosureReads = 0, withdrawn = false;
+  client.execute = async function (statement: unknown) {
+    const result = await originalExecute.call(this, statement);
+    const sql = typeof statement === 'string' ? statement : (statement as { sql?: string }).sql ?? '';
+    if (!withdrawn && /count\(\*\)/i.test(sql) && sql.includes('hr_payroll_adjustment') && sql.includes('not exists')) {
+      disclosureReads++;
+      // readPayroll.currentPayment checks first; windowDetail.adjustmentSettlement
+      // checks second. Withdraw after that result is captured, before final reads.
+      if (disclosureReads === 2) {
+        withdrawn = true;
+        await f.adjustment(f.admin, 'publication.withdraw', { id: published.publication!.id, version: published.publication!.version, reason: 'Controlled concurrent withdrawal in isolated review', idempotencyKey: randomUUID() });
+      }
+    }
+    return result;
+  };
+  let value: PayrollWindowsDetail;
+  try {
+    value = await f.windowsGet(f.contexts.worker!, { view: 'payroll', scope: 'mine', id: f.original.id, settlementRepresentation: 'adjustments_v3' }) as PayrollWindowsDetail;
+  } finally { client.execute = originalExecute; }
+  assert.equal(withdrawn, true, `Controlled interleaving must fire; count=${disclosureReads}`);
+  const now = await f.adjustmentDetail(lower.detail.id) as PayrollAdjustmentDetail;
+  assert.equal(now.publication?.status, 'withdrawn');
+  console.log('AR02 observed', JSON.stringify({ withdrawn, currentPayment: value.currentPayment.status, settlement: value.adjustmentSettlement?.availability, recoverableCents: value.adjustmentSettlement?.recoverableCents }));
+  assert.equal(value.currentPayment.status, 'unavailable');
+  assert.equal(value.currentPayment.paidCents, null);
+  assert.equal(value.adjustmentSettlement?.availability, 'unavailable');
+  assert.equal(value.adjustmentSettlement?.recoverableCents, null);
+});

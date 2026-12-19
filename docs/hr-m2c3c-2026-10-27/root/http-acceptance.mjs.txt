@@ -1,0 +1,118 @@
+import assert from 'node:assert/strict';
+import {randomUUID,createHash} from 'node:crypto';
+import {existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {state,save,step,api} from './fixture-lib.mjs';
+const f=state.companies.http, results=[], candidate=process.argv[2]??'candidate1';
+assert.ok(f?.coreReady); assert.match(candidate,/^candidate\d+$/);
+const file=`work/m2c3c/http-${candidate}.json`, personId=f.people.primary.id;
+const previous=existsSync(file)?JSON.parse(readFileSync(file,'utf8')).results:[];
+const completed=new Map(previous.filter(r=>r.passed).map(r=>[r.name,r]));
+async function request(role,query,action,data,extra={}) {
+  if(action) await new Promise(r=>setTimeout(r,750));
+  const r=await fetch(state.base+'/api/hr/roster-planning'+(action?'':'?'+new URLSearchParams({companyId:f.companyId,...query})),{method:action?'POST':'GET',headers:{Origin:state.base,'Content-Type':'application/json',...(role?{Cookie:state.accounts[role].cookie}:{}),...extra},body:action?JSON.stringify({companyId:f.companyId,action,data}):undefined});
+  return {status:r.status,cache:r.headers.get('cache-control'),body:await r.json()};
+}
+async function read(role,query) {const r=await request(role,query);assert.equal(r.status,200,r.body.message);assert.equal(r.cache,'private, no-store');return r.body.data;}
+async function check(name,fn) {try {if(completed.has(name)){results.push(completed.get(name));console.log('RETAIN previous candidate pass '+name);}else{await fn();results.push({name,passed:true});console.log('PASS '+name);}} catch(e) {results.push({name,passed:false,error:e.message});throw e;} finally {writeFileSync(file,JSON.stringify({candidate,transport:'actual authenticated local HTTP',resumed:completed.size>0,scriptSha256:createHash('sha256').update(readFileSync('work/m2c3c/http-acceptance.mjs')).digest('hex'),results},null,2)+'\n');}}
+const plan=(key,action,data,role='hr')=>step(f,`${candidate}-${key}`,'roster-planning',action,data,role);
+const detail=id=>read('hr',{view:'run',id});
+await check('H01 anonymous and foreign-origin writes are rejected',async()=>{
+  assert.equal((await request(null,{view:'configuration'})).status,401);
+  assert.equal((await request('hr',null,'skill.save',{code:'BLOCK',name:'Not created',status:'active',idempotencyKey:randomUUID()},{Origin:'https://untrusted.example.test'})).status,403);
+});
+await check('H02 employee is read-only and manager-only candidates/catalog remain private',async()=>{
+  assert.equal((await read('employee',{view:'configuration'})).canManage,false);
+  for(const view of ['candidates','skills','profiles','runs'])assert.equal((await request('employee',{view})).status,403);
+  assert.equal((await request('employee',null,'profile.save',{})).status,403);
+});
+const skill=await plan('skill','skill.save',{code:`HTTP${candidate.toUpperCase()}`,name:`Synthetic ${candidate} required skill`,status:'active'});
+const qualification=await plan('qualification','qualification.save',{personId,skillId:skill.id,startOn:'2026-01-01',endOn:'2027-12-31',reason:'Private synthetic HR qualification reason'});
+const profile=await plan('profile','profile.save',{name:`HTTP ${candidate} explicit rest`,definition:{minRestMinutes:600,maxConsecutiveDays:null,maxNetMinutesPerDay:600,maxNetMinutesPerWeek:3360,maxNetMinutesPerMonth:null,weekStartsOn:1,applicabilityNote:'Explicit synthetic test setting, not legal advice or statutory limits'}});
+await plan('profile-publish','profile.publish',{id:profile.id,version:1,expectedLatestPublishedId:null});
+const day=candidate==='candidate1'?'2026-11-10':'2026-11-20',next=candidate==='candidate1'?'2026-11-11':'2026-11-21';
+const demand={id:randomUUID(),businessDate:day,siteId:f.secondSiteId,shiftId:f.nightShiftId,requiredSkillIds:[skill.id],headcount:1};
+const made=await plan('run','run.create',{name:`HTTP ${candidate} overnight plan`,startOn:day,endOn:day,profileId:profile.id,selection:{mode:'explicit',personIds:[personId]},demands:[demand],reason:'Private synthetic HR planning reason'});
+await check('H03 exact create replay is stable and cross-company lookup is hidden',async()=>{
+  const saved=f.steps[`${candidate}-run`]; assert.deepEqual(await api(saved.path,f.companyId,saved.action,saved.data,saved.role),saved.result);
+  const other=JSON.parse(readFileSync('work/m2c3c/web-state.json','utf8')).companies.web.companyId;
+  assert.equal((await request('hr',{view:'run',id:made.id,companyId:other})).status,404);
+  assert.equal((await request('employee',{view:'publishedRun',id:made.id})).status,404);
+});
+await plan('generate','run.generate',{id:made.id,version:1});
+let run=await detail(made.id);
+await check('H04 generation freezes one eligible suggestion and proposed overnight forecast splits calendar dates',async()=>{
+  assert.equal(run.outcome,'feasible');assert.deepEqual(run.counts,{fixed:0,proposed:1,unfilled:0});assert.equal(run.canPublish,false);
+  const preview=await read('hr',{view:'runForecast',id:made.id,personId});assert.equal(preview.snapshot,true);assert.equal(preview.plannedNetMinutes,120);
+  const current=await read('employee',{view:'forecast',startOn:day,endOn:next});assert.equal(current.plannedNetMinutes,0);
+});
+await check('H05 ordinary roster publication cannot bypass explicit planning review',async()=>{
+  const r=await fetch(state.base+'/api/hr/roster',{method:'POST',headers:{Origin:state.base,'Content-Type':'application/json',Cookie:state.accounts.hr.cookie},body:JSON.stringify({companyId:f.companyId,action:'plan.publish',data:{id:run.planId,version:1,manifestHash:run.manifestHash,idempotencyKey:randomUUID()}})});assert.equal(r.status,409);
+  assert.equal((await request('hr',null,'run.publish',{id:run.id,version:run.version,manifestHash:run.manifestHash,idempotencyKey:randomUUID()})).status,409);
+});
+await plan('review','run.review',{id:run.id,version:run.version,manifestHash:run.manifestHash,reason:'Explicit review of synthetic complete plan'});
+run=await detail(run.id);
+await plan('publish','run.publish',{id:run.id,version:run.version,manifestHash:run.manifestHash});
+await check('H06 reviewed publication and exact replay create one adopted source',async()=>{
+  const saved=f.steps[`${candidate}-publish`];assert.deepEqual(await api(saved.path,f.companyId,saved.action,saved.data,saved.role),saved.result);
+  const published=await detail(run.id);assert.equal(published.status,'published');assert.equal(published.sourceCurrent,true);
+  const choices=await read('hr',{view:'choices',id:run.id,pageSize:50});assert.equal(choices.total,1);
+});
+let own;
+await check('H07 employee gets frozen 120-minute date projection and full current 450-minute overnight work',async()=>{
+  own=await read('employee',{view:'publishedRun',id:run.id});assert.equal(own.forecast.plannedNetMinutes,120);assert.equal(own.forecast.sourceCurrent,true);assert.equal(own.profileReference.definition.minRestMinutes,600);
+  const current=await read('employee',{view:'forecast',startOn:day,endOn:next});assert.equal(current.plannedNetMinutes,450);assert.deepEqual(current.days.map(d=>d.plannedNetMinutes),[120,330]);assert.equal(current.plannedOvertime,'not_inferred');assert.equal(current.actualUsage.status,'not_configured');
+  const text=JSON.stringify(own);for(const forbidden of ['Private synthetic HR qualification reason','Private synthetic HR planning reason','selectionJson','sourceJson'])assert.ok(!text.includes(forbidden));
+});
+await check('H08 full supervisor reads exact source; site-A-only supervisor cannot read site-B history or totals',async()=>{
+  own??=await read('employee',{view:'publishedRun',id:run.id});
+  assert.equal((await read('reviewer',{view:'publishedRun',id:run.id,personId})).forecast.plannedNetMinutes,120);
+  assert.equal((await request('finance',{view:'publishedRun',id:run.id,personId})).status,404);
+  assert.equal((await request('finance',{view:'forecast',personId,startOn:day,endOn:next})).status,404);
+  const hidden=await read('finance',{view:'publishedRuns',personId,startOn:day,endOn:day,pageSize:20});assert.equal(hidden.total,0);
+  const c=own.choices[0];assert.equal(c.canOpenRecord,true);
+  const source=await api(`roster?${new URLSearchParams({companyId:f.companyId,view:'source',personId,businessDate:day,recordType:'plan_item',id:c.planItemId})}`,f.companyId,undefined,undefined,'employee');assert.ok(source);
+});
+await check('H09 post-publication fresh actual reference does not rewrite or stale the saved plan',async()=>{
+  const p=await step(f,`${candidate}-actual-policy`,'work-limits','policy.save',{name:'Explicit synthetic actual reference',definition:{enforcementStage:'save',weekStartsOn:1,rules:[{window:'day',metric:'work_minutes',maxMinutes:1000,mode:'warn'}]}},'hr');
+  await step(f,`${candidate}-actual-publish`,'work-limits','policy.publish',{id:p.id,version:1,expectedCurrentId:null},'hr');
+  await step(f,`${candidate}-synthetic-time`,'command','time.save',{personId,siteId:f.secondSiteId,date:day,normalMinutes:95,otMinutes:0,remark:'Synthetic future test draft only; not an assertion that attendance occurred'},'hr');
+  const after=await read('employee',{view:'publishedRun',id:run.id});assert.equal(after.forecast.plannedNetMinutes,120);assert.equal(after.forecast.sourceCurrent,true);assert.equal(after.forecast.actualUsage.status,'available');assert.equal(after.forecast.actualUsage.windows[0].actualMinutes,95);assert.ok(after.forecast.actualUsage.observedAt>=after.publishedAt);
+});
+await check('H10 original receipt belongs to its actor and payload',async()=>{
+  const saved=f.steps[`${candidate}-publish`];assert.deepEqual(await read('hr',{view:'receipt',requestKey:saved.data.idempotencyKey}),saved.result);
+  assert.equal((await request('admin',{view:'receipt',requestKey:saved.data.idempotencyKey})).status,404);
+  assert.equal((await request('hr',null,'run.publish',{...saved.data,version:999})).status,409);
+});
+const blocked=await plan('rest-run','run.create',{name:'Synthetic previous overnight rest conflict',startOn:next,endOn:next,profileId:profile.id,selection:{mode:'explicit',personIds:[personId]},demands:[{...demand,id:randomUUID(),businessDate:next,siteId:f.siteId,shiftId:f.dayShiftId}],reason:'Must preserve published night and reject insufficient rest'});
+await plan('rest-generate','run.generate',{id:blocked.id,version:1});
+await check('H11 previous overnight rest conflict yields infeasible and cannot publish',async()=>{
+  const r=await detail(blocked.id);assert.equal(r.outcome,'infeasible');assert.equal(r.canReview,false);assert.equal(r.canPublish,false);assert.equal(r.planId,null);assert.ok(r.issues.length);
+  assert.ok(r.issues.some(i=>i.code==='minimum_rest'),'manager receives a stable minimum-rest rejection code');
+});
+await plan('cancel','run.cancel',{id:blocked.id,version:2,reason:'Synthetic infeasible request closed'});
+await check('H12 cancelled unpublished proposal stays hidden from employee',async()=>{
+  assert.equal((await detail(blocked.id)).status,'cancelled');assert.equal((await request('employee',{view:'publishedRun',id:blocked.id})).status,404);
+});
+const staleDate=candidate==='candidate1'?'2026-11-13':'2026-11-24';
+const stale=await plan('stale-run','run.create',{name:'Synthetic stale qualification',startOn:staleDate,endOn:staleDate,profileId:profile.id,selection:{mode:'explicit',personIds:[personId]},demands:[{...demand,id:randomUUID(),businessDate:staleDate,shiftId:f.dayShiftId}],reason:'Qualification may be revoked before review'});
+await plan('stale-generate','run.generate',{id:stale.id,version:1});
+let staleDetail=await detail(stale.id);
+await plan('stale-review','run.review',{id:stale.id,version:staleDetail.version,manifestHash:staleDetail.manifestHash,reason:'Review before qualification revocation'});
+await plan('qualification-revoke','qualification.revoke',{id:qualification.id,version:1,reason:'Synthetic revoked credential'});
+await check('H13 qualification change invalidates a reviewed plan atomically',async()=>{
+  const r=await detail(stale.id);assert.equal(r.sourceCurrent,false);assert.equal(r.canPublish,false);
+  const key=randomUUID();assert.equal((await request('hr',null,'run.publish',{id:r.id,version:r.version,manifestHash:r.manifestHash,idempotencyKey:key})).status,409);assert.equal((await request('hr',{view:'receipt',requestKey:key})).status,404);
+  assert.equal((await read('employee',{view:'forecast',startOn:staleDate,endOn:staleDate})).plannedNetMinutes,0);
+});
+await check('H14 bounded invalid dates, search, paging and unknown schema fields reject',async()=>{
+  for(const q of [{view:'forecast',startOn:day,endOn:'2027-01-01'},{view:'runs',page:0},{view:'candidates',search:'x'.repeat(161)}])assert.equal((await request('hr',q)).status,400);
+  assert.equal((await request('hr',null,'run.cancel',{id:stale.id,version:3,reason:'Unknown field should fail',overridePermission:true,idempotencyKey:randomUUID()})).status,400);
+});
+await check('H15 old roster source route preserves the planning worksite permission boundary',async()=>{
+  own??=await read('employee',{view:'publishedRun',id:run.id});
+  const query=new URLSearchParams({companyId:f.companyId,view:'source',personId,businessDate:day,recordType:'plan_item',id:own.choices[0].planItemId});
+  const response=await fetch(state.base+'/api/hr/roster?'+query,{headers:{Cookie:state.accounts.finance.cookie}});
+  assert.equal(response.status,404);assert.equal((await response.json()).data,undefined);
+});
+f.httpAcceptance={candidate,publishedRunId:run.id,staleRunId:stale.id,blockedRunId:blocked.id,profileId:profile.id};save();
+console.log(JSON.stringify({candidate,passed:results.length,failed:0}));

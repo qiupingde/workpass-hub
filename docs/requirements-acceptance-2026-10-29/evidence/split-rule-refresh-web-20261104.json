@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-04",
+  "codeBaseline": "b554e7ad",
+  "environment": "Chinese in-app browser, local current production build, isolated copied synthetic SQLite and local test proxy",
+  "steps": [
+    "Synthetic approved payroll previewed 100.01 SGD as 60.01 / 30.00 / 10.00.",
+    "After leaving and reopening the create tab, a proxy-injected 403 for rule reads showed a failure message and retry button; preview and draft-save were unavailable.",
+    "After removing the injected failure, retry loaded the rule; manually recalculating produced the same preview."
+  ],
+  "database": "Synthetic payroll remained approved with paid=0, bank reserved=0, and no split plan for that payroll.",
+  "limitations": [
+    "The browser tab switch did not trigger the intended background refetch; old preview was cleared by navigation before the 403. The in-place stale-preview case is covered by mocked component tests only.",
+    "403 was injected by a local proxy, not real permission revocation.",
+    "Single synthetic tenant and Chinese UI; no live bank, production, multi-session race or other language review.",
+    "Synthetic session was created directly in the copied database, not through the normal login flow."
+  ],
+  "serverEntrySha256": "d52b39a7e5478952ca31d0f508588239668e2ef1745f80a6e2fbc6d33046a455",
+  "events": "split-rule-refresh-web-20261104.log.txt"
+}

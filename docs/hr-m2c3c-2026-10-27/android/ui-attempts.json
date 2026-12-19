@@ -1,0 +1,588 @@
+{
+  "distinctMethods": 5,
+  "attempts": 17,
+  "passed": 16,
+  "failed": 1,
+  "runs": [
+    {
+      "phase": "employee",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T23:36:37.7596533+08:00",
+      "durationSeconds": 38.23,
+      "log": "logs/ui-employee-zh-CN-233637.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "testMethod": "employeePlansActualReferencePublishedHistoryAndExactSource",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-employee-zh-CN-233637-current-planned-separate.png",
+          "sha256": "dc4382f21561b00c19393ab174b5ef8d5609fd9e6e85dfeb068090c4bbe4ddfa"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-233637-current-actual-reference.png",
+          "sha256": "ec9895d219b4851ef08c0728ddd8bec24a089fefbe4395222df3e390a4405023"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-233637-published-page-two.png",
+          "sha256": "47a12725581c3dc7619603e9e5334a9b374fb3407cc03b36c150bb0805a7bb92"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-233637-saved-intershift-rest-distinct-from-breaks.png",
+          "sha256": "16e221903aff44430c7c2e2ab2c894a3d0a3b3d393ffbdee00dfebb0557284a8"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-233637-frozen-plan-current-actual.png",
+          "sha256": "16e221903aff44430c7c2e2ab2c894a3d0a3b3d393ffbdee00dfebb0557284a8"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-233637-exact-published-source.png",
+          "sha256": "26c52c2604f7ccbb31b8ba4de2cf0bcbbcfff26db6f1dea0a81c8e099a245318"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-233637-old-published-source-changed.png",
+          "sha256": "9f5482541923f049040ebd9b0bb32826228ded431f7f4fede1883bf5f541e022"
+        }
+      ],
+      "id": "C3C-UI-01"
+    },
+    {
+      "phase": "foreman",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T23:41:07.4248825+08:00",
+      "durationSeconds": 32.44,
+      "log": "logs/ui-foreman-zh-CN-234107.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "testMethod": "completeForemanReadsOnlyPersonalProjection",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-foreman-zh-CN-234107-complete-scope-current.png",
+          "sha256": "a075c36185d2c7cafe2fe8b0cf3288fc05fb26f6f899309dfabe963d3874b4ea"
+        },
+        {
+          "path": "screenshots/ui-foreman-zh-CN-234107-complete-scope-published.png",
+          "sha256": "8f0dc207f1291c7dc9bfc4c8bcc259ced5e23d6bbacef83a3be658c5b59a2b11"
+        }
+      ],
+      "id": "C3C-UI-02"
+    },
+    {
+      "phase": "restricted",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T23:42:05.3103256+08:00",
+      "durationSeconds": 30.89,
+      "log": "logs/ui-restricted-zh-CN-234204.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "testMethod": "incompleteScopeRejectsCompleteForecastAndExactPublishedRun",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-restricted-zh-CN-234204-partial-scope-rejected.png",
+          "sha256": "fc1892336651798dc4c87f87816a06b998690f7d6393fa2dafc05243c124d30e"
+        }
+      ],
+      "id": "C3C-UI-03"
+    },
+    {
+      "phase": "network",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T23:42:38.0683515+08:00",
+      "durationSeconds": 34.77,
+      "log": "logs/ui-network-zh-CN-234237.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "testMethod": "actualTcpFailureClearsSnapshotAndExactReadRecovers",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-network-zh-CN-234237-tcp-error-values-cleared.png",
+          "sha256": "13e7ee57e71946b7b4be096a2427d3d1d949dc8d2f527150edf26d7142cb63c5"
+        },
+        {
+          "path": "screenshots/ui-network-zh-CN-234237-exact-snapshot-restored.png",
+          "sha256": "ee9b1ef364475bc1273bff6d490a8af6e9e3c52fb3dd27a87044bf021bb66450"
+        }
+      ],
+      "id": "C3C-UI-04"
+    },
+    {
+      "phase": "revoke",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-27T23:43:48.4004113+08:00",
+      "durationSeconds": 31.27,
+      "log": "logs/ui-revoke-zh-CN-234348.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "testMethod": "revokedMembershipClearsPublishedPlanAndRestoredAccessReReads",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-revoke-zh-CN-234348-revoked-all-private-values-cleared.png",
+          "sha256": "ae502cc0daecc89aac872b0bad7b1d21e3715c27f3795c2cd3a6954be9008207"
+        },
+        {
+          "path": "screenshots/ui-revoke-zh-CN-234348-restored-fresh-exact-read.png",
+          "sha256": "b70cf9751ca2f80b89580ade8bd9885b15762002c04c5b6095ab3738b9992ad8"
+        }
+      ],
+      "id": "C3C-UI-05"
+    },
+    {
+      "phase": "employee",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T23:50:35.3692392+08:00",
+      "durationSeconds": 35.57,
+      "log": "logs/ui-employee-en-US-235035.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "caseSha256": "0dbd38874560deeb180dbdb8a2613e8572a3ae8aadc10efff1dc79d761ac6f98",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "01d998255fb6408de95514c81e5875a8c9ba493dee14c410ae86307755795dca",
+      "testMethod": "employeePlansActualReferencePublishedHistoryAndExactSource",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-employee-en-US-235035-current-planned-separate.png",
+          "sha256": "f4365839834c53a7d87361ce7fce043c6d6479f696f9e4b2cf97d0c0dd8ce2d1"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-235035-current-actual-reference.png",
+          "sha256": "8352c34be907a79aaa815c831369b13676dcdab46cd915cb5eb578fa69467dce"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-235035-published-page-two.png",
+          "sha256": "8f63ea7d4dd2066d0bf6804c5fa258955a341444e8dd5bef60ec62e15344f44c"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-235035-saved-intershift-rest-distinct-from-breaks.png",
+          "sha256": "deee4e4fa2958ee451c15b8a74291e14b7a1853e57d708c43b5202f99de71815"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-235035-frozen-plan-current-actual.png",
+          "sha256": "9c99e428ab50bcb2592430822e8062dd72defe54b9003f5df18fa7ff14122019"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-235035-exact-published-source.png",
+          "sha256": "98756257a6cb89803d18b85f1e9cec497fde5f3271821edb811aaacf132a38f4"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-235035-old-published-source-changed.png",
+          "sha256": "9240fea415fd45ce83913159def6ec5643c2afa33d429bc80a0e1a8800ada866"
+        }
+      ],
+      "id": "C3C-UI-06"
+    },
+    {
+      "phase": "foreman",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T23:51:12.7724739+08:00",
+      "durationSeconds": 28.18,
+      "log": "logs/ui-foreman-en-US-235112.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "caseSha256": "0dbd38874560deeb180dbdb8a2613e8572a3ae8aadc10efff1dc79d761ac6f98",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "01d998255fb6408de95514c81e5875a8c9ba493dee14c410ae86307755795dca",
+      "testMethod": "completeForemanReadsOnlyPersonalProjection",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-foreman-en-US-235112-complete-scope-current.png",
+          "sha256": "27d23868736c5ef127fa48ff233dd7465f787070fe875429cb05327079bc475f"
+        },
+        {
+          "path": "screenshots/ui-foreman-en-US-235112-complete-scope-published.png",
+          "sha256": "d60aafc2513c4c99f9429d959fa5d4dc922604e23a58d557430f9ab7b5f87c68"
+        }
+      ],
+      "id": "C3C-UI-07"
+    },
+    {
+      "phase": "restricted",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T23:51:43.3099945+08:00",
+      "durationSeconds": 27.65,
+      "log": "logs/ui-restricted-en-US-235143.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "caseSha256": "0dbd38874560deeb180dbdb8a2613e8572a3ae8aadc10efff1dc79d761ac6f98",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "01d998255fb6408de95514c81e5875a8c9ba493dee14c410ae86307755795dca",
+      "testMethod": "incompleteScopeRejectsCompleteForecastAndExactPublishedRun",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-restricted-en-US-235143-partial-scope-rejected.png",
+          "sha256": "a4ac258ea5ad74f8ddf8cdcd19f0daeba240576d4ba3f87526a494c58577b020"
+        }
+      ],
+      "id": "C3C-UI-08"
+    },
+    {
+      "phase": "network",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T23:52:12.8704051+08:00",
+      "durationSeconds": 35.18,
+      "log": "logs/ui-network-en-US-235212.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "caseSha256": "0dbd38874560deeb180dbdb8a2613e8572a3ae8aadc10efff1dc79d761ac6f98",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "01d998255fb6408de95514c81e5875a8c9ba493dee14c410ae86307755795dca",
+      "testMethod": "actualTcpFailureClearsSnapshotAndExactReadRecovers",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-network-en-US-235212-tcp-error-values-cleared.png",
+          "sha256": "fc009092a9fc794bec3f633e27d4a2d873ae45585a6664176eff6afbf5e23d02"
+        },
+        {
+          "path": "screenshots/ui-network-en-US-235212-exact-snapshot-restored.png",
+          "sha256": "82944e7b412cd1272a24bb3ce7124a13fd90063d1cb1ae6d1207dd96b40ce8c3"
+        }
+      ],
+      "id": "C3C-UI-09"
+    },
+    {
+      "phase": "revoke",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-27T23:53:30.0898351+08:00",
+      "durationSeconds": 29.14,
+      "log": "logs/ui-revoke-en-US-235329.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate1",
+      "caseFile": "android-cases.json",
+      "caseSha256": "0dbd38874560deeb180dbdb8a2613e8572a3ae8aadc10efff1dc79d761ac6f98",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "01d998255fb6408de95514c81e5875a8c9ba493dee14c410ae86307755795dca",
+      "testMethod": "revokedMembershipClearsPublishedPlanAndRestoredAccessReReads",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-revoke-en-US-235329-revoked-all-private-values-cleared.png",
+          "sha256": "b024058fcf91f8f0955faa5a07a7fd37be23b807373d68762d30c207a87adcef"
+        },
+        {
+          "path": "screenshots/ui-revoke-en-US-235329-restored-fresh-exact-read.png",
+          "sha256": "5770fb552810b1cd379b1c4e66e66e680d85a6b0071bbdb60bd954ffcdd1a472"
+        }
+      ],
+      "id": "C3C-UI-10"
+    },
+    {
+      "phase": "employee",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-28T00:09:22.4479866+08:00",
+      "durationSeconds": 46.51,
+      "log": "logs/ui-employee-zh-CN-000921.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate3",
+      "caseFile": "android-final-cases.json",
+      "caseSha256": "99430a90d1565357ccf04b8b234eb563ad8b171b4503acbf61597b9ef8e5488b",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "0b99e726fe4bd500cc24d600c918389463ccf2d2575d48386a9eb1161d7e0a57",
+      "testMethod": "employeePlansActualReferencePublishedHistoryAndExactSource",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-current-planned-separate.png",
+          "sha256": "610f06c0cf15b492e4764e07a32f8fdba2510302996e2fac6915fed7718793f6"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-current-actual-reference.png",
+          "sha256": "bbfa5e6860f3a1db1ec99d181ba3a1f48e91aa5e5079bdeb0c68ef0ded69cd3b"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-published-page-two.png",
+          "sha256": "208b607c87b64d35b37daa77243e7d5df0fafa28cc988028e8ddb4c2c7188537"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-saved-intershift-rest-distinct-from-breaks.png",
+          "sha256": "db684d25992b60ac7aa3a295b3e21f6336bf5db6adf474f23c5fd915e073ca61"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-frozen-plan-current-actual.png",
+          "sha256": "db684d25992b60ac7aa3a295b3e21f6336bf5db6adf474f23c5fd915e073ca61"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-exact-published-source.png",
+          "sha256": "02bf157c2962299e3ec8a4da62d865085048093c1b83ad508c2f650f44381565"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-old-published-source-changed.png",
+          "sha256": "565202cf34d8a5af5fb5575f35e242b0da15fe2f54e6cbba2833c878916ae0eb"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-current-actual-minutes.png",
+          "sha256": "02c1cb333fb4a699137986786b6935545c7adfc2169384d3fbe1915ab3c28f82"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-000921-frozen-actual-minutes.png",
+          "sha256": "2cf974c0d5df6075a15050c1df3989cd3b9dfc8f23486a0e04b5bd762017a957"
+        }
+      ],
+      "id": "C3C-UI-11"
+    },
+    {
+      "phase": "restricted",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-28T00:10:12.0300564+08:00",
+      "durationSeconds": 33.94,
+      "log": "logs/ui-restricted-zh-CN-001011.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate3",
+      "caseFile": "android-final-cases.json",
+      "caseSha256": "99430a90d1565357ccf04b8b234eb563ad8b171b4503acbf61597b9ef8e5488b",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "0b99e726fe4bd500cc24d600c918389463ccf2d2575d48386a9eb1161d7e0a57",
+      "testMethod": "incompleteScopeRejectsCompleteForecastAndExactPublishedRun",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-restricted-zh-CN-001011-partial-scope-rejected.png",
+          "sha256": "fadfc2cbc6a4afd6b8b426e6d34852b10397c1f92cdeb26d1f76983018a3b8b2"
+        }
+      ],
+      "id": "C3C-UI-12"
+    },
+    {
+      "phase": "employee",
+      "locale": "zh-CN",
+      "passed": false,
+      "startedAt": "2026-10-28T00:10:48.9799643+08:00",
+      "durationSeconds": 31.97,
+      "log": "logs/ui-employee-zh-CN-001048.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate3",
+      "caseFile": "android-night-cases.json",
+      "caseSha256": "eace43cd5e08ca0f5cdafaf60943294549cc9d7bbd071b9d93303599c17c44fc",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "0b99e726fe4bd500cc24d600c918389463ccf2d2575d48386a9eb1161d7e0a57",
+      "testMethod": "employeePlansActualReferencePublishedHistoryAndExactSource",
+      "supplementalNight": true,
+      "countingNote": "Repeat of employee method with independent overnight fixture",
+      "screenshots": [],
+      "id": "C3C-UI-13"
+    },
+    {
+      "phase": "employee",
+      "locale": "zh-CN",
+      "passed": true,
+      "startedAt": "2026-10-28T00:13:15.7252104+08:00",
+      "durationSeconds": 21.04,
+      "log": "logs/ui-employee-zh-CN-001315.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate3",
+      "caseFile": "android-night-cases.json",
+      "caseSha256": "eace43cd5e08ca0f5cdafaf60943294549cc9d7bbd071b9d93303599c17c44fc",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "d816181346b9878584e442264cb856da4e77623282772b542a3580770db3324a",
+      "testMethod": "employeePlansActualReferencePublishedHistoryAndExactSource",
+      "supplementalNight": true,
+      "countingNote": "Repeat of employee method with independent overnight fixture",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-current-planned-separate.png",
+          "sha256": "6abb91d6e52727fe08c61ca708faae1b4ecc89bbfef159803883772f8293376f"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-current-actual-reference.png",
+          "sha256": "63a150feb2f35ad840d5908308ffda5ba2fb126c96848c5772393c20a06e2fcb"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-saved-intershift-rest-distinct-from-breaks.png",
+          "sha256": "252669b10adbfdb1dc444d8ed0220b3cf5e2cc1ccd3ccc4c16a7ebe2d90c26ee"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-frozen-plan-current-actual.png",
+          "sha256": "252669b10adbfdb1dc444d8ed0220b3cf5e2cc1ccd3ccc4c16a7ebe2d90c26ee"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-exact-published-source.png",
+          "sha256": "8419f1327237ae92ca7de0585affb7c1be0ef804510028d9e861b42f004cf5de"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-current-day-2026-12-15.png",
+          "sha256": "63a150feb2f35ad840d5908308ffda5ba2fb126c96848c5772393c20a06e2fcb"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-current-day-2026-12-16.png",
+          "sha256": "5169fa88b5d8f53d9b79b2ca1606e5976c4e1ff6e4e18afd22cca96c81e6f080"
+        },
+        {
+          "path": "screenshots/ui-employee-zh-CN-001315-frozen-day-2026-12-15.png",
+          "sha256": "63eda9fc0547e94eb98cf3bad092e15304160efeb9ae7bda0ee4531ed6c1e370"
+        }
+      ],
+      "id": "C3C-UI-14"
+    },
+    {
+      "phase": "employee",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-28T00:13:39.3331215+08:00",
+      "durationSeconds": 36.2,
+      "log": "logs/ui-employee-en-US-001339.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate3",
+      "caseFile": "android-final-cases.json",
+      "caseSha256": "99430a90d1565357ccf04b8b234eb563ad8b171b4503acbf61597b9ef8e5488b",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "d816181346b9878584e442264cb856da4e77623282772b542a3580770db3324a",
+      "testMethod": "employeePlansActualReferencePublishedHistoryAndExactSource",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-employee-en-US-001339-current-planned-separate.png",
+          "sha256": "585f4fe74b1be17ff19104d2c4c31548b4be2ff77918c50d36fd41eebb54ce61"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-current-actual-reference.png",
+          "sha256": "1633df075a38d28763fd8abce063c92481553834ddf0f9f72c0e1e19758bd679"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-published-page-two.png",
+          "sha256": "3f7cd9ce0c4321f1561ff1c77c9beef9f8909451ab1f5a0564d2dbe4d1086d39"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-saved-intershift-rest-distinct-from-breaks.png",
+          "sha256": "6b7f784d115853d87a3ea04b6f55d76848fcf5edb0b12c92d68481e72543e5e8"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-frozen-plan-current-actual.png",
+          "sha256": "77cc8914379662926e6bccec35431f9bb61e3e993dd83140edb37f327bd90d9b"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-exact-published-source.png",
+          "sha256": "5c399c79c6839b21bb6a08eb6e47b1568f2b471710a6423e8a51d9d6cbf7b01b"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-old-published-source-changed.png",
+          "sha256": "b179cf13626cb1f748e93f85f9bb4a71ceeb30b5210ad2d851f992fb6c61c25e"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-current-actual-minutes.png",
+          "sha256": "f077afcfd05b454a4ade1eddda8b33025c3c9a71bf51be3d5166c2ac19605a45"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001339-frozen-actual-minutes.png",
+          "sha256": "deafff12e2855f612eb7623f61cc654d43a52f09455dc930791b197485a25881"
+        }
+      ],
+      "id": "C3C-UI-15"
+    },
+    {
+      "phase": "restricted",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-28T00:14:17.4875291+08:00",
+      "durationSeconds": 27.15,
+      "log": "logs/ui-restricted-en-US-001417.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate3",
+      "caseFile": "android-final-cases.json",
+      "caseSha256": "99430a90d1565357ccf04b8b234eb563ad8b171b4503acbf61597b9ef8e5488b",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "d816181346b9878584e442264cb856da4e77623282772b542a3580770db3324a",
+      "testMethod": "incompleteScopeRejectsCompleteForecastAndExactPublishedRun",
+      "supplementalNight": false,
+      "countingNote": "One actual method execution; requirement groups do not increase test count",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-restricted-en-US-001417-partial-scope-rejected.png",
+          "sha256": "098efb27e4a11200a32126ef1ea98936cbad8f2f3c59c8ecbfbeca64d6607d4e"
+        }
+      ],
+      "id": "C3C-UI-16"
+    },
+    {
+      "phase": "employee",
+      "locale": "en-US",
+      "passed": true,
+      "startedAt": "2026-10-28T00:14:46.4469498+08:00",
+      "durationSeconds": 34.76,
+      "log": "logs/ui-employee-en-US-001446.txt",
+      "device": "Android 36 x86_64 emulator",
+      "serverCandidate": "candidate3",
+      "caseFile": "android-night-cases.json",
+      "caseSha256": "eace43cd5e08ca0f5cdafaf60943294549cc9d7bbd071b9d93303599c17c44fc",
+      "mainApkSha256": "7a8d9434582d5c3dcfa74b4fac4c18b09b38b660bbc4cf2a37f967b39c30115b",
+      "testApkSha256": "d816181346b9878584e442264cb856da4e77623282772b542a3580770db3324a",
+      "testMethod": "employeePlansActualReferencePublishedHistoryAndExactSource",
+      "supplementalNight": true,
+      "countingNote": "Repeat of employee method with independent overnight fixture",
+      "screenshots": [
+        {
+          "path": "screenshots/ui-employee-en-US-001446-current-planned-separate.png",
+          "sha256": "b3eb94f9b76c8efb59736595fc8f0e2f356603309c8f03e028ae452a31090570"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001446-current-actual-reference.png",
+          "sha256": "3a0efd1f5a0fc69e3588c08f3551a340e1c4d68472ce84b50e27806aaadc4223"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001446-saved-intershift-rest-distinct-from-breaks.png",
+          "sha256": "d0daf8a1cb4ea6de9a36f318e21a3640fc1a7516cf079258e17603f044ee23fe"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001446-frozen-plan-current-actual.png",
+          "sha256": "733a1a3ac617372768599aad6eda842a9fa1e2fb0fb2eb370bf27923d67355b9"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001446-exact-published-source.png",
+          "sha256": "a4a282e672cfd0d3496ba68786728b50bc33c8586149595b128551e34a23649b"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001446-current-day-2026-12-15.png",
+          "sha256": "002a9a8840e954661b819d63af8ab0578f31ada3bae9f1dfb43601f697fd9234"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001446-current-day-2026-12-16.png",
+          "sha256": "3e6d0213760a012920360b2c88111cf79e69756fa193dad656512e01da2f8b10"
+        },
+        {
+          "path": "screenshots/ui-employee-en-US-001446-frozen-day-2026-12-15.png",
+          "sha256": "3517f5eced5e57e9d7139342bddd5317721b41c205e4ebde190656b213c2e084"
+        }
+      ],
+      "id": "C3C-UI-17"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+✔ PS01 real generate-review-publish retains one C2 plan and replay; forecast stays separate from actual (454.2711ms)
+✔ PS02 generated C2 plans cannot bypass review through any ordinary mutation (281.4446ms)
+✔ PS03 skill revocation after review makes the exact source stale and leaves no schedule/receipt (342.5033ms)
+✔ PS04 a new approved leave phantom invalidates the reviewed problem and full regeneration proves no solution (397.989ms)
+✔ PS05 manual occupied unknown-site source and explicit day lock cannot be overwritten (652.4199ms)
+✔ PS06 cross-company demand and non-manager writes are rejected without widening membership (457.6838ms)
+✔ PS07 full all-matching selection is fixed across pages and 101 people is rejected without truncation (820.6069ms)
+✔ PS08 failed final atomic guard leaves no partial C2 assignments or publication receipt (344.6919ms)
+✖ PS09 actual usage remains a separate current reference; private other-site work is withheld from the foreman (389.6951ms)
+✔ PS10 published historical forecast survives an explicit C2 withdrawal without inventing current assignments (438.1166ms)
+✔ PS11 historical overnight scope requires the original site on both dates, not a different next-day site (471.7796ms)
+✔ PS12 simultaneous reviewed runs cannot both occupy the same person and date (492.0834ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12303.7129
+
+✖ failing tests:
+
+test at tests\hr-roster-planning.test.ts:1:10461
+✖ PS09 actual usage remains a separate current reference; private other-site work is withheld from the foreman (389.6951ms)
+  ZodError: [
+    {
+      "expected": "string",
+      "code": "invalid_type",
+      "path": [
+        "expectedCurrentId"
+      ],
+      "message": "Invalid input: expected string, received undefined"
+    },
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "expectedCurrentPolicyId"
+      ],
+      "path": [],
+      "message": "Unrecognized key: \"expectedCurrentPolicyId\""
+    }
+  ]
+      at workLimitPolicyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\work-limits\policies.ts:158:31)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-planning.test.ts:430:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

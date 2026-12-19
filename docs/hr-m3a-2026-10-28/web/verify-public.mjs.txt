@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const base='docs/hr-m3a-2026-10-28';
+const manifestPath=base+'/web-manifest.json';
+const refresh=process.argv.includes('--refresh');
+const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const meta=p=>({path:p,bytes:fs.statSync(p).size,sha256:sha(p)});
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(x=>x.isDirectory()?walk(p+'/'+x.name):[p+'/'+x.name]);
+const frozen=JSON.parse(fs.readFileSync(base+'/web/development/source-manifest-v2.json','utf8'));
+for(const x of [...frozen.runtime,...frozen.focusedTests])if(sha(x.path)!==x.sha256)throw Error('Frozen C3 Web runtime/test changed '+x.path);
+const focused=base+'/web/development/client-tests-c3-labels-final-2.txt';
+if(sha(focused)!==frozen.evidence[0].sha256)throw Error('Executed focused log changed');
+for(const dir of ['web-recovery','capacity']){
+ const inner=JSON.parse(fs.readFileSync(base+'/'+dir+'/manifest.json','utf8'));
+ for(const x of inner.files)if(sha(base+'/'+dir+'/'+x.path)!==x.sha256)throw Error('Inner fixed metadata mismatch '+dir+'/'+x.path);
+}
+const files=[...walk(base+'/web'),...walk(base+'/web-recovery'),...walk(base+'/capacity'),...['web-results.md','web-results.json','web-security-review.md','requirements-scope.md','requirements-scope.json'].map(x=>base+'/'+x)].sort();
+const prior=fs.existsSync(manifestPath)?JSON.parse(fs.readFileSync(manifestPath,'utf8')):null;
+const immutablePaths=files.filter(p=>p.includes('/web/native/')||p.endsWith('/web/attempts.ndjson')||p.includes('/web/development/')||p.includes('/web-recovery/')||(p.includes('/capacity/')&&!p.endsWith('/README.md')&&!p.endsWith('/manifest.json')));
+const immutableArtifacts=prior?.immutableArtifacts??immutablePaths.map(meta);
+for(const x of immutableArtifacts)if(sha(x.path)!==x.sha256)throw Error('Historical execution artifact changed '+x.path);
+const matrixPath=base+'/requirements-scope.json';
+const matrix=JSON.parse(fs.readFileSync(matrixPath,'utf8'));
+if([matrix.originalRequirements.length,matrix.checkpoints.length,matrix.screenshots.length].join('/')!=='103/181/32')throw Error('Incomplete inherited requirements');
+if(refresh){
+ for(const row of matrix.rows)for(const e of row.codeEvidence)e.sha256=sha(e.path);
+ fs.writeFileSync(matrixPath,JSON.stringify(matrix,null,2)+'\n');
+} else for(const row of matrix.rows)for(const e of row.codeEvidence)if(sha(e.path)!==e.sha256)throw Error('Current delivery code metadata stale '+e.path);
+const web=JSON.parse(fs.readFileSync(base+'/web-results.json','utf8'));
+for(const c of web.cases)for(const e of c.evidence)if(!fs.existsSync(base+'/'+e))throw Error('Missing case evidence '+e);
+const android=JSON.parse(fs.readFileSync(base+'/android/ui-cases.json','utf8'));
+for(const row of matrix.rows){for(const id of row.actualWeb.caseIds)if(!web.cases.some(x=>x.id===id))throw Error('Unknown Web case '+id);for(const id of row.actualAndroid.caseIds)if(!android.cases.some(x=>x.id===id))throw Error('Unknown Android case '+id);}
+const broken=[];let links=0;
+for(const file of files.filter(p=>p.endsWith('.md')&&!p.includes('/web/development/'))){
+ const text=fs.readFileSync(file,'utf8');for(const m of text.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)){
+  const target=m[1].replace(/^<|>$/g,'').split('#')[0];if(!target||/^[a-z]+:\/\//i.test(target))continue;
+  const absolute=path.resolve(path.dirname(file),target);links++;if(!fs.existsSync(absolute)&&!(refresh&&absolute===path.resolve(manifestPath)))broken.push({file,target});
+ }
+}
+if(broken.length)throw Error('Broken links '+JSON.stringify(broken));
+const artifacts=files.map(meta);
+const summary={schema:1,pathBase:'repository root for runtime, focusedTestSources, artifacts and immutableArtifacts',execution:'Web native candidate2 and candidate3, never relabelled as later formatting candidate; focused10 candidate3',frozenRuntimeManifest:meta(base+'/web/development/source-manifest-v2.json'),runtime:frozen.runtime,focusedTestSources:frozen.focusedTests,immutableArtifacts,artifacts,verification:{runtimeMatches:frozen.runtime.length,focusedTestSourcesMatch:frozen.focusedTests.length,focusedCases:10,artifactFiles:artifacts.length,immutableArtifactFiles:immutableArtifacts.length,caseEvidenceLinksChecked:web.cases.reduce((n,c)=>n+c.evidence.length,0),markdownFileLinksChecked:links,inherited:[103,181,32],webAssertionGroups:16,caseCountIsNotCompletionRate:true}};
+if(refresh||!prior)fs.writeFileSync(manifestPath,JSON.stringify(summary,null,2)+'\n');
+else {for(const x of prior.artifacts)if(!fs.existsSync(x.path)||sha(x.path)!==x.sha256)throw Error('Public artifact metadata stale '+x.path);if(prior.artifacts.length!==artifacts.length)throw Error('Artifact set changed');}
+console.log(JSON.stringify({mode:refresh?'refresh_mutable_metadata_only':'verify',...summary.verification}));

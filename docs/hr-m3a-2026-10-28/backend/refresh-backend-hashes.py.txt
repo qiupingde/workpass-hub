@@ -1,0 +1,68 @@
+"""Refresh current metadata after reviewed formatting, never historical execution bytes."""
+from pathlib import Path
+import hashlib
+import json
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+PUBLIC = ROOT / 'docs/hr-m3a-2026-10-28/backend'
+VERIFY = '--verify' in sys.argv
+EVIDENCE_ONLY = '--evidence-only' in sys.argv
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+def write(path, value):
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+manifest_path = PUBLIC / 'backend-security-final-sources.json'
+manifest = read(manifest_path)
+results = read(PUBLIC / 'backend-results.json')
+errors = []
+
+# Frozen execution snapshots are immutable even in refresh mode.
+for row in results['executionSnapshots']:
+    if sha(PUBLIC / row['path']) != row['sha256']:
+        errors.append('Historical execution snapshot changed: ' + row['path'])
+if errors:
+    raise SystemExit('\n'.join(errors))
+
+for row in manifest['productionFiles'] + manifest['testSources']:
+    source = ROOT / row['path']
+    actual = sha(source)
+    if (VERIFY or EVIDENCE_ONLY) and actual != row['sha256']:
+        errors.append('Current source metadata mismatch: ' + row['path'])
+    if not VERIFY and not EVIDENCE_ONLY:
+        row.update(sha256=actual, bytes=source.stat().st_size)
+
+if not VERIFY and not EVIDENCE_ONLY:
+    write(manifest_path, manifest)
+    write(ROOT / 'work/m3a/backend-security-final-sources.json', manifest)
+    for md in [PUBLIC / 'backend-security-final.md', ROOT / 'work/m3a/backend-security-final.md']:
+        body = md.read_text(encoding='utf-8')
+        for row in manifest['productionFiles'] + manifest['testSources']:
+            path = re.escape(row['path'])
+            body = re.sub(r'(`' + path + r'`\s*\|\s*`)[a-f0-9]{64}(`)', lambda m: m[1] + row['sha256'] + m[2], body)
+            body = re.sub(r'(`' + path + r'`：`)[a-f0-9]{64}(`)', lambda m: m[1] + row['sha256'] + m[2], body)
+        md.write_text(body, encoding='utf-8')
+
+evidence_path = PUBLIC / 'backend-evidence.json'
+evidence_files = sorted(p for p in PUBLIC.iterdir() if p.is_file() and p != evidence_path)
+evidence_files.append(PUBLIC.parent / 'backend-results.md')
+if VERIFY:
+    saved = read(evidence_path)
+    for row in saved['files']:
+        if sha(ROOT / row['path']) != row['sha256']:
+            errors.append('Evidence mismatch: ' + row['path'])
+    if {row['path'] for row in saved['files']} != {p.relative_to(ROOT).as_posix() for p in evidence_files}:
+        errors.append('Evidence file inventory mismatch')
+else:
+    write(evidence_path, {'files': [{'path': p.relative_to(ROOT).as_posix(), 'bytes': p.stat().st_size, 'sha256': sha(p)} for p in evidence_files]})
+
+if errors:
+    raise SystemExit('\n'.join(errors))
+print(json.dumps({'mode': 'verify' if VERIFY else 'refresh', 'productionFiles': len(manifest['productionFiles']), 'testSources': len(manifest['testSources']), 'evidenceFiles': len(evidence_files), 'ok': True}))

@@ -1,0 +1,111 @@
+{
+  "startedAt": "2026-10-26T10:37:21.318Z",
+  "transport": "Existing Node localhost:3108 -> real Python localhost:8092 HTTP",
+  "newIsolatedCompany": true,
+  "authentication": "Existing non-Android learning fixture cookies; no login requests",
+  "sampleSource": "Previously authorized fixed upstream MiniVision public image_T1.jpg / image_F1.jpg fixtures",
+  "sampleSha256": {
+    "T1": "f4455149f488f76205fdee5499ec5261d08ef6279a1cff7b778ea85405331e94",
+    "F1": "4b11b5d7a8a8e4a88f5f16a5426a0a7692e39e5bb45bb03b4ebe5e1606336860"
+  },
+  "limitations": [
+    "Static public fixtures, not a live person or a measured attack dataset.",
+    "Same-sample matching and one rejected F1 fixture do not measure accuracy, PAD resistance, APCER/BPCER, freshness or trusted camera capture.",
+    "No Android camera path, GPS, device integrity or screen/print/video attacks are certified by this run."
+  ],
+  "steps": [
+    {
+      "name": "real-python-health",
+      "at": "2026-10-26T10:37:21.341Z",
+      "status": "passed",
+      "recognitionReady": true,
+      "livenessAvailable": true,
+      "modelVersion": "sface-2021dec:0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79"
+    },
+    {
+      "name": "new-isolated-fixture",
+      "at": "2026-10-26T10:37:21.436Z",
+      "status": "passed",
+      "companyId": "7e21937c-845d-4206-9c7a-bee78ce526ae",
+      "personId": "a1cb24ce-7994-41ae-96c9-58042db1b76d",
+      "siteId": "ed39d7f0-dc60-402a-9a45-b3367bef4b39",
+      "androidCompanyUntouched": true
+    },
+    {
+      "name": "enroll-awaits-independent-review",
+      "at": "2026-10-26T10:37:21.556Z",
+      "status": "passed",
+      "profileStatus": "pending",
+      "liveness": {
+        "status": "passed",
+        "score": 0.9998787641525269,
+        "threshold": 0.8,
+        "modelVersion": "minifasnet-v2-v1se:33920d77a7bcc05e60c4c57f5de2ea9da4589935d9bed4de2e5565c30cbd6c09"
+      },
+      "hrThumbnailAvailable": true,
+      "encryptedTemplateNotExposed": true
+    },
+    {
+      "name": "independent-hr-approval",
+      "at": "2026-10-26T10:37:21.575Z",
+      "status": "passed",
+      "profileStatus": "active",
+      "reviewPhotoDeleted": true
+    },
+    {
+      "name": "F1-fixture-rejected",
+      "at": "2026-10-26T10:37:21.664Z",
+      "status": "passed",
+      "accepted": false,
+      "matched": false,
+      "identityScore": 0.19412025809288025,
+      "liveness": {
+        "status": "failed",
+        "score": 0.2285812348127365,
+        "threshold": 0.8,
+        "modelVersion": "minifasnet-v2-v1se:33920d77a7bcc05e60c4c57f5de2ea9da4589935d9bed4de2e5565c30cbd6c09"
+      },
+      "successfulPunchCount": 0
+    },
+    {
+      "name": "clock-in-and-completed-session-retry",
+      "at": "2026-10-26T10:37:21.758Z",
+      "status": "passed",
+      "accepted": true,
+      "matched": true,
+      "identityScore": 1,
+      "liveness": {
+        "status": "passed",
+        "score": 0.9998787641525269,
+        "threshold": 0.8,
+        "modelVersion": "minifasnet-v2-v1se:33920d77a7bcc05e60c4c57f5de2ea9da4589935d9bed4de2e5565c30cbd6c09"
+      },
+      "samePunchOnRetry": true,
+      "serverOccurredAt": 1793011041741
+    },
+    {
+      "name": "clock-out-draft-and-completed-session-retry",
+      "at": "2026-10-26T10:39:01.246Z",
+      "status": "passed",
+      "accepted": true,
+      "matched": true,
+      "identityScore": 1,
+      "liveness": {
+        "status": "passed",
+        "score": 0.9998787641525269,
+        "threshold": 0.8,
+        "modelVersion": "minifasnet-v2-v1se:33920d77a7bcc05e60c4c57f5de2ea9da4589935d9bed4de2e5565c30cbd6c09"
+      },
+      "samePunchOnRetry": true,
+      "sameDraftOnRetry": true,
+      "draftStatus": "draft",
+      "draftNormalMinutes": 1,
+      "totalSuccessfulPunches": 2
+    }
+  ],
+  "companyId": "7e21937c-845d-4206-9c7a-bee78ce526ae",
+  "personId": "a1cb24ce-7994-41ae-96c9-58042db1b76d",
+  "siteId": "ed39d7f0-dc60-402a-9a45-b3367bef4b39",
+  "finishedAt": "2026-10-26T10:39:01.247Z",
+  "status": "passed"
+}

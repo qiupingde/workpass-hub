@@ -1,0 +1,19 @@
+{
+  "recordedOn": "2026-10-28",
+  "kind": "tool restriction, not a product failure",
+  "sequence": [
+    {
+      "tool": "mcp__cua_repl.js",
+      "operation": "cua.getState()",
+      "relevantResult": "Browsers: Error: Local browser use is disabled in Work settings"
+    },
+    {
+      "tool": "mcp__cua_repl.js",
+      "operation": "cua.getApp(existing Chrome window)",
+      "relevantResult": "Computer Use has been stopped for this turn because it could not determine the current browser URL on Windows with enough confidence to enforce policy. Stop your work and send a final message noting why Computer Use ended."
+    }
+  ],
+  "scope": "No M3B2 native Web action was executed. No application credentials, URLs containing credentials, window inventory, personal apps or screenshots are retained here.",
+  "response": "Stopped Computer Use. Did not alter user settings or switch to CDP, external Playwright or another UI automation mechanism. Parent authorized continued HTTP service integration only.",
+  "remainingGap": "Actual rendered Web page interaction and visual acceptance are unverified. Component render tests and real HTTP acceptance must not be reported as native Web acceptance."
+}

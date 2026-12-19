@@ -1,0 +1,26 @@
+✔ WL01 unconfigured remains explicit; save limits aggregate across sites and rollback rejected writes (328.5886ms)
+✔ WL02 submit stage reserves once; approval has zero delta; reject releases occupation (373.947ms)
+✔ WL03 approval stage counts approved only; reductions stay allowed under a new stricter policy (404.0103ms)
+✔ WL04 new save without ID gets a fixed exception target, another reviewer, one consumption and exact replay (412.5655ms)
+✔ WL05 self review is forbidden both for requester and target-bound reviewer (311.4275ms)
+✔ WL13 authorized original save payload can omit optional defaults without changing the intent hash (362.6032ms)
+✔ WL14 approval and cancellation racing on one pending exception cannot both commit (262.8563ms)
+✔ WL15 new stricter policy permits reductions; unchanged work total cannot conceal increased overtime (283.9516ms)
+✔ WL16 one whole atomic unit evaluates net deltas after every change rather than blocking its temporary intermediate total (337.5205ms)
+✔ WL17 a policy published after preparation blocks the old no-policy plan and leaves no source revision (283.4069ms)
+✔ WL18 paginated history is a safe summary; no cached source freshness, private reasons or execution tokens (411.4997ms)
+✔ WL06 unrelated day preserves exception; same-day change and changing it back invalidate source (461.1003ms)
+✔ WL07 two prepared inserts cannot cross a shared cap; legal concurrent writes increment daily revision without loss (545.0686ms)
+✔ WL08 warn success and replay return transaction-time safe aggregates, not later totals (319.8074ms)
+✔ WL09 employee usage is exact and safe; cross company and withdrawn scope cannot read evaluation or receipt (482.1219ms)
+✔ WL10 exception privacy stays out of finance audit and replay payload conflicts cannot mutate history (313.2881ms)
+✔ WL11 revoked approver loses executable authorization while unchanged sources remain historically readable (377.6134ms)
+✔ WL12 a blocked tenth batch item rolls back the other nine; one exception consumes the complete unit (781.4116ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13214.2967

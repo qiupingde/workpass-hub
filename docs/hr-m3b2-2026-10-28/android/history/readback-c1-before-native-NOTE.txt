@@ -1,0 +1,1 @@
+The caseFileSha256 field in initial readback-c1-before-native.json hashed Buffer JSON instead of file bytes. Numeric/visibility assertions are valid, but this file-hash field must not be used as exact evidence. Corrected readback is c1-initial-readback-corrected. Native runner caseSha256 uses Get-FileHash and is unaffected.

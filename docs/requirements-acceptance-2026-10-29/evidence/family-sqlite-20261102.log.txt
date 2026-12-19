@@ -1,0 +1,43 @@
+✔ D1 migration numbering is contiguous apart from documented gaps (5.4751ms)
+✔ table rebuilds never qualify columns with the temporary __new_ table name (65.7535ms)
+✔ full D1 migration chain applies on an empty database and matches the Drizzle schema (15024.2387ms)
+﹣ full D1 migration chain applies with the system sqlite3 engine (0.2963ms) # sqlite3 CLI not installed; the static __new_ check still guards this
+✔ full D1 migration chain applies on local workerd D1, one batch per file (8218.2241ms)
+sqlite: legacy rows, default off, constraints and rollback verified
+d1: legacy rows, default off, constraints and rollback verified
+✔ family migration preserves prior people and rolls back failures on SQLite and local D1 (15361.6792ms)
+✔ family panel respects disabled state, read-only roles and translated labels (191.0449ms)
+✔ tenant opt-in, separate role permissions and encrypted idempotent family records (777.8574ms)
+✔ family read rechecks session, tenant setting and membership after decryption (316.972ms)
+✔ family writes fail atomically when the tenant turns off the feature (629.5963ms)
+✔ family ciphertext cannot be swapped across people or accepted as plaintext (606.7824ms)
+✔ family HTTP enforces sessions, tenant isolation and origin before writes (12986.8675ms)
+✔ family idempotency and optimistic version prevent duplicate and conflicting writes (274.8678ms)
+✔ family read refuses records changed or disabled after decryption (292.9079ms)
+✔ family secret loss and role permission revocation fail closed (618.9065ms)
+✔ family listing paginates stable same-timestamp records without crossing person or tenant (285.5315ms)
+✔ companies without role templates retain six role defaults; attendance permission preserved (65.1235ms)
+✔ company quick-start concurrent replay creates one company, owner, six role copies and one provenance row (79.7939ms)
+✔ quick-start company code uses the existing directory, is opt-in, and issues no credentials (99.3377ms)
+✔ concurrent public company code claims create only one complete tenant (65.7982ms)
+✔ template apply concurrent replay is once-only and creates no people or employee credentials (750.0171ms)
+✔ apply preserves existing role settings and company identity; template copies remain independent (432.6472ms)
+✔ every successful reuse key is bound and cannot later select a different template (150.2792ms)
+✔ changing a role policy after preview rejects the stale preview instead of changing its diff (82.3635ms)
+✔ concurrent reuse of two existing applications binds one payload to the new request key (187.8671ms)
+✔ leave management and assigned approval permissions use the same tenant-local resolver (154.5729ms)
+✔ effective revocation denies fresh writes and old in-flight writes without side effects (148.5841ms)
+✔ role CAS rejects stale and concurrent writes; escalation and locked capability removal denied (98.1372ms)
+✔ deleted membership cannot pass an atomic guard and membership role changes invalidate old contexts (177.9993ms)
+✔ administrator permissions cannot be removed and last administrator remains protected (64.5144ms)
+✔ tenant boundaries reject foreign company identities and central creation from bound host (104.761ms)
+✔ a failing application write rolls back all copied roles and company revision (106.6172ms)
+✔ failed quick-start rolls back company, owner and replay record together (62.0975ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 49593.8631

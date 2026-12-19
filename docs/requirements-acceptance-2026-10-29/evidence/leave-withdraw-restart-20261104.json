@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-04",
+  "environment": "Android 8 emulator, isolated app ID, synthetic SQLite tenant and local proxy",
+  "scenario": "A successful cancellation response is dropped; application is force-stopped, restarted, and retries the saved original request.",
+  "stageOne": "passed",
+  "stageTwo": "passed",
+  "proxyReusedOriginalKey": true,
+  "database": {
+    "status": "cancelled",
+    "version": 2,
+    "cancellationReceipts": 1,
+    "reserveEntries": 1,
+    "releaseEntries": 1,
+    "minutesEach": 480
+  },
+  "androidKeystore": "1 instrumentation test passed",
+  "journalTests": "2 JVM tests passed",
+  "capabilityCompatibility": "1 JVM test passed",
+  "appSha256": "ee558510cd38e2762e349fea7b9ede4d088512811136a05d94d79d7ee29e3980",
+  "testApkSha256": "39c5c74abfb322800b85cd6e871661e7641a87f022476bf6870cad52922ea46c",
+  "limitations": [
+    "Synthetic response loss is not a physical network outage.",
+    "Single emulator and tenant; no real-device or production deployment validation.",
+    "Uninstall, keystore loss, permanent server downgrade and all permission-change races were not tested.",
+    "Translations have not received native-speaker review."
+  ]
+}

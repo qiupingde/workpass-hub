@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import type { PayrollRounding } from '../../src/config/hr/payroll-calculation';
+import { allocatePayrollWindowComponent } from '../../src/modules/hr/payroll-windows/rounding';
+
+const label = process.argv[2];
+assert.match(label ?? '', /^[a-z][a-z0-9-]+$/);
+const output = `work/m3b1/oracle-${label}.json`;
+assert.ok(!existsSync(output), 'Keep each execution record.');
+const sha = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
+const inputs = [
+  'src/modules/hr/payroll-windows/rounding.ts',
+  'src/modules/hr/payroll-settlement/math-fractions.ts',
+  'src/config/hr/payroll-calculation.ts',
+  'work/m3b1/independent_oracle.py',
+  'work/m3b1/independent-oracle.json',
+  'work/m3b1/check-independent-oracle.ts',
+];
+const before = inputs.map(path => ({path, sha256: sha(path)}));
+const data = JSON.parse(readFileSync('work/m3b1/independent-oracle.json', 'utf8'));
+let events = 0;
+for (const vector of [...data.monthlyVectors, ...data.quantityVectors]) {
+  for (const event of vector.events) {
+    const actual = allocatePayrollWindowComponent({
+      priorExactMinorUnits: event.exactBefore,
+      priorRoundedCents: event.centsBefore,
+      currentExactMinorUnits: event.exactThis,
+      rounding: vector.rounding as PayrollRounding,
+    });
+    assert.deepEqual(actual.prior.exactMinorUnits, event.exactBefore);
+    assert.deepEqual(actual.current.exactMinorUnits, event.exactThis);
+    assert.deepEqual(actual.cumulative.exactMinorUnits, event.exactAfter);
+    assert.equal(actual.current.allocatedCents, event.amountCents);
+    assert.equal(actual.cumulative.roundedCents, event.centsAfter);
+    events++;
+  }
+}
+for (const vector of data.crossMonthVectors) {
+  for (const month of vector.monthlyGroups) {
+    const actual = allocatePayrollWindowComponent({
+      priorExactMinorUnits: {numerator:'0',denominator:'1'}, priorRoundedCents:0,
+      currentExactMinorUnits:month.exactMinorUnits, rounding:'half_up',
+    });
+    assert.equal(actual.current.allocatedCents, month.amountCents);
+    events++;
+  }
+}
+assert.deepEqual(inputs.map(path => ({path, sha256: sha(path)})), before);
+const result = { status:'passed', counts:data.counts, allocationsCompared:events,
+  scope:'Arithmetic function only; Python Fraction expectations. Not calendar-source, database, API, UI, or permission acceptance.', inputs:before };
+writeFileSync(output, JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({status:result.status,counts:result.counts,allocationsCompared:events}));

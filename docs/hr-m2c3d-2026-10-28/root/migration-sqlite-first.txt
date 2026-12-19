@@ -1,0 +1,15 @@
+✖ C3D migration preserves all legacy columns and FK history, rolls back on failure, and enforces funding invariants (13931.4651ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16425.8257
+
+✖ failing tests:
+
+test at tests\hr-leave-entitlements-migration.test.ts:1:892
+✖ C3D migration preserves all legacy columns and FK history, rolls back on failure, and enforces funding invariants (13931.4651ms)
+  [Error: EBUSY: resource busy or locked, unlink 'C:\Users\ADMINI~1\AppData\Local\Temp\workpass-c3d-migration-5RVvRk\baseline.db'] { errno: -4082, code: 'EBUSY', syscall: 'unlink', path: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\workpass-c3d-migration-5RVvRk\\baseline.db' }

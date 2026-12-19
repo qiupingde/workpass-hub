@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash, randomUUID } from 'node:crypto';
+
+const base=process.env.M3B2_FOLLOWUP_BASE;
+assert.equal(base,'http://127.0.0.1:3228');
+assert.equal(process.env.M3B2_SERVER_CANDIDATE,'candidate3');
+assert.equal(process.argv[2],'verify');
+const state=JSON.parse(readFileSync('work/m3b2/web-fixture/private.json','utf8'));
+const prior=JSON.parse(readFileSync('docs/hr-m3b2-2026-10-28/web/candidate1/final-readback.json','utf8'));
+const f=state.companies.web, directory='work/m3b2/web-candidate3';
+mkdirSync(directory,{recursive:true});
+const hash=x=>createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x)).digest('hex');
+const proof=x=>appendFileSync(`${directory}/http-proof.ndjson`,JSON.stringify({at:new Date().toISOString(),candidate:'candidate3',...x})+'\n');
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function request(path,params,action,data,role='finance',expected=200){
+  assert.ok(['payroll-adjustments','payroll-windows','workspace','command'].includes(path));
+  const body=action?JSON.stringify({companyId:f.companyId,action,data}):undefined;
+  const url=`${base}/api/hr/${path}`+(action?'':'?'+new URLSearchParams({companyId:f.companyId,...params}));
+  for(let attempt=0;attempt<4;attempt++){
+    if(action)await wait(1600);
+    const response=await fetch(url,{method:action?'POST':'GET',headers:{Origin:base,Cookie:state.accounts[role].cookie,'Content-Type':'application/json','X-HR-Locale':'en'},body,signal:AbortSignal.timeout(45000)});
+    const text=await response.text();
+    proof({endpoint:path,view:params?.view??params?.section??null,action:action??null,role,status:response.status,requestHash:hash(body??url),responseHash:hash(text)});
+    if(response.status===429&&attempt<3){await wait(45000);continue;}
+    assert.equal(response.status,expected,`${path}/${action??params?.view}: HTTP status`);
+    const json=JSON.parse(text);
+    if(expected===200)assert.equal(json.code,0);
+    return json.data;
+  }
+  throw Error('Bounded explicit rate-limit retry exhausted');
+}
+const get=(path,params,role)=>request(path,params,undefined,undefined,role);
+const settlement=value=>{const {observedAt,...rest}=value;return rest;};
+async function snapshot(){
+  const cases=[];
+  for(const old of prior.cases){
+    const d=await get('payroll-adjustments',{view:'case',scope:'management',id:old.id});
+    assert.equal(d.status,old.status);assert.equal(d.version,old.version);assert.equal(d.calculationId,old.calculationId);
+    assert.deepEqual(d.effect,old.effect);assert.deepEqual(settlement(d.currentSettlement),settlement(old.currentSettlement));
+    assert.deepEqual(d.payablePayroll,old.payablePayroll);
+    assert.equal(d.timezone,old.timezone);assert.equal(d.startOn,old.coverage[0]);assert.equal(d.endOn,old.coverage[1]);
+    const lines=await get('payroll-adjustments',{view:'lines',scope:'management',id:d.id,calculationId:d.calculationId,pageSize:'50'});
+    if(old.name==='mixed'){assert.equal(lines.items.find(line=>line.category==='monthly_salary').rateSegments.length,2);}
+    if(d.publication?.status==='published'){
+      const employee=await get('payroll-adjustments',{view:'case',scope:'mine',id:d.id},'employee');
+      assert.equal(employee.managementReason,null);assert.equal(employee.intent,null);assert.equal(employee.payablePayroll,null);
+      assert.equal(employee.currentSettlement.payableCents,10000);
+    }
+    cases.push({name:old.name,id:d.id,version:d.version,calculationId:d.calculationId,effect:d.effect,settlement:settlement(d.currentSettlement),payablePayroll:d.payablePayroll,publication:d.publication?{id:d.publication.id,version:d.publication.version,status:d.publication.status,acknowledgement:d.publication.acknowledgement}:null,lineHash:hash(lines)});
+  }
+  const originals=[];
+  for(const old of prior.originals){
+    const d=await get('payroll-windows',{view:'payroll',scope:'management',id:old.id,settlementRepresentation:'adjustments_v3'});
+    assert.deepEqual(d.totals,old.frozenTotals);assert.deepEqual(d.period,old.period);
+    assert.deepEqual(settlement(d.currentPayment),settlement(old.currentPayment));
+    originals.push({id:d.id,version:d.version,totals:d.totals,payment:settlement(d.currentPayment)});
+  }
+  const cash=await get('payroll-adjustments',{view:'cashReturns',scope:'management',id:f.httpAcceptance.cases.after_return.id,pageSize:'50'});
+  assert.equal(cash.total,3);assert.equal(cash.items.filter(item=>item.kind==='cash_return_reversal').length,1);
+  const workspace=await get('workspace',{section:'finance',payrollRepresentation:'windows_v2',settlementRepresentation:'adjustments_v3'});
+  assert.equal(workspace.payrolls.filter(p=>p.adjustmentCaseId&&p.status==='approved').reduce((sum,p)=>sum+p.unpaidCents,0),10000);
+  return {cases,originals,cashHash:hash(cash),workspacePayables:workspace.payrolls.map(p=>({id:p.id,version:p.version,unpaidCents:p.unpaidCents})).sort((a,b)=>a.id.localeCompare(b.id))};
+}
+for(const role of ['admin','finance','employee']){
+  const r=await fetch(`${base}/api/auth/get-session`,{headers:{Origin:base,Cookie:state.accounts[role].cookie},signal:AbortSignal.timeout(30000)});
+  assert.equal(r.status,200);assert.equal((await r.json())?.user?.id,state.accounts[role].userId);
+}
+const before=await snapshot();
+const replayed=[];
+for(const [name,entry] of Object.entries(f.steps).filter(([,entry])=>entry.path==='payroll-adjustments'&&entry.result)){
+  assert.ok(['draft.create','draft.refresh','approve','publication.publish','publication.withdraw','acknowledge','cashReturn.create','cashReturn.reverse'].includes(entry.action));
+  const receipt=await get('payroll-adjustments',{view:'receipt',idempotencyKey:entry.data.idempotencyKey},entry.role);
+  assert.deepEqual(receipt,entry.result);
+  const replay=await request('payroll-adjustments',null,entry.action,entry.data,entry.role);
+  assert.deepEqual(replay,entry.result);
+  replayed.push({step:name,action:entry.action,role:entry.role,result:entry.result,originalPayloadHash:hash(entry.data)});
+}
+for(const name of ['unknownAck','unknownAckV2']){
+  const entry=f.httpAcceptance[name];assert.equal(entry.dropConfirmed,true);
+  const receipt=await get('payroll-adjustments',{view:'receipt',idempotencyKey:entry.data.idempotencyKey},'employee');
+  assert.deepEqual(receipt,entry.upstreamResult);
+  const replay=await request('payroll-adjustments',null,'acknowledge',entry.data,'employee');assert.deepEqual(replay,receipt);
+  replayed.push({step:name,action:'acknowledge',role:'employee',result:receipt,originalPayloadHash:hash(entry.data)});
+}
+const payable=(await get('payroll-adjustments',{view:'case',scope:'management',id:f.httpAcceptance.cases.after_return.id})).payablePayroll;
+await request('command',null,'payment.create',{payrollId:payable.id,version:payable.version,amountCents:payable.availableToPayCents+1,paidOn:'2026-10-28',method:'cash',reference:'C3 exact upper bound negative check',idempotencyKey:randomUUID()},'finance',409);
+await request('payroll-adjustments',{view:'case',scope:'management',id:f.httpAcceptance.cases.after_return.id},undefined,undefined,'employee',403);
+const after=await snapshot();
+assert.deepEqual(after,before,'Historical receipt reads/replays and failed writes must not change current business facts');
+writeFileSync(`${directory}/results.json`,JSON.stringify({candidate:'candidate3',base,kind:'same-DB follow-up only; C1 evidence remains C1',historicalReceiptReads:replayed.length,exactOriginalPostReplays:replayed.length,originalPayloadHashesAndMinimalResults:replayed,overpaymentRejected:409,employeeManagementScopeRejected:403,businessSnapshotBeforeHash:hash(before),businessSnapshotAfterHash:hash(after),businessFactsUnchanged:true,nativeWebVerified:false},null,2)+'\n');
+writeFileSync(`${directory}/readback.json`,JSON.stringify({candidate:'candidate3',snapshot:after},null,2)+'\n');
+console.log(JSON.stringify({candidate:'candidate3',receiptReads:replayed.length,exactPostReplays:replayed.length,businessFactsUnchanged:true,nativeWebVerified:false}));

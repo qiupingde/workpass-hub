@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import {api,base,directory,get,payroll,save,state,step} from './fixture-lib.mjs';
+const f=state.companies.android;
+assert.ok(f?.sourcesReady);
+const policyDefinition = {
+  name: 'M3B1 synthetic explicit monthly salary',
+  effectiveFrom: '2026-01-01',
+  effectiveUntil: null,
+  applicabilityNote:
+    'Synthetic company policy for local QA; not a statutory salary or premium',
+  currency: 'SGD',
+  timeBasis: 'rich_counted',
+  actualDateAllocation: 'earliest_first',
+  base: {
+    kind: 'monthly_salary',
+    amountCents: 1,
+    proration: 'calendar_days',
+    eligibleDays: 'confirmed_employment',
+    rounding: 'half_up',
+  },
+  premiumRates: [],
+  deductions: {
+    kind: 'explicit_coverage',
+    unpaidLeave: { enabled: false, rate: null },
+    absence: { enabled: false, rate: null },
+    normalAdjustment: { kind: 'ignore_for_monthly_salary' },
+    unit: 'minute',
+    overlapPriority: 'unpaid_leave_first',
+  },
+  allowances: { basis: 'confirmed_statements', rounding: 'half_up' },
+};
+
+for (const key of ['primary','other']) {
+ const p=await step(f,`pay-policy-${key}`,'payroll-settlement','policy.save',{personId:f.people[key].id,definition:policyDefinition});
+ await step(f,`pay-policy-${key}-publish`,'payroll-settlement','policy.publish',{id:p.id,version:p.version,expectedLatestPublishedId:null,confirmedApplicable:true});
+}
+const common=(personId=f.people.primary.id)=>({personId,timeSelection:'all_approved_in_period',quantityStatementIds:[],absenceDays:[],manualLines:[],employeeNote:'Explicit synthetic regular-window payroll for local acceptance',managementNote:'PRIVATE synthetic finance source review'});
+const intent=(startOn,endOn,postingMonth,rich=false,personId=f.people.primary.id)=>({...common(personId),window:{kind:'regular',startOn,endOn,postingMonth,scheduledPayOn:postingMonth+'-28',fixedAllowancePosting:'month_end'},quantityStatementIds:rich?[f.sources.quantityStatementId]:[]});
+async function create(key,input,endpoint='payroll-windows') {
+ if(f.steps[key+'-draft']) return step(f,key+'-draft',endpoint,'draft.create',{});
+ const p=await api(endpoint,f.companyId,'preview',{intent:input});
+ if(p.status!=='ready'){f.lastBlockedPreview={key,preview:p};save();throw Error('Blocked synthetic preview; private evidence retained: '+key)}
+ return step(f,key+'-draft',endpoint,'draft.create',{intent:input,expectedSourceFingerprint:p.sourceFingerprint,expectedIntentFingerprint:p.intentFingerprint});
+}
+async function approve(key,id) {
+ if(f.steps[key+'-approve']) return step(f,key+'-approve','payroll-windows','approve',{},'finance');
+ const d=await payroll(f,id);assert.equal(d.status,'draft');
+ return step(f,key+'-approve','payroll-windows','approve',{id,version:d.version,calculationId:d.calculationId,expectedSourceFingerprint:d.sourceFingerprint,reason:'Independent synthetic finance review'},'finance');
+}
+async function publish(key,id) {
+ if(f.steps[key+'-publish']) return step(f,key+'-publish','payroll-windows','publication.publish',{});
+ const d=await payroll(f,id);assert.equal(d.status,'approved');
+ return step(f,key+'-publish','payroll-windows','publication.publish',{id,version:d.version,calculationId:d.calculationId,expectedLatestPublicationId:d.publication?.id??null,confirmedRelease:true});
+}
+async function window(key,from,to,posting,{rich=false,published=true,personId=f.people.primary.id}={}) {
+ const r=await create(key,intent(from,to,posting,rich,personId));await approve(key,r.id);if(published) await publish(key,r.id);
+ f.payrolls[key]={id:r.id,period:posting,startOn:from,endOn:to};save();return r;
+}
+
+// Run before new-window setup: the unchanged 0.12 list can then open its original
+// monthly record. All later new-window setup reuses these exact journal entries.
+assert.ok(!f.steps['first-half-draft'], 'Upgrade predecessor must be seeded before new windows');
+const old=await create('old-month',{...common(),period:'2026-05'},'payroll-settlement');
+await approve('old-month',old.id); await publish('old-month',old.id);
+f.payrolls.oldMonth={id:old.id,period:'2026-05'}; save();
+const d=await payroll(f,old.id,'employee');
+assert.equal(d.period.kind,'source_month'); assert.equal(d.publication.acknowledgement,null);
+const row={payrollId:d.id,period:d.period.postingMonth,netCents:d.totals.netCents,publicationId:d.publication.id,contentVersion:d.publication.contentVersion,expectedVisibleAfterRecovery:true};
+const cases={status:'seeded-by-real-http',serverCandidate:state.serverCandidate,hostPort:3188,companyId:f.companyId,personId:f.people.primary.id,nativeUiExecuted:false,recovery:{zh:row,en:row}};
+writeFileSync(`${directory}/upgrade-cases.json`,JSON.stringify(cases,null,2)+'\n','utf8');
+writeFileSync(`${directory}/upgrade-private-args.json`,JSON.stringify({server:'http://127.0.0.1:3108',payrollSettlement:'true',payrollWindows:'true',employeeEmail:state.accounts.employee.email,financeEmail:state.accounts.finance.email,password:state.password,companyId:f.companyId,companyName:f.name},null,2)+'\n','utf8');
+console.log(JSON.stringify({status:'upgrade-predecessor-ready',companyId:f.companyId,payrollId:d.id,nativeUiExecuted:false}));

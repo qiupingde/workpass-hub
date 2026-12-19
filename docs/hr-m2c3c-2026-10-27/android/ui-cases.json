@@ -1,0 +1,349 @@
+{
+  "versionName": "0.9.0",
+  "counting": "8 requirement groups reuse 5 methods; repeats and API-assisted assertions are not new UI methods",
+  "cases": [
+    {
+      "id": "C3C-A01",
+      "title": "本人当前预测、分页和精确历史",
+      "passed": true,
+      "failedAttemptsRetained": [],
+      "assertions": [
+        "当前11月30天10560分钟；服务端22条已发布个人投影分页20+2。",
+        "按精确ID读取11/22冻结480分钟、旧11/01来源已变化的历史；不使用当前月过滤精确ID。"
+      ],
+      "executionIds": ["C3C-UI-01", "C3C-UI-06", "C3C-UI-11", "C3C-UI-15"],
+      "logs": [
+        "logs/ui-employee-zh-CN-233637.txt",
+        "logs/ui-employee-en-US-235035.txt",
+        "logs/ui-employee-zh-CN-000921.txt",
+        "logs/ui-employee-en-US-001339.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-employee-zh-CN-233637-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-233637-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-233637-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-233637-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-233637-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-233637-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-233637-old-published-source-changed.png",
+        "screenshots/ui-employee-en-US-235035-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-235035-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-235035-published-page-two.png",
+        "screenshots/ui-employee-en-US-235035-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-235035-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-235035-exact-published-source.png",
+        "screenshots/ui-employee-en-US-235035-old-published-source-changed.png",
+        "screenshots/ui-employee-zh-CN-000921-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-000921-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-000921-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-000921-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-000921-old-published-source-changed.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-minutes.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-001339-published-page-two.png",
+        "screenshots/ui-employee-en-US-001339-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-001339-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-001339-exact-published-source.png",
+        "screenshots/ui-employee-en-US-001339-old-published-source-changed.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-frozen-actual-minutes.png"
+      ],
+      "serverVersions": ["candidate1", "candidate3"]
+    },
+    {
+      "id": "C3C-A02",
+      "title": "计划与当前实际参考分开",
+      "passed": true,
+      "failedAttemptsRetained": [],
+      "assertions": [
+        "当前计划10560与冻结期间480分别断言；C3A当前累计95作为独立参考，不能相加。",
+        "实际计入阶段save，计入draft/submitted/approved；95为明确合成未来草稿，不代表已发生或已批准。",
+        "冻结profile最短班间休息600、日480、周3360、月未启用，当前未选profile的阈值保持null。"
+      ],
+      "executionIds": [
+        "C3C-UI-01",
+        "C3C-UI-02",
+        "C3C-UI-06",
+        "C3C-UI-07",
+        "C3C-UI-11",
+        "C3C-UI-15"
+      ],
+      "logs": [
+        "logs/ui-employee-zh-CN-233637.txt",
+        "logs/ui-foreman-zh-CN-234107.txt",
+        "logs/ui-employee-en-US-235035.txt",
+        "logs/ui-foreman-en-US-235112.txt",
+        "logs/ui-employee-zh-CN-000921.txt",
+        "logs/ui-employee-en-US-001339.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-employee-zh-CN-233637-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-233637-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-233637-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-233637-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-233637-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-233637-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-233637-old-published-source-changed.png",
+        "screenshots/ui-foreman-zh-CN-234107-complete-scope-current.png",
+        "screenshots/ui-foreman-zh-CN-234107-complete-scope-published.png",
+        "screenshots/ui-employee-en-US-235035-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-235035-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-235035-published-page-two.png",
+        "screenshots/ui-employee-en-US-235035-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-235035-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-235035-exact-published-source.png",
+        "screenshots/ui-employee-en-US-235035-old-published-source-changed.png",
+        "screenshots/ui-foreman-en-US-235112-complete-scope-current.png",
+        "screenshots/ui-foreman-en-US-235112-complete-scope-published.png",
+        "screenshots/ui-employee-zh-CN-000921-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-000921-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-000921-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-000921-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-000921-old-published-source-changed.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-minutes.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-001339-published-page-two.png",
+        "screenshots/ui-employee-en-US-001339-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-001339-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-001339-exact-published-source.png",
+        "screenshots/ui-employee-en-US-001339-old-published-source-changed.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-frozen-actual-minutes.png"
+      ],
+      "serverVersions": ["candidate1", "candidate3"]
+    },
+    {
+      "id": "C3C-A03",
+      "title": "精确授权来源与历史保持",
+      "passed": true,
+      "failedAttemptsRetained": [],
+      "assertions": [
+        "从发布单真实按钮进入当前授权的精确plan_item来源，再返回原发布单。",
+        "来源管理原因null，不提供整份HR计划管理入口，个人choice仅包含本人。",
+        "旧sourceCurrent=false保留历史冻结计划，不用当前事实改写旧值。"
+      ],
+      "executionIds": ["C3C-UI-01", "C3C-UI-06", "C3C-UI-11", "C3C-UI-15"],
+      "logs": [
+        "logs/ui-employee-zh-CN-233637.txt",
+        "logs/ui-employee-en-US-235035.txt",
+        "logs/ui-employee-zh-CN-000921.txt",
+        "logs/ui-employee-en-US-001339.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-employee-zh-CN-233637-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-233637-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-233637-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-233637-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-233637-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-233637-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-233637-old-published-source-changed.png",
+        "screenshots/ui-employee-en-US-235035-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-235035-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-235035-published-page-two.png",
+        "screenshots/ui-employee-en-US-235035-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-235035-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-235035-exact-published-source.png",
+        "screenshots/ui-employee-en-US-235035-old-published-source-changed.png",
+        "screenshots/ui-employee-zh-CN-000921-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-000921-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-000921-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-000921-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-000921-old-published-source-changed.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-minutes.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-001339-published-page-two.png",
+        "screenshots/ui-employee-en-US-001339-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-001339-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-001339-exact-published-source.png",
+        "screenshots/ui-employee-en-US-001339-old-published-source-changed.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-frozen-actual-minutes.png"
+      ],
+      "serverVersions": ["candidate1", "candidate3"]
+    },
+    {
+      "id": "C3C-A04",
+      "title": "完整主管与范围不足拒绝",
+      "passed": true,
+      "failedAttemptsRetained": [],
+      "assertions": [
+        "完整A+B主管读取本人投影，不返回他人choice、技能或拒配原因。",
+        "只有A范围主管请求含B的完整forecast，原生页面拒绝并清空；独立精确publishedRun API403/404。",
+        "最终服务补充API辅助负例：源ID由员工精确publishedRun取得，范围不足账号原C2 roster source按同person/date/id返回404，不能绕过新入口。"
+      ],
+      "executionIds": [
+        "C3C-UI-02",
+        "C3C-UI-03",
+        "C3C-UI-07",
+        "C3C-UI-08",
+        "C3C-UI-12",
+        "C3C-UI-16"
+      ],
+      "logs": [
+        "logs/ui-foreman-zh-CN-234107.txt",
+        "logs/ui-restricted-zh-CN-234204.txt",
+        "logs/ui-foreman-en-US-235112.txt",
+        "logs/ui-restricted-en-US-235143.txt",
+        "logs/ui-restricted-zh-CN-001011.txt",
+        "logs/ui-restricted-en-US-001417.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-foreman-zh-CN-234107-complete-scope-current.png",
+        "screenshots/ui-foreman-zh-CN-234107-complete-scope-published.png",
+        "screenshots/ui-restricted-zh-CN-234204-partial-scope-rejected.png",
+        "screenshots/ui-foreman-en-US-235112-complete-scope-current.png",
+        "screenshots/ui-foreman-en-US-235112-complete-scope-published.png",
+        "screenshots/ui-restricted-en-US-235143-partial-scope-rejected.png",
+        "screenshots/ui-restricted-zh-CN-001011-partial-scope-rejected.png",
+        "screenshots/ui-restricted-en-US-001417-partial-scope-rejected.png"
+      ],
+      "serverVersions": ["candidate1", "candidate3"]
+    },
+    {
+      "id": "C3C-A05",
+      "title": "公司、账号与迟到响应隔离",
+      "passed": true,
+      "failedAttemptsRetained": [],
+      "assertions": [
+        "本人实际切另一已授权公司并返回，两次controller均空；阶段结束真实注销。",
+        "成员/权限变更迟到响应、401、403/404、来源失败清空及取消属于新增JVM补充，不冒充更多UI场景。"
+      ],
+      "executionIds": ["C3C-UI-01", "C3C-UI-06", "C3C-UI-11", "C3C-UI-15"],
+      "logs": [
+        "logs/ui-employee-zh-CN-233637.txt",
+        "logs/ui-employee-en-US-235035.txt",
+        "logs/ui-employee-zh-CN-000921.txt",
+        "logs/ui-employee-en-US-001339.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-employee-zh-CN-233637-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-233637-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-233637-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-233637-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-233637-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-233637-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-233637-old-published-source-changed.png",
+        "screenshots/ui-employee-en-US-235035-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-235035-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-235035-published-page-two.png",
+        "screenshots/ui-employee-en-US-235035-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-235035-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-235035-exact-published-source.png",
+        "screenshots/ui-employee-en-US-235035-old-published-source-changed.png",
+        "screenshots/ui-employee-zh-CN-000921-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-000921-published-page-two.png",
+        "screenshots/ui-employee-zh-CN-000921-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-000921-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-000921-old-published-source-changed.png",
+        "screenshots/ui-employee-zh-CN-000921-current-actual-minutes.png",
+        "screenshots/ui-employee-zh-CN-000921-frozen-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-001339-published-page-two.png",
+        "screenshots/ui-employee-en-US-001339-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-001339-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-001339-exact-published-source.png",
+        "screenshots/ui-employee-en-US-001339-old-published-source-changed.png",
+        "screenshots/ui-employee-en-US-001339-current-actual-minutes.png",
+        "screenshots/ui-employee-en-US-001339-frozen-actual-minutes.png"
+      ],
+      "serverVersions": ["candidate1", "candidate3"]
+    },
+    {
+      "id": "C3C-A06",
+      "title": "真实TCP失败与只读恢复",
+      "passed": true,
+      "failedAttemptsRetained": [],
+      "assertions": [
+        "关闭本任务透明loopback代理使既有连接真实断开，读取失败后run/forecast清空并显示错误。",
+        "重启仅本任务代理后刷新同一精确发布ID，冻结计划不变，当前实际读取时间更新。",
+        "finally恢复3108直连，不停止后端，不模拟成功响应；这是只读恢复，不代表写命令丢响应恢复。"
+      ],
+      "executionIds": ["C3C-UI-04", "C3C-UI-09"],
+      "logs": [
+        "logs/ui-network-zh-CN-234237.txt",
+        "logs/ui-network-en-US-235212.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-network-zh-CN-234237-tcp-error-values-cleared.png",
+        "screenshots/ui-network-zh-CN-234237-exact-snapshot-restored.png",
+        "screenshots/ui-network-en-US-235212-tcp-error-values-cleared.png",
+        "screenshots/ui-network-en-US-235212-exact-snapshot-restored.png"
+      ],
+      "serverVersions": ["candidate1"]
+    },
+    {
+      "id": "C3C-A07",
+      "title": "真实成员撤权与恢复",
+      "passed": true,
+      "failedAttemptsRetained": [],
+      "assertions": [
+        "外部管理员HTTP停用本公司reviewer，App刷新后列表、run、forecast清空。",
+        "外部管理员恢复后App精确重读同一ID；两语两轮最终active=true/version5。",
+        "HTTP控制不是手机管理操作，testAPK无管理员凭据。"
+      ],
+      "executionIds": ["C3C-UI-05", "C3C-UI-10"],
+      "logs": [
+        "logs/ui-revoke-zh-CN-234348.txt",
+        "logs/ui-revoke-en-US-235329.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-revoke-zh-CN-234348-revoked-all-private-values-cleared.png",
+        "screenshots/ui-revoke-zh-CN-234348-restored-fresh-exact-read.png",
+        "screenshots/ui-revoke-en-US-235329-revoked-all-private-values-cleared.png",
+        "screenshots/ui-revoke-en-US-235329-restored-fresh-exact-read.png"
+      ],
+      "serverVersions": ["candidate1"]
+    },
+    {
+      "id": "C3C-A08",
+      "title": "独立跨夜期间与班内休息",
+      "passed": true,
+      "failedAttemptsRetained": ["C3C-UI-13"],
+      "assertions": [
+        "12/15 22:00至次日06:00、02:00–02:30班内休息，当前两天450=120+330，逐日数值在屏上断言。",
+        "冻结run只覆盖12/15，因此自身期间120；profile最短班间休息600与班内30分开。",
+        "独立补充重复employee方法，中英文各一次，不增加不同方法数，不改变11月22条分页样例。"
+      ],
+      "executionIds": ["C3C-UI-13", "C3C-UI-14", "C3C-UI-17"],
+      "logs": [
+        "logs/ui-employee-zh-CN-001048.txt",
+        "logs/ui-employee-zh-CN-001315.txt",
+        "logs/ui-employee-en-US-001446.txt"
+      ],
+      "screenshots": [
+        "screenshots/ui-employee-zh-CN-001315-current-planned-separate.png",
+        "screenshots/ui-employee-zh-CN-001315-current-actual-reference.png",
+        "screenshots/ui-employee-zh-CN-001315-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-zh-CN-001315-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-zh-CN-001315-exact-published-source.png",
+        "screenshots/ui-employee-zh-CN-001315-current-day-2026-12-15.png",
+        "screenshots/ui-employee-zh-CN-001315-current-day-2026-12-16.png",
+        "screenshots/ui-employee-zh-CN-001315-frozen-day-2026-12-15.png",
+        "screenshots/ui-employee-en-US-001446-current-planned-separate.png",
+        "screenshots/ui-employee-en-US-001446-current-actual-reference.png",
+        "screenshots/ui-employee-en-US-001446-saved-intershift-rest-distinct-from-breaks.png",
+        "screenshots/ui-employee-en-US-001446-frozen-plan-current-actual.png",
+        "screenshots/ui-employee-en-US-001446-exact-published-source.png",
+        "screenshots/ui-employee-en-US-001446-current-day-2026-12-15.png",
+        "screenshots/ui-employee-en-US-001446-current-day-2026-12-16.png",
+        "screenshots/ui-employee-en-US-001446-frozen-day-2026-12-15.png"
+      ],
+      "serverVersions": ["candidate3"]
+    }
+  ]
+}

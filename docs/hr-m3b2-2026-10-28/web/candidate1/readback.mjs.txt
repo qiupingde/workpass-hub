@@ -1,0 +1,16 @@
+import { writeFileSync } from 'node:fs';
+import { directory, get, state } from './lib.mjs';
+const f=state.companies.web;
+const cases=[];
+for(const [name,c] of Object.entries(f.httpAcceptance.cases)){
+  const d=await get(f,'payroll-adjustments',{view:'case',scope:'management',id:c.id},'finance');
+  cases.push({name,id:d.id,status:d.status,version:d.version,coverage:[d.startOn,d.endOn],timezone:d.timezone,postingMonth:d.postingMonth,scheduledPayOn:d.scheduledPayOn,effect:d.effect,currentSettlement:d.currentSettlement,payablePayroll:d.payablePayroll,calculationId:d.calculationId,calculationRevision:d.calculationRevision,publication:d.publication?{id:d.publication.id,status:d.publication.status,revision:d.publication.revision,acknowledgement:d.publication.acknowledgement}:null});
+}
+const originals=[];
+for(const [month,o] of Object.entries(f.originals)){
+  const d=await get(f,'payroll-windows',{view:'payroll',scope:'management',id:o.id,settlementRepresentation:'adjustments_v3'},'finance');
+  originals.push({month,id:d.id,period:d.period,frozenTotals:d.totals,currentPayment:d.currentPayment,adjustmentSettlement:d.adjustmentSettlement??null});
+}
+const cash=await get(f,'payroll-adjustments',{view:'cashReturns',scope:'management',id:f.httpAcceptance.cases.after_return.id,pageSize:'50'},'finance');
+writeFileSync(`${directory}/final-readback.json`,JSON.stringify({at:new Date().toISOString(),candidate:state.serverCandidate,kind:'real HTTP readback of isolated synthetic records; not native UI',cases,originals,cashReturns:cash.items.map(({id,version,caseId,kind,amountCents,occurredOn,status,reversesId,canReverse})=>({id,version,caseId,kind,amountCents,occurredOn,status,reversesId,canReverse}))},null,2)+'\n');
+console.log(JSON.stringify({cases:cases.length,originals:originals.length,cashEvents:cash.total}));

@@ -1,0 +1,113 @@
+{
+  "candidate": "candidate2",
+  "kind": "actual local HTTP, synthetic fixtures",
+  "startedAt": "2026-10-27T11:45:27.467Z",
+  "checks": [
+    {
+      "name": "Anonymous configuration rejected",
+      "passed": true,
+      "http": 401
+    },
+    {
+      "name": "Unconfigured is explicit",
+      "passed": true
+    },
+    {
+      "name": "Employee cannot manage policies",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "name": "Finance cannot manage policies",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "name": "Cross-origin write rejected",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "name": "Oversized work-limit request rejected",
+      "passed": true,
+      "http": 413
+    },
+    {
+      "name": "Policy draft same-key replay exact",
+      "passed": true
+    },
+    {
+      "name": "Explicit submit-week policy published",
+      "passed": true
+    },
+    {
+      "name": "Employee exact usage includes cross-site total without hidden source identifiers",
+      "passed": true,
+      "minutes": 420
+    },
+    {
+      "name": "Foreman cannot read restricted-site anchor",
+      "passed": true,
+      "http": 404
+    },
+    {
+      "name": "Cross-company timesheet denied",
+      "passed": true,
+      "http": 404
+    },
+    {
+      "name": "Original endpoint atomically blocks and returns localized machine code",
+      "passed": true,
+      "http": 409,
+      "reasonCode": "work_limit_exceeded"
+    },
+    {
+      "name": "Preview computes full company aggregate",
+      "passed": true,
+      "previous": 420,
+      "proposed": 480
+    },
+    {
+      "name": "Saved evaluation exact-key replay",
+      "passed": true
+    },
+    {
+      "name": "Requester cannot review own exception",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "name": "Paginated list is summary only and does not claim freshness",
+      "passed": true
+    },
+    {
+      "name": "Employee and finance cannot read exception detail",
+      "passed": true,
+      "http": 404
+    },
+    {
+      "name": "Other HR approval leaves original operation unexecuted",
+      "passed": true
+    },
+    {
+      "name": "Requester executes original endpoint once and replays original receipt",
+      "passed": true
+    },
+    {
+      "name": "Consumption exact and global aggregate updated",
+      "passed": true,
+      "minutes": 480
+    },
+    {
+      "name": "Evaluation receipt scoped to original actor",
+      "passed": true
+    },
+    {
+      "name": "Same-day canonical change invalidates saved approval source",
+      "passed": true,
+      "http": 409
+    }
+  ],
+  "completedAt": "2026-10-27T11:45:41.225Z",
+  "passed": 22
+}

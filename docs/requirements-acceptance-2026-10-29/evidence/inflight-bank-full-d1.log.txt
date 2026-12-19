@@ -1,0 +1,48 @@
+✔ bank cash operations reject non-SGD historical data and concurrent currency changes (8181.9453ms)
+﹣ test-only payment review gate blocks bank payment pathways without affecting other tenants (0.2188ms) # SKIP
+﹣ in-flight recovery candidate requires prior artifact, submission and an independent checker (0.0557ms) # SKIP
+﹣ in-flight recovery drafts reject beneficiaries and can be independently closed (0.0366ms) # SKIP
+﹣ in-flight recovery rejects damage to another frozen item even after preflight (0.0407ms) # SKIP
+﹣ in-flight freeze captures export that commits immediately before the enable transaction (0.0401ms) # SKIP
+﹣ in-flight freeze retains a submission racing either side of enabling review (0.0451ms) # SKIP
+✔ payment review gate never queries candidate storage outside its test-only switch (1.0157ms)
+﹣ test-only review mode races fail closed for bank creation, export, download and reconciliation (0.0858ms) # SKIP
+✔ bank reconciliation uses each tenant civil day and guards time zone changes (3135.3423ms)
+✔ bank reopen uses tenant civil date and rechecks original facts (3576.5227ms)
+✔ bank bank_rejected uses tenant civil date and rechecks original facts (2675.8147ms)
+✔ bank bank_returned uses tenant civil date and rechecks original facts (3401.4575ms)
+✔ normalized comparison is tenant scoped, detects mismatches and never changes payment state (8583.1806ms)
+✔ normalized comparison rejects malformed CSV, embedded newlines and excessive rows (1.779ms)
+✔ normalized comparison rejects a damaged snapshot that aliases two instructions to one item (1466.0625ms)
+✔ bank exports require explicit authority and encryption without plaintext fallback (194.4368ms)
+✔ profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text (992.4709ms)
+✔ revoking membership during an encrypted write rolls back the profile, receipt and audit together (140.5708ms)
+✔ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (1560.2254ms)
+✔ freezing reserves exact server remainder and blocks manual payment and payroll void (1482.9091ms)
+✔ concurrent batch creation and actual manual payments never overreserve or overpay (1907.5887ms)
+✔ concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment (1400.1425ms)
+✔ exported cancellation requires evidence; submitted status is not payment and needs bank cancellation (1152.6232ms)
+✔ evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment (1535.5944ms)
+✔ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (1667.345ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (1906.2552ms)
+✔ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (1940.2873ms)
+✔ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (2091.1169ms)
+✔ competing cancellation and first export cannot release payroll and leave an active bank file together (994.6782ms)
+✔ revocation while downloading an encrypted export prevents release of the file (809.1337ms)
+✔ different idempotency keys racing to reconcile one item create exactly one ledger payment (1174.3209ms)
+✔ a changed beneficiary account cannot be paid until a different user confirms it (1552.1916ms)
+✔ one bank-rejected item is released alone; the paid items and submitted batch stay intact (1925.2433ms)
+✔ a bank return reverses only that posted payment and leaves a distinct returned state (1355.0617ms)
+✔ one bank transaction reference cannot settle items in two different batches (2399.1741ms)
+✔ a file downloaded by someone else cannot be self-attested as never submitted (1217.7319ms)
+✔ only the downloader may attest that an exported file was never submitted (937.1834ms)
+✔ payroll carrying reimbursement source cannot enter bank or manual payment while allocation is disabled (764.3417ms)
+✔ bank read exposes only the tenant approved payables without any bank configuration or write (925.0001ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 7
+ℹ todo 0
+ℹ duration_ms 87029.7266

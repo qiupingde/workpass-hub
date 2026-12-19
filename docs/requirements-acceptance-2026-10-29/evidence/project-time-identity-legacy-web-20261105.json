@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "locale": "zh",
+  "role": "admin",
+  "environment": "isolated SQLite and local production build",
+  "serverEntrySha256": "f712b556c7ff9f0c9f274be2e4602722c9af3c658ccc7520a587cacd423e8df8",
+  "serverEntryHashScope": "server entry only; not a hash of the complete build",
+  "currentResponse": "The actual response and rendered row showed the synthetic employee name and number with the current-record notice.",
+  "simulatedOldResponse": "A browser route fetched the actual response and removed the two identity fields. The page displayed the unverified warning and did not display the current-record notice.",
+  "simulatedMalformedResponse": "A browser route replaced both identity fields with objects. The page continued to render and displayed the unverified warning without the current-record notice.",
+  "driver": "tests/browser/hr-project-time-person.driver.js",
+  "limitations": "One synthetic administrator, company, employee and Chinese browser. The old-server response was simulated, not captured from a genuine old release. No production, other languages, Android or cost amounts were tested."
+}

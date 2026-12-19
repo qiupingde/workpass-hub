@@ -1,0 +1,42 @@
+{
+  "provider": "actual-local-workerd-d1",
+  "scope": "Service calls only; seed/auth excluded; not production CPU evidence.",
+  "records": [
+    {
+      "label": "WB01.preview",
+      "calls": 7,
+      "batches": 2,
+      "statements": 17,
+      "maxStatementsPerBatch": 10,
+      "maxSqlBytes": 826,
+      "maxBindingsPerStatement": 7,
+      "maxBoundValueBytes": 430,
+      "totalBoundBytes": 2337,
+      "failedCalls": 0
+    },
+    {
+      "label": "WB01.create",
+      "calls": 15,
+      "batches": 5,
+      "statements": 59,
+      "maxStatementsPerBatch": 25,
+      "maxSqlBytes": 1460,
+      "maxBindingsPerStatement": 21,
+      "maxBoundValueBytes": 11281,
+      "totalBoundBytes": 34485,
+      "failedCalls": 0
+    },
+    {
+      "label": "WB01.approve",
+      "calls": 33,
+      "batches": 8,
+      "statements": 110,
+      "maxStatementsPerBatch": 41,
+      "maxSqlBytes": 1865,
+      "maxBindingsPerStatement": 18,
+      "maxBoundValueBytes": 9766,
+      "totalBoundBytes": 32462,
+      "failedCalls": 0
+    }
+  ]
+}

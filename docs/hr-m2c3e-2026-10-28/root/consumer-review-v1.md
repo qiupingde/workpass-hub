@@ -1,0 +1,19 @@
+# C3E consumer independent source review — v1
+
+Read-only review of root-owned pure resolver, scheduling/calendar adapters, current roster/forecast and saved calculation readers, plus pure/consumer test assertions. No runtime edited; no database or duplicate full tests executed. Full source hashes: `consumer-review-sources-v1.json`.
+
+## Concrete issue reported to root
+
+**Medium product correctness: unused next-date projection in current scheduling preview.** `preparePreview` loads personal calendar only through `lastDate`, but the response still includes both businessDate and next date. A day-shift preview on 2027-01-05 with a personal observance on 2027-01-06 would expose the latter as ordinary company-calendar false. New Web daily-source UI would display that false classification, although it is outside this calculation's used and authorized span. Proposed minimum fix: return only `days <= lastDate` (retain the legacy two-day array internally for the pure calculator), and add a consumer assertion. Do not load an otherwise unauthorized next date merely to populate this display. The fingerprint is already filtered through lastDate. Status: reported; root owns fix/verification.
+
+## Remaining review results
+
+- With no personal relationship, `personalScheduleCalendarDays` produces the same date/holiday/holidayName(null)/workingOverride shape as old `calendarDays`; `scheduleCalendarSemantics` keeps this shape. No row IDs, materialized occurrence IDs, UI capabilities or revision counters enter the legacy semantic fingerprint. Pure tests explicitly compare materialization and permission/version differences; consumer test checks missing revision0→1 commit guard even when semantics return unchanged.
+- A personal relationship carries both original and observed dates with source identity and safe reason codes. Broken/competing relationships yield nullable conflict, and the scheduling adapter throws409 rather than coercing false. DB partial unique indexes prevent competing confirmed occurrence/target states through normal writes; pure collision fixtures remain defense checks, not a proof those corrupt states are writable.
+- Current month reads calculate authorized dates before loading personal projection. Outside-scope rows have no personal source references; final foreman assignment-set recheck remains. Current roster exact day keeps existing person/date plus C3C planned-site scope and adds only actual-span day classification.
+- Current forecast first enforces full planning scopes, adds classification only when snapshot=false, and rechecks scope/current identity after assembly. Planned net minutes/solver input are unchanged; no inferred planned OT. Frozen run forecast does not load today's personal calendar.
+- Saved schedule/actual readers retain stored JSON and historical date/site authorization. `scheduleCalendarForReader` changes only navigation capability based on current permissions and bound identity, never source dates/classification/versions. Non-own foreman can see safe day provenance but cannot open private observance details. Old missing fields remain absent.
+- Current actual calculation409 is now treated like403/404 only for freshness comparison, allowing already-authorized old history to stay readable with sourceCurrent=false; old frozen scope checks still run before and after. This does not grant current-source access or new drafts.
+- Pure truth-table/oracle and consumer test titles were read as test design evidence; this review did not rerun them and does not substitute for root's recorded SQLite/D1 results.
+
+No further reachable HIGH/MEDIUM identified in this reviewed diff. Actual Web and cross-account capability verification remain pending the new candidate. The next-date display issue above must be resolved, not converted to a delivery limitation.

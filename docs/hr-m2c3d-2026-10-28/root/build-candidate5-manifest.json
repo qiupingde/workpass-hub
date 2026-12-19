@@ -1,0 +1,318 @@
+{
+  "baselineCommit": "ea6b37c2de3206945a2da45140b4d557061846ef",
+  "build": "candidate5",
+  "deployment": "local loopback production build, not a production deployment",
+  "sources": [
+    {
+      "path": "messages/en.json",
+      "sha256": "40c0fe459e466dd44e9fe87f2afe1fd3eea15ff935b4eccb31786c478652cfd4"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "955a686db60b3ae74f69f3a7b39246c6e49a738d370db9faf6ed50fffa40f467"
+    },
+    {
+      "path": "migrations/d1/0011_leave_entitlements.sql",
+      "sha256": "36ae5a81ae9ef971a3b1d950a5c84e3e5e49e534a059c010d5eba1284b408f7d"
+    },
+    {
+      "path": "src/blocks/hr/conflicts/record-detail.tsx",
+      "sha256": "a6281a216d54726be5856bef283c33c3726340853d3a8721f5c9d32055d1bc84"
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "6021df7dc079abc1adcdb7cf2b4f314d1e7fa8ee745cc69f37da4757563fe530"
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "sha256": "5a97e6f0831a8488c2879d49f59f1e31e5409d4040f588a327a637753d929245"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements-workspace.tsx",
+      "sha256": "8c6c4e0bfed5d8478fd238862a52db420b2c68bcbfc8bf3c2f667474b3016dac"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/accounts.tsx",
+      "sha256": "31db4af977f245f69b9358c3df888c815db9082f50ed6a05e2972c905552d8d2"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/common.tsx",
+      "sha256": "3c15b5e7be436b9bcac99e3828dfeae0f8fcbbffc6b72b61e036b8ec9f5564a0"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/company.tsx",
+      "sha256": "511835790cac0d8ca84fda821faf7d649f7b32fc45ef9456af4858851b140069"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/funding-editor.tsx",
+      "sha256": "45e35cf68e7263e34b021609aece7eda0c8f6c90af35a64408dafe232473d17c"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/grants.tsx",
+      "sha256": "7d1441a13c041494bfa73f8ed479a19426bcb2c3b5ce17fc3d281850270e40b4"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/legacy-transfer.tsx",
+      "sha256": "3b20cac0a1393e561a5235bfe7546d969454d1fc3b47533e681c4911d5b4313e"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/maintenance.tsx",
+      "sha256": "95b7c67ca12b7bba2cc3c4f53385f8ce917a9a428d1ee9e9599963537ee5055a"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/pickers.tsx",
+      "sha256": "b55a332f293d960128a1b292d5521ee207c740b6eeca30021a6a95a469154439"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/preview.tsx",
+      "sha256": "375a8af224792dc834417ab1f96935cd0940edbb50a71048119637eac62e3e94"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/recovery-cleanup.tsx",
+      "sha256": "dda148712fd341370fb7bfd1d13344031c9fdc85d682c2ca6df75fd9c2e9a2f5"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/recovery.ts",
+      "sha256": "81b6b1b70479bae6afe9e7eac039c8aff8dae17723b8826536d4ffb5e004f57c"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/revocations.tsx",
+      "sha256": "6329e56ac72df646df9abad2a385f984caf7470da3408c2c0625866ffb36d352"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/source-record.tsx",
+      "sha256": "6567312c1a0583eb97642d8387e5f058b1d66ebcad8bf91db8169096ee38bf50"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/use-entitlements.tsx",
+      "sha256": "f6153365a79ce9bbb2fd4135c59bff700d78e46225d5b0efc736f97a98520c0d"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/validation.ts",
+      "sha256": "49661f439a4869c241a3d3e6c1b729476fe1bd24ec29a6573008b64bfddecbb8"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace.tsx",
+      "sha256": "5d35814b5723d6e1603b639fe2fe5dfc93387633e0df72d419c8796301f1bad0"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/balances.tsx",
+      "sha256": "53eb139a1252dd7ff0c8bc5aa3d44ac088f15c741ab058edb483833b988ad6b9"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/policy-draft.tsx",
+      "sha256": "94188f295b7b0d9043f89eca1e57ab33c3f7f4e262322d2d53a50a3bbfdd5b35"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/policy-editor.tsx",
+      "sha256": "84231770e6b900cd9a5c9f095563101ace1df32661b66a3ad75efab816150e20"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/request-card.tsx",
+      "sha256": "1c496bce50b4e4af1f48176502eda143a1ddbe946576656eabb2443d348740e6"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/request-form.tsx",
+      "sha256": "da72735829619764d9e284f3c48d125315b20bcb9601dc1d9be679a427a88e65"
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/requests.tsx",
+      "sha256": "935cf7347a58be4a8b545fe636d1e3c0d1606840b8e0254e58b6497c775256cb"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "b9d2b26a1ac065a1dacb10bdebd1c4588f3cc81f1cac8ee0df199d06acb1066b"
+    },
+    {
+      "path": "src/config/db/hr-leave-entitlement-schema.ts",
+      "sha256": "12824447c9070260ab5047ad20dec8965d2a7dca72ef159666d2e0ad62161ae6"
+    },
+    {
+      "path": "src/config/db/hr-leave-management-schema.ts",
+      "sha256": "392f6044b78e44f5d0b2c484d3e823e0496c51d14950f6f04182892a8fb2ab21"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "345a2b9ed616e3c0b1d63ef6bad5f88c120b094f849bf70eb7f3c8494d7f2787"
+    },
+    {
+      "path": "src/config/hr/leave-entitlements.ts",
+      "sha256": "dec61346c9422581f2796bdfbc4ad63c92d94051fb49d2cade41d968a29b4869"
+    },
+    {
+      "path": "src/config/hr/leave-management.ts",
+      "sha256": "61b2e6e608429b2708ac7d0bf7a36b8fb7d108bb411831f9bda79de442b33530"
+    },
+    {
+      "path": "src/lib/hr-leave-entitlements-client.ts",
+      "sha256": "ed3e3a9190a120c5dce38a73073b909a63891e00f98af4e657f34b42e9c848cf"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/accrual.ts",
+      "sha256": "28301b8eac7e8d721ff93d6712156e584d88b7757652c7f31f5f4fb71f342aa8"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/bulk.ts",
+      "sha256": "cec1358307259efb4363e6ea607a927cfb1966b938569d0c2786d454ca52da98"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/funding.ts",
+      "sha256": "1adb12c7b9d00208ea1f40c93288ff5b51b516214495bf6dfaf3a4387028fa63"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/grants.ts",
+      "sha256": "dbeab386d0f1e541f26c7e78dabfebda9317b7d0b75bc113f0a8cc2802c3f16a"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/index.ts",
+      "sha256": "11ad24a2009ddfae79f18b9a255e33b9765469d5f593936e5d96464687c30a7d"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/kernel-contract.ts",
+      "sha256": "9b2fb016b2902082c5d6c8622eaf430437736217e3bc0b0323689de79b185b2b"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/leave-projection.ts",
+      "sha256": "bfb15581adcf0a559e8439d68e8e931de69f47bba3a4044f336fba0e3eaae134"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/legacy.ts",
+      "sha256": "aeba29ff6e03f9b4bf0c8ebc0f2836c3ed53a7befeacb61665fd746c0a13983f"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/maintenance.ts",
+      "sha256": "e35a791c7e50524eac524103f6ee4f553c0a3449bd1141638ac013daded7b045"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math-automatic.ts",
+      "sha256": "fcdc05818a0be4131169a525ddbf55c7c7b719a7114e05eb6554b90891c5ac2e"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math-funding.ts",
+      "sha256": "2b9ccf19e07437905b380c7106e2c82a2f6e6fbf1f37e027358e9adde5194f7b"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math-maintenance.ts",
+      "sha256": "42d21f99a362bdd306cb11f164dad04456985dc9f0661d121276591d08c3ab62"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math-shared.ts",
+      "sha256": "277548e806c614953352487bc0a25ed58ea6b42043eac29caaae5bb28b7e4d0d"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/math.ts",
+      "sha256": "e792cc568ba39fa27d08d2ea9a616c35aad96b7711607b29829443b7a8ac9316"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/persistence.ts",
+      "sha256": "61983f8c6ecd53b597a320005971402949ab61df525a9f54eb0a1be1778fbf7f"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/policy-guard.ts",
+      "sha256": "6cb0d79cc8c3f02c2a2c18e56667d4a561a5b55763631d12afaa25bb762114eb"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/reads.ts",
+      "sha256": "76895d5d094079c853e6b05726b5f003dda9c3c1f22b9347a65a4be2e196ea2b"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/revocations.ts",
+      "sha256": "554d7cff3856a56f86d5f6e275c582ad38bf9da7ea00fcf8e3a503971236b6f5"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/shared.ts",
+      "sha256": "bd1a1a2be0d0fcac90388fb55102e425662dcbc3956d6007d3d595706283439c"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/sources.ts",
+      "sha256": "508592529e4e07efce0e3c8852e67ff8a66c384352be8ea59751b2be7b3e9ec9"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/state.ts",
+      "sha256": "c1300e87df6f6737570e764fc722cd957ad016ed1e44acd1427d274be84ab3d9"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/validation.ts",
+      "sha256": "7247dd93d10ed1982e68ece16438c813d621bc9e53054d498914c0dfcd9b33d5"
+    },
+    {
+      "path": "src/modules/hr/leave-management/balances.ts",
+      "sha256": "59486a32476634153ae2709f1dd7bf393d7680e0ede616ce6bd2b5f9515de2de"
+    },
+    {
+      "path": "src/modules/hr/leave-management/configuration.ts",
+      "sha256": "faf43615ba09562c12ae5bc33e3c885c5982baad57dbecef7a05a3ec54c889e5"
+    },
+    {
+      "path": "src/modules/hr/leave-management/preview.ts",
+      "sha256": "0a8f45fb38e422821f9804a5c801d1a9433c744e4c7ca4414202e80043af7185"
+    },
+    {
+      "path": "src/modules/hr/leave-management/requests.ts",
+      "sha256": "01c8a53771c261d25e1a1db1248b6c8b686c16bf69bfed1227f5be41c915375f"
+    },
+    {
+      "path": "src/modules/hr/leave-management/shared.ts",
+      "sha256": "81daf641f5d1643a9d7ee309dc7f83740d4d3fd8bbb1a69ea331c7243b9130dd"
+    },
+    {
+      "path": "src/modules/hr/leave.ts",
+      "sha256": "147ce5e66bd7cc4855366eb0be16de7b6afbfaa511e0641665ae032010d42cf4"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "148cff0f6d31be16fc5ebe72df39586dd742d6a2790ad254460bbcce0a4ad6c4"
+    },
+    {
+      "path": "src/routes/api/hr/leave-entitlements.ts",
+      "sha256": "f30981f3904ad518b9782f2766c8d63879be17ad81b8c57b0d6d39c785b2a4b9"
+    },
+    {
+      "path": "src/routes/api/hr/leave-management.ts",
+      "sha256": "a36792714e470bd3e789bb291ffdebefb5f7eaceaa5ecac5b16738dfd187bf21"
+    },
+    {
+      "path": "src/routes/hr-leave-entitlements.tsx",
+      "sha256": "d46c06c8ea9c917163dad0259d063728ec35b07cc9327e3f1928bff6112ae9dd"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "a1795cd9f660fed6167bf6d5756e75d84ffa741f5fa17558ca8aa780a31520a8"
+    },
+    {
+      "path": "src/server/hr/leave-entitlement-errors.ts",
+      "sha256": "8b7c90f8f8377368a9040ef42a6fa0e3e53961d02af5b957f9f1ef401f0ba906"
+    }
+  ],
+  "buildInputs": [
+    {
+      "path": "package.json",
+      "sha256": "73d0fc480bd5e6cac883c4048857302182bf9c9aec3acd657f87c219cc84c8a5"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "06d09e3175cc9ff0bbe9ddc0aeef62d6ad2abe7b6c0a151c65068d2c2825f2f1"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "4ca6ad4369b029be1c1e62c22fb35ec332d84add60f39f40bea9d5da3ed94bea"
+    },
+    {
+      "path": "scripts/db-setup.mjs",
+      "sha256": "60af1291ee699577226674b70509a92a0a3f5196ce3a1679c04507c4a79bece8"
+    },
+    {
+      "path": "scripts/prepare-ocr.mjs",
+      "sha256": "05ac674715077596e9ec65837abafbd4106a1eb5759ac1b4f851126ff15e19d8"
+    },
+    {
+      "path": "patches/drizzle-kit@0.31.10.patch",
+      "sha256": "f69264c5980077ae859f4119867d70c366ac8cd3da0a69909244281a3774b865"
+    }
+  ],
+  "artifact": {
+    "fileCount": 416,
+    "bytes": 87249579,
+    "sortedFileManifestSha256": "2aad212c787bc3d0f629aa1c585bbd370e6e5a45378ea957021fcb9357c97c3c"
+  }
+}

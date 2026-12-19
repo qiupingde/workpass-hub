@@ -1,0 +1,234 @@
+{
+  "companyId": "06ba02d8-a61b-468e-9287-51192870d539",
+  "origin": "http://127.0.0.1:3108",
+  "transport": "actual authenticated loopback HTTP",
+  "preparation": "API-assisted synthetic QA fixtures, not UI-created statements and not product adoption",
+  "period": { "startOn": "2026-12-01", "endOn": "2026-12-31" },
+  "results": [
+    {
+      "name": "restricted full-month preflight",
+      "status": "passed",
+      "sourceCount": 2,
+      "allowanceLines": 2,
+      "policies": [
+        {
+          "id": "88565a92-ea1e-48aa-9047-cd2b02737e9c",
+          "code": "WEBFIX",
+          "revision": 1,
+          "effectiveFrom": "2026-12-01",
+          "effectiveUntil": "2026-12-31"
+        },
+        {
+          "id": "91f14082-0fae-4ec3-9424-10f663e57be6",
+          "code": "WEBFIX",
+          "revision": 2,
+          "effectiveFrom": "2026-12-16",
+          "effectiveUntil": "2026-12-31"
+        }
+      ],
+      "siteCount": 2
+    },
+    {
+      "name": "selfTarget full-month preflight",
+      "status": "passed",
+      "sourceCount": 1,
+      "allowanceLines": 2,
+      "policies": [
+        {
+          "id": "88565a92-ea1e-48aa-9047-cd2b02737e9c",
+          "code": "WEBFIX",
+          "revision": 1,
+          "effectiveFrom": "2026-12-01",
+          "effectiveUntil": "2026-12-31"
+        },
+        {
+          "id": "91f14082-0fae-4ec3-9424-10f663e57be6",
+          "code": "WEBFIX",
+          "revision": 2,
+          "effectiveFrom": "2026-12-16",
+          "effectiveUntil": "2026-12-31"
+        }
+      ],
+      "siteCount": 1
+    },
+    {
+      "name": "primary full-month preflight",
+      "status": "passed",
+      "sourceCount": 1,
+      "allowanceLines": 2,
+      "policies": [
+        {
+          "id": "88565a92-ea1e-48aa-9047-cd2b02737e9c",
+          "code": "WEBFIX",
+          "revision": 1,
+          "effectiveFrom": "2026-12-01",
+          "effectiveUntil": "2026-12-31"
+        },
+        {
+          "id": "91f14082-0fae-4ec3-9424-10f663e57be6",
+          "code": "WEBFIX",
+          "revision": 2,
+          "effectiveFrom": "2026-12-16",
+          "effectiveUntil": "2026-12-31"
+        }
+      ],
+      "siteCount": 1
+    },
+    {
+      "name": "primary draft paging preparation",
+      "status": "passed",
+      "addedDrafts": 21,
+      "totalMatchingDrafts": 21,
+      "firstPageCount": 20,
+      "confirmedByThisPreparation": false
+    }
+  ],
+  "statements": {
+    "restricted": {
+      "id": "d5589032-1d97-4d2a-ae06-4966d30bd13a",
+      "version": 2,
+      "personId": "cc13b2c2-fa56-4ada-86f1-28fcbaac4841",
+      "status": "confirmed"
+    },
+    "selfTarget": {
+      "id": "e4b76b4d-f24b-4880-89e3-42b040117f26",
+      "version": 1,
+      "personId": "ad645176-4105-4b76-9eca-37110b472f72",
+      "status": "draft",
+      "canConfirmForBoundHr": false
+    },
+    "primaryDrafts": [
+      {
+        "id": "52e0dca7-2514-444b-97f1-9db484e9a9e1",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "f61b055a-4185-43ac-9b95-bbbec296b4d0",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "8550db81-2b5d-46cb-8343-28018ac3c333",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "b1748456-2879-43d1-8486-3ccedc45de81",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "ee05ad13-559e-4169-8ee6-db6feea9737b",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "a23718f1-a13d-4a76-9178-d897669c7a8d",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "9d1bcf1f-b4b0-467f-b0a2-8b569aa72db7",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "07670d77-adf3-4447-a243-bfe70939c4db",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "0b873406-2f89-46cf-90d8-897e0aa780cb",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "9f97b217-2ed9-439d-855e-456804737737",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "3db3be91-6e94-4aae-a0a3-6987f7aa4baf",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "cb99c38d-db4c-4f33-80ba-c620ac5d8638",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "83f307cc-1e6c-47fe-9244-4daa7d19aa93",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "c83d2112-216c-45b3-8791-560ae9565b8d",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "34f94803-b6fe-435d-b4d2-1c185973e46c",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "d6983fdd-6342-4509-8c13-963c83566162",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "343fe541-c216-4bf4-a507-2b29b4349f67",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "842ca3b1-8307-4515-9a69-7522341fce85",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "7864d35d-4ee4-410c-b79f-b5b21972898b",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "756c348f-9b3f-4b28-84fb-9d046619e1f0",
+        "version": 1,
+        "status": "draft"
+      },
+      {
+        "id": "3ffee29d-fe8e-40d7-abf7-2cc5f550db17",
+        "version": 1,
+        "status": "draft"
+      }
+    ]
+  },
+  "finishedAt": "2026-10-27T14:12:05.012Z",
+  "scriptSha256": "4971894330a3aff714e5036161883d85d2b06c2bbbb85ed9c0bbe8276a1c7ca3",
+  "privateJournal": "Separate ignored journal persists original bodies and keys before write; credentials remain only in root private fixture, not copied or published.",
+  "idempotencyJournalEvidence": {
+    "totalOriginalRequests": 24,
+    "completed": 24,
+    "statementCreate": 23,
+    "statementConfirm": 1,
+    "persistedBeforeWrite": true,
+    "credentialsPublished": false,
+    "privateJournalPublished": false
+  },
+  "evidence": [
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/prepare-web-quantity-fixtures.mjs.txt",
+      "sha256": "4971894330a3aff714e5036161883d85d2b06c2bbbb85ed9c0bbe8276a1c7ca3"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-preflight.txt",
+      "sha256": "62309f50e370ec6fa7413359ddb9cd20a5623df282fc183cb897067dd34da620"
+    },
+    {
+      "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-fixture-run.txt",
+      "sha256": "baefa92c905132fb8b0cf02cb00427fb16547bca098f768fa88b257b88aade8b"
+    }
+  ]
+}

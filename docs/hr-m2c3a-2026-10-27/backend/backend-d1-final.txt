@@ -1,0 +1,26 @@
+✔ WL01 unconfigured remains explicit; save limits aggregate across sites and rollback rejected writes (1706.2102ms)
+✔ WL02 submit stage reserves once; approval has zero delta; reject releases occupation (2857.8068ms)
+✔ WL03 approval stage counts approved only; reductions stay allowed under a new stricter policy (2613.2393ms)
+✔ WL04 new save without ID gets a fixed exception target, another reviewer, one consumption and exact replay (2949.4774ms)
+✔ WL05 self review is forbidden both for requester and target-bound reviewer (1626.6313ms)
+✔ WL13 authorized original save payload can omit optional defaults without changing the intent hash (2716.2275ms)
+✔ WL14 approval and cancellation racing on one pending exception cannot both commit (2006.602ms)
+✔ WL15 new stricter policy permits reductions; unchanged work total cannot conceal increased overtime (1586.1482ms)
+✔ WL16 one whole atomic unit evaluates net deltas after every change rather than blocking its temporary intermediate total (1491.6329ms)
+✔ WL17 a policy published after preparation blocks the old no-policy plan and leaves no source revision (936.2952ms)
+✔ WL18 paginated history is a safe summary; no cached source freshness, private reasons or execution tokens (2595.5295ms)
+✔ WL06 unrelated day preserves exception; same-day change and changing it back invalidate source (3419.7788ms)
+✔ WL07 two prepared inserts cannot cross a shared cap; legal concurrent writes increment daily revision without loss (2039.4794ms)
+✔ WL08 warn success and replay return transaction-time safe aggregates, not later totals (1314.4637ms)
+✔ WL09 employee usage is exact and safe; cross company and withdrawn scope cannot read evaluation or receipt (2054.6984ms)
+✔ WL10 exception privacy stays out of finance audit and replay payload conflicts cannot mutate history (1182.1437ms)
+✔ WL11 revoked approver loses executable authorization while unchanged sources remain historically readable (2612.5747ms)
+✔ WL12 a blocked tenth batch item rolls back the other nine; one exception consumes the complete unit (5028.8086ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51561.6534

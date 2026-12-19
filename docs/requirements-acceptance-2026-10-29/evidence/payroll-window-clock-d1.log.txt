@@ -1,0 +1,42 @@
+✔ employee printable payslip requires current publication and excludes management data (12578.3011ms)
+✔ employee printable keeps missing historical employee number distinct from a later number (3552.2361ms)
+✔ employee printable shows only disclosed payment and reversal events in eight locales (4995.9295ms)
+✔ employee printable historical projection is independent of adjustment publication (9885.6605ms)
+✔ employee printable read rejects a publication withdrawn during the read (3285.398ms)
+✔ employee printable disclosed payment rejects publication withdrawal during snapshot read (3284.3549ms)
+✔ employee printable rejects withdrawal after the second empty financial snapshot read (3033.5175ms)
+✔ employee printable rejects adjustment withdrawal after snapshot read (4286.6658ms)
+✔ published financial snapshot does not change on a hidden adjustment (14722.2569ms)
+✔ financial snapshot rejects an adjustment approved concurrently (4072.7103ms)
+✔ financial snapshot HTTP enforces session, company, confirmation and idempotency (4399.2065ms)
+✔ legacy employee detail HTTP asks for upgrade consistently regardless of hidden adjustments (8147.2699ms)
+✔ financial snapshot rejects referenced publication withdrawn during read (4100.4352ms)
+✔ employee V4 uses only public revisions, financial as-of counts and approval allocations (8277.0934ms)
+✔ employee V4 remains stable when an unpublished payment occurs during the read (3779.7507ms)
+✔ employee V4 payroll rejects withdrawal and republication during the read (4117.845ms)
+✔ employee V4 payrolls rejects withdrawal and republication during the read (3612.6281ms)
+✔ employee V4 detail rejects a referenced correction withdrawal after reading the financial snapshot (5244.0984ms)
+✔ employee V4 detail checks referenced correction at final publication read (4896.5931ms)
+✔ employee V4 detail rejects membership revoked at final publication read (2633.2311ms)
+✔ WB01 explicit window draft/approval/publication/employee safe rounding and original acknowledgement receipt (3497.1636ms)
+✔ WB02 two halves share one monthly component; stale draft rejects, refresh allocates remainder and inverse order is mandatory (6033.9441ms)
+✔ WB03 actual coverage blocks cross-mode overlaps but same posting month and adjacent windows remain independent (1709.8752ms)
+✔ WB04 immutable coverage and real three-month salary denominators; 32 days or hidden defaults rejected (1293.6596ms)
+✔ WB05 V1 upgrade gate only follows visibility and never leaks unposted or another employee window (3110.9752ms)
+✔ WB06 competing overlapping drafts and same-head approvals cannot pass a read-before-write race (2997.1614ms)
+✔ WB07 approved missing allocation history fails closed without release or receipt; clean draft can void (3181.6976ms)
+✔ WB08 old financial actions keep separate same-posting-window obligations; paid window cannot void until reversal (7764.1852ms)
+✔ WB09 final atomic head mutation rejects all approval side effects and keeps external competing change (2438.6084ms)
+✔ WB10 V1 workspace upgrade does not block internal notifications or agent exact-range records (2406.8943ms)
+✔ WB11 corrupted saved rounding cannot be read as employee or manager and cannot release a head (5552.8977ms)
+✔ WB12 original approval receipt survives V1 upgrade routing and changed sources, but never revoked actor permissions (1872.3437ms)
+✔ WB13 two approved windows for one posting month export separate immutable bank instructions without recording payment or allowing bypasses (4920.756ms)
+✔ WB14 employee receipt and publication reads reject changed person binding without changing original acknowledgement (2850.2339ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184705.4722

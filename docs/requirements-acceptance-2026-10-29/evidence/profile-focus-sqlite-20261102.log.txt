@@ -1,0 +1,24 @@
+✔ exact contact lookup reaches an older record without crossing tenant or person boundaries (711.7769ms)
+✔ profile notices are opt-in, role scoped, privacy minimal and disappear when access changes (6624.0063ms)
+✔ a profile notice cannot be marked read after concurrent approval (171.1723ms)
+✔ an employee with HR permissions does not receive their own review notice (202.5727ms)
+✔ profile inbox does not return or persist data after session revocation during the request (259.2195ms)
+✔ a rejected contact request creates an important private result for its applicant (192.8717ms)
+✔ clearing an existing contact field requires independent approval (170.5727ms)
+✔ contact request is unchanged until independent approval, with role and tenant boundaries (343.968ms)
+✔ stale data, revoked permissions and concurrent decisions cannot overwrite profile (242.8425ms)
+✔ concurrent idempotent submissions produce one request and stale submissions roll back (179.9265ms)
+✔ unversioned contact changes block approval and damaged requests can be rejected (185.1135ms)
+✔ revoked session blocks submission, sensitive reads, approval and receipt recovery (297.3707ms)
+✔ profile change HTTP enforces identity, tenant, independent review and CSRF (1353.5117ms)
+✔ review queue keyset pagination is stable when timestamps are equal (205.872ms)
+✔ relinked employee cannot recover another profile receipt and prior request cannot be approved (203.9886ms)
+✔ review snapshot changes and mid-transaction reason changes prevent approval (182.1859ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24706.6199

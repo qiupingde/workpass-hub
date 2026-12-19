@@ -1,0 +1,55 @@
+✔ tenant opt-in, separate role permissions and encrypted idempotent family records (3691.504ms)
+✔ family read rechecks session, tenant setting and membership after decryption (1429.1685ms)
+✔ family writes fail atomically when the tenant turns off the feature (1315.5323ms)
+✔ family ciphertext cannot be swapped across people or accepted as plaintext (1511.4154ms)
+✖ family HTTP enforces sessions, tenant isolation and origin before writes (18312.4071ms)
+✔ family idempotency and optimistic version prevent duplicate and conflicting writes (1974.856ms)
+✔ family read refuses records changed or disabled after decryption (1873.1504ms)
+✔ family secret loss and role permission revocation fail closed (1455.6787ms)
+✔ archived family records restore with isolated permissions, version and idempotency (3684.7434ms)
+✔ family listing paginates stable same-timestamp records without crossing person or tenant (1424.4704ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66910.6633
+
+✖ failing tests:
+
+test at tests\hr-family.test.ts:1:8686
+✖ family HTTP enforces sessions, tenant isolation and origin before writes (18312.4071ms)
+  Error: Failed query: insert into "session" ("id", "expires_at", "token", "created_at", "updated_at", "ip_address", "user_agent", "user_id") values (?, ?, ?, (cast((julianday('now') - 2440587.5)*86400000 as integer)), (cast((julianday('now') - 2440587.5)*86400000 as integer)), null, null, ?)
+  params: 667dc034-b6c2-4d53-a788-d304d838143f,1793619231400,667dc034-b6c2-4d53-a788-d304d838143f,admin-c0f2f236-8177-4a8f-87b0-022271aa1947
+      at D1PreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async D1PreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\d1\session.ts:202:10)
+      ... 3 lines matching cause stack trace ...
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    query: `insert into "session" ("id", "expires_at", "token", "created_at", "updated_at", "ip_address", "user_agent", "user_id") values (?, ?, ?, (cast((julianday('now') - 2440587.5)*86400000 as integer)), (cast((julianday('now') - 2440587.5)*86400000 as integer)), null, null, ?)`,
+    params: [ '667dc034-b6c2-4d53-a788-d304d838143f', 1793619231400, '667dc034-b6c2-4d53-a788-d304d838143f', 'admin-c0f2f236-8177-4a8f-87b0-022271aa1947' ],
+    cause: TypeError: fetch failed
+        at Object.processResponse (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\undici@7.29.1\node_modules\undici\lib\web\fetch\index.js:237:16)
+        at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\undici@7.29.1\node_modules\undici\lib\web\fetch\index.js:1081:19
+        at node:internal/process/task_queues:149:7
+        at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+        at AsyncResource.runMicrotask (node:internal/process/task_queues:146:8)
+        at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\undici@7.29.1\node_modules\undici\index.js:157:7
+        at async fetch4 (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\miniflare@5.20261019.1-beta_@types+node@22.19.17\node_modules\miniflare\dist\src\index.js:90275:20)
+        at async ProxyClientBridge.dispatchFetch (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\miniflare@5.20261019.1-beta_@types+node@22.19.17\node_modules\miniflare\dist\src\index.js:135265:22)
+        at async #parseAsyncResponse (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\miniflare@5.20261019.1-beta_@types+node@22.19.17\node_modules\miniflare\dist\src\index.js:120505:17)
+        at async D1PreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:12)
+        at async D1PreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\d1\session.ts:202:10)
+        at async cookieFor (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-family.test.ts:327:5)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-family.test.ts:337:17)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+      [cause]: Error: read ECONNRESET
+          at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+        errno: -4077,
+        code: 'ECONNRESET',
+        syscall: 'read'
+      }
+    }
+  }

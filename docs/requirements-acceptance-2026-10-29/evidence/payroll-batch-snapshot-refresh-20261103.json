@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "productCodeBase": "d0c21fd6 plus snapshot invalidation change",
+  "database": "isolated synthetic SQLite copy",
+  "client": "in-app browser, Chinese desktop",
+  "steps": [
+    "prechecked two employees and observed no overlapping payroll",
+    "previewed both, created batch, re-reviewed first and created draft",
+    "old candidate and preview snapshots disappeared",
+    "reloaded candidate list and observed first overlap count 1 and second 0",
+    "cancelled remaining item and observed candidate list cleared again"
+  ],
+  "databaseChecks": {
+    "cancelledBatch": true,
+    "itemCount": 2,
+    "firstItemDraftPreserved": true,
+    "secondPayrollAbsent": true,
+    "paidCents": 0
+  },
+  "limitations": [
+    "one synthetic tenant and no real payments",
+    "successful create and cancel tested; network ambiguity and concurrent source changes not tested in browser",
+    "snapshot may become stale from independent external changes and requires refresh"
+  ]
+}

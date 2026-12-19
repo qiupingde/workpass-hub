@@ -1,0 +1,115 @@
+✔ all registered operations have matching handlers, unique method/path and JSON schemas (161.6738ms)
+✔ agent permissions are exactly its RBAC roles, and roles can never exceed the operator (258.0708ms)
+✔ RBAC writes cannot exceed the caller: no self-escalation to super_admin (388.546ms)
+✔ admin keys are hash-only, expire, revoke immediately, and never cross with product keys (217.3561ms)
+✔ analytics_report computes period metrics and the previous-period comparison (184.7586ms)
+✔ machine writes require idempotency, replay once, reject changed input, and survive concurrent retries (151.2321ms)
+✔ input failures do not mutate data; dispatcher cannot bypass scopes (51.7848ms)
+✔ post create/read/update/delete works through the common REST boundary (207.2817ms)
+✔ configuration secrets are masked and audit never exposes payloads or raw credentials (83.9265ms)
+✔ remote MCP lists scoped tools, executes a tool, and rejects missing token / foreign origin (159.7156ms)
+✔ stdio MCP and standalone skill client use the published API contract (674.6444ms)
+▶ skill client manages several projects in a private store and never prints keys
+  ﹣ credential file has POSIX owner-only permissions (0.1661ms) # POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test
+✔ skill client manages several projects in a private store and never prints keys (656.7965ms)
+▶ credential CLI creates agents, writes a private key file and never prints the key
+  ﹣ credential file has POSIX owner-only permissions (0.2593ms) # POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test
+✔ credential CLI creates agents, writes a private key file and never prints the key (4357.3557ms)
+✔ browser sessions still read and write, while foreign origins and bad bearer headers are rejected (356.1632ms)
+✔ legacy MCP clients can initialize and list tools on the stateless HTTP endpoint (35.4532ms)
+✔ setting a password replaces the hash and signs the user out (171.2843ms)
+✔ an OAuth-only user gets an email/password login (186.7288ms)
+✔ a user whose roles exceed the caller's permissions is refused (6.1622ms)
+✔ agent API keys and short passwords are refused (1.4379ms)
+✔ [batch] a failing statement rolls back every earlier one (515.2553ms)
+✔ [batch] a failing guard aborts with AtomicGuardError and writes nothing (21.2151ms)
+✔ [batch] concurrent settlements of one order grant exactly once (49.8771ms)
+✔ [batch] an order marked paid by other means is not granted again (28.6082ms)
+✔ [batch] a paid order moved back to pending is never granted again (85.741ms)
+✔ [batch] concurrent consumes never overdraw and never half-charge (126.3812ms)
+✔ [batch] one charge can span more grants than D1's 100-parameter limit (1708.9411ms)
+✔ [batch] revoking twice restores once (40.2344ms)
+✔ [batch] an AI task without enough credits leaves no task behind (34.3931ms)
+✔ [batch] concurrent renewals of one period create one order (33.9253ms)
+✔ [batch] an invite code can't be redeemed past maxUses (42.9751ms)
+✔ consuming more than the balance changes nothing (31.5844ms)
+✔ a consume spanning several grants deducts exactly once (19.913ms)
+✔ revoking the same consumption twice restores it once (13.9607ms)
+✔ consume rejects non-positive or fractional amounts (1.652ms)
+initial role "super_admin" carries admin permissions; not assigned
+initial role "editor" carries admin permissions; not assigned
+✔ an admin role set as the signup default is never granted (29.2915ms)
+✔ a non-admin signup role is still granted (27.3989ms)
+✔ a CNY notification whose amount differs from the order is refused and grants nothing (23.7567ms)
+✔ a matching CNY notification settles the order (35.2308ms)
+✔ re-pointing an endpoint requires re-entering its saved secret (0.9615ms)
+✔ rate limiting ignores cookies and keys authenticated callers by user (6.446ms)
+✔ the admin order edit can only close unpaid orders (73.9687ms)
+✔ the Plausible script must come from plausible.io or a deployment-listed host (5.6469ms)
+✔ webhook and callback racing on one order grant credits and create the subscription once (54.8954ms)
+✔ a late failure event from a stale read never downgrades a paid order (4.3212ms)
+✔ duplicate renewal deliveries for one period create one renewal order and one grant (52.5575ms)
+✔ refund deducts the order grant first, marks the order refunded and cannot run twice (71.0581ms)
+✔ partly spent credits: deducts from other grants, never below zero (62.9768ms)
+✔ deductCredits override, including 0 (40.3891ms)
+✔ paid order on an unconfigured provider is rejected without changing state (11.8391ms)
+✔ an in-flight refund blocks a second one (23.7096ms)
+[events] unregistered kind: made_up
+[events] failed to record paywall_hit: DrizzleQueryError: Failed query: insert into "user_event" ("id", "user_id", "kind", "detail", "source", "created_at") values (?, ?, ?, ?, ?, ?)
+params: 7b54cabd-605d-4f72-98ac-5cc4664f7ea6,missing-user,paywall_hit,,server,1793076981559
+    at LibSQLPreparedQuery.queryWithCache (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+    at async LibSQLPreparedQuery.run (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:10)
+    at async recordEvent (<repo>\src\modules\events\service.ts:69:5)
+    at async TestContext.<anonymous> (<repo>\tests\user-events.test.ts:94:5)
+    at async Test.run (node:internal/test_runner/test:1113:7)
+    at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+  query: 'insert into "user_event" ("id", "user_id", "kind", "detail", "source", "created_at") values (?, ?, ?, ?, ?, ?)',
+  params: [
+    '7b54cabd-605d-4f72-98ac-5cc4664f7ea6',
+    'missing-user',
+    'paywall_hit',
+    null,
+    'server',
+    1793076981559
+  ],
+  cause: LibsqlError: SQLITE_CONSTRAINT_FOREIGNKEY: FOREIGN KEY constraint failed
+      at mapSqliteError (file:///<repo>/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+      at executeStmt (file:///<repo>/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+      at Sqlite3Client.execute (file:///<repo>/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+      ... 5 lines matching cause stack trace ...
+      at QueryPromise.then (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+    code: 'SQLITE_CONSTRAINT_FOREIGNKEY',
+    rawCode: 787,
+    [cause]: SqliteError: FOREIGN KEY constraint failed
+        at convertError (<repo>\node_modules\.pnpm\libsql@0.4.7\node_modules\libsql\index.js:51:12)
+        at Statement.run (<repo>\node_modules\.pnpm\libsql@0.4.7\node_modules\libsql\index.js:301:13)
+        at executeStmt (file:///<repo>/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:270:34)
+        at Sqlite3Client.execute (file:///<repo>/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:199:57)
+        at LibSQLPreparedQuery.queryWithCache (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.run (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:21)
+        at QueryPromise.run (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\insert.ts:398:26)
+        at QueryPromise.execute (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\insert.ts:414:53)
+        at QueryPromise.then (<repo>\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_CONSTRAINT_FOREIGNKEY',
+      rawCode: 787
+    }
+  }
+}
+✔ detail must be flat, small and well-keyed (2.8213ms)
+✔ the browser may only report kinds registered with client: true (0.4822ms)
+✔ recordEvent writes registered kinds and refuses others without throwing (26.8297ms)
+✔ POST /api/events refuses cross-origin and signed-out callers (304.4863ms)
+✔ the timeline shows product events and custom sources (20.829ms)
+✔ a payment never shows before its order was created (37.0181ms)
+✔ events from every source merge newest first (13.6637ms)
+✔ paging (desc) returns every event exactly once (88.3319ms)
+✔ paging (asc) returns every event exactly once (86.6745ms)
+ℹ tests 61
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 96672.3505

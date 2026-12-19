@@ -1,0 +1,20 @@
+✔ PC01 skills normalize stable codes; duplicate and stale edits leave no partial receipts (292.9293ms)
+✔ PC02 employee, foreman and finance cannot read or maintain qualification catalogs (181.3549ms)
+✔ PC03 qualification binds exact company/person/skill and cannot be rebound (403.7005ms)
+✔ PC04 concurrent overlapping qualifications commit exactly one row, receipt and audit (189.8126ms)
+✔ PC05 adjacent qualification windows work; revocation preserves history and cannot silently reactivate (213.826ms)
+✔ PC06 inactive skill blocks qualification changes while reasoned revocation remains possible (178.9092ms)
+✔ PC07 profile publication requires explicit applicability; copying published input preserves old rules (218.2443ms)
+✔ PC08 profile latest-publication CAS prevents stale publication and non-monotonic revision (237.5413ms)
+✔ PC09 concurrent profile edits use version CAS and do not change another company (372.2139ms)
+✔ PC10 actual 21-row pagination and literal search do not truncate or expand wildcard input (487.8449ms)
+✔ PC11 revoked current membership denies stale context reads and original receipt replay (201.093ms)
+✔ PC12 malformed profile and qualification fields cannot create persistent catalog artifacts (189.5994ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9006.0211

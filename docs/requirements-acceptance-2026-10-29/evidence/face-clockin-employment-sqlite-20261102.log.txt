@@ -1,0 +1,47 @@
+✔ canonical pixel replay is tenant-scoped, concurrent-safe and same-session retry is idempotent (503.8701ms)
+✔ outdated face providers or missing fingerprint cannot authorize a capture (124.879ms)
+✔ configured fence cannot be bypassed by omitting face attendance evidence; missing GPS retains a separate held receipt (322.5777ms)
+✔ inactive personnel cannot start new enrollment or attendance, but may finish an existing clock (284.8623ms)
+✔ site deactivation blocks new attendance but preserves clock-out for a shift already open (267.5047ms)
+✔ person deactivation while recognition is running prevents a new clock-in from committing (209.0343ms)
+✔ ending assignment after clock-in preserves raw clock-out but does not create unauthorized work drafts (405.8772ms)
+✔ consent precedes provider calls; templates and review images are encrypted and absent from self/audit payloads (132.0942ms)
+✔ HR must confirm identity; employees cannot review and HR cannot approve their own face (177.5775ms)
+✔ sessions and reviews are bound to company, account and employee identity (223.0309ms)
+✔ disabled or unavailable liveness fails before capture sessions are created (75.9972ms)
+✔ inconsistent provider scores fail closed before enrollment or punch (606.0487ms)
+✔ optional liveness still rejects an explicit failed result in enrollment and clocking (279.8712ms)
+✔ failed identity or PAD never creates a punch, even if the provider accepted flag is inconsistent (256.6303ms)
+✔ same-session concurrent verification commits once and completed replay returns the original result (221.8583ms)
+✔ competing independent clock-in sessions create only one open clock and one punch (267.1862ms)
+✔ revocation during inference invalidates the prepared result and erases stored face material (184.9514ms)
+✔ expired sessions and changed employee bindings cannot write attendance (159.6143ms)
+✔ a committed face clock-out with failed receipt reading remains completed and retries without another punch (210.5575ms)
+✔ cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts (240.7483ms)
+✔ cross-midnight day without assignment keeps the clock-out but creates no draft for that day (252.3068ms)
+✔ clock-out never overwrites or duplicates existing manually entered time (257.1162ms)
+✔ clock splitting rejects inverted/long intervals and face errors retain specific Chinese messages (0.7395ms)
+✔ admin pages reach old pending registrations and open clocks beyond 100 records without leaking templates or foreign records (12795.0986ms)
+✔ ended employment preserves closing an existing clock and withdrawing face consent (297.0313ms)
+✔ ended employment is rejected before a new face clock-in session or provider capture (170.1828ms)
+✔ self face enrollment checks company employment and rejects concurrent termination (233.3983ms)
+✔ HR enrolls a face for a worker without an account, bound to the person with operator and notice recorded; the operator cannot approve it (253.9662ms)
+✔ admin enrollment requires face.manage, the same company, an enroll purpose, the current notice and the operating account (154.1735ms)
+✔ re-capture keeps version history, erases the replaced reference, compares against it, and void ends a pending capture (317.0785ms)
+✔ employees withdraw consent for pending or approved references; open sessions are cancelled and self re-enrollment adds a new version (285.3595ms)
+✔ HR revocation cancels unused verification sessions before any provider call (152.3791ms)
+✔ a byte-identical replayed capture is rejected across sessions and queued for HR review (252.2491ms)
+✔ failed enrollment liveness and failed verification are audited, queued for review, and lock out after repeated failures until HR resolves them (608.376ms)
+✔ a recognition outage leaves a pending-review attempt that the worker tried to clock in (135.0706ms)
+✔ face clock timeline uses the company timezone for the business date (201.1339ms)
+✔ deactivating a person erases face references and cancels open face sessions (168.2155ms)
+✔ HR operator's failed assisted captures do not lock the worker out of self-service clocking (463.4349ms)
+✔ deactivation fails closed when a face reference appears after its retention read (111.5186ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36080.1211

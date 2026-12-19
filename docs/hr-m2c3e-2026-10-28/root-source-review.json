@@ -1,0 +1,135 @@
+{
+  "baseline": "6dda84d9b9effa9cbc865b4b97c5de0d690f3723",
+  "scope": "Current manually reviewed bytes, not retrospective execution provenance. Backend/Web/Android reviews have separate manifests.",
+  "findingsRemaining": {
+    "high": 0,
+    "medium": 0
+  },
+  "files": [
+    {
+      "path": ".gitattributes",
+      "review": "交付与升级边界：不把已完成子批当完整竞品对齐，不抹除旧功能及外部验收门槛；证据目录保持原字节，防止格式钩子改写执行记录。",
+      "sha256": "102b1debdaee129947dc9f6c5f637282fbdeba5afe173f303b4e7f19dff7c286"
+    },
+    {
+      "path": ".prettierignore",
+      "review": "交付与升级边界：不把已完成子批当完整竞品对齐，不抹除旧功能及外部验收门槛；证据目录保持原字节，防止格式钩子改写执行记录。",
+      "sha256": "62d8c2670ff2af89c03a70f639f92c49b60755e37ff661ae1a22a455a9657302"
+    },
+    {
+      "path": "UPGRADING.md",
+      "review": "交付与升级边界：不把已完成子批当完整竞品对齐，不抹除旧功能及外部验收门槛；证据目录保持原字节，防止格式钩子改写执行记录。",
+      "sha256": "baf1d511a34e0f2031c58f59b53b81472b35c849e46324e7544292047d5693e3"
+    },
+    {
+      "path": "docs/HR-M2C3E-CONTRACT.md",
+      "review": "交付与升级边界：不把已完成子批当完整竞品对齐，不抹除旧功能及外部验收门槛；证据目录保持原字节，防止格式钩子改写执行记录。",
+      "sha256": "1412924766febbd8d9a935a2ea4248ae4a785abf89d425e481a92b73c16548f1"
+    },
+    {
+      "path": "docs/HR-COMPLETION-PLAN.md",
+      "review": "交付与升级边界：不把已完成子批当完整竞品对齐，不抹除旧功能及外部验收门槛；证据目录保持原字节，防止格式钩子改写执行记录。",
+      "sha256": "ed24c70a25a93e64f7f28007c707bac5ca31a1dd2013108272c4f0c86b626943"
+    },
+    {
+      "path": "src/config/hr/holiday-observances.ts",
+      "review": "客户端安全 DTO：日期冲突为 nullable，不把 unknown 写成 false；来源能力为服务端当前授权投影；不含管理私有字段。",
+      "sha256": "6218649a1d76f90de233afde1ceff54450675abe623e60b6ae79dc54b0b43cc7"
+    },
+    {
+      "path": "src/config/hr/scheduling.ts",
+      "review": "客户端安全 DTO：日期冲突为 nullable，不把 unknown 写成 false；来源能力为服务端当前授权投影；不含管理私有字段。",
+      "sha256": "de37b5c53160406a49444c7b9f6b1cbc6c37fd3609f7e7a151120109c15edcab"
+    },
+    {
+      "path": "src/config/hr/roster.ts",
+      "review": "客户端安全 DTO：日期冲突为 nullable，不把 unknown 写成 false；来源能力为服务端当前授权投影；不含管理私有字段。",
+      "sha256": "7f6b881db5e101cd5e058574935620d0dbe03f597b7792441f7b2d621af52e60"
+    },
+    {
+      "path": "src/config/hr/roster-planning.ts",
+      "review": "客户端安全 DTO：日期冲突为 nullable，不把 unknown 写成 false；来源能力为服务端当前授权投影；不含管理私有字段。",
+      "sha256": "3991171e6fe0f1a224296b524e59fce90515b435b7e7ddd901bd0131c9d34453"
+    },
+    {
+      "path": "src/modules/hr/holiday-observances/resolution.ts",
+      "review": "纯分类按稳定原日锚点解析；原日和个人日冲突拒绝，不推断工作资格、工时或授额；语义摘要与版本守卫分开。",
+      "sha256": "a11e18e9aeb501c9c49357f408b8f88c972a5a225b44788256bb078edf31436f"
+    },
+    {
+      "path": "src/modules/hr/scheduling/calendar-projection.ts",
+      "review": "纯分类按稳定原日锚点解析；原日和个人日冲突拒绝，不推断工作资格、工时或授额；语义摘要与版本守卫分开。",
+      "sha256": "f531b40ac7009a7fe90e9cb658fab9c9d4194b8d261088c4be6423cbf3f6550e"
+    },
+    {
+      "path": "src/modules/hr/scheduling/preview.ts",
+      "review": "沿用原人员/工地/跨夜日期权限后读取个人日源；历史只重算导航能力，不回填当期事实；计划分钟与工资无隐式关系。",
+      "sha256": "54377d22924c0dc9a2effc5fafefcfd45c013b3b55a83c1a73a63e42d6bbf30c"
+    },
+    {
+      "path": "src/modules/hr/scheduling/reads.ts",
+      "review": "沿用原人员/工地/跨夜日期权限后读取个人日源；历史只重算导航能力，不回填当期事实；计划分钟与工资无隐式关系。",
+      "sha256": "96a8705dd582cd7adbb0c8bb81084ef06ab50816aca9cf23096d0a81531bb968"
+    },
+    {
+      "path": "src/modules/hr/roster/reads.ts",
+      "review": "沿用原人员/工地/跨夜日期权限后读取个人日源；历史只重算导航能力，不回填当期事实；计划分钟与工资无隐式关系。",
+      "sha256": "4097d03a6a19d029ecaaa79c1611283473575a6181f7a519651dc71c98fc02d9"
+    },
+    {
+      "path": "src/modules/hr/roster-planning/forecasts.ts",
+      "review": "沿用原人员/工地/跨夜日期权限后读取个人日源；历史只重算导航能力，不回填当期事实；计划分钟与工资无隐式关系。",
+      "sha256": "35c4c0b0b410b543594a5ef938a9a02d8056fd0c5cee9f07b37cca069e4c513a"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculations.ts",
+      "review": "沿用原人员/工地/跨夜日期权限后读取个人日源；历史只重算导航能力，不回填当期事实；计划分钟与工资无隐式关系。",
+      "sha256": "4aec6ee1fd63fc81f343bacfa4977a8a0df0f7f4d265ca9621e4574bceaa5486"
+    },
+    {
+      "path": "src/modules/hr/scheduling/calculation.ts",
+      "review": "计算只要求实际跨度日期，跨夜和异常休息时间仍要求次日来源；原双日快照可重算同样分钟；无用次日不虚构分类。",
+      "sha256": "ea167e8ca2eea91391d39cdd0200ed54c10f99ad927103fc60a45edd27514c12"
+    },
+    {
+      "path": "src/modules/hr/operations/time-holiday.ts",
+      "review": "提交/批准在原子写内守住缺行0→1及关联计算完整来源；旧clock-only null calculation不伪造来源；成功回执先恢复，驳回/作废仍可处理失效记录。",
+      "sha256": "52a263b42337878e78704c5b820d1721a9448fe883315af0373714c0a7efeb9f"
+    },
+    {
+      "path": "src/modules/hr/operations/time-plan.ts",
+      "review": "提交/批准在原子写内守住缺行0→1及关联计算完整来源；旧clock-only null calculation不伪造来源；成功回执先恢复，驳回/作废仍可处理失效记录。",
+      "sha256": "7f38228b2c937b28bdd11edb573480028136ef74491b11b1cddf5104167064d1"
+    },
+    {
+      "path": "src/modules/hr/operations/time-commands.ts",
+      "review": "提交/批准在原子写内守住缺行0→1及关联计算完整来源；旧clock-only null calculation不伪造来源；成功回执先恢复，驳回/作废仍可处理失效记录。",
+      "sha256": "a6796f962a9b3d3184a29e8b5b4fe760093bb89606a2804d5939513a14ff17cf"
+    },
+    {
+      "path": "tests/hr-holiday-resolution.test.ts",
+      "review": "隔离测试环境先于运行导入；独立真值表、实际跨度、SQL版本/集合/5001边界、跨夜授权与真实批量回滚；合成来源和真实服务执行区分。",
+      "sha256": "e8073a612349cf4735fff8d7d962e569d6f4119740accdb805400e84e609109b"
+    },
+    {
+      "path": "tests/hr-holiday-consumers.test.ts",
+      "review": "隔离测试环境先于运行导入；独立真值表、实际跨度、SQL版本/集合/5001边界、跨夜授权与真实批量回滚；合成来源和真实服务执行区分。",
+      "sha256": "0a1021eafae8aeb89ca1d83d528d2a48142dcdc1512c4f9672e54faf0a8f2f0b"
+    },
+    {
+      "path": "tests/hr-holiday-impact-capacity.test.ts",
+      "review": "隔离测试环境先于运行导入；独立真值表、实际跨度、SQL版本/集合/5001边界、跨夜授权与真实批量回滚；合成来源和真实服务执行区分。",
+      "sha256": "93d0815f179cdaddf18125f880da98a95c98e64c3e8d2facefeb71c943ef389f"
+    },
+    {
+      "path": "tests/hr-holiday-time-adoption.test.ts",
+      "review": "隔离测试环境先于运行导入；独立真值表、实际跨度、SQL版本/集合/5001边界、跨夜授权与真实批量回滚；合成来源和真实服务执行区分。",
+      "sha256": "9b03982294b913a09e36098df6ab3c5c068055772dfeb7ca5b30d12ac4707991"
+    },
+    {
+      "path": "tests/hr-scheduling-calculation.test.ts",
+      "review": "隔离测试环境先于运行导入；独立真值表、实际跨度、SQL版本/集合/5001边界、跨夜授权与真实批量回滚；合成来源和真实服务执行区分。",
+      "sha256": "4df15ec744d74f6bcd6ed968fbc0b900a0dd34bbafb08169e0ba662ab578f518"
+    }
+  ]
+}

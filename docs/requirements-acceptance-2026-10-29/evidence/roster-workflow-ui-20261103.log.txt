@@ -1,0 +1,7 @@
+2026-11-03, isolated SQLite synthetic tenant and test-only roster gates.
+HR browser created a workflow with one applicant-specific route (one HR step) and a fallback (two HR steps), previewed both different employees, saved the draft and published it. Preview only for fallback; no fallback application submitted.
+HR browser selected the synthetic employee, chose 2028, and recorded an adjustment of 900 minutes. Initial automated attempt timed out locating an exact Employee label; correcting the selector succeeded. This was a script locator issue.
+Worker/independent HR browser: cross-year 2026/2027 preview, submit, approve, request revocation, approve revocation passed. Those two years used service-seeded balances, not the 2028 UI adjustment.
+Read-only DB assertions: request snapshot contains the browser-configured selected-employee route and one step; 2028 adjusted balance is 900; 2026 and 2027 reserved and used balances returned to zero.
+Separate browser intercepted and failed the test tenant-setting read: error displayed, setting control disabled, no perpetual loading label.
+Synthetic test data, one tenant, one selected-applicant path. No real personnel, production migration, live bank, or physical device verified.

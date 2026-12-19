@@ -1,0 +1,71 @@
+"""Allowlisted backend evidence archive; never copies private fixtures or databases."""
+import hashlib
+import json
+import shutil
+import sys
+from pathlib import Path
+
+root = Path.cwd()
+base = root / 'work/m3b1'
+out = root / 'docs/hr-m3b1-2026-10-28/backend'
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+names = [
+    'service-sqlite-first.txt', 'service-sqlite-second.txt',
+    'service-sqlite-third.txt', 'service-sqlite-fourth.txt',
+    'service-sqlite-fifth.txt', 'service-sqlite-wb14-final.txt',
+    'service-d1-first.txt', 'service-d1-first-metrics.json',
+    'service-d1-second.txt', 'service-d1-second-metrics.json',
+    'backend-affected-d1-final.txt',
+    'backend-affected-d1-final-inputs-before.json',
+    'backend-affected-d1-final-inputs-verified.json',
+    'bank-window-export-sqlite-final.txt',
+    'bank-window-export-d1-final.txt',
+    'backend-tsc-third.txt',
+    'backend-security-source-hashes-before-export.json',
+    'backend-security-source-hashes.json',
+    'backend-review-metadata-changes.json',
+]
+manifest = out / 'evidence-manifest.json'
+mode = sys.argv[1] if len(sys.argv) > 1 else '--archive'
+assert mode in ['--archive', '--verify', '--refresh-report-hashes']
+if mode == '--archive':
+    out.mkdir(parents=True, exist_ok=True)
+    for name in names:
+        source, target = base / name, out / name
+        if target.exists():
+            assert sha(source) == sha(target), f'Refuse to replace evidence: {name}'
+        else:
+            shutil.copyfile(source, target)
+    for name in ['archive-backend.py', 'capture-backend-review.py']:
+        source, target = base / name, out / (name + '.txt')
+        if target.exists():
+            assert sha(source) == sha(target), f'Refuse to replace executed helper: {name}'
+        else:
+            shutil.copyfile(source, target)
+
+if mode in ['--archive', '--refresh-report-hashes']:
+    if manifest.exists():
+        previous = json.loads(manifest.read_text(encoding='utf-8'))
+        for item in previous['files']:
+            if item['path'].endswith('.md'):
+                continue  # Only report formatting is permitted here.
+            assert sha(out / item['path']) == item['sha256'], f'Immutable evidence changed: {item["path"]}'
+    evidence = [p for p in sorted(out.iterdir()) if p.name != manifest.name]
+    evidence += [out.parent / 'backend-results.md']
+    data = {
+        'scope': 'mobile_backend M3B1 main service, WB13 export supplement, original affected D1 run and manual review; root/UI results remain separate.',
+        'privacy': 'Allowlisted logs, metrics, source hashes and helper source only. No private fixture, authentication, raw request journal or database copied.',
+        'files': [{'path': p.relative_to(out).as_posix() if p.parent == out else '../' + p.name, 'bytes': p.stat().st_size, 'sha256': sha(p)} for p in evidence],
+    }
+    manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+data = json.loads(manifest.read_text(encoding='utf-8'))
+for item in data['files']:
+    path = out / item['path']
+    assert path.is_file() and path.stat().st_size == item['bytes'] and sha(path) == item['sha256'], item['path']
+current = json.loads((out / 'backend-security-source-hashes.json').read_text(encoding='utf-8'))
+for item in current['files'] + current['testSources']:
+    assert sha(root / item['path']) == item['sha256'], f'Current reviewed input changed: {item["path"]}'
+for name in names:
+    assert sha(base / name) == sha(out / name), f'Original bytes differ: {name}'
+print(json.dumps({'passed': True, 'evidenceFiles': len(data['files']), 'reviewedSources': len(current['files']), 'testSources': len(current['testSources']), 'mode': mode}))

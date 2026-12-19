@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { randomUUID,createHash } from 'node:crypto';
+import { existsSync,readFileSync,writeFileSync,appendFileSync } from 'node:fs';
+const base='http://127.0.0.1:3228';assert.equal(process.env.M3B2_FOLLOWUP_BASE,base);assert.equal(process.env.M3B2_SERVER_CANDIDATE,'candidate3');
+const directory='work/m3b2/web-candidate3';
+const prior=JSON.parse(readFileSync('work/m3b2/web-fixture/private.json','utf8')),f=prior.companies.web;
+const path=directory+'/private-release.json';
+const journal=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):{steps:{}};
+const save=()=>writeFileSync(path,JSON.stringify(journal,null,2)+'\n');
+const hash=x=>createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x)).digest('hex');
+const proof=x=>appendFileSync(directory+'/publication-http-proof.ndjson',JSON.stringify({at:new Date().toISOString(),candidate:'candidate3',...x})+'\n');
+async function request(endpoint,params,action,data,role='finance',expected=200){
+  assert.ok(['payroll-adjustments','payroll-windows'].includes(endpoint));
+  if(action)await new Promise(resolve=>setTimeout(resolve,1800));
+  const body=action?JSON.stringify({companyId:f.companyId,action,data}):undefined;
+  const url=base+'/api/hr/'+endpoint+(action?'':'?'+new URLSearchParams({companyId:f.companyId,...params}));
+  const r=await fetch(url,{method:action?'POST':'GET',headers:{Origin:base,Cookie:prior.accounts[role].cookie,'Content-Type':'application/json','X-HR-Locale':'en'},body,signal:AbortSignal.timeout(45000)});
+  const text=await r.text();proof({endpoint,view:params?.view??null,action:action??null,role,status:r.status,requestHash:hash(body??url),responseHash:hash(text)});
+  assert.equal(r.status,expected);const v=JSON.parse(text);if(expected===200)assert.equal(v.code,0);return v.data;
+}
+const get=(endpoint,params,role)=>request(endpoint,params,undefined,undefined,role);
+async function command(name,action,data,role='finance'){
+  const step=journal.steps[name]??={action,role,data:{...data,idempotencyKey:randomUUID()}};save();
+  assert.equal(step.action,action);assert.equal(step.role,role);
+  if(!step.result){step.result=await request('payroll-adjustments',null,action,step.data,role);save();}return step.result;
+}
+const originalId=f.originals['2026-09'].id;
+const ownOriginal=()=>get('payroll-windows',{view:'payroll',id:originalId,scope:'mine',settlementRepresentation:'adjustments_v3'},'employee');
+const detail=(id,role='finance')=>get('payroll-adjustments',{view:'case',id,scope:role==='employee'?'mine':'management'},role);
+const numeric=['earnedCents','settledAdvanceCents','targetNetCents','paidCents','returnedCents','netCashCents','payableCents','bankReservedCents','availableToPayCents','recoverableCents','version'];
+const unavailable=s=>{assert.equal(s.availability,'unavailable');for(const key of numeric)assert.equal(s[key],null,key);};
+function unavailableOriginal(v){assert.equal(v.currentPayment.status,'unavailable');for(const key of ['paidCents','outstandingCents','availableToPayCents','bankReservedCents'])assert.equal(v.currentPayment[key],null,key);unavailable(v.adjustmentSettlement);assert.ok(!JSON.stringify(v).includes(journal.caseId));}
+const before=await ownOriginal();assert.equal(before.adjustmentSettlement.availability,'available');assert.equal(before.adjustmentSettlement.payableCents,10000);
+const lines=await get('payroll-adjustments',{view:'originalLines',id:originalId,pageSize:'50'});
+const intent={kind:'revaluation',originalPayrollId:originalId,postingMonth:'2026-10',scheduledPayOn:'2026-10-28',rateChanges:lines.items.filter(l=>l.category==='monthly_salary').map(l=>({originalLineId:l.originalLineId,effectiveFrom:'2026-09-01',effectiveUntil:'2026-09-30',rate:{...l.rate,minorUnits:110000},employeeExplanation:'Dedicated C3 visibility verification, no entitlement change'})),employeeNote:'Dedicated C3 publication cycle',managementReason:'Synthetic C3 API privacy regression'};
+const p=await request('payroll-adjustments',null,'preview',{intent});assert.equal(p.effect.direction,'none');assert.equal(p.effect.amountCents,0);
+const created=await command('draft','draft.create',{intent,expectedSourceFingerprint:p.sourceFingerprint,expectedIntentFingerprint:p.intentFingerprint});journal.caseId=created.id;save();
+let d=await detail(journal.caseId);
+await command('approve','approve',{id:d.id,version:d.version,calculationId:d.calculationId,expectedSourceFingerprint:d.sourceFingerprint,reason:'Independent approval for C3 visibility regression'},'admin');
+unavailableOriginal(await ownOriginal());
+unavailable((await detail(f.httpAcceptance.cases.after_return.id,'employee')).currentSettlement);
+d=await detail(journal.caseId);await command('publish1','publication.publish',{id:d.id,version:d.version,calculationId:d.calculationId});
+const publicOriginal=await ownOriginal();assert.equal(publicOriginal.adjustmentSettlement.availability,'available');assert.equal(publicOriginal.adjustmentSettlement.payableCents,10000);
+d=await detail(journal.caseId);await command('withdraw','publication.withdraw',{id:d.publication.id,version:d.publication.version,reason:'C3 withdrawal must hide every current money field'});
+const hidden=await ownOriginal();unavailableOriginal(hidden);
+const oldVisible=await detail(f.httpAcceptance.cases.after_return.id,'employee');unavailable(oldVisible.currentSettlement);assert.deepEqual(oldVisible.blockerCodes,[]);
+await request('payroll-adjustments',{view:'case',id:d.id,scope:'mine'},undefined,undefined,'employee',404);
+d=await detail(journal.caseId);await command('publish2','publication.publish',{id:d.id,version:d.version,calculationId:d.calculationId});
+const restored=await ownOriginal();assert.equal(restored.adjustmentSettlement.availability,'available');assert.equal(restored.adjustmentSettlement.payableCents,10000);assert.deepEqual(restored.totals,before.totals);
+const final=await detail(journal.caseId,'employee');assert.equal(final.effect.direction,'none');assert.equal(final.publication.revision,2);assert.equal(final.publication.acknowledgement,null);
+writeFileSync(directory+'/publication-results.json',JSON.stringify({candidate:'candidate3',kind:'real HTTP dedicated zero-effect publication regression; no native Web operations',caseId:journal.caseId,originalId,zeroEffect:true,unpublishedOriginalMoneyAllNull:true,unpublishedExistingCaseMoneyAllNull:true,publishedPayableCents:10000,withdrawnOriginalMoneyAllNull:true,withdrawnExistingCaseMoneyAllNull:true,withdrawnExactCaseStatus:404,hiddenOriginalContainsNoCaseId:true,republishedPayableCents:10000,republishedRevision:2,originalFrozenTotalsUnchanged:true,actualCashUnchanged:{paidCents:restored.adjustmentSettlement.paidCents,returnedCents:restored.adjustmentSettlement.returnedCents},nativeWebVerified:false},null,2)+'\n');
+console.log(JSON.stringify({candidate:'candidate3',dedicatedPublicationRegression:'pass',payableCents:10000,nativeWebVerified:false}));

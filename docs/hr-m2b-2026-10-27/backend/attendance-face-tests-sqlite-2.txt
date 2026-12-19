@@ -1,0 +1,40 @@
+✔ offline four-event shift preserves both times, true breaks and closed shared clock (281.2208ms)
+✔ duplicate and mixed replay plus new offline events keep stable IDs and reject different payload (264.2758ms)
+✔ concurrent identical online event returns one durable event and the same receipt (241.7916ms)
+✔ late live capture remains review evidence and never opens a clock at upload time (210.2631ms)
+✔ separate offline session keys cannot overlap or bypass the canonical open clock (225.236ms)
+✔ online break state prevents out during break and permits inactive employee to finish (359.8535ms)
+✔ rebinding invalidates captured person and old context without reassigning queued evidence (189.726ms)
+✔ required missing GPS is review evidence; non-self approval preserves location flags and raw values (373.6497ms)
+✔ real calculation save and explicit draft creation preserve minutes and reject employee writes (616.0196ms)
+✔ correction invalidates derived draft and same interval can generate a new version with changed breaks (828.0376ms)
+✔ submitted downstream time blocks correction approval and leaves immutable raw evidence (255.3563ms)
+✔ source CAS rejects a prepared write after an independent raw event committed (254.5776ms)
+✔ historical face projection preserves 22 punches, cross-midnight grouping and idempotent import (949.3839ms)
+✔ placeholder cancellation preserves original state once raw evidence exists (258.6652ms)
+✔ inactive personnel cannot start new enrollment or attendance, but may finish an existing clock (357.4101ms)
+✔ site deactivation blocks new attendance but preserves clock-out for a shift already open (324.5295ms)
+✔ person deactivation while recognition is running prevents a new clock-in from committing (212.6073ms)
+✔ ending assignment after clock-in preserves raw clock-out but does not create unauthorized work drafts (359.912ms)
+✔ consent precedes provider calls; templates and review images are encrypted and absent from self/audit payloads (130.4989ms)
+✔ HR must confirm identity; employees cannot review and HR cannot approve their own face (177.158ms)
+✔ sessions and reviews are bound to company, account and employee identity (250.8817ms)
+✔ disabled or unavailable liveness fails before capture sessions are created (61.1868ms)
+✔ failed identity or PAD never creates a punch, even if the provider accepted flag is inconsistent (267.7144ms)
+✔ same-session concurrent verification commits once and completed replay returns the original result (241.5901ms)
+✔ competing independent clock-in sessions create only one open clock and one punch (296.1794ms)
+✔ revocation during inference invalidates the prepared result and erases stored face material (197.1236ms)
+✔ expired sessions and changed employee bindings cannot write attendance (147.5674ms)
+✔ cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts (217.5592ms)
+✔ cross-midnight day without assignment keeps the clock-out but creates no draft for that day (243.7885ms)
+✔ clock-out never overwrites or duplicates existing manually entered time (259.7822ms)
+✔ clock splitting rejects inverted/long intervals and face errors retain specific Chinese messages (0.578ms)
+✔ admin pages reach old pending registrations and open clocks beyond 100 records without leaking templates or foreign records (12475.3997ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23592.3619

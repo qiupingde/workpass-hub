@@ -1,0 +1,18 @@
+✔ clearing an existing contact field requires independent approval (203.554ms)
+✔ contact request is unchanged until independent approval, with role and tenant boundaries (352.2965ms)
+✔ stale data, revoked permissions and concurrent decisions cannot overwrite profile (216.434ms)
+✔ concurrent idempotent submissions produce one request and stale submissions roll back (195.5378ms)
+✔ unversioned contact changes block approval and damaged requests can be rejected (173.4765ms)
+✔ revoked session blocks submission, sensitive reads, approval and receipt recovery (284.3465ms)
+✔ profile change HTTP enforces identity, tenant, independent review and CSRF (5232.4659ms)
+✔ review queue keyset pagination is stable when timestamps are equal (181.4714ms)
+✔ relinked employee cannot recover another profile receipt and prior request cannot be approved (176.1894ms)
+✔ review snapshot changes and mid-transaction reason changes prevent approval (175.7527ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18304.1682

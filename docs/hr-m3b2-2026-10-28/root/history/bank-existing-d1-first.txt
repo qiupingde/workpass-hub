@@ -1,0 +1,27 @@
+✔ bank export validation errors preserve actionable fields and private cache policy (6.1127ms)
+✔ unexpected database errors and key configuration details never reach the client (1.2704ms)
+✔ invalid request errors identify fields without echoing supplied account values (3.4711ms)
+✔ bank exports require explicit authority and encryption without plaintext fallback (183.8708ms)
+✔ profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text (1230.2133ms)
+✔ revoking membership during an encrypted write rolls back the profile, receipt and audit together (256.2668ms)
+✔ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (1821.0631ms)
+✔ freezing reserves exact server remainder and blocks manual payment and payroll void (1892.2751ms)
+✔ concurrent batch creation and actual manual payments never overreserve or overpay (2249.619ms)
+✔ concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment (1676.3413ms)
+✔ exported cancellation requires evidence; submitted status is not payment and needs bank cancellation (1817.4333ms)
+✔ evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment (2113.9004ms)
+✔ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (2309.9436ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (2542.7874ms)
+✔ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (2749.4868ms)
+✔ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (3245.9748ms)
+✔ competing cancellation and first export cannot release payroll and leave an active bank file together (1258.7458ms)
+✔ revocation while downloading an encrypted export prevents release of the file (945.6566ms)
+✔ different idempotency keys racing to reconcile one item create exactly one ledger payment (1826.0015ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45567.4257

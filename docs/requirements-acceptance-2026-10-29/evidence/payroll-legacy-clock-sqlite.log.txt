@@ -1,0 +1,24 @@
+✔ AL01 unpaid reduction constrains old payment.create, frozen original and exact old receipt remain intact (1544.1002ms)
+✔ AL02 partial pay then downward revaluation releases unpaid first; old payment reversal renormalizes recovery (718.1299ms)
+✔ AL03 repeated fully-paid revaluation cancels unpaid supplement, never pays original target twice (985.2022ms)
+✔ AL04 actual cash return and exact reversal are distinct from old payment reversal and settle opposite obligations (846.6307ms)
+✔ AL05 fixed advance can exceed new entitlement; payment.reverse then old void cannot release adopted allocation (844.8377ms)
+✔ AL06 new correction payable refuses all regular editing and advance allocation paths (652.425ms)
+✔ AL07 employee historical reads hide current money and unpublished corrections without leaking other employees (577.4607ms)
+✔ AL08 bank reserve uses reduced obligation, rejects revaluation and manual overpayment, release restores only real outstanding (1024.7698ms)
+✔ AL09 bank-linked payment after revaluation cannot reopen an oversized frozen instruction or use generic reversal (720.166ms)
+✔ AL10 first adoption and old payment race serialize with no cash/liability drift (556.6764ms)
+✔ AL11 adjusted bank settlement and permitted exact instruction reopen maintain the whole-lineage equation (915.4735ms)
+✔ AL12 bank candidates and one batch with sibling adjustment payables use each real obligation and one lineage transition (848.835ms)
+✔ AL13 actual return reversal cannot invalidate an existing bank instruction; normal release permits the smaller payable (952.5613ms)
+✔ AL14 a final event insert failure rolls back adoption, valuation heads, payable, receipt and original cash facts (646.7812ms)
+✔ AL15 first adoption rejects a payroll counter that has no matching actual payment evidence (533.2022ms)
+✔ AL16 two originals for the same employee retain separate recovery and payable obligations (873.6847ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25964.9024

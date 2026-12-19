@@ -1,0 +1,19 @@
+✔ tenant candidate mode defaults off, requires admin, prevents direct manual payments and cannot close with pending drafts (1397.2297ms)
+✔ enabling candidate mode between legacy preflight and write blocks direct payment atomically (1299.7302ms)
+✔ a pre-existing manual payment receipt remains replayable after enabling candidate review (879.3191ms)
+✔ candidate holds an unposted draft, excludes maker and beneficiary, and posts once on independent approval (1366.637ms)
+✔ candidate rolls back if a bank reservation arrives after the preview and before posting (1112.1129ms)
+✔ candidate blocks changed payroll and bank reservation and fails closed outside test gate (1104.4563ms)
+✔ identical drafts cannot share an approval receipt (1195.1737ms)
+✔ candidate cannot mark a future-dated payment as posted (718.8582ms)
+✔ test-gated HTTP queue enforces tenant, roles, maker separation and disabled production gate (7439.3428ms)
+✔ candidate cancellation and rejection require the correct actor, reason and an immutable audit (1358.8274ms)
+✔ cancellation and independent approval race without partial posting (902.2059ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39220.4522

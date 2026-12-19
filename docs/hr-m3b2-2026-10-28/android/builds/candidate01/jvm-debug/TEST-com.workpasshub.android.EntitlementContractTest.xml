@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.workpasshub.android.EntitlementContractTest" tests="38" skipped="0" failures="0" errors="0" timestamp="2026-10-28T04:36:22.438Z" hostname="DREAMEGA" time="1.665">
+  <properties/>
+  <testcase name="missingReceiptKeepsUnknownAndRetryUsesExactlySameBodyAndKey" classname="com.workpasshub.android.EntitlementContractTest" time="0.074"/>
+  <testcase name="delayedReadCannotSurviveCompanyChange" classname="com.workpasshub.android.EntitlementContractTest" time="0.299"/>
+  <testcase name="canOpenFalseAndManagerNotesCannotBeExposedBySourceNavigation" classname="com.workpasshub.android.EntitlementContractTest" time="0.063"/>
+  <testcase name="fundedManagedLeaveSendsBothSeenFingerprintsAndInitial409DoesNotStayUnknown" classname="com.workpasshub.android.EntitlementContractTest" time="0.029"/>
+  <testcase name="revokeRequestWritesOriginalIdVersionAndReasonAndReadsExactResult" classname="com.workpasshub.android.EntitlementContractTest" time="0.034"/>
+  <testcase name="pageShrinkFallsBackOnceToLastAvailablePage" classname="com.workpasshub.android.EntitlementContractTest" time="0.029"/>
+  <testcase name="httpFailureDoesNotLeavePreviousLotDisplayed" classname="com.workpasshub.android.EntitlementContractTest" time="0.028"/>
+  <testcase name="unauthorizedReviewAndAccrualButtonsCannotTriggerPost" classname="com.workpasshub.android.EntitlementContractTest" time="0.072"/>
+  <testcase name="originalLegacyPayloadWithoutNewFingerprintIsNeverUpgradedDuringRecovery" classname="com.workpasshub.android.EntitlementContractTest" time="0.027"/>
+  <testcase name="savedFundingCannotContainVirtualPeriodsOrMissingAndMismatchedLots" classname="com.workpasshub.android.EntitlementContractTest" time="0.001"/>
+  <testcase name="unauthorizedClearsSessionCallbackAndState" classname="com.workpasshub.android.EntitlementContractTest" time="0.04"/>
+  <testcase name="unknownReplay400KeepsOriginalUntilExactReceiptConfirmsCommit" classname="com.workpasshub.android.EntitlementContractTest" time="0.066"/>
+  <testcase name="unknownManagedMinuteSubmitKeepsExactWireAcross409AndDoesNotAcceptNewPreview" classname="com.workpasshub.android.EntitlementContractTest" time="0.062"/>
+  <testcase name="accountPagingCarriesOwnPersonAndNeverCallsMutation" classname="com.workpasshub.android.EntitlementContractTest" time="0.009"/>
+  <testcase name="explicitAccrualPreviewDoesNotPostUntilUserConfirmsOriginalFingerprint" classname="com.workpasshub.android.EntitlementContractTest" time="0.047"/>
+  <testcase name="fundingFingerprintGoesOnlyInSubmissionWithoutClientAmounts" classname="com.workpasshub.android.EntitlementContractTest" time="0.001"/>
+  <testcase name="secondFundedLeaveCannotReplaceUnknownFirstFingerprintOrRequestKey" classname="com.workpasshub.android.EntitlementContractTest" time="0.015"/>
+  <testcase name="refundBlockerStopsApprovalButAuthorizedRejectionStillPosts" classname="com.workpasshub.android.EntitlementContractTest" time="0.036"/>
+  <testcase name="unknownMutationReopensAndRecoversReceiptWithoutDuplicateWrite" classname="com.workpasshub.android.EntitlementContractTest" time="0.027"/>
+  <testcase name="exact404AfterConfigSuccessIsNotAnUnsupportedService" classname="com.workpasshub.android.EntitlementContractTest" time="0.03"/>
+  <testcase name="delayedReadCannotSurviveBindingChangeOrExplicitLogout" classname="com.workpasshub.android.EntitlementContractTest" time="0.318"/>
+  <testcase name="wrongScalesUnknownUnitsNegativeBalancesAndUnsafeIntegersAreRejected" classname="com.workpasshub.android.EntitlementContractTest" time="0.001"/>
+  <testcase name="withdrawRevocationUsesItsOwnActionAndNeverPendingLeaveCancel" classname="com.workpasshub.android.EntitlementContractTest" time="0.016"/>
+  <testcase name="revokedLot403ClearsEverySensitiveDetailAndCapability" classname="com.workpasshub.android.EntitlementContractTest" time="0.021"/>
+  <testcase name="nullRefundAndCycleAmountsAreNotSynthesizedAsZero" classname="com.workpasshub.android.EntitlementContractTest" time="0.001"/>
+  <testcase name="crossPersonBalanceAndChangedConfigurationBindingFailClosed" classname="com.workpasshub.android.EntitlementContractTest" time="0.015"/>
+  <testcase name="journalAllowsOnlyExplicitOnlineSupportedActionsAndIdentityIsFullyScoped" classname="com.workpasshub.android.EntitlementContractTest" time="0.009"/>
+  <testcase name="missingRequiredBalanceDoesNotDecodeAsZeroAndLegacyFieldsStayOptional" classname="com.workpasshub.android.EntitlementContractTest" time="0.001"/>
+  <testcase name="unknownReplay409KeepsOriginalUntilExactReceiptConfirmsCommit" classname="com.workpasshub.android.EntitlementContractTest" time="0.05"/>
+  <testcase name="knownAtomic409ClearsJournalWithoutAutomaticallyChangingKeyOrRetrying" classname="com.workpasshub.android.EntitlementContractTest" time="0.023"/>
+  <testcase name="dayTicksRemainSeparateFrom540MinuteCoverage" classname="com.workpasshub.android.EntitlementContractTest" time="0.005"/>
+  <testcase name="committedMutationFollowedByFailedDetailReadRemainsKnownCommitted" classname="com.workpasshub.android.EntitlementContractTest" time="0.015"/>
+  <testcase name="cycleUsesAccountUnitAndRejectsUnsafeAmountsBeforeRendering" classname="com.workpasshub.android.EntitlementContractTest" time="0.003"/>
+  <testcase name="managedLegacyMinutesAlsoPersistTheViewedFingerprintAndRecoverExactLeaveReceipt" classname="com.workpasshub.android.EntitlementContractTest" time="0.041"/>
+  <testcase name="unknownReplay422KeepsOriginalUntilExactReceiptConfirmsCommit" classname="com.workpasshub.android.EntitlementContractTest" time="0.059"/>
+  <testcase name="lotAndLedgerReadsUseExactIdsAndNoGlobalScan" classname="com.workpasshub.android.EntitlementContractTest" time="0.046"/>
+  <testcase name="fundedLeaveUsesOriginalPreviewAndLeaveReceiptWithoutInventedVersion" classname="com.workpasshub.android.EntitlementContractTest" time="0.024"/>
+  <testcase name="mutation403ClearsOldLeaveButRetainsHiddenOriginalJournal" classname="com.workpasshub.android.EntitlementContractTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

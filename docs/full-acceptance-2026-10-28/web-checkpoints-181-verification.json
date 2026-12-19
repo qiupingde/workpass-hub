@@ -1,0 +1,2170 @@
+{
+  "verifiedAt": "2026-10-28T09:17:20.149897+00:00",
+  "scope": "New 181-row audit only; no runtime tests rerun; historical source registry and original materials unchanged.",
+  "artifacts": [
+    {
+      "path": "web-checkpoints-181.json",
+      "bytes": 444075,
+      "sha256": "d9415206e75b8ce7d5693eef287f2305b0a28bd7f073ea0bf4ae0b290709025a"
+    },
+    {
+      "path": "web-checkpoints-181.md",
+      "bytes": 100455,
+      "sha256": "4b00ad0e03cbf9ce5d3cdc70399e20980576d08a1bee194527c91c10a775ead8"
+    }
+  ],
+  "historicalRegistrySha256": "e539f8110c0b938d7c6ca53232f80d83e776e7c147b5adea1a825b36eb63bdd0",
+  "checks": {
+    "records": 181,
+    "uniqueIds": 181,
+    "markdownRows": 181,
+    "originalIdOrderTextAndSourceExactlyPreserved": true,
+    "allRecordFieldsPresent": true,
+    "localLinks": 374,
+    "pageRoutes": 15,
+    "apiRoutes": 27,
+    "currentSourceFiles": 70,
+    "allPass": true
+  },
+  "statusCountsForIndexOnlyNotCompletionRate": {
+    "部分": 77,
+    "已实现仍待特定验收": 59,
+    "未实现": 30,
+    "外部条件": 15
+  },
+  "links": [
+    {
+      "target": "web-checkpoints-181.json",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/onboarding.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/ipa-parser.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/onboarding/editor.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/db/hr-core-schema.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/core/schemas.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/workspace/PersonnelForms.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/core/applications-commands.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/core/transitions.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/permissions.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/workspace/TeamForms.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/core/administration-commands.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/server/hr/documents.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/lib/hr-deadlines.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/types.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/workspace/timeline.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/core/workspace.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/leave-management.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/leave-management/shared.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/leave-management/calendar.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/leave-workspace/workflow-editor.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/leave-entitlements.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/leave-entitlements/revocations.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/scheduling.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/scheduling/index.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/roster.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/roster/index.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/roster-planning.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/roster-planning/solver.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/roster-planning/plans.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/work-limits.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/work-limits/index.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/work-quantities.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/work-quantities/math-adjustments.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/work-quantities/math-allowances.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/holiday-observances.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/holiday-observances/index.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/attendance.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/attendance/index.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/operations/time-commands.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/db/hr-operations-schema.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/time-batches.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/time-batches/index.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/face/service.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/db/hr-face-schema.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/payroll-settlement.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/payroll-windows.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/payroll-settlement/approval-leave.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/payroll-settlement/read-payrolls.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/payroll-adjustments.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/payroll-adjustments/reads.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/payroll-adjustments/financial.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/operations/payment-commands.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/operations/advance-commands.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/db/hr-operations-schema.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/bank-export.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/service.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/reconciliation.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/bank-export-workspace/batch-creator.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/types.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/db/hr-operations-schema.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/workspace/overview.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/operations/queries.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/payroll-settlement.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/routes/api/hr/integrations.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/routes/api/hr/integrations.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/agent-types.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/routes/api/hr/agent.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/config/hr/notification-types.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/notification-center.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/notification-center/BindingWizard.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/workspace/navigation.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/foreman-navigation.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../src/blocks/hr/workspace/primitives.tsx",
+      "exists": true
+    },
+    {
+      "target": "../../docs/HR-COMPLETION-PLAN.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "backend/restore/README.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "web/README.md",
+      "exists": true
+    },
+    {
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3d-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3e-2026-10-28/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c2-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3a-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3c-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-payroll-leave-snapshot.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "web/README.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "backend/restore/README.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c2-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "backend/restore/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3a-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3c-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c2-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3c-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c2-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3c-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3d-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3d-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3e-2026-10-28/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3d-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3d-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-payroll-leave-snapshot.test.ts",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3b-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "web/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b1-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-payroll-leave-snapshot.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "web/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3a-2026-10-28/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "backend/restore/README.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "face/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../tests/hr-bank-export.test.ts",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3c-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c3c-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m3b2-2026-10-28/backend-results.md",
+      "exists": true
+    },
+    {
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "target": "web/README.md",
+      "exists": true
+    },
+    {
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m1-2026-10-27/README.md",
+      "exists": true
+    },
+    {
+      "target": "independent-review.md",
+      "exists": true
+    },
+    {
+      "target": "../../src/modules/hr/bank-export/formats/README.md",
+      "exists": true
+    },
+    {
+      "target": "../hr-m2c1-2026-10-27/requirements-scope.md",
+      "exists": true
+    },
+    {
+      "target": "web/README.md",
+      "exists": true
+    },
+    {
+      "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    },
+    {
+      "target": "backend/restore/README.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "backend/restore/README.md",
+      "exists": true
+    },
+    {
+      "target": "backend/results.md",
+      "exists": true
+    },
+    {
+      "target": "web-requirements-review.md",
+      "exists": true
+    }
+  ],
+  "pageRoutes": [
+    {
+      "route": "/hr",
+      "exists": true
+    },
+    {
+      "route": "/hr-attendance",
+      "exists": true
+    },
+    {
+      "route": "/hr-face",
+      "exists": true
+    },
+    {
+      "route": "/hr-holiday-observances",
+      "exists": true
+    },
+    {
+      "route": "/hr-leave",
+      "exists": true
+    },
+    {
+      "route": "/hr-leave-entitlements",
+      "exists": true
+    },
+    {
+      "route": "/hr-payroll-adjustments",
+      "exists": true
+    },
+    {
+      "route": "/hr-payroll-settlement",
+      "exists": true
+    },
+    {
+      "route": "/hr-roster",
+      "exists": true
+    },
+    {
+      "route": "/hr-roster-planning",
+      "exists": true
+    },
+    {
+      "route": "/hr-scheduling",
+      "exists": true
+    },
+    {
+      "route": "/hr-time-batches",
+      "exists": true
+    },
+    {
+      "route": "/hr-work-limits",
+      "exists": true
+    },
+    {
+      "route": "/hr-work-quantities",
+      "exists": true
+    },
+    {
+      "route": "/hr/bank-exports",
+      "exists": true
+    }
+  ],
+  "apiRoutes": [
+    {
+      "route": "/api/hr/agent",
+      "path": "src/routes/api/hr/agent.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/agent-file",
+      "path": "src/routes/api/hr/agent-file.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/attendance",
+      "path": "src/routes/api/hr/attendance.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/attendance-files",
+      "path": "src/routes/api/hr/attendance-files.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/bank-exports",
+      "path": "src/routes/api/hr/bank-exports.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/command",
+      "path": "src/routes/api/hr/command.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/documents",
+      "path": "src/routes/api/hr/documents.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/face",
+      "path": "src/routes/api/hr/face.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/holiday-observances",
+      "path": "src/routes/api/hr/holiday-observances.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/integrations",
+      "path": "src/routes/api/hr/integrations.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/ipa/preview",
+      "path": "src/routes/api/hr/ipa/preview.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/leave-entitlements",
+      "path": "src/routes/api/hr/leave-entitlements.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/leave-management",
+      "path": "src/routes/api/hr/leave-management.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/mobile",
+      "path": "src/routes/api/hr/mobile.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/mobile/leave",
+      "path": "src/routes/api/hr/mobile/leave.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/notifications",
+      "path": "src/routes/api/hr/notifications.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/payroll-adjustments",
+      "path": "src/routes/api/hr/payroll-adjustments.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/payroll-settlement",
+      "path": "src/routes/api/hr/payroll-settlement.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/payroll-windows",
+      "path": "src/routes/api/hr/payroll-windows.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/payslip",
+      "path": "src/routes/api/hr/payslip.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/roster",
+      "path": "src/routes/api/hr/roster.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/roster-planning",
+      "path": "src/routes/api/hr/roster-planning.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/scheduling",
+      "path": "src/routes/api/hr/scheduling.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/time-batches",
+      "path": "src/routes/api/hr/time-batches.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/work-limits",
+      "path": "src/routes/api/hr/work-limits.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/work-quantities",
+      "path": "src/routes/api/hr/work-quantities.ts",
+      "exists": true
+    },
+    {
+      "route": "/api/hr/workspace",
+      "path": "src/routes/api/hr/workspace.ts",
+      "exists": true
+    }
+  ],
+  "sourceHashChecks": [
+    {
+      "path": "src/modules/hr/onboarding.ts",
+      "expectedSha256": "f1b8ac3b7bcd56465cee7ab9c792884d704bbf0c6befcb68f2297ed31d0cb8f2",
+      "actualSha256": "f1b8ac3b7bcd56465cee7ab9c792884d704bbf0c6befcb68f2297ed31d0cb8f2",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/ipa-parser.ts",
+      "expectedSha256": "93f660710a32829599a38f794293f1c9796aec390149c3d7b3ed2a02badfc33e",
+      "actualSha256": "93f660710a32829599a38f794293f1c9796aec390149c3d7b3ed2a02badfc33e",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/onboarding/editor.tsx",
+      "expectedSha256": "0b883cbb5983005f5e0bf9b4c9c3c138686449ccdfe68aa3f2ff5e8b39c9b02e",
+      "actualSha256": "0b883cbb5983005f5e0bf9b4c9c3c138686449ccdfe68aa3f2ff5e8b39c9b02e",
+      "matches": true
+    },
+    {
+      "path": "src/config/db/hr-core-schema.ts",
+      "expectedSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+      "actualSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/core/schemas.ts",
+      "expectedSha256": "fd2ee6b38627693aa5dec8fd8a1ecdb006e360f69446bd7b8fa83d6a0e862cf5",
+      "actualSha256": "fd2ee6b38627693aa5dec8fd8a1ecdb006e360f69446bd7b8fa83d6a0e862cf5",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/workspace/PersonnelForms.tsx",
+      "expectedSha256": "11ff66cb2deddbe09d1fd4a11eb103d15871c77f7e8096848aa9c655779166f4",
+      "actualSha256": "11ff66cb2deddbe09d1fd4a11eb103d15871c77f7e8096848aa9c655779166f4",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/core/applications-commands.ts",
+      "expectedSha256": "4e6e74eeab7ac934e75c97b149054fd86b7135564e863be23c2e3c6b108b2b70",
+      "actualSha256": "4e6e74eeab7ac934e75c97b149054fd86b7135564e863be23c2e3c6b108b2b70",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/core/transitions.ts",
+      "expectedSha256": "abf1e05fde7fbd81b9934bf833c90a449690265413e21a5bd2b17ae70ee1b1e8",
+      "actualSha256": "abf1e05fde7fbd81b9934bf833c90a449690265413e21a5bd2b17ae70ee1b1e8",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "expectedSha256": "98568f497cf8d271fe9a4b26c3d51431e58f430ed417a20d17fe159cb739b4f1",
+      "actualSha256": "98568f497cf8d271fe9a4b26c3d51431e58f430ed417a20d17fe159cb739b4f1",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/workspace/TeamForms.tsx",
+      "expectedSha256": "f7f090ccb1b61c5ea52a9ae7831d924ac16fbb0a79c905e5eba997e7f70388f3",
+      "actualSha256": "f7f090ccb1b61c5ea52a9ae7831d924ac16fbb0a79c905e5eba997e7f70388f3",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/core/administration-commands.ts",
+      "expectedSha256": "ea07667f9681050b4487eaf7d055a17840d3f4bda574b438a68fe1682823ff08",
+      "actualSha256": "ea07667f9681050b4487eaf7d055a17840d3f4bda574b438a68fe1682823ff08",
+      "matches": true
+    },
+    {
+      "path": "src/server/hr/documents.ts",
+      "expectedSha256": "5a525e04ef5a0ccb8ff899503e62fea4b5454c00f7ab4f8625f8eac708be1bad",
+      "actualSha256": "5a525e04ef5a0ccb8ff899503e62fea4b5454c00f7ab4f8625f8eac708be1bad",
+      "matches": true
+    },
+    {
+      "path": "src/lib/hr-deadlines.ts",
+      "expectedSha256": "ad9b3f988c940f32dc812532cca791d0c825181bc20c1fbe971ee04512fb6ba4",
+      "actualSha256": "ad9b3f988c940f32dc812532cca791d0c825181bc20c1fbe971ee04512fb6ba4",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/types.ts",
+      "expectedSha256": "081949c3ce99ed802f23183412ee5c787275762d9fc5f4069d6711628fc767fb",
+      "actualSha256": "081949c3ce99ed802f23183412ee5c787275762d9fc5f4069d6711628fc767fb",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/workspace/timeline.tsx",
+      "expectedSha256": "8e86764f5188191c1cd22a24d8598b14765b7972be8d5d54906980ba6b172e27",
+      "actualSha256": "8e86764f5188191c1cd22a24d8598b14765b7972be8d5d54906980ba6b172e27",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "expectedSha256": "cae953dae1b578462578a3bff8b8a92243db6e0fd7dedfe64c948ecd358e2f93",
+      "actualSha256": "cae953dae1b578462578a3bff8b8a92243db6e0fd7dedfe64c948ecd358e2f93",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/leave-management.ts",
+      "expectedSha256": "f294aed1a6c53e82c92d6558cd1735575cb31595053763856d08b9c50f37e278",
+      "actualSha256": "f294aed1a6c53e82c92d6558cd1735575cb31595053763856d08b9c50f37e278",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/leave-management/shared.ts",
+      "expectedSha256": "890f1ca55c980b64443f60df4746008ed3d97fb3779daa849cbe367a50fcc877",
+      "actualSha256": "890f1ca55c980b64443f60df4746008ed3d97fb3779daa849cbe367a50fcc877",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/leave-management/calendar.ts",
+      "expectedSha256": "a37eb328b1e76fa1ada457277cb18faecb2dde68913dd834f5c40ab9fc55c182",
+      "actualSha256": "a37eb328b1e76fa1ada457277cb18faecb2dde68913dd834f5c40ab9fc55c182",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace/workflow-editor.tsx",
+      "expectedSha256": "66c27c8bb4be79fcfb165d864b547aeea36733c193c023434f19557ddcedcb98",
+      "actualSha256": "66c27c8bb4be79fcfb165d864b547aeea36733c193c023434f19557ddcedcb98",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/leave-entitlements.ts",
+      "expectedSha256": "dec61346c9422581f2796bdfbc4ad63c92d94051fb49d2cade41d968a29b4869",
+      "actualSha256": "dec61346c9422581f2796bdfbc4ad63c92d94051fb49d2cade41d968a29b4869",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/revocations.ts",
+      "expectedSha256": "7f1bed8a9d954130702f46595f9dc5600a5fdddac2f6354ccb4ae7eb93c0d9ad",
+      "actualSha256": "7f1bed8a9d954130702f46595f9dc5600a5fdddac2f6354ccb4ae7eb93c0d9ad",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/scheduling.ts",
+      "expectedSha256": "de37b5c53160406a49444c7b9f6b1cbc6c37fd3609f7e7a151120109c15edcab",
+      "actualSha256": "de37b5c53160406a49444c7b9f6b1cbc6c37fd3609f7e7a151120109c15edcab",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/scheduling/index.ts",
+      "expectedSha256": "7a634cb99b251b7093da3200bc00ccbea9d9fd90992a45ee5e5980083c60b420",
+      "actualSha256": "7a634cb99b251b7093da3200bc00ccbea9d9fd90992a45ee5e5980083c60b420",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/roster.ts",
+      "expectedSha256": "7f6b881db5e101cd5e058574935620d0dbe03f597b7792441f7b2d621af52e60",
+      "actualSha256": "7f6b881db5e101cd5e058574935620d0dbe03f597b7792441f7b2d621af52e60",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/roster/index.ts",
+      "expectedSha256": "a7c4536fe72a7cf9541ea4955363c4f0398eeecef5886bb2e4f5e560816c4479",
+      "actualSha256": "a7c4536fe72a7cf9541ea4955363c4f0398eeecef5886bb2e4f5e560816c4479",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/roster-planning.ts",
+      "expectedSha256": "3991171e6fe0f1a224296b524e59fce90515b435b7e7ddd901bd0131c9d34453",
+      "actualSha256": "3991171e6fe0f1a224296b524e59fce90515b435b7e7ddd901bd0131c9d34453",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/roster-planning/solver.ts",
+      "expectedSha256": "5d7192be9f1c62578815464855c29aeba7b0e90ff2646543e53a682837545cb7",
+      "actualSha256": "5d7192be9f1c62578815464855c29aeba7b0e90ff2646543e53a682837545cb7",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/roster-planning/plans.ts",
+      "expectedSha256": "044e76c06355c2cc352a0fd43b65d09b815766e9ebeee6cc8f5b4754ec3d1a4d",
+      "actualSha256": "044e76c06355c2cc352a0fd43b65d09b815766e9ebeee6cc8f5b4754ec3d1a4d",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/work-limits.ts",
+      "expectedSha256": "b82d923ac1dd44c4b789d0ec36b5ec2ad705fbadcb9d920d065d8c513e1a22c7",
+      "actualSha256": "b82d923ac1dd44c4b789d0ec36b5ec2ad705fbadcb9d920d065d8c513e1a22c7",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/work-limits/index.ts",
+      "expectedSha256": "5809466f4774a973f51114291e2f9a27fe17a7b0c408ea7c9224d049787c1602",
+      "actualSha256": "5809466f4774a973f51114291e2f9a27fe17a7b0c408ea7c9224d049787c1602",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/work-quantities.ts",
+      "expectedSha256": "76bf9d05e5c070e73e91af122ef6a1b296d6d60e6984a5c4ad2a2c84b11d29d1",
+      "actualSha256": "76bf9d05e5c070e73e91af122ef6a1b296d6d60e6984a5c4ad2a2c84b11d29d1",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-adjustments.ts",
+      "expectedSha256": "4163b775a1aea31738bb63fbbdc333821c69f15e7fbd0546a60a5aa7d38989b8",
+      "actualSha256": "4163b775a1aea31738bb63fbbdc333821c69f15e7fbd0546a60a5aa7d38989b8",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/work-quantities/math-allowances.ts",
+      "expectedSha256": "4f149c4b11792a3b350b4ddbd27bf1bc01234dd268bd7559020b511b23021ab2",
+      "actualSha256": "4f149c4b11792a3b350b4ddbd27bf1bc01234dd268bd7559020b511b23021ab2",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/holiday-observances.ts",
+      "expectedSha256": "6218649a1d76f90de233afde1ceff54450675abe623e60b6ae79dc54b0b43cc7",
+      "actualSha256": "6218649a1d76f90de233afde1ceff54450675abe623e60b6ae79dc54b0b43cc7",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/holiday-observances/index.ts",
+      "expectedSha256": "78fc812a357fb98ceeab69ce3fb64da608875e6e6c0ee6d1d5da4c1a957d2f9e",
+      "actualSha256": "78fc812a357fb98ceeab69ce3fb64da608875e6e6c0ee6d1d5da4c1a957d2f9e",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/attendance.ts",
+      "expectedSha256": "bbc26bcd162ebae9786e7e5e318f9bb55cc24b4a34fe141892a12c45d02e035e",
+      "actualSha256": "bbc26bcd162ebae9786e7e5e318f9bb55cc24b4a34fe141892a12c45d02e035e",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/attendance/index.ts",
+      "expectedSha256": "b367be0fb65fa0c16b11271cb996ebcd16d153016234be390839fd461afa47e2",
+      "actualSha256": "b367be0fb65fa0c16b11271cb996ebcd16d153016234be390839fd461afa47e2",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/operations/time-commands.ts",
+      "expectedSha256": "a6796f962a9b3d3184a29e8b5b4fe760093bb89606a2804d5939513a14ff17cf",
+      "actualSha256": "a6796f962a9b3d3184a29e8b5b4fe760093bb89606a2804d5939513a14ff17cf",
+      "matches": true
+    },
+    {
+      "path": "src/config/db/hr-operations-schema.ts",
+      "expectedSha256": "d2eed163c8e90c2913cfb5b50623e66558f88a822a60512ec9c52ecfc7532206",
+      "actualSha256": "d2eed163c8e90c2913cfb5b50623e66558f88a822a60512ec9c52ecfc7532206",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/time-batches.ts",
+      "expectedSha256": "cae83a25b013ece251e663c6bd38064d09aa516b6cdef85661c7c79838be3fe3",
+      "actualSha256": "cae83a25b013ece251e663c6bd38064d09aa516b6cdef85661c7c79838be3fe3",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/time-batches/index.ts",
+      "expectedSha256": "4dd681850800e8f50031b29b75e5e9f8099a0df52021a00115b149293973b3cd",
+      "actualSha256": "4dd681850800e8f50031b29b75e5e9f8099a0df52021a00115b149293973b3cd",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/face/service.ts",
+      "expectedSha256": "4b70a0d5dcb1633a94b8fcfa78685a0786f578d08c07f0218e0473d58fdeba84",
+      "actualSha256": "4b70a0d5dcb1633a94b8fcfa78685a0786f578d08c07f0218e0473d58fdeba84",
+      "matches": true
+    },
+    {
+      "path": "src/config/db/hr-face-schema.ts",
+      "expectedSha256": "b5f09d2abeea9dc7d8659ea56429c3cf6c685f357e893d1057e3e6be00ae7818",
+      "actualSha256": "b5f09d2abeea9dc7d8659ea56429c3cf6c685f357e893d1057e3e6be00ae7818",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/payroll-settlement.ts",
+      "expectedSha256": "46816babef96d123f2aa049dae24b14cf70c8d46225ea881327a549013667e28",
+      "actualSha256": "46816babef96d123f2aa049dae24b14cf70c8d46225ea881327a549013667e28",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/payroll-windows.ts",
+      "expectedSha256": "5c2160242e94945b5fe90315e255916d178f265c71eb4db75c2ea2ee1a2a4614",
+      "actualSha256": "5c2160242e94945b5fe90315e255916d178f265c71eb4db75c2ea2ee1a2a4614",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/approval-leave.ts",
+      "expectedSha256": "3f8d065d4858e69e6342e3359b41ccae98696764edb230d4fb1c1e2e39fc1e18",
+      "actualSha256": "3f8d065d4858e69e6342e3359b41ccae98696764edb230d4fb1c1e2e39fc1e18",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-payrolls.ts",
+      "expectedSha256": "2744d7d10bbd8dada4c692d4b7a6a639a1c532b3dee2cad2c497981bfcbffdfe",
+      "actualSha256": "2744d7d10bbd8dada4c692d4b7a6a639a1c532b3dee2cad2c497981bfcbffdfe",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/payroll-adjustments.ts",
+      "expectedSha256": "36eb3581e9c915444573bf55e3dce4a3ff4ccdbd787be008ec272981acf3c164",
+      "actualSha256": "36eb3581e9c915444573bf55e3dce4a3ff4ccdbd787be008ec272981acf3c164",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/reads.ts",
+      "expectedSha256": "1fd5fba2672f61e00364cf7eb7b884df21ced67af796dc979f9b555554b48407",
+      "actualSha256": "1fd5fba2672f61e00364cf7eb7b884df21ced67af796dc979f9b555554b48407",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/financial.ts",
+      "expectedSha256": "e91c9cab115021bd0405dbb7064c3d92ddadf8a6c3a9c538ce37c78595c05ced",
+      "actualSha256": "e91c9cab115021bd0405dbb7064c3d92ddadf8a6c3a9c538ce37c78595c05ced",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/operations/payment-commands.ts",
+      "expectedSha256": "c0a7276bc63e6071c033d9f9e2a08ddeedf9f2296c7672a0cc2c1b5c144c43c8",
+      "actualSha256": "c0a7276bc63e6071c033d9f9e2a08ddeedf9f2296c7672a0cc2c1b5c144c43c8",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/operations/advance-commands.ts",
+      "expectedSha256": "f4bf8ef960ef416e2e39a1ec124533233d38ef8913d2319580455cc5ec0f6198",
+      "actualSha256": "f4bf8ef960ef416e2e39a1ec124533233d38ef8913d2319580455cc5ec0f6198",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/bank-export.ts",
+      "expectedSha256": "6855d1b9ceb9a619af34a459a39336b19225bb2b12b6ec10006b644e29d3286f",
+      "actualSha256": "6855d1b9ceb9a619af34a459a39336b19225bb2b12b6ec10006b644e29d3286f",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/bank-export/service.ts",
+      "expectedSha256": "f540c6036e6ae64a734bce04d029d06e2efad8c93075befdd14df77ada8d1b13",
+      "actualSha256": "f540c6036e6ae64a734bce04d029d06e2efad8c93075befdd14df77ada8d1b13",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/bank-export/reconciliation.ts",
+      "expectedSha256": "0c614c870a71151f75f8337021e093bac801c66ffe8f7d3f8fb4da5477de47c9",
+      "actualSha256": "0c614c870a71151f75f8337021e093bac801c66ffe8f7d3f8fb4da5477de47c9",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/bank-export/formats/README.md",
+      "expectedSha256": "8ed7bf68c207ed21951cbed6dedfd516cca91fd585268092b6d6c19aa26a91ca",
+      "actualSha256": "8ed7bf68c207ed21951cbed6dedfd516cca91fd585268092b6d6c19aa26a91ca",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/bank-export-workspace/batch-creator.tsx",
+      "expectedSha256": "14643bf557470bfeea720a925bede9e17fe2d9d2a917bd13f5984da2bcca52c4",
+      "actualSha256": "14643bf557470bfeea720a925bede9e17fe2d9d2a917bd13f5984da2bcca52c4",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/workspace/overview.tsx",
+      "expectedSha256": "86f6973aa0f5eb305ade46d08de5d5197b13c65782c4376bcd87eb8e2fe6286f",
+      "actualSha256": "86f6973aa0f5eb305ade46d08de5d5197b13c65782c4376bcd87eb8e2fe6286f",
+      "matches": true
+    },
+    {
+      "path": "src/modules/hr/operations/queries.ts",
+      "expectedSha256": "04b5bdee765ee2eead03abb09e5930c109540645a51f6bdb426386cecb9d6f02",
+      "actualSha256": "04b5bdee765ee2eead03abb09e5930c109540645a51f6bdb426386cecb9d6f02",
+      "matches": true
+    },
+    {
+      "path": "src/routes/api/hr/integrations.ts",
+      "expectedSha256": "f4f38052f273642d952273e4d05624408167f8106a917d6288c62b70745a0df0",
+      "actualSha256": "f4f38052f273642d952273e4d05624408167f8106a917d6288c62b70745a0df0",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/agent-types.ts",
+      "expectedSha256": "2e4e92bb260673fc52b511b4bbed779ff7c649616755299b8b2ed51c1cd2b5cd",
+      "actualSha256": "2e4e92bb260673fc52b511b4bbed779ff7c649616755299b8b2ed51c1cd2b5cd",
+      "matches": true
+    },
+    {
+      "path": "src/routes/api/hr/agent.ts",
+      "expectedSha256": "522427f999272b4593359b2a390f3ecfe5b36530bf2777a2c315ff67bbfd1f62",
+      "actualSha256": "522427f999272b4593359b2a390f3ecfe5b36530bf2777a2c315ff67bbfd1f62",
+      "matches": true
+    },
+    {
+      "path": "src/config/hr/notification-types.ts",
+      "expectedSha256": "dffcc495ef81d2dcabd2b1cd80286bd76b38493a1244d88830c413426acbcb1e",
+      "actualSha256": "dffcc495ef81d2dcabd2b1cd80286bd76b38493a1244d88830c413426acbcb1e",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/notification-center.tsx",
+      "expectedSha256": "82d9d2d6b28f82deeee7e93ea9d6b7936a02c238751515d714422cf0504e0240",
+      "actualSha256": "82d9d2d6b28f82deeee7e93ea9d6b7936a02c238751515d714422cf0504e0240",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/notification-center/BindingWizard.tsx",
+      "expectedSha256": "25fc528df7bb8c89fae964fb7c2f5edf3096021e7e67014b11f85c241cc2ca22",
+      "actualSha256": "25fc528df7bb8c89fae964fb7c2f5edf3096021e7e67014b11f85c241cc2ca22",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "expectedSha256": "8e253ee20b4db86c64009f33aa1418c5e3571c287bb69da0b129ccfee4b43f07",
+      "actualSha256": "8e253ee20b4db86c64009f33aa1418c5e3571c287bb69da0b129ccfee4b43f07",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/foreman-navigation.tsx",
+      "expectedSha256": "4e19896a918e82e630749f208d0ecb3dd21b63b0d416f00c508c2adcc572bcc8",
+      "actualSha256": "4e19896a918e82e630749f208d0ecb3dd21b63b0d416f00c508c2adcc572bcc8",
+      "matches": true
+    },
+    {
+      "path": "src/blocks/hr/workspace/primitives.tsx",
+      "expectedSha256": "a9f34a6096b4bdcbb02f4a421f10c89356e84bf0e291b263b19b854a491850d9",
+      "actualSha256": "a9f34a6096b4bdcbb02f4a421f10c89356e84bf0e291b263b19b854a491850d9",
+      "matches": true
+    },
+    {
+      "path": "docs/HR-COMPLETION-PLAN.md",
+      "expectedSha256": "d5bdc42594d7a2f6e91d6faea2fafd62a2b6b635a9ccc4ef094987d3ccf19735",
+      "actualSha256": "d5bdc42594d7a2f6e91d6faea2fafd62a2b6b635a9ccc4ef094987d3ccf19735",
+      "matches": true
+    }
+  ],
+  "publicOutputScan": {
+    "patterns": {
+      "pemPrivateKey": 0,
+      "bearerTokenValue": 0,
+      "jwtValue": 0,
+      "databasePrivatePath": 0,
+      "literalCookieHeader": 0
+    },
+    "manualReview": "No real account credentials, cookies, biometric/employee rows or private DB contents were copied. Requirements and evidence paths only. Pattern scan is a bounded supplement, not a general secret-detector claim."
+  },
+  "draftCorrections": [
+    "Real bootstrap endpoint is /api/hr/mobile; bootstrap is handler name, not child route.",
+    "Documents download uses /api/hr/documents; no document-file endpoint invented.",
+    "Timeline projects through workspace; no timeline-source endpoint invented.",
+    "Current payroll leaveSnapshot exists, corrected current uncommitted103 review S04/ORI-056 and181LEV-008/PAY-017."
+  ]
+}

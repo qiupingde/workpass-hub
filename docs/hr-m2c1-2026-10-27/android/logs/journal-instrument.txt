@@ -1,0 +1,80 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.BatchJournalPersistenceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.BatchJournalPersistenceTest:
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.BatchJournalPersistenceTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: Failed loading specified test class 'com.workpasshub.android.BatchJournalPersistenceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:672)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:453)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+Caused by: java.lang.ClassNotFoundException: com.workpasshub.android.BatchJournalPersistenceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.workpasshub.android.BatchJournalPersistenceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/base.apk", zip file "/data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/lib/x86_64, /data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/lib/x86_64, /data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/base.apk!/lib/x86_64, /data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+	... 8 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in initializationError(com.workpasshub.android.BatchJournalPersistenceTest):
+java.lang.RuntimeException: Failed loading specified test class 'com.workpasshub.android.BatchJournalPersistenceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:672)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:453)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+Caused by: java.lang.ClassNotFoundException: com.workpasshub.android.BatchJournalPersistenceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.workpasshub.android.BatchJournalPersistenceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/base.apk", zip file "/data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/lib/x86_64, /data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/lib/x86_64, /data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/base.apk!/lib/x86_64, /data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+	... 8 more
+
+INSTRUMENTATION_STATUS: test=initializationError
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.017
+There was 1 failure:
+1) initializationError(com.workpasshub.android.BatchJournalPersistenceTest)
+java.lang.RuntimeException: Failed loading specified test class 'com.workpasshub.android.BatchJournalPersistenceTest'
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:50)
+	at androidx.test.internal.runner.TestLoader.getRunnersFor(TestLoader.java:64)
+	at androidx.test.internal.runner.TestRequestBuilder.build(TestRequestBuilder.java:842)
+	at androidx.test.runner.AndroidJUnitRunner.buildRequest(AndroidJUnitRunner.java:672)
+	at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:453)
+	at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+Caused by: java.lang.ClassNotFoundException: com.workpasshub.android.BatchJournalPersistenceTest
+	at java.lang.Class.classForName(Native Method)
+	at java.lang.Class.forName(Class.java:597)
+	at androidx.test.internal.runner.DirectTestLoader.doCreateRunner(DirectTestLoader.java:44)
+	... 5 more
+Caused by: java.lang.ClassNotFoundException: Didn't find class "com.workpasshub.android.BatchJournalPersistenceTest" on path: DexPathList[[zip file "/system/framework/android.test.runner.jar", zip file "/system/framework/android.test.mock.jar", zip file "/system/framework/android.test.base.jar", zip file "/data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/base.apk", zip file "/data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/lib/x86_64, /data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/lib/x86_64, /data/app/~~xisr50dSsb6sI5npdBZGYQ==/com.workpasshub.android.debug.test-AodtJlDfjVVvY_AMDyAojQ==/base.apk!/lib/x86_64, /data/app/~~mAhAQ_VXnTdTvjQ3BBBrwA==/com.workpasshub.android.debug-m0F22Kmq7oTFC5rct3FAaQ==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+	... 8 more
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

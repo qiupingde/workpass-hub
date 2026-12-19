@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import {writeFileSync} from 'node:fs';
+import {api,base,directory,get,payroll,save,state,step} from './fixture-lib.mjs';
+import {caseRead,exact,f,original,revalue} from './fixture-business.mjs';
+const alpha=await original('alpha','2026-11');
+await revalue('positive',alpha,140000,{from:'2026-11-16',until:'2026-11-30'});
+await revalue('positive-reduced-unpaid',alpha,120000,{from:'2026-11-16',until:'2026-11-30'});
+await revalue('zero',alpha,120000,{from:'2026-11-16',until:'2026-11-30'});
+const beta=await original('beta','2026-01');const negative=await revalue('negative',beta,90000);
+if(!f.steps['cash-return-on-date']?.result){const d=await caseRead(negative);await step(f,'cash-return-on-date','payroll-adjustments','cashReturn.create',{caseId:negative,lineageVersion:d.currentSettlement.version,amountCents:4000,occurredOn:'2026-10-27',method:'bank_transfer',reference:'Synthetic actual bank return',reason:'Synthetic receipt was independently verified'},'finance');}
+if(!f.steps['cash-return-reverse-on-date']?.result){const d=await caseRead(negative);const r=f.steps['cash-return-on-date'].result;const records=await get('payroll-adjustments',f,{view:'cashReturns',scope:'management',id:negative,page:1,pageSize:50},'finance');const row=records.items.find(x=>x.id===r.id);assert.ok(row);await step(f,'cash-return-reverse-on-date','payroll-adjustments','cashReturn.reverse',{id:r.id,version:row.version,lineageVersion:d.currentSettlement.version,occurredOn:'2026-10-28',reason:'Synthetic exact return was reversed in source evidence'},'finance');}
+const gamma=await original('gamma','2026-02');await revalue('unavailable',gamma,120000);await revalue('unavailable-hidden-successor',gamma,115000,{published:false});
+const delta=await original('delta','2026-03');await revalue('original-hidden',delta,110000);
+if(!f.steps['withdraw-original']?.result){const d=await payroll(f,delta);await step(f,'withdraw-original','payroll-windows','publication.withdraw',{publicationId:d.publication.id,version:d.publication.version,reason:'Synthetic original publication visibility check'});}
+for(const [name,month] of [['ack-zh','2026-05'],['ack-en','2026-06'],['recovery-zh','2026-07'],['recovery-en','2026-09']]) {const id=await original('original-'+name,month);await revalue(name,id,110000);}
+const pageOriginal=await original('paging-original','2026-08',{paid:false});
+for(let n=1;n<=22;n++) await revalue('page-'+n,pageOriginal,100000+n,{postingMonth:'2026-08'});
+const legacy=await original('legacy-ack','2026-10',{sourceMonth:true});const legacyD=await payroll(f,legacy,'employee');
+const positive=await exact('positive'),negativeCase=await exact('negative'),zero=await exact('zero'),unavailable=await exact('unavailable'),originalHidden=await exact('original-hidden');
+assert.equal(positive.amountCents,20000);assert.equal(positive.direction,'payable');assert.equal((await caseRead(positive.caseId,'employee')).currentSettlement.payableCents,10000);
+assert.equal(negativeCase.amountCents,10000);assert.equal(negativeCase.direction,'recoverable');assert.equal(zero.amountCents,0);assert.equal(zero.direction,'none');assert.equal(unavailable.settlementAvailability,'unavailable');assert.equal((await caseRead(originalHidden.caseId,'employee')).originalPayroll,null);
+const cases={status:'seeded-by-real-http',serverCandidate:state.serverCandidate,hostPort:3208,companyId:f.companyId,personId:f.people.primary.id,nativeUiExecuted:false,positive,negative:negativeCase,zero,unavailable,originalHidden,cashReturn:negativeCase,paging:{postingMonth:'2026-08',minimumRows:22},ack:{zh:await exact('ack-zh'),en:await exact('ack-en')},recovery:{zh:{...await exact('recovery-zh'),expectedVisibleAfterRecovery:true},en:{...await exact('recovery-en'),expectedVisibleAfterRecovery:false}},legacyAck:{payrollId:legacy,period:'2026-10',netCents:100000,publicationId:legacyD.publication.id,contentVersion:legacyD.publication.contentVersion},legacyCompatibility:{postingMonth:'2026-11',forbiddenDisplayedAmount:'SGD 1000.00'}};
+writeFileSync(`${directory}/cases.json`,JSON.stringify(cases,null,2)+'\n','utf8');
+writeFileSync(`${directory}/private-args.json`,JSON.stringify({server:'http://127.0.0.1:3108',payrollAdjustments:'true',employeeEmail:state.accounts.employee.email,financeEmail:state.accounts.finance.email,password:state.password,companyId:f.companyId,companyName:f.name},null,2)+'\n','utf8');
+f.seedReady=true;save();console.log(JSON.stringify({status:'adjustments-seeded-by-real-http',companyId:f.companyId,caseCount:Object.keys(f.adjustments).length,pagingRows:22,nativeUiExecuted:false}));

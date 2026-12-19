@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { api, directory, ensureAuth, get, save, state, step } from './lib.mjs';
+
+// Only independent dependencies are prepared by HTTP. Adjustment actions belong to
+// native Web acceptance and are never counted as UI coverage by this script.
+assert.equal(process.argv[2], 'dependencies');
+for (const role of ['admin', 'hr', 'reviewer', 'employee', 'finance']) await ensureAuth(role);
+const f = state.companies.web ??= { name: `M3B2 Web ${state.runId}`, steps: {}, people: {}, originals: {} };
+save();
+if (!f.companyId) { f.companyId = (await step(f, 'company', 'command', 'company.create', { name: f.name })).id; save(); }
+for (const [key, role] of [['hr','hr'], ['reviewer','foreman'], ['finance','finance']])
+  await step(f, `member-${key}`, 'command', 'member.save', { email: state.accounts[key].email, role, personId: null, active: true });
+if (!f.people.primary) {
+  f.people.primary = { id: (await step(f, 'person-primary', 'command', 'person.save', {
+    fullName: 'M3B2 Web employee', personnelCode: 'M3B2W-primary', status: 'active',
+  })).id };
+  save();
+}
+await step(f, 'employment-primary', 'command', 'employment.save', {
+  personId: f.people.primary.id, employerName: f.name, jobTitle: 'Synthetic adjustment acceptance',
+  startOn: '2026-01-01', status: 'active', endOn: null,
+  notes: 'Synthetic local fixture; no real employee information.',
+});
+await step(f, 'member-employee', 'command', 'member.save', {
+  email: state.accounts.employee.email, role: 'employee', personId: f.people.primary.id, active: true,
+});
+await step(f, 'calendar', 'leave-management', 'calendar.save', {
+  version: 0, definition: { timezone: 'Asia/Singapore', holidays: [], workingDates: [] },
+});
+const definition = {
+  name: 'M3B2 synthetic monthly salary', effectiveFrom: '2026-01-01', effectiveUntil: null,
+  applicabilityNote: 'Explicit synthetic company policy; no statutory defaults.',
+  currency: 'SGD', timeBasis: 'canonical', actualDateAllocation: 'earliest_first',
+  base: { kind: 'monthly_salary', amountCents: 100000, proration: 'calendar_days', eligibleDays: 'confirmed_employment', rounding: 'half_up' },
+  premiumRates: [{ bucket: 'canonical_overtime', unit: 'hour', rate: { currency: 'SGD', minorUnits: 2000, per: { numerator: 1, denominator: 1 }, rounding: 'half_up' } }],
+  deductions: { kind: 'explicit_coverage', unpaidLeave: { enabled: false, rate: null }, absence: { enabled: false, rate: null }, normalAdjustment: { kind: 'ignore_for_monthly_salary' }, unit: 'minute', overlapPriority: 'unpaid_leave_first' },
+  allowances: { basis: 'confirmed_statements', rounding: 'half_up' },
+};
+const policy = await step(f, 'policy', 'payroll-settlement', 'policy.save', { personId: f.people.primary.id, definition });
+await step(f, 'policy-publish', 'payroll-settlement', 'policy.publish', { id: policy.id, version: policy.version, expectedLatestPublishedId: null, confirmedApplicable: true });
+for (const month of ['2026-09', '2026-08']) {
+  const original = f.originals[month] ??= {};
+  const intent = {
+    personId: f.people.primary.id,
+    window: { kind: 'regular', startOn: `${month}-01`, endOn: month === '2026-09' ? '2026-09-30' : '2026-08-31', postingMonth: '2026-10', scheduledPayOn: '2026-10-20', fixedAllowancePosting: 'month_end' },
+    timeSelection: 'all_approved_in_period', quantityStatementIds: [], absenceDays: [], manualLines: [],
+    employeeNote: 'Synthetic published original wage', managementNote: 'Synthetic private original note',
+  };
+  if (!f.steps[`original-${month}`]) {
+    const preview = await api('payroll-windows', f.companyId, 'preview', { intent }, 'finance');
+    assert.equal(preview.status, 'ready', JSON.stringify(preview.issues));
+    assert.equal(preview.totals.netCents, 100000);
+    await step(f, `original-${month}`, 'payroll-windows', 'draft.create', {
+      intent, expectedSourceFingerprint: preview.sourceFingerprint, expectedIntentFingerprint: preview.intentFingerprint,
+    }, 'finance');
+  }
+  original.id = f.steps[`original-${month}`].result.id; save();
+  const detail = () => get(f, 'payroll-windows', { view: 'payroll', id: original.id, scope: 'management', settlementRepresentation: 'adjustments_v3' });
+  const beforeApproval = await detail();
+  await step(f, `approve-${month}`, 'payroll-windows', 'approve', {
+    id: original.id, version: beforeApproval.version, calculationId: beforeApproval.calculationId,
+    expectedSourceFingerprint: beforeApproval.sourceFingerprint, reason: 'Independent synthetic original approval',
+  });
+  const approved = await detail();
+  await step(f, `publish-${month}`, 'payroll-windows', 'publication.publish', {
+    id: original.id, version: approved.version, calculationId: approved.calculationId,
+    expectedLatestPublicationId: null, confirmedRelease: true,
+  });
+  const beforePayment = await detail();
+  await step(f, `pay-${month}`, 'command', 'payment.create', {
+    payrollId: original.id, version: beforePayment.version, amountCents: 100000, paidOn: '2026-10-20',
+    method: 'cash', reference: 'Synthetic dependency payment; no external transfer',
+  }, 'finance');
+  const paid = await detail();
+  assert.equal(paid.totals.netCents, 100000);
+  assert.equal(paid.currentPayment.outstandingCents, 0);
+  original.frozen = { version: paid.version, period: paid.period, totals: paid.totals, currentPayment: paid.currentPayment };
+  original.originalLines = await get(f, 'payroll-adjustments', { view: 'originalLines', id: original.id, page: '1', pageSize: '50' }, 'finance');
+  assert.ok(original.originalLines.items.some(line => line.category === 'monthly_salary'));
+  save();
+}
+const workspace = await get(f, 'workspace', { section: 'base' });
+f.memberships = Object.fromEntries(['hr','reviewer','finance','employee'].map(role => [role, workspace.members.find(m => m.userId === state.accounts[role].userId)]));
+f.dependenciesReady = new Date().toISOString(); save();
+writeFileSync(`${directory}/cases.json`, JSON.stringify({
+  schemaVersion: 1, kind: 'API-assisted isolated synthetic prerequisites, not native UI evidence',
+  base: state.base, serverCandidate: state.serverCandidate, companyId: f.companyId, companyName: f.name,
+  personId: f.people.primary.id, originals: f.originals, dependenciesReady: f.dependenciesReady,
+  nativeResponsibilities: ['revaluation preview and draft', 'independent approval', 'publication and withdrawal', 'positive and negative same-original normalization', 'actual cash return and reversal forms', 'employee acknowledgement', 'unknown response and authority-loss recovery'],
+}, null, 2) + '\n');
+console.log(JSON.stringify({ companyId: f.companyId, originalPayrolls: Object.keys(f.originals), newAdjustmentCases: 0, dependenciesReady: f.dependenciesReady }));

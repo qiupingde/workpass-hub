@@ -1,0 +1,145 @@
+- banner:
+  - button:
+  - button:
+  - combobox: M3B2 Web mvrn7tiz
+  - button:
+  - button: EN
+  - button:
+- main:
+  - generic: WorkPass Hub
+  - generic: 人员档案
+  - heading [level=1]: 人员档案详情
+  - paragraph: 从护照或 IPA 开始建档，持续维护同一份人员档案。
+  - button:
+    - text: 返回人员列表
+  - generic: M3
+  - heading [level=1]: M3B2 Web employee
+  - generic: 有效 / 在职
+  - paragraph: 可以从护照或 IPA 建档，FIN 和 Work Permit 等资料可随时补充。
+  - paragraph: 人员档案 · 人工登记
+  - button:
+    - text: 识别护照建档
+  - button:
+    - text: 关联 IPA 文件
+  - button:
+    - text: 维护人员资料
+  - generic: 人员建档
+  - generic: "2"
+  - generic: 申请办理
+  - generic: "3"
+  - generic: IPA 获批
+  - generic: "4"
+  - generic: 准证签发
+  - generic: "5"
+  - generic: 雇佣记录
+  - button: 维护标签
+  - button: 人员时间线
+  - button: 基本资料
+  - button: 变更日志
+  - button: 申请办理
+  - button: 资料明细
+  - button: 文件资料
+  - button: 工资与预支
+  - button: 工时管理
+  - heading [level=2]: 人员时间线
+  - paragraph: 可多选内容类型、按实际发生日期筛选或搜索关键字。点击事件可查原始明细及关联记录。
+  - generic: 5 条记录
+  - generic: 内容类型
+  - button: 全部类型
+  - button: 雇佣与工地
+  - button: 工资与预支
+  - button: 人员资料
+  - textbox:
+    - /placeholder: 搜索时间线…
+  - text: 起始
+  - textbox
+  - text: 截止
+  - textbox
+  - button: 重置
+  - article:
+    - generic: 工资已实际发放
+    - generic: 工资与预支
+    - time: 2026-10-28
+    - paragraph: 登记时间 2026年10月28日 下午12:58 · M1 finance
+    - button:
+      - text: 查看关联明细
+  - article:
+    - generic: 建立人员档案
+    - generic: 人员资料
+    - time: 2026-10-28
+    - paragraph: 登记时间 2026年10月28日 下午12:57 · M1 admin
+    - button:
+      - text: 查看关联明细
+  - article:
+    - generic: 工资已实际发放
+    - generic: 工资与预支
+    - time: 2026-10-20
+    - paragraph: 登记时间 2026年10月28日 下午12:57 · M1 finance
+    - button:
+      - text: 查看关联明细
+  - article:
+    - generic: 工资已实际发放
+    - generic: 工资与预支
+    - time: 2026-10-20
+    - paragraph: 登记时间 2026年10月28日 下午12:57 · M1 finance
+    - button:
+      - text: 查看关联明细
+  - article:
+    - generic: 维护雇佣记录
+    - generic: 雇佣与工地
+    - time: 2026-01-01
+    - paragraph: 登记时间 2026年10月28日 下午12:57 · M1 admin
+    - button:
+      - text: 查看关联明细
+  - generic: WorkPass Hub · 外来务工人员管理
+  - generic: 新加坡时间 SGT · 新加坡元 SGD
+- button:
+  - generic: AI 助手
+- region "Notifications alt+T"
+- dialog "维护人员资料" [active]:
+  - heading "维护人员资料" [level=2]
+  - paragraph: 可以从护照或 IPA 建档，FIN 和 Work Permit 等资料可随时补充。
+  - generic: 人员编号
+  - textbox "人员编号": M3B2W-primary
+  - generic: 护照姓名 *
+  - textbox "护照姓名 *": M3B2 Web employee
+  - generic: 国籍
+  - textbox "国籍"
+  - generic: 出生日期
+  - textbox "出生日期"
+  - generic: 性别
+  - radiogroup "性别":
+    - radio "未指定" [checked]
+    - radio "男"
+    - radio "女"
+    - radio "其他"
+  - generic: 护照号码
+  - textbox "护照号码"
+  - generic: 护照到期日
+  - textbox "护照到期日"
+  - generic: FIN
+  - textbox "FIN"
+  - generic: Work Permit 编号
+  - textbox "Work Permit 编号"
+  - generic: 职位
+  - textbox "职位"
+  - generic: 联系电话
+  - textbox "联系电话"
+  - text: 状态
+  - generic: "*"
+  - radiogroup "状态":
+    - radio "待办理 / 未入职"
+    - radio "有效 / 在职" [checked]
+    - radio "已停用 / 非在职"
+  - text: 建档来源
+  - generic: "*"
+  - radiogroup "建档来源":
+    - radio "从护照建档"
+    - radio "从 IPA 建档"
+    - radio "人工登记" [checked]
+  - generic: 本次修改原因（可选）
+  - textbox "本次修改原因（可选）"
+  - button "取消"
+  - button "保存记录"
+  - button "Close":
+    - generic: Close

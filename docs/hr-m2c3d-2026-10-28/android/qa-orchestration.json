@@ -1,0 +1,16 @@
+{
+  "additionalAbortedHostAttempts": 1,
+  "includedInUiAttemptCount": false,
+  "attempt": "20261028-024537",
+  "phase": "revoke",
+  "locale": "zh-CN",
+  "serverCandidate": "candidate4",
+  "result": "host_setup_failed",
+  "reason": "Helper used Origin port3108 for a direct host3138 request. Same-origin protection correctly returned403; no membership change. The host stopped its app test and restored direct reverse. Corrected helper Origin to3138.",
+  "proof": "logs/revoke-host-revoke-zh-CN-20261028-024537.txt",
+  "finalState": "active=true, version1, original person binding preserved",
+  "relatedAlreadyCountedUiFailure": {
+    "attempt": "20261028-024646",
+    "reason": "Stale ready marker triggered pause before company selection. Service hid inactive membership as expected. finally restored same binding (v2→v3). Host now resets marker before launching instrumentation."
+  }
+}

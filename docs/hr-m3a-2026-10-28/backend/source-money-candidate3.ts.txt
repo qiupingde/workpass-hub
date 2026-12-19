@@ -1,0 +1,598 @@
+import type {
+  PayrollFraction,
+  PayrollMoneyComponent,
+  PayrollQuantityUnit,
+} from '@/config/hr/payroll-calculation';
+import type {
+  PayrollSettlementCalculatedLine,
+  PayrollSettlementIssue,
+  PayrollSettlementPolicyReference,
+  PayrollSettlementRate,
+  PayrollSettlementSourceRow,
+} from '@/config/hr/payroll-settlement';
+
+import { calculatePayrollAmounts, PayrollCalculationError } from './math';
+import { payrollDeductionCoverage } from './math-coverage';
+import { hash } from './shared';
+import { selectPayrollPolicy } from './source-data';
+import {
+  policyReference,
+  type PayrollBase,
+  type PayrollClaimPlan,
+  type PayrollQuantities,
+  type preparePayrollTime,
+  type SelectedPayrollPolicy,
+} from './source-time';
+
+type TimePlan = ReturnType<typeof preparePayrollTime>;
+type Category = PayrollSettlementCalculatedLine['category'];
+function recordDatedText(
+  target: Map<string, Set<string>>,
+  date: string,
+  value: string
+) {
+  const values = target.get(date) ?? new Set<string>();
+  values.add(value);
+  target.set(date, values);
+}
+function combinedDatedText(target: Map<string, Set<string>>) {
+  const values = new Set([...target.values()].flatMap((texts) => [...texts]));
+  if (values.size === 0) return null;
+  if (values.size === 1) return [...values][0]!;
+  return [...target.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .flatMap(([date, texts]) =>
+      [...texts].sort().map((text) => `${date}: ${text}`)
+    )
+    .join('\n');
+}
+function rateIdentity(rate: PayrollSettlementRate) {
+  const numerator = BigInt(rate.minorUnits) * BigInt(rate.per.denominator),
+    denominator = BigInt(rate.per.numerator);
+  let a = numerator,
+    b = denominator;
+  while (b) {
+    const r = a % b;
+    a = b;
+    b = r;
+  }
+  const divisor = a || 1n;
+  return {
+    currency: rate.currency,
+    rounding: rate.rounding,
+    numerator: String(numerator / divisor),
+    denominator: String(denominator / divisor),
+  };
+}
+export function preparePayrollMoney(
+  base: PayrollBase,
+  quantities: PayrollQuantities,
+  time: TimePlan
+) {
+  const components = new Map<
+    string,
+    {
+      component: PayrollMoneyComponent;
+      category: Category;
+      dates: Set<string>;
+      policies: Map<string, PayrollSettlementPolicyReference>;
+      explanations: Map<string, Set<string>>;
+      reasons: Map<string, Set<string>>;
+    }
+  >();
+  const sources = [...time.sources],
+    claims: PayrollClaimPlan[] = [...time.claims],
+    issues: PayrollSettlementIssue[] = [...time.issues];
+  const issue = (code: string, date: string | null, sourceId: string | null) =>
+    issues.push({ code, severity: 'blocker', date, sourceId, lineKey: null });
+  const sourceMap = new Map(sources.map((s) => [s.reference.key, s]));
+  function source(
+    key: string,
+    kind: PayrollSettlementSourceRow['reference']['kind'],
+    id: string | null,
+    version: number | null,
+    date: string,
+    label: string
+  ) {
+    let s = sourceMap.get(key);
+    if (s) return s;
+    s = {
+      reference: {
+        key,
+        kind,
+        id,
+        version,
+        label,
+        businessDate: null,
+        actualDates: [date],
+        canOpenRecord: false,
+      },
+      adopted: false,
+      componentKeys: [],
+      canonicalMinutes: null,
+      selectedMinutes: null,
+      quantity: null,
+      quantityUnit: null,
+      issueCodes: [],
+    };
+    sourceMap.set(key, s);
+    sources.push(s);
+    return s;
+  }
+  function add(input: {
+    category: Category;
+    label: string;
+    type: 'earning' | 'deduction';
+    unit: PayrollQuantityUnit;
+    rate: PayrollSettlementRate;
+    quantity: PayrollFraction;
+    sourceKey: string;
+    date: string;
+    policy?: SelectedPayrollPolicy;
+    explanation?: string;
+    reason?: string;
+    group?: string;
+  }) {
+    const key = hash({
+      category: input.category,
+      group: input.group ?? '',
+      type: input.type,
+      unit: input.unit,
+      rate: rateIdentity(input.rate),
+    });
+    let entry = components.get(key);
+    if (!entry) {
+      entry = {
+        component: {
+          key,
+          label: input.label,
+          type: input.type,
+          unit: input.unit,
+          rate: {
+            currency: input.rate.currency,
+            minorUnits: input.rate.minorUnits,
+            per: input.rate.per,
+          },
+          rounding: input.rate.rounding,
+          quantities: [],
+        },
+        category: input.category,
+        dates: new Set(),
+        policies: new Map(),
+        explanations: new Map(),
+        reasons: new Map(),
+      };
+      components.set(key, entry);
+    }
+    entry.component.quantities.push({
+      sourceKey: input.sourceKey,
+      quantity: input.quantity,
+    });
+    recordDatedText(
+      entry.explanations,
+      input.date,
+      input.explanation ?? input.label
+    );
+    if (input.reason !== undefined)
+      recordDatedText(entry.reasons, input.date, input.reason);
+    entry.dates.add(input.date);
+    if (input.policy) {
+      let p = entry.policies.get(input.policy.row.id);
+      if (!p) {
+        p = policyReference(input.policy, []);
+        entry.policies.set(p.id, p);
+      }
+      if (!p.appliedDates.includes(input.date)) p.appliedDates.push(input.date);
+    }
+    const s = sourceMap.get(input.sourceKey);
+    if (s && !s.componentKeys.includes(key)) s.componentKeys.push(key);
+  }
+  const unresolvedEmployment = base.employment.filter(
+    (e) => e.status === 'ended' && !e.endOn
+  );
+  if (
+    unresolvedEmployment.length &&
+    base.selected.some(
+      (p) => p.policy?.definition.base.kind === 'monthly_salary'
+    )
+  )
+    issue('payroll_employment_unresolved', null, unresolvedEmployment[0]!.id);
+  const covered = (date: string) =>
+    base.employment.some(
+      (e) =>
+        !(e.status === 'ended' && !e.endOn) &&
+        e.startOn <= date &&
+        (!e.endOn || e.endOn >= date)
+    );
+  for (const date of base.days) {
+    if (!covered(date)) continue;
+    const p = selectPayrollPolicy(base.policies, date);
+    if (!p) {
+      issue('payroll_policy_missing', date, null);
+      continue;
+    }
+    if (p.definition.base.kind !== 'monthly_salary') continue;
+    const key = `salary:${date}`,
+      b = p.definition.base;
+    source(
+      key,
+      'payroll_policy',
+      p.row.id,
+      p.row.version,
+      date,
+      p.definition.name
+    );
+    add({
+      category: 'monthly_salary',
+      label: 'Monthly salary',
+      type: 'earning',
+      unit: 'period',
+      rate: {
+        currency: 'SGD',
+        minorUnits: b.amountCents,
+        per: { numerator: 1, denominator: 1 },
+        rounding: b.rounding,
+      },
+      quantity: { numerator: 1, denominator: base.days.length },
+      sourceKey: key,
+      date,
+      policy: p,
+    });
+    claims.push({
+      componentKey: key,
+      sourceKind: 'payroll_policy',
+      sourceId: p.row.id,
+      sourceVersion: p.row.version,
+      actualDate: date,
+      groupKey: null,
+      wholeAllocationFingerprint: null,
+      snapshot: {
+        policyId: p.row.id,
+        eligibleDays: 1,
+        monthDays: base.days.length,
+      },
+    });
+  }
+  for (const s of time.selected) {
+    const p = s.policy,
+      d = p.definition,
+      key = `time:${s.time.id}`,
+      date = s.time.date;
+    if (d.base.kind === 'normal_time')
+      add({
+        category: 'normal_time',
+        label: 'Normal time',
+        type: 'earning',
+        unit: d.base.unit,
+        rate: d.base.rate,
+        quantity: {
+          numerator: s.minutes.normal,
+          denominator: d.base.unit === 'hour' ? 60 : 1,
+        },
+        sourceKey: key,
+        date,
+        policy: p,
+      });
+    const premiums: Array<[string, number]> =
+      d.timeBasis === 'canonical'
+        ? [['canonical_overtime', s.canonicalOvertime]]
+        : Object.entries(s.minutes).filter(([k]) => k !== 'normal');
+    for (const [bucket, minutes] of premiums) {
+      if (minutes === 0) continue;
+      const rate = d.premiumRates.find((r) => r.bucket === bucket);
+      if (!rate) {
+        issue('payroll_rate_missing', date, s.time.id);
+        continue;
+      }
+      add({
+        category: 'premium_time',
+        group: bucket,
+        label: bucket,
+        type: 'earning',
+        unit: rate.unit,
+        rate: rate.rate,
+        quantity: {
+          numerator: minutes,
+          denominator: rate.unit === 'hour' ? 60 : 1,
+        },
+        sourceKey: key,
+        date,
+        policy: p,
+      });
+    }
+    if (
+      s.normalDeduction > 0 &&
+      d.deductions.kind === 'explicit_coverage' &&
+      d.deductions.normalAdjustment.kind === 'deduct_with_rate'
+    )
+      add({
+        category: 'normal_adjustment',
+        label: 'Confirmed normal-time adjustment',
+        type: 'deduction',
+        unit: d.deductions.unit,
+        rate: d.deductions.normalAdjustment.rate,
+        quantity: {
+          numerator: s.normalDeduction,
+          denominator: d.deductions.unit === 'hour' ? 60 : 1,
+        },
+        sourceKey: key,
+        date,
+        policy: p,
+      });
+  }
+  const unpaidDays = base.days.map((date) => ({
+    date,
+    unpaid: base.segments
+      .filter((s) => s.date === date)
+      .map((s) => ({
+        sourceKey: `leave:${s.requestId}`,
+        startMinute: s.startMinute,
+        endMinute: s.endMinute,
+      })),
+    absence:
+      base.intent.absenceDays.find((d) => d.date === date)?.intervals ?? [],
+  }));
+  for (const l of base.leaves) {
+    const mustDeduct = base.days.some(
+      (date) =>
+        date >= l.startOn &&
+        date <= l.endOn &&
+        selectPayrollPolicy(base.policies, date)?.definition.deductions.kind ===
+          'explicit_coverage' &&
+        (
+          selectPayrollPolicy(base.policies, date)!.definition
+            .deductions as Extract<
+            SelectedPayrollPolicy['definition']['deductions'],
+            { kind: 'explicit_coverage' }
+          >
+        ).unpaidLeave.enabled
+    );
+    const managed = base.managed.find((m) => m.requestId === l.id),
+      segments = base.segments.filter((s) => s.requestId === l.id);
+    if (
+      mustDeduct &&
+      (!managed ||
+        !segments.length ||
+        segments.reduce((n, s) => n + s.chargeMinutes, 0) !==
+          managed.durationMinutes)
+    )
+      issue('payroll_unpaid_coverage_missing', l.startOn, l.id);
+  }
+  for (const s of base.segments)
+    if (s.chargeMinutes !== s.endMinute - s.startMinute)
+      issue('payroll_unpaid_coverage_invalid', s.date, s.requestId);
+  let deductionCoverage: ReturnType<typeof payrollDeductionCoverage> = [];
+  try {
+    deductionCoverage = payrollDeductionCoverage(unpaidDays);
+  } catch (e) {
+    if (e instanceof PayrollCalculationError) issue(e.code, null, null);
+    else throw e;
+  }
+  for (const day of deductionCoverage) {
+    const p = selectPayrollPolicy(base.policies, day.date);
+    if (!p) {
+      if (day.totalDeductibleMinutes)
+        issue('payroll_policy_missing', day.date, null);
+      continue;
+    }
+    const d = p.definition.deductions;
+    if (d.kind !== 'explicit_coverage') continue;
+    if (
+      !covered(day.date) &&
+      ((d.unpaidLeave.enabled && day.unpaidMinutes > 0) ||
+        (d.absence.enabled && day.absenceMinutes > 0))
+    ) {
+      issue('payroll_deduction_outside_employment', day.date, null);
+      continue;
+    }
+    for (const slice of day.slices) {
+      const cfg = slice.kind === 'unpaid_leave' ? d.unpaidLeave : d.absence;
+      if (!cfg.enabled) continue;
+      if (!cfg.rate) {
+        issue('payroll_rate_missing', day.date, slice.sourceKey);
+        continue;
+      }
+      const absence =
+          slice.kind === 'absence'
+            ? base.intent.absenceDays.find((a) => a.date === day.date)
+            : undefined,
+        leave = base.leaves.find((l) => `leave:${l.id}` === slice.sourceKey);
+      const key = slice.sourceKey ?? `absence:${day.date}`;
+      source(
+        key,
+        slice.kind === 'unpaid_leave' ? 'leave' : 'manual_coverage',
+        leave?.id ?? null,
+        leave?.version ?? null,
+        day.date,
+        slice.kind
+      );
+      // Split coverage can yield multiple fragments from one source in one component.
+      const uniqueKey = `${key}:${day.date}:${slice.startMinute}:${slice.endMinute}`;
+      source(
+        uniqueKey,
+        slice.kind === 'unpaid_leave' ? 'leave' : 'manual_coverage',
+        leave?.id ?? null,
+        leave?.version ?? null,
+        day.date,
+        slice.kind
+      );
+      add({
+        category: slice.kind,
+        label: slice.kind,
+        type: 'deduction',
+        unit: d.unit,
+        rate: cfg.rate,
+        quantity: {
+          numerator: slice.endMinute - slice.startMinute,
+          denominator: d.unit === 'hour' ? 60 : 1,
+        },
+        sourceKey: uniqueKey,
+        date: day.date,
+        policy: p,
+        explanation: absence?.employeeExplanation,
+        reason: absence?.managementReason,
+      });
+      claims.push({
+        componentKey: uniqueKey,
+        sourceKind: slice.kind === 'unpaid_leave' ? 'leave' : 'manual_coverage',
+        sourceId: leave?.id ?? `${base.person.id}:${day.date}`,
+        sourceVersion: leave?.version ?? null,
+        actualDate: day.date,
+        groupKey: null,
+        wholeAllocationFingerprint: null,
+        snapshot: {
+          startMinute: slice.startMinute,
+          endMinute: slice.endMinute,
+          kind: slice.kind,
+        },
+      });
+    }
+  }
+  const allowanceClaims = new Map<string, PayrollClaimPlan>();
+  for (const s of quantities.statements) {
+    for (const [index, a] of s.preview.allowances.entries()) {
+      if (a.date < base.period.startOn || a.date > base.period.endOn) continue;
+      const p = selectPayrollPolicy(base.policies, a.date);
+      if (!p) {
+        issue('payroll_policy_missing', a.date, s.row.id);
+        continue;
+      }
+      if (
+        !a.rate ||
+        a.rateVisibility !== 'provided' ||
+        a.rate.currency !== 'SGD'
+      ) {
+        issue('payroll_allowance_rate_unavailable', a.date, s.row.id);
+        continue;
+      }
+      const key = `quantity:${s.row.id}:${index}`,
+        claimKey = `allowance:${a.code}:${a.occurrenceKey}`;
+      const unit = a.unit === 'fixed_period' ? 'period' : a.unit;
+      source(
+        key,
+        'quantity_statement',
+        s.row.id,
+        s.row.version,
+        a.date,
+        a.name
+      );
+      const sr = sourceMap.get(key)!;
+      sr.quantity = {
+        numerator: String(a.quantity.numerator),
+        denominator: String(a.quantity.denominator),
+      };
+      sr.quantityUnit = unit;
+      add({
+        category: 'allowance',
+        group: a.code,
+        label: a.name,
+        type: 'earning',
+        unit,
+        rate: {
+          ...a.rate,
+          currency: 'SGD',
+          rounding: p.definition.allowances.rounding,
+        },
+        quantity: a.quantity,
+        sourceKey: key,
+        date: a.date,
+        policy: p,
+      });
+      const old = allowanceClaims.get(claimKey);
+      if (old && old.sourceId !== s.row.id) {
+        issue('payroll_allowance_source_duplicate', a.date, s.row.id);
+        continue;
+      }
+      if (!old)
+        allowanceClaims.set(claimKey, {
+          componentKey: claimKey,
+          sourceKind: 'quantity_statement',
+          sourceId: s.row.id,
+          sourceVersion: s.row.version,
+          actualDate: a.date,
+          groupKey: null,
+          wholeAllocationFingerprint: null,
+          snapshot: { code: a.code, occurrenceKey: a.occurrenceKey },
+        });
+    }
+  }
+  claims.push(...allowanceClaims.values());
+  for (const l of base.intent.manualLines) {
+    const key = `manual:${l.key}`;
+    source(key, 'manual_coverage', null, null, base.period.startOn, l.label);
+    add({
+      category: l.kind,
+      group: l.key,
+      label: l.label,
+      type: l.kind === 'other_deduction' ? 'deduction' : 'earning',
+      unit: 'occurrence',
+      rate: {
+        currency: 'SGD',
+        minorUnits: l.amountCents,
+        per: { numerator: 1, denominator: 1 },
+        rounding: 'half_up',
+      },
+      quantity: { numerator: 1, denominator: 1 },
+      sourceKey: key,
+      date: base.period.startOn,
+      explanation: l.employeeExplanation,
+      reason: l.managementReason,
+    });
+  }
+  let totals: null | {
+    currency: 'SGD';
+    grossCents: number;
+    otherDeductionsCents: number;
+    allocatedCents: number;
+    netCents: number;
+  } = null;
+  let lines: PayrollSettlementCalculatedLine[] = [];
+  if (!issues.length) {
+    try {
+      const result = calculatePayrollAmounts({
+        currency: 'SGD',
+        components: [...components.values()].map((c) => c.component),
+        allocatedCents: base.allocations.reduce((n, a) => n + a.amountCents, 0),
+      });
+      totals = {
+        currency: 'SGD',
+        grossCents: result.grossCents,
+        otherDeductionsCents: result.otherDeductionsCents,
+        allocatedCents: result.allocatedCents,
+        netCents: result.netCents,
+      };
+      lines = result.lines.map((l) => {
+        const m = components.get(l.key)!;
+        const { sourceKeys, ...amount } = l;
+        return {
+          ...amount,
+          kind: 'calculated',
+          id: l.key,
+          category: m.category,
+          actualDates: [...m.dates].sort(),
+          sourceCount: sourceKeys.length,
+          policyReferences: [...m.policies.values()],
+          employeeExplanation: combinedDatedText(m.explanations) ?? l.label,
+          managementReason: combinedDatedText(m.reasons),
+        };
+      });
+    } catch (e) {
+      if (e instanceof PayrollCalculationError) issue(e.code, null, null);
+      else throw e;
+    }
+  }
+  return {
+    totals,
+    lines,
+    sources,
+    claims,
+    issues,
+    deductionCoverage,
+    lineSources: new Map(
+      [...components.entries()].map(([key, v]) => [
+        key,
+        v.component.quantities.map((q) => q.sourceKey),
+      ])
+    ),
+  };
+}

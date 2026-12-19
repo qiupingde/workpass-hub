@@ -1,0 +1,822 @@
+{
+  "scope": "M2-C3B backend service, migration chain and two bounded capacity fixtures; not frontend, HTTP, production or statutory validation",
+  "baseline": "f175c4a",
+  "generatedAt": "2026-10-27T14:13:48.634Z",
+  "final": {
+    "sqlite": {
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-work-quantities.test.ts tests/hr-work-quantities-rich-capacity.test.ts tests/hr-work-quantities-capacity.test.ts",
+      "env": {
+        "HR_WORK_QUANTITIES_RICH_CAPACITY": "1",
+        "HR_WORK_QUANTITY_CAPACITY": "1"
+      },
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "composition": {
+        "mainCases": 16,
+        "rich31CapacityCase": 1,
+        "canonical1000Output2000CapacityCase": 1
+      },
+      "log": "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt"
+    },
+    "localD1": {
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-work-quantities.test.ts tests/hr-work-quantities-rich-capacity.test.ts tests/hr-work-quantities-capacity.test.ts",
+      "env": {
+        "HR_WORK_QUANTITIES_D1": "1",
+        "HR_WORK_QUANTITIES_RICH_CAPACITY": "1",
+        "HR_WORK_QUANTITY_CAPACITY": "1",
+        "HR_QUANTITY_RICH_METRICS_PATH": "work/m2c3b/rich-capacity-d1-metrics-acceptance.json"
+      },
+      "counts": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "composition": {
+        "mainCases": 16,
+        "rich31CapacityCase": 1,
+        "canonical1000Output2000CapacityCase": 1
+      },
+      "log": "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+    },
+    "migrationSQLite": {
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-db-push.test.ts",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "docs/hr-m2c3b-2026-10-27/backend/migration-sqlite.txt",
+      "scope": "Incremental chain through 0009, existing seed preservation and canonical schema zero difference; separate from root main-database backup/copy migration evidence"
+    }
+  },
+  "cases": [
+    {
+      "id": "BE01",
+      "title": "unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE02",
+      "title": "publication enforces formula/applicability, immutable chain/code and monotonic effective dates",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE03",
+      "title": "competing chain publications require exact latest ID; same-day newest expires without reviving old rate",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE04",
+      "title": "concurrent confirmation claims once; loser has no status/receipt/audit partial effects",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE05",
+      "title": "overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE06",
+      "title": "exact statement and paginated list enforce whole current site scope; rates and reasons are private",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE07",
+      "title": "never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE08",
+      "title": "cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE09",
+      "title": "confirming bound self is forbidden even when a different HR created the statement",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE10",
+      "title": "complete real correction→calculation→approved linked time yields rich late/OT once and one real session",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE11",
+      "title": "modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE12",
+      "title": "overnight rich group requires both linked actual dates and full supervisor site/date scope",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE13",
+      "title": "a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE14",
+      "title": "confirmation and cancellation race has one CAS winner and claims follow the committed state",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE15",
+      "title": "next-actual-month approved payroll freezes confirm/replacement/cancel without deleting historical claims",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    },
+    {
+      "id": "BE16",
+      "title": "work-quantity reasons remain in manager audit only, not finance time-read/audit-read workspace",
+      "sqlite": "pass",
+      "localD1": "pass",
+      "evidence": [
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt"
+      ]
+    }
+  ],
+  "supplementalWebRecovery": {
+    "proof": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proof.json",
+    "scope": "Exact-company/exact-statement real UI response truncation after upstream commit, followed by unchanged replay and query-only database verification. Browser screenshots are product_audit evidence.",
+    "hashMatches": {
+      "requestKey": true,
+      "originalBody": true,
+      "confirmedResult": true
+    },
+    "initialConfirmationReceiptCount": 1,
+    "initialConfirmationAuditCount": 1,
+    "laterAuthorizedReplacement": {
+      "observedAt": "2026-10-27T14:08:09.759Z",
+      "reason": "After the first successful verification, the Web agent continued the separately authorized replacement UI scenario. Re-running the original confirmed-state assertion then correctly reported superseded. The original verifiedAt/database snapshot above is preserved, not rewritten.",
+      "status": "superseded",
+      "version": 3,
+      "replacementPresent": true,
+      "confirmationReceiptCount": 1,
+      "confirmationAuditCount": 1,
+      "confirmedAtUnchanged": true,
+      "retainedClaimCount": 7,
+      "activeClaimCount": 0
+    },
+    "proxyStopped": {
+      "pid": 51020,
+      "port": 3116,
+      "processAbsent": true,
+      "portNoLongerListening": true,
+      "mechanism": "owned exec session interrupt after Web agent completion"
+    }
+  },
+  "assistedWebFixtures": {
+    "evidence": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-fixtures.json",
+    "scope": "Explicitly authorized synthetic Web company only, actual authenticated HTTP. API-assisted restricted confirmed statement, bound-HR self draft and 21 unconfirmed paging drafts; not UI creation coverage.",
+    "journal": {
+      "totalOriginalRequests": 24,
+      "completed": 24,
+      "statementCreate": 23,
+      "statementConfirm": 1,
+      "persistedBeforeWrite": true,
+      "credentialsPublished": false,
+      "privateJournalPublished": false
+    }
+  },
+  "capacity": {
+    "measurement": "Actual local workerd D1 binding calls, batches and SQL statements, excluding setup and authentication. Each batch is one binding call; statements are disclosed separately. No production CPU/latency inference.",
+    "rich31": {
+      "fixture": "31 complete synthetic correction→approval→attendance calculation→derived timesheet approval command chains. No device capture or face validation claim.",
+      "maxima": {
+        "calls": 16,
+        "batches": 4,
+        "statements": 52,
+        "maxStatementsPerBatch": 26,
+        "maxSqlBytes": 4547,
+        "maxBindingsPerStatement": 16,
+        "maxBoundValueBytes": 78348
+      },
+      "measurements": [
+        {
+          "label": "preview-rich31",
+          "calls": 8,
+          "batches": 2,
+          "statements": 19,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 8,
+          "maxBoundValueBytes": 1210,
+          "totalBoundBytes": 5859,
+          "failedCalls": 0
+        },
+        {
+          "label": "create-rich31",
+          "calls": 9,
+          "batches": 3,
+          "statements": 38,
+          "maxStatementsPerBatch": 19,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 16,
+          "maxBoundValueBytes": 78348,
+          "totalBoundBytes": 198282,
+          "failedCalls": 0
+        },
+        {
+          "label": "confirm-rich31",
+          "calls": 14,
+          "batches": 3,
+          "statements": 47,
+          "maxStatementsPerBatch": 23,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 13,
+          "maxBoundValueBytes": 16431,
+          "totalBoundBytes": 99500,
+          "failedCalls": 0
+        },
+        {
+          "label": "replay-rich31",
+          "calls": 4,
+          "batches": 0,
+          "statements": 4,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 392,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 290,
+          "failedCalls": 0
+        },
+        {
+          "label": "detail-rich31",
+          "calls": 14,
+          "batches": 4,
+          "statements": 26,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 4002,
+          "maxBindingsPerStatement": 8,
+          "maxBoundValueBytes": 1210,
+          "totalBoundBytes": 8858,
+          "failedCalls": 0
+        },
+        {
+          "label": "employee-detail-rich31",
+          "calls": 12,
+          "batches": 4,
+          "statements": 24,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 4096,
+          "maxBindingsPerStatement": 8,
+          "maxBoundValueBytes": 1210,
+          "totalBoundBytes": 8862,
+          "failedCalls": 0
+        },
+        {
+          "label": "foreman-detail-rich31",
+          "calls": 12,
+          "batches": 4,
+          "statements": 24,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 4547,
+          "maxBindingsPerStatement": 8,
+          "maxBoundValueBytes": 1210,
+          "totalBoundBytes": 9186,
+          "failedCalls": 0
+        },
+        {
+          "label": "replace-rich31",
+          "calls": 11,
+          "batches": 3,
+          "statements": 41,
+          "maxStatementsPerBatch": 20,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 16,
+          "maxBoundValueBytes": 78348,
+          "totalBoundBytes": 198545,
+          "failedCalls": 0
+        },
+        {
+          "label": "confirm-replacement-rich31",
+          "calls": 16,
+          "batches": 3,
+          "statements": 52,
+          "maxStatementsPerBatch": 26,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 13,
+          "maxBoundValueBytes": 16431,
+          "totalBoundBytes": 100065,
+          "failedCalls": 0
+        },
+        {
+          "label": "cancel-rich31",
+          "calls": 7,
+          "batches": 1,
+          "statements": 14,
+          "maxStatementsPerBatch": 8,
+          "maxSqlBytes": 392,
+          "maxBindingsPerStatement": 12,
+          "maxBoundValueBytes": 156,
+          "totalBoundBytes": 1864,
+          "failedCalls": 0
+        }
+      ]
+    },
+    "canonical1000": {
+      "fixture": "1000 explicitly synthetic approved canonical rows seeded with SQL, actual quantity facade lifecycle, 2000 result lines; not 1000 HTTP approvals.",
+      "maxima": {
+        "calls": 15,
+        "batches": 4,
+        "statements": 128,
+        "maxStatementsPerBatch": 103,
+        "maxSqlBytes": 4002,
+        "maxBindingsPerStatement": 16,
+        "maxBoundValueBytes": 1245342
+      },
+      "measurements": [
+        {
+          "label": "preview-1000-sources-2000-lines",
+          "calls": 8,
+          "batches": 2,
+          "statements": 19,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 8,
+          "maxBoundValueBytes": 404,
+          "totalBoundBytes": 2639,
+          "failedCalls": 0
+        },
+        {
+          "label": "create-2000-lines",
+          "calls": 9,
+          "batches": 3,
+          "statements": 76,
+          "maxStatementsPerBatch": 57,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 16,
+          "maxBoundValueBytes": 1245342,
+          "totalBoundBytes": 2911724,
+          "failedCalls": 0
+        },
+        {
+          "label": "confirm-2000-lines",
+          "calls": 13,
+          "batches": 3,
+          "statements": 123,
+          "maxStatementsPerBatch": 100,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 13,
+          "maxBoundValueBytes": 824001,
+          "totalBoundBytes": 3182646,
+          "failedCalls": 0
+        },
+        {
+          "label": "confirm-exact-replay",
+          "calls": 4,
+          "batches": 0,
+          "statements": 4,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 392,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 290,
+          "failedCalls": 0
+        },
+        {
+          "label": "detail-2000-lines",
+          "calls": 13,
+          "batches": 4,
+          "statements": 25,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 4002,
+          "maxBindingsPerStatement": 8,
+          "maxBoundValueBytes": 39001,
+          "totalBoundBytes": 42133,
+          "failedCalls": 0
+        },
+        {
+          "label": "replace-2000-lines",
+          "calls": 11,
+          "batches": 3,
+          "statements": 79,
+          "maxStatementsPerBatch": 58,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 16,
+          "maxBoundValueBytes": 1245342,
+          "totalBoundBytes": 2911987,
+          "failedCalls": 0
+        },
+        {
+          "label": "confirm-replacement-2000-lines",
+          "calls": 15,
+          "batches": 3,
+          "statements": 128,
+          "maxStatementsPerBatch": 103,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 13,
+          "maxBoundValueBytes": 824001,
+          "totalBoundBytes": 3183259,
+          "failedCalls": 0
+        },
+        {
+          "label": "cancel-2000-lines",
+          "calls": 6,
+          "batches": 1,
+          "statements": 12,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 392,
+          "maxBindingsPerStatement": 12,
+          "maxBoundValueBytes": 156,
+          "totalBoundBytes": 1661,
+          "failedCalls": 0
+        },
+        {
+          "label": "preview-reject-over-2000-lines",
+          "calls": 8,
+          "batches": 2,
+          "statements": 19,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 3091,
+          "maxBindingsPerStatement": 8,
+          "maxBoundValueBytes": 404,
+          "totalBoundBytes": 2639,
+          "failedCalls": 0
+        }
+      ]
+    },
+    "budgets": {
+      "serviceCalls": 40,
+      "bindingsPerStatement": 100,
+      "sqlBytesPerStatement": 100000,
+      "boundValueBytes": 2000000,
+      "savedRowBudgetBytes": 1900000,
+      "wholeClaimBindingBudgetBytes": 1900000
+    },
+    "authCaveat": "The separate C3A authentication sample measured 4 calls. It is a planning allowance only, not a measured C3B full HTTP request total."
+  },
+  "earlierResults": [
+    {
+      "log": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-first.txt",
+      "counts": {
+        "tests": 13,
+        "pass": 6,
+        "fail": 7,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "disposition": "First 12-case fixture run plus failed cleanup hook: incorrectly combined stacking fixture, inactive scheduling profile, duplicate person binding, cross-realm array assertion and Windows EBUSY cleanup. Failures were preserved; fixture/assertion repair did not weaken access rules."
+    },
+    {
+      "log": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-second.txt",
+      "counts": {
+        "tests": 12,
+        "pass": 11,
+        "fail": 1,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "disposition": "One remaining cross-realm array equality assertion; corrected to compare serializable semantic content."
+    },
+    {
+      "log": "docs/hr-m2c3b-2026-10-27/backend/capacity-sqlite-first.txt",
+      "disposition": "Real backend defect: preview ready at 2000 lines but create rejected the older 1 MiB JSON bound. Fixed by eliminating duplicated frozen sources/claims and aligning preview/storage byte budgets."
+    },
+    {
+      "log": "docs/hr-m2c3b-2026-10-27/backend/capacity-sqlite-second.txt",
+      "disposition": "Intermediate budget still rejected the maximum fixture. Further compacted private source state; final lifecycle passed in both engines. The limits are joint with explicit byte budgets."
+    }
+  ],
+  "limitations": [
+    "No payroll amount calculation/adoption, canonical time mutation, cap reduction, public-holiday entitlement credit or legal certification.",
+    "Rich detail is unavailable rather than fabricated when full links, evidence, schedule/calendar/leave semantics or exact per-slice approved minutes cannot be verified.",
+    "A source and output count within limits does not bypass the explicit combined byte budget.",
+    "Local D1 correctness/call budgets do not prove production Worker CPU, latency, daily quota or PostgreSQL/MySQL compatibility.",
+    "API route session/CSRF/no-store wiring was statically reviewed here; actual HTTP and Web/Android acceptance are separate root/agent evidence.",
+    "Root-owned pure math/oracle and invariant suites are separate evidence, not additional instances of these 16 cases."
+  ],
+  "manifests": {
+    "runtime": [
+      {
+        "path": "src/modules/hr/work-quantities/access.ts",
+        "sha256": "6873ad4e2949a55949ab9450ba5af235dc8c3789e887d66a1c87cb65d13d72c8"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/claims.ts",
+        "sha256": "a07357e501b4f8208f3145624bcd938f2bda08a3b75b3edad7236a2d0afe21f5"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/index.ts",
+        "sha256": "cbd3cb3cf89d15d562dc601daa611958b4b305be1345a8082765c978af059f7b"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/persistence.ts",
+        "sha256": "c0d2305ad3d090403d8baf70adfdc072ec612f005e57c1eeb81b74317f9924c7"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/policies.ts",
+        "sha256": "e23ca74627be1d78d9345a1fc58a19b0e74fc8b8806617e1c847856d16006ffd"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/preview.ts",
+        "sha256": "62168e84ab4b5cf59122da287e704a0bc267ad86555417cb897c0462c9d45d8e"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/reads.ts",
+        "sha256": "3c8325c506d6e26b56e3d5bbf1725ee8e865498197cd7d1f37c637db05ddceaf"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/shared.ts",
+        "sha256": "018f505ac55b2af9cc5af44bb51be63e5acfb607c750814aa400d55c57810366"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/source-data.ts",
+        "sha256": "d89bb044dbc81f64cdd002c93c2781227cbe1e8acece829b5e833e94066b96eb"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/source-rich.ts",
+        "sha256": "26f93c4aae26fc9cd09cca8e1671f1120e2c5f26aae0feeb3cbda51f1f56d3ea"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/statements.ts",
+        "sha256": "8f08953d3ba817991f3a0c68af53a927a2eb385c566773faa97ceb68fd22f809"
+      },
+      {
+        "path": "src/config/hr/work-quantities.ts",
+        "sha256": "b53fefa3d63cc19f61b4ad86fc9f09bf837c3d366edf511a9a5722c690bde649"
+      },
+      {
+        "path": "src/config/db/hr-work-quantity-schema.ts",
+        "sha256": "a0cdd4bae9bd9d000d381c5eefd83cfc23638fbd3404240330c66d777b9175d9"
+      },
+      {
+        "path": "src/config/db/schema.sqlite.ts",
+        "sha256": "c961ca75f318bef299b839a7ede60cdbffb1e97738449d70039362d6c4b169b1"
+      },
+      {
+        "path": "src/config/hr/permissions.ts",
+        "sha256": "e9cccec2781f1d2f69aa76281d63093a6537adb06724dedb4d326cdd40a3e348"
+      },
+      {
+        "path": "src/modules/hr/core/workspace.ts",
+        "sha256": "30e5501d67ced807e57a0faab99f389ed19ae31fb1af8ba94fde7ca36bec3509"
+      },
+      {
+        "path": "src/routes/api/hr/work-quantities.ts",
+        "sha256": "f39193cb11c0e457de97f799ab8dd67b49c3dabfb5f5ade51431a430bf8ad186"
+      },
+      {
+        "path": "src/server/hr/work-quantity-errors.ts",
+        "sha256": "da88a1e2c8939464bc10e897885e676e2f6dcaa6c23b5e2933cd2abe83f4a345"
+      },
+      {
+        "path": "src/server/hr/error-localization.ts",
+        "sha256": "720486ec0aaf9e2fc049d9ad2badaa572edaa571d9c5d555d707c1491c50e87d"
+      },
+      {
+        "path": "migrations/d1/0009_work_quantities.sql",
+        "sha256": "73af2e001678c293160f29af090191acf10c027a30844623f31d227768a5f11d"
+      }
+    ],
+    "pureMathDependencies": [
+      {
+        "path": "src/modules/hr/work-quantities/math-adjustments.ts",
+        "sha256": "4163b775a1aea31738bb63fbbdc333821c69f15e7fbd0546a60a5aa7d38989b8"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/math-allowances.ts",
+        "sha256": "4f149c4b11792a3b350b4ddbd27bf1bc01234dd268bd7559020b511b23021ab2"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/math-shared.ts",
+        "sha256": "9368b77f094f10fd9cd7d6e09d8dceedd9cff743f80b5f432b0b1274eb870404"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/math-validation.ts",
+        "sha256": "764728bf13bda037e80740ab425eb8c1805ba9674a30aca6e34ba6010c3d4f1c"
+      },
+      {
+        "path": "src/modules/hr/work-quantities/math.ts",
+        "sha256": "a68ff7b753bac07b85c03a5c81833e7cf552411c15302d792ba6729989830c02"
+      }
+    ],
+    "tests": [
+      {
+        "path": "tests/hr-work-quantities.test.ts",
+        "sha256": "89df66909a61572fd72217890ca639e3d06d1485fccc6501eb917c548fc305a8"
+      },
+      {
+        "path": "tests/hr-work-quantities-rich-capacity.test.ts",
+        "sha256": "e2ab326ab48951a052c54a61976580d781118fb47ebd1a4b89a5ee2cb4c99477"
+      },
+      {
+        "path": "tests/helpers/hr-work-quantities-fixture.ts",
+        "sha256": "7d484f38528a3c6c11cb64a69dc0c0f01b946254f4caf4f61c828a6af564e9b0"
+      },
+      {
+        "path": "tests/hr-db-push.test.ts",
+        "sha256": "2a50c3b88c753bcbec0dd1fbc03c55e218940992d55a4dea801ab148218cc816"
+      },
+      {
+        "path": "tests/hr-work-quantities-capacity.test.ts",
+        "sha256": "49f3ed3effadd7a8d0dac52fe4a4e09063de79441a55136371e8fdcc3040759e"
+      }
+    ],
+    "evidence": [
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-sqlite-acceptance.txt",
+        "sha256": "1fc861eaa4ba81512a8eab1adeff065a028e1a70323dd0c0573660132d345801"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-capacity-d1-acceptance.txt",
+        "sha256": "7824e52260954582a62567e83d574e06fab80aca18f77e9dad40d47f304ba6a4"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/rich-capacity-d1-metrics-acceptance.json",
+        "sha256": "5803ab8391a53397e4cbb61e3b09c2884e5d58c02a4c89d19c12cdc656e9902e"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/migration-sqlite.txt",
+        "sha256": "88a087f54d5bf1952b753759f3ccf656d47204a949dd2d2fe69f3910c571da05"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-first.txt",
+        "sha256": "8f6e1966e201923b519ad080d577e1d031ae1b19c8d1dca22bc51cda7d3d7f3e"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-second.txt",
+        "sha256": "15ca654454f26dc4cfcabb265ddf0f2f8ad438d7465b4deaf70ff74f20f9d075"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-third.txt",
+        "sha256": "7ad03497377881b02b628110d86911f586cddd16ed4747649d06586a0970eb18"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-d1-first.txt",
+        "sha256": "fd59753b93e84f89fdea5cd417da51e9403fc3940d31cb50320e1ef5f00f1fb1"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-sqlite-final.txt",
+        "sha256": "f626d373c196f02ba44f37993cebe99c492272d6041a3086e91378316d19e535"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-rich-d1-final.txt",
+        "sha256": "290ec9be8b4875b87f6257bc33e84e32a2d4565e86b887d43e3f002014fbb19e"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/rich-capacity-sqlite-first.txt",
+        "sha256": "3061afeacb41f649f86b07c102b414b0f1f0a8a7818329c12a41ff8d63c18564"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/capacity-sqlite-first.txt",
+        "sha256": "dea86e93e4530d0c9bf4b25030cd48cd8f7e6803480e7f9ea296d46c6066a2ae"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/capacity-sqlite-second.txt",
+        "sha256": "8bbea8eaf82c005f9022894ca95636c4b019985016d0e772c911e519ed48886a"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/backend-format-final.txt",
+        "sha256": "588073be74c7bd5c3d9b128eeca92f436f559c45d610c47449245745d6878c80"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proof.json",
+        "sha256": "127ba78e67c150daab1b57c71af46a0d005818be8052aa2a7c6dcbc4399c7952"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-forward-proxy.cjs.txt",
+        "sha256": "73edd1f59bd992f78e86485b3d62a52bfbac4fed9809dbcdfa1902058287de1e"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proxy.ndjson",
+        "sha256": "0ad6ece7a8f0dc2d7cb7da6ade4e090fe5a80e30fcee44c7fd3dbb04bea53424"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-proxy-note.md",
+        "sha256": "21b9b752375ea1028f254a89f17175558350234179494e13df0933d79eb77086"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/verify-web-recovery.mjs.txt",
+        "sha256": "a16cffec48e54524d51e55b1e117c49217d6fbb560fe4fad2f5526b20a0b378e"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-recovery-followup-state-assertion.txt",
+        "sha256": "29516d06dc12f097a175bb9a127ef18c25e96bbfeb84e2203174766d2ea5b1c8"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/finish-web-recovery-evidence.mjs.txt",
+        "sha256": "ec3487fd3401394d37cd0efd0427cabbf1982fe27d0d0af27381cd0b3c049ee7"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-fixtures.json",
+        "sha256": "5619db5243bcb10ac20bb2acec475e962d94fc8cd50d0140e3a65cc3e95a7b45"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/prepare-web-quantity-fixtures.mjs.txt",
+        "sha256": "4971894330a3aff714e5036161883d85d2b06c2bbbb85ed9c0bbe8276a1c7ca3"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-preflight.txt",
+        "sha256": "62309f50e370ec6fa7413359ddb9cd20a5623df282fc183cb897067dd34da620"
+      },
+      {
+        "path": "docs/hr-m2c3b-2026-10-27/backend/web-assisted-fixture-run.txt",
+        "sha256": "baefa92c905132fb8b0cf02cb00427fb16547bca098f768fa88b257b88aade8b"
+      }
+    ],
+    "contract": [
+      {
+        "path": "docs/HR-M2C3B-CONTRACT.md",
+        "sha256": "57ed56161cdd0b695376e98ebe764d54ea2dda0d39281d1024f533fb5c66c344"
+      },
+      {
+        "path": "UPGRADING.md",
+        "sha256": "d850e7a54ecd7c5529f93e6f06817eeb0f3d0cf39db9cde2ca48a15dde93e99e"
+      }
+    ]
+  },
+  "refreshCommand": "node work/m2c3b/refresh-backend-evidence.mjs",
+  "refreshRule": "Rerun after final formatting. File hashes describe archived bytes; formatting-only changes do not create a new test execution. Runtime semantic changes require affected tests before refreshing. This JSON and report Markdown do not hash themselves.",
+  "finalSourceNote": "Hashes describe final formatted sources. Final formatting changed only whitespace in the main backend test file, not its logic or the already-executed test count; no new test run is inferred."
+}

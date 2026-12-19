@@ -1,0 +1,20 @@
+✔ company directory is explicitly opted in, bounded and exposes only public labels (20.2425ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (227.8692ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (1844.083ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (349.1778ms)
+✔ issuing an existing linked account retains its password and personnel code (255.6725ms)
+✔ same employee number in another company maps only to its own identity and password (359.958ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (133.5413ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (39.8002ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (141.3811ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (130.8224ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (183.1354ms)
+✔ password change during a paused sign-in cannot leave a new session authenticated with the old password (435.3271ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15160.9819

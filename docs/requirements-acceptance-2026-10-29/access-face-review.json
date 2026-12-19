@@ -1,0 +1,500 @@
+{
+  "ACC-001": {
+    "status": "部分验证",
+    "note": "本轮服务测试覆盖 HR 为指定公司 person 发工号，越权角色和外公司 person 被拒绝；不依赖邮箱。各网页操作与真实发放仍须验。 2026-11-05 员工账号管理 HTTP 写入新增事务内登录会话检查，隔离 SQLite/D1 覆盖发号、重置、配置与工资单权限，撤销时回滚；新合成会话可发号。GET 查询尚未增加同样的最终会话复核，真实登录、多设备和生产未验。 2026-11-05 补充：账号管理 GET 准备响应后原子复核会话和成员权限；SQLite/D1 合成测试覆盖五种查询的会话撤销、过期、归属变化及并发撤权。隔离中文网页管理员正常搜索并读取人员详情；真实重登、跨账号缓存、其他角色网页和生产尚未验。此前 GET 无最终会话复核的记载已过时。 2026-11-05 账号面板缓存按公司、用户及会话隔离，切换时重挂载；组件模拟迟到密码响应、切换会话及 403 时隐藏敏感信息。隔离中文网页验证管理员正常读操作；真实账号切换、多标签与网络未验。已成功发号但切换时丢失初始密码仍需授权重置，不能自动恢复。 补充：隔离中文浏览器使用代理注入人员搜索 403 后，面板隐藏；这是模拟错误而非真实撤权。 2026-11-05 隔离中文网页真实操作：管理员发放合成工号并退出，同一标签页以合成 HR 账号实际登录，旧密码与选人不再显示；只读库核对旧会话结束与单条工号。HR 登录含完整页面跳转，未验证单页面直接切换、多标签、迟到响应或生产。 2026-11-05 新版网页发号采用按租户与操作人绑定的无密码回执及安全取消，操作编号保存在本浏览器；丢响应后可核查，确认已发号但没收到密码需授权重置。隔离 SQLite/D1 和中文浏览器分别验证丢失成功响应及取消后迟到请求。清除存储或换设备无法自行找回编号；旧客户端和密码重置不具备相同恢复保证，真实断网、多设备和生产未验。 2026-11-05 补充：新版网页重置增加按操作者绑定的无密码回执，重复请求不再次重置；隔离 SQLite/D1 服务及中文网页模拟成功后丢响应，刷新可确认。旧客户端不使用编号不受保护；浏览器取消竞态、真实断网、多设备、Android 和生产尚未验收。 补充：隔离 SQLite/D1 受控交错覆盖取消先提交、重置先提交及同键重置竞争；中文网页模拟延迟并取消，迟到请求返回 409，只读库无重置审计。非真实断网或生产并发。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-employee-login.test.ts:131",
+      "tests/hr-employee-login.test.ts:524",
+      "docs/requirements-acceptance-2026-10-29/employee-access-session-20261105.md",
+      "tests/hr-employee-login.test.ts",
+      "src/routes/api/hr/employee-access.ts",
+      "src/modules/hr/core/employee-login.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-sqlite-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-d1-20261105.log.txt",
+      "tests/browser/hr-employee-access-read.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-web-20261105.json",
+      "tests/hr-employee-access-identity.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-ui-identity-component-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-ui-identity-web-20261105.json",
+      "tests/browser/hr-employee-access-denied.driver.js",
+      "tests/browser/hr-employee-real-switch.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-real-switch-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/employee-issue-recovery-20261105.md",
+      "src/modules/hr/core/employee-issue-recovery.ts",
+      "src/blocks/hr/workspace/employee-issue-recovery-panel.tsx",
+      "tests/hr-employee-issue-recovery-ui.test.tsx",
+      "tests/browser/hr-employee-issue-recovery.driver.js",
+      "tests/browser/hr-employee-issue-cancel.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-issue-recovery-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-issue-cancel-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/employee-reset-recovery-20261105.md",
+      "tests/hr-employee-reset-recovery-ui.test.tsx",
+      "tests/browser/hr-employee-reset-recovery.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-reset-recovery-web-20261105.json",
+      "tests/browser/hr-employee-reset-cancel.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-reset-cancel-web-20261105.json"
+    ]
+  },
+  "ACC-002": {
+    "status": "存在缺口",
+    "note": "工号管理已支持按姓名或工号搜索、分页和按选中人员读取状态；逐人发号的权限和跨租户服务测试通过。批量邀请、批量失败处理、真实浏览器及生产大租户验收仍有缺口。 2026-11-05 补充：账号管理 GET 准备响应后原子复核会话和成员权限；SQLite/D1 合成测试覆盖五种查询的会话撤销、过期、归属变化及并发撤权。隔离中文网页管理员正常搜索并读取人员详情；真实重登、跨账号缓存、其他角色网页和生产尚未验。此前 GET 无最终会话复核的记载已过时。 2026-11-09：重复开通已有工号时，在写入回执前原子核对员工版本、有效状态及工号关联和密码修改状态。隔离 SQLite 和本地 D1 合成竞态测试覆盖读取后密码修改状态变化、拒绝过期回执及同键重试读取新状态；真实网页登录、实际密码修改并发及生产未验证。 2026-11-09：网页公司的登录目录设置、员工工资条开关和未绑定员工开关请求均带页面登录会话标识，服务端在客户端提供该标识时拒绝与当前会话不一致的请求；隔离 SQLite/D1 HTTP 合成测试覆盖错误会话无写入和事务中撤销会话。为兼容旧客户端，未提供会话标识的旧请求仍走原有当前会话检查，不具备此跨页面会话绑定；真实浏览器切换账号及生产环境未验。 组件模拟请求补测：实际触发公司设置及绑定、未绑定员工的工资条开关，三种请求均携带对应公司和页面会话；不代表真实浏览器或生产场景已验。 2026-11-09 当前构建在隔离中文浏览器以合成管理员实际登录，进入团队成员并保存未启用的合成公司代码；页面显示保存成功，隔离数据库读回代码、关闭状态及版本。未注入旧会话提交，也未验证工资条开关、真实多标签、其他角色或生产。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-session-settings-browser-20261109.png",
+      "tests/hr-employee-access-identity.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-employee-login.test.ts:131",
+      "docs/requirements-acceptance-2026-10-29/employee-access-session-20261105.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-sqlite-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-d1-20261105.log.txt",
+      "tests/browser/hr-employee-access-read.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-web-20261105.json"
+    ]
+  },
+  "ACC-003": {
+    "status": "存在缺口",
+    "note": "当前路径是公司+工号+初始密码，没有证据证明链接/二维码一次性消费、失效及撤销机制。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-employee-login.test.ts:189"
+    ]
+  },
+  "ACC-004": {
+    "status": "部分验证",
+    "note": "本轮隔离测试证明不需邮箱，使用公司、工号和单独初始密码，首登须改密；手机号核验激活及真实现场交付未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-employee-login.test.ts:131",
+      "tests/hr-employee-login.test.ts:189"
+    ]
+  },
+  "ACC-005": {
+    "status": "部分验证",
+    "note": "HR 发放随机初始密码且首次登录强制改密，密码不出现在审计；有效期、现场核验及交付流程尚无证据。 跨公司共享账号不得由单一公司重置全局密码；SQLite/D1 覆盖已关联和读取后并发关联，原密码与会话保留。共享账号遗失密码的自助或经核验恢复流程尚未实现，需人工支持。 最新隔离全套登录服务 SQLite 和 D1 各 17 项通过；未经支持核验前不能由单个租户恢复共享账号。 独立隔离竞态覆盖重置前成员或凭据删除、人员删除、账号映射变化及密码变化：阻断后会话保留；不代表普通用户接口能删除这些记录。 其他公司成员即使已停用仍保守阻断公司单方重置；当前没有不依赖邮箱的共享账号自助找回，提示联系支持不等于该流程已实现。 Android 新增已登录员工主动修改密码入口；隔离 API 26 模拟器和既有服务验证错误旧密码、成功修改及新旧密码重新登录。跨公司角色切换后，未开通工号的公司显示通用引导，返回已开通公司可改密；API 26 英文隔离联调通过。改密提交前现原子复验当前会话，SQLite/D1 覆盖撤销、过期及归属变化，成功时撤销其他会话的服务测试通过；真实多设备、断网、真机与翻译质量未实测。 2026-11-05 员工账号管理 HTTP 写入新增事务内登录会话检查，隔离 SQLite/D1 覆盖发号、重置、配置与工资单权限，撤销时回滚；新合成会话可发号。GET 查询尚未增加同样的最终会话复核，真实登录、多设备和生产未验。 2026-11-05 补充：账号管理 GET 准备响应后原子复核会话和成员权限；SQLite/D1 合成测试覆盖五种查询的会话撤销、过期、归属变化及并发撤权。隔离中文网页管理员正常搜索并读取人员详情；真实重登、跨账号缓存、其他角色网页和生产尚未验。此前 GET 无最终会话复核的记载已过时。 2026-11-05 账号面板缓存按公司、用户及会话隔离，切换时重挂载；组件模拟迟到密码响应、切换会话及 403 时隐藏敏感信息。隔离中文网页验证管理员正常读操作；真实账号切换、多标签与网络未验。已成功发号但切换时丢失初始密码仍需授权重置，不能自动恢复。 补充：隔离中文浏览器使用代理注入人员搜索 403 后，面板隐藏；这是模拟错误而非真实撤权。 2026-11-05 隔离中文网页真实操作：管理员发放合成工号并退出，同一标签页以合成 HR 账号实际登录，旧密码与选人不再显示；只读库核对旧会话结束与单条工号。HR 登录含完整页面跳转，未验证单页面直接切换、多标签、迟到响应或生产。 2026-11-05 新版网页发号采用按租户与操作人绑定的无密码回执及安全取消，操作编号保存在本浏览器；丢响应后可核查，确认已发号但没收到密码需授权重置。隔离 SQLite/D1 和中文浏览器分别验证丢失成功响应及取消后迟到请求。清除存储或换设备无法自行找回编号；旧客户端和密码重置不具备相同恢复保证，真实断网、多设备和生产未验。 2026-11-05 补充：新版网页重置增加按操作者绑定的无密码回执，重复请求不再次重置；隔离 SQLite/D1 服务及中文网页模拟成功后丢响应，刷新可确认。旧客户端不使用编号不受保护；浏览器取消竞态、真实断网、多设备、Android 和生产尚未验收。 补充：隔离 SQLite/D1 受控交错覆盖取消先提交、重置先提交及同键重置竞争；中文网页模拟延迟并取消，迟到请求返回 409，只读库无重置审计。非真实断网或生产并发。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "docs/requirements-acceptance-2026-10-29/password-session-race.md",
+      "tests/hr-employee-login.test.ts:131",
+      "tests/hr-employee-login.test.ts:189",
+      "docs/requirements-acceptance-2026-10-29/shared-account-reset-independent-audit.md",
+      "docs/requirements-acceptance-2026-10-29/employee-access-session-20261105.md",
+      "tests/hr-employee-login.test.ts",
+      "src/routes/api/hr/employee-access.ts",
+      "src/modules/hr/core/employee-login.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-sqlite-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-d1-20261105.log.txt",
+      "tests/browser/hr-employee-access-read.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-web-20261105.json",
+      "tests/hr-employee-access-identity.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-ui-identity-component-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-ui-identity-web-20261105.json",
+      "tests/browser/hr-employee-access-denied.driver.js",
+      "tests/browser/hr-employee-real-switch.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-real-switch-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/employee-issue-recovery-20261105.md",
+      "src/modules/hr/core/employee-issue-recovery.ts",
+      "src/blocks/hr/workspace/employee-issue-recovery-panel.tsx",
+      "tests/hr-employee-issue-recovery-ui.test.tsx",
+      "tests/browser/hr-employee-issue-recovery.driver.js",
+      "tests/browser/hr-employee-issue-cancel.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-issue-recovery-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-issue-cancel-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/employee-reset-recovery-20261105.md",
+      "tests/hr-employee-reset-recovery-ui.test.tsx",
+      "tests/browser/hr-employee-reset-recovery.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-reset-recovery-web-20261105.json",
+      "tests/browser/hr-employee-reset-cancel.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-reset-cancel-web-20261105.json",
+      "work/business-journey-20261029/shared-account-reset-sqlite-final2.log",
+      "work/business-journey-20261029/shared-account-reset-d1-final2.log",
+      "work/business-journey-20261029/shared-account-login-full-sqlite.log",
+      "work/business-journey-20261029/shared-account-login-full-d1.log",
+      "work/business-journey-20261029/shared-account-leave-i18n-final.log",
+      "work/business-journey-20261029/shared-account-reset-sqlite-final3.log",
+      "work/business-journey-20261029/shared-account-reset-d1-final3.log",
+      "work/business-journey-20261029/shared-account-leave-i18n-final2.log",
+      "work/business-journey-20261029/shared-reset-independent/sqlite-after.log",
+      "work/business-journey-20261029/shared-reset-independent/d1-after.log",
+      "work/business-journey-20261029/shared-account-login-anchor-sqlite.log",
+      "work/business-journey-20261029/shared-account-login-anchor-d1.log",
+      "work/business-journey-20261029/shared-reset-independent/sqlite-after-final.log",
+      "work/business-journey-20261029/shared-reset-independent/d1-after-final.log",
+      "work/business-journey-20261029/android-payroll-theme-live/own-password-evidence.md",
+      "work/business-journey-20261029/android-payroll-theme-live/instrument-own-password.log",
+      "work/business-journey-20261029/android-payroll-theme-live/shared-tenant-password-evidence.md"
+    ]
+  },
+  "ACC-006": {
+    "status": "部分验证",
+    "note": "移动服务测试覆盖员工无权读取同事及财务管理数据、仅查看本人已批准工资；隔离报销服务测试覆盖本人收据、其他员工及跨租户拒绝。全部模块、角色与生产环境仍未逐一验证。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-mobile.test.ts",
+      "tests/hr-claims-live.test.ts",
+      "docs/claims-acceptance-2026-10-29/README.md"
+    ]
+  },
+  "ACC-007": {
+    "status": "存在缺口",
+    "note": "员工本人工资单配置按公司和人员保存，管理员可在发号前通过搜索和分页选择未绑定人员并核查设置；历史未绑定人员迁移后需核查。Android 8 模拟器曾与合成服务联调；其他业务模块开关、批量配置、浏览器操作及生产验收仍有缺口。 2026-11-04 模板及角色配置受控并发测试修复公司版本冲突误报成员权限变化；SQLite 和本地 D1 验证冲突回滚及真实权限撤销仍被阻止。该证据不代表各业务模块开关、生产或浏览器并发验收。 2026-11-04 受控交错复现未绑定人员工资单设置与新账号创建、发号与权限设置同时发生时，数据安全回滚但误报管理员成员权限变化；现返回记录变化提示，且真正撤权仍阻止写入。SQLite 与本地 D1 测试覆盖；未验证真实浏览器并发及生产数据。 2026-11-05 员工账号管理 HTTP 写入新增事务内登录会话检查，隔离 SQLite/D1 覆盖发号、重置、配置与工资单权限，撤销时回滚；新合成会话可发号。GET 查询尚未增加同样的最终会话复核，真实登录、多设备和生产未验。 2026-11-05 补充：账号管理 GET 准备响应后原子复核会话和成员权限；SQLite/D1 合成测试覆盖五种查询的会话撤销、过期、归属变化及并发撤权。隔离中文网页管理员正常搜索并读取人员详情；真实重登、跨账号缓存、其他角色网页和生产尚未验。此前 GET 无最终会话复核的记载已过时。",
+    "evidence": [
+      "tests/hr-employee-login.test.ts",
+      "tests/hr-employee-rebind-i18n.test.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-rebind-before-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-rebind-full-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-rebind-full-d1-20261102.log.txt",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayslipAccessQaTest.kt",
+      "mobile/android/qa/payslip-switch-live/README.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-switch-live-http-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-switch-live-android-api26-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-switch-live-proof-20261102.json",
+      "docs/requirements-acceptance-2026-10-29/employee-self-payslip-access.md",
+      "tests/hr-payroll-legacy-access.test.ts",
+      "tests/hr-member-self-payslip-migration.test.ts",
+      "docs/requirements-acceptance-2026-10-29/employee-access-directory-permissions.md",
+      "tests/hr-employee-access-panel.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-mobile.test.ts:165",
+      "src/config/hr/types.ts",
+      "src/modules/hr/tenant-templates/service.ts",
+      "tests/hr-tenant-templates.test.ts",
+      "docs/requirements-acceptance-2026-10-29/tenant-template-concurrency-20261104.md",
+      "docs/requirements-acceptance-2026-10-29/employee-access-session-20261105.md",
+      "src/routes/api/hr/employee-access.ts",
+      "src/modules/hr/core/employee-login.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-sqlite-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-session-d1-20261105.log.txt",
+      "tests/browser/hr-employee-access-read.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-access-read-web-20261105.json"
+    ]
+  },
+  "ACC-008": {
+    "status": "部分验证",
+    "note": "HR 重置员工密码现必须提供非空原因，服务端将其写入审计，且不记录初始密码；隔离 SQLite/D1 服务测试覆盖空原因拒绝、密码和会话保留、正常重置、权限与跨租户保护。网页有八种语言的原因输入，但真实网页交互和翻译质量未验；旧版重置请求若不带原因会被拒绝。更换设备、手机号身份核验和人工核验流程仍未完成。 2026-11-05 补充：新版网页重置增加按操作者绑定的无密码回执，重复请求不再次重置；隔离 SQLite/D1 服务及中文网页模拟成功后丢响应，刷新可确认。旧客户端不使用编号不受保护；浏览器取消竞态、真实断网、多设备、Android 和生产尚未验收。 补充：隔离 SQLite/D1 受控交错覆盖取消先提交、重置先提交及同键重置竞争；中文网页模拟延迟并取消，迟到请求返回 409，只读库无重置审计。非真实断网或生产并发。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-employee-login.test.ts",
+      "src/blocks/hr/workspace/employee-access.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/reset-reason-sqlite.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/reset-reason-d1.log.txt",
+      "docs/requirements-acceptance-2026-10-29/employee-reset-recovery-20261105.md",
+      "tests/hr-employee-reset-recovery-ui.test.tsx",
+      "tests/browser/hr-employee-reset-recovery.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-reset-recovery-web-20261105.json",
+      "tests/browser/hr-employee-reset-cancel.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-reset-cancel-web-20261105.json"
+    ]
+  },
+  "ACC-009": {
+    "status": "部分验证",
+    "note": "隔离测试覆盖按公司时区检查新工号登录、离职后离线上传不得新开班、自助人脸录入开始和最终写入的雇佣复核；已有班次可关闭并可撤销模板。现有全局会话、HR 代录、其他模块写入和重新登录关班仍未完整限制；无雇佣记录保留旧行为。",
+    "evidence": [
+      "tests/hr-employee-login.test.ts",
+      "tests/hr-attendance-employment.test.ts",
+      "tests/hr-face.test.ts",
+      "docs/business-journey-2026-10-29/offboarding-scope.md"
+    ]
+  },
+  "ACC-010": {
+    "status": "部分验证",
+    "note": "人员绑定和按授权查看范围有服务测试；共享设备换人/登出后残留数据及无手机人工路径的完整用户验收仍待做。 2026-11-05 账号面板缓存按公司、用户及会话隔离，切换时重挂载；组件模拟迟到密码响应、切换会话及 403 时隐藏敏感信息。隔离中文网页验证管理员正常读操作；真实账号切换、多标签与网络未验。已成功发号但切换时丢失初始密码仍需授权重置，不能自动恢复。 补充：隔离中文浏览器使用代理注入人员搜索 403 后，面板隐藏；这是模拟错误而非真实撤权。 2026-11-05 隔离中文网页真实操作：管理员发放合成工号并退出，同一标签页以合成 HR 账号实际登录，旧密码与选人不再显示；只读库核对旧会话结束与单条工号。HR 登录含完整页面跳转，未验证单页面直接切换、多标签、迟到响应或生产。 2026-11-05 新版网页发号采用按租户与操作人绑定的无密码回执及安全取消，操作编号保存在本浏览器；丢响应后可核查，确认已发号但没收到密码需授权重置。隔离 SQLite/D1 和中文浏览器分别验证丢失成功响应及取消后迟到请求。清除存储或换设备无法自行找回编号；旧客户端和密码重置不具备相同恢复保证，真实断网、多设备和生产未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-mobile.test.ts:130",
+      "tests/hr-mobile.test.ts:232",
+      "docs/requirements-acceptance-2026-10-29/employee-access-session-20261105.md",
+      "tests/hr-employee-access-identity.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-ui-identity-component-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-ui-identity-web-20261105.json",
+      "tests/browser/hr-employee-access-denied.driver.js",
+      "tests/browser/hr-employee-real-switch.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-real-switch-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/employee-issue-recovery-20261105.md",
+      "src/modules/hr/core/employee-issue-recovery.ts",
+      "src/blocks/hr/workspace/employee-issue-recovery-panel.tsx",
+      "tests/hr-employee-issue-recovery-ui.test.tsx",
+      "tests/browser/hr-employee-issue-recovery.driver.js",
+      "tests/browser/hr-employee-issue-cancel.driver.js",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-issue-recovery-web-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/employee-issue-cancel-web-20261105.json"
+    ]
+  },
+  "ACC-011": {
+    "status": "部分验证",
+    "note": "工头与员工关联后可以读取自己的工时而不自动监督自己；双工作区切换与全部敏感数据界面需再验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-mobile.test.ts:426"
+    ]
+  },
+  "ACC-012": {
+    "status": "部分验证",
+    "note": "Android 存在八种语言资源及系统/深浅外观；完整翻译、所有角色页面、低版本设备和触控区本轮未逐项验收。 最新八语目录键、占位符、请求语言与错误信封等隔离检查 13 项通过；这不证明每条翻译质量或各页面视觉通过。 API 26 员工工资详情合成真实 HTTP 测试覆盖中、英、缅语各深浅主题；修复深色系统导航键对比度，其他页面、语言及真机未验证。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "mobile/android/README.md",
+      "mobile/android/app/src/main/res/values-zh/strings.xml",
+      "work/business-journey-20261029/i18n-current-regression.log",
+      "work/business-journey-20261029/android-payroll-theme-live/evidence.md"
+    ]
+  },
+  "BIO-001": {
+    "status": "部分验证",
+    "note": "本轮本机响应 stub 测试覆盖员工身份与公司绑定、独立HR审批，登记资料和照片加密；真实人员与证件现场核验未验。 2026-11-04 修复人脸重新采集时旧资料比对提示：模型版本、活体状态、匹配标志和分数、接受标志或同一照片指纹不一致时显示无法确认，而非匹配；明确一致的不匹配仍显示不匹配，新资料仍待独立审核。SQLite 和本地 D1 使用模拟识别服务回归；不证明真实身份、防翻拍或模型准确率。 2026-11-04 人脸档案事务守卫改为以公司记录为锚点，并检查人员、操作人、模板、审核照片、模型、授权及比较结果等；模拟读取后删除或无版本变更篡改时拒绝后续事务，审核交错样例核对无批准审计。测试为合成异常数据库变动，不能推断普通接口允许删除或篡改；未覆盖其他数据库方言和所有竞态。 2026-11-04 档案守卫修复后，以公开静态图和模拟地点的真实 YuNet/SFace/MiniFASNet、临时 SQLite 重新验证登记及独立审核与考勤业务链通过；该测试不含真实手机或现场。网页审核和重新采集页面对无法比较结果采用醒目提示及无障碍 alert；中文审核卡静态组件测试覆盖未知、不匹配和批准前身份确认禁用，真实浏览器及其他语言尚未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:499",
+      "tests/hr-face.test.ts:535",
+      "tests/hr-face.test.ts:571",
+      "src/modules/hr/face/service.ts",
+      "tests/hr-face.test.ts",
+      "src/modules/hr/face/retention.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-profile-guard-model-20261104.log.txt",
+      "tests/hr-face-review-alert.test.tsx"
+    ]
+  },
+  "BIO-002": {
+    "status": "部分验证",
+    "note": "stub 测试覆盖告知同意、撤回和模板删除；完整保留期、法律依据及非人脸替代路径的运营验收未完成。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:499",
+      "tests/hr-face.test.ts:1320"
+    ]
+  },
+  "BIO-003": {
+    "status": "部分验证",
+    "note": "业务接口使用已登记员工1:1模板；2026-11-02 隔离 SQLite 与本地 D1 业务守卫各 36 项通过，使用模拟识别服务。本机真实模型与公开样例的 Python 服务测试 24 项通过，但该次复测没有经过安卓或完整 HR 业务，不能证明真人正确率或防攻击能力。 已修复活体通过标记与分数不一致仍可登记：拒绝缺失、越界或不达阈值的通过结果，以及越界人脸分数；SQLite/D1 各 37 项桩业务测试和真实模型公开样例联调通过，但不证明真人准确率或抗重放能力。 人脸服务响应改为按字节流限量，防止超限内容在校验前被完整缓冲；SQLite/D1 各 43 项组合回归及公开样例真实模型联调通过，不改变活体抗重放能力。 服务端将人脸上班雇佣资格检查前置至会话及照片提交前；SQLite/D1 桩测试覆盖雇佣已结束和既有班次下班，真人和真实数据未验。 API 26 合成账号在选择地点后模拟雇佣结束，界面显示英文联系 HR 提示且不创建人脸会话；真实手机和其他语言未验。 当前基线真实模型与隔离业务复测：公开重编码静态样例通过身份及单帧活体；默认复核产生待审结果，不证明真人识别准确率。 2026-11-03 现行协议重新联调真实模型：默认复核暂扣重编码静态图；隔离公司显式启用自动模式后，该图通过识别和模拟围栏并产生打卡。真实相机、真实定位及攻击防护仍未验。 当前代码基线 b76c3c4e 补充复测：公开样本的真实模型测试 24 项、本地 SQLite 真实模型与业务联调通过；经 JPEG 重编码的静态照片在显式自动模式和模拟有效位置下仍被接受。业务桩及响应限流组合 49 项通过；未覆盖真人、手机摄像头、真实 GPS 或抗攻击指标。 2026-11-04 基线 82700e7d 再以公开静态样例、模拟定位、本地真实 YuNet/SFace/MiniFASNet 和隔离 SQLite 复测：未授权及围栏外拒绝，位置缺失和授权撤销待复核，显式自动模式在模拟有效位置接受重编码静态样例；异常签退经独立管理员更正。脚本以临时数据库推送当前 schema，不验证正式迁移、HR HTTP、安卓、真人、真实 GPS 或防攻击指标。模型服务测试另 24 项通过。 2026-11-05 修复识别服务繁忙、模型不可用或推理异常时提示重拍照片的问题；现返回服务暂不可用、稍后重试。真实本地模型服务持锁测试验证 BUSY 503、隐私输入不回显及释放后恢复；HR 代理模拟三个错误码验证提示。未验证实际高并发容量、手机 UI、真人或防翻拍。 2026-11-05 基线 c1872fdf：真实模型公开样例 25 项，响应桩的 HR 业务 SQLite / 本地 D1 各 49 项；经认证 HR HTTP 处理器与真实模型隔离联调，模拟位置有效且显式开启自动模式时重编码静态图仍可打卡。未验真人、真实网络/GPS、安卓、生产、正式迁移或防攻击准确率。 2026-11-09 用户确认无历史兼容包袱：未保存策略的公司默认改为人工复核，已明确保存的策略不变；SQLite/D1 合成服务验证复核及独立审批，隔离中文网页验证提示和自动模式风险确认。单帧识别仍可能接受静态照片，真人、安卓、生产及真实攻击未验。 2026-11-09 Android 8 模拟器连接隔离服务，在无策略记录的合成公司验证默认复核提示、合成照片待审、独立服务审核及手机读回；识别服务为桩、定位模拟，未验真人或防攻击。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/face-provider-response-limit.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:616",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-service-20261102.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-d1-20261102.log.txt",
+      "src/modules/hr/face/provider.ts",
+      "docs/requirements-acceptance-2026-10-29/face-score-integrity.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-clockin-employment-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-clockin-employment-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-employment-ui-api26-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-employment-ui-api26-20261102.json",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveFaceEmploymentQaTest.kt",
+      "docs/requirements-acceptance-2026-10-29/face-real-current-review-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-review-current-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261103.log.txt",
+      "tests/manual/hr-face-site-real.mts",
+      "docs/requirements-acceptance-2026-10-29/face-current-architecture-20261103.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-current-retest-20261103.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261104.log.txt",
+      "services/face-verifier/tests/test_service.py",
+      "tests/hr-face-provider-stream.test.ts",
+      "docs/HR-FACE-RESEARCH.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-sqlite-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-d1-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-hr-http-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/face-policy.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-review-browser-20261109.json",
+      "tests/hr-attendance-site-face.test.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-review-android-20261109.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-review-android-notice-20261109.png",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveFaceSubmitReviewQaTest.kt"
+    ]
+  },
+  "BIO-004": {
+    "status": "待验证",
+    "note": "本轮没有真人、PPE、低光、多肤色及多设备误拒/误识评估；固定样例测试不能代替试点阈值。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "services/face-verifier/README.md"
+    ]
+  },
+  "BIO-005": {
+    "status": "存在缺口",
+    "note": "真实 YuNet/SFace/MiniFASNet 与隔离 HR 服务联调证明：同图追加字节后解码像素不变的重放会被拒绝；同一静态图 JPEG 重编码后仍能被接受。新增 0047 仅对新采集记录像素 HMAC，旧记录无法回填；旧识别服务缺少协议时失败关闭。单帧模型不证明真人、可信采集、防屏幕重拍或注入，准确率及实际手机/工地未验。 修复相同字节并发重放被误分类为会话过期的问题，隔离 SQLite/D1 各 41 项业务桩回归包含注册及上班打卡的冲突注入、待复核和事务回滚；不改善重新编码绕过或证明真人活体。 当前基线复测：新公司默认复核模式下旧协议被拒；自动模式需显式风险确认，确认后重编码静态样例仍可产生打卡，故重放缺口仍存在。 基线 1780371 真实模型隔离复测再次复现默认复核下考勤暂不生效，而显式自动模式接受重编码静态图；旧公司网页提示与保存前确认交互已用合成公司验证，不能证明真人活体或真实管理员已配置。 2026-11-03 现行协议重新联调真实模型：默认复核暂扣重编码静态图；隔离公司显式启用自动模式后，该图通过识别和模拟围栏并产生打卡。真实相机、真实定位及攻击防护仍未验。 当前代码基线 b76c3c4e 补充复测：公开样本的真实模型测试 24 项、本地 SQLite 真实模型与业务联调通过；经 JPEG 重编码的静态照片在显式自动模式和模拟有效位置下仍被接受。业务桩及响应限流组合 49 项通过；未覆盖真人、手机摄像头、真实 GPS 或抗攻击指标。 2026-11-04 基线 82700e7d 再以公开静态样例、模拟定位、本地真实 YuNet/SFace/MiniFASNet 和隔离 SQLite 复测：未授权及围栏外拒绝，位置缺失和授权撤销待复核，显式自动模式在模拟有效位置接受重编码静态样例；异常签退经独立管理员更正。脚本以临时数据库推送当前 schema，不验证正式迁移、HR HTTP、安卓、真人、真实 GPS 或防攻击指标。模型服务测试另 24 项通过。 2026-11-05 当前基线本机真实模型及隔离 SQLite 复测：单张重编码公开静态图在显式自动模式及模拟有效定位下仍被接受；地点越权和围栏外拒绝，定位缺失或授权撤销待复核。25 项模型服务测试通过，不能视为真人、真实 GPS、安卓、生产或抗攻击验收。 2026-11-05 新增 SQLite 只读盘点工具：可统计历史缺失策略和明确自动策略，发现自动模式或异常时返回需关注；五项合成测试通过。该工具不更改历史默认、不证明打卡真实性，也未检查生产或 D1 数据。 2026-11-05 基线 c1872fdf：真实模型公开样例 25 项，响应桩的 HR 业务 SQLite / 本地 D1 各 49 项；经认证 HR HTTP 处理器与真实模型隔离联调，模拟位置有效且显式开启自动模式时重编码静态图仍可打卡。未验真人、真实网络/GPS、安卓、生产、正式迁移或防攻击准确率。 2026-11-09 用户确认无历史兼容包袱：未保存策略的公司默认改为人工复核，已明确保存的策略不变；SQLite/D1 合成服务验证复核及独立审批，隔离中文网页验证提示和自动模式风险确认。单帧识别仍可能接受静态照片，真人、安卓、生产及真实攻击未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:711",
+      "tests/hr-face.test.ts:1388",
+      "services/face-verifier/README.md",
+      "docs/requirements-acceptance-2026-10-29/face-canonical-replay-2026-11-01.md",
+      "migrations/d1/0047_face_canonical_fingerprint.sql",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-byte-race-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-byte-race-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/face-real-current-review-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-current-model-policy-web-20261102.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-legacy-warning-web-20261102.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-review-current-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261103.log.txt",
+      "tests/manual/hr-face-site-real.mts",
+      "docs/requirements-acceptance-2026-10-29/face-current-architecture-20261103.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-current-retest-20261103.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261104.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-current-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261105.log.txt",
+      "scripts/audit_face_policy_sqlite.py",
+      "tests/test_face_policy_preflight.py",
+      "docs/requirements-acceptance-2026-10-29/face-policy.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-policy-preflight-20261105.log.txt",
+      "docs/HR-FACE-RESEARCH.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-sqlite-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-d1-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-hr-http-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-review-browser-20261109.json",
+      "tests/hr-attendance-site-face.test.ts",
+      "work/business-journey-20261029/face-current-regression.log",
+      "work/business-journey-20261029/face-canonical-real-business.log"
+    ]
+  },
+  "BIO-006": {
+    "status": "待验证",
+    "note": "单帧被动活体有能力，失败和识别不可用的业务复核有 stub 测试；真实打印/视频/屏幕攻击与不误扣薪未按完整链验收。 安卓与网页代录现区分活体必需不可用、未要求和未知；不可用/未知禁用采集，安卓 API 26 合成界面及服务端 SQLite/D1 桩测试通过。旧响应缺要求字段会保守禁用；网页实际交互、真人攻击和其他语言视觉仍未验。 管理后台状态摘要与采集入口统一判断，未知不再误称已关闭，必需活体不可用不显示整体可用；逻辑测试通过，真实浏览器动态验收待做。 已修复活体通过标记与分数不一致仍可登记：拒绝缺失、越界或不达阈值的通过结果，以及越界人脸分数；SQLite/D1 各 37 项桩业务测试和真实模型公开样例联调通过，但不证明真人准确率或抗重放能力。 修复可选活体模式下供应商同时返回接受与明确失败时登记仍保存的问题；SQLite/D1 各 38 项桩业务通过，未请求活体的原配置语义保留，真实活体/攻击未验。 定位异常记录的独立更正审批已在 SQLite/D1 桩服务和真实模型本地样例中验证，原始定位异常保留；这是考勤更正，不证明身份或抗重放。已增加公司级人脸待复核配置，隔离 SQLite/D1 覆盖角色、租户、独立考勤更正与配置竞态；人工和离线考勤不受此设置限制，不证明身份，也不抵御照片重放。旧客户端需升级；真实 Web、Android、真人、部署迁移和翻译质量仍待验证。 Android 26 模拟器在合成待复核事件上验证员工申请、独立管理员服务端审批及手机读取批准结果；未测试摄像头、真实人脸或管理员网页。 Android 26 新增实际客户端会话与人脸验证请求联调，使用合成字节、桩识别服务和模拟定位，不代表摄像头、真实模型、真人或反欺骗验收。 安卓按本公司配置提示需独立审批；唯一待复核人脸上班可先采集下班并合并申请，两条记录审批前不生效，多条歧义要求人工处理。隔离 SQLite/D1 和 API 26 合成联调覆盖，旧客户端仍可能产生重复待复核记录；真实设备、摄像头和主管网页未验。 人脸策略新增自动生效的显式风险确认及审计原因，SQLite/D1 合成服务测试覆盖拒绝未确认、权限撤销和历史回执；未配置的历史公司仍默认为自动，新公司默认为复核，无法防止照片重放，真实网页、活体和多语言母语仍未验。 进程内 SQLite/D1 HTTP 路由覆盖未登录、角色/跨公司、跨站来源、中文缺失确认和成功保存；这不是浏览器实操或真实模型攻击测试。 新建公司在创建事务中默认写入人脸复核，旧公司无记录仍自动；SQLite/D1 合成测试覆盖新旧差异、旧协议拒绝、待审、并发幂等和策略写入失败回滚。部署前需先应用已有 0055 迁移；真实浏览器、实体设备及抗攻击仍未验。 SQLite 人脸、地点及模板合计 90 项、D1 地点 35 项和人脸 38 项合成回归通过；两个创建入口八语言静态提示通过，仍非真实摄像头或网页操作。 Android 26 对新建公司默认复核补充合成请求、员工更正及独立管理员服务端审批；修正后复验位置判断和历史原因显示。识别是固定通过的桩，定位为模拟，未验证实际相机、真人或管理员网页；首次提交与修正后读取使用不同候选包。 真实模型加隔离业务复测：模拟可用定位、无围栏时重编码静态图的识别通过，但默认策略给出 face_review_required 且无已接受打卡；自动模式可直接接受，不构成照片或视频攻击防护验收。 2026-11-03 现行协议重新联调真实模型：默认复核暂扣重编码静态图；隔离公司显式启用自动模式后，该图通过识别和模拟围栏并产生打卡。真实相机、真实定位及攻击防护仍未验。 2026-11-05 当前基线本机真实模型及隔离 SQLite 复测：单张重编码公开静态图在显式自动模式及模拟有效定位下仍被接受；地点越权和围栏外拒绝，定位缺失或授权撤销待复核。25 项模型服务测试通过，不能视为真人、真实 GPS、安卓、生产或抗攻击验收。 2026-11-05 人脸考勤策略 HTTP 写入及回执、策略读取增加会话与权限复核，读取另核对策略版本；模拟识别服务与合成 HTTP 故障注入在 SQLite/D1 套件各 46 项通过。该修复不改变静态照片可通过的风险、历史公司默认自动模式或真实活体能力；真机和生产未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:1418",
+      "tests/hr-face.test.ts:1488",
+      "services/face-verifier/README.md",
+      "docs/requirements-acceptance-2026-10-29/face-capture-availability.md",
+      "docs/requirements-acceptance-2026-10-29/face-score-integrity.md",
+      "docs/requirements-acceptance-2026-10-29/face-held-correction.md",
+      "docs/requirements-acceptance-2026-10-29/face-policy.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-policy-risk-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-policy-risk-d1-20261102.log.txt",
+      "tests/hr-face-policy-risk-ui.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-policy-risk-http-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-policy-risk-http-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-policy-risk-ui-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-new-company-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-new-company-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-create-http-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-create-http-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-related-full-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-site-full-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-service-full-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-default-new-company-ui-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/face-new-company-android-20261102.md",
+      "docs/requirements-acceptance-2026-10-29/face-real-current-review-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-review-current-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261103.log.txt",
+      "tests/manual/hr-face-site-real.mts",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-current-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/face-current-architecture-20261103.md"
+    ]
+  },
+  "BIO-007": {
+    "status": "待验证",
+    "note": "安卓地点页对定位权限拒绝提供应用设置入口，定位服务关闭提供系统定位设置入口；API 26 模拟器组件测试及本地服务联调验证拒绝权限、打开设置、工具授权后返回刷新并重新查询虚构地点。系统授权由测试命令执行，实体设备、永久拒绝、断网恢复和人工考勤未完整验收；多语言提示需人工校对。 2026-11-05 安卓人脸页记录是否请求过定位，拒绝后重入不自动重复请求，仍可主动刷新或打开设置；已授权时自动查找。隔离 API 26 组件及真实系统权限框测试通过；测试界面模拟旧版未保存标记，借助系统解释状态识别此前拒绝。真实升级、永久拒绝、真实手机、全部系统版本、实际 GPS 和生产未验。 2026-11-05 Android 8 合成工号连接隔离实际服务：拒绝定位后关闭并重入未观察到第二次系统提示，测试工具授权后刷新得到地点；未拍照或写入考勤，入口由测试控制器触发，使用开发 schema push、模拟器位置，真机、真实升级及永久拒绝未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "mobile/android/README.md",
+      "docs/requirements-acceptance-2026-10-29/face-site-page-consistency.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-location-permission-ui-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-location-recovery-live-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-location-recovery-proof-20261102.json",
+      "docs/requirements-acceptance-2026-10-29/face-capture-availability.md"
+    ]
+  },
+  "BIO-008": {
+    "status": "部分验证",
+    "note": "打卡采用围栏及位置证据，stub 测试覆盖省略定位不能绕过；API 26 合成模拟器验证默认全公司授权、单点限制、空授权、附近排序、位置权限拒绝与定位关闭。新增整份授权地点结果的跨页快照校验，SQLite/D1 与 Android 单元测试通过；API 26 连接本地服务验证 53 个虚构地点稳定合页与注入变化后清除选择。模拟旧协议缺少快照时，安卓提示联系 HR 更新服务、阻止加载后续页并保留首屏选择；真正旧服务、翻译和现场未验。上述安卓测试未采集人脸或实际打卡。新增 SQLite/D1 各 18 项模拟识别服务业务回归；另以本机真实 YuNet/SFace/MiniFASNet、公开静态图片及模拟坐标验证授权、围栏、复核和一条合成打卡。静态图重新编码仍可通过，不证明真人活体或设备可信；真实工地及定位漂移仍未验证。 人脸上班前置雇佣资格检查后，地点、围栏及待复核关联回归 SQLite/D1 各 36 项通过；合成定位和识别桩不代表实际现场验收。 新版服务声明支持时安卓可手动选择无围栏授权地点，提示提交考勤更正；新版证据签到在自动和复核策略下均待复核，独立审批后可生效。证据会话不能在提交时省略证据，旧服务无能力声明时安卓仍禁用。API 26 合成安卓连接隔离服务完成选择、提交更正及审批后回读；使用识别桩和服务端管理员审批。默认拒绝无证据的旧协议新上班会话及未完成签到；已完成回执恢复及既有班次签退保留原规则。显式启用临时兼容开关后历史自动策略仍存在无围栏接受风险；真实旧 APK 升级、定位、人脸、网页审批和生产迁移仍待验。 人脸管理页显示旧协议兼容开启风险，旧服务器未提供状态时提示待确认；隔离 HTTP 和八语言组件渲染通过，实际浏览器视觉未验。 已修复独立审批后的新版无围栏班次被旧协议直接签退，以及新版无围栏签退被自动接受的缺口；SQLite/本地 D1 合成服务回归各 40 项，真实相机和 GPS 未验。 Android 8 模拟器及隔离真实服务复测无围栏签到审批后签退，员工提交待复核，独立管理员服务批准后关班且无工时；初次测试在表单滚动处失败，收起输入法后新库通过。模型为固定通过的桩，真实相机、GPS 和网页审批未验。 2026-11-04 基线 82700e7d 再以公开静态样例、模拟定位、本地真实 YuNet/SFace/MiniFASNet 和隔离 SQLite 复测：未授权及围栏外拒绝，位置缺失和授权撤销待复核，显式自动模式在模拟有效位置接受重编码静态样例；异常签退经独立管理员更正。脚本以临时数据库推送当前 schema，不验证正式迁移、HR HTTP、安卓、真人、真实 GPS 或防攻击指标。模型服务测试另 24 项通过。 2026-11-04 地点发现 HTTP 返回前增加登录会话及成员权限原子复核；隔离 SQLite 和本地 D1 测试在读取后撤销会话，不返回合成地点。受控交错并非真实网络竞态，其他考勤接口未因此覆盖，不证明 GPS 或活体。 后续受控交错复现列表读取后权限收紧仍返回旧地点；最终原子检查现同时复核地点授权版本、当前页和推荐地点仍可访问及启用。检查后仍可能变化，地点名称和围栏快照未在此处重算；仍须最终打卡服务校验。 Android 8 模拟器连接隔离服务读取 53 个虚构地点，代理模拟第二页 409 后验证列表与选中项清除、继续按钮禁用及提示；未拍照、未模拟真正权限撤销，真实网络及真机仍待验。 2026-11-05 当前基线本机真实模型及隔离 SQLite 复测：单张重编码公开静态图在显式自动模式及模拟有效定位下仍被接受；地点越权和围栏外拒绝，定位缺失或授权撤销待复核。25 项模型服务测试通过，不能视为真人、真实 GPS、安卓、生产或抗攻击验收。 2026-11-05 员工可打卡地点 HTTP 配置写入、回执重试及授权读取增加会话与权限复核，读取复核授权版本；SQLite/D1 合成测试覆盖新增、修改时撤销会话和读取中授权变化。名称/状态在单人配置读取期间可能变化，发现和打卡各自重验；真实 GPS、防定位伪造、真机和生产未验。 2026-11-05 Android 8 合成员工连接隔离服务，公司两个启用地点中仅允许一个；返回及界面均只显示授权地点，未拍照或打卡。真实位置、附近距离、实体机和全部权限组合未验。 2026-11-05 基线 c1872fdf：真实模型公开样例 25 项，响应桩的 HR 业务 SQLite / 本地 D1 各 49 项；经认证 HR HTTP 处理器与真实模型隔离联调，模拟位置有效且显式开启自动模式时重编码静态图仍可打卡。未验真人、真实网络/GPS、安卓、生产、正式迁移或防攻击准确率。 2026-11-05 地点发现 HTTP 在返回前核对全量授权地点和围栏快照；SQLite/D1 受控变化及 251 个合成地点通过。最终检查后仍可变化，真实 GPS、真机和生产规模未验。 2026-11-05 Android 8 隔离模拟器连接当前服务，53 个合成地点跨页变化后旧选择清除；未使用相机或真实 GPS，非生产验收。 2026-11-10 修复旧的无效宽松围栏在安卓地点列表中可能被误当作普通警告选择：只有服务声明支持无有效围栏待复核时才允许选择，并显示复核说明。SQLite/D1 隔离服务各验证一例在显式自动模式下仍待复核、不创建班次；Android 单元测试 18 项通过，Android 8 模拟器合成界面验证旧服务禁用和新服务选择提示。模型为桩，未联机测试此页面、真实 GPS、人脸或现场；八语言新文案未母语审校。",
+    "evidence": [
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/FaceSitePickerTest.kt",
+      "mobile/android/app/src/test/java/com/workpasshub/android/FaceSiteDiscoveryTest.kt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-unfenced-clockout-android-first-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-unfenced-clockout-android-final-20261103.log.txt",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePendingFaceClockQaTest.kt",
+      "docs/requirements-acceptance-2026-10-29/face-site-page-consistency.md",
+      "tests/hr-attendance-site-face.test.ts",
+      "docs/requirements-acceptance-2026-10-29/face-site-real-journey.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:292",
+      "src/blocks/hr/attendance-workspace/event-evidence.tsx:96",
+      "docs/requirements-acceptance-2026-10-29/android-unit-20261102.md",
+      "docs/requirements-acceptance-2026-10-29/face-site-page-consistency.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-clockin-employment-site-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-clockin-employment-site-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-setup-ui-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-setup-ui-first-20261103.log.txt",
+      "tests/hr-face-evidence-migration.test.ts",
+      "tests/hr-attendance-site-face.test.ts",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveFaceSubmitReviewQaTest.kt",
+      "docs/requirements-acceptance-2026-10-29/evidence/unfenced-face-live-submit-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/unfenced-face-live-approved-first-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/unfenced-face-live-approved-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/unfenced-face-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/unfenced-face-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/unfenced-face-ui-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/unfenced-face-live-verification.mts.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/legacy-face-cutoff-http-20261103.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/legacy-face-cutoff-http-20261103.mts.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/legacy-face-cutoff-android-submit-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/legacy-face-cutoff-android-approved-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/legacy-face-cutoff-approval-20261103.mts.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/legacy-face-cutoff-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/legacy-face-cutoff-d1-20261103.log.txt",
+      "tests/hr-face-legacy-notice.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-legacy-warning-http-20261103.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-legacy-warning-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-legacy-warning-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261104.log.txt",
+      "src/routes/api/hr/attendance.ts",
+      "src/modules/hr/attendance/site-access.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-409-android-api26-20261104.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-409-android-api26-20261104.log.txt",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveFaceSitePaginationQaTest.kt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-current-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-current-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-site-selected-android-20261105.json",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveFaceSiteAuthorizationQaTest.kt",
+      "docs/HR-FACE-RESEARCH.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-sqlite-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-business-d1-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-model-hr-http-baseline-c1872fdf-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-discovery-proof-sqlite-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-discovery-proof-d1-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-discovery-android-current-20261105.json",
+      "work/business-journey-20261029/android-face-sites/evidence.md"
+    ]
+  },
+  "BIO-009": {
+    "status": "待验证",
+    "note": "当前采用服务端 1:1 人脸识别；未以设备 Face ID/Touch ID作为员工身份比对的验收依据，也未验设备生物识别登录。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "src/modules/hr/face/provider.ts",
+      "services/face-verifier/README.md"
+    ]
+  },
+  "BIO-010": {
+    "status": "部分验证",
+    "note": "stub 测试覆盖重录新版本、旧参考清除、独立审批与撤销；真实员工现场更换和历史界面尚未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:1248",
+      "tests/hr-face.test.ts:1362"
+    ]
+  },
+  "BIO-011": {
+    "status": "部分验证",
+    "note": "stub 测试证明模板/复核照片加密、撤回或停用清除参考；跨系统定期保留/删除任务与全系统删除证明未验。 安卓启动时尽力清理遗留人脸拍照临时文件，异常拍照启动时亦尝试删除；JVM 和 API 26 合成缓存文件验证有效且未删除无关文件。未测试真实相机、系统备份或安全擦除，进程不重启及删除失败时仍可能残留。 2026-11-10 Android 8 模拟器虚拟前置相机实际运行当前 CameraX 组件，验证拍照、组件卸载重建后再次拍照、图片大小、首次照片无 GPS 和原始时间 EXIF 标签、缓存临时文件清除。未测试实体摄像头、真人、完整应用交互、上传、识别、系统备份或安全擦除。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:499",
+      "tests/hr-face.test.ts:1529",
+      "docs/requirements-acceptance-2026-10-29/face-current-architecture-20261103.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/face-camera-api26-current-20261110.log.txt",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/FaceCameraPreviewApi26Test.kt"
+    ]
+  },
+  "BIO-012": {
+    "status": "部分验证",
+    "note": "本轮 stub 测试识别服务故障保留待复核尝试；全部断网、队列恢复、人工登记和外部服务能力/额度场景未逐项验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/access-face-tests-20261029.tap",
+      "tests/hr-face.test.ts:1488"
+    ]
+  }
+}

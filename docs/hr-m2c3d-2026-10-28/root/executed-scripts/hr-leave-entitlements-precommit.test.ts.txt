@@ -1,0 +1,1512 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { test } from 'node:test';
+import { and, eq, sql } from 'drizzle-orm';
+
+import type {
+  EntitlementAccountSummary,
+  EntitlementAccrualPreview,
+  EntitlementGrantInput,
+  EntitlementGrantPreview,
+  EntitlementMaintenancePreview,
+  EntitlementMutationResult,
+  LeaveRevocation,
+  LegacyEntitlementTransferPreview,
+} from '../src/config/hr/leave-entitlements';
+import type { LeavePolicyDefinition } from '../src/config/hr/leave-management';
+import {
+  coreCommand,
+  db,
+  fixture,
+  getContext,
+  measured,
+  type Fixture,
+} from './helpers/hr-roster-fixture';
+
+const {
+  leaveManagementCommand: manage,
+  preview,
+  balances,
+} = await import('../src/modules/hr/leave-management');
+const { leaveCommand, getLeaveRequests } =
+  await import('../src/modules/hr/leave');
+const { getLeaveEntitlements: get, leaveEntitlementCommand: command } =
+  await import('../src/modules/hr/leave-entitlements');
+const { hrLeavePolicy, hrLeaveBalance, hrLeaveManagedRequest } =
+  await import('../src/config/db/hr-leave-management-schema');
+const {
+  hrLeaveEntitlementAccount: accounts,
+  hrLeaveEntitlementLot: lots,
+  hrLeaveEntitlementEvent: events,
+  hrLeaveEntitlementCycle: cycles,
+  hrLeaveRevocation: revocations,
+} = await import('../src/config/db/hr-leave-entitlement-schema');
+const { hrLeaveRequest } = await import('../src/config/db/hr-leave-schema');
+
+const definition: LeavePolicyDefinition = {
+  code: 'FUNDED',
+  name: 'Synthetic funded leave',
+  leaveType: 'other',
+  dailyMinutes: 480,
+  dayStartTime: '09:00',
+  workWeek: [1, 2, 3, 4, 5, 6, 7],
+  entitlementMode: 'manual',
+  annualGrantMinutes: 0,
+  monthlyAccrualMinutes: 0,
+  allowNegative: false,
+  allowedUnits: ['day', 'half_day', 'hours'],
+  funding: {
+    kind: 'entitlement_lots',
+    unit: 'minute',
+    grantTicks: 0,
+    grantStartOn: '2026-01-01',
+    automaticExpiry: { kind: 'none' },
+    carry: {
+      enabled: true,
+      ratioBasisPoints: 5000,
+      capTicks: 300,
+      validMonths: 6,
+      maxGenerations: 1,
+    },
+    manualSourceKind: 'manual_confirmation',
+    electionGroup: 'synthetic',
+    applicabilityNote: 'Explicit synthetic test policy, not statutory defaults',
+  },
+};
+async function policy(
+  f: Pick<Fixture, 'admin'>,
+  patch: Partial<LeavePolicyDefinition> = {}
+) {
+  const result = await manage(f.admin, 'policy.save', {
+    definition: { ...definition, ...patch },
+    idempotencyKey: randomUUID(),
+  });
+  await manage(f.admin, 'policy.publish', {
+    id: result.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const [p] = await db()
+    .select()
+    .from(hrLeavePolicy)
+    .where(eq(hrLeavePolicy.id, result.id));
+  return p;
+}
+async function setup(patch: Partial<LeavePolicyDefinition> = {}) {
+  const f = await fixture(2),
+    p = await policy(f, patch);
+  const flow = await manage(f.admin, 'workflow.save', {
+    definition: {
+      name: 'Synthetic single HR review',
+      routes: [
+        {
+          name: 'All',
+          leaveTypes: [],
+          steps: [{ name: 'HR', mode: 'any', approvers: { kind: 'hr' } }],
+        },
+      ],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await manage(f.admin, 'workflow.publish', {
+    id: flow.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  return { ...f, policy: p };
+}
+type F = Awaited<ReturnType<typeof setup>>;
+async function grant(f: F, patch: Partial<EntitlementGrantInput> = {}) {
+  const input: EntitlementGrantInput = {
+    personId: f.people[0].id,
+    policyId: f.policy.id,
+    ticks: 960,
+    validFrom: '2035-01-01',
+    expiresOn: null,
+    source: { kind: 'manual_confirmation', reference: randomUUID() },
+    applicabilityBasis: 'Synthetic eligibility explicitly confirmed',
+    reason: 'Synthetic grant',
+    ...patch,
+  };
+  const p = (await command(
+    f.admin,
+    'grant.preview',
+    input
+  )) as EntitlementGrantPreview;
+  assert.equal(p.canConfirm, true, JSON.stringify(p.blockers));
+  const data = {
+      ...input,
+      fingerprint: p.fingerprint,
+      idempotencyKey: randomUUID(),
+    },
+    r = (await command(
+      f.admin,
+      'grant.confirm',
+      data
+    )) as EntitlementMutationResult;
+  return { input, preview: p, data, result: r };
+}
+async function apply(
+  f: F,
+  on = '2035-06-15',
+  unit: 'day' | 'half_day' = 'day'
+) {
+  const input = {
+      policyId: f.policy.id,
+      leaveType: 'other' as const,
+      startOn: on,
+      endOn: on,
+      unit,
+      ...(unit === 'half_day' ? { halfDay: 'am' as const } : {}),
+    },
+    p = await preview(f.employee, input);
+  assert.equal(p.canSubmit, true, JSON.stringify(p.blockers));
+  const data = {
+      ...input,
+      reason: 'Synthetic leave',
+      idempotencyKey: randomUUID(),
+      fundingFingerprint: p.funding!.fingerprint,
+    },
+    r = await leaveCommand(f.employee, 'submit', data);
+  return { id: r.id, data, preview: p };
+}
+async function account(f: F) {
+  return (await get(f.employee, { view: 'accounts' })) as {
+    items: EntitlementAccountSummary[];
+  };
+}
+
+test('ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly', async () => {
+  const f = await setup();
+  await grant(f, { ticks: 480, expiresOn: '2035-12-31' });
+  const [template] = await db()
+    .select()
+    .from(lots)
+    .where(eq(lots.companyId, f.company.id));
+  const ids = Array.from({ length: 300 }, () => randomUUID());
+  await db().run(
+    sql`insert into hr_leave_entitlement_lot(id,company_id,account_id,person_id,valid_from,expires_on,granted_ticks,policy_id,policy_revision,source_kind,source_claim_key,source_json,policy_snapshot_json,applicability_basis,reason,created_by,created_at,updated_at) select value,${f.company.id},${template.accountId},${template.personId},'2035-01-01','2035-06-30',1,${template.policyId},${template.policyRevision},'manual_confirmation','fixture:'||value,'{}',${template.policySnapshotJson},'Synthetic live FEFO capacity fixture','Synthetic fixture',${f.admin.userId},1,1 from json_each(${JSON.stringify(ids)})`
+  );
+  const input = {
+    policyId: f.policy.id,
+    leaveType: 'other' as const,
+    startOn: '2035-06-15',
+    endOn: '2035-06-15',
+    unit: 'day' as const,
+  };
+  const blocked = await measured('funding-preview-300-live-capacity', () =>
+    preview(f.employee, input)
+  );
+  assert.equal(blocked.canSubmit, false);
+  assert.equal(blocked.funding!.availableTicks, 780);
+  assert.ok(blocked.funding!.blockers.includes('entitlement_capacity'));
+  const half = { ...input, unit: 'half_day' as const, halfDay: 'am' as const };
+  const p = await measured('funding-preview-300-live-prefix240', () =>
+    preview(f.employee, half)
+  );
+  assert.equal(p.canSubmit, true, JSON.stringify(p.blockers));
+  assert.equal(p.funding!.allocations.length, 240);
+  assert.equal(p.funding!.availableTicks, 780);
+  const row = await measured('funding-submit-240-allocations', () =>
+    leaveCommand(f.employee, 'submit', {
+      ...half,
+      reason: 'Synthetic bounded FEFO',
+      fundingFingerprint: p.funding!.fingerprint,
+      idempotencyKey: randomUUID(),
+    })
+  );
+  assert.equal((await account(f)).items[0].reservedTicks, 240);
+  await measured('funding-cancel-240-allocations', () =>
+    leaveCommand(f.employee, 'cancel', { id: row.id, version: 1 })
+  );
+  assert.equal((await account(f)).items[0].reservedTicks, 0);
+  await grant(f, { ticks: 1 });
+  assert.equal(
+    (await account(f)).items[0].grantedTicks,
+    781,
+    'grants are not blocked by account historical/live lot count'
+  );
+});
+
+test('ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available', async () => {
+  const f = await setup();
+  await grant(f);
+  const l = await apply(f);
+  await leaveCommand(f.admin, 'review', {
+    id: l.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Original approved',
+  });
+  const r = (await command(f.employee, 'revocation.request', {
+    requestId: l.id,
+    version: 2,
+    reason: 'Synthetic payroll race',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  const { hrPayroll, hrOperationReceipt } =
+    await import('../src/config/db/hr-operations-schema');
+  const q = db(),
+    original = q.batch,
+    body = {
+      id: r.id,
+      version: 1,
+      decision: 'approved',
+      reason: 'Attempt refund',
+      idempotencyKey: randomUUID(),
+    };
+  let injected = false;
+  q.batch = async function (statements: any[]) {
+    const hasMutation = statements.some(
+      (s) =>
+        typeof s?.toSQL === 'function' && /^insert|^update/i.test(s.toSQL().sql)
+    );
+    if (!injected && hasMutation) {
+      injected = true;
+      await q.insert(hrPayroll).values({
+        id: randomUUID(),
+        companyId: f.company.id,
+        personId: f.people[0].id,
+        period: '2035-06',
+        grossCents: 1,
+        status: 'approved',
+        createdBy: f.admin.userId,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      });
+    }
+    return original.call(q, statements);
+  };
+  try {
+    await assert.rejects(command(f.admin, 'revocation.review', body));
+  } finally {
+    q.batch = original;
+  }
+  assert.equal(injected, true);
+  assert.equal((await account(f)).items[0].usedTicks, 480);
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrLeaveRequest)
+        .where(eq(hrLeaveRequest.id, l.id))
+    )[0].status,
+    'approved'
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrOperationReceipt)
+        .where(eq(hrOperationReceipt.requestKey, body.idempotencyKey))
+    ).length,
+    0
+  );
+  const detail = (await get(f.admin, {
+    view: 'revocation',
+    id: r.id,
+  })) as LeaveRevocation;
+  assert.equal(detail.canReview, true);
+  assert.ok(detail.blockers.length);
+  const list = (await get(f.admin, {
+    view: 'revocations',
+    scope: 'review',
+  })) as { items: LeaveRevocation[] };
+  assert.equal(list.items[0].canReview, true);
+  assert.ok(list.items[0].blockers.length);
+  await command(f.admin, 'revocation.review', {
+    ...body,
+    decision: 'rejected',
+    idempotencyKey: randomUUID(),
+  });
+  assert.equal((await account(f)).items[0].usedTicks, 480);
+});
+
+test('ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts', async () => {
+  const f = await setup();
+  const g = await grant(f),
+    l = await apply(f);
+  await coreCommand(f.admin, 'member.save', {
+    email: `${f.employee.userId}@roster-integration.example.test`,
+    role: 'employee',
+    personId: f.people[1].id,
+    version: 1,
+  });
+  await assert.rejects(get(f.employee, { view: 'accounts' }));
+  const rebound = await getContext(f.employee.userId, f.company.id);
+  await assert.rejects(
+    get(rebound, { view: 'lot', id: g.result.id }),
+    /not found/
+  );
+  await assert.rejects(
+    get(rebound, { view: 'leaveReceipt', requestKey: l.data.idempotencyKey }),
+    /not found/
+  );
+  await coreCommand(f.admin, 'member.save', {
+    email: `${f.foreman.userId}@roster-integration.example.test`,
+    role: 'hr',
+    version: 1,
+  });
+  const hr = await getContext(f.foreman.userId, f.company.id);
+  const input = {
+    ...g.input,
+    source: { kind: 'manual_confirmation' as const, reference: randomUUID() },
+  };
+  const p = (await command(
+    hr,
+    'grant.preview',
+    input
+  )) as EntitlementGrantPreview;
+  const body = {
+    ...input,
+    fingerprint: p.fingerprint,
+    idempotencyKey: randomUUID(),
+  };
+  await command(hr, 'grant.confirm', body);
+  await coreCommand(f.admin, 'member.save', {
+    email: `${f.foreman.userId}@roster-integration.example.test`,
+    role: 'foreman',
+    version: 2,
+  });
+  const revoked = await getContext(hr.userId, f.company.id);
+  await assert.rejects(
+    get(revoked, { view: 'receipt', requestKey: body.idempotencyKey }),
+    /not found/
+  );
+  await assert.rejects(command(revoked, 'grant.confirm', body), /permission/i);
+});
+
+test('ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable', async () => {
+  const f = await setup({
+    entitlementMode: 'monthly',
+    funding: {
+      ...definition.funding!,
+      grantTicks: 10,
+      grantStartOn: '2025-01-01',
+      automaticExpiry: { kind: 'calendar_year_end' },
+    },
+  });
+  const employment = async (start: string, end: string) =>
+    db().run(
+      sql`insert into hr_employment(id,company_id,person_id,employer_name,status,start_on,end_on,created_at,updated_at) values(${randomUUID()},${f.company.id},${f.people[0].id},'Synthetic confirmed employment','ended',${start},${end},1,1)`
+    );
+  await employment('2025-01-01', '2025-06-30');
+  const input = { personId: f.people[0].id, policyId: f.policy.id },
+    p = (await command(
+      f.employee,
+      'accrual.preview',
+      input
+    )) as EntitlementAccrualPreview;
+  assert.equal(p.periods.length, 6);
+  await command(f.employee, 'accrual.apply', {
+    ...input,
+    fingerprint: p.fingerprint,
+    idempotencyKey: randomUUID(),
+  });
+  const a = (await account(f)).items[0],
+    m = (await command(f.admin, 'maintenance.preview', {
+      accountId: a.id,
+      settleYear: 2025,
+    })) as EntitlementMaintenancePreview;
+  assert.equal(m.canApply, true, JSON.stringify(m.blockers));
+  const q = db(),
+    original = q.batch;
+  let injected = false;
+  q.batch = async function (statements: any[]) {
+    if (
+      !injected &&
+      statements.some(
+        (s) =>
+          typeof s?.toSQL === 'function' &&
+          /^insert|^update/i.test(s.toSQL().sql)
+      )
+    ) {
+      injected = true;
+      await employment('2025-07-01', '2025-12-31');
+    }
+    return original.call(q, statements);
+  };
+  try {
+    await assert.rejects(
+      command(f.admin, 'maintenance.apply', {
+        accountId: a.id,
+        settleYear: 2025,
+        fingerprint: m.fingerprint,
+        reason: 'Attempt premature settlement',
+        idempotencyKey: randomUUID(),
+      })
+    );
+  } finally {
+    q.batch = original;
+  }
+  assert.equal(injected, true);
+  assert.equal(
+    (await db().select().from(cycles).where(eq(cycles.accountId, a.id)))[0]
+      .status,
+    'open'
+  );
+  const due = (await command(
+    f.employee,
+    'accrual.preview',
+    input
+  )) as EntitlementAccrualPreview;
+  assert.equal(due.periods.length, 6);
+  assert.equal(due.totalTicks, 60);
+});
+
+test('ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period', async () => {
+  const f = await setup({ entitlementMode: 'annual' });
+  await db().run(
+    sql`insert into hr_employment(id,company_id,person_id,employer_name,status,start_on,created_at,updated_at) values(${randomUUID()},${f.company.id},${f.people[0].id},'Synthetic employer','active','2026-02-01',1,1)`
+  );
+  const input = { personId: f.people[0].id, policyId: f.policy.id };
+  const p = (await command(
+    f.employee,
+    'accrual.preview',
+    input
+  )) as EntitlementAccrualPreview;
+  assert.equal(p.canApply, true);
+  assert.equal(p.totalTicks, 0);
+  assert.equal(p.periods.length, 1);
+  const body = {
+    ...input,
+    fingerprint: p.fingerprint,
+    idempotencyKey: randomUUID(),
+  };
+  await command(f.employee, 'accrual.apply', body);
+  await command(f.employee, 'accrual.apply', body);
+  assert.equal(
+    (await db().select().from(lots).where(eq(lots.companyId, f.company.id)))
+      .length,
+    0
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(events)
+        .where(
+          and(
+            eq(events.companyId, f.company.id),
+            eq(events.kind, 'automatic_period')
+          )
+        )
+    ).length,
+    1
+  );
+  const copied = await manage(f.admin, 'policy.save', {
+    id: f.policy.id,
+    version: f.policy.version,
+    definition: {
+      ...definition,
+      entitlementMode: 'annual',
+      funding: { ...definition.funding!, grantTicks: 600 },
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await manage(f.admin, 'policy.publish', {
+    id: copied.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  const next = (await command(f.employee, 'accrual.preview', {
+    ...input,
+    policyId: copied.id,
+  })) as EntitlementAccrualPreview;
+  assert.equal(next.periods.length, 0);
+  assert.equal(next.totalTicks, 0);
+});
+
+test('ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired', async (t) => {
+  t.mock.timers.enable({
+    apis: ['Date'],
+    now: Date.parse('2026-01-10T00:00:00Z'),
+  });
+  const f = await setup();
+  await grant(f, {
+    ticks: 960,
+    validFrom: '2026-01-01',
+    expiresOn: '2026-01-31',
+  });
+  const a = await apply(f, '2026-01-15'),
+    b = await apply(f, '2026-01-16');
+  t.mock.timers.setTime(Date.parse('2026-02-01T00:00:00Z'));
+  await leaveCommand(f.admin, 'review', {
+    id: a.id,
+    version: 1,
+    decision: 'rejected',
+    reason: 'Rejected after expiry',
+  });
+  await leaveCommand(f.admin, 'review', {
+    id: b.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Original reservation remains valid',
+  });
+  let summary = (await account(f)).items[0];
+  assert.equal(summary.expiredTicks, 480);
+  assert.equal(summary.usedTicks, 480);
+  assert.equal(summary.reservedTicks, 0);
+  const r = (await command(f.employee, 'revocation.request', {
+    requestId: b.id,
+    version: 2,
+    reason: 'Reverse approved expired funding',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  await command(f.admin, 'revocation.review', {
+    id: r.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Refund keeps original expiry',
+    idempotencyKey: randomUUID(),
+  });
+  summary = (await account(f)).items[0];
+  assert.equal(summary.expiredTicks, 960);
+  assert.equal(summary.availableTicks, 0);
+  assert.equal(summary.usedTicks, 0);
+  assert.deepEqual(
+    await leaveCommand(f.employee, 'submit', a.data),
+    { id: a.id },
+    'posted request replay does not recalculate now-expired funding'
+  );
+});
+
+test('ED10 more than 250 fully settled historical lots do not block a small current grant or leave request', async () => {
+  const f = await setup();
+  await grant(f, { ticks: 960 });
+  const [template] = await db()
+    .select()
+    .from(lots)
+    .where(eq(lots.companyId, f.company.id));
+  const ids = Array.from({ length: 300 }, () => randomUUID());
+  // Explicit synthetic historical fixture; this is not 300 grant API executions.
+  await db().run(
+    sql`insert into hr_leave_entitlement_lot(id,company_id,account_id,person_id,valid_from,expires_on,granted_ticks,expired_ticks,policy_id,policy_revision,source_kind,source_claim_key,source_json,policy_snapshot_json,applicability_basis,reason,created_by,created_at,updated_at) select value,${f.company.id},${template.accountId},${template.personId},'2020-01-01','2020-06-30',1,1,${template.policyId},${template.policyRevision},'manual_confirmation','fixture:'||value,'{}',${template.policySnapshotJson},'Synthetic settled history','Synthetic settled history',${f.admin.userId},1,1 from json_each(${JSON.stringify(ids)})`
+  );
+  await grant(f, { ticks: 480 });
+  await apply(f);
+  assert.equal((await account(f)).items[0].reservedTicks, 480);
+  const page = (await get(f.employee, {
+    view: 'lots',
+    accountId: template.accountId,
+    page: 7,
+    pageSize: 50,
+  })) as { total: number; items: unknown[] };
+  assert.equal(page.total, 302);
+  assert.equal(page.items.length, 2);
+});
+
+test('ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle', async () => {
+  const f = await setup(),
+    g = await grant(f, {
+      ticks: 500,
+      validFrom: '2025-01-01',
+      expiresOn: '2025-12-31',
+    });
+  const detail = (await get(f.admin, { view: 'lot', id: g.result.id })) as any;
+  assert.equal(detail.lot.expiredTicks, 0);
+  assert.equal(detail.lot.canReverse, false);
+  await assert.rejects(
+    command(f.admin, 'grant.reverse', {
+      id: g.result.id,
+      version: 1,
+      reason: 'Too late',
+      idempotencyKey: randomUUID(),
+    }),
+    /untouched/
+  );
+  await coreCommand(f.admin, 'person.save', {
+    id: f.people[0].id,
+    version: 1,
+    fullName: f.people[0].name,
+    status: 'inactive',
+  });
+  const a = (await account(f)).items[0],
+    p = (await command(f.admin, 'maintenance.preview', {
+      accountId: a.id,
+      settleYear: 2025,
+    })) as EntitlementMaintenancePreview;
+  assert.equal(p.canApply, true, JSON.stringify(p.blockers));
+  await command(f.admin, 'maintenance.apply', {
+    accountId: a.id,
+    settleYear: 2025,
+    fingerprint: p.fingerprint,
+    reason: 'Settle ended employment entitlement',
+    idempotencyKey: randomUUID(),
+  });
+  assert.equal((await account(f)).items[0].expiredTicks, 500);
+});
+
+test('ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday', async () => {
+  const { quantityFixture, richQuantityDay } =
+    await import('./helpers/hr-work-quantities-fixture');
+  const f = await quantityFixture(),
+    day = '2026-10-01',
+    holiday = '2026-10-02';
+  await manage(f.admin, 'calendar.save', {
+    version: 0,
+    definition: {
+      timezone: 'Asia/Singapore',
+      holidays: [holiday],
+      workingDates: [],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  const rich = await richQuantityDay(f, day, { night: true });
+  const p = await policy(f, {
+    funding: { ...definition.funding!, manualSourceKind: 'approved_ph_work' },
+  });
+  const input: EntitlementGrantInput = {
+    personId: f.person.id,
+    policyId: p.id,
+    ticks: 480,
+    validFrom: holiday,
+    expiresOn: null,
+    source: {
+      kind: 'approved_ph_work',
+      holidayOn: holiday,
+      calculationId: rich.calculationId,
+    },
+    reason: 'Synthetic PH election',
+    applicabilityBasis:
+      'HR explicitly confirms amount, not derived from PH minutes',
+  };
+  const preview = (await command(
+    f.admin,
+    'grant.preview',
+    input
+  )) as EntitlementGrantPreview;
+  assert.equal(preview.canConfirm, true, JSON.stringify(preview.blockers));
+  assert.equal(preview.source.verifiedRawPhMinutes, 360);
+  assert.equal(preview.quantity.ticks, 480);
+  assert.equal(rich.timesheetIds.length, 2);
+  const result = (await command(f.admin, 'grant.confirm', {
+    ...input,
+    fingerprint: preview.fingerprint,
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  const copy = await policy(f, {
+    code: 'SECOND_PH',
+    funding: { ...definition.funding!, manualSourceKind: 'approved_ph_work' },
+  });
+  const duplicate = (await command(f.admin, 'grant.preview', {
+    ...input,
+    policyId: copy.id,
+  })) as EntitlementGrantPreview;
+  assert.equal(duplicate.canConfirm, false);
+  const { hrTimesheet } = await import('../src/config/db/hr-operations-schema');
+  await db()
+    .update(hrTimesheet)
+    .set({ normalMinutes: 1, version: sql`${hrTimesheet.version}+1` })
+    .where(eq(hrTimesheet.id, rich.timesheetIds[0]!));
+  await assert.rejects(
+    command(f.admin, 'grant.preview', {
+      ...input,
+      source: {
+        kind: 'approved_ph_work',
+        holidayOn: holiday,
+        calculationId: rich.calculationId,
+      },
+    }),
+    /complete unchanged/
+  );
+  assert.ok(result.id);
+});
+
+test('ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance', async () => {
+  const f = await setup(),
+    g = await grant(f),
+    r = await apply(f);
+  let a = (await account(f)).items[0];
+  assert.equal(a.reservedTicks, 480);
+  assert.equal(a.usedTicks, 0);
+  const [m] = await db()
+    .select()
+    .from(hrLeaveManagedRequest)
+    .where(eq(hrLeaveManagedRequest.requestId, r.id));
+  assert.equal(m.balanceId, null);
+  assert.equal(m.fundingKind, 'entitlement_lots');
+  const frozen = JSON.parse(m.snapshotJson).funding;
+  assert.ok(
+    frozen.allocations.every(
+      (x: any) => x.lotId && x.pendingAccrualPeriod === null
+    )
+  );
+  assert.equal(frozen.coverageMinutes, 480);
+  assert.deepEqual(
+    await get(f.employee, {
+      view: 'leaveReceipt',
+      requestKey: r.data.idempotencyKey,
+    }),
+    { id: r.id }
+  );
+  assert.deepEqual(await leaveCommand(f.employee, 'submit', r.data), {
+    id: r.id,
+  });
+  await leaveCommand(f.admin, 'review', {
+    id: r.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Synthetic approval',
+  });
+  a = (await account(f)).items[0];
+  assert.equal(a.reservedTicks, 0);
+  assert.equal(a.usedTicks, 480);
+  assert.deepEqual(await command(f.admin, 'grant.confirm', g.data), g.result);
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrLeaveBalance)
+        .where(eq(hrLeaveBalance.companyId, f.company.id))
+    ).length,
+    0
+  );
+  const b = await balances(f.employee, { year: 2035 });
+  assert.equal(b.items.length, 0);
+  assert.equal(b.fundingAccounts![0].usedTicks, 480);
+});
+test('ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice', async () => {
+  const f = await setup({
+    allowedUnits: ['day', 'half_day'],
+    funding: { ...definition.funding!, unit: 'day' },
+  });
+  await grant(f, { ticks: 2 });
+  const r = await apply(f, '2035-06-15', 'half_day');
+  assert.equal(r.preview.durationMinutes, 240);
+  assert.equal(r.preview.funding!.requiredTicks, 1);
+  assert.equal(r.preview.funding!.ticksPerUnit, 2);
+  await assert.rejects(
+    leaveCommand(f.employee, 'submit', {
+      ...r.data,
+      startOn: '2035-06-16',
+      endOn: '2035-06-16',
+      idempotencyKey: randomUUID(),
+    }),
+    /changed/
+  );
+  await leaveCommand(f.employee, 'cancel', { id: r.id, version: 1 });
+  assert.equal(
+    (await account(f)).items[0].availableTicks,
+    0,
+    'future grants are separate from today account balance'
+  );
+  const l = (await get(f.employee, {
+    view: 'lot',
+    id: (
+      await db().select().from(lots).where(eq(lots.companyId, f.company.id))
+    )[0].id,
+  })) as any;
+  assert.equal(l.lot.reservedTicks, 0);
+});
+test('ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate', async () => {
+  const f = await setup({
+    funding: { ...definition.funding!, manualSourceKind: 'public_holiday' },
+  });
+  await manage(f.admin, 'calendar.save', {
+    version: 0,
+    definition: {
+      timezone: 'Asia/Singapore',
+      holidays: ['2035-06-15'],
+      workingDates: [],
+    },
+    idempotencyKey: randomUUID(),
+  });
+  const input: EntitlementGrantInput = {
+    personId: f.people[0].id,
+    policyId: f.policy.id,
+    ticks: 480,
+    validFrom: '2035-06-15',
+    expiresOn: null,
+    source: { kind: 'public_holiday', holidayOn: '2035-06-15' },
+    applicabilityBasis: 'Synthetic component',
+    reason: 'Synthetic',
+  };
+  const p = (await command(
+    f.admin,
+    'grant.preview',
+    input
+  )) as EntitlementGrantPreview;
+  const outcome = await Promise.allSettled(
+    [1, 2].map(() =>
+      command(f.admin, 'grant.confirm', {
+        ...input,
+        fingerprint: p.fingerprint,
+        idempotencyKey: randomUUID(),
+      })
+    )
+  );
+  assert.equal(outcome.filter((x) => x.status === 'fulfilled').length, 1);
+  const a = (await account(f)).items[0];
+  await assert.rejects(
+    get(f.finance, { view: 'account', id: a.id }),
+    /not found/
+  );
+  await assert.rejects(
+    get(f.foreman, { view: 'lots', accountId: a.id }),
+    /not found/
+  );
+  await assert.rejects(
+    command(f.employee, 'grant.preview', input),
+    /permission/i
+  );
+  const other = await fixture(1);
+  await assert.rejects(
+    get(other.admin, { view: 'account', id: a.id }),
+    /not found/
+  );
+});
+test('ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once', async () => {
+  const f = await setup();
+  await grant(f);
+  const r = await apply(f);
+  await leaveCommand(f.admin, 'review', {
+    id: r.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Original approval retained',
+  });
+  const [before] = await db()
+    .select()
+    .from(hrLeaveRequest)
+    .where(eq(hrLeaveRequest.id, r.id));
+  const rr = (await command(f.employee, 'revocation.request', {
+    requestId: r.id,
+    version: 2,
+    reason: 'Cancel approved leave',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  assert.equal((await account(f)).items[0].usedTicks, 480);
+  await assert.rejects(
+    command(f.employee, 'revocation.review', {
+      id: rr.id,
+      version: 1,
+      decision: 'approved',
+      reason: 'self',
+      idempotencyKey: randomUUID(),
+    }),
+    /permission/i
+  );
+  const data = {
+    id: rr.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'HR revocation approval',
+    idempotencyKey: randomUUID(),
+  };
+  await command(f.admin, 'revocation.review', data);
+  await command(f.admin, 'revocation.review', data);
+  const [after] = await db()
+    .select()
+    .from(hrLeaveRequest)
+    .where(eq(hrLeaveRequest.id, r.id));
+  assert.equal(after.status, 'cancelled');
+  assert.equal(after.reviewReason, before.reviewReason);
+  assert.equal(after.reviewedAt, before.reviewedAt);
+  assert.equal((await account(f)).items[0].usedTicks, 0);
+  const detail = (await get(f.employee, {
+    view: 'revocation',
+    id: rr.id,
+  })) as LeaveRevocation;
+  assert.equal(detail.refund!.ticks, 480);
+  assert.equal(detail.refundDestination, 'original_lots');
+});
+test('ED05 annual carry freezes one account-year cap across policy revisions and settles only once', async () => {
+  const f = await setup();
+  await grant(f, {
+    ticks: 500,
+    validFrom: '2025-01-01',
+    expiresOn: '2025-12-31',
+  });
+  const copied = await manage(f.admin, 'policy.save', {
+    id: f.policy.id,
+    version: f.policy.version,
+    definition: {
+      ...definition,
+      funding: {
+        ...definition.funding!,
+        carry: { ...definition.funding!.carry, capTicks: 900 },
+      },
+    },
+    idempotencyKey: randomUUID(),
+  });
+  await manage(f.admin, 'policy.publish', {
+    id: copied.id,
+    version: 1,
+    idempotencyKey: randomUUID(),
+  });
+  [f.policy] = await db()
+    .select()
+    .from(hrLeavePolicy)
+    .where(eq(hrLeavePolicy.id, copied.id));
+  assert.equal(f.policy.revision, 2);
+  await grant(f, {
+    ticks: 500,
+    validFrom: '2025-02-01',
+    expiresOn: '2025-12-31',
+  });
+  const a = (await account(f)).items[0],
+    p = (await command(f.admin, 'maintenance.preview', {
+      accountId: a.id,
+      settleYear: 2025,
+    })) as EntitlementMaintenancePreview;
+  assert.equal(p.carryTicks, 300);
+  assert.equal(p.expiryTicks, 700);
+  assert.equal(p.carriedImmediatelyExpiredTicks, 300);
+  const data = {
+    accountId: a.id,
+    settleYear: 2025,
+    fingerprint: p.fingerprint,
+    reason: 'Synthetic carry',
+    idempotencyKey: randomUUID(),
+  };
+  await command(f.admin, 'maintenance.apply', data);
+  assert.deepEqual(await command(f.admin, 'maintenance.apply', data), {
+    id: a.id,
+    version: 3,
+  });
+  const rows = await db()
+    .select()
+    .from(cycles)
+    .where(eq(cycles.accountId, a.id));
+  assert.equal(
+    rows.find((c: { year: number }) => c.year === 2025)!.status,
+    'settled'
+  );
+  assert.equal((await account(f)).items[0].expiredTicks, 1000);
+});
+test('ED06 configured annual period posts once and a funded submit posts due and reserves atomically', async () => {
+  const f = await setup({
+    entitlementMode: 'annual',
+    funding: {
+      ...definition.funding!,
+      grantTicks: 960,
+      grantStartOn: '2026-01-01',
+    },
+  });
+  await db().run(
+    sql`insert into hr_employment(id,company_id,person_id,employer_name,status,start_on,created_at,updated_at) values(${randomUUID()},${f.company.id},${f.people[0].id},'Synthetic employer','active','2026-02-01',1,1)`
+  );
+  const p = (await command(f.employee, 'accrual.preview', {
+    personId: f.people[0].id,
+    policyId: f.policy.id,
+  })) as EntitlementAccrualPreview;
+  assert.equal(p.totalTicks, 960);
+  const r = await apply(f);
+  assert.equal(r.preview.funding!.accrualDueTicks, 960);
+  assert.equal(r.preview.funding!.allocations[0].lotId, null);
+  assert.equal((await account(f)).items[0].reservedTicks, 480);
+  assert.equal(
+    (
+      (await command(f.employee, 'accrual.preview', {
+        personId: f.people[0].id,
+        policyId: f.policy.id,
+      })) as EntitlementAccrualPreview
+    ).periods.length,
+    0
+  );
+});
+test('ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance', async () => {
+  const f = await setup(),
+    old = await policy(f, { code: 'OLD', funding: undefined });
+  await manage(f.admin, 'entitlement.adjust', {
+    personId: f.people[0].id,
+    policyId: old.id,
+    year: 2035,
+    version: 0,
+    mode: 'adjust',
+    minutes: 960,
+    reason: 'Synthetic legacy allocation',
+    idempotencyKey: randomUUID(),
+  });
+  const r = await leaveCommand(f.employee, 'submit', {
+    policyId: old.id,
+    leaveType: 'other',
+    startOn: '2035-06-15',
+    endOn: '2035-06-15',
+    reason: 'Old funded leave',
+    idempotencyKey: randomUUID(),
+  });
+  await leaveCommand(f.admin, 'review', {
+    id: r.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Old approved',
+  });
+  const input = {
+      personId: f.people[0].id,
+      legacyPolicyKey: old.key,
+      targetPolicyId: f.policy.id,
+      validFrom: '2035-01-01',
+      expiresOn: null,
+      automaticGrantStartOn: '2036-01-01',
+      reason: 'Explicit synthetic closure',
+    },
+    p = (await command(
+      f.admin,
+      'legacyTransfer.preview',
+      input
+    )) as LegacyEntitlementTransferPreview;
+  assert.equal(p.totalMinutes, 480);
+  assert.ok(p.years.some((y) => y.year === 2035));
+  await command(f.admin, 'legacyTransfer.confirm', {
+    ...input,
+    fingerprint: p.fingerprint,
+    idempotencyKey: randomUUID(),
+  });
+  await assert.rejects(
+    manage(f.admin, 'entitlement.adjust', {
+      personId: f.people[0].id,
+      policyId: old.id,
+      year: 2036,
+      version: 0,
+      mode: 'adjust',
+      minutes: 480,
+      reason: 'Bypass',
+      idempotencyKey: randomUUID(),
+    }),
+    /permanently closed/
+  );
+  const { balancePlan, balanceSteps } =
+    await import('../src/modules/hr/leave-management/balances');
+  const { atomic } = await import('../src/core/db/atomic');
+  const closedPlan = await balancePlan(f.admin, f.people[0].id, old, 2036);
+  await assert.rejects(
+    atomic((q) => balanceSteps(f.admin, closedPlan, q)),
+    /permanently closed/
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrLeaveBalance)
+        .where(
+          and(
+            eq(hrLeaveBalance.companyId, f.company.id),
+            eq(hrLeaveBalance.year, 2036)
+          )
+        )
+    ).length,
+    0
+  );
+  const rev = (await command(f.employee, 'revocation.request', {
+    requestId: r.id,
+    version: 2,
+    reason: 'Return old leave',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  await command(f.admin, 'revocation.review', {
+    id: rev.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Approved return',
+    idempotencyKey: randomUUID(),
+  });
+  const [b] = await db()
+    .select()
+    .from(hrLeaveBalance)
+    .where(
+      and(
+        eq(hrLeaveBalance.companyId, f.company.id),
+        eq(hrLeaveBalance.year, 2035)
+      )
+    );
+  assert.equal(b.usedMinutes, 0);
+  assert.equal(
+    b.grantedMinutes +
+      b.accruedMinutes +
+      b.adjustedMinutes -
+      b.usedMinutes -
+      b.reservedMinutes,
+    0
+  );
+  assert.equal((await account(f)).items[0].grantedTicks, 960);
+});
+
+test('ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status', async (t) => {
+  t.mock.timers.enable({
+    apis: ['Date'],
+    now: Date.parse('2035-01-10T00:00:00Z'),
+  });
+  const f = await setup();
+  await grant(f, { ticks: 240, expiresOn: '2035-12-31' });
+  await grant(f, { ticks: 240, expiresOn: '2035-12-31' });
+  const cycle = async () =>
+    (
+      await db().select().from(cycles).where(eq(cycles.companyId, f.company.id))
+    )[0];
+  assert.equal((await cycle()).version, 2);
+  const first = await apply(f);
+  assert.equal(
+    (await cycle()).version,
+    3,
+    'two allocated lots bump one cycle once'
+  );
+  await leaveCommand(f.employee, 'cancel', { id: first.id, version: 1 });
+  assert.equal((await cycle()).version, 4);
+  const second = await apply(f, '2035-06-16');
+  assert.equal((await cycle()).version, 5);
+  await leaveCommand(f.admin, 'review', {
+    id: second.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Synthetic final use',
+  });
+  assert.equal((await cycle()).version, 6);
+  t.mock.timers.setTime(Date.parse('2036-01-01T00:00:00Z'));
+  const accountId = (await account(f)).items[0].id;
+  const m = (await command(f.admin, 'maintenance.preview', {
+    accountId,
+    settleYear: 2035,
+  })) as EntitlementMaintenancePreview;
+  assert.equal(m.canApply, true, JSON.stringify(m.blockers));
+  await command(f.admin, 'maintenance.apply', {
+    accountId,
+    settleYear: 2035,
+    fingerprint: m.fingerprint,
+    reason: 'Synthetic settle used year',
+    idempotencyKey: randomUUID(),
+  });
+  const settled = await cycle();
+  assert.equal(settled.status, 'settled');
+  assert.equal(settled.version, 7);
+  const r = (await command(f.employee, 'revocation.request', {
+    requestId: second.id,
+    version: 2,
+    reason: 'Synthetic late refund',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  await command(f.admin, 'revocation.review', {
+    id: r.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Keep original expiry',
+    idempotencyKey: randomUUID(),
+  });
+  const refunded = await cycle();
+  assert.equal(refunded.version, 8);
+  assert.equal(refunded.status, 'settled');
+  assert.equal(refunded.settledAt, settled.settledAt);
+  assert.equal((await account(f)).items[0].expiredTicks, 480);
+});
+
+test('ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement', async () => {
+  const f = await setup({
+    entitlementMode: 'monthly',
+    funding: {
+      ...definition.funding!,
+      grantTicks: 10,
+      grantStartOn: '2025-01-01',
+      automaticExpiry: { kind: 'calendar_year_end' },
+    },
+  });
+  await grant(f, {
+    ticks: 100,
+    validFrom: '2025-01-01',
+    expiresOn: '2025-12-31',
+  });
+  await db().run(
+    sql`insert into hr_employment(id,company_id,person_id,employer_name,status,start_on,end_on,created_at,updated_at) values(${randomUUID()},${f.company.id},${f.people[0].id},'Synthetic confirmed employment','ended','2025-01-01','2025-06-30',1,1)`
+  );
+  await coreCommand(f.admin, 'person.save', {
+    id: f.people[0].id,
+    version: 1,
+    fullName: 'Synthetic inactive',
+    status: 'inactive',
+  });
+  const p = (await command(f.admin, 'accrual.preview', {
+    personId: f.people[0].id,
+    policyId: f.policy.id,
+  })) as EntitlementAccrualPreview;
+  assert.equal(p.canApply, false);
+  assert.equal(p.periods.length, 6);
+  assert.equal(p.totalTicks, 60);
+  assert.ok(p.blockers.some((b) => b.includes('Inactive')));
+  await assert.rejects(
+    command(f.admin, 'accrual.apply', {
+      personId: f.people[0].id,
+      policyId: f.policy.id,
+      fingerprint: p.fingerprint,
+      idempotencyKey: randomUUID(),
+    }),
+    /Inactive/
+  );
+  const accountId = (await account(f)).items[0].id;
+  const m = (await command(f.admin, 'maintenance.preview', {
+    accountId,
+    settleYear: 2025,
+  })) as EntitlementMaintenancePreview;
+  assert.equal(m.canApply, false);
+  assert.ok(m.blockers.some((b) => b.includes('Post all due')));
+  await assert.rejects(
+    command(f.admin, 'maintenance.apply', {
+      accountId,
+      settleYear: 2025,
+      fingerprint: m.fingerprint,
+      reason: 'Must not settle missing automatic periods',
+      idempotencyKey: randomUUID(),
+    }),
+    /Post all due/
+  );
+  assert.equal(
+    (await db().select().from(cycles).where(eq(cycles.accountId, accountId)))[0]
+      .status,
+    'open'
+  );
+});
+
+test('ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version', async (t) => {
+  t.mock.timers.enable({
+    apis: ['Date'],
+    now: Date.parse('2018-02-01T00:00:00Z'),
+  });
+  const f = await setup({
+    entitlementMode: 'monthly',
+    funding: {
+      ...definition.funding!,
+      grantTicks: 1,
+      grantStartOn: '2000-01-01',
+    },
+  });
+  await grant(f, { ticks: 1, validFrom: '2000-01-01' });
+  await db().run(
+    sql`insert into hr_employment(id,company_id,person_id,employer_name,status,start_on,end_on,created_at,updated_at) values(${randomUUID()},${f.company.id},${f.people[0].id},'Synthetic historical employment','ended','2000-01-01','2018-01-31',1,1)`
+  );
+  const input = { personId: f.people[0].id, policyId: f.policy.id };
+  const p = (await command(
+    f.admin,
+    'accrual.preview',
+    input
+  )) as EntitlementAccrualPreview;
+  assert.equal(p.periods.length, 217);
+  const [before] = await db()
+    .select()
+    .from(accounts)
+    .where(eq(accounts.companyId, f.company.id));
+  const q = db(),
+    original = q.batch;
+  let injected = false;
+  q.batch = async function (statements: any[]) {
+    if (
+      !injected &&
+      statements.some(
+        (s) =>
+          typeof s?.toSQL === 'function' &&
+          /^insert|^update/i.test(s.toSQL().sql)
+      )
+    ) {
+      injected = true;
+      // Deliberate late competing source marker: no hidden hook in production code.
+      await q.insert(events).values({
+        id: randomUUID(),
+        companyId: f.company.id,
+        accountId: before.id,
+        eventKey: `automatic:${before.id}:${p.periods.at(-1)!.key}`,
+        kind: 'automatic_period',
+        description: 'Synthetic concurrent marker',
+        reason: '',
+        snapshotJson: JSON.stringify({ periodKey: p.periods.at(-1)!.key }),
+        actorId: f.admin.userId,
+        createdAt: Date.now(),
+      });
+    }
+    return original.call(q, statements);
+  };
+  try {
+    await assert.rejects(
+      command(f.admin, 'accrual.apply', {
+        ...input,
+        fingerprint: p.fingerprint,
+        idempotencyKey: randomUUID(),
+      })
+    );
+  } finally {
+    q.batch = original;
+  }
+  assert.equal(injected, true);
+  assert.equal(
+    (await db().select().from(accounts).where(eq(accounts.id, before.id)))[0]
+      .version,
+    before.version
+  );
+  assert.equal(
+    (await db().select().from(lots).where(eq(lots.accountId, before.id)))
+      .length,
+    1
+  );
+  assert.equal(
+    (await db().select().from(events).where(eq(events.accountId, before.id)))
+      .length,
+    2,
+    'only original manual grant and injected competing marker persist'
+  );
+});
+
+test('ED20 exact and paginated M1 rows expose authorized revocation entry and minimal history for funded and legacy leave', async () => {
+  const f = await setup();
+  await grant(f);
+  const leave = await apply(f);
+  const mine = (id: string) =>
+    getLeaveRequests(f.employee, { scope: 'mine', id });
+  assert.equal((await mine(leave.id)).items[0].canRequestRevocation, false);
+  await leaveCommand(f.admin, 'review', {
+    id: leave.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Original approval',
+  });
+  assert.equal((await mine(leave.id)).items[0].canRequestRevocation, true);
+  assert.equal(
+    (await getLeaveRequests(f.admin, { scope: 'review', id: leave.id }))
+      .items[0].canRequestRevocation,
+    true
+  );
+  const pending = (await command(f.employee, 'revocation.request', {
+    requestId: leave.id,
+    version: 2,
+    reason: 'Private request reason',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  for (const params of [
+    { scope: 'mine', id: leave.id },
+    { scope: 'mine', page: 1, pageSize: 1 },
+  ]) {
+    const row = (await getLeaveRequests(f.employee, params)).items[0];
+    assert.equal(row.canRequestRevocation, false);
+    assert.deepEqual(row.revocation, {
+      id: pending.id,
+      status: 'pending',
+      canOpen: true,
+    });
+    assert.equal(JSON.stringify(row).includes('Private request reason'), false);
+  }
+  const ownRevocation = (await get(f.employee, {
+    view: 'revocation',
+    id: pending.id,
+  })) as LeaveRevocation;
+  assert.equal(ownRevocation.canReview, false);
+  await command(f.admin, 'revocation.review', {
+    id: pending.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Approved whole cancellation',
+    idempotencyKey: randomUUID(),
+  });
+  const cancelled = (await mine(leave.id)).items[0];
+  assert.equal(cancelled.status, 'cancelled');
+  assert.equal(cancelled.canRequestRevocation, false);
+  assert.deepEqual(cancelled.revocation, {
+    id: pending.id,
+    status: 'approved',
+    canOpen: true,
+  });
+  assert.equal(cancelled.reviewReason, 'Original approval');
+
+  const legacy = await fixture(2);
+  const original = await leaveCommand(legacy.employee, 'submit', {
+    leaveType: 'other',
+    startOn: '2035-06-16',
+    endOn: '2035-06-16',
+    reason: 'Synthetic legacy leave',
+    idempotencyKey: randomUUID(),
+  });
+  await leaveCommand(legacy.admin, 'review', {
+    id: original.id,
+    version: 1,
+    decision: 'approved',
+    reason: 'Legacy original approval',
+  });
+  const legacyMine = () =>
+    getLeaveRequests(legacy.employee, { scope: 'mine', id: original.id });
+  assert.equal((await legacyMine()).items[0].canRequestRevocation, true);
+  const { hrPayroll } = await import('../src/config/db/hr-operations-schema');
+  await db()
+    .insert(hrPayroll)
+    .values({
+      id: randomUUID(),
+      companyId: legacy.company.id,
+      personId: legacy.people[0].id,
+      period: '2035-06',
+      grossCents: 1,
+      status: 'approved',
+      createdBy: legacy.admin.userId,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+  assert.equal(
+    (await legacyMine()).items[0].canRequestRevocation,
+    true,
+    'payroll blocks approval rather than filing'
+  );
+  const request = (await command(legacy.employee, 'revocation.request', {
+    requestId: original.id,
+    version: 2,
+    reason: 'Private legacy revocation reason',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  const foremanRow = (
+    await getLeaveRequests(legacy.foreman, { scope: 'review', id: original.id })
+  ).items[0];
+  assert.ok(foremanRow, 'foreman can still read the authorized original leave');
+  assert.equal(foremanRow.canRequestRevocation, false);
+  assert.equal(
+    foremanRow.revocation,
+    undefined,
+    'original review scope does not grant entitlement history'
+  );
+  await assert.rejects(
+    get(legacy.foreman, { view: 'revocation', id: request.id }),
+    /not found/i
+  );
+  const review = (await get(legacy.admin, {
+    view: 'revocation',
+    id: request.id,
+  })) as LeaveRevocation;
+  assert.equal(review.canReview, true);
+  assert.ok(review.blockers.length);
+  await command(legacy.admin, 'revocation.review', {
+    id: request.id,
+    version: 1,
+    decision: 'rejected',
+    reason: 'Keep original leave',
+    idempotencyKey: randomUUID(),
+  });
+  assert.equal((await legacyMine()).items[0].canRequestRevocation, true);
+  assert.equal((await legacyMine()).items[0].revocation?.status, 'rejected');
+  const again = (await command(legacy.employee, 'revocation.request', {
+    requestId: original.id,
+    version: 2,
+    reason: 'New reason',
+    idempotencyKey: randomUUID(),
+  })) as EntitlementMutationResult;
+  assert.deepEqual((await legacyMine()).items[0].revocation, {
+    id: again.id,
+    status: 'pending',
+    canOpen: true,
+  });
+  await command(legacy.employee, 'revocation.cancel', {
+    id: again.id,
+    version: 1,
+    reason: 'Withdraw request',
+    idempotencyKey: randomUUID(),
+  });
+  assert.equal((await legacyMine()).items[0].canRequestRevocation, true);
+  assert.equal(
+    (await getLeaveRequests(f.employee, { scope: 'mine', id: original.id }))
+      .total,
+    0,
+    'cross-company IDs do not expose a summary'
+  );
+  await coreCommand(legacy.admin, 'member.save', {
+    email: `${legacy.employee.userId}@roster-integration.example.test`,
+    role: 'employee',
+    personId: legacy.people[1].id,
+    version: 1,
+  });
+  await assert.rejects(legacyMine(), /Membership changed/);
+  const rebound = await getContext(legacy.employee.userId, legacy.company.id);
+  assert.equal(
+    (await getLeaveRequests(rebound, { scope: 'mine', id: original.id })).total,
+    0
+  );
+});

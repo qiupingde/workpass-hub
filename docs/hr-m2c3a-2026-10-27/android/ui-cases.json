@@ -1,0 +1,216 @@
+{
+  "version": "0.7.0",
+  "groups": [
+    {
+      "id": "C3-A01",
+      "title": "旧 0.6.0 APK 不能绕过新服务上限",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-01", "UI-02"],
+      "assertions": [
+        "中英文旧版包版本断言为 0.6.0",
+        "旧提交入口收到服务端超限拒绝",
+        "精确原单仍为草稿"
+      ],
+      "boundary": "candidate1 服务；安装未改动的旧 APK，之后升级 0.7.0；不能称为旧版具有申请 UI。",
+      "screenshots": [
+        "screenshots/UI-01-zh-zh-CN-legacy-server-block.png",
+        "screenshots/UI-02-en-en-US-legacy-server-block.png"
+      ]
+    },
+    {
+      "id": "C3-A02",
+      "title": "本人累计、未配置状态与公司隔离",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-03", "UI-04", "UI-18", "UI-28"],
+      "assertions": [
+        "员工有权单据显示真实跨工地周累计 420 分钟/上限 450",
+        "未配置公司 policy=null、windows=[]、明确未配置标签，不显示零累计代替未知",
+        "员工没有评估/例外申请入口",
+        "切换公司后旧累计和详情清空，切回仍需重新读取"
+      ],
+      "boundary": "420 初次累计两语在 candidate2；未配置只读既有 C2 合成公司，中文早期候选/英文最终 APK；没有改 C2 数据或证据。",
+      "screenshots": [
+        "screenshots/UI-03-zh-zh-CN-usage-read-only.png",
+        "screenshots/UI-04-en-en-US-usage-read-only.png",
+        "screenshots/UI-18-unconfigured-zh-CN-usage-read-only.png",
+        "screenshots/UI-28-unconfigured-en-US-usage-read-only.png"
+      ]
+    },
+    {
+      "id": "C3-A03",
+      "title": "单条超限、保存评估、撤回与独立审批后执行",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-05", "UI-06", "UI-07", "UI-10", "UI-11", "UI-22"],
+      "assertions": [
+        "原 time.submit 超限不持久创建评估、不显示执行成功",
+        "显式预览 420→480；最终新样例 540→600，已超额后的正向新增仍被阻止",
+        "显式保存评估后离开，再从摘要列表精确重开",
+        "待批例外不允许执行；中文撤回保持原单未执行",
+        "另一有权账号审批后申请人明确执行冻结原意图，最终单状态 submitted"
+      ],
+      "boundary": "例外审批采用独立 HR 的真实 HTTP 辅助，非本 Android 的桌面 UI 验收；中文原请求恢复见 A04，单条 approve/save 的接线与负测归 JVM/服务端范围。",
+      "screenshots": [
+        "screenshots/UI-05-zh-zh-CN-original-blocked.png",
+        "screenshots/UI-05-zh-zh-CN-blocked-evaluation.png",
+        "screenshots/UI-05-zh-zh-CN-saved-evaluation-reopened.png",
+        "screenshots/UI-05-zh-zh-CN-pending-independent-review.png",
+        "screenshots/UI-06-zh-zh-CN-cancelled-without-execution.png",
+        "screenshots/UI-07-zh-zh-CN-original-blocked.png",
+        "screenshots/UI-07-zh-zh-CN-blocked-evaluation.png",
+        "screenshots/UI-07-zh-zh-CN-saved-evaluation-reopened.png",
+        "screenshots/UI-07-zh-zh-CN-pending-independent-review.png",
+        "screenshots/UI-10-en-en-US-original-blocked.png",
+        "screenshots/UI-10-en-en-US-blocked-evaluation.png",
+        "screenshots/UI-10-en-en-US-saved-evaluation-reopened.png",
+        "screenshots/UI-10-en-en-US-pending-independent-review.png",
+        "screenshots/UI-11-en-en-US-approved-not-yet-executed.png",
+        "screenshots/UI-11-en-en-US-original-confirmed.png",
+        "screenshots/UI-11-en-en-US-exact-updated-record.png",
+        "screenshots/UI-22-final-recover-en-US-original-blocked.png",
+        "screenshots/UI-22-final-recover-en-US-blocked-evaluation.png",
+        "screenshots/UI-22-final-recover-en-US-saved-evaluation-reopened.png",
+        "screenshots/UI-22-final-recover-en-US-pending-independent-review.png"
+      ]
+    },
+    {
+      "id": "C3-A04",
+      "title": "已提交丢响应、强停重启与原请求恢复",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-08", "UI-09", "UI-23", "UI-24"],
+      "assertions": [
+        "固定 loopback 代理转发真实授权请求，收到上游成功后截断响应",
+        "UI 保持错误/结果未知且无 executionResult",
+        "force-stop 后相同身份读取 Keystore 原信封，key/body SHA 与截断前一致",
+        "同一请求恢复后清 pending，精确原单 submitted；结果 ID SHA 与已提交上游一致",
+        "不以列表 consumed 推断本次成功，不更换幂等键或业务载荷"
+      ],
+      "boundary": "中文早期候选与英文最终共享锁 APK 分别真实执行；并发锁 12 轮另见 Keystore，不把它计作 12 个独立 UI 场景。",
+      "screenshots": [
+        "screenshots/UI-08-zh-zh-CN-unknown-response-not-success.png",
+        "screenshots/UI-09-zh-zh-CN-pending-after-process-restart.png",
+        "screenshots/UI-09-zh-zh-CN-original-result-recovered.png",
+        "screenshots/UI-09-zh-zh-CN-recovered-exact-record.png",
+        "screenshots/UI-23-final-recover-en-US-unknown-response-not-success.png",
+        "screenshots/UI-24-final-recover-en-US-pending-after-process-restart.png",
+        "screenshots/UI-24-final-recover-en-US-original-result-recovered.png",
+        "screenshots/UI-24-final-recover-en-US-recovered-exact-record.png"
+      ]
+    },
+    {
+      "id": "C3-A05",
+      "title": "C1 十人原子单元例外",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-14", "UI-15", "UI-16", "UI-17"],
+      "assertions": [
+        "整单元超限 HTTP 200 blocked 是已知失败，items=[]、header.version 已推进",
+        "重新评估前精确读取最新批次/单元版本与 input hash",
+        "评估绑定全部 10 个目标，独立 HR 审批后一次执行",
+        "两语各 10 条精确回读均 submitted，手机打开其中一条精确结果"
+      ],
+      "boundary": "candidate2 早期 0.7.0 APK；最终共享锁未重新生成同样十人单元，最终 JVM 仍覆盖该路径；无批量批准。",
+      "screenshots": [
+        "screenshots/UI-14-unit-zh-zh-CN-whole-unit-blocked.png",
+        "screenshots/UI-14-unit-zh-zh-CN-blocked-evaluation.png",
+        "screenshots/UI-14-unit-zh-zh-CN-pending-independent-review.png",
+        "screenshots/UI-15-unit-zh-zh-CN-approved-not-yet-executed.png",
+        "screenshots/UI-15-unit-zh-zh-CN-original-confirmed.png",
+        "screenshots/UI-15-unit-zh-zh-CN-exact-updated-record.png",
+        "screenshots/UI-16-unit-en-en-US-whole-unit-blocked.png",
+        "screenshots/UI-16-unit-en-en-US-blocked-evaluation.png",
+        "screenshots/UI-16-unit-en-en-US-pending-independent-review.png",
+        "screenshots/UI-17-unit-en-en-US-approved-not-yet-executed.png",
+        "screenshots/UI-17-unit-en-en-US-original-confirmed.png",
+        "screenshots/UI-17-unit-en-en-US-exact-updated-record.png"
+      ]
+    },
+    {
+      "id": "C3-A06",
+      "title": "考勤保存计算生成草稿受上限保护",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-12", "UI-13", "UI-19", "UI-20"],
+      "assertions": [
+        "已保存 420 分钟计算生成草稿超过日上限 400，原计算对象保留",
+        "评估使用精确 calculationId、冻结原 drafts.create 意图",
+        "申请人为 HR，由不同 admin 通过真实 API 审批",
+        "明确执行后只生成 draft，不提交或批准，精确打开结果"
+      ],
+      "boundary": "英文 10/26 candidate2，中文独立 10/25 candidate4；真实 HTTP 合成原始事件作为 fixture，不冒称手机真人打卡；两轮均早于最后共享锁修复。",
+      "screenshots": [
+        "screenshots/UI-12-attendance-en-US-calculation-preserved-on-block.png",
+        "screenshots/UI-12-attendance-en-US-blocked-evaluation.png",
+        "screenshots/UI-12-attendance-en-US-pending-independent-review.png",
+        "screenshots/UI-13-attendance-en-US-approved-not-yet-executed.png",
+        "screenshots/UI-13-attendance-en-US-original-confirmed.png",
+        "screenshots/UI-13-attendance-en-US-exact-updated-record.png",
+        "screenshots/UI-19-attendance-zh-zh-CN-calculation-preserved-on-block.png",
+        "screenshots/UI-19-attendance-zh-zh-CN-blocked-evaluation.png",
+        "screenshots/UI-19-attendance-zh-zh-CN-pending-independent-review.png",
+        "screenshots/UI-20-attendance-zh-zh-CN-approved-not-yet-executed.png",
+        "screenshots/UI-20-attendance-zh-zh-CN-original-confirmed.png",
+        "screenshots/UI-20-attendance-zh-zh-CN-exact-updated-record.png"
+      ]
+    },
+    {
+      "id": "C3-A07",
+      "title": "成功警告保持成功语义",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-21", "UI-25"],
+      "assertions": [
+        "工时已 submitted 且 pending=null，显示已执行但有提示",
+        "周加班 0→5、配置上限 0、超过 5 分钟，保存执行时提示",
+        "刷新按钮禁用避免把成功变成重试；精确目标状态 submitted"
+      ],
+      "boundary": "英文早期候选、中文最终 APK，均 candidate4；两种语言使用独立日期。",
+      "screenshots": [
+        "screenshots/UI-21-warn-en-US-completed-warning-not-failure.png",
+        "screenshots/UI-21-warn-en-US-warning-result-confirmed.png",
+        "screenshots/UI-25-warn-zh-zh-CN-completed-warning-not-failure.png",
+        "screenshots/UI-25-warn-zh-zh-CN-warning-result-confirmed.png"
+      ]
+    },
+    {
+      "id": "C3-A08",
+      "title": "真实 TCP 读中断与恢复",
+      "status": "passed",
+      "evidenceLayer": "native Compose UI + real local HTTP service",
+      "attempts": ["UI-26", "UI-27"],
+      "assertions": [
+        "员工先读取精确累计，停止本任务透明代理关闭已有 TCP/keep-alive",
+        "实际刷新出现错误且旧 current usage 清空",
+        "重启本任务代理后同 ID 重新读取，累计对象与中断前一致",
+        "finally 恢复 adb reverse 3108→3108，停止本任务代理，服务端未停止"
+      ],
+      "boundary": "两语均最终 APK/candidate4；这是读取恢复，写命令丢响应另见 A04。",
+      "screenshots": [
+        "screenshots/UI-26-zh-zh-CN-read-connection-closed.png",
+        "screenshots/UI-26-zh-zh-CN-exact-usage-restored.png",
+        "screenshots/UI-27-en-en-US-read-connection-closed.png",
+        "screenshots/UI-27-en-en-US-exact-usage-restored.png"
+      ]
+    }
+  ],
+  "auxiliary": {
+    "realHttpReadOnly": {
+      "path": "proofs/final-scope-readback.json",
+      "checks": 13,
+      "nativeUi": false
+    },
+    "keystore": {
+      "path": "logs/keystore-final.txt",
+      "tests": 4,
+      "raceRounds": 12
+    },
+    "jvm": {
+      "path": "build-results.json",
+      "distinct": 152,
+      "executions": 304
+    }
+  }
+}

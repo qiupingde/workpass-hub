@@ -1,0 +1,20 @@
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (4347.7426ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (1991.8361ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (3436.1723ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (3606.3167ms)
+✔ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (4283.2967ms)
+✔ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (4254.1908ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (2475.1145ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (4843.9739ms)
+✔ BE09 confirming bound self is forbidden even when a different HR created the statement (2745.4343ms)
+✔ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (5903.933ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (5248.7139ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (6282.7644ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71399.099

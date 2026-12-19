@@ -1,0 +1,17 @@
+✔ D1 migration numbering is contiguous apart from documented gaps (4.3809ms)
+✔ table rebuilds never qualify columns with the temporary __new_ table name (49.8098ms)
+✔ full D1 migration chain applies on an empty database and matches the Drizzle schema (9129.0953ms)
+﹣ full D1 migration chain applies with the system sqlite3 engine (0.1321ms) # sqlite3 CLI not installed; the static __new_ check still guards this
+✔ full D1 migration chain applies on local workerd D1, one batch per file (3777.3227ms)
+sqlite: preserved, automatic default, constraint and rollback verified
+d1: preserved, automatic default, constraint and rollback verified
+✔ payslip language migration preserves existing people and defaults to nationality-based selection (8713.7556ms)
+✔ payslip translation selects nationality automatically but accepts an employee-specific override (0.7589ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 13639.7089

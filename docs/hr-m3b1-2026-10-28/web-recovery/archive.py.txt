@@ -1,0 +1,21 @@
+from pathlib import Path
+import json,hashlib,shutil
+root=Path.cwd();base=root/'work/m3b1/web-recovery';out=base/'evidence'
+assert (base/'after.json').is_file(), 'Verify actual replay before archiving'
+result=json.loads((base/'after.json').read_text(encoding='utf-8'))
+assert result['sameBody'] and result['sameRequestKey'] and result['sameResult'] and result['financeRestored']
+assert result['publicationCount']==result['publicationReceiptCount']==result['publicationAuditCount']==1
+out.mkdir(exist_ok=True)
+for name in ['proxy.cjs','control.mjs','membership-control.mjs','membership-arm.mjs','verify.py','archive.py']:
+ shutil.copyfile(base/name,out/(name+'.txt'))
+for name in ['proxy.ndjson','membership.ndjson','before.json','after.json','README.md','stop.json']:
+ shutil.copyfile(base/name,out/name)
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ready=next(json.loads(x) for x in (base/'proxy.ndjson').read_text().splitlines() if json.loads(x)['event']=='proxy_ready')
+assert sha(out/'proxy.cjs.txt')==ready['scriptSha256']
+assert sha(out/'verify.py.txt')==result['scriptSha256']
+statuses=[json.loads(x) for x in (base/'membership.ndjson').read_text().splitlines() if json.loads(x)['event']=='status']
+assert statuses and all(x['scriptSha256']==sha(out/'membership-control.mjs.txt') for x in statuses)
+manifest={'scope':'Synthetic Web company exact publication.publish; actual UI requests only; real success-body truncation, real membership revocation, unchanged replay. This is transport QA, not a browser test by the backend agent. No private journal/fixture/target/credentials are copied.','files':[{'path':p.name,'sha256':sha(p),'bytes':p.stat().st_size} for p in sorted(out.iterdir()) if p.name!='manifest.json']}
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'files':len(manifest['files']),'ok':True,'path':'work/m3b1/web-recovery/evidence'}))

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-05",
+  "bug": "A saved active allocation with zero assigned normal minutes was labeled partial, including an empty allocation and an overtime-only allocation. The unassigned count remained 60 in the tested case.",
+  "before": "Targeted unit test expected unallocated but observed partial.",
+  "after": "Zero assigned normal minutes with positive normal source minutes is unallocated; partial now requires both assigned and unassigned normal minutes.",
+  "tests": {
+    "unit": "5 passed, including empty and overtime-only allocations and invalid partial evidence",
+    "sqlite": "1 targeted actual service test passed: save empty allocation, read readiness as unallocated, then save full allocation and read complete",
+    "local_d1": "same targeted service test passed"
+  },
+  "limits": [
+    "Only the empty allocation case was tested through the actual service; overtime-only was unit tested",
+    "Synthetic data, no real browser, Android, production or actual project wage allocation",
+    "Readiness covers normal minutes, not salary cost or automatic fixed-salary distribution"
+  ]
+}

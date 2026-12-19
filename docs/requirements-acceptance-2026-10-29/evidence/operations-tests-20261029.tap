@@ -1,0 +1,23 @@
+✔ many advances across many payrolls retain reversals and actual partial payments (483.3209ms)
+✔ concurrent allocation, payment retries and reversals cannot overspend (404.5527ms)
+✔ competing payments with different request keys cannot overpay a settlement (208.974ms)
+✔ advance drafts can be corrected and disbursement reversal blocks settled money (297.1314ms)
+✔ refund, release and void restore balances without deleting history (353.7882ms)
+✔ company, person, role and revoked membership boundaries are enforced (320.8196ms)
+✔ foreman date/site scope, audit history, HR review and daily cap are enforced (244.8384ms)
+✔ concurrent cross-site time entries cannot exceed one day (111.2933ms)
+✔ one worker can move between sites and return the same day; overlapping slots are rejected (213.5476ms)
+✔ manual mobile forms may leave both clock times empty, but cannot save a half-filled interval (194.6013ms)
+✔ concurrent overlapping slots at different sites cannot both commit (157.2759ms)
+✔ only reviewers can void submitted or approved time, and corrections retain audit (202.6825ms)
+✔ salary lines derive totals, edits are draft-only and approval snapshots remain immutable (212.3276ms)
+✔ advance disbursement rejects a partial amount instead of silently posting the whole advance (137.6296ms)
+✔ legacy manual payroll approval is maker-checker: creator, editor, allocator and beneficiary cannot approve (299.0669ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13036.9665

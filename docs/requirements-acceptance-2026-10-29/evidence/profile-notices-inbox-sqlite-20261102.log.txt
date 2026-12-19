@@ -1,0 +1,18 @@
+✔ inbox exposes a bounded safe projection, stable pagination and current unread count without dispatch (483.4453ms)
+✔ mark-read persists only the caller notice, clears its unread count and never approves a timesheet (257.0145ms)
+✔ another user or company cannot mark someone else notice read (298.6668ms)
+✔ changed membership/source invalidates old notice access even with a stale caller context (180.7688ms)
+✔ foreman inbox obeys assignment scope and removes read notices after reassignment (155.7997ms)
+✔ employee sees an honest empty inbox when no current source is authorized, and malformed queries are rejected (94.2683ms)
+✔ real leave submission produces reviewer inbox work and approved results for only the employee; reading is never approval (848.2321ms)
+✔ leave result window is 30 days and old result/changed employee bindings cannot be marked read (206.1427ms)
+✔ leave reviewer notifications reuse complete dated assignment scope and exclude self review (183.0571ms)
+✔ cancelling leave removes reviewer work and produces only an employee result without an external delivery (224.8852ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19915.9318

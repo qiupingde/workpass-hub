@@ -1,0 +1,2701 @@
+{
+  "verifiedAt": "2026-10-28T08:46:19.138078+00:00",
+  "scope": [
+    "backend/archive-manifest.json",
+    "backend/restore/archive-manifest.json",
+    "face/manifest.json",
+    "root/manifest.json",
+    "web/public-manifest.json"
+  ],
+  "excluded": [
+    "web/candidate1 (new visual evidence in progress)",
+    "new Android report/evidence in progress",
+    "unlisted new visual files",
+    "external web URLs",
+    "Markdown heading-anchor semantic validation",
+    "production database contents and live secrets"
+  ],
+  "readOnly": true,
+  "summary": {
+    "archiveManifestCount": 5,
+    "archiveEntryChecks": 179,
+    "archiveDeclaredByteChecks": 164,
+    "uniqueRegisteredFilesExcludingRootManifests": 169,
+    "stableFilesIncludingManifests": 173,
+    "localMarkdownLinksChecked": 150,
+    "sourceHashChecks": 34,
+    "productionReviewInputChecks": 36,
+    "failures": 0,
+    "allPass": true,
+    "additionalReviewInputChecks": 3
+  },
+  "archiveManifests": [
+    {
+      "manifest": "backend/archive-manifest.json",
+      "sha256": "b7288da4325c0dfe1df9a1fa57566dbdbbd4aa22dc8a5863b1c53ccfeeaf7e05",
+      "entries": 27,
+      "allMatch": true,
+      "files": [
+        {
+          "path": "privacy-scan.json",
+          "exists": true,
+          "sha256": "e4cc386cb96e55c878c30517cb07d2e28615dd555d2da348712559653a866d1d",
+          "hashMatches": true,
+          "bytes": 300,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/archive-manifest.json",
+          "exists": true,
+          "sha256": "238c7838779987e771f0b6f37827ffbd7359884d82b4a241467d26afcc2f7e64",
+          "hashMatches": true,
+          "bytes": 1735,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/http-readback.json",
+          "exists": true,
+          "sha256": "19a650dfa3d44799deb96b405e290495d36bcc424714d4c0ffb227ea1e05ba05",
+          "hashMatches": true,
+          "bytes": 6796,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/privacy-scan.json",
+          "exists": true,
+          "sha256": "ff1ebe705e6c596766b7f62b7f080487e376f64859240cd9ee34c6d34332ba96",
+          "hashMatches": true,
+          "bytes": 299,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/README.md",
+          "exists": true,
+          "sha256": "748f29457e0d51112a445ae710353255d2e38efa9969601ddff74d75b8e0138a",
+          "hashMatches": true,
+          "bytes": 4833,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/restore-readback.py.txt",
+          "exists": true,
+          "sha256": "f9ff3c6e1b01f3c36deb839b3b150d92044f3e354f5726d43dff44209cc367f8",
+          "hashMatches": true,
+          "bytes": 7388,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/restore-readback.txt",
+          "exists": true,
+          "sha256": "b5c678fe3201f5c9ae9ab787ac55dcea533a7d2e6bf5dc94ffbd3c6636404091",
+          "hashMatches": true,
+          "bytes": 88,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/restore-snapshot.py.txt",
+          "exists": true,
+          "sha256": "dd160fcccebe4a95c0b0760e793cec1eb05dc287e93fbf17ef5facb7b535ae8c",
+          "hashMatches": true,
+          "bytes": 5940,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/restore-snapshot.txt",
+          "exists": true,
+          "sha256": "99c7e35f79e9bd0ef563a38a78a0e0c5e6ae115237a1c4c62efee59f02b9fde2",
+          "hashMatches": true,
+          "bytes": 178,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/snapshot-results.json",
+          "exists": true,
+          "sha256": "41242343438e5380ab538602bb753178aa1c7804734951597835ddd63ee5beb3",
+          "hashMatches": true,
+          "bytes": 76316,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/start-restore.ps1.txt",
+          "exists": true,
+          "sha256": "2967fc2009ba1ec6697bed5659ef277820126bfbf749cfe6dd3fddc1fb4b1a85",
+          "hashMatches": true,
+          "bytes": 2137,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore/startup-environment.json",
+          "exists": true,
+          "sha256": "7ebb6d7a322da75c5d579344ba35f46f3d90b2758d9aa966cd170c5cf9088252",
+          "hashMatches": true,
+          "bytes": 473,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "results.md",
+          "exists": true,
+          "sha256": "a5247737160c332188403f162b5d7053401203e57d8b7b8ebd170b115b45a7ed",
+          "hashMatches": true,
+          "bytes": 8827,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-final-state.json",
+          "exists": true,
+          "sha256": "de3f727e81f41ca8306b66cb57cdcc1c398779759257d368c329658e192c8165",
+          "hashMatches": true,
+          "bytes": 1095,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt1.mjs.txt",
+          "exists": true,
+          "sha256": "acfe77301ac024c117929c23161b7a1095f33dd6b6f92bf463f515b3b409f845",
+          "hashMatches": true,
+          "bytes": 19111,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt1.txt",
+          "exists": true,
+          "sha256": "ebcca9e761b037b5e5552421f9e94f8e3cfd674d684c137ffe5473b23a4d52b5",
+          "hashMatches": true,
+          "bytes": 696,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt2.mjs.txt",
+          "exists": true,
+          "sha256": "ca1e772a97184480d31f4cae0c88e2d5d2ad26763c5c92000ebced8a8fdf3936",
+          "hashMatches": true,
+          "bytes": 19151,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt2.txt",
+          "exists": true,
+          "sha256": "8da8c390a0766b09bedd400a1afe21f515701c3c47c429e605c0b17a0348416b",
+          "hashMatches": true,
+          "bytes": 229,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt3.mjs.txt",
+          "exists": true,
+          "sha256": "a24b4e6a9dcc27238d3c333c93ef9c18d5a0bdc3d966b6c0ecb7527eb68cdfae",
+          "hashMatches": true,
+          "bytes": 19095,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt3.txt",
+          "exists": true,
+          "sha256": "4d8fcd60a92c1f1b38de418f15251a8be951b62aa74806004baff7986464ea0f",
+          "hashMatches": true,
+          "bytes": 340,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt4.mjs.txt",
+          "exists": true,
+          "sha256": "425dbfcf1e4c339e57a1b958f322d6ef8d4dc75a78caf4fabe444c151be88ad6",
+          "hashMatches": true,
+          "bytes": 19095,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-attempt4.txt",
+          "exists": true,
+          "sha256": "dc07a40fd4f5c0c8c97cd1c063baf3ead451bdde6caab5e7f6cda7bd49c2733a",
+          "hashMatches": true,
+          "bytes": 356,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-execution.json",
+          "exists": true,
+          "sha256": "16ba1659ff95648fbe290a866644e81f08beeff1564b2bc7a51c868fcac19eda",
+          "hashMatches": true,
+          "bytes": 1832,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-proof.ndjson",
+          "exists": true,
+          "sha256": "37aca78d256937c40916b72127b958ad83af83115cf238a7e52ac9af3ac254d6",
+          "hashMatches": true,
+          "bytes": 48207,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "roles-http-results.json",
+          "exists": true,
+          "sha256": "05fe39534b0416d75f4ac8a3a67b8dc955fe5e0c7a68991c9f1d5dfa66a6523b",
+          "hashMatches": true,
+          "bytes": 2650,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "test-inventory.json",
+          "exists": true,
+          "sha256": "f713cec77316fe049e90ed496bd22dbbd282df53128726bd335671e601aa1650",
+          "hashMatches": true,
+          "bytes": 27879,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "test-reuse-verification.json",
+          "exists": true,
+          "sha256": "cfbd147c57bfa812af373239a0f3c1d1c99abc20a25b750abe9f47ba39e8bbc4",
+          "hashMatches": true,
+          "bytes": 21999,
+          "declaredBytesMatch": true
+        }
+      ]
+    },
+    {
+      "manifest": "backend/restore/archive-manifest.json",
+      "sha256": "238c7838779987e771f0b6f37827ffbd7359884d82b4a241467d26afcc2f7e64",
+      "entries": 10,
+      "allMatch": true,
+      "files": [
+        {
+          "path": "http-readback.json",
+          "exists": true,
+          "sha256": "19a650dfa3d44799deb96b405e290495d36bcc424714d4c0ffb227ea1e05ba05",
+          "hashMatches": true,
+          "bytes": 6796,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "privacy-scan.json",
+          "exists": true,
+          "sha256": "ff1ebe705e6c596766b7f62b7f080487e376f64859240cd9ee34c6d34332ba96",
+          "hashMatches": true,
+          "bytes": 299,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "README.md",
+          "exists": true,
+          "sha256": "748f29457e0d51112a445ae710353255d2e38efa9969601ddff74d75b8e0138a",
+          "hashMatches": true,
+          "bytes": 4833,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore-readback.py.txt",
+          "exists": true,
+          "sha256": "f9ff3c6e1b01f3c36deb839b3b150d92044f3e354f5726d43dff44209cc367f8",
+          "hashMatches": true,
+          "bytes": 7388,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore-readback.txt",
+          "exists": true,
+          "sha256": "b5c678fe3201f5c9ae9ab787ac55dcea533a7d2e6bf5dc94ffbd3c6636404091",
+          "hashMatches": true,
+          "bytes": 88,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore-snapshot.py.txt",
+          "exists": true,
+          "sha256": "dd160fcccebe4a95c0b0760e793cec1eb05dc287e93fbf17ef5facb7b535ae8c",
+          "hashMatches": true,
+          "bytes": 5940,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "restore-snapshot.txt",
+          "exists": true,
+          "sha256": "99c7e35f79e9bd0ef563a38a78a0e0c5e6ae115237a1c4c62efee59f02b9fde2",
+          "hashMatches": true,
+          "bytes": 178,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "snapshot-results.json",
+          "exists": true,
+          "sha256": "41242343438e5380ab538602bb753178aa1c7804734951597835ddd63ee5beb3",
+          "hashMatches": true,
+          "bytes": 76316,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "start-restore.ps1.txt",
+          "exists": true,
+          "sha256": "2967fc2009ba1ec6697bed5659ef277820126bfbf749cfe6dd3fddc1fb4b1a85",
+          "hashMatches": true,
+          "bytes": 2137,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "startup-environment.json",
+          "exists": true,
+          "sha256": "7ebb6d7a322da75c5d579344ba35f46f3d90b2758d9aa966cd170c5cf9088252",
+          "hashMatches": true,
+          "bytes": 473,
+          "declaredBytesMatch": true
+        }
+      ]
+    },
+    {
+      "manifest": "face/manifest.json",
+      "sha256": "f86d74a0dac9aefa93373e4deb084e648961946cb970866a3ee51b74935c659d",
+      "entries": 8,
+      "allMatch": true,
+      "files": [
+        {
+          "path": "README.md",
+          "exists": true,
+          "sha256": "8a107b77f1fce2196b255f46bdad83dc1bf708ed94ae5389cf237d77efaa7852",
+          "hashMatches": true,
+          "bytes": 1394,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "face-model-tests.txt",
+          "exists": true,
+          "sha256": "83bb53dcfb3d28f001442591141da37f8af0bad826ee84ef15fc01287d944dea",
+          "hashMatches": true,
+          "bytes": 668,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "face-model-tests.xml",
+          "exists": true,
+          "sha256": "3adcc1dc014a0c0834e9039d1e1f653d92100ee4a52773f951b7a754113e4280",
+          "hashMatches": true,
+          "bytes": 2875,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "http-chain.json",
+          "exists": true,
+          "sha256": "77dc5cd1a7d8546fd80603ab76237953a9d3d0327e77c48aac7fee048796db75",
+          "hashMatches": true,
+          "bytes": 4023,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "http-chain.mjs.txt",
+          "exists": true,
+          "sha256": "7198da29e3f8a7f9f14179233ff8aa9b801a66d781895c8c101d59f2d101c71b",
+          "hashMatches": true,
+          "bytes": 8642,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "http-chain.txt",
+          "exists": true,
+          "sha256": "08a9f829ed5fda50aba953b854739df9c84d739491b90e17fcca375971af0696",
+          "hashMatches": true,
+          "bytes": 1891,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "inputs-before.json",
+          "exists": true,
+          "sha256": "b119c110d60b1d21276bd6ca2ae4cbde4d7fdba5d35ab9b573d031a629417f14",
+          "hashMatches": true,
+          "bytes": 5618,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "inputs-verified.json",
+          "exists": true,
+          "sha256": "99cca816d97e95ff5937d510e3eb80b11d1cac2bf5ad64c26168d812acd63ddb",
+          "hashMatches": true,
+          "bytes": 367,
+          "declaredBytesMatch": null
+        }
+      ]
+    },
+    {
+      "manifest": "root/manifest.json",
+      "sha256": "3d25c3ad5ef79144b836a06453f81075398ac5aebb2df32a5d395f598004b2d3",
+      "entries": 7,
+      "allMatch": true,
+      "files": [
+        {
+          "path": "all-tests-final-inputs-before.json",
+          "exists": true,
+          "sha256": "e66ab61dd99cf4aeaaaa4e17440082f3f81b73b3bd16e6732f1950a8da96bb8b",
+          "hashMatches": true,
+          "bytes": 171250,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "all-tests-final-inputs-verified.json",
+          "exists": true,
+          "sha256": "ec9d2335d432fb6d37eb9f95907d753fafe94ef81eee856b0d0d5c8e808d1d1b",
+          "hashMatches": true,
+          "bytes": 194,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "hr-final-exit.txt",
+          "exists": true,
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "hashMatches": true,
+          "bytes": 1,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "hr-final.txt",
+          "exists": true,
+          "sha256": "204d0f44b2aacb663398e5031f99518aba389c3f2e49a29fa3786144717e7fce",
+          "hashMatches": true,
+          "bytes": 118435,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "other-final-exit.txt",
+          "exists": true,
+          "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+          "hashMatches": true,
+          "bytes": 1,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "other-final.txt",
+          "exists": true,
+          "sha256": "84f1a8a91f237c490ac74f451a0c13677fdbdf1d0c699f138815e023cf82a8d5",
+          "hashMatches": true,
+          "bytes": 10565,
+          "declaredBytesMatch": null
+        },
+        {
+          "path": "results.json",
+          "exists": true,
+          "sha256": "d10d340a1e0fe32338e080b1972fe3b571ca4b2a08c55d1adf5c752bc7efc6d5",
+          "hashMatches": true,
+          "bytes": 963,
+          "declaredBytesMatch": null
+        }
+      ]
+    },
+    {
+      "manifest": "web/public-manifest.json",
+      "sha256": "c860ebaea4640ad21105252f2a44195f8432909413d1a1a383bba6161019d4ac",
+      "entries": 127,
+      "allMatch": true,
+      "files": [
+        {
+          "path": "N01-hr-time-batches.png",
+          "exists": true,
+          "sha256": "3b5dac0ca161480f57396a38c6afffeaf4c11a787d14daa434b6d75043b61f0b",
+          "hashMatches": true,
+          "bytes": 46917,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N01-hr-time-batches.txt",
+          "exists": true,
+          "sha256": "f13095fd49f4ea1e06ce299fb9f7af04f6117a76c1ea54f8f241ba866396e641",
+          "hashMatches": true,
+          "bytes": 2178,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N02-hr-navigation.png",
+          "exists": true,
+          "sha256": "778c1c8b9ad6c1790c8a66b81f2435636742ffd9c666de6bb92d956701eb74d9",
+          "hashMatches": true,
+          "bytes": 48905,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N02-hr-navigation.txt",
+          "exists": true,
+          "sha256": "3aa9638e15fb952e7d51330eec6a6050cf99e82b7b2e34842e78244f5d818e8a",
+          "hashMatches": true,
+          "bytes": 2557,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N03-hr-navigation.png",
+          "exists": true,
+          "sha256": "4d0c6b18957b436abd35d1eb319071b5747bee90be5657a95cd174421cf2160f",
+          "hashMatches": true,
+          "bytes": 51750,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N03-hr-navigation.txt",
+          "exists": true,
+          "sha256": "c29644bc4665a7dc954227fab3d45db94029fd0dc2748cda2e5c6754018fee35",
+          "hashMatches": true,
+          "bytes": 2221,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N04-hr-navigation.png",
+          "exists": true,
+          "sha256": "73558ae9884e1a60cdea107d1298965d48009a85f279efe907928982d0bef5cb",
+          "hashMatches": true,
+          "bytes": 52207,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N04-hr-navigation.txt",
+          "exists": true,
+          "sha256": "116d58b0cc9af2db57c98957db87210ad4f94f6d7d3fadda0c34d74bd1e013ff",
+          "hashMatches": true,
+          "bytes": 2454,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N04b-quantity-loaded.png",
+          "exists": true,
+          "sha256": "8f34505569a2ed4d6c4ffe3a5a161886004ef7fb2b419ed67193f5ff42d22bb9",
+          "hashMatches": true,
+          "bytes": 59065,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N04b-quantity-loaded.txt",
+          "exists": true,
+          "sha256": "c4cc4a56621f3dd6f8e9926c04964e8387589572ec6d2fc48f37d4a631b10222",
+          "hashMatches": true,
+          "bytes": 2590,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N05-hr-navigation.png",
+          "exists": true,
+          "sha256": "f9fea7c212911ea8b0c9353c2f7c3aae68dc7fcf73b6ce1f93e21cb9edf67396",
+          "hashMatches": true,
+          "bytes": 55296,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N05-hr-navigation.txt",
+          "exists": true,
+          "sha256": "e904efdd68b3415270e2bf410e5615a4c598cfe5601562c600c51cdea2718d73",
+          "hashMatches": true,
+          "bytes": 2574,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N06-hr-navigation.png",
+          "exists": true,
+          "sha256": "79b2c0fd8f50e5b56ef2b1eb04f0970ea52ade1075e967c858debe89a22ff48b",
+          "hashMatches": true,
+          "bytes": 44088,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N06-hr-navigation.txt",
+          "exists": true,
+          "sha256": "292506961fdb4a78c468a1159650b49fe6250aa146e862996ed9a9da34017a3c",
+          "hashMatches": true,
+          "bytes": 2253,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N07-hr-navigation.png",
+          "exists": true,
+          "sha256": "de045fdfc015f74e535a2e56bd7d41a527b1d46a091ae9a53a0b624b3a585d62",
+          "hashMatches": true,
+          "bytes": 63452,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N07-hr-navigation.txt",
+          "exists": true,
+          "sha256": "0540a5418509f8d975b95444ce1e9ed2f78ca73834e822f192f06d1470b95ee5",
+          "hashMatches": true,
+          "bytes": 2743,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N08-hr-navigation.png",
+          "exists": true,
+          "sha256": "1e85c664c35eb723b26d5fb277c8385e2ec9ab5350b565872b7a54db0e3506fc",
+          "hashMatches": true,
+          "bytes": 53273,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N08-hr-navigation.txt",
+          "exists": true,
+          "sha256": "71e9b14086e77b14b62659cc14ffc593053ac86ead84159207130f818b56dc77",
+          "hashMatches": true,
+          "bytes": 2521,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N09-hr-navigation.png",
+          "exists": true,
+          "sha256": "04e698dfea029428231594e247172814852b746ba888e7a4b489d5ef94659005",
+          "hashMatches": true,
+          "bytes": 60145,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N09-hr-navigation.txt",
+          "exists": true,
+          "sha256": "ae25f9385b88593a2a25dbf98a79bbab3f024aab39ecac71dc6fa4754c3ecfae",
+          "hashMatches": true,
+          "bytes": 2573,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N10-hr-navigation.png",
+          "exists": true,
+          "sha256": "901efb45aa2e02855fd08cc99d5ccae9f1388ce09a52e87b6043a05ebdbb2c46",
+          "hashMatches": true,
+          "bytes": 23854,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N10-hr-navigation.txt",
+          "exists": true,
+          "sha256": "92954ab0ce73a8b6249f78eb5e862521c262c4fcd086885af967273a5c392662",
+          "hashMatches": true,
+          "bytes": 2295,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N10b-leave-loaded.png",
+          "exists": true,
+          "sha256": "d9cd07af6579010d7094c21b553419af62d307235b9e7172e1ab5a77f5d654e7",
+          "hashMatches": true,
+          "bytes": 39078,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N10b-leave-loaded.txt",
+          "exists": true,
+          "sha256": "6498ba4e6e65717697dcdc325c8106937425ae243b8332e96c40db2b384ddf49",
+          "hashMatches": true,
+          "bytes": 2296,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N11-hr-navigation.png",
+          "exists": true,
+          "sha256": "0d876535c7379fcb40a24edd712ab04a7cdb4bbe5e3af5abdaa0b81f1574285d",
+          "hashMatches": true,
+          "bytes": 73933,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N11-hr-navigation.txt",
+          "exists": true,
+          "sha256": "75c2e1409549bda668b0c82f923823c0b0f564326983f8c274827c77bbc6f0fe",
+          "hashMatches": true,
+          "bytes": 3177,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N12-leave-flow-editor.png",
+          "exists": true,
+          "sha256": "d3483ef615dfcee97c58cae56d23acbc764f1b26aeb0379271b553fe99751987",
+          "hashMatches": true,
+          "bytes": 69938,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N12-leave-flow-editor.txt",
+          "exists": true,
+          "sha256": "8cad471a6b8dbbcede311f8931ed6f783b6dac51a5bfe7591795f07a18c41d4b",
+          "hashMatches": true,
+          "bytes": 4485,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N13-main-panel.png",
+          "exists": true,
+          "sha256": "11a23b5adbaa4764f52db27c7a9f56ead4dfb3e1e16f2fab4cc555b979efade7",
+          "hashMatches": true,
+          "bytes": 89664,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N13-main-panel.txt",
+          "exists": true,
+          "sha256": "b4c32a519fb7713c1c0d6ef5d07fed92c0dcdc450c0d7c00484fe5eb7f47bd9f",
+          "hashMatches": true,
+          "bytes": 864,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N13b-personnel-loaded.png",
+          "exists": true,
+          "sha256": "e51b55e35167540a210626a1e1e9f3a33c1da59a0607191f08b25f0b984a78a4",
+          "hashMatches": true,
+          "bytes": 77045,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N13b-personnel-loaded.txt",
+          "exists": true,
+          "sha256": "37326de9c8fe19159d9dec8d1ce9c50fa6febfe2adaed24d1b1d43ea32bca1d1",
+          "hashMatches": true,
+          "bytes": 4497,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N14-main-panel.png",
+          "exists": true,
+          "sha256": "346974b69f41f6908f49b18116d2c3dbe253e5a4c2a2524a8f803ef49041b962",
+          "hashMatches": true,
+          "bytes": 85589,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N14-main-panel.txt",
+          "exists": true,
+          "sha256": "63fab76ed9507b92bd79b1b523ce11cbfebcee0f9cfcb83b6592929efca3d3f9",
+          "hashMatches": true,
+          "bytes": 4385,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N15-main-panel.png",
+          "exists": true,
+          "sha256": "2a1d3559c029a1e73211c158bd3f709de285d0c453a0f9307f08f612ea27b1d0",
+          "hashMatches": true,
+          "bytes": 73164,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N15-main-panel.txt",
+          "exists": true,
+          "sha256": "ed88600b56b11eb20c8af4bfc83418d11dfb0ef881e8a9698fdd64d2eedc375d",
+          "hashMatches": true,
+          "bytes": 3731,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N16-main-panel.png",
+          "exists": true,
+          "sha256": "6d41f9b14282a42b20d385adcbc7e69a2e67a34aa11e6c54c4fb3aaf047a065a",
+          "hashMatches": true,
+          "bytes": 69463,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N16-main-panel.txt",
+          "exists": true,
+          "sha256": "a8f4d8354c058a29792518dddcdcbaf8b1168d42d5c84114559de9f3542d6776",
+          "hashMatches": true,
+          "bytes": 3543,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N17-main-panel.png",
+          "exists": true,
+          "sha256": "a677a4a9368d9cf38ceb33a497f7d7fb1e3d9fa39d6030c841757cebcd5fffe5",
+          "hashMatches": true,
+          "bytes": 69806,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N17-main-panel.txt",
+          "exists": true,
+          "sha256": "3e5c68720c620d56640dae6801d6e1d84f19e8bfa42d1e7c3d797d374cb3ca8d",
+          "hashMatches": true,
+          "bytes": 3710,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N17b-sites-loaded.png",
+          "exists": true,
+          "sha256": "21e3c569931386430b8a2d6cb0018dc030c1e1d7fcc7578d345232ee232435d1",
+          "hashMatches": true,
+          "bytes": 77374,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N17b-sites-loaded.txt",
+          "exists": true,
+          "sha256": "cbeea61b20e2a4e0b6fa1ca7607901a7061b0d8a6c1bdb51ac5fd9706570d011",
+          "hashMatches": true,
+          "bytes": 4330,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N18-main-panel.png",
+          "exists": true,
+          "sha256": "45b4ba85d164d470736121d3adb3d83747d287e2c7112e1075a199de31cb16c4",
+          "hashMatches": true,
+          "bytes": 98894,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N18-main-panel.txt",
+          "exists": true,
+          "sha256": "8d1e23c67f3d0b59df17fafc45fad468653dff25da2b820541ce32769de6e86a",
+          "hashMatches": true,
+          "bytes": 5021,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N19-notifications.png",
+          "exists": true,
+          "sha256": "df26044f061a178c5626b6c69dbf9ddb595911bb3a9a5ab8aa009043c15cbc59",
+          "hashMatches": true,
+          "bytes": 48897,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N19-notifications.txt",
+          "exists": true,
+          "sha256": "40e96000c40be2bd986d262297aef79cbf805b42229a9bb49fd5668faa244f24",
+          "hashMatches": true,
+          "bytes": 4131,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N20-sites-page.png",
+          "exists": true,
+          "sha256": "6f30ac2d34509da8a4cd18587247b725dbe0d682989cb5cf5a47bc24380164b2",
+          "hashMatches": true,
+          "bytes": 63311,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N20-sites-page.txt",
+          "exists": true,
+          "sha256": "22cb119d9ab08351fb9e971a158d7b8ad3eaa3d5635fe8214a439b4e88a00f4e",
+          "hashMatches": true,
+          "bytes": 3586,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N21-finance-payroll-list.png",
+          "exists": true,
+          "sha256": "9543f8afe9807df9dd57215bddf966974c01edddaa981f117da46c660650fb2d",
+          "hashMatches": true,
+          "bytes": 127670,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N21-finance-payroll-list.txt",
+          "exists": true,
+          "sha256": "6161cb7aac46100313f7af9e56fa1ed443ab09e6fbfd9066f4aa896ade809634",
+          "hashMatches": true,
+          "bytes": 7967,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N22-bank-exports.png",
+          "exists": true,
+          "sha256": "1869848c5a65b7d8071d55c6bebe4a59aa6f91d29fbd1853dcd2456755a2558f",
+          "hashMatches": true,
+          "bytes": 90572,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "N22-bank-exports.txt",
+          "exists": true,
+          "sha256": "92d02e7707118f6c45a665752d1c20c66a29939aa174e9c78c32555ffba4a228",
+          "hashMatches": true,
+          "bytes": 5168,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "README.md",
+          "exists": true,
+          "sha256": "04da4cde3e8c9e1a5a562543fd1c444e35163037e6776ca42523d5b35502145e",
+          "hashMatches": true,
+          "bytes": 10532,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W01-finance-list.png",
+          "exists": true,
+          "sha256": "d79355ccf6b18971a2ebcdb30f633e75ed20d89aa2ce85b8eb655bba9bf747f2",
+          "hashMatches": true,
+          "bytes": 74946,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W01-finance-list.txt",
+          "exists": true,
+          "sha256": "f3cc7a4a1bffee2161b6ff5a799ecb134065fb6a9d5cd6cd33970551c63f4b05",
+          "hashMatches": true,
+          "bytes": 4820,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W02-preview.png",
+          "exists": true,
+          "sha256": "5bcf1180d2d6b294a7ca645a0f5c1284475bc1a5fd6755cf5e2e6ca1f67030c8",
+          "hashMatches": true,
+          "bytes": 113926,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W02-preview.txt",
+          "exists": true,
+          "sha256": "73d1c62a31eb864429ccb2d0a3e2e075e7cd0cdf0ca98816414abce57a8b2203",
+          "hashMatches": true,
+          "bytes": 14100,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W03-source-page2.png",
+          "exists": true,
+          "sha256": "ad2821ac9ee8bfd33dc61ba34e711504a33704f2e4da4db3596d6db45579f4d0",
+          "hashMatches": true,
+          "bytes": 104597,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W03-source-page2.txt",
+          "exists": true,
+          "sha256": "a92940c00ec4882074594f758cac36d8cb2fa84698b3bebcaf5f98214658c95e",
+          "hashMatches": true,
+          "bytes": 11380,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W04-draft-saved.png",
+          "exists": true,
+          "sha256": "cc9737f457533bd433d21e4a6e01452a355b790c44aab1cb72f7c99dac56a4e1",
+          "hashMatches": true,
+          "bytes": 88231,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W04-draft-saved.txt",
+          "exists": true,
+          "sha256": "9ad179dce1fc3d159754d326d15154349ef347db7dd1db2b29ed855ab88a8d24",
+          "hashMatches": true,
+          "bytes": 5389,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W05-foreman-home.png",
+          "exists": true,
+          "sha256": "c650844a741040f470973db7a8df4999e14e8d3a21e4a29dfc62f5c6325c5d03",
+          "hashMatches": true,
+          "bytes": 62213,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W05-foreman-home.txt",
+          "exists": true,
+          "sha256": "c8f78dbfbad08a9d91c9c2fcb3baa139ed3f6b31af52b7b79666610e03931bb7",
+          "hashMatches": true,
+          "bytes": 2114,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W06-foreman-denied.png",
+          "exists": true,
+          "sha256": "3513a75c31bbc4644411de7f56e53dfb766ace83a116482cdaf7be197ab939d3",
+          "hashMatches": true,
+          "bytes": 30256,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W06-foreman-denied.txt",
+          "exists": true,
+          "sha256": "517fe630ea3df66009b016f3ad2077383334d2fe13afe78002fc406eaeaef26f",
+          "hashMatches": true,
+          "bytes": 1688,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W07-independent-approved.png",
+          "exists": true,
+          "sha256": "d023b33f46f8c2c655fc951d5382a756e282772a82256e6561d839c6cd0f21de",
+          "hashMatches": true,
+          "bytes": 90123,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W07-independent-approved.txt",
+          "exists": true,
+          "sha256": "884526f322c8a21ad02c891d1a0e4b0295391add37fb04ff27350f1044c0c593",
+          "hashMatches": true,
+          "bytes": 5479,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W08-published.png",
+          "exists": true,
+          "sha256": "55773525b47252b2fa39c33c854556ca24889dddab9d54e96ccd57ae068c2cc0",
+          "hashMatches": true,
+          "bytes": 111938,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W08-published.txt",
+          "exists": true,
+          "sha256": "195928550aa62426828abb74310c36c4005b883e56f301826f326418bdd9b20c",
+          "hashMatches": true,
+          "bytes": 5889,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W09-employee-published.png",
+          "exists": true,
+          "sha256": "349ea68e120e3251829e444e8c606667621b9b6a3dedb8521f31ed7674c8fe30",
+          "hashMatches": true,
+          "bytes": 79954,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W09-employee-published.txt",
+          "exists": true,
+          "sha256": "76b75533409ff64767ebb3c12d2c696be8a149f68d217f0f438672f6bd0da6ab",
+          "hashMatches": true,
+          "bytes": 4730,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W10-ack-confirmation.png",
+          "exists": true,
+          "sha256": "9113c351fbaf6ee904323b787a70aa8e6696723b591f3d2911040a56adea0bdb",
+          "hashMatches": true,
+          "bytes": 124304,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W10-ack-confirmation.txt",
+          "exists": true,
+          "sha256": "41fb5c31fc1012f086b21b877806ea9fad24b646f297c77971c69623201156ff",
+          "hashMatches": true,
+          "bytes": 5116,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W11-acknowledged.png",
+          "exists": true,
+          "sha256": "88a12c16751644506933e75b27791e31511bcae9847c14ba15a85d36122ce6e5",
+          "hashMatches": true,
+          "bytes": 79998,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W11-acknowledged.txt",
+          "exists": true,
+          "sha256": "7252e1ce7c0e9a67d4833b8e625a99ecea52bb9931abfdc1b1af766ff7f0273a",
+          "hashMatches": true,
+          "bytes": 4741,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W12-withdrawn.png",
+          "exists": true,
+          "sha256": "a4ba1f3b2a0442670341b11ac4c73fd04efbe6819d6bbabef92e887021a7b9fd",
+          "hashMatches": true,
+          "bytes": 90331,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W12-withdrawn.txt",
+          "exists": true,
+          "sha256": "44af2a4c7723387b3b8e1009f42a49cc0721ab7fbe141618a6de567bd33bf284",
+          "hashMatches": true,
+          "bytes": 5604,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W13-withdrawn-employee-hidden.png",
+          "exists": true,
+          "sha256": "800bac383d0fedea28f52b67140dd03eaf25c6bf66759610da4ad7eb6c893f74",
+          "hashMatches": true,
+          "bytes": 33906,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W13-withdrawn-employee-hidden.txt",
+          "exists": true,
+          "sha256": "4cb7b38134489d2e216e27af26013ba68e34f74d00777865bc01d081cfcf0690",
+          "hashMatches": true,
+          "bytes": 1890,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W14-original-hidden-settlement.png",
+          "exists": true,
+          "sha256": "fddd2201144175a7b4c3a496878d807917ff5c9ac3ca4dc3ec8ac1231f60ae93",
+          "hashMatches": true,
+          "bytes": 72611,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W14-original-hidden-settlement.txt",
+          "exists": true,
+          "sha256": "4f9c5bf13536ef99d3d250b43672df33c1b831170b42bee6e500095393a0c5bc",
+          "hashMatches": true,
+          "bytes": 4005,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W15-republished-history.png",
+          "exists": true,
+          "sha256": "40b985c66ff84272e77760f6361f050bdbedc2990728f563d6dfcde4cc240265",
+          "hashMatches": true,
+          "bytes": 75348,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W15-republished-history.txt",
+          "exists": true,
+          "sha256": "1b06b477dc26800498ad7e39ea0edbb366a209217a9ca08f5716139df01f9fb4",
+          "hashMatches": true,
+          "bytes": 4966,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W16-overpayment-blocked.png",
+          "exists": true,
+          "sha256": "2c645141bec840939632c2195c5441b3a5915ce222e1ce93375325e04b7fb888",
+          "hashMatches": true,
+          "bytes": 58837,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W16-overpayment-blocked.txt",
+          "exists": true,
+          "sha256": "3bb8b1d1595416bc80621a2a15fc03dc3bd7b6c01958b3cd43bfa56329fbec42",
+          "hashMatches": true,
+          "bytes": 5284,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W17-overpayment-complete-fields.png",
+          "exists": true,
+          "sha256": "dc664cf6c6e30fea04bb09586dca666ab523ec084daba704ffc3458a814d4859",
+          "hashMatches": true,
+          "bytes": 75211,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W17-overpayment-complete-fields.txt",
+          "exists": true,
+          "sha256": "2b7aa54ce7622f6bc74cfc13237dc5798737981d0b428f446eafafc3af35847d",
+          "hashMatches": true,
+          "bytes": 5296,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W18-payment-capacity-boundary.png",
+          "exists": true,
+          "sha256": "48b642645a5b3dddd257479f3ffd1eb0f0d527316557f6f2905d28aca8158e83",
+          "hashMatches": true,
+          "bytes": 76638,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W18-payment-capacity-boundary.txt",
+          "exists": true,
+          "sha256": "3de304a44d390a2e4e440aaff10aeb9b954cdecf6e5085a4479f6287865b0199",
+          "hashMatches": true,
+          "bytes": 5274,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W19-overpay-native-date.png",
+          "exists": true,
+          "sha256": "f19e2b28909b378d8794ad7260519eb4cefb93c873af636a0db34985d0256ebd",
+          "hashMatches": true,
+          "bytes": 57915,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W19-overpay-native-date.txt",
+          "exists": true,
+          "sha256": "73c8a4494a41d4187bcf199fd60bdcbd5dc280fbd99b810c62c1e543957dec7e",
+          "hashMatches": true,
+          "bytes": 5271,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W20-capacity-native-date.png",
+          "exists": true,
+          "sha256": "5de3a8bb11565889c4c3f93d916f446157f221f38de379a17cfa3c01b61298e9",
+          "hashMatches": true,
+          "bytes": 58957,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W20-capacity-native-date.txt",
+          "exists": true,
+          "sha256": "f2a28fd1469052c04facc46f5ce9ba7191270a8f408d42784f0f302db3662f96",
+          "hashMatches": true,
+          "bytes": 5260,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W21-zh-narrow-management.png",
+          "exists": true,
+          "sha256": "ceb6f7080016378c91f3387bd56e230327ef908fd427aa524ab35e25dc8e3d14",
+          "hashMatches": true,
+          "bytes": 29224,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W21-zh-narrow-management.txt",
+          "exists": true,
+          "sha256": "0a93ceba125d811f51c978ed608c4b71c52542e34c2841a578681413525ca559",
+          "hashMatches": true,
+          "bytes": 5599,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W22-en-narrow-management.png",
+          "exists": true,
+          "sha256": "d70f7d22efad49f2396d7d9bf5112b0f26c66a183bed3b9224f3f8e14099d0c3",
+          "hashMatches": true,
+          "bytes": 32783,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W22-en-narrow-management.txt",
+          "exists": true,
+          "sha256": "ef193e6d1207a43a6eb2bf6551fd175d72b25529e38f8d057e8dad6d45028a03",
+          "hashMatches": true,
+          "bytes": 5845,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W23-hr-workspace.png",
+          "exists": true,
+          "sha256": "396f6a1e615a88fdc8e80a82f0abb7a71fa45951de2fc70ce04b3b5bf799ad48",
+          "hashMatches": true,
+          "bytes": 89288,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W23-hr-workspace.txt",
+          "exists": true,
+          "sha256": "8cde4db7dd11b72eea5ce1ecef2f4ed1529c38fb608bed6a73981dba656e65f0",
+          "hashMatches": true,
+          "bytes": 3794,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W24-hr-payroll-denied.png",
+          "exists": true,
+          "sha256": "3513a75c31bbc4644411de7f56e53dfb766ace83a116482cdaf7be197ab939d3",
+          "hashMatches": true,
+          "bytes": 30256,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W24-hr-payroll-denied.txt",
+          "exists": true,
+          "sha256": "97a6a658ff0184359ce0d6c74f11c79b021c9a8190810fd344069c2a95eb034e",
+          "hashMatches": true,
+          "bytes": 1754,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W25-caseworker-cross-company-denied.png",
+          "exists": true,
+          "sha256": "39df442df3a1693c85b6967db8f48468acfd8572d8b1568b006c9a0c45eb8d24",
+          "hashMatches": true,
+          "bytes": 42110,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W25-caseworker-cross-company-denied.txt",
+          "exists": true,
+          "sha256": "a07914731b5984956f723eb5cc23a40e0b07498976a2975ee630a577039736dd",
+          "hashMatches": true,
+          "bytes": 938,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W26-caseworker-own-company.png",
+          "exists": true,
+          "sha256": "d6fd4f736c59d8bd8a8086ce8c3c58dcc0579097287d5ee91a56066585328497",
+          "hashMatches": true,
+          "bytes": 78146,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W26-caseworker-own-company.txt",
+          "exists": true,
+          "sha256": "fc0ba6cbf3e5cc61305903cac88a19cb5fd79c50eaa45b11e792998304903010",
+          "hashMatches": true,
+          "bytes": 2485,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W27-finance-workspace.png",
+          "exists": true,
+          "sha256": "b04ac7f62365486d064d3a567b9a3f6686d1d61551e0a3c187a2111363ba9a59",
+          "hashMatches": true,
+          "bytes": 85656,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W27-finance-workspace.txt",
+          "exists": true,
+          "sha256": "157e2332b4b6adedd857c4a676fcccc8c4cf874627ee9f149592662db5d3c2f8",
+          "hashMatches": true,
+          "bytes": 2973,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W28-admin-workspace.png",
+          "exists": true,
+          "sha256": "118afc5327ba99b8be75786dbd5fc61ea5303fd5d4a4232e780432c0d018f0e6",
+          "hashMatches": true,
+          "bytes": 91336,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W28-admin-workspace.txt",
+          "exists": true,
+          "sha256": "ae086890250c65ebc76e4c2ac47bb207ebc1045a362a9c1a9569765eb69271fe",
+          "hashMatches": true,
+          "bytes": 4418,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W29-employee-workspace.png",
+          "exists": true,
+          "sha256": "c2fb13a8e975fc89c74d1ff632db4c9014f407508e18bc58d9f62e04bb121c39",
+          "hashMatches": true,
+          "bytes": 47028,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W29-employee-workspace.txt",
+          "exists": true,
+          "sha256": "283d413cd024f9d26bde46adaddb3282cb785934ea2d51905e48071c67dc7ee7",
+          "hashMatches": true,
+          "bytes": 3251,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W30-employee-management-denied.png",
+          "exists": true,
+          "sha256": "172a9aa39a495da7141d9052832ccd15b2eeb7d46a937a923a58995bc8436f0e",
+          "hashMatches": true,
+          "bytes": 79950,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W30-employee-management-denied.txt",
+          "exists": true,
+          "sha256": "33b2547cf2237b739eb23436aad52eb5ef8ec8df34ae53d50142e7fce5b3561f",
+          "hashMatches": true,
+          "bytes": 4730,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W31-republished-new-ack-required.png",
+          "exists": true,
+          "sha256": "d9f542cef8d238f2ba1d6d26dd43994a173a197207691d0a6100903c27fdaf0d",
+          "hashMatches": true,
+          "bytes": 79934,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W31-republished-new-ack-required.txt",
+          "exists": true,
+          "sha256": "50a843e18a7626718e2d753eed5a93cb2c5ac4caa0a6a2f63767d348af81f93a",
+          "hashMatches": true,
+          "bytes": 4730,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W32-revision2-acknowledged.png",
+          "exists": true,
+          "sha256": "c6e3c0548f0ee1b278c6437fb8bb96c12da58a117f6db7965a288596c897889b",
+          "hashMatches": true,
+          "bytes": 79998,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W32-revision2-acknowledged.txt",
+          "exists": true,
+          "sha256": "7409d38673e0006af5f84346e9f0766c8f143c9fabf2a17626eb11dd1a83fffa",
+          "hashMatches": true,
+          "bytes": 4741,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W33-employee-zh-narrow.png",
+          "exists": true,
+          "sha256": "80187378ca8ce5828dc6591f56de62f9d7820a86b19c34b28845172af12b6e63",
+          "hashMatches": true,
+          "bytes": 28331,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W33-employee-zh-narrow.txt",
+          "exists": true,
+          "sha256": "7409d38673e0006af5f84346e9f0766c8f143c9fabf2a17626eb11dd1a83fffa",
+          "hashMatches": true,
+          "bytes": 4741,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W34-employee-en-narrow.png",
+          "exists": true,
+          "sha256": "4c86de10a3e66fbf1bacd9ce801c73bcfa5b2cf61f857b18225efb5378e96846",
+          "hashMatches": true,
+          "bytes": 31351,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W34-employee-en-narrow.txt",
+          "exists": true,
+          "sha256": "cc5f628eb850844fce915094e1b8cd95472fa0c6b6335a5ea195031962302d61",
+          "hashMatches": true,
+          "bytes": 4983,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W35-final-ack-and-settlement.png",
+          "exists": true,
+          "sha256": "aaaa46e941941ac9564dadb24cd1e7d6fc38ade1843c87039ad0633b2ccc2571",
+          "hashMatches": true,
+          "bytes": 128577,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "W35-final-ack-and-settlement.txt",
+          "exists": true,
+          "sha256": "ca07e61648377986370e1d73b3b6e2b785be7c668c3525d55d25d049307d4e8d",
+          "hashMatches": true,
+          "bytes": 4750,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "archive-verification.json",
+          "exists": true,
+          "sha256": "a6e03c0467f96ec70a9a17988ac75601e64bc0ae829a4fdacc8471efbefbe6fd",
+          "hashMatches": true,
+          "bytes": 469,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "build-provenance.json",
+          "exists": true,
+          "sha256": "f3936a47b91229150e32410ef1176450c994af80d463c34d38c053b40aee5dc0",
+          "hashMatches": true,
+          "bytes": 1566,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "responsive-observation.json",
+          "exists": true,
+          "sha256": "6dd0e7031799a14533345acba7d8fb8a24fbad65c2901fee713e3069f10f934f",
+          "hashMatches": true,
+          "bytes": 183,
+          "declaredBytesMatch": true
+        },
+        {
+          "path": "ui-journal.json",
+          "exists": true,
+          "sha256": "2aa7703d1bf778897eb5b5695b264c581fdd7296bccc91aa7ec6a39051519013",
+          "hashMatches": true,
+          "bytes": 24791,
+          "declaredBytesMatch": true
+        }
+      ]
+    }
+  ],
+  "markdownLinks": [
+    {
+      "file": "docs/full-acceptance-2026-10-28/backend/restore/README.md",
+      "links": [
+        {
+          "target": "snapshot-results.json",
+          "exists": true
+        },
+        {
+          "target": "http-readback.json",
+          "exists": true
+        },
+        {
+          "target": "restore-snapshot.py.txt",
+          "exists": true
+        },
+        {
+          "target": "restore-readback.py.txt",
+          "exists": true
+        },
+        {
+          "target": "start-restore.ps1.txt",
+          "exists": true
+        },
+        {
+          "target": "restore-snapshot.txt",
+          "exists": true
+        },
+        {
+          "target": "restore-readback.txt",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "file": "docs/full-acceptance-2026-10-28/backend/results.md",
+      "links": [
+        {
+          "target": "roles-http-results.json",
+          "exists": true
+        },
+        {
+          "target": "roles-http-proof.ndjson",
+          "exists": true
+        },
+        {
+          "target": "roles-http-execution.json",
+          "exists": true
+        },
+        {
+          "target": "roles-http-attempt1.txt",
+          "exists": true
+        },
+        {
+          "target": "roles-http-attempt2.txt",
+          "exists": true
+        },
+        {
+          "target": "roles-http-attempt3.txt",
+          "exists": true
+        },
+        {
+          "target": "roles-http-attempt4.txt",
+          "exists": true
+        },
+        {
+          "target": "test-inventory.json",
+          "exists": true
+        },
+        {
+          "target": "test-reuse-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../../hr-m3b2-2026-10-28/root/candidate3/regression/hr-candidate3-final.txt",
+          "exists": true
+        },
+        {
+          "target": "../../hr-m3b2-2026-10-28/root/candidate3/regression/other-candidate3.txt",
+          "exists": true
+        },
+        {
+          "target": "../../hr-m3b2-2026-10-28/root/candidate3/d1/root-d1-candidate3.txt",
+          "exists": true
+        },
+        {
+          "target": "../../hr-m3b2-2026-10-28/backend-results.md",
+          "exists": true
+        },
+        {
+          "target": "../../ui-polish-2026-10-28/roles-and-integration.md",
+          "exists": true
+        },
+        {
+          "target": "restore/README.md",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "file": "docs/full-acceptance-2026-10-28/face/README.md",
+      "links": [
+        {
+          "target": "face-model-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "face-model-tests.xml",
+          "exists": true
+        },
+        {
+          "target": "http-chain.json",
+          "exists": true
+        },
+        {
+          "target": "http-chain.txt",
+          "exists": true
+        },
+        {
+          "target": "http-chain.mjs.txt",
+          "exists": true
+        },
+        {
+          "target": "inputs-verified.json",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "file": "docs/full-acceptance-2026-10-28/independent-review.md",
+      "links": [
+        {
+          "target": "../../.claude/skills/security-scan/references/checklist.md",
+          "exists": true
+        },
+        {
+          "target": "independent-review-inputs.json",
+          "exists": true
+        },
+        {
+          "target": "web-requirements-review.md",
+          "exists": true
+        },
+        {
+          "target": "independent-review-inputs-2.json",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "file": "docs/full-acceptance-2026-10-28/web/README.md",
+      "links": [
+        {
+          "target": "W02-preview.txt",
+          "exists": true
+        },
+        {
+          "target": "W03-source-page2.txt",
+          "exists": true
+        },
+        {
+          "target": "W04-draft-saved.txt",
+          "exists": true
+        },
+        {
+          "target": "W07-independent-approved.txt",
+          "exists": true
+        },
+        {
+          "target": "W06-foreman-denied.txt",
+          "exists": true
+        },
+        {
+          "target": "W24-hr-payroll-denied.txt",
+          "exists": true
+        },
+        {
+          "target": "W09-employee-published.txt",
+          "exists": true
+        },
+        {
+          "target": "W10-ack-confirmation.txt",
+          "exists": true
+        },
+        {
+          "target": "W11-acknowledged.txt",
+          "exists": true
+        },
+        {
+          "target": "W12-withdrawn.txt",
+          "exists": true
+        },
+        {
+          "target": "W13-withdrawn-employee-hidden.txt",
+          "exists": true
+        },
+        {
+          "target": "W14-original-hidden-settlement.txt",
+          "exists": true
+        },
+        {
+          "target": "W15-republished-history.txt",
+          "exists": true
+        },
+        {
+          "target": "W31-republished-new-ack-required.txt",
+          "exists": true
+        },
+        {
+          "target": "W32-revision2-acknowledged.txt",
+          "exists": true
+        },
+        {
+          "target": "W19-overpay-native-date.txt",
+          "exists": true
+        },
+        {
+          "target": "W20-capacity-native-date.txt",
+          "exists": true
+        },
+        {
+          "target": "W05-foreman-home.txt",
+          "exists": true
+        },
+        {
+          "target": "W23-hr-workspace.txt",
+          "exists": true
+        },
+        {
+          "target": "W25-caseworker-cross-company-denied.txt",
+          "exists": true
+        },
+        {
+          "target": "W26-caseworker-own-company.txt",
+          "exists": true
+        },
+        {
+          "target": "W27-finance-workspace.txt",
+          "exists": true
+        },
+        {
+          "target": "W28-admin-workspace.txt",
+          "exists": true
+        },
+        {
+          "target": "W29-employee-workspace.txt",
+          "exists": true
+        },
+        {
+          "target": "W30-employee-management-denied.txt",
+          "exists": true
+        },
+        {
+          "target": "W22-en-narrow-management.png",
+          "exists": true
+        },
+        {
+          "target": "W34-employee-en-narrow.png",
+          "exists": true
+        },
+        {
+          "target": "responsive-observation.json",
+          "exists": true
+        },
+        {
+          "target": "N11-hr-navigation.txt",
+          "exists": true
+        },
+        {
+          "target": "../../ui-polish-2026-10-28/web-ui-inventory.md",
+          "exists": true
+        },
+        {
+          "target": "ui-journal.json",
+          "exists": true
+        },
+        {
+          "target": "public-manifest.json",
+          "exists": true
+        },
+        {
+          "target": "build-provenance.json",
+          "exists": true
+        },
+        {
+          "target": "W35-final-ack-and-settlement.png",
+          "exists": true
+        }
+      ]
+    },
+    {
+      "file": "docs/full-acceptance-2026-10-28/web-requirements-review.md",
+      "links": [
+        {
+          "target": "web-requirements-source-check.json",
+          "exists": true
+        },
+        {
+          "target": "../../materials/requirements/HR系统.docx",
+          "exists": true
+        },
+        {
+          "target": "../../materials/requirements/HR系统录入需求_简版_2026-10-14.docx",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/",
+          "exists": true
+        },
+        {
+          "target": "../qa-2026-10-26/ORIGINAL-REQUIREMENTS.md",
+          "exists": true
+        },
+        {
+          "target": "../qa-2026-10-26/CHECKPOINT-MATRIX.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/db/hr-core-schema.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/blocks/hr/workspace/PersonnelForms.tsx",
+          "exists": true
+        },
+        {
+          "target": "../../src/modules/hr/core/schemas.ts",
+          "exists": true
+        },
+        {
+          "target": "backend/results.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/modules/hr/core/transitions.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/modules/hr/core/applications-commands.ts",
+          "exists": true
+        },
+        {
+          "target": "../qa-2026-10-26/web-results.md",
+          "exists": true
+        },
+        {
+          "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/types.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/lib/hr-deadlines.ts",
+          "exists": true
+        },
+        {
+          "target": "backend/restore/README.md",
+          "exists": true
+        },
+        {
+          "target": "../qa-2026-10-26/TEST-EVIDENCE.md",
+          "exists": true
+        },
+        {
+          "target": "../ui-polish-2026-10-28/roles-and-integration.md",
+          "exists": true
+        },
+        {
+          "target": "backend/results.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/blocks/hr/workspace/TeamForms.tsx",
+          "exists": true
+        },
+        {
+          "target": "../../src/blocks/hr/leave-workspace/workflow-editor.tsx",
+          "exists": true
+        },
+        {
+          "target": "../../src/modules/hr/leave-management/shared.ts",
+          "exists": true
+        },
+        {
+          "target": "../hr-m1-2026-10-27/README.md",
+          "exists": true
+        },
+        {
+          "target": "../hr-m2c3d-2026-10-28/README.md",
+          "exists": true
+        },
+        {
+          "target": "../hr-m2c3e-2026-10-28/requirements-scope.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/scheduling.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/work-quantities.ts",
+          "exists": true
+        },
+        {
+          "target": "../hr-m2a-2026-10-27/requirements-scope.md",
+          "exists": true
+        },
+        {
+          "target": "../hr-m2c3e-2026-10-28/requirements-scope.md",
+          "exists": true
+        },
+        {
+          "target": "../hr-m3b2-2026-10-28/root-results.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/attendance.ts",
+          "exists": true
+        },
+        {
+          "target": "../hr-m2b-2026-10-27/README.md",
+          "exists": true
+        },
+        {
+          "target": "../qa-2026-10-26/face-model-results.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/payroll-settlement.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/payroll-windows.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/payroll-adjustments.ts",
+          "exists": true
+        },
+        {
+          "target": "../hr-m3a-2026-10-28/web-results.md",
+          "exists": true
+        },
+        {
+          "target": "../hr-m3b1-2026-10-28/web-results.md",
+          "exists": true
+        },
+        {
+          "target": "../hr-m3b2-2026-10-28/root-results.md",
+          "exists": true
+        },
+        {
+          "target": "backend/results.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/db/hr-bank-export-schema.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/config/hr/bank-export.ts",
+          "exists": true
+        },
+        {
+          "target": "../../src/modules/hr/bank-export/formats/README.md",
+          "exists": true
+        },
+        {
+          "target": "../hr-m3b2-2026-10-28/root-results.md",
+          "exists": true
+        },
+        {
+          "target": "../../src/blocks/hr/workspace/overview.tsx",
+          "exists": true
+        },
+        {
+          "target": "../../src/routes/api/hr/integrations.ts",
+          "exists": true
+        },
+        {
+          "target": "../HR-COMPLETION-PLAN.md",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026102352_27_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026102634_28_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026102658_29_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026102829_30_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026103407_31_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026103440_32_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026103500_33_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026103622_34_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026103725_35_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026103932_36_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104010_37_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104208_38_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104244_39_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104328_40_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104358_41_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104526_42_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104612_43_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104625_44_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104803_45_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104817_46_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104825_47_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026104922_48_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026105153_49_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026105423_51_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026105733_52_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026105826_53_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026105857_54_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026110211_57_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026110330_58_2.png",
+          "exists": true
+        },
+        {
+          "target": "backend/restore/README.md",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026111358_59_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026111358_60_2.png",
+          "exists": true
+        },
+        {
+          "target": "../../materials/competitor-screenshots/微信图片_20261026111707_61_2.png",
+          "exists": true
+        },
+        {
+          "target": "../qa-2026-10-26/CHECKPOINT-MATRIX.md",
+          "exists": true
+        },
+        {
+          "target": "web-requirements-source-check.json",
+          "exists": true
+        },
+        {
+          "target": "backend/results.md",
+          "exists": true
+        }
+      ]
+    }
+  ],
+  "originalSources": [
+    {
+      "id": "W1",
+      "path": "materials/requirements/HR系统.docx",
+      "exists": true,
+      "expectedSha256": "639ab92ee532a782064d0ade7b71a3e94a26bea7ac1b76c871e91761088877d1",
+      "actualSha256": "639ab92ee532a782064d0ade7b71a3e94a26bea7ac1b76c871e91761088877d1",
+      "matches": true
+    },
+    {
+      "id": "W2",
+      "path": "materials/requirements/HR系统录入需求_简版_2026-10-14.docx",
+      "exists": true,
+      "expectedSha256": "9d692f13babeca157cf0402998344cc5bfd8fc0b4ec0ba0c6591ddadc79ae7ae",
+      "actualSha256": "9d692f13babeca157cf0402998344cc5bfd8fc0b4ec0ba0c6591ddadc79ae7ae",
+      "matches": true
+    },
+    {
+      "id": "S01",
+      "path": "materials/competitor-screenshots/微信图片_20261026102352_27_2.png",
+      "exists": true,
+      "expectedSha256": "303511032320a7283a9013ed0d61bcff9c908d1d251b7bc9a99e188271da9926",
+      "actualSha256": "303511032320a7283a9013ed0d61bcff9c908d1d251b7bc9a99e188271da9926",
+      "matches": true
+    },
+    {
+      "id": "S02",
+      "path": "materials/competitor-screenshots/微信图片_20261026102634_28_2.png",
+      "exists": true,
+      "expectedSha256": "0d77f8b36e428a7b064c4f54aa703b1c6534c12a06f802d0179ebca89cca2086",
+      "actualSha256": "0d77f8b36e428a7b064c4f54aa703b1c6534c12a06f802d0179ebca89cca2086",
+      "matches": true
+    },
+    {
+      "id": "S03",
+      "path": "materials/competitor-screenshots/微信图片_20261026102658_29_2.png",
+      "exists": true,
+      "expectedSha256": "704c363965b04437b21bc5f915d4129bbe3d71d6c8bc8456bb9fc81d1008ed5d",
+      "actualSha256": "704c363965b04437b21bc5f915d4129bbe3d71d6c8bc8456bb9fc81d1008ed5d",
+      "matches": true
+    },
+    {
+      "id": "S04",
+      "path": "materials/competitor-screenshots/微信图片_20261026102829_30_2.png",
+      "exists": true,
+      "expectedSha256": "cb741f3aafd51478ca644f2eb8544d718be5a281267444a208aef7d9b29ec4dd",
+      "actualSha256": "cb741f3aafd51478ca644f2eb8544d718be5a281267444a208aef7d9b29ec4dd",
+      "matches": true
+    },
+    {
+      "id": "S05",
+      "path": "materials/competitor-screenshots/微信图片_20261026103407_31_2.png",
+      "exists": true,
+      "expectedSha256": "44a326211537e30a33f08e7f3d46ba20f3a45dcfcf81437626da4c88435d90e4",
+      "actualSha256": "44a326211537e30a33f08e7f3d46ba20f3a45dcfcf81437626da4c88435d90e4",
+      "matches": true
+    },
+    {
+      "id": "S06",
+      "path": "materials/competitor-screenshots/微信图片_20261026103440_32_2.png",
+      "exists": true,
+      "expectedSha256": "9e64c95d40994073acd97fba45a835766e3807e1d303b2f3e443c44746b71c04",
+      "actualSha256": "9e64c95d40994073acd97fba45a835766e3807e1d303b2f3e443c44746b71c04",
+      "matches": true
+    },
+    {
+      "id": "S07",
+      "path": "materials/competitor-screenshots/微信图片_20261026103500_33_2.png",
+      "exists": true,
+      "expectedSha256": "2d815d3d4bb5a801599e3cb6af953d8096ff068418e3f67f1c1ea5278a29cca1",
+      "actualSha256": "2d815d3d4bb5a801599e3cb6af953d8096ff068418e3f67f1c1ea5278a29cca1",
+      "matches": true
+    },
+    {
+      "id": "S08",
+      "path": "materials/competitor-screenshots/微信图片_20261026103622_34_2.png",
+      "exists": true,
+      "expectedSha256": "efa9b034fb283b0b495ec25eab4ce92a7072005f5b35657776a86f8c0162b064",
+      "actualSha256": "efa9b034fb283b0b495ec25eab4ce92a7072005f5b35657776a86f8c0162b064",
+      "matches": true
+    },
+    {
+      "id": "S09",
+      "path": "materials/competitor-screenshots/微信图片_20261026103725_35_2.png",
+      "exists": true,
+      "expectedSha256": "cd9b9876d28a3153703a4ff7d1078d24f96d28c3164333e201b9f577dfb328a7",
+      "actualSha256": "cd9b9876d28a3153703a4ff7d1078d24f96d28c3164333e201b9f577dfb328a7",
+      "matches": true
+    },
+    {
+      "id": "S10",
+      "path": "materials/competitor-screenshots/微信图片_20261026103932_36_2.png",
+      "exists": true,
+      "expectedSha256": "ba6a39119fb8d63bd842eff9cc0933c1d025f2136ba0450ca47bbbf59031d27b",
+      "actualSha256": "ba6a39119fb8d63bd842eff9cc0933c1d025f2136ba0450ca47bbbf59031d27b",
+      "matches": true
+    },
+    {
+      "id": "S11",
+      "path": "materials/competitor-screenshots/微信图片_20261026104010_37_2.png",
+      "exists": true,
+      "expectedSha256": "0437186c286bfb5ddd032f3c97c0b03b5cbe165f70e9489dea58598fd64d3c2c",
+      "actualSha256": "0437186c286bfb5ddd032f3c97c0b03b5cbe165f70e9489dea58598fd64d3c2c",
+      "matches": true
+    },
+    {
+      "id": "S12",
+      "path": "materials/competitor-screenshots/微信图片_20261026104208_38_2.png",
+      "exists": true,
+      "expectedSha256": "5e49becaee48c4e0873f3381b3346afb01e6949d3f0be291aa53c9aafa84555e",
+      "actualSha256": "5e49becaee48c4e0873f3381b3346afb01e6949d3f0be291aa53c9aafa84555e",
+      "matches": true
+    },
+    {
+      "id": "S13",
+      "path": "materials/competitor-screenshots/微信图片_20261026104244_39_2.png",
+      "exists": true,
+      "expectedSha256": "bf194f4cad5e59ab369d511dfa1db95f8fc692b377648a14bea1dc5af2e8e4aa",
+      "actualSha256": "bf194f4cad5e59ab369d511dfa1db95f8fc692b377648a14bea1dc5af2e8e4aa",
+      "matches": true
+    },
+    {
+      "id": "S14",
+      "path": "materials/competitor-screenshots/微信图片_20261026104328_40_2.png",
+      "exists": true,
+      "expectedSha256": "444eb8200638ab77ce836f382745f922b31f7aff116b55f936f5085f4a273970",
+      "actualSha256": "444eb8200638ab77ce836f382745f922b31f7aff116b55f936f5085f4a273970",
+      "matches": true
+    },
+    {
+      "id": "S15",
+      "path": "materials/competitor-screenshots/微信图片_20261026104358_41_2.png",
+      "exists": true,
+      "expectedSha256": "c084f9a4d75756be9dd2bd34df4cb4ad5dd3ef46e0ec7746f2278d9daee5900b",
+      "actualSha256": "c084f9a4d75756be9dd2bd34df4cb4ad5dd3ef46e0ec7746f2278d9daee5900b",
+      "matches": true
+    },
+    {
+      "id": "S16",
+      "path": "materials/competitor-screenshots/微信图片_20261026104526_42_2.png",
+      "exists": true,
+      "expectedSha256": "dba10845d0a9191eb919a93645b9d63b82fca5445b8d9997ce15867456aa88cd",
+      "actualSha256": "dba10845d0a9191eb919a93645b9d63b82fca5445b8d9997ce15867456aa88cd",
+      "matches": true
+    },
+    {
+      "id": "S17",
+      "path": "materials/competitor-screenshots/微信图片_20261026104612_43_2.png",
+      "exists": true,
+      "expectedSha256": "222753d19d468972d9d8efd7c80d3e4a2bb3a683412bb26a99474c6174ab6bfb",
+      "actualSha256": "222753d19d468972d9d8efd7c80d3e4a2bb3a683412bb26a99474c6174ab6bfb",
+      "matches": true
+    },
+    {
+      "id": "S18",
+      "path": "materials/competitor-screenshots/微信图片_20261026104625_44_2.png",
+      "exists": true,
+      "expectedSha256": "315d14a98eaddbbae5df1d2d4154c5279613ac80c1df50fa86c23eb24dcc8010",
+      "actualSha256": "315d14a98eaddbbae5df1d2d4154c5279613ac80c1df50fa86c23eb24dcc8010",
+      "matches": true
+    },
+    {
+      "id": "S19",
+      "path": "materials/competitor-screenshots/微信图片_20261026104803_45_2.png",
+      "exists": true,
+      "expectedSha256": "1800d1af42d204ab22f078de32dac6a8be9525ab7ff671a05017baee6e3c0498",
+      "actualSha256": "1800d1af42d204ab22f078de32dac6a8be9525ab7ff671a05017baee6e3c0498",
+      "matches": true
+    },
+    {
+      "id": "S20",
+      "path": "materials/competitor-screenshots/微信图片_20261026104817_46_2.png",
+      "exists": true,
+      "expectedSha256": "a0702accce72186cf00b3d6a81b0340b14183100ed6870c3ab7551bb5b00aa57",
+      "actualSha256": "a0702accce72186cf00b3d6a81b0340b14183100ed6870c3ab7551bb5b00aa57",
+      "matches": true
+    },
+    {
+      "id": "S21",
+      "path": "materials/competitor-screenshots/微信图片_20261026104825_47_2.png",
+      "exists": true,
+      "expectedSha256": "94fe3ccf2aa9198ff490b77cc78288a9e603af00fa61775e047a00621354fab0",
+      "actualSha256": "94fe3ccf2aa9198ff490b77cc78288a9e603af00fa61775e047a00621354fab0",
+      "matches": true
+    },
+    {
+      "id": "S22",
+      "path": "materials/competitor-screenshots/微信图片_20261026104922_48_2.png",
+      "exists": true,
+      "expectedSha256": "c63fb55679909c44cd1673706203bc4a91396a6c06f27f79e7b3239a8ac6e3e7",
+      "actualSha256": "c63fb55679909c44cd1673706203bc4a91396a6c06f27f79e7b3239a8ac6e3e7",
+      "matches": true
+    },
+    {
+      "id": "S23",
+      "path": "materials/competitor-screenshots/微信图片_20261026105153_49_2.png",
+      "exists": true,
+      "expectedSha256": "17d3ca838f783b27aa5dd2b245b1837c4e1c9695e29a16834f46c0c83d0c764f",
+      "actualSha256": "17d3ca838f783b27aa5dd2b245b1837c4e1c9695e29a16834f46c0c83d0c764f",
+      "matches": true
+    },
+    {
+      "id": "S24",
+      "path": "materials/competitor-screenshots/微信图片_20261026105423_51_2.png",
+      "exists": true,
+      "expectedSha256": "4d29e8cf808966630e31472a60a60af333fb4beff5cd2abb2fbb8e3b5b36fe1c",
+      "actualSha256": "4d29e8cf808966630e31472a60a60af333fb4beff5cd2abb2fbb8e3b5b36fe1c",
+      "matches": true
+    },
+    {
+      "id": "S25",
+      "path": "materials/competitor-screenshots/微信图片_20261026105733_52_2.png",
+      "exists": true,
+      "expectedSha256": "32da17667f771a1e945d160f1f4cb7de8a3aa97d2382460b0f425b49258aeea2",
+      "actualSha256": "32da17667f771a1e945d160f1f4cb7de8a3aa97d2382460b0f425b49258aeea2",
+      "matches": true
+    },
+    {
+      "id": "S26",
+      "path": "materials/competitor-screenshots/微信图片_20261026105826_53_2.png",
+      "exists": true,
+      "expectedSha256": "925a8fd3bce7eb4ed14f477ef35aac59d2e23c598ed51770c71f40434cb4ad3a",
+      "actualSha256": "925a8fd3bce7eb4ed14f477ef35aac59d2e23c598ed51770c71f40434cb4ad3a",
+      "matches": true
+    },
+    {
+      "id": "S27",
+      "path": "materials/competitor-screenshots/微信图片_20261026105857_54_2.png",
+      "exists": true,
+      "expectedSha256": "ca8a31be36f983e5fb4caadc4c51d86cbe4ccd18baceb26edaf8f8684b820b8e",
+      "actualSha256": "ca8a31be36f983e5fb4caadc4c51d86cbe4ccd18baceb26edaf8f8684b820b8e",
+      "matches": true
+    },
+    {
+      "id": "S28",
+      "path": "materials/competitor-screenshots/微信图片_20261026110211_57_2.png",
+      "exists": true,
+      "expectedSha256": "19623887b50de25627a344a0a19e161f92dc2f7841c2e659fc1fa55890c9b742",
+      "actualSha256": "19623887b50de25627a344a0a19e161f92dc2f7841c2e659fc1fa55890c9b742",
+      "matches": true
+    },
+    {
+      "id": "S29",
+      "path": "materials/competitor-screenshots/微信图片_20261026110330_58_2.png",
+      "exists": true,
+      "expectedSha256": "f61967a53c56d99d73a77b4d9f324ee65c1863b9e2fcd929813f73407cc76894",
+      "actualSha256": "f61967a53c56d99d73a77b4d9f324ee65c1863b9e2fcd929813f73407cc76894",
+      "matches": true
+    },
+    {
+      "id": "S30",
+      "path": "materials/competitor-screenshots/微信图片_20261026111358_59_2.png",
+      "exists": true,
+      "expectedSha256": "6597b32c405d603775a9db532c540cabeeb16ad6d195e57386ee78a851972735",
+      "actualSha256": "6597b32c405d603775a9db532c540cabeeb16ad6d195e57386ee78a851972735",
+      "matches": true
+    },
+    {
+      "id": "S31",
+      "path": "materials/competitor-screenshots/微信图片_20261026111358_60_2.png",
+      "exists": true,
+      "expectedSha256": "271a8a7f7c480f533bc733a6923f739f15ada15ad5bf627352f54df61da741ea",
+      "actualSha256": "271a8a7f7c480f533bc733a6923f739f15ada15ad5bf627352f54df61da741ea",
+      "matches": true
+    },
+    {
+      "id": "S32",
+      "path": "materials/competitor-screenshots/微信图片_20261026111707_61_2.png",
+      "exists": true,
+      "expectedSha256": "833fdfab9b07bb51a1a12a4b27ed41e73189831780f2db485e2d3f331b21e4a2",
+      "actualSha256": "833fdfab9b07bb51a1a12a4b27ed41e73189831780f2db485e2d3f331b21e4a2",
+      "matches": true
+    }
+  ],
+  "coverage": {
+    "originals": 103,
+    "uniqueOriginals": 103,
+    "checkpoints": 181,
+    "uniqueCheckpoints": 181,
+    "screenshotCount": 32,
+    "originalIdsMatchPreviousExactly": true,
+    "checkpointIdsMatchPreviousExactly": true,
+    "markdownOriginalRows": 103,
+    "markdownScreenshotRows": 32,
+    "markdownUniqueCheckpointIds": 181,
+    "historicalExcerptMismatches": [],
+    "passes": true
+  },
+  "reviewInputVerification": {
+    "inputManifestSha256": "773d2a8859678b55e07b507571fa557ceaca508f04029d2c98960cdfbc8a87d3",
+    "count": 36,
+    "includes": {
+      "productionAndAssets": 35,
+      "singleWebComponentTest": 1,
+      "AndroidInstrumentationTests": 0
+    },
+    "allMatch": true,
+    "files": [
+      {
+        "path": "messages/en.json",
+        "expectedSha256": "36d2cbc76c78403f193b0e4fb428935b2676a8b2007e9cfd67e05767608a935c",
+        "actualSha256": "36d2cbc76c78403f193b0e4fb428935b2676a8b2007e9cfd67e05767608a935c",
+        "matches": true
+      },
+      {
+        "path": "messages/zh.json",
+        "expectedSha256": "0a3a3f9440d5e1e1ea1790175270a746b5ae0f0eea1d8e13a3ee54b406aa1c55",
+        "actualSha256": "0a3a3f9440d5e1e1ea1790175270a746b5ae0f0eea1d8e13a3ee54b406aa1c55",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/build.gradle.kts",
+        "expectedSha256": "23920cc597750ac97baed6f700189ec12908558502153bdffd3fc12fdda8feff",
+        "actualSha256": "23920cc597750ac97baed6f700189ec12908558502153bdffd3fc12fdda8feff",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceCorrections.kt",
+        "expectedSha256": "f2a6834a37b330ea7eed5af12838bcee66e67d28c05343ee55621aefdafaa879",
+        "actualSha256": "f2a6834a37b330ea7eed5af12838bcee66e67d28c05343ee55621aefdafaa879",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceScreen.kt",
+        "expectedSha256": "6d9dbee264511e47d8edc6cd04a7b70e9ba1d98ebb40f45aaf9ec3333c068adb",
+        "actualSha256": "6d9dbee264511e47d8edc6cd04a7b70e9ba1d98ebb40f45aaf9ec3333c068adb",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/InboxScreen.kt",
+        "expectedSha256": "d58edf29efc8ff8b07ea46481617fc43bbafcc61746c001a6a79f64002a800f5",
+        "actualSha256": "d58edf29efc8ff8b07ea46481617fc43bbafcc61746c001a6a79f64002a800f5",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveOverview.kt",
+        "expectedSha256": "608563c30830ff5fc0ca64e2922c1e8452ffa000d19678459512246d5dc29043",
+        "actualSha256": "608563c30830ff5fc0ca64e2922c1e8452ffa000d19678459512246d5dc29043",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveScreen.kt",
+        "expectedSha256": "e7f233c4d76229adf014067b6c6bc7ae20facf887fadc6524f5ca5ce021ccfca",
+        "actualSha256": "e7f233c4d76229adf014067b6c6bc7ae20facf887fadc6524f5ca5ce021ccfca",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+        "expectedSha256": "141728dea65fd0caeaabf2d87587d753c03a0cb145f6a8bc9e6c600434cc239e",
+        "actualSha256": "141728dea65fd0caeaabf2d87587d753c03a0cb145f6a8bc9e6c600434cc239e",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassTheme.kt",
+        "expectedSha256": "b912cdd76b30b290877e0dd1757cc9703d69facd50e98c35289c2e5b9a6caa40",
+        "actualSha256": "b912cdd76b30b290877e0dd1757cc9703d69facd50e98c35289c2e5b9a6caa40",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassVisuals.kt",
+        "expectedSha256": "52e0a103d219145f115bacd727c9aff4d7b904e1e8c6f8ef31e2c31c3d8b3683",
+        "actualSha256": "52e0a103d219145f115bacd727c9aff4d7b904e1e8c6f8ef31e2c31c3d8b3683",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/EntitlementScreen.kt",
+        "expectedSha256": "0c111f573c5b41c1eb6ad15e87b0fcf15b4155d4ca82cdba08b1436825480634",
+        "actualSha256": "0c111f573c5b41c1eb6ad15e87b0fcf15b4155d4ca82cdba08b1436825480634",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/holiday/HolidayScreen.kt",
+        "expectedSha256": "c437f990835c724784a41c451fd8ed95ee1aef3899b3dfc92aabc89bba8d784b",
+        "actualSha256": "c437f990835c724784a41c451fd8ed95ee1aef3899b3dfc92aabc89bba8d784b",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/AdjustmentScreen.kt",
+        "expectedSha256": "b274080ef671a8a15e2a13833596eac54ec5f05024129447778427a3a5fee118",
+        "actualSha256": "b274080ef671a8a15e2a13833596eac54ec5f05024129447778427a3a5fee118",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollScreen.kt",
+        "expectedSha256": "c6789d5c5970b531c135482baf89797340ae5c34b4d53bd26bd726ffd10bb54d",
+        "actualSha256": "c6789d5c5970b531c135482baf89797340ae5c34b4d53bd26bd726ffd10bb54d",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/planning/PlanningScreen.kt",
+        "expectedSha256": "24e4b332914d98224c6528bdc47232db8f4bdcc2422184622947fa717b579a87",
+        "actualSha256": "24e4b332914d98224c6528bdc47232db8f4bdcc2422184622947fa717b579a87",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/roster/RosterScreen.kt",
+        "expectedSha256": "4131877e588236ecff2e37adb12e4e5ae90152b15c8d581e92dc22e9abe0b3ec",
+        "actualSha256": "4131877e588236ecff2e37adb12e4e5ae90152b15c8d581e92dc22e9abe0b3ec",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/timebatch/TimeBatchScreen.kt",
+        "expectedSha256": "3b54c61e7f3cc0d24793207b7db5145d356e9431ea7ad013ddae29787eda2b74",
+        "actualSha256": "3b54c61e7f3cc0d24793207b7db5145d356e9431ea7ad013ddae29787eda2b74",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/worklimit/WorkLimitScreen.kt",
+        "expectedSha256": "f1d5f2cc9d394ed65e8ce6909cb6fe0a1fe67b1db98f51eb6c8fa2106d1a56cc",
+        "actualSha256": "f1d5f2cc9d394ed65e8ce6909cb6fe0a1fe67b1db98f51eb6c8fa2106d1a56cc",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/WorkQuantityScreen.kt",
+        "expectedSha256": "0e5cc9c84603350366681fe9dc973c0f5d1195ce34937a4171a9a4b9c3f6156f",
+        "actualSha256": "0e5cc9c84603350366681fe9dc973c0f5d1195ce34937a4171a9a4b9c3f6156f",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/res/drawable-nodpi/workday_hero.png",
+        "expectedSha256": "ea4f9a4b0dd0e79db6a559504d0d3440594eac21d1205794592771a5cdfb8e05",
+        "actualSha256": "ea4f9a4b0dd0e79db6a559504d0d3440594eac21d1205794592771a5cdfb8e05",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/res/drawable-nodpi/workspace_empty.png",
+        "expectedSha256": "3571752da79b46dd4e90eac9bdad95fe027c1a02783cbe374c7f078e46f5e71a",
+        "actualSha256": "3571752da79b46dd4e90eac9bdad95fe027c1a02783cbe374c7f078e46f5e71a",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/res/values-zh/strings.xml",
+        "expectedSha256": "a1fc69101ed7b44190b23ab0580940f820fc86fc0c739a200449cf7385382826",
+        "actualSha256": "a1fc69101ed7b44190b23ab0580940f820fc86fc0c739a200449cf7385382826",
+        "matches": true
+      },
+      {
+        "path": "mobile/android/app/src/main/res/values/strings.xml",
+        "expectedSha256": "8ca3c09655006473a1e1862dfff0b7e8d59c6b2e2998cc4718d5317599ed722e",
+        "actualSha256": "8ca3c09655006473a1e1862dfff0b7e8d59c6b2e2998cc4718d5317599ed722e",
+        "matches": true
+      },
+      {
+        "path": "public/illustrations/hr/workday-hero.png",
+        "expectedSha256": "ea4f9a4b0dd0e79db6a559504d0d3440594eac21d1205794592771a5cdfb8e05",
+        "actualSha256": "ea4f9a4b0dd0e79db6a559504d0d3440594eac21d1205794592771a5cdfb8e05",
+        "matches": true
+      },
+      {
+        "path": "public/illustrations/hr/workspace-empty.png",
+        "expectedSha256": "3571752da79b46dd4e90eac9bdad95fe027c1a02783cbe374c7f078e46f5e71a",
+        "actualSha256": "3571752da79b46dd4e90eac9bdad95fe027c1a02783cbe374c7f078e46f5e71a",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/hr.css",
+        "expectedSha256": "826fb0885df1fe3712e3cad352ddbd35224d16a51d30d692b37703d77f2a429b",
+        "actualSha256": "826fb0885df1fe3712e3cad352ddbd35224d16a51d30d692b37703d77f2a429b",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/leave-workspace.tsx",
+        "expectedSha256": "1241f265f2845449aa9bb54d5ba6231205d5bcf2b5d12f24e5bec89848fa8223",
+        "actualSha256": "1241f265f2845449aa9bb54d5ba6231205d5bcf2b5d12f24e5bec89848fa8223",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/leave-workspace/common.tsx",
+        "expectedSha256": "39be70720121b5abeea709c5651642f2d8f5ce00ca33b556dba3caa355522f7a",
+        "actualSha256": "39be70720121b5abeea709c5651642f2d8f5ce00ca33b556dba3caa355522f7a",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/payroll-settlement/actions.tsx",
+        "expectedSha256": "c1ad37004dcff28efa818c065dea9792dabde219ceb1b9bc6dccc86d30199c52",
+        "actualSha256": "c1ad37004dcff28efa818c065dea9792dabde219ceb1b9bc6dccc86d30199c52",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/workspace.tsx",
+        "expectedSha256": "609d5681a6b958258638c18c49e5e0de8faee9c2bacc2feb608097bb24458d04",
+        "actualSha256": "609d5681a6b958258638c18c49e5e0de8faee9c2bacc2feb608097bb24458d04",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/workspace/overview.tsx",
+        "expectedSha256": "86f6973aa0f5eb305ade46d08de5d5197b13c65782c4376bcd87eb8e2fe6286f",
+        "actualSha256": "86f6973aa0f5eb305ade46d08de5d5197b13c65782c4376bcd87eb8e2fe6286f",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/workspace/primitives.tsx",
+        "expectedSha256": "a9f34a6096b4bdcbb02f4a421f10c89356e84bf0e291b263b19b854a491850d9",
+        "actualSha256": "a9f34a6096b4bdcbb02f4a421f10c89356e84bf0e291b263b19b854a491850d9",
+        "matches": true
+      },
+      {
+        "path": "src/components/hr/workspace-visual.tsx",
+        "expectedSha256": "454279ef1ca485ba945955f31688f1872589a98a11fa8e022853768ca16a26b3",
+        "actualSha256": "454279ef1ca485ba945955f31688f1872589a98a11fa8e022853768ca16a26b3",
+        "matches": true
+      },
+      {
+        "path": "src/styles/globals.css",
+        "expectedSha256": "868f21e82c0ac7d99e0f16cad57a51cb317e8d4f4f1837f8420fd339d31d34a1",
+        "actualSha256": "868f21e82c0ac7d99e0f16cad57a51cb317e8d4f4f1837f8420fd339d31d34a1",
+        "matches": true
+      },
+      {
+        "path": "tests/hr-web-action-visibility.test.ts",
+        "expectedSha256": "207dd93ab06df827027da912d9545d17c248b297990bba9a0e8a130f8fdab213",
+        "actualSha256": "207dd93ab06df827027da912d9545d17c248b297990bba9a0e8a130f8fdab213",
+        "matches": true
+      }
+    ]
+  },
+  "oldC3Web": {
+    "archiveCaptureCount": 61,
+    "archiveScreenshotMatches": 61,
+    "journalShape": [
+      "sourceCommit",
+      "serverCandidate",
+      "base",
+      "scope",
+      "events"
+    ],
+    "claim": "61 old-C3 evidence points; not the new visual build and not 61 complete business cases.",
+    "eventsCount": 61
+  },
+  "stableFilesChangedDuringCheck": [],
+  "documentCorrection": {
+    "file": "docs/full-acceptance-2026-10-28/web-requirements-review.md",
+    "sha256": "a4718eb24f5d82a3f7a1ac261f23b256bc5bff880b13354e4bcbeee001194f8b",
+    "businessSource": "src/modules/hr/leave-entitlements/revocations.ts prepareRevocationRefund: EntitlementQuantity minute/day, reverse_used, original_lots/legacy_balance; expired lots retain original expiry. Pending withdrawal/rejection releases original reserved leave.",
+    "meaning": "Leave entitlement returned/released; no cash transfer implied."
+  },
+  "failures": [],
+  "additionalReviewInputVerification": {
+    "inputManifestSha256": "1ffe6c4b3fd953c6dccab4f6a514bebf7a8ac3027c91e33ee5ddc78b6670c234",
+    "first36InputManifestPreserved": true,
+    "count": 3,
+    "allMatch": true,
+    "files": [
+      {
+        "path": "src/blocks/hr/foreman-workspace.tsx",
+        "expectedSha256": "b4618d411a853ceade4151bf8f4f7de0d4953d4cf84b46a13c471e83d3cfd8ca",
+        "actualSha256": "b4618d411a853ceade4151bf8f4f7de0d4953d4cf84b46a13c471e83d3cfd8ca",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/foreman-navigation.tsx",
+        "expectedSha256": "4e19896a918e82e630749f208d0ecb3dd21b63b0d416f00c508c2adcc572bcc8",
+        "actualSha256": "4e19896a918e82e630749f208d0ecb3dd21b63b0d416f00c508c2adcc572bcc8",
+        "matches": true
+      },
+      {
+        "path": "src/blocks/hr/workspace/navigation.tsx",
+        "expectedSha256": "8e253ee20b4db86c64009f33aa1418c5e3571c287bb69da0b129ccfee4b43f07",
+        "actualSha256": "8e253ee20b4db86c64009f33aa1418c5e3571c287bb69da0b129ccfee4b43f07",
+        "matches": true
+      }
+    ]
+  }
+}

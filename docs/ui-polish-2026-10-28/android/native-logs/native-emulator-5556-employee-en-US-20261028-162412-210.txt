@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveManagedLeaveQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveManagedLeaveQaTest:
+INSTRUMENTATION_STATUS: test=policyPreviewWithdrawalStagesBalancesAndPrivateCalendar
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveManagedLeaveQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.QaUi.waitFor(QaUi.kt:28)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(LiveManagedLeaveQaTest.kt:66)
+
+INSTRUMENTATION_STATUS: stream=
+Error in policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(com.workpasshub.android.LiveManagedLeaveQaTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.QaUi.waitFor(QaUi.kt:28)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(LiveManagedLeaveQaTest.kt:66)
+
+INSTRUMENTATION_STATUS: test=policyPreviewWithdrawalStagesBalancesAndPrivateCalendar
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 83.295
+There was 1 failure:
+1) policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(com.workpasshub.android.LiveManagedLeaveQaTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.QaUi.waitFor(QaUi.kt:28)
+	at com.workpasshub.android.LiveManagedLeaveQaTest.policyPreviewWithdrawalStagesBalancesAndPrivateCalendar(LiveManagedLeaveQaTest.kt:66)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

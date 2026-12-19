@@ -1,0 +1,64 @@
+param([Parameter(Mandatory=$true)][string]$AdbPath,[string]$ServerCandidate='candidate1')
+$ErrorActionPreference='Stop'
+$repo=(Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
+Set-Location $repo
+$directory=Join-Path $repo 'work/m3b1/android'
+$settings=Get-Content -LiteralPath (Join-Path $directory 'upgrade-private-args.json') -Raw | ConvertFrom-Json
+$casePath=Join-Path $directory 'upgrade-cases.json'
+$cases=Get-Content -LiteralPath $casePath -Raw | ConvertFrom-Json
+if($settings.server -ne 'http://127.0.0.1:3108' -or $cases.companyId -ne $settings.companyId -or $cases.status -ne 'seeded-by-real-http'){throw 'Explicit isolated upgrade fixture required'}
+if((& $AdbPath -s emulator-5554 shell getprop ro.kernel.qemu).Trim() -ne '1'){throw 'Emulator only'}
+$oldMain=Join-Path $repo 'work/m3a/android/candidate04-main/app-debug.apk'
+$oldTest=Join-Path $repo 'work/m3a/android/candidate04-main/app-debug-androidTest.apk'
+if((Get-FileHash -LiteralPath $oldMain -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'a2c52e029a23db30f15bff4307dd27cdf5f192f39d7693f2589dc4fbf3f97c50'){throw 'Archived main APK differs'}
+if((Get-FileHash -LiteralPath $oldTest -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6aafdaeb0a1909e2d6b6032f2393602b72969e9894fe198b2e6a58bc14c51bf4'){throw 'Archived instrumentation APK differs'}
+& $AdbPath -s emulator-5554 install -r -d $oldMain
+if($LASTEXITCODE -ne 0){throw 'Old APK install failed'}
+& $AdbPath -s emulator-5554 install -r $oldTest
+if($LASTEXITCODE -ne 0){throw 'Old test APK install failed'}
+$external='/sdcard/Android/data/com.workpasshub.android.debug/files'
+$attempt=Get-Date -Format 'yyyyMMdd-HHmmss'
+$log=Join-Path $directory "upgrade-old012-$attempt.txt"
+$dropProof=Join-Path $directory "drop-response-zh-CN-upgrade-$attempt.ndjson"
+$proxy=$null
+& $AdbPath -s emulator-5554 shell am force-stop com.workpasshub.android.debug
+& $AdbPath -s emulator-5554 shell cmd locale set-app-locales com.workpasshub.android.debug --user 0 --locales zh-CN
+& $AdbPath -s emulator-5554 shell mkdir -p $external
+& $AdbPath -s emulator-5554 push $casePath "$external/qa-m3a-cases.json" | Out-Null
+if($LASTEXITCODE -ne 0){throw 'Case upload failed'}
+$argsRemote=@('am','instrument','-w','-r','-e','class','com.workpasshub.android.LivePayrollSettlementQaTest#lostAcknowledgementResponseRetainsExactEncryptedIntent','-e','phase','lose','-e','attempt',$attempt)
+foreach($key in @('server','payrollSettlement','employeeEmail','financeEmail','password','companyId','companyName')){$argsRemote+=@('-e',$key,[string]$settings.$key)}
+$argsRemote+='com.workpasshub.android.debug.test/androidx.test.runner.AndroidJUnitRunner'
+$remote=($argsRemote|ForEach-Object{if($_.Contains("'") -or $_.Contains('"')){throw 'Quotes unsupported in local QA arguments'};"'$_'"}) -join ' '
+try{
+ $port=3113..3199|Where-Object{-not(Get-NetTCPConnection -LocalPort $_ -State Listen -ErrorAction SilentlyContinue)}|Select-Object -First 1
+ if(-not $port){throw 'No free local QA port'}
+ $script=Join-Path $repo 'mobile/android/qa/m3b1-drop-response-proxy.cjs'
+ $argv=@(('"'+$script+'"'),"port=$port",'upstream=3188',('company='+$settings.companyId),'action=acknowledge',('"log='+$dropProof+'"'))
+ $proxy=Start-Process -FilePath (Get-Command node).Source -ArgumentList $argv -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $directory "upgrade-proxy-$attempt.stdout.txt") -RedirectStandardError (Join-Path $directory "upgrade-proxy-$attempt.stderr.txt")
+ for($i=0;$i -lt 30;$i++){if((Test-Path $dropProof) -and ((Get-Content -LiteralPath $dropProof -Raw) -match '"event":"proxy_ready"')){break};$proxy.Refresh();if($proxy.HasExited){throw 'Own proxy did not start'};Start-Sleep -Milliseconds 100}
+ if(-not(Test-Path $dropProof) -or ((Get-Content -LiteralPath $dropProof -Raw) -notmatch '"event":"proxy_ready"')){throw 'Own proxy startup timed out'}
+ & $AdbPath -s emulator-5554 reverse tcp:3108 "tcp:$port"
+ # Never print the private command or its arguments.
+ $output=& $AdbPath -s emulator-5554 shell $remote
+ $output|Set-Content -LiteralPath $log
+ $output|Write-Output
+ $passed=(($output -join "`n") -match 'OK \(1 test\)')
+ $drops=@(Get-Content -LiteralPath $dropProof|ForEach-Object{$_|ConvertFrom-Json}|Where-Object{$_.event -eq 'response_truncated_after_upstream_commit'})
+ if($drops.Count -ne 1){$passed=$false}
+ $evidence=Join-Path $directory "upgrade-old012-$attempt-evidence"
+ New-Item -ItemType Directory -Path $evidence -Force|Out-Null
+ $names=@(& $AdbPath -s emulator-5554 shell ls "$external/"|ForEach-Object{$_.Trim()}|Where-Object{$_.StartsWith("qa-m3a-lose-zh-$attempt-") -and $_ -match '^qa-[A-Za-z0-9_.-]+\.png$'})
+ foreach($name in $names){& $AdbPath -s emulator-5554 pull "$external/$name" (Join-Path $evidence $name)|Out-Null}
+ if($names.Count -eq 0){$passed=$false}
+ if($passed){
+   & $AdbPath -s emulator-5554 shell cp "$external/qa-m3a-recovery-proof.json" "$external/qa-m3b1-recovery-proof.json"
+   if($LASTEXITCODE -ne 0){throw 'Hash-only compatibility proof copy failed'}
+   & $AdbPath -s emulator-5554 pull "$external/qa-m3a-recovery-proof.json" (Join-Path $evidence 'old012-recovery-proof.json')|Out-Null
+ }
+ [ordered]@{attempt=$attempt;phase='old012-unknown-before-upgrade';passed=$passed;serverCandidate=$ServerCandidate;hostPort=3188;archivedMainSha256=(Get-FileHash -LiteralPath $oldMain -Algorithm SHA256).Hash.ToLowerInvariant();archivedTestSha256=(Get-FileHash -LiteralPath $oldTest -Algorithm SHA256).Hash.ToLowerInvariant();caseSha256=(Get-FileHash -LiteralPath $casePath -Algorithm SHA256).Hash.ToLowerInvariant();screenshotCount=$names.Count;proofCopy='Only the original hash-only QA receipt comparison file is copied to the new test name; encrypted application request is not modified'}|ConvertTo-Json -Compress|Add-Content (Join-Path $directory 'upgrade-attempts.ndjson')
+ if(-not $passed){throw 'Old 0.12 real lost-response stage failed; preserved evidence'}
+}finally{
+ & $AdbPath -s emulator-5554 reverse tcp:3108 tcp:3188
+ if($proxy -and -not $proxy.HasExited){Stop-Process -Id $proxy.Id}
+}

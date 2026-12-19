@@ -1,0 +1,18 @@
+✔ default company access accepts unassigned raw attendance without granting payroll assignment (193.5199ms)
+✔ explicit empty access retains raw evidence for review and never creates an open clock (155.6744ms)
+✔ prepared admissions reject revocation and site-stop races atomically, with no partial raw evidence (271.8344ms)
+✔ denied preparation cannot commit a stale denial after HR grants access (141.5273ms)
+✔ forged sites and employee IDs cannot create cross-tenant or unrelated raw records (185.111ms)
+✔ revocation and stop preserve original-site break ending and clock-out, but block new break starts (380.1392ms)
+✔ cross-midnight 35-hour shifts close after revocation; changed session/site and overlong shifts remain held (286.367ms)
+✔ offline retry after revocation replays the original receipt and conflicting payload cannot overwrite evidence (148.2212ms)
+✔ online location freshness uses server time while offline fixes use capture time and preserve independent GPS evidence (174.4741ms)
+✔ closing after revocation still requires the configured location evidence and retains the failed capture for review (220.1603ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16347.0803

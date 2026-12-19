@@ -1,0 +1,70 @@
+EXCERPT ONLY. Original work/m3a/hr-candidate2.txt SHA256 ddeea471c31e4aad47af36c89e1db9d55daa1f11c010d844bf41b792817ace61
+C2 full run: 939 tests, 933 passed, 6 failed. Five bank/operations fixture failures below; sixth access fixture is root-owned. This is not a successful full run.
+
+✖ failing tests:
+
+test at tests\hr-bank-export.test.ts:1:9637
+✖ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (107.628ms)
+  Error [HrError]: Another regular payroll already exists for this person and month. Resolve the existing payroll first.
+      at preparePayrollPeriod (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:45:11)
+      at async Module.prepareLegacyPayrollWrite (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:128:15)
+      at async write (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\write.ts:207:23)
+      at async payroll (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:146:13)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:372:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }
+
+test at tests\hr-bank-export.test.ts:1:17952
+✖ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (136.2226ms)
+  Error [HrError]: Another regular payroll already exists for this person and month. Resolve the existing payroll first.
+      at preparePayrollPeriod (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:45:11)
+      at async Module.prepareLegacyPayrollWrite (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:128:15)
+      at async write (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\write.ts:207:23)
+      at async payroll (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:146:13)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:709:18)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }
+
+test at tests\hr-bank-export.test.ts:1:21750
+✖ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (146.5634ms)
+  Error [HrError]: Another regular payroll already exists for this person and month. Resolve the existing payroll first.
+      at preparePayrollPeriod (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:45:11)
+      at async Module.prepareLegacyPayrollWrite (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:128:15)
+      at async write (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\write.ts:207:23)
+      at async payroll (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:146:13)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:860:18)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }
+
+test at tests\hr-bank-export.test.ts:1:24187
+✖ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (137.4348ms)
+  Error [HrError]: Another regular payroll already exists for this person and month. Resolve the existing payroll first.
+      at preparePayrollPeriod (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:45:11)
+      at async Module.prepareLegacyPayrollWrite (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:128:15)
+      at async write (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\write.ts:207:23)
+      at async payroll (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:146:13)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-bank-export.test.ts:952:18)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }
+
+test at tests\hr-operations.test.ts:1:7080
+✖ concurrent allocation, payment retries and reversals cannot overspend (165.7847ms)
+  Error [HrError]: Another regular payroll already exists for this person and month. Resolve the existing payroll first.
+      at preparePayrollPeriod (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:45:11)
+      at async Module.prepareLegacyPayrollWrite (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\period.ts:128:15)
+      at async write (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\write.ts:207:23)
+      at async payroll (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-operations.test.ts:145:18)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-operations.test.ts:293:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }
+

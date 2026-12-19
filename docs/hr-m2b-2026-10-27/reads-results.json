@@ -1,0 +1,199 @@
+{
+  "baselineCommit": "66afe34c3dddb3991a90b8ac49a9d55e6b4dded0",
+  "status": "passed_service_scope_only",
+  "distinctCases": 13,
+  "executions": 26,
+  "sqlite": {
+    "passed": 13,
+    "failed": 0
+  },
+  "d1": {
+    "passed": 13,
+    "failed": 0
+  },
+  "verificationLayer": "Isolated synthetic real service/database calls on SQLite and local D1; not TCP/browser/device/location/liveness verification.",
+  "sourceFiles": [
+    {
+      "path": "src/modules/hr/attendance/reads.ts",
+      "sha256": "4d3caa86319fe05a49c8ad1790120eb9b79df96ebbed75c018d2bd5feeb95cc3"
+    },
+    {
+      "path": "tests/hr-attendance-reads.test.ts",
+      "sha256": "48af64917b9f54006b0d2aba9c9da0f6414e1a57372b0114dc09193f4fd01bcd"
+    }
+  ],
+  "logs": [
+    {
+      "database": "sqlite",
+      "path": "backend/day-fingerprint-sqlite-final-2.txt",
+      "sha256": "0006c482f2ae85d38df3f7c35f3b7a5edfa91adea33d5d12fbb344285ac7d140",
+      "combinedRunCases": 36,
+      "readsSubsetCases": 13,
+      "durationMs": 31092.0403
+    },
+    {
+      "database": "d1",
+      "path": "backend/day-fingerprint-d1-final.txt",
+      "sha256": "b5c3d8947331604f0ac76f76770940efc4c85ebb2d60ee1c11427ffc446bf2a8",
+      "combinedRunCases": 36,
+      "readsSubsetCases": 13,
+      "durationMs": 144881.6662
+    }
+  ],
+  "cases": [
+    {
+      "id": "R01",
+      "name": "event pagination counts only rows readable at both original and corrected scopes",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 261,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "原始/有效日期工地均授权后计算总数与offset；隐藏行不令整页403。"
+    },
+    {
+      "id": "R02",
+      "name": "cross-date raw session rows are expanded as a whole and never paired from a visible fragment",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 293,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "按命中sessionKey取完整跨原始业务日组；无权时整个组不可见，授权后闭合8小时。"
+    },
+    {
+      "id": "R03",
+      "name": "32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 314,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "32小时跨3日会话必须有中间日权限；隐藏组不进入total或分页。"
+    },
+    {
+      "id": "R04",
+      "name": "a caller session-key collision across two people cannot merge exact session details",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 335,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "两人使用同clientSessionId时精确详情不混组，单人列表仍独立。"
+    },
+    {
+      "id": "R05",
+      "name": "month marks a mixed unauthorized source day outside scope without failing other days",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 357,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "含隐藏更正来源的日期仅outside_scope，不令其他有权日期一起失败。"
+    },
+    {
+      "id": "R06",
+      "name": "live month metrics and anomaly filtering work before any calculation is saved",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 376,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "未保存任何计算也返回late/early/short和过滤；OT总量不能抵消计划内短工。"
+    },
+    {
+      "id": "R07",
+      "name": "a mid-shift actual break remains short work despite equal total minutes and no late or early boundary",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 411,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "中段实际休息产生缺工；即使OT令净总量等于应工作量，也不冒充计划全部完成。"
+    },
+    {
+      "id": "R08",
+      "name": "absence candidates require past planned work; rest, full approved leave and future days do not become absence",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 428,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "过去已计划工作日无证据仅absence_candidate；休息日/已批全天假/未来日期不虚报。"
+    },
+    {
+      "id": "R09",
+      "name": "held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 471,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "待核证据、未闭合段、未排班、已确认未工作分别保留未知值/状态。"
+    },
+    {
+      "id": "R10",
+      "name": "correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 505,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "correction基底指纹与含规则等的calculation复合指纹分开；GET不保存计算快照。"
+    },
+    {
+      "id": "R11",
+      "name": "revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 527,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "撤派工/停用成员后旧ctx拒绝；财务无普通考勤权；外公司精确ID拒绝。"
+    },
+    {
+      "id": "R12",
+      "name": "a previous-business-date overnight shift is not an absence candidate before its scheduled end",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 555,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "昨日业务日夜班未到次日下班时间，不提前列缺勤候选。"
+    },
+    {
+      "id": "R13",
+      "name": "day-source collection read rejects a concurrent stream revision change",
+      "file": "tests/hr-attendance-reads.test.ts",
+      "line": 578,
+      "sqlite": "passed",
+      "d1": "passed",
+      "assertions": "在stream读取之间真实推进revision，daySource以409拒绝，避免旧rows+新revision。"
+    }
+  ],
+  "firstAttempts": "Initial fixture failures used duplicate shift code and nonexistent membership.status; corrected then all cases rerun. Failed scratch logs retained in ignored work/m2b.",
+  "remaining": [
+    "Actual Web and Android business UI verification is separate.",
+    "One full month of live calculation took around 8–9 seconds on local D1 in these tests; not a production load benchmark."
+  ],
+  "preFingerprintFixEvidence": {
+    "sourceFiles": [
+      {
+        "path": "src/modules/hr/attendance/reads.ts",
+        "sha256": "033d827a9c05dfff5b35b83e5838190c06a124ea192580f77ac1854f95c8bf55"
+      },
+      {
+        "path": "tests/hr-attendance-reads.test.ts",
+        "sha256": "48af64917b9f54006b0d2aba9c9da0f6414e1a57372b0114dc09193f4fd01bcd"
+      }
+    ],
+    "logs": [
+      {
+        "path": "reads/reads-sqlite.txt",
+        "sha256": "85e5b1e8a116a25659f2f6cd2fcc4ea40866d71b3e909a433def2f2772d96dd0",
+        "durationMs": 12297.6912
+      },
+      {
+        "path": "reads/reads-d1.txt",
+        "sha256": "5ec2e2264bab0b1d1426adc6732e8450145f036760a395cfc0387392a22b7f50",
+        "durationMs": 105005.1804
+      }
+    ],
+    "description": "Historical 13-case standalone read runs before the cross-date business fingerprint fix. Kept separately; not evidence for the changed runtime."
+  },
+  "refreshedAfter": "Business-day fingerprint/global CAS separation and historical calculation lookup fix",
+  "runScope": "Each current combined run executes 23 main-chain plus the same 13 read cases, 36 total. This report claims only its 13-case subset per database, not 36 new read tests.",
+  "typecheck": {
+    "path": "backend/day-fingerprint-tsc-final.txt",
+    "exitCode": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

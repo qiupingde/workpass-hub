@@ -1,0 +1,70 @@
+{
+  "serverBuild": "candidate4",
+  "method": "real-HTTP-read-only-auxiliary-not-native-UI",
+  "at": "2026-10-27T12:28:12.110Z",
+  "count": 13,
+  "checks": [
+    {
+      "name": "foreman_authorized_exact_usage",
+      "passed": true
+    },
+    {
+      "name": "cross_site_aggregate_has_no_hidden_source_ids",
+      "passed": true
+    },
+    {
+      "name": "hidden_site_known_id_does_not_grant_usage",
+      "passed": true,
+      "httpStatus": 404
+    },
+    {
+      "name": "cross_company_known_timesheet_denied",
+      "passed": true,
+      "httpStatus": 404
+    },
+    {
+      "name": "employee_cannot_open_bulk_management",
+      "passed": true,
+      "httpStatus": 403
+    },
+    {
+      "name": "employee_own_exact_usage_still_readable",
+      "passed": true
+    },
+    {
+      "name": "approved_exception_consumed_api-review-attendance-en.json",
+      "passed": true,
+      "action": "attendance.drafts.create"
+    },
+    {
+      "name": "approved_exception_consumed_api-review-attendance-zh.json",
+      "passed": true,
+      "action": "attendance.drafts.create"
+    },
+    {
+      "name": "approved_exception_consumed_api-review-en.json",
+      "passed": true,
+      "action": "time.submit"
+    },
+    {
+      "name": "approved_exception_consumed_api-review-final-recover.json",
+      "passed": true,
+      "action": "time.submit"
+    },
+    {
+      "name": "approved_exception_consumed_api-review-unit-en.json",
+      "passed": true,
+      "action": "batch.unit.submit"
+    },
+    {
+      "name": "approved_exception_consumed_api-review-unit-zh.json",
+      "passed": true,
+      "action": "batch.unit.submit"
+    },
+    {
+      "name": "approved_exception_consumed_api-review-zh.json",
+      "passed": true,
+      "action": "time.submit"
+    }
+  ]
+}

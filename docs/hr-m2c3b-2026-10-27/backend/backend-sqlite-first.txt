@@ -1,0 +1,114 @@
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (1061.1879ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (307.8459ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (415.2554ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (428.2862ms)
+✖ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (491.818ms)
+✖ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (728.5549ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (380.3412ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (606.5575ms)
+✖ BE09 confirming bound self is forbidden even when a different HR created the statement (383.8121ms)
+✖ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (352.448ms)
+✖ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (292.5207ms)
+✖ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (227.852ms)
+✖ C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts (10855.7815ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 6
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21805.8622
+
+✖ failing tests:
+
+test at tests\hr-work-quantities.test.ts:1:6234
+✖ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (491.818ms)
+  Error [HrError]: Resolve quantity blockers and configure applicable policies before creating a statement.
+      at statementCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\work-quantities\statements.ts:41:35)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:25:536)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 400
+  }
+
+test at tests\hr-work-quantities.test.ts:1:6817
+✖ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (728.5549ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  []
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:26:1085)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-work-quantities.test.ts:1:9706
+✖ BE09 confirming bound self is forbidden even when a different HR created the statement (383.8121ms)
+  Error: Failed query: update "hr_membership" set "person_id" = ? where "hr_membership"."id" = ?
+  params: 5804822f-c0d3-40e5-a6f5-8e6f00ff2645,c72e1fd2-8dbb-48b0-8569-097d4feeae48
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:10)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:29:196)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    query: 'update "hr_membership" set "person_id" = ? where "hr_membership"."id" = ?',
+    params: [ '5804822f-c0d3-40e5-a6f5-8e6f00ff2645', 'c72e1fd2-8dbb-48b0-8569-097d4feeae48' ],
+    cause: Error [LibsqlError]: SQLITE_CONSTRAINT_UNIQUE: UNIQUE constraint failed: hr_membership.company_id, hr_membership.person_id
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:199:57)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:21)
+        at QueryPromise.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\update.ts:443:26)
+        at QueryPromise.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\update.ts:459:53)
+        at QueryPromise.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_CONSTRAINT_UNIQUE',
+      rawCode: 2067,
+      [cause]: { code: 'SQLITE_CONSTRAINT_UNIQUE', rawCode: 2067 }
+    }
+  }
+
+test at tests\hr-work-quantities.test.ts:1:10412
+✖ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (352.448ms)
+  Error [HrError]: Employee profile is inactive.
+      at schedulingCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\scheduling\commands.ts:259:11)
+      at async richQuantityDay (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-work-quantities-fixture.ts:23:200)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:30:164)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 403
+  }
+
+test at tests\hr-work-quantities.test.ts:1:11790
+✖ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (292.5207ms)
+  Error [HrError]: Employee profile is inactive.
+      at schedulingCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\scheduling\commands.ts:259:11)
+      at async richQuantityDay (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-work-quantities-fixture.ts:23:200)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:31:173)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 403
+  }
+
+test at tests\hr-work-quantities.test.ts:1:12775
+✖ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (227.852ms)
+  Error [HrError]: Employee profile is inactive.
+      at schedulingCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\scheduling\commands.ts:259:11)
+      at async richQuantityDay (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-work-quantities-fixture.ts:23:200)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:32:148)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 403
+  }
+
+test at tests\hr-work-quantities.test.ts:1:1993
+✖ C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts (10855.7815ms)
+  [Error: EBUSY: resource busy or locked, unlink 'C:\Users\ADMINI~1\AppData\Local\Temp\workpass-quantities-8nZPOe\test.db'] { errno: -4082, code: 'EBUSY', syscall: 'unlink', path: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\workpass-quantities-8nZPOe\\test.db' }

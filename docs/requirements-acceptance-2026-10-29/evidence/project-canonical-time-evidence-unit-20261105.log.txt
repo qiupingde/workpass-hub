@@ -1,0 +1,21 @@
+✔ canonical time evidence keeps unassigned minutes explicit and reconciles an attested split (14.3584ms)
+✔ canonical time evidence refuses missing, foreign, stale, rich and inconsistent inputs (3.5566ms)
+✔ a complete source cannot hide a different unassigned or unsupported source (1.7579ms)
+✔ normal payroll line is verified after aggregating exact source minutes before rounding (6.8786ms)
+✔ candidate preserves frozen cents across projects with deterministic rounding ties and reversals (2.7263ms)
+✔ candidate uses exact rational source weights and frozen window amount (0.3272ms)
+✔ candidate conserves signed amounts and remains stable when input order changes (3.1048ms)
+✔ candidate fails closed for missing attribution, duplicate sources and incomplete totals (1.0292ms)
+✔ candidate uses actual payroll calculation sources and conserves the frozen line (3.0133ms)
+✔ candidate requires every frozen source, including zero-valued sources, with no extras (1.0833ms)
+✔ candidate rejects changed frozen amounts, source identity and rate (0.5118ms)
+✔ candidate retains the earning or deduction classification (0.4568ms)
+✔ one frozen payroll slice cannot represent a timesheet split across two jobs (5.3368ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1020.6592

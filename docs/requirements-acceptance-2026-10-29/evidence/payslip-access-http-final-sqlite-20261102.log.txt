@@ -1,0 +1,27 @@
+✔ employee access directory respects per-tenant HR permission and stale contexts (1138.7549ms)
+✔ company directory is explicitly opted in, bounded and exposes only public labels (21.2765ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (217.4035ms)
+✔ payslip switch HTTP requires company administrator and does not disable employee sign-in (347.5803ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (1770.4923ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (333.6784ms)
+✔ issuing an existing linked account retains its password and personnel code (287.1332ms)
+✔ HR can reset a lost password on a company-issued login; own accounts are never reset (604.8673ms)
+✔ a company cannot reset a shared employee account linked to another tenant (201.752ms)
+✔ reset rechecks another tenant membership atomically after the initial read (304.006ms)
+✔ same employee number in another company maps only to its own identity and password (329.0137ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (123.4099ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (45.9471ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (175.7453ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (108.9842ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (205.8747ms)
+✔ password change during a paused sign-in cannot leave a new session authenticated with the old password (505.1014ms)
+✔ password change cannot commit after its authenticated session is revoked, expires or changes owner (1922.9401ms)
+✔ employment ending is tenant scoped, inclusive of the final day, and rechecked after session creation (474.6629ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29098.3149

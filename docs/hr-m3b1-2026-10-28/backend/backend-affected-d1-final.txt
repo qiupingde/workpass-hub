@@ -1,0 +1,95 @@
+✔ bank exports require explicit authority and encryption without plaintext fallback (338.6739ms)
+✔ profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text (1199.1129ms)
+✔ revoking membership during an encrypted write rolls back the profile, receipt and audit together (250.2327ms)
+✔ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (1890.0337ms)
+✔ freezing reserves exact server remainder and blocks manual payment and payroll void (1612.784ms)
+✔ concurrent batch creation and actual manual payments never overreserve or overpay (2227.3042ms)
+✔ concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment (1793.128ms)
+✔ exported cancellation requires evidence; submitted status is not payment and needs bank cancellation (1783.8059ms)
+✔ evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment (1775.6938ms)
+✔ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (1860.6919ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (2010.7373ms)
+✔ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (2683.1649ms)
+✔ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (2817.9569ms)
+✔ competing cancellation and first export cannot release payroll and leave an active bank file together (1140.021ms)
+✔ revocation while downloading an encrypted export prevents release of the file (923.9006ms)
+✔ different idempotency keys racing to reconcile one item create exactly one ledger payment (1187.0583ms)
+✔ inactive personnel retain history and pending withdrawal but cannot submit new leave (939.2056ms)
+✔ a bound active foreman can request personal leave without a supervisory assignment to himself (778.7346ms)
+✔ documented gap: ending employment alone does not deactivate the employee membership or profile (737.1388ms)
+✔ approved whole-day leave blocks conflicting attendance; payroll remains explicit manual calculation (1506.0558ms)
+✖ approved payroll freezes monthly time changes and rejects a second regular settlement for the same person-month (1287.9581ms)
+✔ the same account and passport across companies have separate bindings, leave and approved payroll views (1952.9681ms)
+✔ many advances across many payrolls retain reversals and actual partial payments (3750.5293ms)
+✔ concurrent allocation, payment retries and reversals cannot overspend (2655.9849ms)
+✔ competing payments with different request keys cannot overpay a settlement (1109.2441ms)
+✔ advance drafts can be corrected and disbursement reversal blocks settled money (1705.492ms)
+✔ refund, release and void restore balances without deleting history (2673.0321ms)
+✔ company, person, role and revoked membership boundaries are enforced (1326.699ms)
+✔ foreman date/site scope, audit history, HR review and daily cap are enforced (2557.4039ms)
+✔ concurrent cross-site time entries cannot exceed one day (593.8127ms)
+✔ one worker can move between sites and return the same day; overlapping slots are rejected (1870.8794ms)
+✔ manual mobile forms may leave both clock times empty, but cannot save a half-filled interval (939.2442ms)
+✔ concurrent overlapping slots at different sites cannot both commit (642.8758ms)
+✔ only reviewers can void submitted or approved time, and corrections retain audit (965.279ms)
+✔ salary lines derive totals, edits are draft-only and approval snapshots remain immutable (1083.4406ms)
+✔ advance disbursement rejects a partial amount instead of silently posting the whole advance (439.7985ms)
+✔ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (5697.0298ms)
+✔ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (2699.8991ms)
+✔ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (2260.6161ms)
+✔ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (3782.6769ms)
+✔ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (4441.0653ms)
+✔ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (2128.6093ms)
+✔ PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage (1413.2386ms)
+✔ PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal (5416.3713ms)
+✔ PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once (6510.9631ms)
+✔ PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap (5725.2128ms)
+✔ PA11 complete rich business day is paid across two months once, with external-month adopted-date protection (11859.274ms)
+✔ PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight (2569.6617ms)
+✔ PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary (2764.6866ms)
+✔ PA14 new source snapshots fail closed for missing, malformed, mismatched identity and inconsistent amounts (4320.8728ms)
+✔ PA15 original legacy finance receipts recover before changed person preconditions, but never after actor revocation (1731.5001ms)
+✔ PA16 final unpaid leave approval is blocked by adopted payroll, while rejection remains possible (3430.9743ms)
+✔ PA17 a rich external-business-day claim blocks approved leave revocation outside the payroll month (7617.2263ms)
+✔ PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid (20739.3095ms)
+PAYROLL_UNION_METRIC {"label":"PA19_union_preview","calls":16,"batches":4,"statements":39,"maxStatementsPerBatch":10,"maxSqlBytes":3231,"maxBindingsPerStatement":32,"maxBoundValueBytes":1157,"totalBoundBytes":14362,"failedCalls":0}
+PAYROLL_UNION_METRIC {"label":"PA19_union_approve","calls":23,"batches":6,"statements":105,"maxStatementsPerBatch":51,"maxSqlBytes":3231,"maxBindingsPerStatement":32,"maxBoundValueBytes":21449,"totalBoundBytes":61918,"failedCalls":0}
+✔ PA19 union loading preserves each saved statement window and ignores policy versions outside that window (7852.8864ms)
+✔ PA20 complete rich source dates freeze a next-month dependency without a work slice; precise day claims and released claims do not overlock (18673.5175ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 55
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184394.044
+
+✖ failing tests:
+
+test at tests\hr-business-consistency.test.ts:1:7111
+✖ approved payroll freezes monthly time changes and rejects a second regular settlement for the same person-month (1287.9581ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Approved payroll freezes/. Input:
+  
+  'HrError: Approved payroll protects these employee dates. Resolve payroll before changing time.'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-business-consistency.test.ts:248:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HrError: Approved payroll protects these employee dates. Resolve payroll before changing time.
+        at assertTimeMonthWritable (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\time-adoption.ts:77:21)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async prepareTimeSave (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\time-plan.ts:99:5)
+        at async timeCommands (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\operations\time-commands.ts:83:21)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-business-consistency.test.ts:248:3)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7),
+    expected: /Approved payroll freezes/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

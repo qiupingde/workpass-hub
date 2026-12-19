@@ -1,0 +1,26 @@
+{
+  "provider": "isolated-local-workerd-d1",
+  "migration": "migrations/d1/0010_roster_planning.sql",
+  "statements": 13,
+  "oldTables": 103,
+  "oldOriginalColumnsUnchanged": true,
+  "newTablesInitiallyEmpty": true,
+  "oldProvenanceColumnsNull": true,
+  "foreignKeyViolations": 0,
+  "constraints": [
+    "company skill code unique",
+    "skill state",
+    "qualification date order",
+    "qualification person FK",
+    "profile JSON valid",
+    "profile revision unique",
+    "reviewed/published requires feasible review",
+    "nonempty captured selection",
+    "31 day request bound",
+    "run plan FK",
+    "planned site FK"
+  ],
+  "sourceSha256": "a03ed46ed3e4c3f936edb325aa43d81f72cdacf7c7af8a9c0c7feaae96b930a0",
+  "migrationSha256": "dea4c3168970c87b12089515c54b5c29c9d072282fd5135e75728a50cc3b8ddf",
+  "passed": true
+}

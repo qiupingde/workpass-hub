@@ -1,0 +1,36 @@
+com.workpasshub.android.LiveClaimReceiptOcrQaTest:
+Error in attachedReceiptCanBeReadReviewedAndSubmittedToRealService(com.workpasshub.android.LiveClaimReceiptOcrQaTest):
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Read linked receipt image' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #272 at (l=0.0, t=262.0, r=1080.0, b=1868.0)px, Tag: 'claims-screen'
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@8b43d7'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3737.0, maxValue=3737.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 1 child, 2 siblings
+Selector used: (TestTag = 'claims-screen')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:257)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.scroll(LiveClaimReceiptOcrQaTest.kt:29)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.attachedReceiptCanBeReadReviewedAndSubmittedToRealService(LiveClaimReceiptOcrQaTest.kt:79)
+
+
+Time: 26.898
+There was 1 failure:
+1) attachedReceiptCanBeReadReviewedAndSubmittedToRealService(com.workpasshub.android.LiveClaimReceiptOcrQaTest)
+java.lang.AssertionError: No node found that matches Text + InputText + EditableText contains 'Read linked receipt image' (ignoreCase: false) in scrollable container
+Semantics of the node:
+Node #272 at (l=0.0, t=262.0, r=1080.0, b=1868.0)px, Tag: 'claims-screen'
+CollectionInfo = 'androidx.compose.ui.semantics.CollectionInfo@8b43d7'
+IsTraversalGroup = 'true'
+VerticalScrollAxisRange = 'ScrollAxisRange(value=3737.0, maxValue=3737.0, reverseScrolling=false)'
+Actions = [GetScrollViewportLength, IndexForKey, ScrollBy, ScrollByOffset, ScrollToIndex]
+Has 1 child, 2 siblings
+Selector used: (TestTag = 'claims-screen')
+
+	at androidx.compose.ui.test.ActionsKt.performScrollToNode(Actions.kt:257)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.scroll(LiveClaimReceiptOcrQaTest.kt:29)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.attachedReceiptCanBeReadReviewedAndSubmittedToRealService(LiveClaimReceiptOcrQaTest.kt:79)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1

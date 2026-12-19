@@ -1,0 +1,27 @@
+✔ selected multiple sites are allowed while an explicit empty selection denies new face sessions (1142.2641ms)
+✔ revocation during recognition invalidates a pending legacy clock-in without weakening payroll safety (874.5929ms)
+✔ default company sites accept legacy raw attendance without assignment and never derive unauthorized payroll drafts (1201.6317ms)
+✔ bound foreman without self-assignment closes their legacy face shift after site revocation and deactivation (1405.1398ms)
+✔ bound foreman without self-assignment closes their evidence face shift after site revocation and deactivation (1822.0565ms)
+✔ evidence path accepts unassigned default site and keeps GPS and identity results separate (941.9875ms)
+✔ face sessions reject foreign or invented sites and inactive sites before inference (597.3138ms)
+✔ required location is checked at session creation for missing, denied, stale, low accuracy and outside fixes (996.0597ms)
+✔ session location evidence captured for a different employee is rejected before a session exists (791.6304ms)
+✔ omitting final location evidence cannot bypass a configured fence after a valid session (737.5937ms)
+✔ site deactivation during provider inference prevents a legacy clock-in commit (621.1428ms)
+✔ session atomic guard detects site deactivation after preparation but before insertion (354.968ms)
+✔ stopped original site still closes a long cross-midnight unassigned shift; switching sites is denied (1345.4918ms)
+✔ final GPS evidence is re-evaluated and held separately even after an initially valid session (933.3591ms)
+✔ revocation during face recognition retains raw evidence for review without starting a clock or payroll input (1227.8555ms)
+✔ held face clock-in requires independent correction before the same shift can close (2076.9885ms)
+✔ a GPS fix that expires after session creation cannot use a backdated capture time at final verification (762.9498ms)
+✔ final legacy atomic guard rejects revocation after preparation without partial writes (721.563ms)
+✔ final evidence atomic guard rejects revocation after preparation without partial writes (868.5055ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37729.8784

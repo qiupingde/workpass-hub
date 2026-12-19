@@ -1,0 +1,99 @@
+✖ C3E 5000 real dependencies remain bounded and reject 5001 or stale atomic adoption (14154.8054ms)
+✖ C3E authorized SQL pages count 25 readable records separately from hidden payroll impact (1012.9684ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30259.1898
+
+✖ failing tests:
+
+test at tests\hr-holiday-impact-capacity.test.ts:4:89
+✖ C3E 5000 real dependencies remain bounded and reject 5001 or stale atomic adoption (14154.8054ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  ... Skipped lines
+  [
+    'fda5f7d5-674c-4b19-b11b-75579fb9584a',
+    'fda78e70-96ff-4f65-900a-8346355cc6af',
+    'fdccc6f6-c99b-4ab9-8b86-23089aebe5a2',
+    'fde54e12-e1dd-4a96-be33-7349eb8a3522',
+    'fdf7f214-ff8b-419f-b2e9-cac45b4a9522',
+    'fe008274-5804-4b31-94b4-89947a99f5d5',
+    'fe04a799-279c-4db1-a3d1-d47ae1e8d85f',
+    'fe180948-0622-443f-a58f-50de6ebcd7c9',
+    'fe2e7ffc-58f9-4085-8e73-22b50ecf91e6',
+    'fe333cbd-8c5b-4502-803d-82ad22e23925',
+    'fe383e5c-abdf-494b-9459-3f9f167b312e',
+    'fe4289b8-8438-44fc-9419-3dc443c95c0d',
+    'fe5937dd-06bd-4359-9bf1-8ed1e33eae5e',
+    'fe5d7dc5-87f2-4477-b9d5-163c2a06668d',
+    'fe676be6-f0c5-4418-8b58-7912935831f9',
+    'fe89e74a-6233-423e-aff7-a7fafc27bb17',
+    'fe975265-1bd0-4f63-9454-f4eab238c162',
+    'fe9cd10f-ff99-4ce5-94fe-6ba76b6a5ca2',
+    'feb5623d-e667-4061-b781-6188a9da240c',
+    'feb8813e-d4f1-475a-984c-70654a3fe94d',
+    'fedfb4f1-351c-44d8-85ad-ed4a0ef4218f',
+    'fee17f68-18f3-4309-887a-5fe2701126ee',
+    'fee78c44-560f-4e6e-881b-2206d267fc06',
+    'ff01f998-821f-4982-a441-ad6d8597bae7',
+    'ff049d69-e231-4ca4-9a4a-c123ce73077d',
+    'ff0ae550-6bf5-49a8-84a6-ee800f304ec0',
+    'ff0aef01-a39c-47f6-807e-dd05489c250c',
+    'ff22f3a5-f187-4e62-ba18-36063aa1930f',
+    'ff23df12-bdad-4e00-ad35-deac58f9f658',
+    'ff26c877-a15d-4f2a-b761-81ef61c2c62f',
+    'ff26f7b5-7ecb-4c6d-afb7-8acea9eb35ba',
+    'ff3f1669-6717-4be1-ad7c-fd408ee73c0e',
+    'ff42eb9b-205f-40c5-b2c2-81ef3acc529c',
+    'ff43d757-e71c-4cf8-9819-261f8673cf99',
+    'ff4dd880-9f7a-4001-b2c0-9068106f8004',
+    'ff511e3c-7f13-4f44-a84b-cc51323eabf6',
+    'ff70914d-772d-4a1b-a0da-07ead401d81c',
+    'ff763ee1-980d-4695-a662-ae39febe71d8',
+    'ff857faa-1de4-428b-beaf-ea6965524f1f',
+    'ff86b80f-6bee-4e5e-9534-949bc35a3118',
+    'ff93aab6-43d8-4e55-b809-6e58589501dc',
+    'ff9b578c-1a66-43a2-8930-3f0d10608405',
+    'ffa4f6ce-f3a6-46c1-8d9c-2e6f27e6e7b1',
+    'ffacf0d7-35cd-4005-821d-c2d27ef38b44',
+    'ffb629e9-a746-4d83-a6d1-cab3d6ee3e41',
+    'ffd65f1c-5e4e-4602-b9b3-20c19728a8e3',
+    'ffe14cce-f655-4dc3-ac76-7b2a4a763a33',
+    'ffe2f37d-7d06-48be-9cd1-ccf8c4845e22',
+    'ffee51a5-4b35-40e3-a227-e07b84d257f0',
+  ...}
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-holiday-impact-capacity.test.ts:57:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-holiday-impact-capacity.test.ts:4:2014
+✖ C3E authorized SQL pages count 25 readable records separately from hidden payroll impact (1012.9684ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  []
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-holiday-impact-capacity.test.ts:157:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,300 @@
+{
+  "scope": "C3D Web genuine native UI, synthetic local company only",
+  "baseline": "ea6b37c",
+  "createdAt": "2026-10-27T19:07:06.324159+00:00",
+  "status": "native_flows_and_candidate5_recovery_verified_with_listed_boundaries",
+  "browser": "Chrome via CUA; no browser-hidden-state/network shortcuts",
+  "candidates": {
+    "candidate3": "3128 self-accrual failure only",
+    "candidate4": "3138/3117 real flows; receipt403 recovery defect retained",
+    "candidate5": "3148/3118 legacy transfer/refund and final unknown/403/reload/original-retry verified"
+  },
+  "cases": [
+    {
+      "id": "C3D-W01",
+      "title": "本人显式应计与原生入口修复",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "C3本人应计按钮可见但错误管理门禁阻断；失败证据保留。",
+        "C4本人不出现管理选人器；14待入账明确确认后从1已入账变15、due变0。"
+      ],
+      "evidence": [
+        "web/00-candidate3-self-accrual-before.jpg",
+        "web/00-candidate3-self-accrual-before.txt",
+        "web/00-candidate3-self-accrual-blocked.jpg",
+        "web/00-candidate3-self-accrual-blocked.txt",
+        "web/01-self-accrual-preview.jpg",
+        "web/01-self-accrual-preview.txt",
+        "web/09-posted-reserved-released-balances.jpg",
+        "web/09-posted-reserved-released-balances.txt"
+      ],
+      "boundary": "02-self-accrual-posted为加载中早拍，不作为成功证据；本组是C3失败→C4修复复验。"
+    },
+    {
+      "id": "C3D-W02",
+      "title": "半日覆盖与日额度、输入变更失效",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "政策每日540分钟；2026-12-01上午半日覆盖270分钟，独立资金预占0.5天。",
+        "修改日期移除旧预览并禁提交；重新预览后提交待审，21天变可用20.5/预占0.5。"
+      ],
+      "evidence": [
+        "web/03-day-half-preview.jpg",
+        "web/03-day-half-preview.txt",
+        "web/04-date-change-invalidates-preview.txt",
+        "web/05-half-day-pending.jpg",
+        "web/05-half-day-pending.txt",
+        "web/09-posted-reserved-released-balances.jpg",
+        "web/09-posted-reserved-released-balances.txt"
+      ],
+      "boundary": "540是合成公司明确政策，不是法定或固定日分钟转换；本组未执行跨年申请。"
+    },
+    {
+      "id": "C3D-W03",
+      "title": "小时分钟资金与待审撤回",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "2026-12-02 09:00–10:00预览覆盖60分钟、扣用60分钟。",
+        "提交后1200→可用1140/预占60；原待审申请撤回恢复1200。"
+      ],
+      "evidence": [
+        "web/06-hour-minute-preview.jpg",
+        "web/06-hour-minute-preview.txt",
+        "web/07-minute-reserved.jpg",
+        "web/07-minute-reserved.txt",
+        "web/08-minute-request-cancelled.txt",
+        "web/09-posted-reserved-released-balances.jpg",
+        "web/09-posted-reserved-released-balances.txt"
+      ],
+      "boundary": ""
+    },
+    {
+      "id": "C3D-W04",
+      "title": "本人lot、流水、周期精确读取及分页",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "21个lot真实20+1分页；点第二页精确lot看1天原授额及0.5可用/0.5预占。",
+        "22条流水真实20+2分页；周期未结算的未知统计显示Not established，不作为零。",
+        "本人页面没有HR维护/管理原因。"
+      ],
+      "evidence": [
+        "web/10-lots-page1.txt",
+        "web/11-lots-page2.jpg",
+        "web/11-lots-page2.txt",
+        "web/12-exact-lot-cycle-self.jpg",
+        "web/12-exact-lot-cycle-self.txt",
+        "web/13-ledger-page1.txt",
+        "web/14-ledger-page2.jpg",
+        "web/14-ledger-page2.txt",
+        "web/15-cycle-open-unknown.txt"
+      ],
+      "boundary": "21lot由API辅助种子创建；本组仅原生列表与详情读取。周期仅1条，未声称周期跨页人工验收。"
+    },
+    {
+      "id": "C3D-W05",
+      "title": "已批准整单撤销、禁止自审及原历史保留",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "HR原生批准半日；新增撤销入口可见。HR发起撤销后只有撤回，没有自审按钮；撤回不改变原批准。",
+        "员工另发起撤销，独立HR原生批准；退款0.5天，原申请cancelled，原批准人/时间/意见仍保留。",
+        "原账户恢复可用21天、预占0、已用0；独立撤销记录存在。"
+      ],
+      "evidence": [
+        "web/16-hr-approved-revocation-entry.jpg",
+        "web/16-hr-approved-revocation-entry.txt",
+        "web/17-hr-request-no-self-review.jpg",
+        "web/17-hr-request-no-self-review.txt",
+        "web/18-hr-revocation-withdrawn.txt",
+        "web/19-employee-revocation-pending.txt",
+        "web/20-independent-revocation-approved.jpg",
+        "web/20-independent-revocation-approved.txt",
+        "web/21-original-approval-preserved.jpg",
+        "web/21-original-approval-preserved.txt",
+        "web/22-refunded-balance21.txt"
+      ],
+      "boundary": "原生整单撤销，不覆盖部分撤销；原审批阶段终止展示不删除已批准task metadata。"
+    },
+    {
+      "id": "C3D-W06",
+      "title": "原生政策草稿、发布与固定字段",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "中文原生创建manual/day政策：显式生效日、适用说明、component、50%结转、2天cap、6个月、1代；保存草稿再发布v1。",
+        "英语复制v1改60%并保存v2草稿；旧v1仍生效；之后明确发布v2。编码、资金种类、单位、累计模式不可切换。"
+      ],
+      "evidence": [
+        "web/23-native-policy-form.jpg",
+        "web/23-native-policy-form.txt",
+        "web/24-native-policy-published.txt",
+        "web/29-english-new-draft-old-current.txt",
+        "web/30-english-policy-v2-published.txt"
+      ],
+      "boundary": "初次缺生效日/component被原生required拦截，补全后保存；不声称配置所有合法字段组合。"
+    },
+    {
+      "id": "C3D-W07",
+      "title": "有明确来源的HR历史授额",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "原生选人/政策，授予5天、有效2025-01-01至2025-12-31、稳定来源WEB-CARRY-2025及管理依据。",
+        "先服务端预览再确认，精确lot保留原数量、期限与政策v1。"
+      ],
+      "evidence": [
+        "web/25-historical-grant-lot.txt"
+      ],
+      "boundary": "本组manual_confirmation，不冒称实际PH候选选择或自动法律资格判定。"
+    },
+    {
+      "id": "C3D-W08",
+      "title": "迟办结转与不延长期限",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "2025年5天按50%先算2.5，再按cap2得结转2/原过期3。",
+        "2026-10迟办仍冻结2026-01-01至06-30，因此2天子lot立即过期，最终可用0。",
+        "周期settled、账户累计grant7/expired5/transferred2；不把转入视为两份可用。"
+      ],
+      "evidence": [
+        "web/26-late-cycle-preview.jpg",
+        "web/26-late-cycle-preview.txt",
+        "web/27-cycle-settled-zero-available.jpg",
+        "web/27-cycle-settled-zero-available.txt",
+        "web/28-english-settled-cycle.txt"
+      ],
+      "boundary": ""
+    },
+    {
+      "id": "C3D-W09",
+      "title": "新政策不回填旧lot和周期",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "发布60%的v2后，精确原lot和2025周期仍显示v1、50%、原有效期。",
+        "中文切英文保留公司/精确账户，已结周期只读数值未变。"
+      ],
+      "evidence": [
+        "web/30-english-policy-v2-published.txt",
+        "web/31-english-old-lot-retains-v1.jpg",
+        "web/31-english-old-lot-retains-v1.txt"
+      ],
+      "boundary": ""
+    },
+    {
+      "id": "C3D-W10",
+      "title": "HR选人应计与只读刷新",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "英语HR可真实选primary，annualEn预览14待入账→明确Post后已入账15、due0。",
+        "刷新仍15和2个lot，没有GET自动重复发放。"
+      ],
+      "evidence": [
+        "web/33-english-manager-accrual-posted.jpg",
+        "web/33-english-manager-accrual-posted.txt",
+        "web/34-english-accrual-refresh-no-write.txt"
+      ],
+      "boundary": ""
+    },
+    {
+      "id": "C3D-W11",
+      "title": "工资保护只阻止批准退款、仍可驳回",
+      "status": "pass",
+      "candidate": "candidate4",
+      "actualAssertions": [
+        "精确撤销详情可见工资blocker；填写理由后Approve仍disabled而Reject可用。",
+        "原生Reject成功；独立HTTP读回原leave仍approved、used2ticks/available0/reserved0、仅grant/reserve/use三流水、没有退款。"
+      ],
+      "evidence": [
+        "web/35-payroll-block-approved-only.jpg",
+        "web/35-payroll-block-approved-only.txt",
+        "web/36-payroll-revocation-rejected.txt"
+      ],
+      "boundary": "独立2027-11-15零金额已批工资/撤销由root HTTP辅助准备，不算原生创建或发薪。"
+    },
+    {
+      "id": "C3D-W12",
+      "title": "成功响应丢失与恢复查询网络失败",
+      "status": "pass_after_fixed_regression",
+      "candidate": "candidate4_failure_then_candidate5_pass",
+      "actualAssertions": [
+        "C4实际commit成功响应丢失、receipt响应截断后保持unknown；随后真实403错误丢恢复信封。保留37–41失败证据，不回写为通过。",
+        "Webv5修复后，C5新独立reference真实grant成功响应丢失、同key成功receipt体截断均显示未知。",
+        "真实HR公司成员暂停v3→4后receipt403，旧金额/人/管理动作隐藏；撤权期间整页reload仍禁止。",
+        "恢复原HR角色/绑定v4→5后再次reload，原unknown恢复；直接点击Retry unchanged成功返回原1day lot，成功后才清未知状态。",
+        "backend独立只读核对两POST的requestKey/body/result三hash全相等；lot/sourceClaim/grant event/receipt/audit各1。"
+      ],
+      "evidence": [
+        "web/37-success-response-lost-unknown.jpg",
+        "web/37-success-response-lost-unknown.txt",
+        "web/38-unknown-visible-before-receipt.jpg",
+        "web/38-unknown-visible-before-receipt.txt",
+        "web/39-receipt-network-error-preserves-unknown.jpg",
+        "web/39-receipt-network-error-preserves-unknown.txt",
+        "web/40-real-membership-403-hides-sensitive-data.jpg",
+        "web/40-real-membership-403-hides-sensitive-data.txt",
+        "web/41-restored-role-loses-unknown-before-fix.jpg",
+        "web/41-restored-role-loses-unknown-before-fix.txt",
+        "web/47-c5-grant-response-lost.jpg",
+        "web/47-c5-grant-response-lost.txt",
+        "web/48-c5-receipt-truncated-retained.jpg",
+        "web/48-c5-receipt-truncated-retained.txt",
+        "web/49-c5-real403-clears-visible-details.jpg",
+        "web/49-c5-real403-clears-visible-details.txt",
+        "web/50-c5-restored-reload-keeps-original-unknown.jpg",
+        "web/50-c5-restored-reload-keeps-original-unknown.txt",
+        "web/51-c5-unchanged-retry-original-lot.jpg",
+        "web/51-c5-unchanged-retry-original-lot.txt"
+      ],
+      "boundary": "真实组合为grant.confirm与receipt GET403；其他action、恢复POST4xx由9项客户端与服务对应测试覆盖，未声称逐一手工模拟。显式退出、换人、TTL按既有规则清理；临时公司权限失效保留原隔离信封不等于放开权限。"
+    },
+    {
+      "id": "C3D-W13",
+      "title": "旧账转入原生向导",
+      "status": "pass",
+      "candidate": "candidate5",
+      "actualAssertions": [
+        "原生预览全部旧年份：2025可用120分钟，2026可用420/已用540，转入合计540；向导明确永久关闭此人旧政策所有年份。",
+        "原生确认后新账户可用540、两个转入lot120+420；分钟目标选择器没有day政策。",
+        "员工原生发起旧已批12/21假期撤销，独立HR原生批准；退款540到关联新账户，结果1080、三lot，其中legacy_refund540。",
+        "root独立HTTP读回旧2025/2026及未建2027均永久关闭且available/used/adjusted为0，原批准元数据保留，退款来源唯一。"
+      ],
+      "evidence": [
+        "web/32-legacy-empty-and-minute-only.txt",
+        "web/42-legacy-all-years-preview.jpg",
+        "web/42-legacy-all-years-preview.txt",
+        "web/43-legacy-transferred-540-two-lots.jpg",
+        "web/43-legacy-transferred-540-two-lots.txt",
+        "web/44-legacy-revocation-target-preview.jpg",
+        "web/44-legacy-revocation-target-preview.txt",
+        "web/45-legacy-revocation-approved-refund.jpg",
+        "web/45-legacy-revocation-approved-refund.txt",
+        "web/46-legacy-successor-1080-three-lots.jpg",
+        "web/46-legacy-successor-1080-three-lots.txt"
+      ],
+      "boundary": "旧政策、120/960余额及已批准540分钟由root API辅助准备，未冒称UI创建；实际转入、员工撤销申请和独立HR审核为C5原生操作。辅助readback曾把ledger总数误写3，实际5含2关账/2转入/1退款，按kind校正且零写入。"
+    }
+  ],
+  "notClaimed": [
+    "PH actual-source picker native flow",
+    "All policy combinations",
+    "Cycle pagination beyond first page",
+    "Every unchanged POST4xx status manually exercised",
+    "Production or legal compliance",
+    "PHObservance",
+    "M3 payslip adoption",
+    "Whole M1–M6 completion"
+  ],
+  "evidenceNotes": [
+    "02-self-accrual-posted was captured while loading and is explicitly not accepted as success evidence.",
+    "Screenshots are JPEG viewport captures; AX files contain the actual accessible page state.",
+    "Case IDs group related assertions; they are not counts of independent test methods.",
+    "Auxiliary synthetic API setup and independent HTTP readback are separated from native UI actions."
+  ]
+}

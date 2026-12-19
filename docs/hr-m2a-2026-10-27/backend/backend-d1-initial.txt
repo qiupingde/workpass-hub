@@ -1,0 +1,18 @@
+✔ published shifts and existing assignments freeze their exact revision; copies never overwrite history (1589.0211ms)
+✔ concurrent overlapping schedules and concurrent replacements have one winner and preserve reasoned history (2239.4404ms)
+✔ company, bound identity and current supervisor date ranges constrain every schedule read and write (2211.2993ms)
+✔ overnight previews and month details require supervisor coverage of both actual calendar dates (1866.3619ms)
+✔ empty or absent data is explicitly blocked, invalid definitions reject, and inactive employees cannot receive new schedules or snapshots (1300.7895ms)
+✔ saved simulation snapshots are idempotent immutable and never create attendance or expose management audit to finance (1301.5287ms)
+✔ M1 approved leave supplies only minimal intervals and blocks conflicting observed time without silently deleting work (1206.9664ms)
+✔ atomic snapshot source claims reject calendar, assignment, employee and newly approved leave changes after planning (4012.0065ms)
+✔ server pagination preserves scoped person and shift discovery rather than silently truncating candidates (1425.6194ms)
+✔ authenticated scheduling route refuses anonymous, cross-company and employee maintenance; preview remains a simulation (5367.9538ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33929.8851

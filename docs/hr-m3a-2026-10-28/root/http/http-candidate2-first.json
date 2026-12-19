@@ -1,0 +1,319 @@
+{
+  "candidate": "candidate2",
+  "purpose": "Authenticated real local HTTP acceptance; synthetic fixture only; not native UI evidence",
+  "fixtureCasesSha256": "7fa8f6abfea19461c159a77df8f71dec2c8488919a785c3a93facf307949b66a",
+  "checks": [
+    {
+      "name": "Unauthenticated salary read requires sign in",
+      "passed": true,
+      "status": 401,
+      "bodyHash": "eaa2c9a6e7cc812f35afb4c68be0305118e2e7b5a0b385be9d645c87058f49d2",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "employee cannot read management amounts",
+      "passed": true,
+      "status": 403,
+      "bodyHash": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "hr cannot read management amounts",
+      "passed": true,
+      "status": 403,
+      "bodyHash": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "reviewer cannot read management amounts",
+      "passed": true,
+      "status": 403,
+      "bodyHash": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "employee own-authorized exact summary",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "44f724f833e4745e1225cfa241d07f84c8685da660dfec40e946ebd589032cbf",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "finance own-authorized exact summary",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "591d4bbb8b26ebbfd1594b9597bf088934ba6b241eb5ac0dc875a0424786d061",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "Old mobile exact read matches frozen authorized amount",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "0e5e363bc1693e8a33489a6693440d6b32138ea75b86c866ed74193038061010",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "Hidden fixture 1: payroll denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 1: lines denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 1: sources denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 1: timeProvenances denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 1: timeSlices denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 1: payments denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 1: allocations denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 1: old mobile count and items stay empty",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "de4ebeb0c232fac52b3a436550901ffc134f26dc19abdc2e5b6a8d7a058f807f",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "Hidden fixture 2: payroll denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 2: lines denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 2: sources denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 2: timeProvenances denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 2: timeSlices denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 2: payments denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 2: allocations denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 2: old mobile count and items stay empty",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "de4ebeb0c232fac52b3a436550901ffc134f26dc19abdc2e5b6a8d7a058f807f",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "Hidden fixture 3: payroll denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 3: lines denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 3: sources denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 3: timeProvenances denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 3: timeSlices denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 3: payments denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 3: allocations denies employee",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "0c7d87e8914fef95a8f461add496e51ba132a9d777e7ff76cde95cb12921f404",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Hidden fixture 3: old mobile count and items stay empty",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "de4ebeb0c232fac52b3a436550901ffc134f26dc19abdc2e5b6a8d7a058f807f",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "Published void preserves frozen amount and explicitly has no payable amount",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "fa087b457d9d3c7863fe565487e8da44d73ee26e72c2f3447346ebd1390c0b91",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "Legacy source fields remain absent instead of invented",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "4d37dac92563cba54f9e0381c7a0f0f0a6755c7fcf8ec9c027a8404ba8232425",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "All employee lines are paginated once and omit private management reasons",
+      "passed": true,
+      "total": 24,
+      "pages": 2
+    },
+    {
+      "name": "Finance print scope for employee",
+      "passed": true,
+      "status": 403,
+      "bodyHash": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Finance print scope for finance",
+      "passed": true,
+      "status": 200,
+      "bodyHash": "bc72b54f61a0e05bf5ec939c3623c414158d6b8ab2b5c6ba235ea4e50e04fb12",
+      "cache": "private, no-store",
+      "language": null
+    },
+    {
+      "name": "Actionable unauthorized-publication message in zh",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "f4bd147064e2885fdc9bed06c82287f50711c56ddd4b843088c174cbcb9ddede",
+      "cache": "private, no-store",
+      "language": "zh"
+    },
+    {
+      "name": "Actionable unauthorized-publication message in en",
+      "passed": true,
+      "status": 404,
+      "bodyHash": "31c7925740b3f831d52065e730085e8c2ebcca525005ff08e8aac1ea4d74efaa",
+      "cache": "private, no-store",
+      "language": "en"
+    },
+    {
+      "name": "Cross-origin mutation rejected before any policy write",
+      "passed": true,
+      "status": 403,
+      "bodyHash": "279c02f4df25dbd2783c13a338049f467554bf14a01d469c61dfc0840af72037",
+      "cache": "private, no-store",
+      "language": "en"
+    }
+  ],
+  "passed": true,
+  "complete": true
+}

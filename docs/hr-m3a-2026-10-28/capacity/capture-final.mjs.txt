@@ -1,0 +1,26 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import path from 'node:path';
+const directory='work/m3a/capacity';
+const digest=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const files=[];
+function walk(folder){for(const entry of fs.readdirSync(folder,{withFileTypes:true})){const p=`${folder}/${entry.name}`;if(p==='src/paraglide'||p==='src/routeTree.gen.ts')continue;if(entry.isDirectory())walk(p);else if(/\.(?:tsx?|json|mjs|cjs)$/.test(p))files.push(p)}}
+walk('src');walk('tests');
+for(const p of ['package.json','pnpm-lock.yaml','drizzle.config.ts','tsconfig.json'])if(fs.existsSync(p))files.push(p);
+const current=files.sort().map(p=>({path:p,bytes:fs.statSync(p).size,sha256:digest(p)}));
+const beforePath=`${directory}/final-inputs-before.json`;
+if(process.argv[2]==='before'){
+ if(fs.existsSync(beforePath))throw new Error('Do not overwrite the before-run input snapshot');
+ fs.writeFileSync(beforePath,JSON.stringify({capturedAt:new Date().toISOString(),scope:'all src and tests TS/TSX/JSON/MJS/CJS plus package/lock/config; generated src/paraglide and routeTree excluded explicitly',files:current},null,2)+'\n');
+ console.log(JSON.stringify({phase:'before',files:current.length}));
+}else if(process.argv[2]==='after'){
+ const before=JSON.parse(fs.readFileSync(beforePath,'utf8'));
+ const currentByPath=new Map(current.map(f=>[f.path,f]));
+ const differences=before.files.filter(f=>currentByPath.get(f.path)?.sha256!==f.sha256).map(f=>f.path);
+ const added=current.filter(f=>!before.files.some(b=>b.path===f.path)).map(f=>f.path);
+ const logPath=`${directory}/d1-final.txt`;
+ const result={capturedAt:new Date().toISOString(),before:{path:beforePath,sha256:digest(beforePath)},filesBefore:before.files.length,filesAfter:current.length,differences,added,matched:!differences.length&&!added.length,executionLog:{path:logPath,sha256:digest(logPath),bytes:fs.statSync(logPath).size},files:current};
+ fs.writeFileSync(`${directory}/final-inputs-verification.json`,JSON.stringify(result,null,2)+'\n');
+ console.log(JSON.stringify({phase:'after',files:current.length,matched:result.matched,differences,added}));
+ if(!result.matched)process.exitCode=1;
+}else throw new Error('Use before or after');

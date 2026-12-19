@@ -1,0 +1,31 @@
+✔ own organization returns only scoped assigned labels and guards stale facts and sessions (7059.4635ms)
+✔ own work history is paged, tenant-scoped, minimal and revoked sessions cannot read (483.9976ms)
+✔ own work history HTTP rejects other tenants and arbitrary person parameters (415.626ms)
+✔ exact contact lookup reaches an older record without crossing tenant or person boundaries (660.35ms)
+✔ profile notices are opt-in, role scoped, privacy minimal and disappear when access changes (2378.8043ms)
+✔ legacy refresh does not deactivate profile notices outside its declared format (429.1972ms)
+✔ a profile notice cannot be marked read after concurrent approval (243.5533ms)
+✔ an employee with HR permissions does not receive their own review notice (218.448ms)
+✔ profile inbox does not return or persist data after session revocation during the request (276.8001ms)
+✔ a rejected contact request creates an important private result for its applicant (207.4446ms)
+✔ clearing an existing contact field requires independent approval (229.6379ms)
+✔ contact request is unchanged until independent approval, with role and tenant boundaries (438.2162ms)
+✔ stale data, revoked permissions and concurrent decisions cannot overwrite profile (262.4805ms)
+✔ concurrent idempotent submissions produce one request and stale submissions roll back (233.1185ms)
+✔ unversioned contact changes block approval and damaged requests can be rejected (182.2918ms)
+✔ revoked session blocks submission, sensitive reads, approval and receipt recovery (305.9009ms)
+✔ profile change HTTP enforces identity, tenant, independent review and CSRF (1249.3508ms)
+✔ review queue keyset pagination is stable when timestamps are equal (264.4479ms)
+✔ relinked employee cannot recover another profile receipt and prior request cannot be approved (264.168ms)
+✔ an old contact form cannot submit against a newly linked employee with the same version (249.8783ms)
+✔ employee relinking immediately before the atomic submission prevents any request (204.8084ms)
+✔ legacy receipt retry is recoverable only for the original linked employee (225.1045ms)
+✔ review snapshot changes and mid-transaction reason changes prevent approval (218.4342ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29656.4705

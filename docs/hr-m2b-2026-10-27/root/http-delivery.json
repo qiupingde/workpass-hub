@@ -1,0 +1,73 @@
+{
+  "at": "2026-10-27T07:13:58.992Z",
+  "scope": "Read-only HTTP assertions against final local production build; synthetic QA only; UI writes were performed separately through CUA.",
+  "build": "work/m2b/build-acceptance",
+  "serverEntrySha256": "bd5f48579cd95ddaa139ae751a79404b33ccbbec27caf8abfbbe4bac314ac88f",
+  "sourceManifestSha256": "2e8277759b9f5c32049324ba40bc23159c5f77f1d70382a170775588c8617a8c",
+  "cases": [
+    {
+      "name": "Old 480-minute draft remains void",
+      "status": "pass",
+      "evidence": {
+        "id": "b2c394cd-0e39-4f72-b750-602e4ebafaab",
+        "status": "void"
+      }
+    },
+    {
+      "name": "New 420-minute draft was actually approved through Web",
+      "status": "pass",
+      "evidence": {
+        "id": "07a1e9a2-bdb5-4259-ad14-7a54bc7ab7cc",
+        "status": "approved",
+        "normalMinutes": 420,
+        "breakMinutes": 60,
+        "otMinutes": 0
+      }
+    },
+    {
+      "name": "Original 18:00 and approved effective 17:00 both survive restart",
+      "status": "pass",
+      "evidence": {
+        "original": "18:00",
+        "effective": "17:00",
+        "zone": "Asia/Singapore"
+      }
+    },
+    {
+      "name": "Employee request withdrawal persists",
+      "status": "pass",
+      "evidence": {
+        "status": "cancelled"
+      }
+    },
+    {
+      "name": "Missing-location original remains review evidence after request withdrawal",
+      "status": "pass",
+      "evidence": {
+        "disposition": "review_required"
+      }
+    },
+    {
+      "name": "Employee still has no accepted open clock",
+      "status": "pass",
+      "evidence": {
+        "openClock": null,
+        "canManageFences": false,
+        "canReviewCorrections": false
+      }
+    },
+    {
+      "name": "Saved calculation remains discoverable after another day changes; stale result is read-only",
+      "status": "pass",
+      "evidence": {
+        "id": "d45f81f1-f190-4290-a7e6-09fa4ad3ecb4",
+        "businessDate": "2026-10-26",
+        "netObservedMinutes": 420,
+        "sourceCurrent": false,
+        "canCreateDrafts": false
+      }
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

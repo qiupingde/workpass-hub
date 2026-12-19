@@ -1,0 +1,69 @@
+{
+  "baselineCommit": "b8eb762c53007a620378d059cb9df604f6b6ec9a",
+  "sources": [
+    {
+      "path": "src/modules/hr/roster/resolution.ts",
+      "sha256": "8dec206a48ace9412745832abe33f05f7e7bb6cb9737563f28a26b0f829b5467"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculation-history.ts",
+      "sha256": "42602d10c91375d3f136aba3e402d28efcdf1824d96a42ce472c416aaabbc4a5"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculations.ts",
+      "sha256": "fe2bc2ab85493bacf1d2b8dfed7fe684e4758ddf8ee2a38a13b24f1bd2e7a515"
+    },
+    {
+      "path": "tests/helpers/hr-roster-fixture.ts",
+      "sha256": "60f221012e6f47393a0dfdf1060fe6a314300e30164c420f6c220fc6dea1a21a"
+    },
+    {
+      "path": "tests/hr-roster-resolution.test.ts",
+      "sha256": "913191f8d3b4061e83c56664e2f07998c4db830a5d01bb170b55dee40968f436"
+    },
+    {
+      "path": "tests/hr-roster-source-regressions.test.ts",
+      "sha256": "abba4c0604b9132a87be05a1176e4cc96408b954520777c1683ef9190fecc846"
+    },
+    {
+      "path": "tests/hr-roster-history.test.ts",
+      "sha256": "0e9bdcd576993f69c3e0903a5680247c93e346bbd328037ccf7bc72297200c6b"
+    },
+    {
+      "path": "tests/hr-roster-integration.test.ts",
+      "sha256": "8bb2a7fa76ddcd5ae3724ccc34486283de5d7f1cb81043e285383b9474283a42"
+    },
+    {
+      "path": "tests/hr-roster-capacity.test.ts",
+      "sha256": "75aea5af812b3284961072e3b6a8a2d146305b0b942f78d96a05f59ca2181ced"
+    }
+  ],
+  "verification": {
+    "hr": {
+      "tests": 577,
+      "passed": 576,
+      "failed": 0,
+      "skipped": 1,
+      "skipReason": "capacity opt-in; separately executed on both providers"
+    },
+    "rootAddedHr": {
+      "resolution": 9,
+      "sourceRegressions": 6,
+      "history": 6,
+      "integration": 12,
+      "includedInHrTotal": true
+    },
+    "capacity": {
+      "sqlite": 1,
+      "d1": 1,
+      "realPersonDays": 5000,
+      "includedInDefaultHrPassCount": false
+    },
+    "atomicAndWeb": {
+      "atomic": 11,
+      "web": 10,
+      "passed": 21,
+      "includedInHrTotal": false
+    }
+  }
+}

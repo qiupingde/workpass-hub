@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict';
+import { randomUUID, createHash } from 'node:crypto';
+import { readFile, writeFile, rename } from 'node:fs/promises';
+
+const baseDir = 'work/m2c3b';
+const privateSource = JSON.parse(await readFile(`${baseDir}/private-fixture.json`, 'utf8'));
+const web = privateSource.companies.web;
+assert.equal(web.companyId, '06ba02d8-a61b-468e-9287-51192870d539');
+assert.equal(privateSource.base, 'http://127.0.0.1:3108');
+const journalPath = `${baseDir}/private-web-fixture-journal.json`;
+const reportPath = `${baseDir}/web-assisted-fixtures.json`;
+const actor = 'hr';
+let journal;
+try { journal = JSON.parse(await readFile(journalPath, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+journal ??= { companyId: web.companyId, actorUserId: privateSource.accounts[actor].userId, entries: {} };
+assert.equal(journal.companyId, web.companyId);
+assert.equal(journal.actorUserId, privateSource.accounts[actor].userId);
+async function saveJournal() {
+  await writeFile(`${journalPath}.tmp`, JSON.stringify(journal, null, 2) + '\n');
+  await rename(`${journalPath}.tmp`, journalPath);
+}
+const report = { companyId: web.companyId, origin: privateSource.base, transport: 'actual authenticated loopback HTTP', preparation: 'API-assisted synthetic QA fixtures, not UI-created statements and not product adoption', period: { startOn: '2026-12-01', endOn: '2026-12-31' }, results: [], statements: {} };
+async function writeReport() { await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n'); }
+async function request(query, action, data) {
+  if (action) await new Promise((r) => setTimeout(r, 900));
+  const response = await fetch(privateSource.base + '/api/hr/work-quantities' + (action ? '' : '?' + new URLSearchParams({ companyId: web.companyId, ...query })), {
+    method: action ? 'POST' : 'GET',
+    headers: { Cookie: privateSource.accounts[actor].cookie, Origin: privateSource.base, 'Content-Type': 'application/json' },
+    body: action ? JSON.stringify({ companyId: web.companyId, action, data }) : undefined,
+  });
+  const envelope = await response.json();
+  if (response.status !== 200 || envelope.code !== 0) throw new Error(`HTTP ${response.status} ${action ?? query.view}: ${envelope.message}`);
+  return envelope.data;
+}
+async function mutate(slot, action, data) {
+  assert.ok(['statement.create', 'statement.confirm'].includes(action));
+  let entry = journal.entries[slot];
+  if (!entry) {
+    entry = { action, data: { ...data, idempotencyKey: randomUUID() }, status: 'pending', preparedAt: new Date().toISOString() };
+    journal.entries[slot] = entry;
+    await saveJournal(); // Exact original body and key reach disk before every business write.
+  }
+  assert.equal(entry.action, action);
+  if (entry.status === 'completed') return entry.result;
+  // Do not rebuild a pending request from a later preview: retry its frozen body.
+  const result = await request(null, entry.action, entry.data);
+  entry.status = 'completed'; entry.result = result; entry.completedAt = new Date().toISOString();
+  await saveJournal();
+  return result;
+}
+const previews = {};
+for (const name of ['restricted', 'selfTarget', 'primary']) {
+  const p = await request(null, 'preview', { personId: web.people[name].id, ...report.period });
+  assert.equal(p.status, 'ready', `${name} preview: ${JSON.stringify(p.blockers)}`);
+  assert.equal(p.canCreate, true);
+  assert.ok(p.policyReferences.some((p) => p.code === 'WEBFIX'));
+  previews[name] = p;
+  report.results.push({ name: `${name} full-month preflight`, status: 'passed', sourceCount: p.sourceReferences.length, allowanceLines: p.allowances.length, policies: p.policyReferences.map((v) => ({ id: v.id, code: v.code, revision: v.revision, effectiveFrom: v.effectiveFrom, effectiveUntil: v.effectiveUntil })), siteCount: new Set(p.sources.days.flatMap((d) => d.sites.map((s) => s.siteId))).size });
+}
+assert.ok(report.results.find((r) => r.name.startsWith('restricted')).siteCount >= 2);
+await writeReport();
+if (process.argv.includes('--preflight-only')) { console.log(JSON.stringify(report, null, 2)); process.exit(0); }
+
+async function create(name, slot) {
+  const p = previews[name];
+  return mutate(slot, 'statement.create', { personId: p.personId, ...report.period, expectedFingerprint: p.sourceFingerprint });
+}
+const restrictedDraft = await create('restricted', 'restricted-create');
+const restricted = await mutate('restricted-confirm', 'statement.confirm', { ...restrictedDraft, reason: 'Synthetic API-assisted Web full-scope authorization fixture; not a UI-created statement.' });
+const restrictedDetail = await request({ view: 'statement', id: restricted.id });
+assert.equal(restrictedDetail.status, 'confirmed');
+report.statements.restricted = { ...restricted, personId: web.people.restricted.id, status: restrictedDetail.status };
+await writeReport();
+const self = await create('selfTarget', 'self-create');
+const selfDetail = await request({ view: 'statement', id: self.id });
+assert.equal(selfDetail.status, 'draft');
+assert.equal(selfDetail.canConfirm, false);
+report.statements.selfTarget = { ...self, personId: web.people.selfTarget.id, status: selfDetail.status, canConfirmForBoundHr: false };
+await writeReport();
+report.statements.primaryDrafts = [];
+for (let i = 1; i <= 21; i++) {
+  const created = await create('primary', `primary-page-${i}`);
+  report.statements.primaryDrafts.push({ ...created, status: 'draft' });
+  await writeReport();
+}
+const list = await request({ view: 'statements', scope: 'team', personId: web.people.primary.id, status: 'draft', page: '1', pageSize: '20' });
+assert.ok(list.total >= 21);
+report.results.push({ name: 'primary draft paging preparation', status: 'passed', addedDrafts: 21, totalMatchingDrafts: list.total, firstPageCount: list.items.length, confirmedByThisPreparation: false });
+report.finishedAt = new Date().toISOString();
+report.scriptSha256 = createHash('sha256').update(await readFile(new URL(import.meta.url))).digest('hex');
+report.privateJournal = 'Separate ignored journal persists original bodies and keys before write; credentials remain only in root private fixture, not copied or published.';
+await writeReport();
+console.log(JSON.stringify({ prepared: true, companyId: web.companyId, statements: report.statements, report: reportPath }, null, 2));

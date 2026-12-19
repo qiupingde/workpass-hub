@@ -1,0 +1,35 @@
+{
+  "codeBase": "b76c3c4e",
+  "synthetic": true,
+  "realModelTests": {
+    "command": "work/face-verifier/venv/Scripts/python.exe -m pytest services/face-verifier/tests -q",
+    "result": "24 passed, one Starlette deprecation warning",
+    "samples": "fixed public samples, hashes checked"
+  },
+  "hrFaceTests": {
+    "command": "pnpm exec tsx --test tests/hr-face.test.ts tests/hr-face-provider-stream.test.ts",
+    "result": "49 passed",
+    "recognitionProvider": "synthetic stub for business tests"
+  },
+  "realModelBusinessJourney": {
+    "command": "node --import tsx tests/manual/hr-face-site-real.mts",
+    "result": "passed",
+    "models": ["YuNet", "SFace", "MiniFASNet"],
+    "scope": "isolated SQLite, local model service, public static sample, simulated location",
+    "checks": [
+      "new company defaults to review; administrator explicitly enables automatic mode",
+      "unauthorized site and outside location denied",
+      "missing location or revoked site held",
+      "authorized simulated location accepted",
+      "held clock-out requires independent correction"
+    ],
+    "securityFinding": "re-encoded static public image can still pass single-frame face and liveness checks and cause accepted attendance in explicit automatic mode"
+  },
+  "limitations": [
+    "no real user or camera",
+    "no actual GPS",
+    "no Android or HR HTTP client",
+    "no production deployment",
+    "does not measure false-match, false-reject, or anti-spoof performance"
+  ]
+}

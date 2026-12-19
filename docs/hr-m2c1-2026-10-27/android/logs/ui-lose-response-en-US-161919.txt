@@ -1,0 +1,62 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveTimeBatchQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveTimeBatchQaTest:
+INSTRUMENTATION_STATUS: test=serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveTimeBatchQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Confirm' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:402)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at com.workpasshub.android.LiveTimeBatchQaTest.loseResponse(LiveTimeBatchQaTest.kt:110)
+	at com.workpasshub.android.LiveTimeBatchQaTest.serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(LiveTimeBatchQaTest.kt:176)
+
+INSTRUMENTATION_STATUS: stream=
+Error in serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(com.workpasshub.android.LiveTimeBatchQaTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Confirm' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:402)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at com.workpasshub.android.LiveTimeBatchQaTest.loseResponse(LiveTimeBatchQaTest.kt:110)
+	at com.workpasshub.android.LiveTimeBatchQaTest.serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(LiveTimeBatchQaTest.kt:176)
+
+INSTRUMENTATION_STATUS: test=serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 8.387
+There was 1 failure:
+1) serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(com.workpasshub.android.LiveTimeBatchQaTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Confirm' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:402)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at com.workpasshub.android.LiveTimeBatchQaTest.loseResponse(LiveTimeBatchQaTest.kt:110)
+	at com.workpasshub.android.LiveTimeBatchQaTest.serverBatchAcrossPagesRestartUnknownResponseAndPartialRecovery(LiveTimeBatchQaTest.kt:176)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

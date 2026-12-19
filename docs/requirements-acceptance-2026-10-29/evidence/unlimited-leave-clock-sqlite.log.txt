@@ -1,0 +1,15 @@
+✔ unlimited unpaid leave records usage without consuming a quota; eligibility and approval remain mandatory (693.8534ms)
+✔ historical negative-allowed policy retains its semantics and cannot silently change quota model (437.8705ms)
+✔ concurrent independent unlimited requests never lose reserved or used minutes (490.2148ms)
+✔ revocation of unlimited leave releases usage without a quota refund and permits a fresh request (766.3571ms)
+✔ unlimited leave revocation remains blocked by paid payroll without changing its usage (396.097ms)
+✔ unlimited usage ledger rejects unexpected quota grants without hiding data corruption (327.56ms)
+✔ unlimited usage cannot be transferred to a quota account even when it has zero use (293.7648ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17263.1451

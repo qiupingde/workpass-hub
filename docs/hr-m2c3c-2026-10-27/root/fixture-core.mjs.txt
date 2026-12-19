@@ -1,0 +1,34 @@
+import {writeFileSync} from 'node:fs';
+import {state,save,step,api,publishPlan} from './fixture-lib.mjs';
+const surface=process.argv[2];
+if(!['web','android','http'].includes(surface))throw Error('Choose one explicit C3C fixture surface');
+const f=state.companies[surface]??={name:`M2C3C ${surface} ${state.runId}`,people:{},steps:{},startOn:'2026-11-01',endOn:'2026-11-30'};save();
+if(!f.companyId){f.companyId=(await step(f,'company','command','company.create',{name:f.name})).id;save();}
+if(!f.siteId){f.siteId=(await step(f,'siteA','command','site.save',{name:`Planning ${surface} site A`})).id;save();}
+if(!f.secondSiteId){f.secondSiteId=(await step(f,'siteB','command','site.save',{name:`Planning ${surface} site B`})).id;save();}
+for(const [account,role]of [['hr','hr'],['reviewer','foreman'],['finance','foreman']])await step(f,`member-${account}`,'command','member.save',{email:state.accounts[account].email,role,personId:null,active:true});
+const keys=surface==='web'?['primary',...Array.from({length:22},(_,i)=>`candidate${String(i+2).padStart(2,'0')}`),'manual','unassigned','locked']:['primary','restricted','manual','selfTarget'];
+for(const key of keys){
+  if(!f.people[key]){const p=await step(f,`person-${key}`,'command','person.save',{fullName:`Planning ${surface} ${key}`,personnelCode:`C3C-${key}`,status:'active'});f.people[key]={id:p.id};save();}
+  const assignment=await step(f,`assign-${key}-a`,'command','assignment.save',{personId:f.people[key].id,siteId:f.siteId,foremanUserId:state.accounts.reviewer.userId,startOn:'2026-01-01',endOn:'2027-12-31'});f.people[key].assignmentId=assignment.id;save();
+}
+await step(f,'member-employee','command','member.save',{email:state.accounts.employee.email,role:'employee',personId:f.people.primary.id,active:true});
+for(const key of ['primary',...(surface==='web'?[]:['restricted'])])await step(f,`assign-${key}-b`,'command','assignment.save',{personId:f.people[key].id,siteId:f.secondSiteId,foremanUserId:state.accounts.reviewer.userId,startOn:'2026-01-01',endOn:'2027-12-31'});
+await step(f,'partial-foreman-a','command','assignment.save',{personId:f.people.primary.id,siteId:f.siteId,foremanUserId:state.accounts.finance.userId,startOn:'2026-01-01',endOn:'2027-12-31'});
+const round={minimumMinutes:0,roundingMinutes:1,rounding:'floor'};
+for(const [key,startMinute,endMinute,breaks]of [['day',540,1080,[{startMinute:720,endMinute:780}]],['night',1320,1800,[{startMinute:1560,endMinute:1590}]]]){
+  const created=await step(f,`shift-${key}${key==='night'?'-absolute-next-day':''}`,'scheduling','shift.save',{definition:{code:`C3C${key.toUpperCase()}`,name:`Planning ${surface} ${key}`,enabled:true,validFrom:'2026-01-01',validUntil:'2027-12-31',days:Array.from({length:7},(_,i)=>({weekday:i+1,dayType:'work',startMinute,endMinute,breaks})),earlyOvertime:round,lateOvertime:round,restDay:round,publicHoliday:round,lateGraceMinutes:0,earlyLeaveGraceMinutes:0,graceMode:'anomaly_only',maxWorkMinutes:null}});
+  await step(f,`shift-${key}-publish`,'scheduling','shift.publish',{id:created.id,version:1});
+  f[key+'ShiftId']=created.id;save();
+}
+if(surface==='web'){
+  await step(f,'manual-schedule','scheduling','assignment.save',{personId:f.people.manual.id,shiftId:f.dayShiftId,startOn:'2026-11-03',endOn:'2026-11-03'});
+  await step(f,'neighbor-night','scheduling','assignment.save',{personId:f.people.manual.id,shiftId:f.nightShiftId,startOn:'2026-11-01',endOn:'2026-11-01'});
+  await publishPlan(f,'explicit-unassigned-day-override',{name:'C3C explicit unassigned source',sourceKind:'day_override',startOn:'2026-11-04',endOn:'2026-11-04',selection:{mode:'explicit',personIds:[f.people.unassigned.id]},exclusions:{dates:[],weekdays:[],locked:false},template:{kind:'unassigned'},reason:'Synthetic existing deliberate unassigned source'});
+  await step(f,'lock-empty','roster','day.lock',{personId:f.people.locked.id,businessDate:'2026-11-05',version:0,reason:'Synthetic existing locked day'});
+}
+const workspace=await api(`workspace?companyId=${f.companyId}`,f.companyId);
+f.memberships=Object.fromEntries(['hr','reviewer','finance','employee'].map(role=>[role,workspace.members.find(m=>m.userId===state.accounts[role].userId)]));
+f.coreReady=true;save();
+if(!process.env.M2C3C_FIXTURE_PATH)writeFileSync(`work/m2c3c/${surface}-state.json`,JSON.stringify({...state,companies:{[surface]:f}},null,2));
+console.log(JSON.stringify({surface,status:'core-seeded-by-real-http',companyId:f.companyId,people:Object.keys(f.people).length}));

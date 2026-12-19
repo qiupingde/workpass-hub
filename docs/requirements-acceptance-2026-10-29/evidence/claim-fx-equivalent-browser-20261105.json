@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "git_base": "ecc536a8",
+  "modified_component": true,
+  "sha256": {
+    "web_component": "0945572ce8b8c95a8f9aef7b6627e2e683c7c8fb046b929160fbcad68fd5c16b",
+    "server_entry": "093c2ba13deb5f74cd6f078ac52f8adee2ece0042b93927b5cde205122c122a3"
+  },
+  "environment": "local production build, isolated SQLite copy and in-app browser; development schema synchronization",
+  "actor": "synthetic employee, email fallback login",
+  "observed": {
+    "claim_status": "paid (synthetic prior ledger)",
+    "original_amount": "JPY 1500",
+    "equivalent": "JPY 100 to SGD 0.90",
+    "converted": "SGD 13.50",
+    "reference": "Synthetic rate reference"
+  },
+  "limitations": [
+    "employee detail, not reviewer browser",
+    "read-only view; no payment performed",
+    "not real money, bank, production or real exchange-rate validation",
+    "not other languages or devices"
+  ]
+}

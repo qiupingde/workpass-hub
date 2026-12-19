@@ -1,0 +1,33 @@
+{
+  "from": "candidate4",
+  "to": "candidate5",
+  "fromArtifact": "c5cf286664144a3343ae149f46a4cc359767e58b8b70cf80e2e77e4ba701b26b",
+  "toArtifact": "2aad212c787bc3d0f629aa1c585bbd370e6e5a45378ea957021fcb9357c97c3c",
+  "changedRuntimeSources": [
+    {
+      "path": "src/blocks/hr/leave-entitlements/recovery.ts",
+      "sha256": "81b6b1b70479bae6afe9e7eac039c8aff8dae17723b8826536d4ffb5e004f57c"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/use-entitlements.tsx",
+      "sha256": "f6153365a79ce9bbb2fd4135c59bff700d78e46225d5b0efc736f97a98520c0d"
+    }
+  ],
+  "changedRegressionInputs": [
+    {
+      "path": "src/blocks/hr/leave-entitlements/recovery.ts",
+      "sha256": "81b6b1b70479bae6afe9e7eac039c8aff8dae17723b8826536d4ffb5e004f57c"
+    },
+    {
+      "path": "src/blocks/hr/leave-entitlements/use-entitlements.tsx",
+      "sha256": "f6153365a79ce9bbb2fd4135c59bff700d78e46225d5b0efc736f97a98520c0d"
+    },
+    {
+      "path": "tests/hr-leave-entitlements-web.test.ts",
+      "sha256": "8a26e7cd93ec4b5cd5840a052fa5ae13854b4adbba36a33c5dad7b7a586d9a98"
+    }
+  ],
+  "unchangedBackendSchemaMigrationsMessagesDependencies": true,
+  "reason": "Actual native Web test reproduced loss of an unknown committed request after temporary company permission loss; preserve actor/company-scoped recovery envelope until confirmed success, with existing logout/user-change/TTL cleanup.",
+  "limitations": "C4 failure evidence and prior client steps retain their original candidate attribution. C5 has a new full HR run and focused native recovery test; no prior evidence is overwritten."
+}

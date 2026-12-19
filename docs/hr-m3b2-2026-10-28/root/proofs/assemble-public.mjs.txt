@@ -1,0 +1,92 @@
+// Archival only: run from repository root with Node's --input-type=module stdin.
+// Copies original bytes; no application execution, database access or test rerun.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+const repo = process.cwd();
+const outRel = 'docs/hr-m3b2-2026-10-28/root';
+const out = path.join(repo, outRel);
+const work = 'work/m3b2';
+const digest = data => crypto.createHash('sha256').update(data).digest('hex');
+const read = p => fs.readFileSync(path.join(repo, p));
+const json = p => JSON.parse(read(p));
+const entries = [];
+const add = (source, target, scope) => entries.push({source, target, scope});
+const addWork = (name, folder, scope) => add(`${work}/${name}`, `${folder}/${name}`, scope);
+for (const n of [1, 2, 3]) {
+  const c = `candidate${n}`;
+  for (const f of [`build-${c}.txt`, `build-${c}-manifest.json`, `build-${c}-inputs-before.json`, `build-${c}-inputs-verified.json`, `build-${c}-sources-before.json`, `server-${c}-process.json`, `migration-${c}.json`]) addWork(f, c, c);
+  for (const f of [`root-d1-${c}.txt`, `root-d1-${c}-metrics.json`, `root-d1-${c}-inputs-before.json`, `root-d1-${c}-inputs-verified.json`]) addWork(f, `${c}/d1`, c);
+  const imports = n === 1 ? [`root-d1-${c}-test-inputs.json`, `root-d1-${c}-test-inputs-verified.json`] : [`root-d1-${c}-test-imports-before.json`, `root-d1-${c}-test-imports-verified.json`];
+  for (const f of imports) addWork(f, `${c}/d1`, c);
+  if (n < 3) addWork(`tsc-${c}.txt`, c, c);
+}
+for (const f of ['hr-candidate3.txt','hr-candidate3-inputs-before.json','hr-candidate3-inputs-verified.json','hr-candidate3-final.txt','hr-candidate3-final-inputs-before.json','hr-candidate3-final-inputs-verified.json','hr-candidate3-files.json','other-candidate3.txt','other-candidate3-inputs-before.json','other-candidate3-inputs-verified.json','tsc-candidate3.txt','tsc-candidate3-attempt2.txt','migration-chain-first.txt','migration-chain-fixed.txt']) addWork(f, 'candidate3/regression', 'candidate3; first failures retained separately from final run');
+for (const f of ['tsc-candidate3-final.txt','tsc-candidate3-final-execution.json','tsc-candidate3-final-inputs-before.json','tsc-candidate3-final-inputs-verified.json']) addWork(f,'candidate3/regression','Final explicit TSC after migration-test-only correction');
+for (const f of ['root-integration-first.txt','root-integration-second.txt','root-al15-first.txt','root-al16-first.txt','b1-regression-first.txt','b1-regression-second.txt','b1-wb07-fixed-sqlite.txt','bank-existing-sqlite-first.txt','bank-existing-d1-first.txt','format-check-before-final.txt','format-final.txt','format-final-manifest.json','root-format-first.txt']) addWork(f, 'history', 'Implementation history; do not attribute to final frozen C3 run');
+for (const n of [1,2,3]) {
+  const p = String(n).padStart(2,'0');
+  add(`${work}/migration-attempt-${p}/result.json`, `migration/sqlite-attempt-${p}.json`, `SQLite migration attempt ${p}`);
+  if (n > 1) addWork(`sqlite-migration-attempt${n}.txt`, 'migration', `SQLite migration attempt ${p}`);
+  addWork(`d1-migration-attempt${n}.txt`, 'migration', `Actual local workerd D1 migration attempt ${n}`);
+  if (n > 1) add(`${work}/d1-migration-${n}/result.json`, `migration/d1-attempt-${n}.json`, `Actual local workerd D1 migration attempt ${n}`);
+}
+for (const f of ['verify-migration.py','migrate-d1.mjs','prepare-candidate-db.mjs','reuse-candidate-db.py','reuse-candidate3-db.py','freeze-inputs.mjs','freeze-test-imports.mjs','capture-candidate.mjs']) add(`${work}/${f}`, `proofs/${f}.txt`, 'Archival source only, not compiled/executed from docs');
+add('migrations/d1/0015_payroll_adjustments.sql','migration/0015_payroll_adjustments.sql.txt','Final migration source');
+for (const f of ['root-http-boundaries-candidate1.json','root-http-boundaries-candidate1.txt','root-http-boundaries-candidate1-attempt2.json','root-http-boundaries-candidate1-attempt2.txt','root-http-boundaries-candidate1-attempt3.json','root-http-boundaries-candidate1-attempt3.txt']) addWork(f, 'candidate1/http', 'C1 real HTTP; attempts 1/2 incomplete, attempt3 subset');
+for (const f of ['root-http-boundaries-attempt1.mjs','root-http-boundaries.mjs']) add(`${work}/${f}`,`candidate1/http/${f}.txt`,'HTTP probe source; credentials excluded');
+for (const f of ['obligation-oracle-contract.md','obligation-oracle-directed.json','obligation-oracle-result.json','obligation-oracle-second.txt','obligation-oracle-verification.json']) addWork(f,'oracle','Independent mathematics only, not product tests');
+add(`${work}/obligation-oracle.py`,'oracle/obligation-oracle.py.txt','Independent oracle source');
+for (const f of ['obligation-oracle.py','obligation-oracle-directed.json','obligation-oracle-result.json','obligation-oracle-first.txt','preservation.json']) add(`${work}/oracle-first/${f}`,`oracle/first/${f}${f.endsWith('.py')?'.txt':''}`,'First oracle execution before display-name-only correction');
+for (const f of ['root-android-visual-review-candidate2.json','root-emulator-inventory.json']) addWork(f,'observations','Read-only root observations, not physical-device acceptance');
+const visual = json(`${work}/root-android-visual-review-candidate2.json`);
+for (const im of visual.images) {
+  assert.equal(digest(read(im.path)), im.sha256);
+  add(im.path,`observations/${path.basename(im.path)}`,'C2 Android emulator screenshot; synthetic fixture');
+}
+addWork('delivery-apk-verification.json','delivery','Hash verification only; APK not copied');
+const frozenChecks = [];
+for (const m of ['build-candidate3-inputs-before.json','hr-candidate3-final-inputs-before.json','root-d1-candidate3-test-imports-before.json','tsc-candidate3-final-inputs-before.json']) {
+  const parsed = json(`${work}/${m}`);
+  const mismatch = parsed.files.filter(f => !fs.existsSync(path.join(repo,f.path)) || digest(read(f.path)) !== f.sha256);
+  assert.equal(mismatch.length,0,`Frozen inputs changed: ${m}`);
+  frozenChecks.push({source:`${work}/${m}`,manifestSha256:digest(read(`${work}/${m}`)),fileCount:parsed.files.length,currentFilesMatch:true});
+}
+for (const f of json(`${work}/root-d1-candidate3-test-imports-before.json`).files) add(f.path,`proofs/c3-test-inputs/${f.path}.txt`,'Exact C3 root D1 test and transitive local test inputs');
+add('tests/hr-db-push.test.ts','proofs/c3-test-inputs/tests/hr-db-push.test.ts.txt','Final migration-chain test from final full-HR frozen input');
+const privateFiles = [`${work}/web-fixture/private.json`,`${work}/android/fixture-private.json`,`${work}/android/private-args.json`,`${work}/android/old013-private-args.json`,`${work}/web-candidate3/private-release.json`].filter(p=>fs.existsSync(path.join(repo,p)));
+const secrets = new Set();
+function secretValues(v, sensitive=false) {
+  if (typeof v === 'string' && sensitive && v.length >= 6) {
+    secrets.add(v); secrets.add(JSON.stringify(v).slice(1,-1)); secrets.add(encodeURIComponent(v));
+    if (v.includes('session_token=')) secrets.add(v.split('session_token=')[1].split(';')[0]);
+  } else if (Array.isArray(v)) v.forEach(x=>secretValues(x,sensitive));
+  else if (v && typeof v === 'object') for (const [k,x] of Object.entries(v)) secretValues(x,sensitive || /password|cookie|token|secret|email|authorization/i.test(k));
+}
+for (const p of privateFiles) secretValues(json(p));
+const generic = [/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g,/\bBearer\s+[A-Za-z0-9_\-.]{24,}/g,/\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/g,/better-auth\.session_token=[A-Za-z0-9%_.-]{16,}/g];
+function assertPublic(bytes,label) {
+  const text = bytes.toString('utf8');
+  for (const s of secrets) if (text.includes(s)) throw new Error(`Private value found; file withheld: ${label}`);
+  for (const r of generic) {r.lastIndex=0;if(r.test(text))throw new Error(`Secret-shaped value found; file withheld: ${label}`);}
+}
+for (const e of entries) {
+  assert(!/\.(db|sqlite|apk|ndjson)$/i.test(e.source),`Excluded file type: ${e.source}`);
+  const data = read(e.source); assertPublic(data,e.source);
+  const dest = path.join(out,e.target);
+  fs.mkdirSync(path.dirname(dest),{recursive:true});
+  if (fs.existsSync(dest)) assert.equal(digest(fs.readFileSync(dest)),digest(data),`Archive copy changed: ${e.target}`);
+  else fs.writeFileSync(dest,data);
+  e.bytes=data.length;e.sourceSha256=digest(data);e.publicSha256=digest(fs.readFileSync(dest));
+  assert.equal(e.sourceSha256,e.publicSha256);
+}
+function derived(name,value) {const bytes=Buffer.from(JSON.stringify(value,null,2)+'\n');assertPublic(bytes,name);fs.writeFileSync(path.join(out,name),bytes);}
+derived('source-integrity.json',{archivedAt:new Date().toISOString(),scope:'Read-only hash verification at archival time; no test rerun',frozenChecks,copiedSources:entries,originalBytesPreserved:true,excluded:['databases','private fixture/cookie/password files','environment files','APK binaries','full 7 MB oracle vectors']});
+derived('privacy-scan.json',{passed:true,scope:'Exact private fixture password/cookie/token/email values and encoded variants plus PEM/Bearer/JWT/session-cookie patterns; two synthetic screenshots visually inspected',privateInputFilesChecked:privateFiles.length,distinctPrivatePatternsChecked:secrets.size,copiedFilesChecked:entries.length,privateValuesOrSecretPatternsFound:0,imagesChecked:visual.images.length,limitation:'Not a general security audit or proof that all arbitrary PII can be detected'});
+function walk(folder){return fs.readdirSync(folder,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(folder,e.name)):[path.join(folder,e.name)]);}
+const publicFiles=walk(out).filter(p=>!p.endsWith(`${path.sep}public-manifest.json`));
+const report=path.join(repo,'docs/hr-m3b2-2026-10-28/root-results.md');if(fs.existsSync(report))publicFiles.push(report);
+const files=publicFiles.map(p=>{const b=fs.readFileSync(p);assertPublic(b,path.relative(repo,p));return {path:path.relative(repo,p).replaceAll('\\','/'),bytes:b.length,sha256:digest(b)};}).sort((a,b)=>a.path.localeCompare(b.path));
+derived('public-manifest.json',{createdAt:new Date().toISOString(),scope:'Every public root artifact and root-results.md, except this self-referential manifest',fileCount:files.length,totalBytes:files.reduce((n,f)=>n+f.bytes,0),files});
+console.log(JSON.stringify({passed:true,copiedOriginals:entries.length,publicFiles:files.length,privateScanPassed:true,frozenCounts:frozenChecks.map(x=>x.fileCount),totalBytes:files.reduce((n,f)=>n+f.bytes,0)}));

@@ -1,0 +1,16 @@
+✔ test-only payment review gate blocks bank payment pathways without affecting other tenants (601.2896ms)
+✔ in-flight recovery candidate requires prior artifact, submission and an independent checker (582.7441ms)
+✔ in-flight recovery drafts reject beneficiaries and can be independently closed (302.276ms)
+✔ in-flight recovery rejects damage to another frozen item even after preflight (498.3677ms)
+✔ in-flight freeze captures export that commits immediately before the enable transaction (363.0165ms)
+✔ in-flight freeze retains a submission racing either side of enabling review (472.888ms)
+✔ test-only review mode races fail closed for bank creation, export, download and reconciliation (661.8325ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (226.166ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15840.7129

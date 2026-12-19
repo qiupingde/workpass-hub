@@ -1,0 +1,155 @@
+import { and, eq } from 'drizzle-orm';
+
+import { db } from '@/core/db';
+import { atomic, type AtomicStep } from '@/core/db/atomic';
+import { hrAuditLog } from '@/config/db/hr-core-schema';
+import {
+  hrOperationReceipt,
+  hrPayroll,
+} from '@/config/db/hr-operations-schema';
+import { hrPayrollAcknowledgement } from '@/config/db/hr-payroll-settlement-schema';
+import type { PayrollSettlementMutationResult } from '@/config/hr/payroll-settlement';
+import type { HrContext } from '@/config/hr/types';
+import { getUuid } from '@/lib/hash';
+
+import { assertPermission, auditLogValues, permissionGuard } from '../core';
+import { current, HrError, key, stable } from './shared';
+
+async function accessible(
+  ctx: HrContext,
+  action: string,
+  result: PayrollSettlementMutationResult
+) {
+  await current(ctx);
+  if (action === 'payroll-settlement.acknowledge') {
+    if (!ctx.personId || !ctx.permissions.includes('self.read'))
+      throw new HrError('Permission denied', 403);
+    const [ack] = await db()
+      .select()
+      .from(hrPayrollAcknowledgement)
+      .where(
+        and(
+          eq(hrPayrollAcknowledgement.companyId, ctx.companyId),
+          eq(hrPayrollAcknowledgement.id, result.id),
+          eq(hrPayrollAcknowledgement.userId, ctx.userId),
+          eq(hrPayrollAcknowledgement.personId, ctx.personId)
+        )
+      );
+    if (!ack) throw new HrError('Payroll receipt not found.', 404);
+  } else {
+    assertPermission(
+      ctx,
+      [
+        'payroll-settlement.approve',
+        'payroll-settlement.void',
+        'payroll-settlement.voidAndReopen',
+      ].includes(action)
+        ? 'payroll.approve'
+        : 'payroll.write'
+    );
+    if (result.payrollId) {
+      const [p] = await db()
+        .select({ id: hrPayroll.id })
+        .from(hrPayroll)
+        .where(
+          and(
+            eq(hrPayroll.companyId, ctx.companyId),
+            eq(hrPayroll.id, result.payrollId)
+          )
+        );
+      if (!p) throw new HrError('Payroll receipt not found.', 404);
+    }
+  }
+  await current(ctx);
+}
+export async function previous(
+  ctx: HrContext,
+  action: string,
+  data: Record<string, unknown>
+) {
+  const [r] = await db()
+    .select()
+    .from(hrOperationReceipt)
+    .where(
+      and(
+        eq(hrOperationReceipt.companyId, ctx.companyId),
+        eq(hrOperationReceipt.requestKey, key.parse(data.idempotencyKey))
+      )
+    );
+  if (!r) return undefined;
+  if (
+    r.actorId !== ctx.userId ||
+    r.action !== `payroll-settlement.${action}` ||
+    r.fingerprint !== stable(data)
+  )
+    throw new HrError(
+      'Idempotency key already used for a different request',
+      409
+    );
+  const result = JSON.parse(r.resultJson) as PayrollSettlementMutationResult;
+  await accessible(ctx, r.action, result);
+  return result;
+}
+export async function persist(
+  ctx: HrContext,
+  action: string,
+  data: Record<string, unknown>,
+  result: PayrollSettlementMutationResult,
+  personId: string,
+  build: (q: ReturnType<typeof db>) => AtomicStep[]
+) {
+  try {
+    await atomic((q) => [
+      permissionGuard(ctx),
+      q
+        .insert(hrOperationReceipt)
+        .values({
+          id: getUuid(),
+          companyId: ctx.companyId,
+          actorId: ctx.userId,
+          requestKey: key.parse(data.idempotencyKey),
+          action: `payroll-settlement.${action}`,
+          fingerprint: stable(data),
+          resultJson: JSON.stringify(result),
+          createdAt: Date.now(),
+        }),
+      ...build(q),
+      q
+        .insert(hrAuditLog)
+        .values(
+          auditLogValues(ctx, {
+            entityType: 'payroll',
+            entityId: result.payrollId ?? result.id,
+            personId,
+            action: `payroll-settlement.${action}`,
+            sensitivity: 'finance',
+            reason: String(data.reason ?? ''),
+            after: result,
+          })
+        ),
+    ]);
+  } catch (error) {
+    const replay = await previous(ctx, action, data);
+    if (replay) return replay;
+    throw error;
+  }
+  return result;
+}
+export async function receipt(ctx: HrContext, value: unknown) {
+  await current(ctx);
+  const [r] = await db()
+    .select()
+    .from(hrOperationReceipt)
+    .where(
+      and(
+        eq(hrOperationReceipt.companyId, ctx.companyId),
+        eq(hrOperationReceipt.actorId, ctx.userId),
+        eq(hrOperationReceipt.requestKey, key.parse(value))
+      )
+    );
+  if (!r?.action.startsWith('payroll-settlement.'))
+    throw new HrError('Payroll receipt not found.', 404);
+  const result = JSON.parse(r.resultJson) as PayrollSettlementMutationResult;
+  await accessible(ctx, r.action, result);
+  return result;
+}

@@ -1,0 +1,72 @@
+{
+  "currentSourceBuild": "candidate5",
+  "businessRuntimeExecuted": "candidate3",
+  "currentProductionInputsVerified": 936,
+  "originalRegressionInputsVerified": 1058,
+  "originalProductionSourceSnapshots": 7,
+  "fullTypecheck": {
+    "command": "pnpm exec tsc --noEmit --incremental false",
+    "passed": true,
+    "log": "root/builds/tsc-final-full.txt"
+  },
+  "buildComparison": "root/formatting/candidate5-byte-comparison.json",
+  "scope": "C3 full 940/940 and native/HTTP runs remain C3. C5 build has byte-identical business modules and public assets; only generated metadata timestamps/ordering differ. No runtime payload, permission, money or source rule changed after C3.",
+  "files": [
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/build-candidate4.txt",
+      "sha256": "381a7d4c72fe369995f7b9989b4ceebcc1ad691314ee724a95c967fee41dde17"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/build-candidate4-manifest.json",
+      "sha256": "e582402245d3f2e5b9a1a908b8dde42a29ee9f641719690b538031f121d71e2f"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/candidate4-build-inputs-before.json",
+      "sha256": "28358bc19eed4a115fd7b130afb72f3e412c6af58b4cff3919a534b1a5d80785"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/candidate4-build-inputs-verified.json",
+      "sha256": "c2ce62fe96ca175879f4b80c7b77c741bd803fec17ae2f103bf4da6c9ec707f9"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/build-candidate5.txt",
+      "sha256": "2110ace57153d537f41b475162130c8d7d11089fb15d5c759e580344fa47bfd2"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/build-candidate5-manifest.json",
+      "sha256": "2649eb9cebfd989200b8d2b896e6d950057ae7233fb23622dbcf47ae3a994171"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/candidate5-build-inputs-before.json",
+      "sha256": "d1f40b20ae1e2ee3a131ccfa4d8d648cd0ea6fc4d483b6e1a0d6297be1ab4e79"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/candidate5-build-inputs-verified.json",
+      "sha256": "2d44035f977109b49e3c71f8acefa15f8a49a52de4c5d58f9ec0b0731ea1d44e"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/development/tsc-candidate4.txt",
+      "sha256": "1ec64a460510c26310178fd579e4359e1f9a2bf2ee0e09b71075d11805a4d7a3"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/development/tsc-candidate4-clean-scratch.txt",
+      "sha256": "33a0af1e5c062561e1061b157892cb9d33afdeb5d895429a0165204ecd44ed30"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/builds/tsc-final-full.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/formatting/format-runtime-proof.cjs.txt",
+      "sha256": "1a0abd4fbfc0fbf0706bdef9053ca931b671e7cc3e17cbbe6ef6345838348fb6"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/formatting/type-only-proof.cjs.txt",
+      "sha256": "113cb8a17d3b8264c086ceee547b8a88601c34256b0a6691f88154fd66ff98d5"
+    },
+    {
+      "path": "docs/hr-m3a-2026-10-28/root/formatting/compare-builds.mjs.txt",
+      "sha256": "be096870e2a3e26d31904199e17a120eb16594e0889c66fa17e068c48374cfba"
+    }
+  ]
+}

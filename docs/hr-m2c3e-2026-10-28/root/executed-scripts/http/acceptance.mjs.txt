@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
+import { api, base, directory, ensureAuth, hash, save, state, step } from './fixture-lib.mjs';
+
+await ensureAuth('admin');
+await ensureAuth('employee');
+const f = state.companies.http ??= { name: `C3E HTTP ${state.runId}`, people: {}, steps: {}, cases: {} };
+save();
+if (!f.companyId) { f.companyId = (await step(f, 'company', 'command', 'company.create', { name: f.name })).id; save(); }
+if (!f.siteId) { f.siteId = (await step(f, 'site', 'command', 'site.save', { name: 'Synthetic C3E HTTP site' })).id; save(); }
+for (const [key, role] of [['hr', 'hr'], ['reviewer', 'foreman'], ['finance', 'finance']]) await step(f, `member-${key}`, 'command', 'member.save', { email: state.accounts[key].email, role, personId: null, active: true });
+for (const who of ['primary', 'other']) {
+  if (!f.people[who]) { f.people[who] = { id: (await step(f, `person-${who}`, 'command', 'person.save', { fullName: `Synthetic HTTP ${who}`, personnelCode: `C3E-HTTP-${who}`, status: 'active' })).id }; save(); }
+  await step(f, `assignment-${who}`, 'command', 'assignment.save', { personId: f.people[who].id, siteId: f.siteId, foremanUserId: state.accounts.reviewer.userId, startOn: '2026-01-01', endOn: '2027-12-31' });
+}
+await step(f, 'member-employee', 'command', 'member.save', { email: state.accounts.employee.email, role: 'employee', personId: f.people.primary.id, active: true });
+await step(f, 'calendar', 'leave-management', 'calendar.save', { version: 0, definition: { timezone: 'Asia/Singapore', holidays: ['2026-12-21'], workingDates: [] } });
+const flow = await step(f, 'workflow', 'leave-management', 'workflow.save', { definition: { name: 'Synthetic HTTP HR', routes: [{ name: 'All', leaveTypes: [], steps: [{ name: 'HR', mode: 'any', approvers: { kind: 'hr' } }] }] } });
+await step(f, 'workflow-publish', 'leave-management', 'workflow.publish', { id: flow.id, version: 1 });
+const policy = await step(f, 'policy', 'leave-management', 'policy.save', { definition: { code: 'C3EHTTP', name: 'Synthetic HTTP legacy balance', leaveType: 'other', dailyMinutes: 480, dayStartTime: '09:00', workWeek: [1, 2, 3, 4, 5, 6, 7], entitlementMode: 'manual', annualGrantMinutes: 0, monthlyAccrualMinutes: 0, allowNegative: false, allowedUnits: ['day', 'half_day', 'hours'] } });
+await step(f, 'policy-publish', 'leave-management', 'policy.publish', { id: policy.id, version: 1 });
+await step(f, 'balance', 'leave-management', 'entitlement.adjust', { personId: f.people.primary.id, policyId: policy.id, year: 2026, version: 0, mode: 'adjust', minutes: 9600, reason: 'Synthetic HTTP explicit legacy minutes' });
+const get = (view, extra = {}, role = 'admin') => api(`holiday-observances?${new URLSearchParams({ companyId: f.companyId, view, ...extra })}`, f.companyId, undefined, undefined, role);
+const root = (await get('occurrences', { from: '2026-12-21', to: '2026-12-21' })).items[0];
+assert.ok(root?.canSelect);
+const input = { personId: f.people.primary.id, occurrenceId: root.id, observedOn: '2026-12-22' };
+const draft = await step(f, 'draft', 'holiday-observances', 'observance.save', { ...input, applicabilityBasis: 'Synthetic explicitly configured date', managementReason: 'Private HR HTTP reason', employeeNote: 'Visible employee note' });
+
+async function check(name, run) {
+  if (f.cases[name]?.passed) return;
+  await run(); f.cases[name] = { passed: true, at: new Date().toISOString() }; save();
+}
+async function request(path, { role = 'employee', method = 'GET', action, data, origin = base, contentType = 'application/json', companyId = f.companyId } = {}) {
+  if (method === 'POST') await new Promise(resolve => setTimeout(resolve, 1700));
+  const headers = { Origin: origin, 'X-HR-Locale': 'en', 'Content-Type': contentType };
+  if (role) headers.Cookie = state.accounts[role].cookie;
+  const response = await fetch(`${base}/api/hr/${path}`, { method, headers, ...(method === 'POST' ? { body: JSON.stringify({ companyId, action, data }) } : {}), signal: AbortSignal.timeout(30000) });
+  const json = await response.json();
+  return { status: response.status, json, cache: response.headers.get('cache-control') };
+}
+async function refused(name, options, statuses = [403, 404], path = 'holiday-observances') {
+  await check(name, async () => { const r = await request(path, options); assert.ok(statuses.includes(r.status), `${name}: HTTP ${r.status}`); assert.notEqual(r.json.code, 0); });
+}
+await refused('anonymous route rejected', { role: null }, [401], `holiday-observances?companyId=${f.companyId}&view=configuration`);
+await refused('cross origin mutation rejected', { role: 'admin', method: 'POST', action: 'observance.preview', data: input, origin: 'https://synthetic-invalid.example.test' }, [403]);
+await refused('wrong content type rejected', { role: 'admin', method: 'POST', action: 'observance.preview', data: input, contentType: 'text/plain' }, [400, 415]);
+for (const role of ['employee', 'reviewer', 'finance']) await refused(`${role} cannot manage personal holiday`, { role, method: 'POST', action: 'observance.preview', data: input });
+await refused('employee cannot read unpublished draft', {}, [404], `holiday-observances?companyId=${f.companyId}&view=observance&id=${draft.id}`);
+await refused('employee cannot read another person days', {}, [404], `holiday-observances?companyId=${f.companyId}&view=days&personId=${f.people.other.id}&from=2026-12-21&to=2026-12-22`);
+await refused('unknown company cannot reuse record ID', { companyId: randomUUID() }, [403, 404], `holiday-observances?companyId=${randomUUID()}&view=observance&id=${draft.id}`);
+
+const leaveInput = { policyId: policy.id, leaveType: 'other', unit: 'day', startOn: '2026-12-21', endOn: '2026-12-22', reason: 'Synthetic HTTP leave' };
+const leavePreview = () => api(`leave-management?${new URLSearchParams({ companyId: f.companyId, view: 'preview', ...Object.fromEntries(Object.entries(leaveInput).filter(([key]) => key !== 'reason')) })}`, f.companyId, undefined, undefined, 'employee');
+if (!f.oldPreview) { f.oldPreview = await leavePreview(); save(); }
+const holidayPreview = await api('holiday-observances', f.companyId, 'observance.preview', input);
+const confirmed = await step(f, 'confirm', 'holiday-observances', 'observance.confirm', { id: draft.id, version: draft.version, fingerprint: holidayPreview.sourceFingerprint, confirmation: true, reason: 'Synthetic confirmed date' });
+await check('employee current source and private field redaction', async () => {
+  const detail = await get('observance', { id: confirmed.id }, 'employee');
+  assert.equal(detail.status, 'confirmed'); assert.equal(detail.sourceCurrent, true);
+  for (const key of ['managementReason', 'applicabilityBasis', 'confirmedBy', 'cancelledBy', 'cancellationReason']) assert.equal(detail[key], null);
+  for (const key of ['canEdit', 'canPreview', 'canConfirm', 'canCancel', 'canReplace']) assert.equal(detail[key], false);
+  const days = await get('days', { from: '2026-12-21', to: '2026-12-22' }, 'employee');
+  assert.deepEqual(days.map(d => d.holiday), [false, true]);
+  assert.ok(days[1].sources.some(s => s.observanceId === confirmed.id && s.canOpenRecord));
+});
+await check('private responses prohibit caching', async () => { const r = await request(`holiday-observances?companyId=${f.companyId}&view=days&from=2026-12-21&to=2026-12-22`); assert.equal(r.status, 200); assert.match(r.cache, /private/); assert.match(r.cache, /no-store/); });
+await check('new preview changes excluded dates despite same total minutes', async () => { f.newPreview = await leavePreview(); save(); assert.equal(f.oldPreview.durationMinutes, 480); assert.equal(f.newPreview.durationMinutes, 480); assert.notEqual(f.oldPreview.previewFingerprint, f.newPreview.previewFingerprint); assert.deepEqual(f.newPreview.dayExplanations.map(d => d.chargeStatus), ['included', 'excluded']); assert.ok(f.newPreview.funding == null); });
+await refused('old APK cannot submit changed personal dates without fingerprint', { method: 'POST', action: 'submit', data: { ...leaveInput, idempotencyKey: randomUUID() } }, [409], 'mobile/leave');
+await refused('same-quantity stale preview cannot be submitted', { method: 'POST', action: 'submit', data: { ...leaveInput, previewFingerprint: f.oldPreview.previewFingerprint, idempotencyKey: randomUUID() } }, [409], 'mobile/leave');
+const submitted = await step(f, 'leave-submit', 'mobile/leave', 'submit', { ...leaveInput, previewFingerprint: f.newPreview.previewFingerprint }, 'employee');
+await check('seen preview submit and exact original receipt replay', async () => { const entry = f.steps['leave-submit']; const again = await api(entry.path, f.companyId, entry.action, entry.data, 'employee'); assert.deepEqual(again, submitted); });
+await refused('receipt key cannot change its request', { method: 'POST', action: 'submit', data: { ...f.steps['leave-submit'].data, reason: 'Different synthetic payload' } }, [409], 'mobile/leave');
+await check('adopted charged leave blocks calendar cancellation', async () => { const p = await api('holiday-observances', f.companyId, 'observance.cancelPreview', confirmed); assert.equal(p.canConfirm, false); assert.ok(p.blockerCodes.includes('holiday_leave_adopted')); });
+
+writeFileSync(`${directory}/results.json`, JSON.stringify({ status: 'passed', server: base, candidate: state.serverCandidate, scope: 'Real authenticated local HTTP on independent synthetic company; not native UI coverage or production deployment.', companyId: f.companyId, cases: Object.entries(f.cases).map(([name, evidence]) => ({ name, ...evidence })), requestProofFile: 'fixture-http-proof.ndjson', seedWriteCount: Object.keys(f.steps).length, legacyFunding: true, sourceClaim: 'No payroll, bank or biometric adoption asserted.' }, null, 2) + '\n');
+console.log(JSON.stringify({ status: 'passed', caseCount: Object.keys(f.cases).length, serverCandidate: state.serverCandidate, companyId: f.companyId }));

@@ -1,0 +1,118 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - button "English"
+  - heading "假期管理" [level=1]:
+    - text: 假期管理
+  - paragraph: 申请假期、查看审批进度，并管理公司的假期政策。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - navigation "假期管理":
+    - button "申请与审批"
+    - button "假期余额"
+    - button "团队日历"
+    - button "政策与流程"
+    - link "休假权益与账户":
+      - /url: /zh/hr-leave-entitlements?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+    - link "个人公假日期":
+      - /url: /zh/hr-holiday-observances?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+  - navigation "政策与流程":
+    - button "审批流程"
+    - button "假期政策"
+    - button "工作日历"
+  - heading "审批流程" [level=2]
+  - button "新建审批流程":
+    - text: 新建审批流程
+  - paragraph: 已发布版本保持不变。新草稿发布后仅影响之后的申请。
+  - generic: 暂无审批流程。请创建审批路径并发布流程，再由员工按政策申请。
+  - heading "新建审批流程" [level=3]
+  - button "关闭编辑器"
+  - paragraph: 已发布版本保持不变。新草稿发布后仅影响之后的申请。
+  - generic: 名称
+  - textbox "名称"
+  - paragraph: 路径按从上到下的顺序判断，使用首个匹配路径。请将无条件的兜底路径放在最后。
+  - heading "审批路径 1" [level=4]
+  - button "上移" [disabled]:
+  - button "下移" [disabled]:
+  - button "删除" [disabled]:
+  - generic: 路径名称
+  - textbox "路径名称"
+  - group "假期类型 · 不限假期类型":
+    - text: 假期类型
+    - generic: · 不限假期类型
+    - checkbox "年假"
+    - generic: 年假
+    - checkbox "病假"
+    - generic: 病假
+    - checkbox "无薪假"
+    - generic: 无薪假
+    - checkbox "其他假期"
+    - generic: 其他假期
+  - generic: 最小申请时长（分钟）
+  - spinbutton "最小申请时长（分钟） 留空表示不限。申请时长由服务端计算。"
+  - generic: 留空表示不限。申请时长由服务端计算。
+  - generic: 最大申请时长（分钟）
+  - spinbutton "最大申请时长（分钟） 留空表示不限。申请时长由服务端计算。"
+  - generic: 留空表示不限。申请时长由服务端计算。
+  - list:
+    - strong: 审批节点 1
+    - button "上移" [disabled]:
+    - button "下移" [disabled]:
+    - button "删除" [disabled]:
+    - generic: 节点名称
+    - textbox "节点名称"
+    - generic: 节点通过规则
+    - combobox "节点通过规则":
+      - option "会签：全部通过"
+      - option "或签：一人通过" [selected]
+    - generic: 审批人来源
+    - combobox "审批人来源":
+      - option "指定审批人"
+      - option "HR 角色" [selected]
+      - option "有效派工主管"
+  - button "添加审批节点":
+    - text: 添加审批节点
+  - button "添加路径":
+    - text: 添加路径
+  - paragraph: 申请人不能自审，审批时仍须具备对应公司的有效权限。
+  - button "保存草稿"
+- region "Notifications alt+T"

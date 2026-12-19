@@ -1,0 +1,1192 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { and, eq } from 'drizzle-orm';
+
+import type { HrContext } from '../src/config/hr/types';
+import { cleanupHrTest } from './helpers/hr-test-cleanup';
+
+const directory = await mkdtemp(join(tmpdir(), 'workpass-bank-export-'));
+const isolatedDatabaseUrl = `file:${directory}/test.db`;
+Object.assign(process.env, {
+  DATABASE_PROVIDER: 'sqlite',
+  DATABASE_URL: isolatedDatabaseUrl,
+  AUTH_SECRET: 'isolated-bank-export-auth-secret',
+  CONFIG_ENCRYPTION_KEY:
+    'isolated-bank-export-encryption-key-not-for-production',
+  NODE_ENV: 'test',
+  VITE_APP_URL: 'http://localhost:3000',
+});
+execFileSync(
+  process.execPath,
+  [
+    'node_modules/drizzle-kit/bin.cjs',
+    'push',
+    '--dialect=sqlite',
+    '--schema=./src/config/db/schema.sqlite.ts',
+    `--url=${process.env.DATABASE_URL}`,
+    '--force',
+  ],
+  { stdio: 'pipe', env: process.env }
+);
+const useD1 = process.env.HR_BANK_EXPORT_D1 === '1';
+const disposeD1 = useD1
+  ? await (
+      await import('./helpers/local-d1')
+    ).useLocalD1(directory, isolatedDatabaseUrl)
+  : undefined;
+const { envConfigs } = await import('../src/config');
+assert.equal(envConfigs.database_url, isolatedDatabaseUrl);
+assert.equal(envConfigs.database_provider, useD1 ? 'd1' : 'sqlite');
+const { db } = await import('../src/core/db');
+const { setAtomicModeForTests } = await import('../src/core/db/atomic');
+const { getContext, singaporeToday } = await import('../src/modules/hr/core');
+const { operationsCommand } = await import('../src/modules/hr/operations');
+const {
+  bankExportCommand: command,
+  getBankExports,
+  downloadBankExport,
+} = await import('../src/modules/hr/bank-export');
+const { hrCompany, hrMembership, hrPerson, hrAuditLog } =
+  await import('../src/config/db/hr-core-schema');
+const { hrPayroll, hrPayment, hrOperationReceipt } =
+  await import('../src/config/db/hr-operations-schema');
+const {
+  hrBankProfile,
+  hrBankBeneficiary,
+  hrPayrollPaymentBatch,
+  hrPayrollPaymentItem,
+  hrBankExportArtifact,
+} = await import('../src/config/db/hr-bank-export-schema');
+setAtomicModeForTests('batch');
+let seq = 0;
+const id = (prefix = 'id') => `${prefix}-${++seq}`;
+const requestKey = () => id('bank-test-request');
+const meta = (createdBy: string) => ({
+  version: 1,
+  createdAt: Date.now(),
+  updatedAt: Date.now(),
+  createdBy,
+});
+
+// Deliberately synthetic company test format. It is not any bank's format.
+function template(bankId = 'DBS') {
+  return {
+    templateId: 'synthetic-qa-only',
+    specVersion: 'TEST-1',
+    bankId,
+    companyApproved: true,
+    approval: {
+      approvedBy: 'Fictional QA Finance',
+      approvedAt: '2026-10-26T00:00:00.000Z',
+      source: 'Synthetic integration fixture; not bank compatible',
+    },
+    format: {
+      kind: 'csv',
+      encoding: 'ascii',
+      lineEnding: 'CRLF',
+      bom: false,
+      finalNewline: true,
+      fileNamePattern: 'QA_{batchId}.csv',
+      delimiter: ',',
+      quote: 'rfc4180',
+      itemFields: [
+        { source: 'item.instructionId' },
+        { source: 'item.bankBic' },
+        { source: 'item.bankAccount' },
+        { source: 'item.amountCents', format: 'amount-decimal' },
+        { source: 'item.employeeName' },
+      ],
+    },
+  };
+}
+function profileInput() {
+  return {
+    bankId: 'DBS',
+    label: 'Fictional payroll account',
+    debitAccount: '001234567890',
+    debitAccountName: 'Fictional Employer',
+    debitBankBic: 'DBSSSGSGXXX',
+    organisationId: 'TESTCO',
+    formatProfile: template(),
+    companyConfirmed: true,
+    confirmationReference: 'QA-only format evidence',
+    enabled: true,
+    idempotencyKey: requestKey(),
+  };
+}
+async function row(table: any, target: string) {
+  const [r] = await db().select().from(table).where(eq(table.id, target));
+  return r;
+}
+async function fixture() {
+  const companyId = id('co'),
+    userId = id('admin'),
+    personId = id('person');
+  await db().insert(hrCompany).values({
+    id: companyId,
+    name: 'Fictional Employer',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  });
+  await db()
+    .insert(hrMembership)
+    .values({
+      id: id('member'),
+      companyId,
+      userId,
+      role: 'admin',
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+  await db()
+    .insert(hrPerson)
+    .values({
+      id: personId,
+      companyId,
+      fullName: 'Fictional Worker',
+      ...meta(userId),
+    });
+  return { ctx: await getContext(userId, companyId), personId };
+}
+async function payroll(
+  ctx: HrContext,
+  personId: string,
+  approved = true,
+  period = '2026-10'
+) {
+  const p = await operationsCommand(ctx, 'payroll.create', {
+    personId,
+    period,
+    grossCents: 100000,
+    otherDeductionsCents: 10000,
+    idempotencyKey: requestKey(),
+  });
+  if (approved)
+    await operationsCommand(ctx, 'payroll.approve', {
+      id: p.id,
+      version: 1,
+      ruleReviewNote: 'QA synthetic payroll approved',
+    });
+  return row(hrPayroll, p.id);
+}
+async function setup() {
+  const f = await fixture();
+  const p = await payroll(f.ctx, f.personId);
+  const profile = await command(f.ctx, 'profile.save', profileInput());
+  const beneficiary = await command(f.ctx, 'beneficiary.save', {
+    personId: f.personId,
+    bankBic: 'OCBCSGSGXXX',
+    bankAccount: '009876543210',
+    accountName: 'Fictional Worker',
+    idempotencyKey: requestKey(),
+  });
+  return { ...f, p, profile, beneficiary };
+}
+async function create(
+  f: Awaited<ReturnType<typeof setup>>,
+  payrollIds = [f.p.id]
+) {
+  return command(f.ctx, 'batch.create', {
+    profileId: f.profile.id,
+    payrollIds,
+    paymentDate: singaporeToday(),
+    reference: 'QA-PAYROLL',
+    idempotencyKey: requestKey(),
+  });
+}
+async function exported(f: Awaited<ReturnType<typeof setup>>) {
+  const batch = await create(f);
+  const artifact = await command(f.ctx, 'batch.export', {
+    id: batch.id,
+    version: 1,
+    idempotencyKey: requestKey(),
+  });
+  return { batch, artifact };
+}
+async function submitted(f: Awaited<ReturnType<typeof setup>>) {
+  const result = await exported(f);
+  await command(f.ctx, 'batch.recordSubmission', {
+    id: result.batch.id,
+    version: 2,
+    bankReference: 'FICTIONAL-BANK-REF',
+    evidenceReference: 'QA upload receipt only',
+    idempotencyKey: requestKey(),
+  });
+  return result;
+}
+
+test('bank exports require explicit authority and encryption without plaintext fallback', async () => {
+  const f = await fixture();
+  const input = profileInput();
+  const secret = process.env.CONFIG_ENCRYPTION_KEY;
+  delete process.env.CONFIG_ENCRYPTION_KEY;
+  await assert.rejects(
+    command(f.ctx, 'profile.save', input),
+    /CONFIG_ENCRYPTION_KEY/
+  );
+  process.env.CONFIG_ENCRYPTION_KEY = secret;
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrBankProfile)
+        .where(eq(hrBankProfile.companyId, f.ctx.companyId))
+    ).length,
+    0
+  );
+  for (const role of ['hr', 'foreman', 'employee'] as const) {
+    const userId = id(role);
+    await db()
+      .insert(hrMembership)
+      .values({
+        id: id('member'),
+        companyId: f.ctx.companyId,
+        userId,
+        role,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      });
+    const ctx = await getContext(userId, f.ctx.companyId);
+    await assert.rejects(getBankExports(ctx), /Permission denied/);
+    await assert.rejects(
+      command(ctx, 'profile.save', profileInput()),
+      /Permission denied/
+    );
+  }
+  const stale = { ...f.ctx };
+  await db()
+    .update(hrMembership)
+    .set({ active: false })
+    .where(eq(hrMembership.id, f.ctx.membershipId));
+  await assert.rejects(
+    command(stale, 'profile.save', profileInput()),
+    /access denied/
+  );
+});
+
+test('profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text', async () => {
+  const f = await setup();
+  const g = await fixture();
+  const p = await row(hrBankProfile, f.profile.id);
+  assert.match(p.detailsEncrypted, /^enc:v1:/);
+  assert.ok(!p.detailsEncrypted.includes('001234567890'));
+  const b = await row(hrBankBeneficiary, f.beneficiary.id);
+  assert.match(b.detailsEncrypted, /^enc:v1:/);
+  const view = await getBankExports(f.ctx);
+  assert.equal(view.profiles[0].debitAccountMasked, '****7890');
+  assert.equal(view.beneficiaries[0].accountMasked, '****3210');
+  assert.ok(!JSON.stringify(view).includes('009876543210'));
+  const save = profileInput();
+  const first = await command(f.ctx, 'profile.save', save);
+  assert.deepEqual(await command(f.ctx, 'profile.save', save), first);
+  await assert.rejects(
+    command(f.ctx, 'profile.save', { ...save, label: 'Different' }),
+    /Idempotency/
+  );
+  await assert.rejects(
+    command(g.ctx, 'profile.save', {
+      ...profileInput(),
+      id: f.profile.id,
+      version: 1,
+    }),
+    /not found/
+  );
+  await assert.rejects(
+    command(g.ctx, 'beneficiary.save', {
+      personId: f.personId,
+      bankBic: 'OCBCSGSGXXX',
+      bankAccount: '0001',
+      accountName: 'Other',
+      idempotencyKey: requestKey(),
+    }),
+    /not found/
+  );
+  const revision = await command(f.ctx, 'profile.save', {
+    ...profileInput(),
+    id: f.profile.id,
+    version: 1,
+    debitAccount: undefined,
+  });
+  assert.equal((await row(hrBankProfile, revision.id)).revision, 2);
+  assert.equal((await row(hrBankProfile, f.profile.id)).isCurrent, false);
+  const receipts = await db()
+    .select()
+    .from(hrOperationReceipt)
+    .where(eq(hrOperationReceipt.companyId, f.ctx.companyId));
+  assert.ok(
+    receipts
+      .filter((r: any) => r.action.startsWith('bankExport.'))
+      .every((r: any) => /^[a-f0-9]{64}$/.test(r.fingerprint))
+  );
+  const audits = await db()
+    .select()
+    .from(hrAuditLog)
+    .where(eq(hrAuditLog.companyId, f.ctx.companyId));
+  assert.ok(!JSON.stringify(audits).includes('009876543210'));
+});
+
+test('revoking membership during an encrypted write rolls back the profile, receipt and audit together', async () => {
+  const f = await fixture();
+  const subtle = crypto.subtle as any;
+  const encrypt = subtle.encrypt;
+  let revoked = false;
+  subtle.encrypt = async function (...args: unknown[]) {
+    if (!revoked) {
+      revoked = true;
+      await db()
+        .update(hrMembership)
+        .set({ active: false })
+        .where(eq(hrMembership.id, f.ctx.membershipId));
+    }
+    return encrypt.apply(this, args);
+  };
+  try {
+    await assert.rejects(
+      command(f.ctx, 'profile.save', profileInput()),
+      /Membership changed/
+    );
+  } finally {
+    subtle.encrypt = encrypt;
+  }
+  assert.equal(revoked, true);
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrBankProfile)
+        .where(eq(hrBankProfile.companyId, f.ctx.companyId))
+    ).length,
+    0
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrOperationReceipt)
+        .where(eq(hrOperationReceipt.companyId, f.ctx.companyId))
+    ).length,
+    0
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrAuditLog)
+        .where(eq(hrAuditLog.companyId, f.ctx.companyId))
+    ).length,
+    0
+  );
+});
+
+test('only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts', async () => {
+  const f = await setup();
+  const draft = await payroll(f.ctx, f.personId, false, '2026-09');
+  const base = {
+    profileId: f.profile.id,
+    payrollIds: [f.p.id],
+    paymentDate: singaporeToday(),
+    reference: 'QA',
+    idempotencyKey: requestKey(),
+  };
+  await assert.rejects(
+    command(f.ctx, 'batch.create', { ...base, amountCents: 1 }),
+    /Unrecognized key/
+  );
+  await assert.rejects(
+    command(f.ctx, 'batch.create', { ...base, payrollIds: [draft.id] }),
+    /approved SGD/
+  );
+  await assert.rejects(
+    command(f.ctx, 'batch.create', { ...base, payrollIds: [f.p.id, f.p.id] }),
+    /unique/
+  );
+  await assert.rejects(
+    command(f.ctx, 'profile.save', {
+      ...profileInput(),
+      companyConfirmed: false,
+    }),
+    /company-confirmed/
+  );
+  await assert.rejects(
+    command(f.ctx, 'profile.save', {
+      ...profileInput(),
+      formatProfile: undefined,
+    }),
+    /specification/
+  );
+  const g = await setup();
+  await assert.rejects(
+    command(g.ctx, 'batch.create', { ...base, profileId: g.profile.id }),
+    /not found/
+  );
+  await assert.rejects(
+    command(f.ctx, 'profile.save', {
+      ...profileInput(),
+      bankId: 'UOB',
+      formatProfile: undefined,
+      uobV304: {},
+      legacyUobAcknowledged: true,
+    })
+  );
+  await assert.rejects(
+    command(f.ctx, 'profile.save', {
+      ...profileInput(),
+      bankId: 'MAYBANK',
+      formatProfile: undefined,
+      maybankAps: {},
+    })
+  );
+  await assert.rejects(
+    command(f.ctx, 'profile.save', { ...profileInput(), uobV304: {} }),
+    /does not match/
+  );
+  await assert.rejects(
+    command(f.ctx, 'profile.save', {
+      ...profileInput(),
+      bankId: 'MAYBANK',
+      formatProfile: template('MAYBANK'),
+      maybankAps: {},
+    }),
+    /exactly one/
+  );
+});
+
+test('freezing reserves exact server remainder and blocks manual payment and payroll void', async () => {
+  const f = await setup();
+  await operationsCommand(f.ctx, 'payment.create', {
+    payrollId: f.p.id,
+    version: 2,
+    amountCents: 10000,
+    paidOn: singaporeToday(),
+    method: 'bank',
+    reference: 'Earlier actual payment',
+    idempotencyKey: requestKey(),
+  });
+  const input = {
+    profileId: f.profile.id,
+    payrollIds: [f.p.id],
+    paymentDate: singaporeToday(),
+    reference: 'QA',
+    idempotencyKey: requestKey(),
+  };
+  const batch = await command(f.ctx, 'batch.create', input);
+  assert.deepEqual(await command(f.ctx, 'batch.create', input), batch);
+  const p = await row(hrPayroll, f.p.id);
+  assert.equal(p.paidCents, 10000);
+  assert.equal(p.bankReservedCents, 80000);
+  assert.equal(
+    (await row(hrPayrollPaymentBatch, batch.id)).totalAmountCents,
+    80000
+  );
+  await assert.rejects(
+    operationsCommand(f.ctx, 'payment.create', {
+      payrollId: p.id,
+      version: p.version,
+      amountCents: 1,
+      paidOn: singaporeToday(),
+      method: 'cash',
+      idempotencyKey: requestKey(),
+    })
+  );
+  await assert.rejects(
+    operationsCommand(f.ctx, 'payroll.void', {
+      id: p.id,
+      version: p.version,
+      reason: 'Must not void reserved payroll',
+    })
+  );
+  await assert.rejects(create(f), /no unreserved/);
+  await command(f.ctx, 'batch.cancel', {
+    id: batch.id,
+    version: 1,
+    reason: 'Prepared batch not exported',
+    idempotencyKey: requestKey(),
+  });
+  assert.equal((await row(hrPayroll, p.id)).bankReservedCents, 0);
+});
+
+test('concurrent batch creation and actual manual payments never overreserve or overpay', async () => {
+  const f = await setup();
+  const results = await Promise.allSettled([create(f), create(f)]);
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  const p = await row(hrPayroll, f.p.id);
+  assert.equal(p.bankReservedCents, 90000);
+  assert.equal(p.paidCents, 0);
+  const g = await setup();
+  const race = await Promise.allSettled([
+    create(g),
+    operationsCommand(g.ctx, 'payment.create', {
+      payrollId: g.p.id,
+      version: g.p.version,
+      amountCents: 90000,
+      paidOn: singaporeToday(),
+      method: 'bank',
+      idempotencyKey: requestKey(),
+    }),
+  ]);
+  assert.equal(race.filter((r) => r.status === 'fulfilled').length, 1);
+  const gp = await row(hrPayroll, g.p.id);
+  assert.equal(gp.paidCents + gp.bankReservedCents, 90000);
+});
+
+test('concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment', async () => {
+  const f = await setup();
+  const batch = await create(f);
+  await command(f.ctx, 'beneficiary.save', {
+    id: f.beneficiary.id,
+    version: 1,
+    personId: f.personId,
+    bankBic: 'OCBCSGSGXXX',
+    bankAccount: '111111111111',
+    accountName: 'Edited Later',
+    idempotencyKey: requestKey(),
+  });
+  const results = await Promise.all([
+    command(f.ctx, 'batch.export', {
+      id: batch.id,
+      version: 1,
+      idempotencyKey: requestKey(),
+    }),
+    command(f.ctx, 'batch.export', {
+      id: batch.id,
+      version: 1,
+      idempotencyKey: requestKey(),
+    }),
+  ]);
+  assert.equal(results[0].artifactId, results[1].artifactId);
+  const artifacts = await db()
+    .select()
+    .from(hrBankExportArtifact)
+    .where(eq(hrBankExportArtifact.batchId, batch.id));
+  assert.equal(artifacts.length, 1);
+  assert.match(artifacts[0].contentEncrypted, /^enc:v1:/);
+  const download = await downloadBankExport(f.ctx, results[0].artifactId!);
+  const content = Buffer.from(download.contentBase64, 'base64').toString(
+    'utf8'
+  );
+  assert.match(content, /009876543210/);
+  assert.ok(!content.includes('111111111111'));
+  const again = await command(f.ctx, 'batch.export', {
+    id: batch.id,
+    version: 1,
+    idempotencyKey: requestKey(),
+  });
+  assert.equal(again.artifactId, results[0].artifactId);
+  assert.equal((await row(hrPayroll, f.p.id)).paidCents, 0);
+  assert.equal((await row(hrPayroll, f.p.id)).bankReservedCents, 90000);
+  const other = await fixture();
+  await assert.rejects(
+    downloadBankExport(other.ctx, download.artifactId),
+    /not found/
+  );
+  await assert.rejects(
+    downloadBankExport(
+      {
+        ...f.ctx,
+        permissions: f.ctx.permissions.filter(
+          (p) => p !== 'bankExport.download'
+        ),
+      },
+      download.artifactId
+    ),
+    /Permission/
+  );
+});
+
+test('exported cancellation requires evidence; submitted status is not payment and needs bank cancellation', async () => {
+  const f = await setup();
+  const { batch } = await exported(f);
+  await assert.rejects(
+    command(f.ctx, 'batch.cancel', {
+      id: batch.id,
+      version: 2,
+      reason: 'Unknown upload result',
+      idempotencyKey: requestKey(),
+    }),
+    /evidence/
+  );
+  assert.equal((await row(hrPayroll, f.p.id)).bankReservedCents, 90000);
+  const submit = {
+    id: batch.id,
+    version: 2,
+    bankReference: 'BANK-ACK',
+    evidenceReference: 'Upload accepted, not bank payment success',
+    idempotencyKey: requestKey(),
+  };
+  await command(f.ctx, 'batch.recordSubmission', submit);
+  assert.deepEqual(await command(f.ctx, 'batch.recordSubmission', submit), {
+    id: batch.id,
+  });
+  assert.equal((await row(hrPayroll, f.p.id)).paidCents, 0);
+  await assert.rejects(
+    command(f.ctx, 'batch.cancel', {
+      id: batch.id,
+      version: 3,
+      reason: 'Unknown status',
+      bankDisposition: 'not_submitted',
+      evidenceReference: 'No valid bank cancellation',
+      idempotencyKey: requestKey(),
+    }),
+    /bank cancellation/
+  );
+  const cancel = {
+    id: batch.id,
+    version: 3,
+    reason: 'Bank confirmed cancellation',
+    bankDisposition: 'bank_cancelled',
+    evidenceReference: 'Fictional bank cancellation receipt',
+    idempotencyKey: requestKey(),
+  };
+  await command(f.ctx, 'batch.cancel', cancel);
+  assert.deepEqual(await command(f.ctx, 'batch.cancel', cancel), {
+    id: batch.id,
+  });
+  assert.equal((await row(hrPayroll, f.p.id)).bankReservedCents, 0);
+  const [artifact] = await db()
+    .select()
+    .from(hrBankExportArtifact)
+    .where(eq(hrBankExportArtifact.batchId, batch.id));
+  await assert.rejects(downloadBankExport(f.ctx, artifact.id), /Cancelled/);
+});
+
+test('evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment', async () => {
+  const f = await setup();
+  const { batch } = await submitted(f);
+  const [item] = await db()
+    .select()
+    .from(hrPayrollPaymentItem)
+    .where(eq(hrPayrollPaymentItem.batchId, batch.id));
+  const input = {
+    id: batch.id,
+    version: 3,
+    itemId: item.id,
+    itemVersion: 1,
+    paidOn: singaporeToday(),
+    bankReference: 'BANK-SETTLED-ITEM',
+    evidenceReference: 'Fictional bank completed item result',
+    idempotencyKey: requestKey(),
+  };
+  const p = await row(hrPayroll, f.p.id);
+  const races = await Promise.allSettled([
+    command(f.ctx, 'batch.reconcileItem', input),
+    command(f.ctx, 'batch.reconcileItem', input),
+    operationsCommand(f.ctx, 'payment.create', {
+      payrollId: p.id,
+      version: p.version,
+      amountCents: 90000,
+      paidOn: singaporeToday(),
+      method: 'bank',
+      idempotencyKey: requestKey(),
+    }),
+  ]);
+  assert.equal(races[0].status, 'fulfilled');
+  assert.equal(races[1].status, 'fulfilled');
+  assert.equal(races[2].status, 'rejected');
+  const updated = await row(hrPayroll, p.id);
+  assert.equal(updated.paidCents, 90000);
+  assert.equal(updated.bankReservedCents, 0);
+  const payments = await db()
+    .select()
+    .from(hrPayment)
+    .where(eq(hrPayment.payrollId, p.id));
+  assert.equal(payments.length, 1);
+  const posted = await row(hrPayrollPaymentItem, item.id);
+  assert.equal(posted.status, 'posted');
+  assert.equal(posted.paymentId, payments[0].id);
+  await assert.rejects(
+    command(f.ctx, 'batch.reconcileItem', {
+      ...input,
+      idempotencyKey: requestKey(),
+      version: 4,
+      itemVersion: 2,
+    }),
+    /reserved item/
+  );
+  await assert.rejects(
+    command(f.ctx, 'batch.cancel', {
+      id: batch.id,
+      version: 4,
+      reason: 'Cannot remove actual ledger payment',
+      bankDisposition: 'bank_cancelled',
+      evidenceReference: 'Invalid cancellation attempt',
+      idempotencyKey: requestKey(),
+    }),
+    /no unpaid/
+  );
+});
+
+test('partial reconciliation retains posted ledger items when cancelling only unpaid remainder', async () => {
+  const f = await setup();
+  const second = await payroll(f.ctx, f.personId, true, '2026-09');
+  const batch = await create(f, [f.p.id, second.id]);
+  await command(f.ctx, 'batch.export', {
+    id: batch.id,
+    version: 1,
+    idempotencyKey: requestKey(),
+  });
+  await command(f.ctx, 'batch.recordSubmission', {
+    id: batch.id,
+    version: 2,
+    bankReference: 'ACK-MIXED',
+    evidenceReference: 'Upload receipt',
+    idempotencyKey: requestKey(),
+  });
+  const items = await db()
+    .select()
+    .from(hrPayrollPaymentItem)
+    .where(eq(hrPayrollPaymentItem.batchId, batch.id));
+  await command(f.ctx, 'batch.reconcileItem', {
+    id: batch.id,
+    version: 3,
+    itemId: items[0].id,
+    itemVersion: 1,
+    paidOn: singaporeToday(),
+    bankReference: 'ITEM-OK',
+    evidenceReference: 'Confirmed bank item success',
+    idempotencyKey: requestKey(),
+  });
+  await command(f.ctx, 'batch.cancel', {
+    id: batch.id,
+    version: 4,
+    reason: 'Cancel only remaining unpaid instructions',
+    bankDisposition: 'bank_cancelled',
+    evidenceReference: 'Bank cancelled remaining item',
+    idempotencyKey: requestKey(),
+  });
+  const afterItems = await db()
+    .select()
+    .from(hrPayrollPaymentItem)
+    .where(eq(hrPayrollPaymentItem.batchId, batch.id));
+  assert.equal(afterItems.filter((i: any) => i.status === 'posted').length, 1);
+  assert.equal(
+    afterItems.filter((i: any) => i.status === 'released').length,
+    1
+  );
+  const view = await getBankExports(f.ctx);
+  const summary = view.batches.find((b: any) => b.id === batch.id)!;
+  assert.equal(summary.recordedCents, 90000);
+  assert.equal(summary.reservedCents, 0);
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrPayment)
+        .where(
+          and(
+            eq(hrPayment.companyId, f.ctx.companyId),
+            eq(hrPayment.kind, 'payroll_payment')
+          )
+        )
+    ).length,
+    1
+  );
+});
+
+test('correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment', async () => {
+  const f = await setup();
+  const { batch } = await submitted(f);
+  const [item] = await db()
+    .select()
+    .from(hrPayrollPaymentItem)
+    .where(eq(hrPayrollPaymentItem.batchId, batch.id));
+  await command(f.ctx, 'batch.reconcileItem', {
+    id: batch.id,
+    version: 3,
+    itemId: item.id,
+    itemVersion: 1,
+    paidOn: singaporeToday(),
+    bankReference: 'ERRONEOUS-RESULT',
+    evidenceReference: 'Mistaken QA result entry',
+    idempotencyKey: requestKey(),
+  });
+  const posted = await row(hrPayrollPaymentItem, item.id);
+  const payment = await row(hrPayment, posted.paymentId);
+  await assert.rejects(
+    operationsCommand(f.ctx, 'payment.reverse', {
+      id: payment.id,
+      version: payment.version,
+      occurredOn: singaporeToday(),
+      reason: 'Generic reversal must not bypass reservations',
+      idempotencyKey: requestKey(),
+    }),
+    /Bank-linked/
+  );
+  const correction = {
+    id: batch.id,
+    version: 4,
+    itemId: item.id,
+    itemVersion: 2,
+    occurredOn: singaporeToday(),
+    reason: 'Wrong bank row was selected',
+    evidenceReference: 'QA correction review note',
+    idempotencyKey: requestKey(),
+  };
+  const corrected = await command(
+    f.ctx,
+    'batch.reopenReconciliation',
+    correction
+  );
+  assert.deepEqual(
+    await command(f.ctx, 'batch.reopenReconciliation', correction),
+    corrected
+  );
+  const p = await row(hrPayroll, f.p.id);
+  assert.equal(p.paidCents, 0);
+  assert.equal(p.bankReservedCents, 90000);
+  assert.equal((await row(hrPayment, payment.id)).status, 'reversed');
+  assert.equal(
+    (await row(hrPayment, corrected.paymentId)).reversesPaymentId,
+    payment.id
+  );
+  const reopened = await row(hrPayrollPaymentItem, item.id);
+  assert.equal(reopened.status, 'reserved');
+  assert.equal(reopened.paymentId, null);
+  await assert.rejects(create(f), /no unreserved/);
+  await assert.rejects(
+    operationsCommand(f.ctx, 'payment.create', {
+      payrollId: p.id,
+      version: p.version,
+      amountCents: 1,
+      paidOn: singaporeToday(),
+      method: 'cash',
+      idempotencyKey: requestKey(),
+    })
+  );
+  await command(f.ctx, 'batch.reconcileItem', {
+    id: batch.id,
+    version: 5,
+    itemId: item.id,
+    itemVersion: 3,
+    paidOn: singaporeToday(),
+    bankReference: 'CORRECT-BANK-RESULT',
+    evidenceReference: 'Reviewed correct item result',
+    idempotencyKey: requestKey(),
+  });
+  assert.equal((await row(hrPayroll, f.p.id)).paidCents, 90000);
+  assert.equal((await row(hrPayroll, f.p.id)).bankReservedCents, 0);
+});
+
+test('UOB multi-item references are unique and payer file sequence is claimed atomically across batches', async () => {
+  const f = await setup();
+  const second = await payroll(f.ctx, f.personId, true, '2026-09');
+  const third = await payroll(f.ctx, f.personId, true, '2026-08');
+  const profile = await command(f.ctx, 'profile.save', {
+    ...profileInput(),
+    bankId: 'UOB',
+    debitAccount: '0123456789',
+    debitBankBic: 'UOVBSGSGXXX',
+    formatProfile: undefined,
+    legacyUobAcknowledged: true,
+    uobV304: {
+      formatId: 'uob-giro-payroll-v3.04-legacy',
+      companyApproved: true,
+      approval: {
+        approvedBy: 'Fictional QA reviewer',
+        approvedAt: '2026-10-26T00:00:00.000Z',
+        source: 'Synthetic QA channel acceptance',
+      },
+      confirmation: {
+        currentChannelAcceptsLegacy: true,
+        recordPadding1055Confirmed: true,
+        evidenceReference: 'QA fixture only',
+      },
+      creationDate: singaporeToday(),
+      sequenceNumber: 1,
+      serviceType: 'NORMAL',
+      holidays: [],
+    },
+  });
+  const date = new Date(`${singaporeToday()}T00:00:00Z`);
+  while (![1, 2, 3, 4, 5].includes(date.getUTCDay()))
+    date.setUTCDate(date.getUTCDate() + 1);
+  const createInput = {
+    profileId: profile.id,
+    paymentDate: date.toISOString().slice(0, 10),
+    reference: 'QA-PAYROLL',
+  };
+  const a = await command(f.ctx, 'batch.create', {
+    ...createInput,
+    payrollIds: [f.p.id, second.id],
+    idempotencyKey: requestKey(),
+  });
+  const savedUob = (await getBankExports(f.ctx)).profiles.find(
+    (p: any) => p.id === profile.id
+  )!;
+  const otherPayer = await command(f.ctx, 'profile.save', {
+    ...profileInput(),
+    bankId: 'UOB',
+    debitAccount: '1123456789',
+    debitBankBic: 'UOVBSGSGXXX',
+    formatProfile: undefined,
+    legacyUobAcknowledged: true,
+    uobV304: savedUob.uobV304,
+  });
+  const b = await command(f.ctx, 'batch.create', {
+    ...createInput,
+    profileId: otherPayer.id,
+    payrollIds: [third.id],
+    idempotencyKey: requestKey(),
+  });
+  const results = await Promise.allSettled([
+    command(f.ctx, 'batch.export', {
+      id: a.id,
+      version: 1,
+      idempotencyKey: requestKey(),
+    }),
+    command(f.ctx, 'batch.export', {
+      id: b.id,
+      version: 1,
+      idempotencyKey: requestKey(),
+    }),
+  ]);
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal(results.filter((r) => r.status === 'rejected').length, 1);
+  const rejected = results.find(
+    (r) => r.status === 'rejected'
+  ) as PromiseRejectedResult;
+  assert.match(rejected.reason.message, /UOB company/);
+  const artifacts = await db()
+    .select()
+    .from(hrBankExportArtifact)
+    .where(eq(hrBankExportArtifact.companyId, f.ctx.companyId));
+  assert.equal(artifacts.length, 1);
+  assert.match(artifacts[0].fileReservationKey, /^[a-f0-9]{64}$/);
+  const prepared = (await getBankExports(f.ctx)).batches.find(
+    (x: any) => x.status === 'prepared'
+  )!;
+  assert.equal(prepared.formatId, 'uob-giro-payroll-v3.04-legacy');
+  assert.ok(Array.isArray(prepared.warnings));
+});
+
+test('a partially cancelled batch can correct and recheck an item while the old file remains quarantined', async () => {
+  const f = await setup();
+  const second = await payroll(f.ctx, f.personId, true, '2026-09');
+  const batch = await create(f, [f.p.id, second.id]);
+  const artifact = await command(f.ctx, 'batch.export', {
+    id: batch.id,
+    version: 1,
+    idempotencyKey: requestKey(),
+  });
+  await command(f.ctx, 'batch.recordSubmission', {
+    id: batch.id,
+    version: 2,
+    bankReference: 'ACK-PARTIAL',
+    evidenceReference: 'Synthetic upload receipt',
+    idempotencyKey: requestKey(),
+  });
+  const [item] = await db()
+    .select()
+    .from(hrPayrollPaymentItem)
+    .where(eq(hrPayrollPaymentItem.batchId, batch.id));
+  const paid = {
+    id: batch.id,
+    version: 3,
+    itemId: item.id,
+    itemVersion: 1,
+    paidOn: singaporeToday(),
+    bankReference: 'MISTAKEN-ITEM',
+    evidenceReference: 'Mistaken QA evidence',
+    idempotencyKey: requestKey(),
+  };
+  await command(f.ctx, 'batch.reconcileItem', paid);
+  await command(f.ctx, 'batch.cancel', {
+    id: batch.id,
+    version: 4,
+    reason: 'Cancel only the other unpaid item',
+    bankDisposition: 'bank_cancelled',
+    evidenceReference: 'Bank cancellation for the unpaid item',
+    idempotencyKey: requestKey(),
+  });
+  await command(f.ctx, 'batch.reopenReconciliation', {
+    id: batch.id,
+    version: 5,
+    itemId: item.id,
+    itemVersion: 2,
+    occurredOn: singaporeToday(),
+    reason: 'Correct mistaken item on a closed batch',
+    evidenceReference: 'Reviewed QA correction',
+    idempotencyKey: requestKey(),
+  });
+  assert.equal(
+    (await row(hrPayrollPaymentBatch, batch.id)).status,
+    'cancelled'
+  );
+  assert.equal((await row(hrPayroll, item.payrollId)).bankReservedCents, 90000);
+  await assert.rejects(
+    downloadBankExport(f.ctx, artifact.artifactId!),
+    /Cancelled/
+  );
+  await assert.rejects(
+    command(f.ctx, 'batch.export', {
+      id: batch.id,
+      version: 6,
+      idempotencyKey: requestKey(),
+    }),
+    /Cancelled/
+  );
+  await command(f.ctx, 'batch.reconcileItem', {
+    ...paid,
+    version: 6,
+    itemVersion: 3,
+    bankReference: 'CONFIRMED-CORRECT-ITEM',
+    evidenceReference: 'New bank completed item evidence',
+    idempotencyKey: requestKey(),
+  });
+  assert.equal((await row(hrPayroll, item.payrollId)).paidCents, 90000);
+  await command(f.ctx, 'batch.reopenReconciliation', {
+    id: batch.id,
+    version: 7,
+    itemId: item.id,
+    itemVersion: 4,
+    occurredOn: singaporeToday(),
+    reason: 'Recheck bank cancellation evidence',
+    evidenceReference: 'Second reviewed correction',
+    idempotencyKey: requestKey(),
+  });
+  await assert.rejects(
+    command(f.ctx, 'batch.cancel', {
+      id: batch.id,
+      version: 8,
+      reason: 'Insufficient disposition',
+      bankDisposition: 'not_submitted',
+      evidenceReference: 'Cannot claim a submitted file was never uploaded',
+      idempotencyKey: requestKey(),
+    }),
+    /bank cancellation/
+  );
+  await command(f.ctx, 'batch.cancel', {
+    id: batch.id,
+    version: 8,
+    reason: 'Bank confirms this corrected item was not paid',
+    bankDisposition: 'bank_cancelled',
+    evidenceReference: 'New bank cancellation evidence for corrected item',
+    idempotencyKey: requestKey(),
+  });
+  assert.equal((await row(hrPayroll, item.payrollId)).paidCents, 0);
+  assert.equal((await row(hrPayroll, item.payrollId)).bankReservedCents, 0);
+  await assert.rejects(
+    downloadBankExport(f.ctx, artifact.artifactId!),
+    /Cancelled/
+  );
+});
+
+test('competing cancellation and first export cannot release payroll and leave an active bank file together', async () => {
+  const f = await setup();
+  const batch = await create(f);
+  const results = await Promise.allSettled([
+    command(f.ctx, 'batch.export', {
+      id: batch.id,
+      version: 1,
+      idempotencyKey: requestKey(),
+    }),
+    command(f.ctx, 'batch.cancel', {
+      id: batch.id,
+      version: 1,
+      reason: 'Cancel before any file exists',
+      idempotencyKey: requestKey(),
+    }),
+  ]);
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  const b = await row(hrPayrollPaymentBatch, batch.id);
+  const p = await row(hrPayroll, f.p.id);
+  const artifacts = await db()
+    .select()
+    .from(hrBankExportArtifact)
+    .where(eq(hrBankExportArtifact.batchId, batch.id));
+  assert.equal(p.paidCents, 0);
+  if (b.status === 'cancelled') {
+    assert.equal(p.bankReservedCents, 0);
+    assert.equal(artifacts.length, 0);
+  } else {
+    assert.equal(b.status, 'exported');
+    assert.equal(p.bankReservedCents, 90000);
+    assert.equal(artifacts.length, 1);
+  }
+});
+
+test('revocation while downloading an encrypted export prevents release of the file', async () => {
+  const f = await setup();
+  const { artifact } = await exported(f);
+  const subtle = crypto.subtle as any;
+  const decrypt = subtle.decrypt;
+  let revoked = false;
+  subtle.decrypt = async function (...args: unknown[]) {
+    if (!revoked) {
+      revoked = true;
+      await db()
+        .update(hrMembership)
+        .set({ active: false })
+        .where(eq(hrMembership.id, f.ctx.membershipId));
+    }
+    return decrypt.apply(this, args);
+  };
+  try {
+    await assert.rejects(
+      downloadBankExport(f.ctx, artifact.artifactId!),
+      /Membership changed/
+    );
+  } finally {
+    subtle.decrypt = decrypt;
+  }
+  assert.equal(revoked, true);
+  const audits = await db()
+    .select()
+    .from(hrAuditLog)
+    .where(
+      and(
+        eq(hrAuditLog.companyId, f.ctx.companyId),
+        eq(hrAuditLog.action, 'bankExport.download')
+      )
+    );
+  assert.equal(audits.length, 0);
+});
+
+test('different idempotency keys racing to reconcile one item create exactly one ledger payment', async () => {
+  const f = await setup();
+  const { batch } = await submitted(f);
+  const [item] = await db()
+    .select()
+    .from(hrPayrollPaymentItem)
+    .where(eq(hrPayrollPaymentItem.batchId, batch.id));
+  const data = {
+    id: batch.id,
+    version: 3,
+    itemId: item.id,
+    itemVersion: 1,
+    paidOn: singaporeToday(),
+    bankReference: 'ONE-BANK-COMPLETED-ITEM',
+    evidenceReference: 'Reviewed QA result',
+  };
+  const results = await Promise.allSettled([
+    command(f.ctx, 'batch.reconcileItem', {
+      ...data,
+      idempotencyKey: requestKey(),
+    }),
+    command(f.ctx, 'batch.reconcileItem', {
+      ...data,
+      idempotencyKey: requestKey(),
+    }),
+  ]);
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal(
+    (await db().select().from(hrPayment).where(eq(hrPayment.payrollId, f.p.id)))
+      .length,
+    1
+  );
+  const p = await row(hrPayroll, f.p.id);
+  assert.equal(p.paidCents, 90000);
+  assert.equal(p.bankReservedCents, 0);
+});
+
+after(async () => {
+  setAtomicModeForTests(undefined);
+  try {
+    await disposeD1?.();
+  } finally {
+    await cleanupHrTest(directory, useD1 ? undefined : db());
+  }
+});

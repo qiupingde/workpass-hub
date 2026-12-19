@@ -1,0 +1,77 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - heading "人脸考勤" [level=1]:
+    - text: 人脸考勤
+  - paragraph: 审核员工人脸登记，核对原始打卡记录。员工通过 Android 应用登记人脸并上下班打卡。
+  - button "刷新":
+    - text: 刷新
+  - text: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+  - 'heading "识别服务: 暂不可用" [level=2]'
+  - paragraph: 要求活体检测，但当前不可用；恢复前无法人脸打卡。
+  - paragraph: 单帧活体检测可能漏过照片或屏幕翻拍。异常考勤仍需核对，不应仅凭这一项作出薪资或身份决定。
+  - heading "人脸登记" [level=2]
+  - paragraph: 请当面或对照已核实的身份资料确认本人。审核后删除复核照片，批准后保留加密人脸模板。审核人不能审批自己的登记。
+  - text: 登记状态
+  - combobox "登记状态":
+    - option "待审核" [selected]
+    - option "已批准"
+    - option "已驳回"
+    - option "已撤销"
+    - option "全部状态"
+  - generic: 总数 0 · 页码 1 / 1
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - paragraph: 当前状态下暂无记录。
+  - heading "原始打卡记录" [level=2]
+  - paragraph: 签退时，仅在当天没有其他有效工时记录的情况下生成草稿。HR 需核对休息、加班及现有记录后再提交审批。关闭漏签退记录会保留原始签到，不生成工资工时。
+  - text: 打卡记录状态
+  - combobox "打卡记录状态":
+    - option "待签退" [selected]
+    - option "已签退"
+    - option "HR 已关闭"
+    - option "全部状态"
+  - generic: 总数 0 · 页码 1 / 1
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - paragraph: 当前状态下暂无记录。
+- region "Notifications alt+T"

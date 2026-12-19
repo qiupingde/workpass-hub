@@ -1,0 +1,712 @@
+{
+  "status": "committed",
+  "completedAt": "2026-10-27T17:46:18.267Z",
+  "database": "data/local.db",
+  "approvedPlanSha256": "41b3e2f3f8fcf941c7b36b5a414828fb43dcaeee2333f2543e3ea557befcd6c4",
+  "scriptSha256": "dcb841140f2df70197f2274e6a268ced4d76ece75704001d329399c61424e27e",
+  "sourceManifestSha256": "f5b9f6491ea12a069d4dbee96cf6ddb0d1df107d1f2d646e0e1398776db10d24",
+  "backup": "work/m2c3d/backups/pre-test-isolation-cleanup-1793123177030.db",
+  "backupSha256": "bbd295d1ebb5cf4f261e66e13f5ecc1a14ccceeb37fb508f86f307cc31892f13",
+  "foreignKeysEnabled": true,
+  "atomicTransaction": true,
+  "externalReferences": 0,
+  "deleted": [
+    {
+      "table": "hr_assignment",
+      "rows": 14
+    },
+    {
+      "table": "hr_audit_log",
+      "rows": 80
+    },
+    {
+      "table": "hr_leave_calendar",
+      "rows": 1
+    },
+    {
+      "table": "hr_leave_policy",
+      "rows": 8
+    },
+    {
+      "table": "hr_leave_workflow",
+      "rows": 7
+    },
+    {
+      "table": "hr_membership",
+      "rows": 28
+    },
+    {
+      "table": "hr_operation_receipt",
+      "rows": 45
+    },
+    {
+      "table": "hr_person",
+      "rows": 14
+    },
+    {
+      "table": "hr_schedule_shift",
+      "rows": 7
+    },
+    {
+      "table": "hr_site",
+      "rows": 7
+    },
+    {
+      "table": "user",
+      "rows": 28
+    },
+    {
+      "table": "hr_company",
+      "rows": 7
+    }
+  ],
+  "preserved": [
+    {
+      "table": "account",
+      "rows": 19,
+      "sha256": "7ef3ca80a56344420686046188187e0a82c12352e22d085d0f6a8e5ac1a5087d",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "admin_execution",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "ai_task",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "apikey",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "chat",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "chat_message",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "config",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "credit",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_advance",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_agent_attachment",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_agent_conversation",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_agent_proposal",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_agent_settings",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_allocation",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_application",
+      "rows": 1,
+      "sha256": "a9b0ccc2906931e47f7121e9a1cb7c3a4c1d4f1902cde30a62c2e10c48a25e9f",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_application_snapshot",
+      "rows": 1,
+      "sha256": "9a5078cfe27baff50c883767a1c84f165e5b983546e4e9c581e691b5d4589bfe",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_assignment",
+      "rows": 265,
+      "sha256": "369244db33c1b5573e7e1eb38b2a8d94453e965d1dd2b6f9b45e91db54fcd98c",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_attachment",
+      "rows": 4,
+      "sha256": "7404fd52446aad8fa8c7e5029fcd64802ebf1c1f22a6165ce471baa4304e67f1",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_calculation",
+      "rows": 15,
+      "sha256": "9ec9118d4d089b9a15781748e2dbbcfece32feedf6dced1f58dd125769394dce",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_correction",
+      "rows": 17,
+      "sha256": "70b679b4b568db33fbcf516dd27e609bfd301a28504786604553f0bacb347972",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_day",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_event",
+      "rows": 69,
+      "sha256": "153b3d9f20e9aea2e8c9ebb844903daf21b79f6f4377b3cec3a7024fb982db61",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_event_outcome",
+      "rows": 69,
+      "sha256": "83eaf7d639870c58490c9545cb6b4e20094776722f553418d8d3f4b0eb833abf",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_fence",
+      "rows": 3,
+      "sha256": "ed86f285f35b408dc2c84257bfe204fa72a615f99c174b0761e3221cd07a540d",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_stream",
+      "rows": 7,
+      "sha256": "ce0787aa43d52324a23eb9574dbba412857c22b9249909be7e329c7fb90b9c31",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_attendance_timesheet_link",
+      "rows": 13,
+      "sha256": "f3f37011997de16ccc199b1a9ae20cee215d723d7328439431dee17ecbebddb2",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_audit_log",
+      "rows": 1978,
+      "sha256": "a49c5ab3a3e2ef5ddc6f46235489c0565d8beca0ba7442700a2fc997410f4e2b",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_bank_beneficiary",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_bank_export_artifact",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_bank_profile",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_clock_session",
+      "rows": 20,
+      "sha256": "5f1672b978091c5a1a41f1cff2f6d6ed63d488b71d181b24e55599b623f3ea45",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_company",
+      "rows": 30,
+      "sha256": "67859d22947faee3d9ae2479aaae53ccdaa60e2d9a34bbb02c41bfd21114d9dd",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_document",
+      "rows": 1,
+      "sha256": "5f603e93de54066fa4986ffda60cad48fdf15862adf466ac908462d77326d500",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_employment",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_face_profile",
+      "rows": 2,
+      "sha256": "6382c18a62b9e8730ccaa82d26cac5fc7bf29c15b9f8eee88c2b8396ab3d4ef1",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_face_punch",
+      "rows": 4,
+      "sha256": "a6bebb90935ad3f7cf398586786aa2ad24132df5ccfcf066afc7280a5c2d63ab",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_face_session",
+      "rows": 11,
+      "sha256": "b5d262896030bd13c6ac5377a664d2db5cc597fd4025c39ff5ae479d6aae0d99",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_approval_task",
+      "rows": 23,
+      "sha256": "f882f4a5dbec1dbd7f9cfb0bd9c3dcf7dd4d7525386da6b46e92e33efb07b8a4",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_balance",
+      "rows": 4,
+      "sha256": "e84596fd75b5a4c24e60e195835a9727cae2ee294634e586c598cb0af68b2036",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_calendar",
+      "rows": 8,
+      "sha256": "0a545786efebeeb1de6ef5d572e7b67c0366633a9969aaba2ea8d3e9b3dec327",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_ledger",
+      "rows": 26,
+      "sha256": "551bd112185e9b6d3cf52f60ef0948f4c3bb265d27f18f58014bd313829a1ef3",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_managed_request",
+      "rows": 11,
+      "sha256": "1380e2f274439d9b26defaff9241d358665464b879057f77557f0a267ff6d9e7",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_policy",
+      "rows": 5,
+      "sha256": "2f7fce2059acc8159e587075fe6e8bf42ebd99f698a728e3b4ac69aa77a4de82",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_request",
+      "rows": 23,
+      "sha256": "df32ca01d4046987c534bec9ba9b18a7e2466b2708130a703a536a91f7cbb23e",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_segment",
+      "rows": 11,
+      "sha256": "3057110910b049967a7ed76c1085f07632d446cc02d8db309d80228153c55251",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_leave_workflow",
+      "rows": 4,
+      "sha256": "2fb769ef62e344458f340a6df8ef33fdfe07a48472194818a4bebdbc4cabfd2f",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_membership",
+      "rows": 141,
+      "sha256": "a0fe708c4c813dd1374e7d907fcb4671dfa1213c8b98131efd887e38fe81781c",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_notification",
+      "rows": 2,
+      "sha256": "188bcbd992bbcef3bdafee9b70d9a875cda9b5f881d1dc6333658154e44cfe26",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_notification_binding",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_notification_delivery",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_notification_endpoint",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_notification_preference",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_notification_rule",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_onboarding_draft",
+      "rows": 1,
+      "sha256": "f717635a95106ad1cf3953650aa69bcb6cf7c7681d3eea8c306274d689f8684f",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_onboarding_file",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_operation_receipt",
+      "rows": 896,
+      "sha256": "65421070efc45d228286b1b723a56c721845b42e57bde373a67723566c969ba1",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_payment",
+      "rows": 4,
+      "sha256": "31fc6caec1c672d5ac3896cc2365894d116903e4b342899f3f35c35ddc1350dd",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_payroll",
+      "rows": 3,
+      "sha256": "81a20bf2e9e51a9cd192ac8b626bff0e8f3aec834feb13e4ef73b0dc947fc8e2",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_payroll_payment_batch",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_payroll_payment_item",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_person",
+      "rows": 250,
+      "sha256": "579130f12f151c38b296c584eebb8faa33f6ecceccc71ddd83bf2fcecf15e915",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_person_tag",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_planning_profile",
+      "rows": 5,
+      "sha256": "b80d5eea022eb97bbcb2b7818a277fa4f42b90ed9e17bdbefc7425d66ec17091",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_planning_qualification",
+      "rows": 4,
+      "sha256": "9d7d2afe6d57bdae4032de6fffd62634c288319bebd83af0cdf5b66f720d6a20",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_planning_run",
+      "rows": 33,
+      "sha256": "41d243bc0cae277a342e545dc580393d7a2a8586cf9d7b8f4ba9e3cb5686832a",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_planning_skill",
+      "rows": 4,
+      "sha256": "ce79145c8a0dcd95f4c67ace3d7c34850f193cb02be3e46d5111dbdde17b878f",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_record",
+      "rows": 2,
+      "sha256": "a6826539fd2785d8cb89613d1953f67aaa9806c750d571d36bc3d1f17cc4ca9c",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_assignment",
+      "rows": 327,
+      "sha256": "4b84e42a7cac84f99901a7fe1d3b002d4f3b60c6b5b34a26587db46754ac796d",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_day_control",
+      "rows": 331,
+      "sha256": "0014d45d0cecebc65ed8b0753acc96671d93593138796966c1ff9cefb229773f",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_plan",
+      "rows": 49,
+      "sha256": "950f271ff42560930715a8457829e42167513201d4ca5468168dc2a4823f8bd3",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_plan_item",
+      "rows": 517,
+      "sha256": "fa17f207fb1a78594ca3e4834d8e04f1f9b4d48cd3e467251cf8834e45468453",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_shift",
+      "rows": 34,
+      "sha256": "5ccadc4aa20a863f8efb49c6375d8a66f9bd92b8d79dd4f04620884d8489a13b",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_snapshot",
+      "rows": 27,
+      "sha256": "79f97ffb1f44cd56a23ebb700d52efa0a01b7cafd5a137edf316d10aa79f6e1e",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_team",
+      "rows": 2,
+      "sha256": "fef605e3f6d5bbdb4e42ff7bb631516ebca27986fa0bc6a0766b2c213651871e",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_schedule_team_member",
+      "rows": 2,
+      "sha256": "b325a4cf28e165bcf69ddc7126c51dbeac3b8c203bb83c209758be93b97f52f9",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_site",
+      "rows": 48,
+      "sha256": "1b2c473b6f2f05e64918127edad417fb911a10b33d0c7813e05dce9316ec5ee1",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_tag",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_task",
+      "rows": 4,
+      "sha256": "4a7176c3a1b32fb22ba9b0b1b285409c18c431ba6bf0cc07077022bec2b218dd",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_time_batch",
+      "rows": 9,
+      "sha256": "f4135c5da8f9f39566ff5c94c8dad92302138d71279e54edd8fde459e1cd8936",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_time_batch_item",
+      "rows": 170,
+      "sha256": "e9841519764603f91ef5a7de504892ed74eb589df5d8c4c86e978b7d8ee00120",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_timeline",
+      "rows": 1006,
+      "sha256": "7541e038c1292ca7be0b3d8fee93a2367e095fa822499c2f6ed461fa81cb43c6",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_timesheet",
+      "rows": 198,
+      "sha256": "bd4bc638190b03accca4d204e63f4dbe4052610e03c89776fdf3eca6bcd0f04e",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_adjustment_policy",
+      "rows": 3,
+      "sha256": "738a2fb449a6c78b511148458583ed2b569437db67eb47da87d7935042f55eb8",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_allowance_policy",
+      "rows": 16,
+      "sha256": "eaab6b2b04fe5e6124b2901960405bb211ddbe0ababd68e8177728142f5acfe0",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_limit_day_revision",
+      "rows": 76,
+      "sha256": "c64f60128a9fb84495a0482c09c9591e75d72cd85434980ab98621165f313a8d",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_limit_evaluation",
+      "rows": 36,
+      "sha256": "0d53c5c0614037ccd3d554ffe6eaaa1a746d37dd7f018e454ce980fb6559d33f",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_limit_exception",
+      "rows": 14,
+      "sha256": "db4c7aa99f94b31073c96cfe739b97a969d3356810fc0ab29f41b072f9564843",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_limit_policy",
+      "rows": 8,
+      "sha256": "326723a42ac145d086b7b63a71d857015e3c73cb59821d3606b5a7bda87a14f4",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_quantity_claim",
+      "rows": 565,
+      "sha256": "6adc76de6d5315566dcf1cead60ee6f32bfdac562430eaffebe8b8ddecd3dabb",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_quantity_line",
+      "rows": 353,
+      "sha256": "759e8df328a560a7ed7925f28d420e9660f8e70c7832a0d08d5e38b0098e7a79",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "hr_work_quantity_statement",
+      "rows": 56,
+      "sha256": "eda2c28ddb7eae3fb09b2865ed76788fb08c8d334c8661c99001a151faba56fe",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "invite_code",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "order",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "permission",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "post",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "role",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "role_permission",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "session",
+      "rows": 36,
+      "sha256": "51456c06e3041d0cadc0bd74ac68b3e84ad2ed264b45ce6d8c1c103544fc6525",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "subscription",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "taxonomy",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "ticket",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "ticket_message",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "user",
+      "rows": 19,
+      "sha256": "87548f052ac2d401bb844eb4b8e28aa91c5fb69b07192a9418cab22cd348850f",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "user_event",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "user_invite",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "user_role",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    },
+    {
+      "table": "verification",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "allOriginalColumnsPreserved": true
+    }
+  ],
+  "health": {
+    "foreignKeyViolations": 0,
+    "integrity": "ok"
+  },
+  "validationPoint": "After all deletes and before atomic COMMIT, while BEGIN IMMEDIATE excludes concurrent writers."
+}

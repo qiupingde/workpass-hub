@@ -1,0 +1,23 @@
+✔ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (6136.5523ms)
+✔ repeated SQLite push preserves the complete HR schema, CHECKs and existing records (7377.4117ms)
+✔ SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0 (6190.5475ms)
+✔ employee login migration preserves old records, rolls back completely and rejects replay (5993.9525ms)
+✔ company directory is explicitly opted in, bounded and exposes only public labels (19.8673ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (171.6519ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (1909.279ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (336.6449ms)
+✔ issuing an existing linked account retains its password and personnel code (245.3882ms)
+✔ same employee number in another company maps only to its own identity and password (318.7364ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (111.4928ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (26.247ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (155.1411ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (120.396ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (202.2097ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20327.3584

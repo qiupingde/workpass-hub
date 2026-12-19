@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-05",
+  "environment": "isolated SQLite and development server with synthetic accounts; local proxy drops successful responses",
+  "submission": [
+    "Proxy forwarded a synthetic submit and dropped the successful response",
+    "Original tab displayed uncertain state",
+    "A new tab under the same browser profile displayed the saved opaque identifier",
+    "Server receipt check confirmed the submit; pending history showed one request"
+  ],
+  "withdrawal": [
+    "Proxy forwarded a synthetic withdrawal and dropped the successful response",
+    "Another new tab displayed the saved withdrawal identifier",
+    "Server receipt check confirmed withdrawal; history displayed the same request as cancelled"
+  ],
+  "databaseCheck": {
+    "approvedRequests": 2,
+    "cancelledRequests": 3,
+    "submitReceipts": 5,
+    "cancelReceipts": 3,
+    "activeFamilyRecordVersion": 3,
+    "activePayloadEncrypted": true
+  },
+  "limitations": [
+    "New tabs only; browser or device restart and storage eviction not tested",
+    "No real employee data, production, Android or physical network interruption",
+    "Unresolved or missing receipt never proves failure; original payload is not saved or automatically retried",
+    "Browser storage retains hashed identity scope, random operation key and operation type; it is not encrypted and can be cleared by browser or user",
+    "Manual reminder removal can hide an operation still in flight; the UI warns before removal"
+  ]
+}

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import ts from 'typescript';
+const path='tests/hr-leave-entitlements.test.ts';
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const expected='8a501db88a8373a53440cd5aa38ad325e6476664b18ad0ceddae19a6d5a52a45';
+const blob=execFileSync('git',['show','ad39e20^2:'+path]);
+const variants=[blob,Buffer.from(blob.toString('utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n'))];
+const before=variants.find(x=>hash(x)===expected);assert.ok(before,'Reconstruction must exactly match the recorded tested byte hash');
+const after=readFileSync(path);
+function tokens(bytes){const source=ts.createSourceFile(path,bytes.toString('utf8'),ts.ScriptTarget.Latest,true,ts.ScriptKind.TS),result=[];assert.equal(source.parseDiagnostics.length,0);function walk(node){const children=node.getChildren(source);if(children.length)children.forEach(walk);else if(node.kind!==ts.SyntaxKind.EndOfFileToken)result.push([node.kind,node.getText(source)]);}walk(source);return result;}
+const originalTokens=tokens(before),currentTokens=tokens(after);assert.deepEqual(currentTokens,originalTokens,'Token changes would require a new code review, not a formatting label');
+const archived='docs/hr-m2c3d-2026-10-28/root/executed-scripts/hr-leave-entitlements-precommit.test.ts.txt';
+if(existsSync(archived))assert.equal(hash(readFileSync(archived)),expected);else writeFileSync(archived,before);
+const result={scope:'Automatic lint-staged formatting after C5 full suite; production sources unchanged',commit:'7e34ae09fe6cc6b67e8c8a5e777c0ac2f0b05a04',hookBackup:'ad39e20',path,testedSourceSha256:expected,currentSourceSha256:hash(after),originalArchivedAt:archived,tokenCount:currentTokens.length,tokenKindsAndTextEqual:true,change:'Only chain/object indentation at the ED20 payroll fixture; no assertion or literal changed',fullSuiteAttribution:'796/796 retains the original frozen input manifest; final formatted test source has a separate targeted rerun'};
+writeFileSync('work/m2c3d/postcommit-test-format-proof.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

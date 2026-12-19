@@ -1,0 +1,60 @@
+{
+  "result": "PASS",
+  "preparedActions": [
+    "notification.acknowledge",
+    "notification.endpoint.pause",
+    "notification.endpoint.save",
+    "notification.rule",
+    "notification.read"
+  ],
+  "confirmedActions": [
+    "notification.read",
+    "notification.acknowledge"
+  ],
+  "oneRead": true,
+  "acknowledgementOnlyAfterConfirmation": true,
+  "otherBusinessDataUnchanged": true,
+  "businessHash": "84839696dc98b1a568247582bfa991db7b25f879617099c5889e1a484e0ce532",
+  "channelSending": "disabled",
+  "changedNoticeId": "096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc",
+  "originalNotice": {
+    "id": "096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc",
+    "readAt": null,
+    "acknowledgedAt": null
+  },
+  "confirmedRead": {
+    "id": "096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc",
+    "reference": {
+      "type": "notifications",
+      "id": "inbox",
+      "label": "Notification centre"
+    }
+  },
+  "confirmedAcknowledge": {
+    "id": "6a530dac-cc31-4d33-9914-f7e28f8c4430",
+    "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+    "action": "notification.acknowledge",
+    "status": "completed",
+    "version": 3,
+    "createdAt": 1792057392945,
+    "expiresAt": 1792059192945,
+    "preview": {
+      "actionLabel": "确认知悉提醒（不处理业务）",
+      "fields": [
+        {
+          "name": "reminder",
+          "label": "目标提醒",
+          "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+        }
+      ]
+    },
+    "result": {
+      "id": "096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc",
+      "reference": {
+        "type": "notifications",
+        "id": "inbox",
+        "label": "Notification centre"
+      }
+    }
+  }
+}

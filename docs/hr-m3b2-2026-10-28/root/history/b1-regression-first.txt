@@ -1,0 +1,63 @@
+✔ one cent split into two halves is allocated once, with the second rounding effect visible (1.5479ms)
+✔ a 300000-cent October salary divided after day 15 totals exactly the original monthly amount (0.1829ms)
+✔ later dates may be approved first without producing negative allocation or extra cents (0.1329ms)
+✔ configured down and up allocate three thirds without rounding each into a new entitlement (0.2403ms)
+✔ equivalent fractions produce the same normalized saved arithmetic (0.1461ms)
+✔ the monthly cumulative limit exceeds 32-bit cents while the current payroll retains its original limit (0.1367ms)
+✔ a forged previous rounded balance cannot manufacture a current allocation (0.4603ms)
+✔ per-payroll and cumulative excesses are rejected independently before any result is returned (0.2006ms)
+✔ malformed exact values and unsafe numeric balances cannot enter the ledger (0.3007ms)
+✔ combined exact precision is bounded even when both fractions individually fit (0.1811ms)
+✔ zero current quantity does not reallocate the previous fraction (0.1304ms)
+✔ rounding must be explicit and supported; it does not fall back to a default (0.089ms)
+✔ WB01 explicit window draft/approval/publication/employee safe rounding and original acknowledgement receipt (639.1182ms)
+✔ WB02 two halves share one monthly component; stale draft rejects, refresh allocates remainder and inverse order is mandatory (559.3164ms)
+✔ WB03 actual coverage blocks cross-mode overlaps but same posting month and adjacent windows remain independent (309.9225ms)
+✔ WB04 immutable coverage and real three-month salary denominators; 32 days or hidden defaults rejected (243.4144ms)
+✔ WB05 V1 upgrade gate only follows visibility and never leaks unposted or another employee window (330.274ms)
+✔ WB06 competing overlapping drafts and same-head approvals cannot pass a read-before-write race (352.4095ms)
+✖ WB07 approved missing allocation history fails closed without release or receipt; clean draft can void (318.4201ms)
+✔ WB08 old financial actions keep separate same-posting-window obligations; paid window cannot void until reversal (620.6239ms)
+✔ WB09 final atomic head mutation rejects all approval side effects and keeps external competing change (353.5313ms)
+✔ WB10 V1 workspace upgrade does not block internal notifications or agent exact-range records (369.1987ms)
+✔ WB11 corrupted saved rounding cannot be read as employee or manager and cannot release a head (494.9957ms)
+✔ WB12 original approval receipt survives V1 upgrade routing and changed sources, but never revoked actor permissions (311.0032ms)
+✔ WB13 two approved windows for one posting month export separate immutable bank instructions without recording payment or allowing bypasses (775.1448ms)
+✔ WB14 employee receipt and publication reads reject changed person binding without changing original acknowledgement (419.5733ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 25
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12670.233
+
+✖ failing tests:
+
+test at tests\hr-payroll-windows.test.ts:1:13835
+✖ WB07 approved missing allocation history fails closed without release or receipt; clean draft can void (318.4201ms)
+  Error: Failed query: delete from "hr_payroll_component_allocation" where "hr_payroll_component_allocation"."payroll_id" = ?
+  params: 5a9807c5-0b86-4c10-aa67-0970aa479131
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:10)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-windows.test.ts:500:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    query: 'delete from "hr_payroll_component_allocation" where "hr_payroll_component_allocation"."payroll_id" = ?',
+    params: [ '5a9807c5-0b86-4c10-aa67-0970aa479131' ],
+    cause: Error [LibsqlError]: SQLITE_CONSTRAINT_FOREIGNKEY: FOREIGN KEY constraint failed
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:199:57)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:21)
+        at LibSQLPreparedQuery.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:183:34)
+        at QueryPromise.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\delete.ts:301:26)
+        at QueryPromise.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_CONSTRAINT_FOREIGNKEY',
+      rawCode: 787,
+      [cause]: { code: 'SQLITE_CONSTRAINT_FOREIGNKEY', rawCode: 787 }
+    }
+  }

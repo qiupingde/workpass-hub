@@ -1,0 +1,69 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - button "English"
+  - heading "排班计划与团队" [level=1]:
+    - text: 排班计划与团队
+  - paragraph: 管理固定人员与日期的排班计划，预览每一天的来源与影响，再一次发布。班次计算沿用已有规则，排班不会自动生成工时或工资。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+  - paragraph: "公司时区: Asia/Singapore"
+  - navigation:
+    - button "服务器计划"
+    - button "新建计划"
+    - button "团队与成员"
+    - button "日期与历史"
+    - link "班次规则管理":
+      - /url: /zh/hr-scheduling?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+  - paragraph: "来源优先级: 人员日例外 > 个人安排 > 团队安排 > 工地安排"
+  - textbox "搜索"
+  - button "搜索"
+  - combobox "状态":
+    - option "全部" [selected]
+    - option "输入草稿"
+    - option "已发布"
+    - option "已取消"
+  - button "刷新"
+  - paragraph: 暂无计划，可先建立草稿
+  - generic: "总计: 0 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+- region "Notifications alt+T"

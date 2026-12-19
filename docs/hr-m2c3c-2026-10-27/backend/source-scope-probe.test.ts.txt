@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {randomUUID} from 'node:crypto';
+import {fixture,shift,day,coreCommand,get as rosterGet} from '../../tests/helpers/hr-roster-fixture';
+const {rosterPlanningCommand:command,getRosterPlanning:get}=await import('../../src/modules/hr/roster-planning');
+test('new planning source cannot be reopened through legacy C2 exact/day after original next-day site scope is revoked',async()=>{
+ const f=await fixture(1),night=await shift(f.admin,{code:'NIGHT',days:Array.from({length:7},(_,i)=>({weekday:i+1,dayType:'work' as const,startMinute:1320,endMinute:1800,breaks:[]}))});
+ const p=await command(f.admin,'profile.save',{name:'Synthetic',definition:{minRestMinutes:0,maxConsecutiveDays:null,maxNetMinutesPerDay:null,maxNetMinutesPerWeek:null,maxNetMinutesPerMonth:null,weekStartsOn:1,applicabilityNote:'Synthetic'},idempotencyKey:randomUUID()});
+ await command(f.admin,'profile.publish',{id:p.id,version:1,expectedLatestPublishedId:null,idempotencyKey:randomUUID()});
+ const r=await command(f.admin,'run.create',{name:'Synthetic',startOn:day,endOn:day,profileId:p.id,selection:{mode:'explicit',personIds:[f.people[0].id]},demands:[{id:randomUUID(),businessDate:day,siteId:f.site.id,shiftId:night.id,requiredSkillIds:[],headcount:1}],reason:'Synthetic',idempotencyKey:randomUUID()});
+ await command(f.admin,'run.generate',{id:r.id,version:1,idempotencyKey:randomUUID()});
+ const before=await get(f.admin,{view:'run',id:r.id}) as any;
+ await command(f.admin,'run.review',{id:r.id,version:before.version,manifestHash:before.manifestHash,reason:'Synthetic',idempotencyKey:randomUUID()});
+ await command(f.admin,'run.publish',{id:r.id,version:before.version+1,manifestHash:before.manifestHash,idempotencyKey:randomUUID()});
+ const pub=await get(f.foreman,{view:'publishedRun',id:r.id,personId:f.people[0].id}) as any;
+ await coreCommand(f.admin,'assignment.save',{id:f.people[0].assignmentId,version:1,personId:f.people[0].id,siteId:f.site.id,foremanUserId:f.foreman.userId,startOn:'2035-01-01',endOn:day});
+ const b=await coreCommand(f.admin,'site.save',{name:'Synthetic alternative site'});
+ await coreCommand(f.admin,'assignment.save',{personId:f.people[0].id,siteId:b.id,foremanUserId:f.foreman.userId,startOn:day});
+ await assert.rejects(get(f.foreman,{view:'publishedRun',id:r.id,personId:f.people[0].id}));
+ await assert.rejects(rosterGet(f.foreman,{view:'source',recordType:'plan_item',id:pub.choices[0].planItemId,personId:f.people[0].id,businessDate:day}),/not found|scope/);
+ await assert.rejects(rosterGet(f.foreman,{view:'day',personId:f.people[0].id,businessDate:day}),/not found|scope/);
+});

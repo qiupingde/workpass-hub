@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { constants, copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+const [candidate, attempt] = process.argv.slice(2);
+assert.match(candidate ?? '', /^candidate[1-9][0-9]*$/);
+assert.match(attempt ?? '', /^migration-attempt-\d{2}$/);
+const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');
+const source = `work/m3b2/${attempt}/database.db`;
+const proofPath = `work/m3b2/${attempt}/result.json`;
+const target = `work/m3b2/database-${candidate}.db`;
+const resultPath = `work/m3b2/migration-${candidate}.json`;
+assert.ok(!existsSync(target) && !existsSync(resultPath), 'Never overwrite a candidate database or proof.');
+const proof = JSON.parse(readFileSync(proofPath, 'utf8'));
+assert.equal(proof.passed, true);
+assert.equal(proof.foreignKeyViolations, 0);
+assert.equal(proof.integrity, 'ok');
+assert.equal(proof.migrationSha256, sha('migrations/d1/0015_payroll_adjustments.sql'));
+assert.equal(proof.snapshotSha256, sha(source), 'Verified immutable database changed.');
+copyFileSync(source, target, constants.COPYFILE_EXCL);
+assert.equal(sha(target), proof.snapshotSha256);
+const result = { status: 'passed', productionDeployment: false, purpose: 'Isolated local candidate copied from verified migrated snapshot',
+  source, sourceSha256: proof.snapshotSha256, target: resolve(target), migrationSha256: proof.migrationSha256,
+  verificationReport: proofPath, verificationSha256: sha(proofPath), createdAt: new Date().toISOString() };
+writeFileSync(resultPath, JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify(result));

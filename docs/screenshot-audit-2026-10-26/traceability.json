@@ -1,0 +1,1307 @@
+{
+  "baselineCommit": "0fab8b471771d6f56a6d6e4e954d36057c5bfe14",
+  "auditDate": "2026-10-26",
+  "scope": "32 original images; all embedded Word images are exact duplicates. No screenshot fully matched.",
+  "counts": {
+    "部分对应": 20,
+    "未实现": 10,
+    "交付/商业待定义": 2
+  },
+  "screens": [
+    {
+      "id": "S01",
+      "title": "员工假期日历与余额入口",
+      "status": "部分对应",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "LEV-003",
+        "LEV-002",
+        "LEV-001",
+        "LEV-004",
+        "LEV-005",
+        "LEV-008"
+      ],
+      "gaps": [
+        "申请批准不等于已扣减余额；当前无余额实体，不能显示虚构剩余天数。",
+        "一个通用review列表不能直接开放为员工团队日历，否则可能泄露同事请假原因。",
+        "需要定义日历日期口径与空态、颜色图例；截图空态不能直接解释为所选日期无事件。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026102352_27_2.png"
+    },
+    {
+      "id": "S02",
+      "title": "报销资格、年度/月度额度与近期历史",
+      "status": "未实现",
+      "detail": "S01-S11.md",
+      "checkpointIds": ["CLM-001", "CLM-002", "CLM-006", "CLM-009"],
+      "gaps": [
+        "必须新增有限额/不限/未配置的显式状态；用0或null同时表达多个含义会导致超额或错误阻止。",
+        "需独立记录资格额度、预占、批准使用与实付，保证同一申请不重复占用。",
+        "当前所有报销检查点均不能标成已完成；预支和工资备注无法替代额度业务。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026102634_28_2.png"
+    },
+    {
+      "id": "S03",
+      "title": "报销两步申请与收据扫描入口",
+      "status": "未实现",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "CLM-003",
+        "CLM-004",
+        "CLM-005",
+        "CLM-006",
+        "CLM-007",
+        "CLM-009"
+      ],
+      "gaps": [
+        "需要清楚区分保存草稿与正式提交，保存前后状态、幂等键及额度预占不可混用。",
+        "收据图像/OCR结果只是证据与建议值，不能由扫描成功直接认定报销批准。",
+        "报销需自己的金额/类别/附件/审批模型，不应复用借款预支来伪装实现。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026102658_29_2.png"
+    },
+    {
+      "id": "S04",
+      "title": "员工电子工资条、分期抵扣与汇总",
+      "status": "部分对应",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "PAY-002",
+        "PAY-005",
+        "PAY-011",
+        "PAY-015",
+        "PAY-017",
+        "PAY-019",
+        "PAY-025",
+        "LEV-008"
+      ],
+      "gaps": [
+        "员工看到‘工资单’汇总不等于拥有截图中的逐项电子工资条；应按PAY-015/017标部分。",
+        "已批准直接进入mobile/payrolls，尚无独立发布/撤回生命周期。",
+        "预支已支持金额分配，不代表已支持固定N期偿还计划或本期/总期展示。",
+        "不得把员工CPF与雇主成本混进同一个扣款总额；现有自定义行不是法定计算引擎。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026102829_30_2.png"
+    },
+    {
+      "id": "S05",
+      "title": "中文考勤总览与班次菜单",
+      "status": "部分对应",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "SHR-001",
+        "SHR-009",
+        "SHR-010",
+        "ATT-008",
+        "UX-006",
+        "UX-007"
+      ],
+      "gaps": [
+        "派工范围不包含周几时段/休息/假期规则，不能作为排班已实现的证据。",
+        "当前月度‘普通/加班工时’包含draft/submitted/rejected，应明确是登记总量，不能当作批准可结算总量或出勤率。",
+        "要做截图统计需先定义应出勤分母、请假豁免、缺卡待复核及异常类别互斥性。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026103407_31_2.png"
+    },
+    {
+      "id": "S06",
+      "title": "英文考勤总览与全局导航",
+      "status": "部分对应",
+      "detail": "S01-S11.md",
+      "checkpointIds": ["UX-006", "UX-007", "ATT-008", "ACC-006"],
+      "gaps": [
+        "可复用全局语言/公司/权限能力；不能因导航结构类似就把津贴、排班、报表视为已实现。",
+        "截图纵轴是人数；本系统月度工时总量与该图语义不同，需要独立指标契约。",
+        "当前通知计数是授权站内待办，不能承诺与竞品所有通知渠道一一一致。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026103440_32_2.png"
+    },
+    {
+      "id": "S07",
+      "title": "每日原始打卡详情、位置差异与照片",
+      "status": "部分对应",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "ATT-003",
+        "ATT-015",
+        "ATT-007",
+        "BIO-001",
+        "BIO-003",
+        "BIO-007",
+        "BIO-008",
+        "BIO-011"
+      ],
+      "gaps": [
+        "现场自拍、地点选择和1:1验证是三个不同证据；目前验证能力不能填补GPS围栏缺失。",
+        "‘职位’含地址应先澄清，不直接写入employment.jobTitle。",
+        "若要补原始打卡明细，应读不可变punch；不能把可编辑工时单当原始打卡。",
+        "员工API有recentPunches但Android未展示逐笔列表；该功能需明确单独入口和授权。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026103500_33_2.png"
+    },
+    {
+      "id": "S08",
+      "title": "个人月度工时修正与原始打卡宽表",
+      "status": "部分对应",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "ATT-001",
+        "ATT-004",
+        "ATT-005",
+        "ATT-006",
+        "ATT-007",
+        "ATT-008",
+        "ATT-009",
+        "ATT-013",
+        "ATT-014",
+        "SHR-002",
+        "UX-007"
+      ],
+      "gaps": [
+        "当前normalMinutes表示录入的正常分钟，不能无规则直接导入截图‘正常工时’列（可能是计划值）。",
+        "单条起止/休息不能表达原始多次打卡配对；需保留punch链与计算解释。",
+        "同日已有工时后再次人脸签退会保留raw但不自动另建draft；当前需HR对账，尚无完整异常待办/修正申请界面。",
+        "批准工时的不可覆盖与截图Lock不是同一状态，不能把审批锁定当作任意日网格锁定。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026103622_34_2.png"
+    },
+    {
+      "id": "S09",
+      "title": "月度加班档位和津贴列",
+      "status": "部分对应",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "SHR-006",
+        "SHR-011",
+        "PAY-005",
+        "PAY-008",
+        "PAY-025",
+        "ATT-014"
+      ],
+      "gaps": [
+        "人工填一条‘加班费/餐费’工资行不等于实现截图加班/津贴计算。",
+        "应先定义单位、适用条件、互斥/叠加及规则版本，再将考勤计算结果绑定到工资来源。",
+        "严禁按截图列名或样例值直接设为所有员工默认工资倍率。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026103725_35_2.png"
+    },
+    {
+      "id": "S10",
+      "title": "班次主数据、迟到早退与加班计算参数",
+      "status": "未实现",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "SHR-001",
+        "SHR-002",
+        "SHR-003",
+        "SHR-004",
+        "SHR-005",
+        "SHR-007",
+        "SHR-012"
+      ],
+      "gaps": [
+        "应先实现独立、可版本化且可解释的规则引擎；现有manual工时不是自动班次计算。",
+        "需给取整前后、最短门槛前后、宽限边界和餐次缺卡提供样例计算与单元测试。",
+        "班次名称描述与逐日设置可不同，不能解析名称反推规则。",
+        "不能将悬浮‘提交工单’误读成班次业务提交入口。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026103932_36_2.png"
+    },
+    {
+      "id": "S11",
+      "title": "周日到周六的班次时段、休息和公共假期规则",
+      "status": "未实现",
+      "detail": "S01-S11.md",
+      "checkpointIds": [
+        "SHR-002",
+        "SHR-005",
+        "SHR-006",
+        "SHR-008",
+        "SHR-011",
+        "SHR-012",
+        "ATT-005"
+      ],
+      "gaps": [
+        "截图中的计划正常工时为零可与休息日在岗时段并存，不能用当前normalMinutes直接表示计划额度。",
+        "应将原始时段、休息扣除、日类型、OT档位、计薪结果分层并保存规则版本，历史不得被更新覆盖。",
+        "未实现该模块；同日工时验证和跨日拆段只是基础约束，不能标成周班次规则已完成。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104010_37_2.png"
+    },
+    {
+      "id": "S12",
+      "title": "薪资分析首页、月份对比与初始化状态",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": [
+        "PAY-006",
+        "PAY-007",
+        "PAY-016",
+        "PAY-018",
+        "EMP-017",
+        "UX-003",
+        "UX-006"
+      ],
+      "gaps": [
+        "缺批量初始化及防重复来源关系。",
+        "缺发布日与发布范围。",
+        "缺跨月各项目、部门和雇佣类型统计；通用工资汇总不足以替代。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104208_38_2.png"
+    },
+    {
+      "id": "S13",
+      "title": "证件/合同提醒仪表板",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": [
+        "DOC-003",
+        "DOC-004",
+        "DOC-005",
+        "DOC-009",
+        "EMP-014",
+        "UX-001"
+      ],
+      "gaps": [
+        "文件上传expiresOn不会自动进入提醒；必须人员/申请/指定资料明细日期，已有WEB-018记录此范围。",
+        "缺独立隐藏/稍后提醒业务状态及恢复口径；标读不能替代。",
+        "缺准证类型分类及确认/课程报销区域。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104244_39_2.png"
+    },
+    {
+      "id": "S14",
+      "title": "员工基本信息、工时/休假配置及子女资料",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": [
+        "EMP-006",
+        "EMP-014",
+        "EMP-016",
+        "EMP-017",
+        "ACC-004",
+        "ACC-007",
+        "LEV-001",
+        "LEV-002"
+      ],
+      "gaps": [
+        "婚姻、转正/试用期、辞职原因、子女、人员邮箱、完整ID类别等专用字段不齐。",
+        "没有日/周/年工时联算、假期组/使用类型、兼职弹性规则。",
+        "手机号登录和黑名单产品流程缺；已有成员停用并非相同配置。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104328_40_2.png"
+    },
+    {
+      "id": "S15",
+      "title": "员工电子模块权限与手机号登录选项（裁切图）",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": [
+        "ACC-004",
+        "ACC-006",
+        "ACC-007",
+        "ACC-008",
+        "ACC-009",
+        "ACC-011"
+      ],
+      "gaps": [
+        "缺手机号登录、单人模块启停和黑名单/历史访问政策。",
+        "报销、评估等标签在现系统没有对应完整业务。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104358_41_2.png"
+    },
+    {
+      "id": "S16",
+      "title": "每月活动菜单：薪资来源、生成与外部提交",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": [
+        "PAY-006",
+        "PAY-007",
+        "PAY-008",
+        "PAY-010",
+        "PAY-014",
+        "PAY-015",
+        "PAY-024",
+        "LEV-007",
+        "CLM-008",
+        "BNK-001",
+        "BNK-020",
+        "INT-001",
+        "INT-004"
+      ],
+      "gaps": [
+        "基线没有自动工时/假期/报销入工资、Excel映射导入和多类型结算期间。",
+        "审核后不可编辑不等于有解锁重算、更正版本与外部文件联动。",
+        "银行新增代码不能提升已提交基线验收状态；CPF/会计/Aspire仍未形成接入闭环。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104526_42_2.png"
+    },
+    {
+      "id": "S17",
+      "title": "可选薪资项目清单与CPF分类",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": ["PAY-005", "PAY-009", "PAY-019", "PAY-022", "SHR-011"],
+      "gaps": [
+        "缺可复用项目代码和CPF/工资类别。",
+        "不能从自由标签计算OW/AW或自动报销入薪；同名不同代码也无法可靠追溯。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104612_43_2.png"
+    },
+    {
+      "id": "S18",
+      "title": "工资组成编辑：补发、津贴、OT及缺勤扣减",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": [
+        "PAY-005",
+        "PAY-008",
+        "PAY-009",
+        "PAY-010",
+        "PAY-019",
+        "PAY-022",
+        "PAY-023",
+        "PAY-025",
+        "LEV-007",
+        "SHR-006",
+        "BNK-002"
+      ],
+      "gaps": [
+        "缺自动工时/无薪/缺勤/加班计算和来源防重。",
+        "当前gross是earning行总和，所有deduction另列；不能直接当截图CPF/税前工资口径，需定义类别。",
+        "基线未提供银行账号；当前新增账户编辑不等于已经银行核验或多账户拆分。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104625_44_2.png"
+    },
+    {
+      "id": "S19",
+      "title": "工资总计、雇主/员工CPF与雇主成本",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": [
+        "PAY-019",
+        "PAY-020",
+        "PAY-021",
+        "PAY-025",
+        "SHR-011",
+        "COST-004"
+      ],
+      "gaps": [
+        "缺法定规则、雇主成本与员工扣款分类以及全年累计。",
+        "不能把手工输入名为CPF/SDL的label当作法定计算。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104803_45_2.png"
+    },
+    {
+      "id": "S20",
+      "title": "CPF计算详情的TW、OW、AW分层表",
+      "status": "未实现",
+      "detail": "S12-S22.md",
+      "checkpointIds": ["PAY-019", "PAY-025"],
+      "gaps": ["缺CPF分层工资基数、身份/年龄/上限/舍入及可解释计算记录。"],
+      "source": "materials/competitor-screenshots/微信图片_20261026104817_46_2.png"
+    },
+    {
+      "id": "S21",
+      "title": "CPF计算器标题与TW汇总（S20重叠视图）",
+      "status": "未实现",
+      "detail": "S12-S22.md",
+      "checkpointIds": ["PAY-019", "PAY-025", "INT-001"],
+      "gaps": [
+        "缺可解释CPF计算器与正式提交/回执闭环；计算器和申报也需分开验收。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104825_47_2.png"
+    },
+    {
+      "id": "S22",
+      "title": "工资单打印、邮件发送与移动/网页发布",
+      "status": "部分对应",
+      "detail": "S12-S22.md",
+      "checkpointIds": ["PAY-015", "PAY-016", "PAY-017", "ACC-006"],
+      "gaps": [
+        "缺独立批准与发布之间的控制点，以及发布撤回/更正版。",
+        "缺工资单邮件投递状态；一般通知渠道能力不能冒充工资单发信。",
+        "员工仅合计可读，非财务打印页同等明细权限。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026104922_48_2.png"
+    },
+    {
+      "id": "S23",
+      "title": "银行工资文件导出",
+      "status": "部分对应",
+      "detail": "S23-S32.md",
+      "checkpointIds": [
+        "BNK-001",
+        "BNK-003",
+        "BNK-004",
+        "BNK-005",
+        "BNK-006",
+        "BNK-007",
+        "BNK-010",
+        "BNK-012",
+        "BNK-018"
+      ],
+      "gaps": [
+        "七组银行当前格式均需当期规范/确认；不能把通用可配置模板记作七家全部兼容。",
+        "员工部门/工资组等组织筛选、自动银行回执解析及部分金额退回尚未实现；银行实际收款未联调。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026105153_49_2.png"
+    },
+    {
+      "id": "S24",
+      "title": "入离职向导字段配置",
+      "status": "部分对应",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["EMP-004", "EMP-005", "EMP-016"],
+      "gaps": [
+        "无公司级必填/可选字段编辑器、字段配置版本、自定义字段结构及完整入离职流程；JSON扩展槽不等于可配置表单。",
+        "配偶、地址、紧急联系人和工作经历等结构化界面未全覆盖。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026105423_51_2.png"
+    },
+    {
+      "id": "S25",
+      "title": "工资、雇佣身份和发放比例",
+      "status": "部分对应",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["BNK-002", "EMP-014", "PAY-006", "PAY-023"],
+      "gaps": [
+        "固定额/比例多渠道发放、同月两次发薪/明确月中月末期间、统一身份证件类型、NRIC专用字段未覆盖。",
+        "个人工资配置→版本化工资计算→多笔支付指令的联动未完成。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026105733_52_2.png"
+    },
+    {
+      "id": "S26",
+      "title": "工资发放分配的更新/取消",
+      "status": "部分对应",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["BNK-002", "PAY-023"],
+      "gaps": [
+        "截图对应的多账户工资分配保存与校验未做；这是S25同一模块的补充证据，不重复计算独立模块。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026105826_53_2.png"
+    },
+    {
+      "id": "S27",
+      "title": "CPF在线提交、文件及历史",
+      "status": "未实现",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["INT-001"],
+      "gaps": [
+        "CPF工资分类/年度月度上限计算、缴费批次、提交文件、官方提交、历史状态及回执未实现。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026105857_54_2.png"
+    },
+    {
+      "id": "S28",
+      "title": "MOM员工资料校验与申报（具体服务归属待确认）",
+      "status": "未实现",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["INT-002"],
+      "gaps": [
+        "MOM专用字段和枚举、导入映射/行级错误、官方提交/回执历史未做；内部标记批准不是官方核验。",
+        "原INT-002将OED等资料申报列为独立模块；图中具体MOM服务归属需核实，不能按WP/IPA申请界面处理。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026110211_57_2.png"
+    },
+    {
+      "id": "S29",
+      "title": "实施、数据迁移、培训与支持",
+      "status": "交付/商业待定义",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["OPS-001", "OPS-002", "OPS-003"],
+      "gaps": [
+        "该图属于服务和交付承诺，应有迁移模板/演练/回滚、培训材料、支持渠道和交接记录；不是新增一个按钮即可对应。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026110330_58_2.png"
+    },
+    {
+      "id": "S30",
+      "title": "按人员的项目工时成本报表",
+      "status": "未实现",
+      "detail": "S23-S32.md",
+      "checkpointIds": [
+        "COST-001",
+        "COST-002",
+        "COST-003",
+        "COST-005",
+        "COST-006"
+      ],
+      "gaps": [
+        "项目/作业/工作组、按日期生效费率、多档OT和成本分摊报表未实现。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026111358_59_2.png"
+    },
+    {
+      "id": "S31",
+      "title": "项目成本报表续页与跨项目归集",
+      "status": "未实现",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["COST-001", "COST-002", "COST-004", "COST-006"],
+      "gaps": [
+        "有效期费率、拆分工时、成本中心和跨项目对账未做；与S30按同一报表族跟踪。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026111358_60_2.png"
+    },
+    {
+      "id": "S32",
+      "title": "奖励计划、功能提升和PSG资格说明",
+      "status": "交付/商业待定义",
+      "detail": "S23-S32.md",
+      "checkpointIds": ["OPS-004"],
+      "gaps": [
+        "商业条款、资格确认、供应商资格和申请支持范围待单独定义；不能算HR业务页面已覆盖。"
+      ],
+      "source": "materials/competitor-screenshots/微信图片_20261026111707_61_2.png"
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "path": "HR-README.md",
+      "sha256": "5fb5dc00696ed84ef9e668fa2a0543fb1e591a3ce44399eab952465160e8751a",
+      "bytes": 18355
+    },
+    {
+      "path": "docs/qa-2026-10-26/TEST-EVIDENCE.md",
+      "sha256": "6e1b5ac5ca8c2ba2d2eff65f94287718f06835296289224b84ff7bd2910086e5",
+      "bytes": 60420
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/WorkPassApi.kt",
+      "sha256": "b8f3fd40702d8302d55da82a280ab297ead00f559fa7d56452543de31096dc81",
+      "bytes": 7194
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/FaceCaptureScreen.kt",
+      "sha256": "6a260b0f0a3ec4983800f91acc850b4cd2f69917f16a0132b6f6336dc721c94c",
+      "bytes": 10328
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/InboxScreen.kt",
+      "sha256": "170e59b386ac678d46b9a966e6f4c75bbe4a93c068f83d8f206be77def165e12",
+      "bytes": 3810
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveScreen.kt",
+      "sha256": "cc0ad853621dd93bfc3535e36c2429859afda67350a76622fdd1906aef81ece1",
+      "bytes": 8161
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/TimeEditor.kt",
+      "sha256": "aab7ad5fe733e902d0ee8bb7848118526177ff85da803dd311f5a4ecc5de13b6",
+      "bytes": 7651
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+      "sha256": "3321431b15b86980ea5c83f1ec4509710da2ab6c8bf4586159704ebaeadbac94",
+      "bytes": 34219
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+      "sha256": "c67df1d3499cf0b884dd916866db7a7b253ce9468b0ea2774af4defe73b6901a",
+      "bytes": 19980
+    },
+    {
+      "path": "src/blocks/hr/bank-export-workspace.tsx",
+      "sha256": "b5770ca6ed625b1b8809cf8db41a1f57aff9fed16bc62861514684b020995954",
+      "bytes": 10110
+    },
+    {
+      "path": "src/blocks/hr/bank-export-workspace/profile-form.tsx",
+      "sha256": "bda8208a1b77a8b47ee25d816fd55c2bcbb7f1585e863c7328f948304734e9e7",
+      "bytes": 19278
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "e7057112e1a0050d4f23f9006d784e0752eab6c81d798c60dc89722b6a9221a4",
+      "bytes": 10146
+    },
+    {
+      "path": "src/blocks/hr/expiry-list.tsx",
+      "sha256": "873062620282c383a580d717a38dc8bfe6dd17999c09757066f71f61b0941450",
+      "bytes": 9641
+    },
+    {
+      "path": "src/blocks/hr/face-workspace.tsx",
+      "sha256": "e61946a1dbd38445142ab900514c1b4db49527b698da6f284de6a198b3594231",
+      "bytes": 16729
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "sha256": "9c7d600e54dd2f21c9392d900b92d95390c7643e6730662ab7b31b08dc4ff689",
+      "bytes": 18354
+    },
+    {
+      "path": "src/blocks/hr/leave-workspace.tsx",
+      "sha256": "3110891cf6c5c3838b962df8ae211cbfec0f56784f263d8cceac761d78db9503",
+      "bytes": 14384
+    },
+    {
+      "path": "src/blocks/hr/workspace.tsx",
+      "sha256": "e3a8abd47af8c5184a13be295353de2424b68266a30bb3e09dda4f42b64dac7e",
+      "bytes": 16114
+    },
+    {
+      "path": "src/blocks/hr/workspace/FinanceForms.tsx",
+      "sha256": "b3f3d5d0ee2a70225899a9a51160c3f9251b695af2ff4e83eed1f4718b0911de",
+      "bytes": 5274
+    },
+    {
+      "path": "src/blocks/hr/workspace/PersonnelForms.tsx",
+      "sha256": "11ff66cb2deddbe09d1fd4a11eb103d15871c77f7e8096848aa9c655779166f4",
+      "bytes": 12980
+    },
+    {
+      "path": "src/blocks/hr/workspace/finance.tsx",
+      "sha256": "7f45b217cd4c4c50b93e4ff80123c23167390403e6bdb8c3da9b50c762fd9aa3",
+      "bytes": 20826
+    },
+    {
+      "path": "src/blocks/hr/workspace/overview.tsx",
+      "sha256": "d200431125fec42d8781b60040eb3814584b2d8fa0c84983c4a80c0a937d3c51",
+      "bytes": 6255
+    },
+    {
+      "path": "src/blocks/hr/workspace/payroll-editor.tsx",
+      "sha256": "7ac17ea5483793051ed02c4b0c4386116439e359bb0145cd0bfca9c228c06c00",
+      "bytes": 9533
+    },
+    {
+      "path": "src/config/db/hr-agent-schema.ts",
+      "sha256": "fea93bac286e8c41f34a5c382810c70e98b55941f8413772352e75a59c594caa",
+      "bytes": 3771
+    },
+    {
+      "path": "src/config/db/hr-bank-export-schema.ts",
+      "sha256": "77e8b6048ae75da6977909f488850f6614bfa301d4ab3ffd89f8c483c3420f66",
+      "bytes": 6513
+    },
+    {
+      "path": "src/config/db/hr-core-schema.ts",
+      "sha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+      "bytes": 9329
+    },
+    {
+      "path": "src/config/db/hr-face-schema.ts",
+      "sha256": "b5f09d2abeea9dc7d8659ea56429c3cf6c685f357e893d1057e3e6be00ae7818",
+      "bytes": 3707
+    },
+    {
+      "path": "src/config/db/hr-leave-schema.ts",
+      "sha256": "04719fe1cbcd183636715889f09c73cc3ee4ad45bec9620428df5c3473536bfe",
+      "bytes": 1663
+    },
+    {
+      "path": "src/config/db/hr-notification-schema.ts",
+      "sha256": "0558d0f39da33886fcbc5cc150286fd871820441d465d323112db148f9a4434a",
+      "bytes": 3870
+    },
+    {
+      "path": "src/config/db/hr-onboarding-file-schema.ts",
+      "sha256": "e630a068cbdb30098112f5202f5f29be7e74b0b9e7d9e4166df6efbe6e4ff1d3",
+      "bytes": 703
+    },
+    {
+      "path": "src/config/db/hr-onboarding-schema.ts",
+      "sha256": "1a12397201ef5e3f5fd2553169db1a95aa13b02454d7579abcce6c335165ac16",
+      "bytes": 1143
+    },
+    {
+      "path": "src/config/db/hr-operations-schema.ts",
+      "sha256": "1b7b5e19253238c3d5a312f5f176b984b9d7cc99638e49435c14f04df4fe04aa",
+      "bytes": 7784
+    },
+    {
+      "path": "src/config/hr/bank-export.ts",
+      "sha256": "6855d1b9ceb9a619af34a459a39336b19225bb2b12b6ec10006b644e29d3286f",
+      "bytes": 7393
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "sha256": "13afebe6e550fa9355f4b5b4817b9942271e84c1d2c98448dae05b6182064c28",
+      "bytes": 2996
+    },
+    {
+      "path": "src/lib/hr-deadlines.ts",
+      "sha256": "ad9b3f988c940f32dc812532cca791d0c825181bc20c1fbe971ee04512fb6ba4",
+      "bytes": 4141
+    },
+    {
+      "path": "src/modules/hr/bank-export/formats/index.ts",
+      "sha256": "b391513e67c9a0586de50b426456d1cc73462fb040fe771132ef45a42e596c3a",
+      "bytes": 1761
+    },
+    {
+      "path": "src/modules/hr/bank-export/formats/maybank-aps.ts",
+      "sha256": "6f8fac1565d205a465d9b6e90e2678999194e7dbf902687ba7003f552bf8c793",
+      "bytes": 4087
+    },
+    {
+      "path": "src/modules/hr/bank-export/formats/template.ts",
+      "sha256": "bf6420545796217e3ab132d89acdbb405611bb65cb8e77c28d3a9dd169173893",
+      "bytes": 15329
+    },
+    {
+      "path": "src/modules/hr/bank-export/formats/uob-v304.ts",
+      "sha256": "378263f5edc9958fb4543f0e3bb07254681e9da5d390bcc4867aa06c9f3877cb",
+      "bytes": 9371
+    },
+    {
+      "path": "src/modules/hr/bank-export/formats/validation.ts",
+      "sha256": "d011fac3fd5c2572d1509c3c44de46be8bb41fb4fde0f629e420ed725679264a",
+      "bytes": 5488
+    },
+    {
+      "path": "src/modules/hr/bank-export/index.ts",
+      "sha256": "3c46e8380ccddc44c8fadfed65b43e192e63438322cde2db90351bac4d8f00fb",
+      "bytes": 90
+    },
+    {
+      "path": "src/modules/hr/bank-export/persistence.ts",
+      "sha256": "c16b0e00731775edf1c0153c9a48fbe6423e7839d29ded9b7022b210c505895f",
+      "bytes": 5699
+    },
+    {
+      "path": "src/modules/hr/bank-export/reconciliation.ts",
+      "sha256": "ea2d8b47cb6736989fafd1f4bfee7ca2b54757f7840182f5d16a5ac384549c63",
+      "bytes": 5434
+    },
+    {
+      "path": "src/modules/hr/bank-export/service.ts",
+      "sha256": "d017582b11a528d59403d9fcd5ae2d10ed6cbab1cd68b810e2537b4a49f9b572",
+      "bytes": 37521
+    },
+    {
+      "path": "src/modules/hr/bank-export/types.ts",
+      "sha256": "322adcc38b488906bc5298ccf369e6a50639f106197c0fedb44012b69ac6749c",
+      "bytes": 287
+    },
+    {
+      "path": "src/modules/hr/core.ts",
+      "sha256": "e6335bbd0121033bfe4c328477a575621a77df144b9415a4685c8324b1c6bc5f",
+      "bytes": 273
+    },
+    {
+      "path": "src/modules/hr/core/administration-commands.ts",
+      "sha256": "ea07667f9681050b4487eaf7d055a17840d3f4bda574b438a68fe1682823ff08",
+      "bytes": 9135
+    },
+    {
+      "path": "src/modules/hr/core/applications-commands.ts",
+      "sha256": "4e6e74eeab7ac934e75c97b149054fd86b7135564e863be23c2e3c6b108b2b70",
+      "bytes": 9961
+    },
+    {
+      "path": "src/modules/hr/core/audit.ts",
+      "sha256": "4a865b78dfa5616feefb0550b88939055edd6a1224af3919f3e0fdf1ed103802",
+      "bytes": 2735
+    },
+    {
+      "path": "src/modules/hr/core/commands.ts",
+      "sha256": "c618ac70c24d5cdda130454cfa0ff8b9d015fbd9b3431d98c3409347489a706f",
+      "bytes": 2590
+    },
+    {
+      "path": "src/modules/hr/core/company.ts",
+      "sha256": "9ad2e4912e705d0f923ff05893a1c9a1b7bba5da70382791843f1ec3e21fbd60",
+      "bytes": 2878
+    },
+    {
+      "path": "src/modules/hr/core/context.ts",
+      "sha256": "df76adcd9ea23bea5216132715c6b0d7826b7f1e17cd59f2cb4a39cdb6c0baee",
+      "bytes": 6587
+    },
+    {
+      "path": "src/modules/hr/core/persistence.ts",
+      "sha256": "2e4264c87d8c8d874098645d4e87616b3adf15ba7d3b388c16cc32f3d94e28c2",
+      "bytes": 3882
+    },
+    {
+      "path": "src/modules/hr/core/personnel-commands.ts",
+      "sha256": "3712f69966ff707f1d5c86fc8444594d667322b22a5b3787d35e7f374ebf6e67",
+      "bytes": 12328
+    },
+    {
+      "path": "src/modules/hr/core/schemas.ts",
+      "sha256": "fd2ee6b38627693aa5dec8fd8a1ecdb006e360f69446bd7b8fa83d6a0e862cf5",
+      "bytes": 5089
+    },
+    {
+      "path": "src/modules/hr/core/transitions.ts",
+      "sha256": "abf1e05fde7fbd81b9934bf833c90a449690265413e21a5bd2b17ae70ee1b1e8",
+      "bytes": 1446
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "sha256": "23e8b54085d59d6581efe2ae98a020d2017aed1f645631b81b9ed8dbe522fbd7",
+      "bytes": 7945
+    },
+    {
+      "path": "src/modules/hr/face/clock.ts",
+      "sha256": "dfb04e98670e8591ec828fb104b5e2167059b9c4111571d09990a7f34d35388e",
+      "bytes": 9443
+    },
+    {
+      "path": "src/modules/hr/face/provider.ts",
+      "sha256": "388f83f90726ff1f6d6ec3b469551a5de8996852c90d502664b03ed14669db39",
+      "bytes": 4204
+    },
+    {
+      "path": "src/modules/hr/face/service.ts",
+      "sha256": "c168f08a6e6c12476be961c2648b7691231ec941d705eeab4a46a26d2ef4322e",
+      "bytes": 20670
+    },
+    {
+      "path": "src/modules/hr/ipa-parser.ts",
+      "sha256": "93f660710a32829599a38f794293f1c9796aec390149c3d7b3ed2a02badfc33e",
+      "bytes": 5810
+    },
+    {
+      "path": "src/modules/hr/leave.ts",
+      "sha256": "a8db8651af66cf30536b43ae0ace8e3659609397225bd016d19ee1f3e2ebb0c5",
+      "bytes": 12132
+    },
+    {
+      "path": "src/modules/hr/mobile.ts",
+      "sha256": "8c818309d17475ddb3c09e95614766e91cd7a82f11998a1ec3a8ddf4d121e083",
+      "bytes": 12903
+    },
+    {
+      "path": "src/modules/hr/onboarding.ts",
+      "sha256": "f1b8ac3b7bcd56465cee7ab9c792884d704bbf0c6befcb68f2297ed31d0cb8f2",
+      "bytes": 26258
+    },
+    {
+      "path": "src/modules/hr/operations.ts",
+      "sha256": "8f8e03274339e5fe0a352c4905b8ca304bc248a903b4b892dc688f6f92a02a08",
+      "bytes": 196
+    },
+    {
+      "path": "src/modules/hr/operations/advance-commands.ts",
+      "sha256": "f4bf8ef960ef416e2e39a1ec124533233d38ef8913d2319580455cc5ec0f6198",
+      "bytes": 6839
+    },
+    {
+      "path": "src/modules/hr/operations/commands.ts",
+      "sha256": "3ee8af7aac1039bb32e3570ac7d333daf3ab0a22e309a1d55a095b912e2453c1",
+      "bytes": 2245
+    },
+    {
+      "path": "src/modules/hr/operations/payment-commands.ts",
+      "sha256": "b23512500723e1d02f192e70ec808615209ff70f0ab3289e967e0aeed6f545af",
+      "bytes": 7372
+    },
+    {
+      "path": "src/modules/hr/operations/payroll-commands.ts",
+      "sha256": "e07585575d47fe8919694a1cf3b7d8c9d62892001a0263030c9880706ce3da10",
+      "bytes": 15735
+    },
+    {
+      "path": "src/modules/hr/operations/queries.ts",
+      "sha256": "223b57593fed94a547e804fdb212306d7483a2b977f3c396a63c47670d0a0a7c",
+      "bytes": 4983
+    },
+    {
+      "path": "src/modules/hr/operations/shared.ts",
+      "sha256": "1f1933fd6211855cc2837445b56296f6e65f1c169c627b7bb4a5b1f63bfe9c7c",
+      "bytes": 3494
+    },
+    {
+      "path": "src/modules/hr/operations/time-commands.ts",
+      "sha256": "ae69525eb6713a295334086adf1392e0dd2eb0aa73654fe48f38aefbd76a50dc",
+      "bytes": 10380
+    },
+    {
+      "path": "src/modules/hr/operations/time-scope.ts",
+      "sha256": "0b4b3e300c9c67c00e01db674bc7d0166b31f0eda905cd323a6d93e4c0037435",
+      "bytes": 1692
+    },
+    {
+      "path": "src/modules/hr/operations/write.ts",
+      "sha256": "f3a7f8c38cba3eeebaf357cc732b3a919f1063bd79f6617da673cc31a961f927",
+      "bytes": 7624
+    },
+    {
+      "path": "src/routes/api/hr/bank-exports.ts",
+      "sha256": "dbfcd8421bb40e9e289621176664eb5887845d9c1009c71b60f9f4d6dfed19e6",
+      "bytes": 1919
+    },
+    {
+      "path": "src/routes/api/hr/integrations.ts",
+      "sha256": "f4f38052f273642d952273e4d05624408167f8106a917d6288c62b70745a0df0",
+      "bytes": 1513
+    },
+    {
+      "path": "src/routes/api/hr/payslip.ts",
+      "sha256": "6587855d9c5f305e454e3d23a21932587ce76fff0a6c3f7cf4d7406f3106d906",
+      "bytes": 2473
+    },
+    {
+      "path": "src/server/hr/agent-attachments.ts",
+      "sha256": "3f94a8801249686c6ece983ecd2b95945be3da0fccbb5e294ebf30d8199b37cb",
+      "bytes": 3103
+    },
+    {
+      "path": "src/server/hr/agent-catalog.ts",
+      "sha256": "6623dd5f60359037efe7d10980aa0c7d5f77b236c055bbaed489cb840a8addc5",
+      "bytes": 13373
+    },
+    {
+      "path": "src/server/hr/agent-codex.ts",
+      "sha256": "70b2aca1ed8510e729429bd3b693bcee53e103bc5b97d1e6705d020f153817f9",
+      "bytes": 9160
+    },
+    {
+      "path": "src/server/hr/agent-completion.ts",
+      "sha256": "4593b720c6e9d9891c74b970170e2f8591a46d3a74f26c2c1fa148bf10ac50cc",
+      "bytes": 493
+    },
+    {
+      "path": "src/server/hr/agent-notifications.ts",
+      "sha256": "b913ff31d644a628bf31e169d5d1931a48f12728cb4993a9f17ba7e8f0f6b2c1",
+      "bytes": 16932
+    },
+    {
+      "path": "src/server/hr/agent-provider.ts",
+      "sha256": "3ab8ca25a6290d3be481ed0bb05b24a80466ec0a63d12846c949e27edf1ed7d2",
+      "bytes": 4765
+    },
+    {
+      "path": "src/server/hr/agent-store.ts",
+      "sha256": "124068e61b942fd5828c0d5e0880126e192cb997f3df32514786d75638174523",
+      "bytes": 10800
+    },
+    {
+      "path": "src/server/hr/agent-tools.ts",
+      "sha256": "22628ff8b286b914151f1930e616ba4f8f05666a8afa79ac6ce99d1d63a8ecab",
+      "bytes": 202
+    },
+    {
+      "path": "src/server/hr/agent-tools/confirm.ts",
+      "sha256": "2909706a001864decb7933a34ef3803ae1c2047bc4ff8a4080bfb3e5655dc05f",
+      "bytes": 6681
+    },
+    {
+      "path": "src/server/hr/agent-tools/prepare.ts",
+      "sha256": "7aa8f6ad64f436429e2e1d8f88440ba97d21b28bf570f8a0a6c893c3aed0f6e3",
+      "bytes": 6767
+    },
+    {
+      "path": "src/server/hr/agent-tools/preview.ts",
+      "sha256": "cc761d62f5055860fdbe7a2d50cb4a3f9f15c98a8d9a751dc5e855599597dfef",
+      "bytes": 3556
+    },
+    {
+      "path": "src/server/hr/agent-tools/records.ts",
+      "sha256": "e8fe200473566f0cdef14c1c3c099c3e29924353099d752c2338b1e7b2b0ccc4",
+      "bytes": 6287
+    },
+    {
+      "path": "src/server/hr/agent-tools/relations.ts",
+      "sha256": "d5380eaedbd4a3add1d21eb1008ca9c4d838a9ad915813aa3778e24408bb9007",
+      "bytes": 1189
+    },
+    {
+      "path": "src/server/hr/agent.ts",
+      "sha256": "4d0b7300eaf95cf8ea48dc7f654d24e0fd2c893c4ba0a9f351919efdbb1ac987",
+      "bytes": 26252
+    },
+    {
+      "path": "src/server/hr/bank-export-errors.ts",
+      "sha256": "06ae683fb6bb3827d15a20d68139386fad5847e4409b88c3a41d490edf600e71",
+      "bytes": 7125
+    },
+    {
+      "path": "src/server/hr/documents.ts",
+      "sha256": "5a525e04ef5a0ccb8ff899503e62fea4b5454c00f7ab4f8625f8eac708be1bad",
+      "bytes": 8505
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "1b0f7a2b6ae5fd454bb32371e115b040818deb7f72daa24e72bc943d42a1a08c",
+      "bytes": 24441
+    },
+    {
+      "path": "src/server/hr/http.ts",
+      "sha256": "9d6ff8422558b0cb09c96fd20738518f15b898d2e2c08a992b2c79d7708d62d5",
+      "bytes": 3276
+    },
+    {
+      "path": "src/server/hr/mobile-http.ts",
+      "sha256": "9c93a3cf4912b089ff7468dd27313fc2678baa7e48cb3f90adeb55773a1495f0",
+      "bytes": 1373
+    },
+    {
+      "path": "src/server/hr/mobile-inbox.ts",
+      "sha256": "bf2b821f9e5304093617ba82e7be47adca33bbbf288f117a80bed8888cec7673",
+      "bytes": 6324
+    },
+    {
+      "path": "src/server/hr/notification-provider.ts",
+      "sha256": "da06f8cad694043432c3a616308227f7f003ea309e7918652d919d863788387f",
+      "bytes": 8730
+    },
+    {
+      "path": "src/server/hr/notifications.ts",
+      "sha256": "7b126c5cb9768e82cc5dc65078664c76ef03c8cecd6ae1eab51ab731a0e8adb7",
+      "bytes": 294
+    },
+    {
+      "path": "src/server/hr/notifications/binding.ts",
+      "sha256": "8a043edb01158434c453c3553ab7e7b2629adef4146d317369f32dbd59c6c247",
+      "bytes": 10332
+    },
+    {
+      "path": "src/server/hr/notifications/candidates.ts",
+      "sha256": "62639643f64803949e138ef5ba5d99f2096163a420099cff7ede61c39b530254",
+      "bytes": 3616
+    },
+    {
+      "path": "src/server/hr/notifications/commands.ts",
+      "sha256": "c86c89f794763c35e4a5ed277d587c59acc8067cffde33958138a8ab9e386bc4",
+      "bytes": 10018
+    },
+    {
+      "path": "src/server/hr/notifications/delivery.ts",
+      "sha256": "4670157c4a584312470b37960b5a8eaf4223305d83f3443636337c1c53f0c731",
+      "bytes": 12496
+    },
+    {
+      "path": "src/server/hr/notifications/inbox.ts",
+      "sha256": "b26594ecc8ebb1e4157501d54fe364ef6e9bd14a85620ded470050e8132508d2",
+      "bytes": 9320
+    },
+    {
+      "path": "src/server/hr/notifications/shared.ts",
+      "sha256": "71350a280b2ce637f372c0ac5bb33c32e5185f72895b8096b130af4afefe3e0b",
+      "bytes": 8193
+    },
+    {
+      "path": "src/server/hr/notifications/sweep.ts",
+      "sha256": "0bdb817c6ef1dce4dd0448f6cfb09fb4d3f01ed2745dcccdd52bb5e6c7e3286e",
+      "bytes": 1438
+    },
+    {
+      "path": "src/server/hr/onboarding-files.ts",
+      "sha256": "df1608598be293d5c146c0c216e7eedcab5210e319b4753e1f1fe08e4c8f8c81",
+      "bytes": 7551
+    },
+    {
+      "path": "src/server/hr/payslip.ts",
+      "sha256": "7a1b2233ebe1c3082c618948832b705ffa5d9eac484cbcf619ee5e6bd3149653",
+      "bytes": 9692
+    },
+    {
+      "path": "src/server/hr/pdf.ts",
+      "sha256": "e1e1cdabb9c98b01b522f3237e5524dfa73cc24de9e1f6798956d6b05b11462a",
+      "bytes": 2859
+    },
+    {
+      "path": "src/server/hr/private-files.ts",
+      "sha256": "8cc55efec0b106ee9ec44d22c47f53ed8862daa18f11c27fe27f6de9b58b1aff",
+      "bytes": 2287
+    },
+    {
+      "path": "src/server/hr/rate-limit.ts",
+      "sha256": "633881efab355d9cedd755ad382a036d531776ff5b952e218d56cfa41dbe6cc4",
+      "bytes": 653
+    },
+    {
+      "path": "tests/admin-agent.test.ts",
+      "sha256": "5430779979482cc94dd6ab41b901e9216640616a937cdd229b087c8c83327ba8",
+      "bytes": 36652
+    },
+    {
+      "path": "tests/admin-password.test.ts",
+      "sha256": "0743c8ea6331a897abc6d2f9f0cf9afc51cd48c6e322589d9f7244d9026268cb",
+      "bytes": 4326
+    },
+    {
+      "path": "tests/atomic.test.ts",
+      "sha256": "c47c0411d1ad3a5d81baf9d6710bbe12ff992f6fde29bbaf357d689bcb57eb56",
+      "bytes": 13738
+    },
+    {
+      "path": "tests/credits-guards.test.ts",
+      "sha256": "4b9a7eb0d15c53bd486816a114432c99117a214995a4565a933bf37d374bc613",
+      "bytes": 2802
+    },
+    {
+      "path": "tests/hr-agent-codex-bounds.test.ts",
+      "sha256": "88f8063d4eef7afe1dbba7f868774fc21016c4ab87787abd7765e9c8299632f3",
+      "bytes": 2877
+    },
+    {
+      "path": "tests/hr-agent-matrix.test.ts",
+      "sha256": "dda599476babeff8cf2fca4f00924161424ee8b9fe3d45be2c876de7f6229e03",
+      "bytes": 62987
+    },
+    {
+      "path": "tests/hr-agent-pdf-boundaries.test.ts",
+      "sha256": "d7da840304a9f6d266942e14077d63a1b7a1ac1c3b42b19038fe305334be2677",
+      "bytes": 1875
+    },
+    {
+      "path": "tests/hr-agent.test.ts",
+      "sha256": "65364eab027ed268efcc99be087f88b0727a9870a37558f8ad1681df8e87f891",
+      "bytes": 24506
+    },
+    {
+      "path": "tests/hr-bank-export-errors.test.ts",
+      "sha256": "a2a74997a4781fc89e4abf2641289e2090e49ea6955bd37a35dabd6b8f16e2bf",
+      "bytes": 2128
+    },
+    {
+      "path": "tests/hr-bank-export.test.ts",
+      "sha256": "38d2b267277f050a1147aa1f1c027a1fd8184b893b7fec14d71696feeb69bb8d",
+      "bytes": 35675
+    },
+    {
+      "path": "tests/hr-bank-formats.test.ts",
+      "sha256": "03d7bfde1c5804449dfbfd20d4cee36def8726b9a236a637ee58d41f372da012",
+      "bytes": 19664
+    },
+    {
+      "path": "tests/hr-business-consistency.test.ts",
+      "sha256": "e065f8244ab1ad221bc2b1ff53d88223e15d33f2e0580467dc5a425c13091acc",
+      "bytes": 9683
+    },
+    {
+      "path": "tests/hr-core.test.ts",
+      "sha256": "3cf03551361c0635b190c10bb92014ddffd0e3f131af6748875fe849589a61de",
+      "bytes": 21399
+    },
+    {
+      "path": "tests/hr-db-push.test.ts",
+      "sha256": "9ca3b988dfa8e4088f767c236fe0ecdc512c6c553166602733beaaa08a475556",
+      "bytes": 9504,
+      "auditSha256": "8bd9e7105a80b73c358a1e4ccd96ff5b86e2463f41b49b3b04f1bed8806d277e",
+      "commitPreparationNote": "Prettier formatting only on 2026-10-27; original audit SHA256 retained."
+    },
+    {
+      "path": "tests/hr-deadlines.test.ts",
+      "sha256": "381326da2b743109f7b97303e186aa21372afc7ff82c59580a15b431dea72c82",
+      "bytes": 2740
+    },
+    {
+      "path": "tests/hr-documents.test.ts",
+      "sha256": "765cecfdafb44ccef91278c1ef7375e2d07622633075d68117d19ac803c41e66",
+      "bytes": 9182
+    },
+    {
+      "path": "tests/hr-face.test.ts",
+      "sha256": "1f94969105390f7207a3726cd0c30694ec7db9984f3bc3fae5bc5d9b1c563c2d",
+      "bytes": 30811
+    },
+    {
+      "path": "tests/hr-ipa.test.ts",
+      "sha256": "5d32deb9665e57ab4496c3edd744a8dfa9948d11bfc2848cbbabf76adaba1739",
+      "bytes": 3613
+    },
+    {
+      "path": "tests/hr-leave.test.ts",
+      "sha256": "744bb81f20f38f222bb1ee154e8f9e7f753da3a49fcb3a39f7028823fd980d74",
+      "bytes": 22623
+    },
+    {
+      "path": "tests/hr-localization.test.ts",
+      "sha256": "2a6e8f8c24f7b521dce2bb4ec7dfb5b56babd66a5228ecf4722ba32390735135",
+      "bytes": 9420
+    },
+    {
+      "path": "tests/hr-message-catalog.test.ts",
+      "sha256": "d89f77e9e7464db3694977dc0b50eec6bfb29cba6b4f6c48f23c2d6e473323f5",
+      "bytes": 5034
+    },
+    {
+      "path": "tests/hr-mobile-inbox.test.ts",
+      "sha256": "2666b9fc033da555d1119e0dadc6efdee3926d16e62366baa830c86a0fceb316",
+      "bytes": 17476
+    },
+    {
+      "path": "tests/hr-mobile.test.ts",
+      "sha256": "ac5d07c39bc62ef32bde2213f1e9430a5c2d85f687f13591bd79acce29e58f9a",
+      "bytes": 12278
+    },
+    {
+      "path": "tests/hr-notifications.test.ts",
+      "sha256": "4d1be546154789faee1741ec040eeb75f82388329b0a0e5eedd4fa59aa2bec4e",
+      "bytes": 56450
+    },
+    {
+      "path": "tests/hr-onboarding-files.test.ts",
+      "sha256": "d2924b690b91b06be02b0dd192b5b90629a7ab63f0f0a2a5046f6614f8658adc",
+      "bytes": 6931
+    },
+    {
+      "path": "tests/hr-onboarding.test.ts",
+      "sha256": "0ec853ab15ef0414f5c93e912b8a13385f76923b5335b7de707998726ead9220",
+      "bytes": 12775
+    },
+    {
+      "path": "tests/hr-operations.test.ts",
+      "sha256": "d6fb912f551d503e37379eee8a0546f87e2cbbbf99e54bea404fcdddc8bc9b02",
+      "bytes": 29479
+    },
+    {
+      "path": "tests/hr-passport.test.ts",
+      "sha256": "6cf1b482004b2aad581f2409043813538da1e9bc3fb9c53a38da99ae18df26c6",
+      "bytes": 7438
+    },
+    {
+      "path": "tests/hr-payslip.test.ts",
+      "sha256": "c831abf17fde6b34222a1f9d26dc231a8561cc82bcbd47d331c83e6ced431b5f",
+      "bytes": 5762,
+      "auditSha256": "6f8afd127c56b71ae321c4f13f060c4bb2f87634e728ade08adb35ac2d2689a7",
+      "commitPreparationNote": "Prettier formatting only on 2026-10-27; original audit SHA256 retained."
+    },
+    {
+      "path": "tests/hr-private-files.test.ts",
+      "sha256": "af5047477bf08eb9772c7d7e3f7e1ab3c426f138dc835dd0a619eff98e9bc0d2",
+      "bytes": 2302
+    },
+    {
+      "path": "tests/hr-rate-limit.test.ts",
+      "sha256": "4727b7c5d975c365978d533794e7a2b1f7bfaf4b5ff99c2c84c34b7d16e712b5",
+      "bytes": 536
+    },
+    {
+      "path": "tests/hr-verification-fixes.test.ts",
+      "sha256": "45569aeb83b753039ea3e2d38a8edb7bf15c9c7a9bb5dd934d078a115fe2b009",
+      "bytes": 7132
+    },
+    {
+      "path": "tests/initial-role.test.ts",
+      "sha256": "860ffb5cc0a531e23f99b649764d2c76c2135da204b06c360d5c1a5cda6e78e1",
+      "bytes": 2512
+    },
+    {
+      "path": "tests/payment-guards.test.ts",
+      "sha256": "0945d37c3aa443f2d13ca01c7f7c9e4f866c30672a6e26abd426766b3a46ef07",
+      "bytes": 8973
+    },
+    {
+      "path": "tests/payment-idempotency.test.ts",
+      "sha256": "d7d1faf980b597f887d29757fd54822241bfa07a90efd48d23b7fd1af3d37835",
+      "bytes": 6115
+    },
+    {
+      "path": "tests/refund.test.ts",
+      "sha256": "c3f213759da9308e0db3f0dc02c8c5622845bc79664b2ceec1bda71abec6303b",
+      "bytes": 5704
+    },
+    {
+      "path": "tests/user-events.test.ts",
+      "sha256": "5532ec62b98f4ba06dbb9c2073990e05c22dd7692394cce14704096f6113d9ec",
+      "bytes": 5225
+    },
+    {
+      "path": "tests/user-timeline.test.ts",
+      "sha256": "971a4c899e948572ae200ec253838d1e3c24b9588260e4149582a0a71d781cfa",
+      "bytes": 5126
+    }
+  ]
+}

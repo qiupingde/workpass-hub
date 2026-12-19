@@ -1,0 +1,114 @@
+{
+  "provider": "actual-local-workerd-d1",
+  "scope": "Real service calls on synthetic isolated state; not HTTP or bank production acceptance",
+  "metrics": [
+    {
+      "label": "AL01.revalue-unpaid",
+      "calls": 64,
+      "batches": 13,
+      "statements": 152,
+      "maxStatementsPerBatch": 27,
+      "maxSqlBytes": 1042,
+      "maxBindingsPerStatement": 16,
+      "maxBoundValueBytes": 36329,
+      "totalBoundBytes": 166070,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL01.old-payment",
+      "calls": 8,
+      "batches": 2,
+      "statements": 31,
+      "maxStatementsPerBatch": 19,
+      "maxSqlBytes": 2553,
+      "maxBindingsPerStatement": 16,
+      "maxBoundValueBytes": 880,
+      "totalBoundBytes": 6951,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL02.old-payment-reverse",
+      "calls": 12,
+      "batches": 2,
+      "statements": 38,
+      "maxStatementsPerBatch": 22,
+      "maxSqlBytes": 3891,
+      "maxBindingsPerStatement": 20,
+      "maxBoundValueBytes": 890,
+      "totalBoundBytes": 8310,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL03.pay-reduced-supplement",
+      "calls": 8,
+      "batches": 2,
+      "statements": 31,
+      "maxStatementsPerBatch": 19,
+      "maxSqlBytes": 2553,
+      "maxBindingsPerStatement": 16,
+      "maxBoundValueBytes": 2219,
+      "totalBoundBytes": 8769,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL04.cash-return",
+      "calls": 18,
+      "batches": 3,
+      "statements": 42,
+      "maxStatementsPerBatch": 15,
+      "maxSqlBytes": 1010,
+      "maxBindingsPerStatement": 17,
+      "maxBoundValueBytes": 882,
+      "totalBoundBytes": 7620,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL04.return-reverse",
+      "calls": 8,
+      "batches": 2,
+      "statements": 30,
+      "maxStatementsPerBatch": 18,
+      "maxSqlBytes": 1010,
+      "maxBindingsPerStatement": 17,
+      "maxBoundValueBytes": 2806,
+      "totalBoundBytes": 9065,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL08.bank-reserve",
+      "calls": 11,
+      "batches": 3,
+      "statements": 39,
+      "maxStatementsPerBatch": 19,
+      "maxSqlBytes": 1010,
+      "maxBindingsPerStatement": 15,
+      "maxBoundValueBytes": 1899,
+      "totalBoundBytes": 8913,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL11.adjusted-bank-settle",
+      "calls": 9,
+      "batches": 2,
+      "statements": 33,
+      "maxStatementsPerBatch": 20,
+      "maxSqlBytes": 1010,
+      "maxBindingsPerStatement": 16,
+      "maxBoundValueBytes": 1764,
+      "totalBoundBytes": 7533,
+      "failedCalls": 0
+    },
+    {
+      "label": "AL11.permitted-bank-reopen",
+      "calls": 10,
+      "batches": 2,
+      "statements": 37,
+      "maxStatementsPerBatch": 23,
+      "maxSqlBytes": 1010,
+      "maxBindingsPerStatement": 17,
+      "maxBoundValueBytes": 3680,
+      "totalBoundBytes": 10546,
+      "failedCalls": 0
+    }
+  ]
+}

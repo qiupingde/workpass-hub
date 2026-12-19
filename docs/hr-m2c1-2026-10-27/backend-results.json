@@ -1,0 +1,395 @@
+{
+  "createdAtUtc": "2026-10-27T08:10:36.206Z",
+  "baseline": "30947b1c4cb10d9e226e489278b5c65b8ea64c06",
+  "scope": "M2-C1 backend main suite, SQLite incremental migration and isolated real local workerd D1 migration; independent root integration/HTTP/UI evidence is separate",
+  "runtimeFrozen": true,
+  "executions": [
+    {
+      "id": "main-sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-time-batches.test.ts",
+      "environment": "isolated SQLite",
+      "status": "passed",
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "docs/hr-m2c1-2026-10-27/backend/sqlite-final.txt",
+      "cases": [
+        {
+          "id": "BE01",
+          "title": "server input draft and per-person overrides persist; saved time input survives later common template changes",
+          "status": "passed"
+        },
+        {
+          "id": "BE02",
+          "title": "selection rejects duplicates and cross-company employees and treats percent search literally",
+          "status": "passed"
+        },
+        {
+          "id": "BE03",
+          "title": "concurrent same-key creation captures one durable batch and different payload is rejected",
+          "status": "passed"
+        },
+        {
+          "id": "BE04",
+          "title": "concurrent unit replay and receipt recovery return the same targets and exactly one audit per saved row",
+          "status": "passed"
+        },
+        {
+          "id": "BE05",
+          "title": "template update invalidates an old unit manifest without creating any targets",
+          "status": "passed"
+        },
+        {
+          "id": "BE06",
+          "title": "incomplete input yields a durable blocked receipt; corrected complete overrides recover without fake zero time",
+          "status": "passed"
+        },
+        {
+          "id": "BE07",
+          "title": "external time edits require explicit refresh; refresh preserves current numbers and submission does not restore old values",
+          "status": "passed"
+        },
+        {
+          "id": "BE08",
+          "title": "membership revocation and dated assignment loss block execution; unavailable row can only be excluded",
+          "status": "passed"
+        },
+        {
+          "id": "BE09",
+          "title": "cancel versus save has one CAS winner and cancellation never deletes committed time",
+          "status": "passed"
+        },
+        {
+          "id": "BE10",
+          "title": "prepared manual write cannot bypass payroll approved after preflight; approve and reject also freeze",
+          "status": "passed"
+        },
+        {
+          "id": "BE11",
+          "title": "invalid minutes and wrong-day intervals are blocked while explicit zero and 24:00 boundary retain exact intent",
+          "status": "passed"
+        },
+        {
+          "id": "BE12",
+          "title": "database constraints reject accidental target rebinding and input-stage fake success",
+          "status": "passed"
+        },
+        {
+          "id": "BE13",
+          "title": "approved payroll blocks explicit attendance draft derivation without deleting its original evidence or saved calculation",
+          "status": "passed"
+        },
+        {
+          "id": "BE14",
+          "title": "blocked receipts recheck every issue employee after assignment revocation on both GET and same-key POST",
+          "status": "passed"
+        },
+        {
+          "id": "BE15",
+          "title": "list and detail agree for revoked errors and all-excluded editable input drafts",
+          "status": "passed"
+        },
+        {
+          "id": "BE16",
+          "title": "refresh keeps current payroll blockers and only re-enables submit after the payroll is actually released",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "main-d1",
+      "command": "$env:HR_TIME_BATCH_D1='1'; npx --yes pnpm@10.20.0 exec tsx --test tests/hr-time-batches.test.ts",
+      "environment": "isolated local workerd D1",
+      "status": "passed",
+      "counts": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "docs/hr-m2c1-2026-10-27/backend/d1-final.txt",
+      "cases": [
+        {
+          "id": "BE01",
+          "title": "server input draft and per-person overrides persist; saved time input survives later common template changes",
+          "status": "passed"
+        },
+        {
+          "id": "BE02",
+          "title": "selection rejects duplicates and cross-company employees and treats percent search literally",
+          "status": "passed"
+        },
+        {
+          "id": "BE03",
+          "title": "concurrent same-key creation captures one durable batch and different payload is rejected",
+          "status": "passed"
+        },
+        {
+          "id": "BE04",
+          "title": "concurrent unit replay and receipt recovery return the same targets and exactly one audit per saved row",
+          "status": "passed"
+        },
+        {
+          "id": "BE05",
+          "title": "template update invalidates an old unit manifest without creating any targets",
+          "status": "passed"
+        },
+        {
+          "id": "BE06",
+          "title": "incomplete input yields a durable blocked receipt; corrected complete overrides recover without fake zero time",
+          "status": "passed"
+        },
+        {
+          "id": "BE07",
+          "title": "external time edits require explicit refresh; refresh preserves current numbers and submission does not restore old values",
+          "status": "passed"
+        },
+        {
+          "id": "BE08",
+          "title": "membership revocation and dated assignment loss block execution; unavailable row can only be excluded",
+          "status": "passed"
+        },
+        {
+          "id": "BE09",
+          "title": "cancel versus save has one CAS winner and cancellation never deletes committed time",
+          "status": "passed"
+        },
+        {
+          "id": "BE10",
+          "title": "prepared manual write cannot bypass payroll approved after preflight; approve and reject also freeze",
+          "status": "passed"
+        },
+        {
+          "id": "BE11",
+          "title": "invalid minutes and wrong-day intervals are blocked while explicit zero and 24:00 boundary retain exact intent",
+          "status": "passed"
+        },
+        {
+          "id": "BE12",
+          "title": "database constraints reject accidental target rebinding and input-stage fake success",
+          "status": "passed"
+        },
+        {
+          "id": "BE13",
+          "title": "approved payroll blocks explicit attendance draft derivation without deleting its original evidence or saved calculation",
+          "status": "passed"
+        },
+        {
+          "id": "BE14",
+          "title": "blocked receipts recheck every issue employee after assignment revocation on both GET and same-key POST",
+          "status": "passed"
+        },
+        {
+          "id": "BE15",
+          "title": "list and detail agree for revoked errors and all-excluded editable input drafts",
+          "status": "passed"
+        },
+        {
+          "id": "BE16",
+          "title": "refresh keeps current payroll blockers and only re-enables submit after the payroll is actually released",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "migration-sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-db-push.test.ts",
+      "environment": "isolated SQLite",
+      "status": "passed",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "docs/hr-m2c1-2026-10-27/backend/migration-sqlite.txt",
+      "cases": [
+        {
+          "id": "MIG01",
+          "title": "incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints",
+          "status": "passed"
+        },
+        {
+          "id": "MIG02",
+          "title": "repeated SQLite push preserves the complete HR schema, CHECKs and existing records",
+          "status": "passed"
+        },
+        {
+          "id": "MIG03",
+          "title": "SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "d1Migration": {
+    "command": "npx --yes pnpm@10.20.0 exec tsx work/m2c/d1-migration-probe.ts",
+    "status": "passed",
+    "environment": "local workerd D1",
+    "migration": "0006_time_batches.sql",
+    "statements": 7,
+    "preexistingTables": 87,
+    "preexistingContentHashesUnchanged": true,
+    "newTablesInitiallyEmpty": 2,
+    "foreignKeyViolations": 0,
+    "targetCheck": true,
+    "booleanCheck": true,
+    "migrationSha256": "9562f61268d88152c7f9851d352057d7e33e1be181181eb376f7324517402b03",
+    "sourceArchive": "docs/hr-m2c1-2026-10-27/backend/migration-d1-probe.ts.txt",
+    "note": "Archived source is text, not imported by tsc; restore to work/m2c/d1-migration-probe.ts before executing from repo root."
+  },
+  "initialFailures": [
+    {
+      "log": "docs/hr-m2c1-2026-10-27/backend/sqlite-initial.txt",
+      "reason": "Two test-only issues: member.save fixture omitted existing version; assertion inspected outer Drizzle error instead of CHECK cause. Failed assertion retained native handle and cleanup also reported EBUSY. Corrected fixture/assertion, no cleanup suppression."
+    },
+    {
+      "log": "docs/hr-m2c1-2026-10-27/backend/migration-d1-initial-provider-metadata.txt",
+      "reason": "Probe attempted to read provider-private _cf_METADATA; query narrowed to application tables, then all 87 application tables were compared."
+    }
+  ],
+  "limits": [
+    "16 logical main cases execute once per backend; do not count 32 as distinct requirements.",
+    "Local D1 execution does not prove production free-plan CPU, latency, contention or deployment readiness.",
+    "Approved-payroll month freeze is conservative and does not implement exact source adoption, sealing or settlement uniqueness.",
+    "Legacy raw face capture remains outside the time-write guard; C1 main suite verifies explicit attendance draft derivation, not biometric model/PAD capability.",
+    "Whole batch may be partial; atomicity applies to each fixed <=10-person unit.",
+    "M2-C remaining scheduling, solver, allowances and cross-site cap work remains outside C1."
+  ],
+  "sources": [
+    {
+      "path": "src/config/hr/time-batches.ts",
+      "sha256": "cae83a25b013ece251e663c6bd38064d09aa516b6cdef85661c7c79838be3fe3"
+    },
+    {
+      "path": "src/config/db/hr-time-batch-schema.ts",
+      "sha256": "ce365e42e6f518f2424dde341925eb10c6871e434361bec0faa44d9c699161b6"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "ee97479fccefed0d612875cc879d71b664937e030edaa523dcf190b73a8f2bf9"
+    },
+    {
+      "path": "src/modules/hr/time-batches/index.ts",
+      "sha256": "4dd681850800e8f50031b29b75e5e9f8099a0df52021a00115b149293973b3cd"
+    },
+    {
+      "path": "src/modules/hr/time-batches/shared.ts",
+      "sha256": "c214e9bccda8fbdf6842ef8bee646697b265216f23af66a27c451621c4e1b3f8"
+    },
+    {
+      "path": "src/modules/hr/time-batches/reads.ts",
+      "sha256": "e42401baa59bb03a61113f0ccd8431906761ec1d9990065aa9431f80c5ffcfcf"
+    },
+    {
+      "path": "src/modules/hr/time-batches/commands.ts",
+      "sha256": "49c8848d3f249c4b8018333a973cf774a3d2e6e49b99a21223be983383d3f6d7"
+    },
+    {
+      "path": "src/modules/hr/operations/time-plan.ts",
+      "sha256": "8d4bc543c40c3f56cdde8316080f1068a1ce7ab94f1b50f31a0ddf2020ac0ac8"
+    },
+    {
+      "path": "src/modules/hr/operations/time-adoption.ts",
+      "sha256": "86b12574f794adf15b0085cf1cd04d0e7b5d9dbebabcfe701a2667cd1a436d39"
+    },
+    {
+      "path": "src/modules/hr/operations/time-commands.ts",
+      "sha256": "f5880f5866c82fc796a66bac9e27fad5726c0618b6f8313b2e5e8ffc0dc9eee7"
+    },
+    {
+      "path": "src/modules/hr/leave-attendance.ts",
+      "sha256": "b5ffb328491b943cab17bdf3ac56737f9393e10cda3886b89e9310b34ededafa"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculations.ts",
+      "sha256": "2c30c2d95e30848628680e5055bebfb407cbf1b85c462cd2481ab633b43a3bed"
+    },
+    {
+      "path": "src/routes/api/hr/time-batches.ts",
+      "sha256": "258580cfa63cf7bc399a6228576615bde55a9a56eb884a93b0a41f19e91a6dda"
+    },
+    {
+      "path": "src/server/hr/time-batch-errors.ts",
+      "sha256": "23bdf2694fe471085ffd78ee44247fa3104eec65a979aab036d8ef8c361bf6c1"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "4994083d70349bc5262f318d6c4d37ef2ba40ded08140912842f31a8f0a4d196"
+    },
+    {
+      "path": "migrations/d1/0006_time_batches.sql",
+      "sha256": "9562f61268d88152c7f9851d352057d7e33e1be181181eb376f7324517402b03"
+    },
+    {
+      "path": "tests/hr-time-batches.test.ts",
+      "sha256": "33b3c14069b491d7973343ea06210e14360ae1d73308c26fc482cc2e1914d73f"
+    },
+    {
+      "path": "tests/hr-db-push.test.ts",
+      "sha256": "b45f2235d99a5bcdc9cbfd341100f8fe80413b3335ef4d58128e9fe914b99ef2"
+    },
+    {
+      "path": "docs/HR-M2C1-CONTRACT.md",
+      "sha256": "f5ff34f0a6985c3a1e080dc614f4d1b47ceaf3dfb46e79652d8f0e20e4f2f0e1"
+    },
+    {
+      "path": "UPGRADING.md",
+      "sha256": "4997c1563525ea6a1d87392f1af7109ed82db9f3966f615c66e993605a93e027"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/sqlite-final.txt",
+      "sha256": "e98750ddc571fa9d7b71cb8aaf1ac407b0bfdcce1a48aa1aaeeddfeb4e1d2b93"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/d1-final.txt",
+      "sha256": "6c6ba857efb4834e315290ad3564d9312c883fdfd016597cf92f6c1e0acb3a9d"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/migration-sqlite.txt",
+      "sha256": "6193c1ce39511e8bbc45e9f5aac3859017d77364417205bfaa40b50012747124"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/typecheck.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/migration-d1.txt",
+      "sha256": "04730b590c90a716ebdbc74e082dea539a1db3ce52242377091702d887de0839"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/migration-d1.json",
+      "sha256": "7087573d63591d158100271dc6e8f511a506be23c223706703f0fb6d84a63707"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/migration-d1-probe.ts.txt",
+      "sha256": "58e8a9d4d7b89b5ca1569a571d265949fe4b402b53822dff8fc6eba57c571534"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/sqlite-initial.txt",
+      "sha256": "2742ce55a2773e90bc57cff461d260769601995ca938c48971b5469283261f1a"
+    },
+    {
+      "path": "docs/hr-m2c1-2026-10-27/backend/migration-d1-initial-provider-metadata.txt",
+      "sha256": "86ac2f938952e531e9785435959ed8765ef5d4388321c1fc7b3a012509a22bad"
+    }
+  ],
+  "typecheck": {
+    "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+    "status": "passed",
+    "exitCode": 0,
+    "log": "docs/hr-m2c1-2026-10-27/backend/typecheck.txt"
+  },
+  "hashesRefreshedAtUtc": "2026-10-27T08:10:41.483Z"
+}

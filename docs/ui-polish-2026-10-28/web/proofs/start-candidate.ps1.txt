@@ -1,0 +1,28 @@
+param([Parameter(Mandatory=$true)][ValidatePattern('^candidate[1-9][0-9]*$')][string]$Candidate, [int]$CandidatePort = 3248)
+$ErrorActionPreference = 'Stop'
+$taskRepo=(Get-Location).Path
+$taskCandidateRoot=Join-Path $taskRepo "work/ui-polish/web/$Candidate"
+$taskProcessPath=Join-Path $taskCandidateRoot 'server-process.json'
+$taskOutputPath=Join-Path $taskCandidateRoot 'server.txt'
+$taskErrorPath=Join-Path $taskCandidateRoot 'server-error.txt'
+if((Test-Path -LiteralPath $taskProcessPath) -or (Test-Path -LiteralPath $taskOutputPath) -or (Test-Path -LiteralPath $taskErrorPath)){throw 'Retain prior candidate evidence'}
+if($CandidatePort -lt 3248 -or $CandidatePort -gt 3298){throw 'Use reserved isolated acceptance port'}
+if(Get-NetTCPConnection -LocalPort $CandidatePort -State Listen -ErrorAction SilentlyContinue){throw 'Port occupied; no service will be stopped'}
+$taskManifest=Get-Content -LiteralPath (Join-Path $taskCandidateRoot 'build-manifest.json') -Raw | ConvertFrom-Json
+$taskDatabase=(Resolve-Path -LiteralPath (Join-Path $taskRepo 'work/m3b2/database-candidate1.db')).Path
+$taskExpectedRoot=(Resolve-Path -LiteralPath (Join-Path $taskRepo 'work/m3b2')).Path+[IO.Path]::DirectorySeparatorChar
+if(-not $taskDatabase.StartsWith($taskExpectedRoot,[StringComparison]::OrdinalIgnoreCase)){throw 'Isolated existing DB path required'}
+$taskEntry="work/ui-polish/web/$Candidate/runtime/server/index.mjs"
+if(-not(Test-Path -LiteralPath $taskEntry)){throw 'Captured build missing'}
+$env:DATABASE_PROVIDER='sqlite'
+$env:DATABASE_URL='file:'+$taskDatabase.Replace('\','/')
+$env:AUTH_URL="http://localhost:$CandidatePort"
+$env:AUTH_TRUSTED_ORIGINS="http://localhost:$CandidatePort,http://127.0.0.1:$CandidatePort,http://127.0.0.1:3108"
+$env:PORT="$CandidatePort"
+$env:NITRO_PORT="$CandidatePort"
+$env:HOST='127.0.0.1'
+$env:NITRO_HOST='127.0.0.1'
+$taskProcess=Start-Process -FilePath (Get-Command node).Source -ArgumentList @('--env-file=.env.development',$taskEntry) -WorkingDirectory $taskRepo -WindowStyle Hidden -RedirectStandardOutput $taskOutputPath -RedirectStandardError $taskErrorPath -PassThru
+$taskRecord=@{pid=$taskProcess.Id;port=$CandidatePort;candidate=$Candidate;purpose='isolated local UI acceptance';artifactManifest=$taskManifest.artifactManifestSha256;database=$taskDatabase;databaseReused=$true;databaseReset=$false;migrationsApplied=$false;productionDefaultsChanged=$false;priorServicesStopped=$false}
+$taskRecord | ConvertTo-Json | Set-Content -LiteralPath $taskProcessPath -Encoding utf8
+$taskRecord | ConvertTo-Json -Compress

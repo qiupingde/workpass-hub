@@ -1,0 +1,68 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveFaceSubmitReviewQaTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=approvedFaceRequestIsVisibleAfterIndependentReview
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveFaceSubmitReviewQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in approvedFaceRequestIsVisibleAfterIndependentReview(com.workpasshub.android.LiveFaceSubmitReviewQaTest):
+java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [No location review flag])
+Semantics of the node:
+Node #352 at (l=55.0, t=1920.0, r=509.0, b=1992.0)px, Tag: 'attendance-location-disposition'
+Text = '[Manual review required]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 34 siblings
+Selector used: (TestTag = 'attendance-location-disposition')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at com.workpasshub.android.LiveFaceSubmitReviewQaTest.approvedFaceRequestIsVisibleAfterIndependentReview(LiveFaceSubmitReviewQaTest.kt:90)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=approvedFaceRequestIsVisibleAfterIndependentReview
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveFaceSubmitReviewQaTest
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [No location review flag])
+Semantics of the node:
+Node #352 at (l=55.0, t=1920.0, r=509.0, b=1992.0)px, Tag: 'attendance-location-disposition'
+Text = '[Manual review required]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 34 siblings
+Selector used: (TestTag = 'attendance-location-disposition')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at com.workpasshub.android.LiveFaceSubmitReviewQaTest.approvedFaceRequestIsVisibleAfterIndependentReview(LiveFaceSubmitReviewQaTest.kt:90)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 3.135
+There was 1 failure:
+1) approvedFaceRequestIsVisibleAfterIndependentReview(com.workpasshub.android.LiveFaceSubmitReviewQaTest)
+java.lang.AssertionError: Failed to assert the following: (Text + EditableText = [No location review flag])
+Semantics of the node:
+Node #352 at (l=55.0, t=1920.0, r=509.0, b=1992.0)px, Tag: 'attendance-location-disposition'
+Text = '[Manual review required]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 34 siblings
+Selector used: (TestTag = 'attendance-location-disposition')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals(Assertions.kt:185)
+	at androidx.compose.ui.test.AssertionsKt.assertTextEquals$default(Assertions.kt:181)
+	at com.workpasshub.android.LiveFaceSubmitReviewQaTest.approvedFaceRequestIsVisibleAfterIndependentReview(LiveFaceSubmitReviewQaTest.kt:90)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,19 @@
+✔ PP01 policy test validates structure only and creates no policy, audit or receipt (1261.6797ms)
+✔ PP02 salary policy uses current finance permissions without granting HR or foreman salary access (2045.7869ms)
+✔ PP03 draft saves CAS, keeps the employee chain fixed and validates identity pairs (1169.5589ms)
+✔ PP04 publishing requires explicit applicability, latest token, and preserves immutable predecessors (1615.9017ms)
+✔ PP05 backdated predecessor and superseded draft publication fail without side effects (1420.3112ms)
+✔ PP06 exact original requests replay once after later changes and keys cannot cross actors or payloads (1148.3201ms)
+✔ PP07 same-person first creation race produces one chain and no loser facts (911.0356ms)
+✔ PP08 mutation at the draft write boundary loses CAS and rolls back the original receipt/audit (1108.6531ms)
+✔ PP09 competing latest publication is rechecked inside the atomic batch (1322.6938ms)
+✔ PP10 revocation at write boundary protects the policy and no original receipt is committed (992.7659ms)
+✔ PP11 management lists have exact person/status filters, counts and stable paging (1377.7007ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26356.5316

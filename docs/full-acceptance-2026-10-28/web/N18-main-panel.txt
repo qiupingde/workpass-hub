@@ -1,0 +1,128 @@
+- complementary:
+  - paragraph: WorkPass Hub
+  - paragraph: 外来务工人员管理
+  - paragraph: 工作空间
+  - navigation:
+    - button "工作台":
+      - text: 工作台
+    - button "到期提醒":
+      - text: 到期提醒
+    - button "人员档案":
+      - text: 人员档案
+    - button "申请办理":
+      - text: 申请办理
+    - button "工时管理":
+      - text: 工时管理
+    - button "文件资料":
+      - text: 文件资料
+    - button "团队与工地" [expanded]:
+      - text: 团队与工地
+    - navigation "团队与工地":
+      - button "工地列表"
+      - button "人员安排"
+      - button "团队成员"
+      - button "人员分类"
+    - button "变更日志":
+      - text: 变更日志
+    - link "批量工时":
+      - /url: /zh/hr-time-batches?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 批量工时
+    - link "考勤与补卡":
+      - /url: /zh/hr-attendance?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 考勤与补卡
+    - link "工时上限与例外":
+      - /url: /zh/hr-work-limits?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 工时上限与例外
+    - link "计量与津贴":
+      - /url: /zh/hr-work-quantities?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 计量与津贴
+    - link "自动排班与计划工时":
+      - /url: /zh/hr-roster-planning?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 自动排班与计划工时
+    - link "休假权益与账户":
+      - /url: /zh/hr-leave-entitlements?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 休假权益与账户
+    - link "个人公假日期":
+      - /url: /zh/hr-holiday-observances?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 个人公假日期
+    - link "排班计划与团队":
+      - /url: /zh/hr-roster?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班计划与团队
+    - link "排班与工时模拟":
+      - /url: /zh/hr-scheduling?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班与工时模拟
+    - link "请假申请与审批":
+      - /url: /zh/hr-leave?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 请假申请与审批
+    - link "人脸考勤":
+      - /url: /zh/hr-face?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 人脸考勤
+  - paragraph: 新加坡业务
+  - paragraph: 新加坡时间 SGT · 新加坡元 SGD
+  - generic: M1 hr
+  - button "退出登录":
+- banner:
+  - button "通知中心":
+  - combobox "选择公司": M3B2 Web mvrn7tiz
+  - button "创建公司工作空间":
+  - text: HR 人事
+  - button "EN"
+  - button "刷新":
+- main:
+  - generic: WorkPass Hub
+  - generic: 变更日志
+  - heading "变更日志" [level=1]
+  - paragraph: 追溯谁在何时修改了哪些资料，核对修改前后的差异。
+  - textbox "搜索当前列表…"
+  - heading "变更日志" [level=2]
+  - paragraph: 在权限范围内查看不可修改的变更记录，可按类型和登记日期筛选，再比较修改前后的内容。
+  - textbox "搜索人员、操作人或修改内容…"
+  - radiogroup "记录类型":
+    - radio "全部类型" [checked]
+    - radio "雇佣明细"
+    - radio "hr.source.leaveManagement"
+    - radio "人员档案"
+  - text: 起始
+  - textbox "起始"
+  - text: 截止
+  - textbox "截止"
+  - table:
+    - rowgroup:
+      - row "登记时间 人员 变更事项 操作人 原因 / 说明 操作":
+        - columnheader "登记时间"
+        - columnheader "人员"
+        - columnheader "变更事项"
+        - columnheader "操作人"
+        - columnheader "原因 / 说明"
+        - columnheader "操作"
+    - rowgroup:
+      - row "2026年10月28日 下午12:57 公司记录 hr.source.leaveManagement · 已更新 M1 admin — 查看修改前后":
+        - cell "2026年10月28日 下午12:57"
+        - cell "公司记录"
+        - cell "hr.source.leaveManagement · 已更新"
+        - cell "M1 admin"
+        - cell "—"
+        - cell "查看修改前后":
+          - button "查看修改前后"
+      - row "2026年10月28日 下午12:57 M3B2 Web employee 维护雇佣记录 M1 admin — 查看修改前后":
+        - cell "2026年10月28日 下午12:57"
+        - cell "M3B2 Web employee"
+        - cell "维护雇佣记录"
+        - cell "M1 admin"
+        - cell "—"
+        - cell "查看修改前后":
+          - button "查看修改前后"
+      - row "2026年10月28日 下午12:57 M3B2 Web employee 维护人员档案 M1 admin — 查看修改前后":
+        - cell "2026年10月28日 下午12:57"
+        - cell "M3B2 Web employee"
+        - cell "维护人员档案"
+        - cell "M1 admin"
+        - cell "—"
+        - cell "查看修改前后":
+          - button "查看修改前后"
+  - paragraph: 共 3 条记录
+  - generic: WorkPass Hub · 外来务工人员管理
+  - generic: 新加坡时间 SGT · 新加坡元 SGD
+- button "AI 助手":
+  - generic: AI 助手
+- region "Notifications alt+T"

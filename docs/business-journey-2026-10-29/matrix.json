@@ -1,0 +1,1247 @@
+{
+  "title": "WorkPass 真实业务动线审查",
+  "conclusion": "正常主线多数可跑通，例外业务和跨端衔接尚未闭环",
+  "date": "2026-10-29",
+  "baseline": "6cf5318785ca0739c3737d59e94ce47ee502ff5e",
+  "reportStatus": "本轮核心业务审查已完成：网页正常请假主线、14步真实HTTP及633项选定回归通过；通知中心与例外业务缺口已单独记录。",
+  "environment": {
+    "data": "合成公司、员工、规则和独立临时SQLite",
+    "http": "实际 localhost HTTP与独立账号会话",
+    "browser": "实际网页完成流程v2发布、公司搜索和工号登录、申请预览提交、主管和HR两级审批、审批历史／余额／团队日历核对；Web请假通知中心失败。浏览器未执行已批准撤销，服务回归覆盖该能力。",
+    "android": "本轮仅静态客户端/API核对",
+    "external": "真实人脸模型、活体效果、DNS/TLS、地图Key、银行与生产D1未验收",
+    "mutations": "未执行生产迁移、部署、真实支付或外发；本报告不作法律或合规结论",
+    "scope": "本轮是核心业务审查，原始 Word 文档、32 张竞品截图及 181 项检查点未逐项重新验收；未改业务源码。"
+  },
+  "counts": {
+    "selectedRegressionTests": 633,
+    "passed": 633,
+    "failed": 0,
+    "skipped": 0,
+    "leaveRegression": 106,
+    "financeRegression": 147,
+    "peopleTimeRegression": 227,
+    "tenantClientsRegression": 153,
+    "httpLeaveSteps": 14,
+    "financeJourneySteps": 11,
+    "offboardingObservations": 2,
+    "financeLateLeaveBranches": 2,
+    "browserChecks": 10,
+    "browserPassed": 9,
+    "browserFailed": 1
+  },
+  "evidenceLayers": [
+    {
+      "level": "回归用例",
+      "description": "633项选定回归全部通过，包含服务、计算、SSR和纯函数；不能代替所有业务或客户端验收。"
+    },
+    {
+      "level": "业务服务探针",
+      "description": "财务11步服务动线通过；离职2项、晚补假双分支及政策默认值观察用于确认当前行为，揭示的缺口不算产品通过项。"
+    },
+    {
+      "level": "真实HTTP",
+      "description": "请假14步通过实际本机HTTP、独立登录会话和数据库完成，不是直接调用服务函数。"
+    },
+    {
+      "level": "真实浏览器",
+      "description": "网页正常请假主线已完成；10个检查中9项通过、1项失败：主管通知中心漏掉请假待办。历史、余额和团队日历已核对。"
+    },
+    {
+      "level": "Android与外部服务",
+      "description": "Android本轮仅静态；真实设备、识别效果及外部渠道不在本次通过范围。"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "L01",
+      "module": "请假与审批",
+      "name": "公司规则 → 员工申请 → 两级审批",
+      "status": "verified",
+      "level": "真实 HTTP",
+      "role": "HR、员工、主管",
+      "entry": "/hr-leave；员工工号登录；真实 localhost 接口",
+      "steps": [
+        "定义并发布审批路线",
+        "发布年假政策与公司日历",
+        "授予假额并预览",
+        "员工提交，主管先审、HR终审",
+        "余额由占用转为已使用"
+      ],
+      "result": "4个独立会话完成14步。10天初始年假；11月2日至5日包含1个公司非工作日，扣3天；批准后剩7天。重复提交不重复占额，HR不能越过主管先批。",
+      "gap": "网页后半段正在实际操作；Android本轮只核对代码接线。此例为合成公司规则，不是通用标准。",
+      "evidence": [
+        "docs/business-journey-2026-10-29/evidence/http-journey-result.json",
+        "work/business-journey-20261029/leave/existing-tests.log"
+      ]
+    },
+    {
+      "id": "L02",
+      "module": "请假与审批",
+      "name": "余额不足、撤回与驳回",
+      "status": "verified",
+      "level": "真实 HTTP",
+      "role": "员工、主管",
+      "entry": "/hr-leave → 预览／待批申请",
+      "steps": [
+        "余额不足阻止提交",
+        "短假走单级路线",
+        "员工撤回待批申请",
+        "主管驳回并填写原因",
+        "释放对应占额，保留记录"
+      ],
+      "result": "余额不足、重复提交、越级审批、撤回与驳回均通过真实HTTP场景；最终只保留已批准3天的使用额。",
+      "gap": "已批准后的撤销属于另一条权益撤销流程，不能用待批撤回代替。",
+      "evidence": [
+        "docs/business-journey-2026-10-29/evidence/http-journey-result.json"
+      ]
+    },
+    {
+      "id": "L03",
+      "module": "请假与审批",
+      "name": "按人员设置适用范围",
+      "status": "gap",
+      "level": "隔离服务观察＋静态追踪",
+      "role": "HR",
+      "entry": "/hr-leave → 政策／流程；/hr/setup → 组织",
+      "steps": [
+        "维护部门、岗位、人员组",
+        "按申请人条件选审批路线",
+        "按假期资格确定可见政策与额度"
+      ],
+      "result": "审批路线支持按申请人、角色、部门、岗位和组分流；已发布政策当前全公司可见。仅在未指定funding的legacy annual分支：无employment记录及当天入职者都预览到全年4800分钟，申请时写入全年额度。",
+      "gap": "此legacy分支未体现等待期或入职日期折算；不可推广为新entitlement_lots机制没有资格控制。审批分流仍不能替代政策可见人群、工种差异和等待期设置。",
+      "evidence": [
+        "src/modules/hr/leave-management/configuration.ts:86",
+        "src/config/hr/leave-management.ts:24",
+        "src/modules/hr/leave-management/shared.ts:188",
+        "docs/business-journey-2026-10-29/evidence/policy-default-observation-1793259775945.json"
+      ]
+    },
+    {
+      "id": "L07",
+      "module": "请假与审批",
+      "name": "无薪假默认配置与额度校验",
+      "status": "gap",
+      "level": "隔离服务观察＋表单默认值追踪",
+      "role": "HR、员工",
+      "entry": "请假政策 → 新建政策 → 类型选无薪假",
+      "steps": [
+        "创建无薪假并沿用默认配置",
+        "员工预览一天申请",
+        "检查余额阻断原因",
+        "显式修改政策后重新申请"
+      ],
+      "result": "funding未指定、manual、额度0、allowNegative=false的默认组合会以余额不足阻止一天无薪假；同政策修订为allowNegative=true后可提交为pending。",
+      "gap": "无薪假未提供清晰的“不消耗配额”配置语义，HR需理解允许负余额开关才能正确启用。应定义公司可选限制，不应直接移除所有校验。",
+      "evidence": [
+        "docs/business-journey-2026-10-29/evidence/policy-default-observation-1793259775945.json",
+        "src/blocks/hr/leave-workspace/policy-draft.tsx"
+      ]
+    },
+    {
+      "id": "L04",
+      "module": "请假与审批",
+      "name": "病假材料与补交证明",
+      "status": "gap",
+      "level": "静态端到端追踪",
+      "role": "员工、主管、HR",
+      "entry": "Android LeaveEditor／请假申请接口",
+      "steps": [
+        "公司配置材料规则",
+        "员工上传证明或注明补交",
+        "审批人受权查阅",
+        "补交与归档留痕"
+      ],
+      "result": "现有申请支持类型、日期、时段、原因和审批快照。",
+      "gap": "没有随请假申请上传／关联材料的完整链；医疗档案中有文件不等于请假证明已接入。",
+      "evidence": [
+        "mobile/android/app/src/main/java/com/workpasshub/android/data/Leave.kt:30",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveEditor.kt:74",
+        "src/modules/hr/leave-management/requests.ts:56"
+      ]
+    },
+    {
+      "id": "L05",
+      "module": "请假与审批",
+      "name": "已批准请假撤销及工资影响",
+      "status": "partial",
+      "level": "服务实证＋Android静态",
+      "role": "员工、HR、财务",
+      "entry": "权益撤销；工资详情／工资更正",
+      "steps": [
+        "员工申请整单撤销",
+        "独立审批撤销",
+        "归还假额并复算相关来源",
+        "已锁定工资走有凭证的跨期更正"
+      ],
+      "result": "已批准假期有整单撤销入口；已批未付且无银行预留的工资可作废→处理假期→重新计算。",
+      "gap": "已付工资后的补假／销假被保护规则阻止；现有更正只重估冻结明细费率，缺跨期来源及假额联动。",
+      "evidence": [
+        "work/business-journey-20261029/finance/late-leave-1793258853725.json",
+        "src/modules/hr/leave-entitlements/revocations.ts:195"
+      ]
+    },
+    {
+      "id": "L06",
+      "module": "请假与审批",
+      "name": "网页跨角色操作与截图验证",
+      "status": "verified",
+      "level": "真实浏览器",
+      "role": "管理员、员工、主管、HR",
+      "entry": "本地中文Web界面",
+      "steps": [
+        "管理员保存草稿并发布流程v2",
+        "员工搜索公司并用工号登录",
+        "填写日期、预览并提交三天申请",
+        "主管审批 → HR终审",
+        "核对两阶段历史、额度与团队日历"
+      ],
+      "result": "网页主线已完成：11月16–18日1440分钟，v2两级审批后已批准；合并既有HTTP申请后，已用2880分钟、占用0、可用1920分钟。团队日历显示六天已批准记录且排除公司非工作日。",
+      "gap": "通知中心失败单列T07/G06；本轮浏览器未操作批准后撤销，已有服务回归覆盖。原生键盘能正确输入日期，fill方式限制不计作产品缺陷。",
+      "evidence": [
+        "docs/business-journey-2026-10-29/evidence/browser-journey-result.json",
+        "docs/business-journey-2026-10-29/evidence/web-workflow-v2.png",
+        "docs/business-journey-2026-10-29/evidence/web-employee-preview.png",
+        "docs/business-journey-2026-10-29/evidence/web-supervisor-approved-stage.png",
+        "docs/business-journey-2026-10-29/evidence/web-final-approved-history.png",
+        "docs/business-journey-2026-10-29/evidence/web-final-balance.png",
+        "docs/business-journey-2026-10-29/evidence/web-final-calendar.png",
+        "docs/business-journey-2026-10-29/evidence/web-pending-leave-notification-empty.png"
+      ]
+    },
+    {
+      "id": "P01",
+      "module": "人员与准证",
+      "name": "人员建档与入档材料",
+      "status": "partial",
+      "level": "真实服务／计算",
+      "role": "HR、管理员、有建档权限的经办人",
+      "entry": "/hr 人员→护照/IPA建档向导；onboarding.save/get/commit",
+      "steps": [
+        "选择护照或IPA来源",
+        "人工核对身份与申请字段",
+        "补齐或明确暂缺材料和原因",
+        "保存草稿并续接",
+        "确认入档"
+      ],
+      "result": "草稿未确认前不创建员工；确认后原子创建人员、申请、资料记录、文件及暂缺材料任务；重复提交不会产生第二套档案。",
+      "gap": "本组未执行真实护照OCR、浏览器上传和Android建档。确认入档不等于已完成工号发放、排班、薪资规则和正式上岗，应有入职待办总览。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/services-20261029.tap",
+        "src/blocks/hr/onboarding-wizard.tsx",
+        "src/blocks/hr/onboarding/editor-state.tsx",
+        "src/modules/hr/onboarding.ts",
+        "tests/hr-onboarding.test.ts:119"
+      ]
+    },
+    {
+      "id": "P02",
+      "module": "人员与准证",
+      "name": "IPA、准证申请与续期",
+      "status": "partial",
+      "level": "真实服务／计算",
+      "role": "HR、管理员、经办人",
+      "entry": "/hr 申请；/api/hr/ipa/preview；/api/hr/ipa/import；application.transition/extendIpa",
+      "steps": [
+        "导入IPA并比对现有身份",
+        "逐项接受差异且保留来源",
+        "提交申请并冻结当时申报资料",
+        "IPA批准与延期",
+        "准备→签发→收卡",
+        "续期与到期提醒"
+      ],
+      "result": "申请状态和递交/签发/收卡日期一致；签发必须有准证到期日；第二份IPA保留已审核字段；续期取代旧到期提醒而不抹除旧记录。",
+      "gap": "这是企业内部案件管理，不代表已向政府真实递交或外部审批接通。签发与人员激活、雇佣记录、工号开通分属不同操作，应明确后续任务。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/services-20261029.tap",
+        "src/modules/hr/core/applications-commands.ts:181",
+        "src/modules/hr/core/application-lifecycle.ts:39",
+        "tests/hr-application-lifecycle.test.ts:361",
+        "tests/hr-ipa-import.test.ts:219"
+      ]
+    },
+    {
+      "id": "P03",
+      "module": "派工与考勤",
+      "name": "工地、主管、派工与班表",
+      "status": "partial",
+      "level": "真实服务／计算",
+      "role": "HR、管理员、工头、员工",
+      "entry": "/hr 团队→工地/派工；/hr-scheduling；/hr-roster；/hr-roster-planning",
+      "steps": [
+        "维护工地和主管",
+        "为人员建立带生效区间的工地派工",
+        "定义并发布班次",
+        "给个人/团队/工地建立排班计划",
+        "预览冲突并发布",
+        "查看指定日期有效班表",
+        "主管交接或撤回计划"
+      ],
+      "result": "主管交接保留历史权限边界；班表发布保留版本和优先级；跨午夜占用、相邻日期、锁定日、团队加入/退出与撤回均保留可追溯来源。",
+      "gap": "允许打卡地点、工作派工、团队成员和班次分配是四个不同业务概念。产品应在配置入口解释依赖，避免管理员误以为其中一个自动完成全部配置。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/services-20261029.tap",
+        "src/modules/hr/core/personnel-commands.ts:379",
+        "src/modules/hr/core/personnel-commands.ts:434",
+        "src/blocks/hr/workspace/navigation.tsx:358",
+        "tests/hr-roster-integration.test.ts:314"
+      ]
+    },
+    {
+      "id": "P04",
+      "module": "派工与考勤",
+      "name": "授权地点发现与打卡",
+      "status": "partial",
+      "level": "真实服务／计算",
+      "role": "HR配置、员工打卡",
+      "entry": "/hr-attendance 地点授权/围栏；Android FaceSitePicker与AttendanceScreen；sites.discover/event.record",
+      "steps": [
+        "维护公司工地及坐标/围栏",
+        "默认继承全部有效公司地点或为员工选择特定地点",
+        "员工授权定位",
+        "按距离查看可用地点",
+        "选择地点并采集打卡证据",
+        "服务端重新验证身份绑定、地点授权、GPS与围栏版本"
+      ],
+      "result": "默认公司所有有效工地不依赖个人派工；显式空集合代表禁止而非回退全部；GPS过期/拒绝/精度不足不会被显示成合规；权限在采集期间撤销会阻止新有效打卡。",
+      "gap": "未跑本次Android真机GPS或地图key。打卡授权不等于可计薪派工；未派工地点的原始出勤会保留但不能直接生成越权工资输入，此边界需要在业务帮助中解释。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/services-20261029.tap",
+        "tests/hr-attendance-site-access.test.ts:212",
+        "tests/hr-attendance-site-access.test.ts:364",
+        "tests/hr-attendance-site-face.test.ts:299",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/FaceSitePicker.kt:37"
+      ]
+    },
+    {
+      "id": "P05",
+      "module": "派工与考勤",
+      "name": "人脸录入、复核、打卡与撤回",
+      "status": "partial",
+      "level": "真实服务／计算，识别响应为本机HTTP stub",
+      "role": "员工、录入HR、另一名复核人员",
+      "entry": "/hr-face；管理员辅助录入；员工人脸页面",
+      "steps": [
+        "先告知用途和替代方式并取得同意",
+        "本人或HR现场采集",
+        "另一人核实身份并审核",
+        "验证有效人脸/活体及地点后打卡",
+        "失败记录进入复核",
+        "撤回同意/重录/停用人员时清理旧模板"
+      ],
+      "result": "采集者不可审核自己的辅助录入；模板和审核图片加密；撤回或停用会撤销未完成会话；识别服务异常保留尝试记录，不虚构成功。 识别响应使用本机HTTP stub；真实模型与活体效果未验证。",
+      "gap": "真实摄像头、人脸模型、活体攻击抵抗和误识率均未由本组验收。小公司必须准备独立复核角色及无生物识别替代打卡流程。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/services-20261029.tap",
+        "tests/hr-face.test.ts:1126",
+        "tests/hr-face.test.ts:1418",
+        "tests/hr-face.test.ts:1529",
+        "src/modules/hr/face/retention.ts:125"
+      ]
+    },
+    {
+      "id": "P06",
+      "module": "派工与考勤",
+      "name": "出勤配对、补卡、工时复核与工资来源",
+      "status": "partial",
+      "level": "真实服务／计算",
+      "role": "员工提交、主管/HR复核、有工时权限的人员、财务",
+      "entry": "/hr-attendance；Android考勤详情/更正；工时列表",
+      "steps": [
+        "上下班与休息事件配对",
+        "异常/漏卡提交更正及附件",
+        "有范围权限的主管复核",
+        "按有效班表与休假日历计算",
+        "保存计算快照",
+        "生成工时草稿",
+        "正常提交和独立审批",
+        "薪资使用已审批工时"
+      ],
+      "result": "原始证据不可被更正覆盖；审核/撤销竞争只生效一次；计算保留来源版本；已提交工时的来源不能悄悄被后续补卡修改；跨夜工时分日且不重复扣休息。",
+      "gap": "本组未执行真实移动端离线队列与网页跨角色点击。付款及工资审批链由财务审查组独立确认。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/services-20261029.tap",
+        "tests/hr-attendance-integration.test.ts:486",
+        "tests/hr-attendance-integration.test.ts:548",
+        "src/blocks/hr/attendance-workspace/calculation.tsx:326",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/AttendanceDetails.kt:110"
+      ]
+    },
+    {
+      "id": "P07",
+      "module": "派工与考勤",
+      "name": "公共假日与个人调休日影响考勤",
+      "status": "partial",
+      "level": "真实服务／计算",
+      "role": "HR配置、主管排班、员工查看",
+      "entry": "/hr-holiday-observances；/hr-roster；考勤计算",
+      "steps": [
+        "公司日历与个人假日设置",
+        "排班预览读取有效日期",
+        "跨午夜分别取两日分类",
+        "计算并保存当时版本",
+        "配置修改后新计算使用新版本，历史快照保持不变"
+      ],
+      "result": "公共假日与个人假日改变应出勤分类，不凭缺失下一天数据猜测；配置变化会使旧预览失效而不重写历史。",
+      "gap": "日历配置、排班和假期余额不是同一个实体；入门向导应明确三者。未对实际劳动法规适用性作法律判断。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/services-20261029.tap",
+        "tests/hr-holiday-consumers.test.ts:142",
+        "tests/hr-holiday-consumers.test.ts:244",
+        "tests/hr-holiday-consumers.test.ts:327"
+      ]
+    },
+    {
+      "id": "P08",
+      "module": "人员与准证",
+      "name": "离职与停止新业务",
+      "status": "gap",
+      "level": "隔离行为观察",
+      "role": "HR、主管、财务、离职员工",
+      "entry": "/hr 人员→雇佣记录编辑；另有人员状态编辑",
+      "steps": [
+        "结束当前有效雇佣",
+        "确认是否复聘或还有其他有效雇佣",
+        "核对未结束班次/派工/排班",
+        "显式停用人员",
+        "工资与假期余额结清",
+        "按政策保留历史查询并处理账号权限"
+      ],
+      "result": "当前employment.save只记录雇佣历史，不自动改变person/membership/派工。隔离探针实际active→ended后新打卡仍accepted；另执行person.save inactive后新打卡为review_required且无openClock，历史事件可读。",
+      "gap": "缺统一离职流程、职责待办和跨实体联动，不应把一条历史雇佣结束直接升级为全局停用。需确定离职生效时刻、复聘/多雇佣处理、未结束班次、未审批申请、工资/假期结清和账号历史访问策略。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/offboarding-transition-observation.json",
+        "src/modules/hr/core/personnel-commands.ts:479",
+        "src/modules/hr/core/personnel-commands.ts:306",
+        "src/blocks/hr/workspace/PersonnelForms.tsx:416",
+        "src/modules/hr/attendance/events.ts:291"
+      ]
+    },
+    {
+      "id": "F01",
+      "module": "薪资与付款",
+      "name": "薪资规则制定与生效",
+      "status": "partial",
+      "level": "真实服务；外部银行未验证",
+      "role": "管理员或拥有payroll.write的财务",
+      "entry": "/hr-payroll-settlement → 薪资规则 → 选择员工 → 新规则/修订 → 确认适用 → 发布",
+      "steps": [],
+      "result": "每名员工保存独立草稿/发布版本，包含生效日期、月薪或时薪、加班费率、扣款及津贴规则。",
+      "gap": "当前逐人选员工建立规则，缺公司/岗位模板批量应用、待配置员工清单。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "src/blocks/hr/payroll-settlement/policies.tsx:43",
+        "src/modules/hr/payroll-settlement/policies.ts:263"
+      ]
+    },
+    {
+      "id": "F02",
+      "module": "薪资与付款",
+      "name": "考勤/请假/预支进入工资计算",
+      "status": "verified",
+      "level": "真实服务；外部银行未验证",
+      "role": "工时审批人员、请假审批人员、财务",
+      "entry": "已审批工时与请假 → /hr-payroll-settlement 新工资；/hr 财务 → 预支、抵扣分配",
+      "steps": [],
+      "result": "采用已审批来源和覆盖日期；预支分配使旧计算过时，须重新预览保存；有来源指纹，不能按旧数据审批。",
+      "gap": "独立探针已验证：已批未付且无银行预留时，可作废工资→批准补假→重新算薪，净额由3000变2940；已付时补假批准和已批准假期撤销都被锁住，且不能作废重开。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap"
+      ]
+    },
+    {
+      "id": "F03",
+      "module": "薪资与付款",
+      "name": "月度算薪与异常处理",
+      "status": "gap",
+      "level": "真实服务；外部银行未验证",
+      "role": "管理员/财务制单人",
+      "entry": "/hr-payroll-settlement → 新工资 → 选择一名员工、日期窗口、记账月、发薪日 → 预览 → 保存草稿",
+      "steps": [],
+      "result": "生成来源明细、计算版本与工资草稿；显示无法计算的原因。",
+      "gap": "缺公司/月份批量建薪、进度与错误汇总、只重跑失败员工、发薪前完整性检查。银行能批量选工资，不代表上游能批量算薪。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "src/blocks/hr/payroll-settlement/preview.tsx:42",
+        "src/blocks/hr/payroll-settlement/preview.tsx:53",
+        "src/blocks/hr/payroll-settlement/preview.tsx:181"
+      ]
+    },
+    {
+      "id": "F04",
+      "module": "薪资与付款",
+      "name": "独立复核、发布、员工查阅",
+      "status": "partial",
+      "level": "真实服务；外部银行未验证",
+      "role": "独立财务复核者、发布者、员工本人",
+      "entry": "工资详情 → 复核通过 → 发布 → 员工工资条 → 阅读确认/打印",
+      "steps": [],
+      "result": "拒绝制单者/当前计算者自审；审批冻结身份、金额和假期余额；发布后员工可见，私有管理备注隐藏；重复确认只记录一次。",
+      "gap": "浏览器和Android本轮未由财务组逐步点击；不能视为外部支付已接通。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "tests/hr-payslip.test.ts:114",
+        "tests/hr-payslip.test.ts:215"
+      ]
+    },
+    {
+      "id": "F05",
+      "module": "薪资与付款",
+      "name": "工资历史调整与收退款",
+      "status": "gap",
+      "level": "真实服务；外部银行未验证",
+      "role": "财务制单与独立复核者",
+      "entry": "/hr-payroll-adjustments → 选择原工资 → 调整来源/费率 → 预览 → 草稿 → 独立审批 → 发布/收款退回",
+      "steps": [],
+      "result": "保留原工资快照及更正账本，计算差额应付/应收，禁止通过旧付款入口绕过新义务。",
+      "gap": "更正契约只有原冻结明细的rateChanges，不能新增/撤销请假来源或回写假期余额；不能用虚假付款冲销来解锁原工资。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "tests/hr-payroll-adjustments-web.test.ts",
+        "src/modules/hr/payroll-adjustments/commands.ts:131",
+        "src/modules/hr/payroll-adjustments/shared.ts:42"
+      ]
+    },
+    {
+      "id": "F06",
+      "module": "薪资与付款",
+      "name": "银行账户与付款准备",
+      "status": "partial",
+      "level": "真实服务；外部银行未验证",
+      "role": "财务配置人、不同身份的确认人",
+      "entry": "/hr/bank-exports → 公司付款配置/员工收款账户 → 其他人确认 → 选择已审批工资 → 生成付款批次",
+      "steps": [],
+      "result": "敏感账户加密；修改账户后须重新独立确认；冻结服务端实际未付余额，阻止重复预留及并发超付。",
+      "gap": "浏览器和Android本轮未由财务组逐步点击；不能视为外部支付已接通。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "tests/hr-bank-export.test.ts:278",
+        "tests/hr-bank-export.test.ts:465",
+        "tests/hr-bank-export.test.ts:1247",
+        "src/blocks/hr/bank-export-workspace/configuration.tsx:144"
+      ]
+    },
+    {
+      "id": "F07",
+      "module": "薪资与付款",
+      "name": "银行导出、上传、支付结果登记",
+      "status": "partial",
+      "level": "真实服务；外部银行未验证",
+      "role": "财务及银行授权人员",
+      "entry": "付款批次 → 导出/下载 → 财务在外部网银上传和授权 → 本系统登记提交凭据 → 按结果逐笔对账",
+      "steps": [],
+      "result": "导出、下载、记录提交均不会增加已付金额；有完成证据的对账才生成付款，重放不重复入账。",
+      "gap": "目前依赖手工网银操作及逐笔登记，未见回盘文件批量导入或银行API状态同步。正式格式不是选银行后即可直接可用。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "tests/hr-bank-export.test.ts:543",
+        "tests/hr-bank-export.test.ts:663",
+        "src/blocks/hr/bank-export-workspace/batch-actions.tsx:278"
+      ]
+    },
+    {
+      "id": "F08",
+      "module": "薪资与付款",
+      "name": "拒付/退回与重新付款",
+      "status": "verified",
+      "level": "真实服务；外部银行未验证",
+      "role": "拥有bankExport.reconcile的财务",
+      "entry": "付款批次详情 → 单项拒付/退回 → 记录证据 → 修正账户并复核 → 新批次",
+      "steps": [],
+      "result": "拒付释放相应预留；已到账后退回只冲销该付款，恢复应付并保留原始记录，可重新组批。",
+      "gap": "浏览器和Android本轮未由财务组逐步点击；不能视为外部支付已接通。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "tests/hr-bank-export.test.ts:1361",
+        "tests/hr-bank-export.test.ts:1419",
+        "src/blocks/hr/bank-export-workspace/batch-actions.tsx:618"
+      ]
+    },
+    {
+      "id": "F09",
+      "module": "薪资与付款",
+      "name": "员工报销与最终离职结清",
+      "status": "gap",
+      "level": "真实服务；外部银行未验证",
+      "role": "员工、主管、HR、财务",
+      "entry": "主干未发现独立员工报销申请/票据审核入口；工资日期窗口仅regular",
+      "steps": [],
+      "result": "目前工资仅支持手工reimbursement行及雇佣日期折算，不能替代完整报销或最终离职清算。",
+      "gap": "候选work源码不等于生产入口。需独立定义票据→审批→结算关联，以及最后工作日→假期/预支/工资→支付→权限关闭的编排。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json",
+        "work/business-journey-20261029/finance/run-20261029T071446Z/tests.tap",
+        "src/modules/hr/payroll-settlement/validation.ts:50",
+        "src/blocks/hr/payroll-settlement/intent-fields.tsx:40",
+        "src/modules/hr/payroll-windows/validation.ts:23"
+      ]
+    },
+    {
+      "id": "T01",
+      "module": "租户与跨端",
+      "name": "公司初始化与模板",
+      "status": "partial",
+      "level": "服务／SSR／静态，见证据",
+      "role": "管理员",
+      "entry": "/hr/setup → 标准／受限模板 → 公司资料",
+      "steps": [
+        "新建公司与公共登录码",
+        "复制默认角色配置",
+        "维护组织",
+        "继续配置请假、考勤、薪资"
+      ],
+      "result": "公司、管理员与角色副本原子创建；并发重试不会多建公司。",
+      "gap": "模板只覆盖基础配置；后续跨模块就绪程度仍需人工核对。",
+      "evidence": [
+        "work/business-journey-20261029/tenant-clients/report-6cf5318.json",
+        "tests/hr-tenant-templates.test.ts:94",
+        "tests/hr-tenant-templates.test.ts:147",
+        "src/blocks/hr/tenant-templates/template-wizard.tsx:159"
+      ]
+    },
+    {
+      "id": "T02",
+      "module": "租户与跨端",
+      "name": "部门岗位与角色授权",
+      "status": "verified",
+      "level": "服务／SSR／静态，见证据",
+      "role": "管理员、获授权HR",
+      "entry": "/hr/setup → 组织／角色",
+      "steps": [
+        "维护稳定组织ID",
+        "给人员绑定部门岗位",
+        "调整角色允许的权限",
+        "刷新权限与工作范围"
+      ],
+      "result": "组织和权限变更有版本保护；已撤销权限不能靠旧上下文继续写入。",
+      "gap": "当前固定六种基础角色，编辑的是受限权限集合；不是任意自定义角色权限引擎。",
+      "evidence": [
+        "work/business-journey-20261029/tenant-clients/report-6cf5318.json",
+        "tests/hr-tenant-organization.test.ts:182",
+        "tests/hr-tenant-organization.test.ts:260",
+        "tests/hr-tenant-organization.test.ts:397",
+        "src/config/hr/tenant-templates.ts:11",
+        "src/config/hr/tenant-templates.ts:31",
+        "src/blocks/hr/tenant-templates/role-editor.tsx:38",
+        "tests/hr-tenant-templates.test.ts:428"
+      ]
+    },
+    {
+      "id": "T03",
+      "module": "租户与跨端",
+      "name": "HR发工号 → 员工首次改密",
+      "status": "verified",
+      "level": "服务／SSR／静态，见证据",
+      "role": "管理员、HR、员工",
+      "entry": "员工登录设置 → 发放账号 → Web／Android登录",
+      "steps": [
+        "管理员启用公司搜索",
+        "激活人员档案",
+        "HR发放工号和一次性密码",
+        "搜索公司并登录",
+        "强制改密后进入业务"
+      ],
+      "result": "真实认证服务验证首次改密、旧会话失效、重复工号与跨公司边界；Web登录已人工式浏览器操作。",
+      "gap": "Android界面本轮仅静态；真实手机键盘、弱网和恢复未重跑。",
+      "evidence": [
+        "work/business-journey-20261029/tenant-clients/report-6cf5318.json",
+        "src/blocks/hr/workspace/employee-access.tsx:153",
+        "src/blocks/hr/workspace/employee-access.tsx:203",
+        "tests/hr-employee-login.test.ts:131",
+        "tests/hr-employee-login.test.ts:189",
+        "tests/hr-employee-login.test.ts:371",
+        "tests/hr-employee-login.test.ts:472",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/TenantSignInScreen.kt:81"
+      ]
+    },
+    {
+      "id": "T04",
+      "module": "租户与跨端",
+      "name": "记住公司与切换公司",
+      "status": "partial",
+      "level": "服务／SSR／静态，见证据",
+      "role": "员工",
+      "entry": "已记住的登录公司；个人页 → 公司账号",
+      "steps": [
+        "恢复上次公司",
+        "已有成员关系直接切换",
+        "进入其他公司时退出并重新认证"
+      ],
+      "result": "Web记忆／初始密码恢复有SSR与纯函数验证；Android会记住认证后的公司，不展示服务地址。",
+      "gap": "“加入其他公司”当前是账号／公司切换，需HR事先授权；不会自助入驻或自动合并身份。",
+      "evidence": [
+        "work/business-journey-20261029/tenant-clients/report-6cf5318.json",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/TenantLoginController.kt:45",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt:192",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/CompanyAccountSettings.kt:36",
+        "tests/hr-employee-login-ui.test.ts:25"
+      ]
+    },
+    {
+      "id": "T05",
+      "module": "租户与跨端",
+      "name": "公司域名配置与续期",
+      "status": "partial",
+      "level": "服务／SSR／静态，见证据",
+      "role": "管理员",
+      "entry": "域名配置 → DNS校验 → 启用／续期",
+      "steps": [
+        "登记域名",
+        "发布并验证DNS证明",
+        "公司域名绑定登录",
+        "续期及中央入口恢复"
+      ],
+      "result": "隔离请求验证域名权限、过期／停用拒绝、续期和跨租户边界。",
+      "gap": "本次DNS响应为模拟；未验证真实域名解析、TLS或线上部署。",
+      "evidence": [
+        "work/business-journey-20261029/tenant-clients/report-6cf5318.json",
+        "tests/hr-tenant-domains-service.test.ts",
+        "tests/hr-tenant-domains-request.test.ts",
+        "tests/hr-tenant-domains-central-entry.test.ts"
+      ]
+    },
+    {
+      "id": "T06",
+      "module": "租户与跨端",
+      "name": "配置内容随员工语言显示",
+      "status": "gap",
+      "level": "服务／SSR／静态，见证据",
+      "role": "HR、员工",
+      "entry": "配置页 → Android假期选择／审批轨迹",
+      "steps": [
+        "按语言维护业务名称",
+        "发布版本",
+        "员工切换语言",
+        "按回退规则显示配置"
+      ],
+      "result": "应用语言资源和请求语言已接线。",
+      "gap": "政策、节点、部门等仍是一个name字段；不能把界面翻译等同于租户配置多语言。",
+      "evidence": [
+        "work/business-journey-20261029/tenant-clients/report-6cf5318.json",
+        "src/modules/hr/leave-management/shared.ts:188 strict policy schema only accepts name:string",
+        "src/config/hr/leave-management.ts:20,78,86,93 names are single strings",
+        "src/config/db/hr-org-schema.ts:22 name is a single field",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveEditor.kt:84 renders definition.name directly",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveDetails.kt:49 renders stage.name directly",
+        "src/server/hr/leave-entitlement-errors.ts:151 only translates selected error/label codes"
+      ]
+    },
+    {
+      "id": "T07",
+      "module": "租户与跨端",
+      "name": "跨端待办 → 打开具体申请",
+      "status": "gap",
+      "level": "真实浏览器＋服务回归＋Android静态",
+      "role": "员工、审批人",
+      "entry": "Web通知中心／Android收件箱",
+      "steps": [
+        "产生当前审批任务",
+        "按权限推送待办",
+        "打开该申请",
+        "处理后关闭待办并通知申请人"
+      ],
+      "result": "移动待办服务会随请假状态和审批权限变化；已读不等于批准。浏览器确认主管已有待批申请，但通知中心显示0，手动进入请假列表可见。",
+      "gap": "Web中心通知未包含请假；Android请假提醒只回列表，其他业务提醒无来源入口。",
+      "evidence": [
+        "work/business-journey-20261029/tenant-clients/report-6cf5318.json",
+        "src/config/hr/notification-types.ts:1",
+        "src/server/hr/notifications/candidates.ts:18",
+        "src/server/hr/notifications/inbox.ts:36",
+        "src/server/hr/mobile-inbox.ts:37,54",
+        "src/blocks/hr/workspace/overview.tsx:88",
+        "mobile/android/app/src/main/java/com/workpasshub/android/data/Inbox.kt:8",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/InboxScreen.kt:39-43",
+        "mobile/android/app/src/main/java/com/workpasshub/android/data/WorkPassApi.kt:71",
+        "docs/business-journey-2026-10-29/evidence/browser-journey-result.json",
+        "docs/business-journey-2026-10-29/evidence/web-pending-leave-notification-empty.png"
+      ]
+    }
+  ],
+  "priorities": [
+    {
+      "id": "G01",
+      "priority": "P1",
+      "module": "人员与准证",
+      "title": "离职需要一条跨模块流程",
+      "finding": "结束雇佣仍可产生accepted新打卡；另行停用人员后才进入复核且不再开班。",
+      "fix": "用明确的离职生效日编排派工、班次、申请、工资／假期结清和历史访问；保留复聘与多段雇佣语义。",
+      "proof": "2项隔离观察确认当前行为；不是离职验收通过。",
+      "evidence": [
+        "work/business-journey-20261029/people-time/offboarding-transition-observation.json"
+      ]
+    },
+    {
+      "id": "G02",
+      "priority": "P1",
+      "module": "请假与薪资",
+      "title": "已付后补假／销假需要跨期更正",
+      "finding": "支付后的原工资不能重开，补假和撤销被保护阻断；现有调整不接收新的请假来源。",
+      "fix": "保持原工资不可改，新增带审批、凭证关联的跨期来源更正和假期账本调整。",
+      "proof": "已付／未付两分支服务探针已确认。",
+      "evidence": [
+        "work/business-journey-20261029/finance/late-leave-1793258853725.json"
+      ]
+    },
+    {
+      "id": "G03",
+      "priority": "P1",
+      "module": "请假与审批",
+      "title": "假期政策资格应与审批路线分开配置",
+      "finding": "审批能按人群分流，政策仍全公司可见。服务观察确认未指定funding的legacy annual分支向无雇佣记录和首日入职者提供同样全年额度，未应用等待期／入职折算。",
+      "fix": "单独定义政策适用人群、生效日、资格与额度来源，再配置审批路线；在申请前解释不适用原因。",
+      "proof": "静态与独立SQLite服务观察已证实；仅限legacy annual分支，不泛化到entitlement_lots独立资格机制。",
+      "evidence": [
+        "src/modules/hr/leave-management/configuration.ts:86",
+        "docs/business-journey-2026-10-29/evidence/policy-default-observation-1793259775945.json"
+      ]
+    },
+    {
+      "id": "G13",
+      "priority": "P1",
+      "module": "请假与审批",
+      "title": "无薪假默认值应表达清楚是否受配额限制",
+      "finding": "选无薪假但沿用manual／零额度／不允许负余额的默认组合，会被余额不足阻止；显式允许负余额后才能提交。",
+      "fix": "新增清晰的配额模式和创建提示，验证默认无薪假可按公司规则申请，同时保留公司限制与审批。",
+      "proof": "独立SQLite复现默认配置阻断、修订后pending两个分支；未执行此项浏览器操作。",
+      "evidence": [
+        "docs/business-journey-2026-10-29/evidence/policy-default-observation-1793259775945.json",
+        "src/blocks/hr/leave-workspace/policy-draft.tsx"
+      ]
+    },
+    {
+      "id": "G04",
+      "priority": "P1",
+      "module": "请假与审批",
+      "title": "病假证明／补交材料没有闭环",
+      "finding": "请假草稿、提交契约和客户端均无证明材料关联。",
+      "fix": "增加公司材料规则、受权上传／预览、补交状态、审批快照和保留策略。",
+      "proof": "Web／Android／请求结构静态追踪。",
+      "evidence": [
+        "src/modules/hr/leave-management/requests.ts:56",
+        "mobile/android/app/src/main/java/com/workpasshub/android/data/Leave.kt:30"
+      ]
+    },
+    {
+      "id": "G05",
+      "priority": "P1",
+      "module": "租户与跨端",
+      "title": "后台配置名称仍不能多语言",
+      "finding": "换语言后，政策和审批节点仍按HR输入的单一语言显示。",
+      "fix": "把翻译值、语言回退和历史版本接入实际配置、API及Android。",
+      "proof": "配置模型到Android显示的完整静态追踪。",
+      "evidence": [
+        "src/modules/hr/leave-management/shared.ts:188",
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveDetails.kt:49"
+      ]
+    },
+    {
+      "id": "G06",
+      "priority": "P1",
+      "module": "租户与跨端",
+      "title": "Web请假待办与移动端不一致",
+      "finding": "实际浏览器中，主管有待审批请假时，通知中心仍显示0；手动进入请假列表可见。请假候选目前仅纳入移动收件箱。",
+      "fix": "统一按当前审批阶段和权限生成待办；外部提醒另按公司设置及接收人同意启用。",
+      "proof": "浏览器复现与服务候选源一致；主线审批通过不能掩盖提醒漏项。",
+      "evidence": [
+        "src/server/hr/mobile-inbox.ts:37",
+        "src/server/hr/notifications/candidates.ts:18",
+        "docs/business-journey-2026-10-29/evidence/browser-journey-result.json",
+        "docs/business-journey-2026-10-29/evidence/web-pending-leave-notification-empty.png"
+      ]
+    },
+    {
+      "id": "G07",
+      "priority": "P1",
+      "module": "薪资与付款",
+      "title": "公司月度批量算薪缺完整作业入口",
+      "finding": "当前按单人设置、预览和生成工资；银行批量选薪不等于上游批量算薪。",
+      "fix": "增加发薪批次、人员完整性、未批来源提示、失败重算、复核及发布进度。",
+      "proof": "单人11步服务链通过；Web入口静态核对。",
+      "evidence": ["src/blocks/hr/payroll-settlement/preview.tsx:42"]
+    },
+    {
+      "id": "G08",
+      "priority": "P1",
+      "module": "薪资与付款",
+      "title": "银行正式模板和回盘尚未接通",
+      "finding": "当前是导出引擎与手工网银／逐项登记；不能宣称五家银行开箱可用。",
+      "fix": "选实际银行渠道取得规格与验收样本，完成已验证模板和回盘导入，保留异常人工处理。",
+      "proof": "仅合成CSV与付款账本服务验证；没有真实银行验收。",
+      "evidence": [
+        "work/business-journey-20261029/finance/journey-1793258423492.json"
+      ]
+    },
+    {
+      "id": "G09",
+      "priority": "P1",
+      "module": "薪资与付款",
+      "title": "员工报销仍缺申请到结算链",
+      "finding": "工资内手工reimbursement行不具备票据、申请、审批及防重复结算关系。",
+      "fix": "建立独立报销来源，再连接工资或单独付款；明确候选源码的接入边界。",
+      "proof": "主干实际入口和契约静态核查。",
+      "evidence": ["src/modules/hr/payroll-settlement/validation.ts:50"]
+    },
+    {
+      "id": "G10",
+      "priority": "P2",
+      "module": "租户与跨端",
+      "title": "提醒应直达具体业务记录",
+      "finding": "Android已收到sourceId但请假仍只打开列表，其他提醒没有打开来源。",
+      "fix": "按sourceType/sourceId重新鉴权并打开详情，保留列表返回位置与无权限状态。",
+      "proof": "Android收件箱和API契约静态确认。",
+      "evidence": [
+        "mobile/android/app/src/main/java/com/workpasshub/android/ui/InboxScreen.kt:39"
+      ]
+    },
+    {
+      "id": "G11",
+      "priority": "P2",
+      "module": "请假与审批",
+      "title": "改用员工能理解的人事用语和数量",
+      "finding": "网页请假预览出现“逐日收费／休假收费”字样，易被理解为金额；1440分钟也不如3天直观。",
+      "fix": "改为“计入请假时长／扣减假额”，优先显示天／小时并展示计算依据。",
+      "proof": "本轮真实浏览器观察，截图保留原文。",
+      "evidence": [
+        "docs/business-journey-2026-10-29/evidence/web-employee-preview.png"
+      ]
+    },
+    {
+      "id": "G12",
+      "priority": "P2",
+      "module": "租户与跨端",
+      "title": "新公司需要开通就绪清单",
+      "finding": "建档、发工号、地点授权、派工、班表、日历和薪资分散，管理员容易遗漏依赖。",
+      "fix": "按管理员／HR／主管／财务提供步骤、完成状态和可执行的下一步。",
+      "proof": "各业务入口静态走查；单模块服务具备。",
+      "evidence": ["src/blocks/hr/tenant-templates/index.tsx:94"]
+    }
+  ],
+  "httpLeaveSteps": [
+    {
+      "name": "01 四个独立账号通过真实登录接口建立会话",
+      "status": "passed"
+    },
+    {
+      "name": "02 新公司在配置前无已发布政策",
+      "status": "passed"
+    },
+    {
+      "name": "03 HR定义并发布短假一审/长假两审流程",
+      "status": "passed"
+    },
+    {
+      "name": "04 发布年假政策并设置公司非工作日",
+      "status": "passed"
+    },
+    {
+      "name": "05 员工可见已发布规则，假额不足时提交被阻止",
+      "status": "passed"
+    },
+    {
+      "name": "06 HR授予10天年假后员工余额可用",
+      "status": "passed"
+    },
+    {
+      "name": "07 预览排除公司假日并准确选择两级审批",
+      "status": "passed"
+    },
+    {
+      "name": "08 员工申请并重放同请求，余额只占用一次",
+      "status": "passed"
+    },
+    {
+      "name": "09 后级审批人不能跳过主管先批",
+      "status": "passed"
+    },
+    {
+      "name": "10 主管批准后仍待人事，假额保持占用",
+      "status": "passed"
+    },
+    {
+      "name": "11 人事终审后占用转使用，员工能看完整轨迹",
+      "status": "passed"
+    },
+    {
+      "name": "12 短假走单级审批且员工撤回后完整释放余额",
+      "status": "passed"
+    },
+    {
+      "name": "13 主管驳回后归还占用并保留驳回原因",
+      "status": "passed"
+    },
+    {
+      "name": "14 员工尝试修改公司政策被拒绝",
+      "status": "passed"
+    }
+  ],
+  "leaveExample": {
+    "initialDays": 10,
+    "from": "2026-11-02",
+    "to": "2026-11-05",
+    "excludedDate": "2026-11-03",
+    "chargedDays": 3,
+    "minutesPerDay": 480,
+    "remainingDays": 7,
+    "balances": [
+      {
+        "name": "申请前",
+        "available": 10,
+        "reserved": 0,
+        "used": 0
+      },
+      {
+        "name": "提交／主管通过",
+        "available": 7,
+        "reserved": 3,
+        "used": 0
+      },
+      {
+        "name": "HR终审后",
+        "available": 7,
+        "reserved": 0,
+        "used": 3
+      }
+    ]
+  },
+  "financeExample": {
+    "currency": "SGD",
+    "salary": 3000,
+    "approvedOvertimeHours": 2,
+    "overtime": 40,
+    "manualReimbursementLine": 50,
+    "gross": 3090,
+    "advanceRecovery": 200,
+    "net": 2890,
+    "afterExport": {
+      "paid": 0,
+      "reserved": 2890
+    },
+    "afterRecordingSubmission": {
+      "paid": 0,
+      "reserved": 2890
+    },
+    "afterReconciliation": {
+      "paid": 2890,
+      "reserved": 0,
+      "paymentRows": 1
+    },
+    "afterBankReturn": {
+      "paid": 0,
+      "reserved": 0,
+      "outstanding": 2890,
+      "canPrepareReplacementBatch": true
+    },
+    "limitations": "所有工资/加班金额是合成公司规则，不是法定费率；手工报销行不等于员工报销业务；银行模板是故意标明的合成CSV，不是DBS正式格式。"
+  },
+  "recommendedFlows": [
+    {
+      "name": "新公司与入职",
+      "steps": [
+        "公司／角色模板",
+        "组织与员工档案",
+        "工号发放",
+        "地点授权与派工",
+        "班表／日历",
+        "假期资格与额度",
+        "薪资规则",
+        "员工首次登录确认"
+      ],
+      "goal": "每步有负责人、就绪检查与缺项提醒。"
+    },
+    {
+      "name": "请假与例外",
+      "steps": [
+        "假期资格和材料规则",
+        "日历与额度",
+        "审批路线",
+        "预览并申请",
+        "主管／HR审批",
+        "余额与考勤落账",
+        "工资来源",
+        "补假／销假跨期更正"
+      ],
+      "goal": "不能把申请按钮可用当作审批、记账和后续更正全部完成。"
+    },
+    {
+      "name": "月度工资与支付",
+      "steps": [
+        "选发薪批次员工",
+        "核对规则及未批来源",
+        "批量计算与异常处理",
+        "独立复核",
+        "发布工资条",
+        "账户独立确认",
+        "银行提交与授权",
+        "回盘对账／退回重付"
+      ],
+      "goal": "计算、导出、记录提交与真实付款是不同状态。"
+    },
+    {
+      "name": "离职与结清",
+      "steps": [
+        "确认最后工作日／复聘关系",
+        "关闭未来派工和班次",
+        "处理未批申请",
+        "工资／假期／预支结清",
+        "处理人脸与账号权限",
+        "保留历史访问"
+      ],
+      "goal": "不能仅以雇佣记录ended替代离职完成。"
+    }
+  ],
+  "boundaries": [
+    {
+      "domain": "本轮验收范围",
+      "current": "完成核心业务动线审查，未修改业务源码。",
+      "notEstablished": "原始 Word 文档、32 张竞品截图及 181 项检查点未逐项重新验收；报告不代表产品全部完成，也不是所有平台、设备或浏览器组合验收。"
+    },
+    {
+      "domain": "招聘",
+      "current": "prospect人员档案与护照/IPA建档、准证申请管理。",
+      "notEstablished": "职位需求、简历筛选、面试、offer的完整ATS流程；本次未找到相应生产业务入口。应按原需求决定是否属于必交范围。"
+    },
+    {
+      "domain": "医疗与员工档案变更",
+      "current": "主干有普通medical记录、受权限控制的medical/mc文件和人员资料编辑。",
+      "notEstablished": "work/next-business中的独立医疗材料、加密/轮换、员工资料变更申请和生命周期候选未挂载为生产路由，不能因为本地有源码认定完成。"
+    },
+    {
+      "domain": "项目与工地",
+      "current": "主干支持工地、派工、班表与工时来源。",
+      "notEstablished": "完整项目立项、预算、成本结转、关闭/结清流程不等于工地表单，需由原需求与财务组核对。"
+    },
+    {
+      "domain": "候选代码",
+      "current": "原检查点与本地备份保留未接入候选。",
+      "notEstablished": "work/目录有源码不代表生产路由、权限和客户端业务已经接通。"
+    },
+    {
+      "domain": "工资与银行",
+      "current": "显式公司规则、内部工资账本、导出及手工对账可用。",
+      "notEstablished": "没有自动法定缴费与银行真实验收结论；合成工资和CSV不可作为外部正式规格。"
+    },
+    {
+      "domain": "多租户角色",
+      "current": "固定六种基础角色及有限可配置权限；已有成员可切换公司。",
+      "notEstablished": "不是任意角色权限引擎，也不是无授权自助加入公司。"
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "label": "请假真实HTTP · 14步",
+      "path": "docs/business-journey-2026-10-29/evidence/http-journey-result.json"
+    },
+    {
+      "label": "请假回归 · 106项",
+      "path": "work/business-journey-20261029/leave/existing-tests.log"
+    },
+    {
+      "label": "财务业务评估",
+      "path": "work/business-journey-20261029/finance/assessment.json"
+    },
+    {
+      "label": "财务11步金额动线",
+      "path": "work/business-journey-20261029/finance/journey-1793258423492.json"
+    },
+    {
+      "label": "晚补假／销假双分支",
+      "path": "work/business-journey-20261029/finance/late-leave-1793258853725.json"
+    },
+    {
+      "label": "人员与考勤动线",
+      "path": "work/business-journey-20261029/people-time/journey-audit.json"
+    },
+    {
+      "label": "离职行为观察",
+      "path": "work/business-journey-20261029/people-time/offboarding-transition-observation.json"
+    },
+    {
+      "label": "租户与客户端评估",
+      "path": "work/business-journey-20261029/tenant-clients/report-6cf5318.json"
+    },
+    {
+      "label": "租户与通知回归 · 153项",
+      "path": "work/business-journey-20261029/tenant-clients/node-journeys-20261029.log"
+    },
+    {
+      "label": "网页跨角色操作 · 9通过／1缺口",
+      "path": "docs/business-journey-2026-10-29/evidence/browser-journey-result.json"
+    },
+    {
+      "label": "政策默认值／资格限定观察",
+      "path": "docs/business-journey-2026-10-29/evidence/policy-default-observation-1793259775945.json"
+    }
+  ],
+  "browserProgress": {
+    "status": "partial",
+    "metric": "9 / 10",
+    "note": "网页正常请假主线通过；通知中心漏掉请假待办。",
+    "intro": "网页申请为2026年11月16日至18日，1440分钟，使用v2两级审批并已批准。HTTP与网页两条三天申请合计已用2880分钟（6天）、占用0、可用1920分钟（4天），初始额度4800分钟（10天）。",
+    "events": [
+      {
+        "name": "管理员保存新草稿并发布审批流程v2",
+        "done": true
+      },
+      {
+        "name": "员工搜索公司，使用工号登录并提交三天申请",
+        "done": true,
+        "caption": "预览1440分钟；主管 → HR 两级审批；既有申请保留v1。"
+      },
+      {
+        "name": "主管批准后转HR；HR终审后为已批准",
+        "done": true,
+        "caption": "历史显示两阶段审批人和意见，余额占用清零。"
+      },
+      {
+        "name": "余额与11月团队日历核对",
+        "done": true,
+        "caption": "2、4、5、16、17、18日显示已批准；11月3日非工作日没有扣假记录，日历不展示申请事由。"
+      },
+      {
+        "name": "失败：主管通知中心没有请假待办",
+        "done": false,
+        "failed": true,
+        "caption": "列表存在待审批申请时通知中心显示0，需要手动进入请假列表。"
+      }
+    ],
+    "screenshots": [
+      {
+        "label": "已发布流程v2",
+        "path": "docs/business-journey-2026-10-29/evidence/web-workflow-v2.png"
+      },
+      {
+        "label": "员工申请预览",
+        "path": "docs/business-journey-2026-10-29/evidence/web-employee-preview.png"
+      },
+      {
+        "label": "主管审批后阶段",
+        "path": "docs/business-journey-2026-10-29/evidence/web-supervisor-approved-stage.png"
+      },
+      {
+        "label": "两级审批历史",
+        "path": "docs/business-journey-2026-10-29/evidence/web-final-approved-history.png"
+      },
+      {
+        "label": "最终余额",
+        "path": "docs/business-journey-2026-10-29/evidence/web-final-balance.png"
+      },
+      {
+        "label": "团队日历",
+        "path": "docs/business-journey-2026-10-29/evidence/web-final-calendar.png"
+      },
+      {
+        "label": "缺口：待审批但通知为0",
+        "path": "docs/business-journey-2026-10-29/evidence/web-pending-leave-notification-empty.png"
+      }
+    ]
+  }
+}

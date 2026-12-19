@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+const base = process.env.M3B1_FINAL_BASE;
+assert.equal(base, 'http://127.0.0.1:3198');
+const dir = 'work/m3b1/android';
+const state = JSON.parse(readFileSync(`${dir}/fixture-private.json`, 'utf8'));
+const cases = JSON.parse(readFileSync(`${dir}/cases.json`, 'utf8'));
+assert.equal(cases.companyId, state.companies.android.companyId);
+const rows = [];
+for (const [label, row] of [['old012Upgrade', cases.oldMonth], ['ackZh', cases.ack.zh], ['ackEn', cases.ack.en], ['recoveryZh', cases.recovery.zh], ['recoveryEnWithdrawn', cases.recovery.en]]) {
+  const res = await fetch(`${base}/api/hr/payroll-windows?${new URLSearchParams({companyId: cases.companyId, view:'payroll',scope:'mine',id:row.payrollId})}`, {
+    headers: {Origin:base,Cookie:state.accounts.employee.cookie}, signal:AbortSignal.timeout(30000)
+  });
+  if (label === 'recoveryEnWithdrawn') {
+    assert.equal(res.status,404);rows.push({label,hidden:true,status:res.status});continue;
+  }
+  assert.equal(res.status,200,'Employee exact read must remain authorized');
+  const envelope=await res.json();assert.equal(envelope.code,0);const d=envelope.data;
+  assert.equal(d.publication.id,row.publicationId);assert.equal(d.publication.contentVersion,row.contentVersion);
+  assert.equal(d.publication.acknowledgement.meaning,'read_only');assert.ok(d.publication.acknowledgement.acknowledgedAt);
+  rows.push({label,payrollId:d.id,publicationId:d.publication.id,contentVersion:d.publication.contentVersion,acknowledgedAt:d.publication.acknowledgement.acknowledgedAt,meaning:d.publication.acknowledgement.meaning});
+}
+const proof={scope:'Final candidate2 readonly actual HTTP after native execution; does not reexecute acknowledge or claim native assertions',serverCandidate:'candidate2',hostPort:3198,rows};
+writeFileSync(`${dir}/final-candidate2-ack-readback.json`,JSON.stringify(proof,null,2)+'\n','utf8');
+console.log(JSON.stringify({status:'passed',assertions:rows.length,scope:proof.scope}));

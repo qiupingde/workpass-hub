@@ -1,0 +1,22 @@
+{
+  "policy": [
+    {
+      "mode": "review",
+      "version": 2
+    }
+  ],
+  "audit": [
+    {
+      "action": "attendance.face-policy.save",
+      "reason": "",
+      "before_json": "{\"mode\":\"automatic\",\"version\":1}",
+      "after_json": "{\"mode\":\"review\",\"version\":2}"
+    },
+    {
+      "action": "attendance.face-policy.save",
+      "reason": "隔离测试：确认现有自动模式",
+      "before_json": "{\"mode\":\"automatic\",\"version\":0}",
+      "after_json": "{\"mode\":\"automatic\",\"version\":1}"
+    }
+  ]
+}

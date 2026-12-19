@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync} from 'node:fs';
+const before=JSON.parse(readFileSync('work/m2c3d/build-candidate3-manifest.json','utf8')),after=JSON.parse(readFileSync('work/m2c3d/build-candidate4-manifest.json','utf8'));
+const old=new Map(before.sources.map(x=>[x.path,x.sha256])),changed=after.sources.filter(x=>old.get(x.path)!==x.sha256);
+const allowed=new Set(['src/modules/hr/leave.ts','src/modules/hr/leave-entitlements/leave-projection.ts','src/config/db/hr-leave-management-schema.ts']);
+for(const x of changed)assert.ok(x.path.startsWith('src/blocks/')||x.path.startsWith('messages/')||allowed.has(x.path),'Unexpected C3-C4 runtime change: '+x.path);
+const oldHash='431d305bcdf797a42c5139bb430751e105b01186c32e1692cdac340cbd421a54',newHash='005814efc56e13b89b2116b269a963799a0f445fcbf5d74d880915cfa08563f1';
+const normalize=x=>x.replaceAll('\r\n','\n');
+assert.equal(normalize(readFileSync('pnpm-lock.yaml','utf8')),normalize(execFileSync('git',['show','HEAD:pnpm-lock.yaml'],{encoding:'utf8'})).replaceAll(oldHash,newHash),'Unrelated dependency resolutions must not change');
+const result={from:'candidate3',to:'candidate4',fromArtifact:before.artifact.sortedFileManifestSha256,toArtifact:after.artifact.sortedFileManifestSha256,changedRuntimeSources:changed,unchangedFundingMutations:true,addedReadProjection:'canRequestRevocation and minimal currently-authorized revocation link in M1 exact/paged reads',schemaChange:'Same closure invariant, spelling matches incremental ADD COLUMN CHECK',dependencyChange:'Only existing drizzle-kit patch hash; no dependency versions upgraded',limitations:'C3 HTTP writes keep their original candidate attribution. C4 adds independent exact-row HTTP and actual client acceptance; the full HR suite is separately executed against frozen C4 inputs.'};
+writeFileSync('work/m2c3d/candidate3-to-candidate4.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({changedSources:changed.length,dependencyVersionsUnchanged:true,fundingMutationSourcesUnchanged:true}));

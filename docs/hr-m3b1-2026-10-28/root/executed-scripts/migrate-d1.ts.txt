@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { useLocalD1 } from '../../tests/helpers/local-d1';
+
+const label = process.argv[2];
+const migrationPath = process.argv[3];
+assert.match(label ?? '', /^candidate[1-9][0-9]*$/);
+assert.match(migrationPath ?? '', /^migrations\/d1\/0014_[a-z_]+\.sql$/);
+const directory = resolve(`work/m3b1/d1-migration-${label}`);
+assert.ok(!existsSync(directory), 'Retain earlier migration attempts.');
+mkdirSync(directory, {recursive:true});
+const sha = (path:string) => createHash('sha256').update(readFileSync(path)).digest('hex');
+const baseline = resolve('work/m3b1/baseline-m3a.db');
+const baselineHash = sha(baseline);
+const migration = readFileSync(migrationPath, 'utf8');
+const statements = migration.split('--> statement-breakpoint').map(s => s.replace(/^--.*$/gm,'').trim()).filter(Boolean);
+const expectedTables = ['hr_payroll_window', 'hr_payroll_window_month', 'hr_payroll_month_component', 'hr_payroll_component_allocation'];
+assert.equal(statements.filter(s => /^CREATE TABLE\s/i.test(s)).length, 4);
+const dispose = await useLocalD1(directory, `file:${baseline.replaceAll('\\','/')}`);
+const d1 = (globalThis as any).__CF_ENV__.DB;
+const all = async (sql:string, ...args:unknown[]) => (await d1.prepare(sql).bind(...args).all()).results as Record<string,unknown>[];
+const run = async (sql:string, ...args:unknown[]) => d1.prepare(sql).bind(...args).run();
+const quote = (s:string) => '"'+s.replaceAll('"','""')+'"';
+const normalize = (rows:Record<string,unknown>[]) => rows.map(r => JSON.stringify(r)).sort();
+let result: Record<string, unknown> | undefined;
+try {
+  const tables = (await all("select name from sqlite_master where type='table' and name not like 'sqlite_%' and name not like '_cf_%' order by name")).map(r=>String(r.name));
+  // The helper copies schema only; assert there are no application rows before fixtures.
+  for (const table of tables) assert.equal(Number((await all(`select count(*) n from ${quote(table)}`))[0].n),0,table);
+  const now = 1793145600000;
+  await run('insert into hr_company(id,name,created_at,updated_at) values (?,?,?,?)','m3b1-migration-company','Synthetic migration company',now,now);
+  await run('insert into hr_person(id,company_id,full_name,created_at,updated_at,created_by) values (?,?,?,?,?,?)','m3b1-migration-person','m3b1-migration-company','Synthetic migration person',now,now,'synthetic-actor');
+  for (const [id,mode,period] of [['old-legacy-a','legacy_manual','2026-10'],['old-legacy-b','legacy_manual','2026-10'],['old-source','source','2026-09']]) {
+    await run('insert into hr_payroll(id,company_id,person_id,period,mode,gross_cents,other_deductions_cents,paid_cents,status,lines_json,snapshot_json,created_at,updated_at,created_by) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',id,'m3b1-migration-company','m3b1-migration-person',period,mode,123456,123,10000,'approved','[{"historical":"preserve whitespace and text"}]','{ "syntheticHistory" : "原核定，不回填" }',now,now,'synthetic-creator');
+  }
+  await run('insert into hr_payment(id,company_id,person_id,payroll_id,kind,amount_cents,paid_on,method,created_at,updated_at,created_by) values (?,?,?,?,?,?,?,?,?,?,?)','old-payment','m3b1-migration-company','m3b1-migration-person','old-source','payroll_payment',10000,'2026-10-01','bank',now,now,'synthetic-finance');
+  await run('insert into hr_payroll_calculation(id,company_id,person_id,payroll_id,revision,source_fingerprint,intent_fingerprint,input_json,source_json,result_json,created_at,created_by) values (?,?,?,?,?,?,?,?,?,?,?,?)','old-calculation','m3b1-migration-company','m3b1-migration-person','old-source',1,'a'.repeat(64),'b'.repeat(64),'{"period":"2026-09"}','{ "source" : "synthetic frozen" }','{ "saved" : 123456 }',now,'synthetic-creator');
+  await run('update hr_payroll set current_calculation_id=? where id=?','old-calculation','old-source');
+  await run('insert into hr_payroll_publication(id,company_id,person_id,payroll_id,calculation_id,revision,published_at,published_by) values (?,?,?,?,?,?,?,?)','old-publication','m3b1-migration-company','m3b1-migration-person','old-source','old-calculation',1,now,'synthetic-finance');
+  await run('insert into hr_payroll_acknowledgement(id,company_id,person_id,user_id,publication_id,publication_version,acknowledged_at,request_key) values (?,?,?,?,?,?,?,?)','old-ack','m3b1-migration-company','m3b1-migration-person','synthetic-employee','old-publication',1,now,'synthetic-migration-ack');
+  const columns: Record<string,string[]> = {};
+  for (const table of tables) columns[table] = (await all(`pragma table_info(${quote(table)})`)).map(r=>String(r.name));
+  const snapshot = async () => {
+    const value:Record<string,string[]>={};
+    for (const table of tables) value[table]=normalize(await all(`select ${columns[table].map(quote).join(',')} from ${quote(table)}`));
+    return value;
+  };
+  const schema = async () => normalize(await all("select type,name,tbl_name,sql from sqlite_master where sql is not null order by type,name"));
+  const before = await snapshot(), schemaBefore=await schema();
+  await assert.rejects(d1.batch([...statements,'insert into __m3b1_forced_missing_table(id) values (1)'].map(sql=>d1.prepare(sql))));
+  assert.deepEqual(await schema(),schemaBefore);
+  assert.deepEqual(await snapshot(),before);
+  await d1.batch(statements.map(sql=>d1.prepare(sql)));
+  assert.deepEqual(await snapshot(),before);
+  for (const table of expectedTables) assert.equal(Number((await all(`select count(*) n from ${quote(table)}`))[0].n),0);
+  assert.equal(Number((await all('select count(*) n from hr_payroll where window_id is not null'))[0].n),0);
+  const schemaAfter=await schema();
+  await assert.rejects(d1.batch(statements.map(sql=>d1.prepare(sql))));
+  assert.deepEqual(await schema(),schemaAfter);
+  assert.deepEqual(await snapshot(),before);
+  const insertWindow = 'insert into hr_payroll_window(id,company_id,person_id,kind,start_on,end_on,posting_month,scheduled_pay_on,fixed_allowance_posting,timezone,created_at,updated_at,created_by) values (?,?,?,?,?,?,?,?,?,?,?,?,?)';
+  const windowArgs = ['synthetic-window','m3b1-migration-company','m3b1-migration-person','regular','2026-10-01','2026-10-15','2026-10','2026-10-20','month_end','Asia/Singapore',now,now,'synthetic-finance'];
+  let rejectedConstraints=0;
+  for (const [index,value] of [[4,'2026-02-30'],[5,'2026-11-01'],[5,'2026-09-30'],[6,'2026-13'],[3,'supplement'],[8,'automatic']] as const) {
+    const args=[...windowArgs]; args[index]=value;
+    await assert.rejects(run(insertWindow,...args)); rejectedConstraints++;
+  }
+  await assert.rejects(d1.batch([d1.prepare(insertWindow).bind(...windowArgs),d1.prepare("update hr_payroll set window_id='missing-window' where id='old-source'")]));
+  assert.equal(Number((await all('select count(*) n from hr_payroll_window'))[0].n),0);
+  assert.deepEqual(await snapshot(),before);
+  assert.equal((await all('pragma foreign_key_check')).length,0);
+  assert.equal(sha(baseline),baselineHash);
+  result={status:'passed',mode:'real local workerd D1; schema-only predecessor plus synthetic data',
+    copiedApplicationRows:0,oldApplicationTableCount:tables.length,statementCount:statements.length,newTables:expectedTables,
+    legacyDuplicatePayrollsPreserved:true,sourcePayrollPublicationAckPaymentPreserved:true,
+    existingColumnsAndJsonUnchanged:true,oldWindowReferencesNull:true,newTablesEmpty:true,
+    lastStepFailureRollsBackAllDdl:true,repeatedMigrationRejectedWithoutChanges:true,
+    rejectedWindowConstraintInputs:rejectedConstraints,foreignKeyFailureRollsBackValidPriorInsert:true,
+    foreignKeyViolations:0,baselineSha256:baselineHash,baselineUnchanged:true,
+    migrationPath,migrationSha256:sha(migrationPath),scriptSha256:sha('work/m3b1/migrate-d1.ts'),productionDeployment:false};
+} finally {await dispose();}
+
+// Workerd does not expose SQLite integrity_check through D1. Verify its stopped,
+// persisted local SQLite file directly, without changing the database.
+function sqlitePaths(path:string):string[] {
+  return readdirSync(path,{withFileTypes:true}).flatMap(entry => {
+    const child=join(path,entry.name);
+    return entry.isDirectory()?sqlitePaths(child):entry.name.endsWith('.sqlite')?[child]:[];
+  });
+}
+const files=sqlitePaths(join(directory,'d1'));
+const appFiles=files.filter(file=>JSON.parse(execFileSync(resolve('work/face-verifier/venv/Scripts/python.exe'),['-c',
+  "import json,sqlite3,sys; from pathlib import Path; c=sqlite3.connect(Path(sys.argv[1]).as_uri()+'?mode=ro',uri=True); print(json.dumps(bool(c.execute(\"select 1 from sqlite_master where type='table' and name='hr_payroll'\").fetchone()))); c.close()",file],{encoding:'utf8'})));
+assert.equal(appFiles.length,1);
+const fileHashBefore=sha(appFiles[0]);
+const verification=JSON.parse(execFileSync(resolve('work/face-verifier/venv/Scripts/python.exe'),['-c',
+  "import json,sqlite3,sys; from pathlib import Path; c=sqlite3.connect(Path(sys.argv[1]).as_uri()+'?mode=ro',uri=True); print(json.dumps({'integrity':c.execute('pragma integrity_check').fetchall(),'foreignKeys':c.execute('pragma foreign_key_check').fetchall()})); c.close()",
+  appFiles[0]],{encoding:'utf8'}));
+assert.deepEqual(verification.integrity,[['ok']]);
+assert.deepEqual(verification.foreignKeys,[]);
+assert.equal(sha(appFiles[0]),fileHashBefore);
+result!.integrityAfterWorkerdStopped='ok';
+result!.readonlyIntegrityProbeLeftFileBytesUnchanged=true;
+writeFileSync(join(directory,'result.json'),JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result));

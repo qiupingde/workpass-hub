@@ -1,0 +1,2891 @@
+{
+  "scope": "Independent arithmetic model, not product/DB/legal tests.",
+  "cases": [
+    {
+      "name": "unpaid_original_reduction_then_exact_payment",
+      "seed": {
+        "E": 1000
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -100,
+                "O": 0,
+                "I": 0,
+                "P": -100,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 900,
+            "R": 0,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 901
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "overpayment"
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 900,
+            "R": 0,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 900,
+                "I": 0,
+                "P": -900,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 900,
+            "I": 0,
+            "N": 900,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 900,
+        "A": 0,
+        "T": 900,
+        "O": 900,
+        "I": 0,
+        "N": 900,
+        "P": 0,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "partial_original_pay_reduce_across_cash_baseline",
+      "seed": {
+        "E": 1000,
+        "paid": 600
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 500
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -500,
+                "O": 0,
+                "I": 0,
+                "P": -400,
+                "R": 100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 500,
+            "A": 0,
+            "T": 500,
+            "O": 600,
+            "I": 0,
+            "N": 600,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 100
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 100,
+                "P": 0,
+                "R": -100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 500,
+            "A": 0,
+            "T": 500,
+            "O": 600,
+            "I": 100,
+            "N": 500,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 500,
+        "A": 0,
+        "T": 500,
+        "O": 600,
+        "I": 100,
+        "N": 500,
+        "P": 0,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "unpaid_prior_positive_correction_is_released_first",
+      "seed": {
+        "E": 1000,
+        "paid": 1000
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 1200
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": 200,
+                "O": 0,
+                "I": 0,
+                "P": 200,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 1200,
+            "A": 0,
+            "T": 1200,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 200,
+            "R": 0,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "targetE": 1100
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": -100,
+                "O": 0,
+                "I": 0,
+                "P": -100,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 1100,
+            "A": 0,
+            "T": 1100,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 100,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 1100,
+        "A": 0,
+        "T": 1100,
+        "O": 1000,
+        "I": 0,
+        "N": 1000,
+        "P": 100,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "uncollected_negative_then_positive_no_new_cash",
+      "seed": {
+        "E": 1000,
+        "paid": 1000
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -100,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "targetE": 1000
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": 100,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": -100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 1000,
+        "A": 0,
+        "T": 1000,
+        "O": 1000,
+        "I": 0,
+        "N": 1000,
+        "P": 0,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "partly_refunded_negative_then_restore_creates_only_refunded_payable",
+      "seed": {
+        "E": 1000,
+        "paid": 1000
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -100,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 60
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 60,
+                "P": 0,
+                "R": -60,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 60,
+            "N": 940,
+            "P": 0,
+            "R": 40,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "targetE": 1000
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 4,
+              "effect": {
+                "E": 100,
+                "O": 0,
+                "I": 0,
+                "P": 60,
+                "R": -40,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 1000,
+            "I": 60,
+            "N": 940,
+            "P": 60,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        }
+      ],
+      "finalState": {
+        "E": 1000,
+        "A": 0,
+        "T": 1000,
+        "O": 1000,
+        "I": 60,
+        "N": 940,
+        "P": 60,
+        "R": 0,
+        "B": 0,
+        "version": 4
+      }
+    },
+    {
+      "name": "advance_fixed_even_when_target_below_advance",
+      "seed": {
+        "E": 1000,
+        "A": 800,
+        "paid": 200
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 700
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -300,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 300,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 700,
+            "A": 800,
+            "T": -100,
+            "O": 200,
+            "I": 0,
+            "N": 200,
+            "P": 0,
+            "R": 300,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 300
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 300,
+                "P": 0,
+                "R": -300,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 700,
+            "A": 800,
+            "T": -100,
+            "O": 200,
+            "I": 300,
+            "N": -100,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 700,
+        "A": 800,
+        "T": -100,
+        "O": 200,
+        "I": 300,
+        "N": -100,
+        "P": 0,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "payment_reversal_clears_recovery_before_payable",
+      "seed": {
+        "E": 1000,
+        "paid": 800
+      },
+      "steps": [
+        {
+          "requestKey": "p200",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 200
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "p200",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 200,
+                "I": 0,
+                "P": -200,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "targetE": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": -100,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "payment_reverse",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "ref": "p200"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 4,
+              "effect": {
+                "E": 0,
+                "O": -200,
+                "I": 0,
+                "P": 100,
+                "R": -100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 800,
+            "I": 0,
+            "N": 800,
+            "P": 100,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "payment_reverse",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 4,
+            "ref": "p200"
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "cash_already_reversed"
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 800,
+            "I": 0,
+            "N": 800,
+            "P": 100,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        }
+      ],
+      "finalState": {
+        "E": 900,
+        "A": 0,
+        "T": 900,
+        "O": 800,
+        "I": 0,
+        "N": 800,
+        "P": 100,
+        "R": 0,
+        "B": 0,
+        "version": 4
+      }
+    },
+    {
+      "name": "refund_reversal_clears_payable_before_recovery",
+      "seed": {
+        "E": 1000,
+        "paid": 1000
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 800
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -200,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 200,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 800,
+            "A": 0,
+            "T": 800,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 200,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "r200",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 200
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "r200",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 200,
+                "P": 0,
+                "R": -200,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 800,
+            "A": 0,
+            "T": 800,
+            "O": 1000,
+            "I": 200,
+            "N": 800,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "targetE": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 4,
+              "effect": {
+                "E": 100,
+                "O": 0,
+                "I": 0,
+                "P": 100,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 200,
+            "N": 800,
+            "P": 100,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "cash_refund_reverse",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 4,
+            "ref": "r200"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-4",
+              "version": 5,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": -200,
+                "P": -100,
+                "R": 100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 5
+          }
+        },
+        {
+          "requestKey": "step-5",
+          "command": {
+            "kind": "cash_refund_reverse",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 5,
+            "ref": "r200"
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "cash_already_reversed"
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 5
+          }
+        }
+      ],
+      "finalState": {
+        "E": 900,
+        "A": 0,
+        "T": 900,
+        "O": 1000,
+        "I": 0,
+        "N": 1000,
+        "P": 0,
+        "R": 100,
+        "B": 0,
+        "version": 5
+      }
+    },
+    {
+      "name": "reservation_blocks_entire_revaluation_and_cash_reversals",
+      "seed": {
+        "E": 1000,
+        "paid": 100
+      },
+      "steps": [
+        {
+          "requestKey": "b400",
+          "command": {
+            "kind": "bank_reserve",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 400
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "b400",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": 400
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 100,
+            "I": 0,
+            "N": 100,
+            "P": 900,
+            "R": 0,
+            "B": 400,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "targetE": 1100
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "bank_reserved"
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 100,
+            "I": 0,
+            "N": 100,
+            "P": 900,
+            "R": 0,
+            "B": 400,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "payment_reverse",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "ref": "original-payment"
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "bank_reserved"
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 100,
+            "I": 0,
+            "N": 100,
+            "P": 900,
+            "R": 0,
+            "B": 400,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 501
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "overpayment"
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 100,
+            "I": 0,
+            "N": 100,
+            "P": 900,
+            "R": 0,
+            "B": 400,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-5",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 500
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-5",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 500,
+                "I": 0,
+                "P": -500,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 600,
+            "I": 0,
+            "N": 600,
+            "P": 400,
+            "R": 0,
+            "B": 400,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-6",
+          "command": {
+            "kind": "bank_release",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "ref": "b400"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-6",
+              "version": 4,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": -400
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 600,
+            "I": 0,
+            "N": 600,
+            "P": 400,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        },
+        {
+          "requestKey": "step-7",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 4,
+            "targetE": 500
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-7",
+              "version": 5,
+              "effect": {
+                "E": -500,
+                "O": 0,
+                "I": 0,
+                "P": -400,
+                "R": 100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 500,
+            "A": 0,
+            "T": 500,
+            "O": 600,
+            "I": 0,
+            "N": 600,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 5
+          }
+        }
+      ],
+      "finalState": {
+        "E": 500,
+        "A": 0,
+        "T": 500,
+        "O": 600,
+        "I": 0,
+        "N": 600,
+        "P": 0,
+        "R": 100,
+        "B": 0,
+        "version": 5
+      }
+    },
+    {
+      "name": "bank_exact_settlement_and_reopen_preserve_instruction_amount",
+      "seed": {
+        "E": 1000
+      },
+      "steps": [
+        {
+          "requestKey": "b",
+          "command": {
+            "kind": "bank_reserve",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 1000
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "b",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": 1000
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 1000,
+            "R": 0,
+            "B": 1000,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "bp",
+          "command": {
+            "kind": "bank_settle",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "ref": "b"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "bp",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 1000,
+                "I": 0,
+                "P": -1000,
+                "R": 0,
+                "B": -1000
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "payment_reverse",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "ref": "bp"
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "wrong_bank_path"
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "b2",
+          "command": {
+            "kind": "bank_reopen",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "ref": "bp"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "b2",
+              "version": 4,
+              "effect": {
+                "E": 0,
+                "O": -1000,
+                "I": 0,
+                "P": 1000,
+                "R": 0,
+                "B": 1000
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 1000,
+            "R": 0,
+            "B": 1000,
+            "version": 4
+          }
+        },
+        {
+          "requestKey": "step-5",
+          "command": {
+            "kind": "bank_release",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 4,
+            "ref": "b2"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-5",
+              "version": 5,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": -1000
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 1000,
+            "R": 0,
+            "B": 0,
+            "version": 5
+          }
+        },
+        {
+          "requestKey": "step-6",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 5,
+            "targetE": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-6",
+              "version": 6,
+              "effect": {
+                "E": -100,
+                "O": 0,
+                "I": 0,
+                "P": -100,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 900,
+            "R": 0,
+            "B": 0,
+            "version": 6
+          }
+        }
+      ],
+      "finalState": {
+        "E": 900,
+        "A": 0,
+        "T": 900,
+        "O": 0,
+        "I": 0,
+        "N": 0,
+        "P": 900,
+        "R": 0,
+        "B": 0,
+        "version": 6
+      }
+    },
+    {
+      "name": "bank_reopen_after_lower_target_rejects_invalid_original_reserve",
+      "seed": {
+        "E": 1000
+      },
+      "steps": [
+        {
+          "requestKey": "b",
+          "command": {
+            "kind": "bank_reserve",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 1000
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "b",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": 1000
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 1000,
+            "R": 0,
+            "B": 1000,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "bp",
+          "command": {
+            "kind": "bank_settle",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "ref": "b"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "bp",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 1000,
+                "I": 0,
+                "P": -1000,
+                "R": 0,
+                "B": -1000
+              }
+            }
+          },
+          "state": {
+            "E": 1000,
+            "A": 0,
+            "T": 1000,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "targetE": 900
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 4,
+              "effect": {
+                "E": -100,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 100,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 4
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "bank_reopen",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 4,
+            "ref": "bp"
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "reopened_instruction_exceeds_payable"
+          },
+          "state": {
+            "E": 900,
+            "A": 0,
+            "T": 900,
+            "O": 1000,
+            "I": 0,
+            "N": 1000,
+            "P": 0,
+            "R": 100,
+            "B": 0,
+            "version": 4
+          }
+        }
+      ],
+      "finalState": {
+        "E": 900,
+        "A": 0,
+        "T": 900,
+        "O": 1000,
+        "I": 0,
+        "N": 1000,
+        "P": 0,
+        "R": 100,
+        "B": 0,
+        "version": 4
+      }
+    },
+    {
+      "name": "refund_overcollection_and_unknown_reference",
+      "seed": {
+        "E": 100,
+        "paid": 100
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 80
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -20,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 20,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 80,
+            "A": 0,
+            "T": 80,
+            "O": 100,
+            "I": 0,
+            "N": 100,
+            "P": 0,
+            "R": 20,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 21
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "overcollection"
+          },
+          "state": {
+            "E": 80,
+            "A": 0,
+            "T": 80,
+            "O": 100,
+            "I": 0,
+            "N": 100,
+            "P": 0,
+            "R": 20,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 20
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 20,
+                "P": 0,
+                "R": -20,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 80,
+            "A": 0,
+            "T": 80,
+            "O": 100,
+            "I": 20,
+            "N": 80,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "amount": 1
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "overcollection"
+          },
+          "state": {
+            "E": 80,
+            "A": 0,
+            "T": 80,
+            "O": 100,
+            "I": 20,
+            "N": 80,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-5",
+          "command": {
+            "kind": "cash_refund_reverse",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "ref": "absent"
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "cash_not_found"
+          },
+          "state": {
+            "E": 80,
+            "A": 0,
+            "T": 80,
+            "O": 100,
+            "I": 20,
+            "N": 80,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 80,
+        "A": 0,
+        "T": 80,
+        "O": 100,
+        "I": 20,
+        "N": 80,
+        "P": 0,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "zero_negative_and_boolean_cash_amounts_rejected",
+      "seed": {
+        "E": 10
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 0
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "invalid_integer"
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 1
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": -1
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "invalid_integer"
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 1
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": true
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "invalid_integer"
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 1
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": -1
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "invalid_integer"
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 1
+          }
+        }
+      ],
+      "finalState": {
+        "E": 10,
+        "A": 0,
+        "T": 10,
+        "O": 0,
+        "I": 0,
+        "N": 0,
+        "P": 10,
+        "R": 0,
+        "B": 0,
+        "version": 1
+      }
+    },
+    {
+      "name": "unknown_success_replay_precedes_new_version_but_changed_body_rejects",
+      "seed": {
+        "E": 10
+      },
+      "steps": [
+        {
+          "requestKey": "unknown",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 3
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "unknown",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 3,
+                "I": 0,
+                "P": -3,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 3,
+            "I": 0,
+            "N": 3,
+            "P": 7,
+            "R": 0,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "targetE": 8
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": -2,
+                "O": 0,
+                "I": 0,
+                "P": -2,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 8,
+            "A": 0,
+            "T": 8,
+            "O": 3,
+            "I": 0,
+            "N": 3,
+            "P": 5,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "unknown",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 3
+          },
+          "outcome": {
+            "status": "replay",
+            "result": {
+              "eventId": "unknown",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 3,
+                "I": 0,
+                "P": -3,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 8,
+            "A": 0,
+            "T": 8,
+            "O": 3,
+            "I": 0,
+            "N": 3,
+            "P": 5,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "unknown",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 4
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "key_payload_changed"
+          },
+          "state": {
+            "E": 8,
+            "A": 0,
+            "T": 8,
+            "O": 3,
+            "I": 0,
+            "N": 3,
+            "P": 5,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-5",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 1
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "stale_version"
+          },
+          "state": {
+            "E": 8,
+            "A": 0,
+            "T": 8,
+            "O": 3,
+            "I": 0,
+            "N": 3,
+            "P": 5,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 8,
+        "A": 0,
+        "T": 8,
+        "O": 3,
+        "I": 0,
+        "N": 3,
+        "P": 5,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "cross_lineage_and_advance_mutation_not_accepted",
+      "seed": {
+        "E": 10,
+        "A": 4
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "different-original",
+            "expectedVersion": 1,
+            "targetE": 7
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "wrong_lineage"
+          },
+          "state": {
+            "E": 10,
+            "A": 4,
+            "T": 6,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 6,
+            "R": 0,
+            "B": 0,
+            "version": 1
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 7,
+            "A": 0
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "unknown_or_missing_field"
+          },
+          "state": {
+            "E": 10,
+            "A": 4,
+            "T": 6,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 6,
+            "R": 0,
+            "B": 0,
+            "version": 1
+          }
+        }
+      ],
+      "finalState": {
+        "E": 10,
+        "A": 4,
+        "T": 6,
+        "O": 0,
+        "I": 0,
+        "N": 0,
+        "P": 6,
+        "R": 0,
+        "B": 0,
+        "version": 1
+      }
+    },
+    {
+      "name": "capacity_rejection_is_atomic_not_partial",
+      "seed": {
+        "E": 10,
+        "bound": 10
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 10
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 10,
+                "I": 0,
+                "P": -10,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 10,
+            "I": 0,
+            "N": 10,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "targetE": 0
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": -10,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 10,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 0,
+            "A": 0,
+            "T": 0,
+            "O": 10,
+            "I": 0,
+            "N": 10,
+            "P": 0,
+            "R": 10,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "amount": 10
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 4,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 10,
+                "P": 0,
+                "R": -10,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 0,
+            "A": 0,
+            "T": 0,
+            "O": 10,
+            "I": 10,
+            "N": 0,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 4,
+            "targetE": 10
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-4",
+              "version": 5,
+              "effect": {
+                "E": 10,
+                "O": 0,
+                "I": 0,
+                "P": 10,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 10,
+            "I": 10,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 5
+          }
+        },
+        {
+          "requestKey": "step-5",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 5,
+            "amount": 10
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "capacity"
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 10,
+            "I": 10,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 5
+          }
+        }
+      ],
+      "finalState": {
+        "E": 10,
+        "A": 0,
+        "T": 10,
+        "O": 10,
+        "I": 10,
+        "N": 0,
+        "P": 10,
+        "R": 0,
+        "B": 0,
+        "version": 5
+      }
+    },
+    {
+      "name": "large_exact_integer_no_int32_wrap",
+      "seed": {
+        "E": 3100000000
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 3000000000
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 3000000000,
+                "I": 0,
+                "P": -3000000000,
+                "R": 0,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 3100000000,
+            "A": 0,
+            "T": 3100000000,
+            "O": 3000000000,
+            "I": 0,
+            "N": 3000000000,
+            "P": 100000000,
+            "R": 0,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-2",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "targetE": 2900000000
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-2",
+              "version": 3,
+              "effect": {
+                "E": -200000000,
+                "O": 0,
+                "I": 0,
+                "P": -100000000,
+                "R": 100000000,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 2900000000,
+            "A": 0,
+            "T": 2900000000,
+            "O": 3000000000,
+            "I": 0,
+            "N": 3000000000,
+            "P": 0,
+            "R": 100000000,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "amount": 100000000
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 4,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 100000000,
+                "P": 0,
+                "R": -100000000,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 2900000000,
+            "A": 0,
+            "T": 2900000000,
+            "O": 3000000000,
+            "I": 100000000,
+            "N": 2900000000,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        }
+      ],
+      "finalState": {
+        "E": 2900000000,
+        "A": 0,
+        "T": 2900000000,
+        "O": 3000000000,
+        "I": 100000000,
+        "N": 2900000000,
+        "P": 0,
+        "R": 0,
+        "B": 0,
+        "version": 4
+      }
+    },
+    {
+      "name": "bank_excess_and_double_settlement_zero_extra_cash",
+      "seed": {
+        "E": 3
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "bank_reserve",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 4
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "overreservation"
+          },
+          "state": {
+            "E": 3,
+            "A": 0,
+            "T": 3,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 3,
+            "R": 0,
+            "B": 0,
+            "version": 1
+          }
+        },
+        {
+          "requestKey": "b",
+          "command": {
+            "kind": "bank_reserve",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 3
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "b",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": 3
+              }
+            }
+          },
+          "state": {
+            "E": 3,
+            "A": 0,
+            "T": 3,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 3,
+            "R": 0,
+            "B": 3,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "bank_settle",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "ref": "b"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 3,
+                "I": 0,
+                "P": -3,
+                "R": 0,
+                "B": -3
+              }
+            }
+          },
+          "state": {
+            "E": 3,
+            "A": 0,
+            "T": 3,
+            "O": 3,
+            "I": 0,
+            "N": 3,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-4",
+          "command": {
+            "kind": "bank_settle",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "ref": "b"
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "reservation_not_active"
+          },
+          "state": {
+            "E": 3,
+            "A": 0,
+            "T": 3,
+            "O": 3,
+            "I": 0,
+            "N": 3,
+            "P": 0,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 3,
+        "A": 0,
+        "T": 3,
+        "O": 3,
+        "I": 0,
+        "N": 3,
+        "P": 0,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "rejected_request_has_no_success_receipt_and_stale_retry_still_rejects",
+      "seed": {
+        "E": 10
+      },
+      "steps": [
+        {
+          "requestKey": "b",
+          "command": {
+            "kind": "bank_reserve",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "amount": 10
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "b",
+              "version": 2,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": 10
+              }
+            }
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 10,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "rejected",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 1
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "overpayment"
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 10,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "bank_release",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "ref": "b"
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 0,
+                "B": -10
+              }
+            }
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "rejected",
+          "command": {
+            "kind": "payment",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 1
+          },
+          "outcome": {
+            "status": "rejected",
+            "code": "stale_version"
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 0,
+            "I": 0,
+            "N": 0,
+            "P": 10,
+            "R": 0,
+            "B": 0,
+            "version": 3
+          }
+        }
+      ],
+      "finalState": {
+        "E": 10,
+        "A": 0,
+        "T": 10,
+        "O": 0,
+        "I": 0,
+        "N": 0,
+        "P": 10,
+        "R": 0,
+        "B": 0,
+        "version": 3
+      }
+    },
+    {
+      "name": "refund_unknown_replay_after_revaluation_preserves_original_result",
+      "seed": {
+        "E": 10,
+        "paid": 10
+      },
+      "steps": [
+        {
+          "requestKey": "step-1",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 1,
+            "targetE": 5
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-1",
+              "version": 2,
+              "effect": {
+                "E": -5,
+                "O": 0,
+                "I": 0,
+                "P": 0,
+                "R": 5,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 5,
+            "A": 0,
+            "T": 5,
+            "O": 10,
+            "I": 0,
+            "N": 10,
+            "P": 0,
+            "R": 5,
+            "B": 0,
+            "version": 2
+          }
+        },
+        {
+          "requestKey": "unknown-refund",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 3
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "unknown-refund",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 3,
+                "P": 0,
+                "R": -3,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 5,
+            "A": 0,
+            "T": 5,
+            "O": 10,
+            "I": 3,
+            "N": 7,
+            "P": 0,
+            "R": 2,
+            "B": 0,
+            "version": 3
+          }
+        },
+        {
+          "requestKey": "step-3",
+          "command": {
+            "kind": "revalue",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 3,
+            "targetE": 10
+          },
+          "outcome": {
+            "status": "accepted",
+            "result": {
+              "eventId": "step-3",
+              "version": 4,
+              "effect": {
+                "E": 5,
+                "O": 0,
+                "I": 0,
+                "P": 3,
+                "R": -2,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 10,
+            "I": 3,
+            "N": 7,
+            "P": 3,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        },
+        {
+          "requestKey": "unknown-refund",
+          "command": {
+            "kind": "cash_refund",
+            "lineageId": "single-original-payroll",
+            "expectedVersion": 2,
+            "amount": 3
+          },
+          "outcome": {
+            "status": "replay",
+            "result": {
+              "eventId": "unknown-refund",
+              "version": 3,
+              "effect": {
+                "E": 0,
+                "O": 0,
+                "I": 3,
+                "P": 0,
+                "R": -3,
+                "B": 0
+              }
+            }
+          },
+          "state": {
+            "E": 10,
+            "A": 0,
+            "T": 10,
+            "O": 10,
+            "I": 3,
+            "N": 7,
+            "P": 3,
+            "R": 0,
+            "B": 0,
+            "version": 4
+          }
+        }
+      ],
+      "finalState": {
+        "E": 10,
+        "A": 0,
+        "T": 10,
+        "O": 10,
+        "I": 3,
+        "N": 7,
+        "P": 3,
+        "R": 0,
+        "B": 0,
+        "version": 4
+      }
+    }
+  ]
+}

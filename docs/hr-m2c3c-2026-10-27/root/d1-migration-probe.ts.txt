@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createClient } from '@libsql/client';
+import { useLocalD1 } from '../../tests/helpers/local-d1';
+import { cleanupHrTest } from '../../tests/helpers/hr-test-cleanup';
+
+const directory = await mkdtemp(join(tmpdir(), 'workpass-c3c-migration-'));
+const url = `file:${directory}/baseline.db`, client = createClient({url});
+let dispose: (() => Promise<void>) | undefined;
+const digest = (value: string) => createHash('sha256').update(value).digest('hex');
+try {
+  for (const file of ['0000_lazy_sentinel.sql','0001_mobile_face.sql','0002_bank_payroll_exports.sql','0003_leave_management.sql','0004_scheduling.sql','0005_attendance.sql','0006_time_batches.sql','0007_roster.sql','0008_work_limits.sql','0009_work_quantities.sql'])
+    await client.executeMultiple(await readFile(`migrations/d1/${file}`, 'utf8'));
+  dispose = await useLocalD1(directory, url);
+  const binding = (globalThis as any).__CF_ENV__.DB;
+  const seed = [
+    "INSERT INTO hr_company(id,name,created_at,updated_at) VALUES ('c','Synthetic old company',1,1)",
+    "INSERT INTO hr_person(id,company_id,full_name,created_by,created_at,updated_at) VALUES ('p','c','Synthetic old person','actor',1,1)",
+    "INSERT INTO hr_site(id,company_id,name,created_at,updated_at) VALUES ('s','c','Synthetic old site',1,1)",
+    "INSERT INTO hr_timesheet(id,company_id,person_id,site_id,date,normal_minutes,ot_minutes,status,remark,created_by,created_at,updated_at) VALUES ('old','c','p','s','2026-10-26',420,60,'approved','Keep historical canonical source','actor',1,1)",
+    "INSERT INTO hr_schedule_plan(id,company_id,key,kind,name,source_kind,source_label,start_on,end_on,capture_json,selection_hash,captured_at,exclusions_json,reason,item_count,created_by,created_at,updated_at) VALUES ('old-plan','c','old-key','apply','Old manual roster','person','Old person selection','2026-10-26','2026-10-26','[]','old-hash',1,'{}','Preserve old manual source',1,'actor',1,1)",
+    "INSERT INTO hr_schedule_plan_item(id,company_id,plan_id,person_id,business_date,ordinal,eligibility_json,planned_assignment_id,updated_at) VALUES ('old-item','c','old-plan','p','2026-10-26',0,'{}','old-planned-assignment',1)",
+    "INSERT INTO hr_work_limit_day_revision(company_id,person_id,date,revision) VALUES ('c','p','2026-10-26',7)",
+    "INSERT INTO hr_work_quantity_statement(id,company_id,person_id,start_on,end_on,source_fingerprint,source_json,result_json,scope_json,created_by,created_at,updated_at) VALUES ('old-quantity','c','p','2026-10-26','2026-10-26','old-quantity-hash','{}','{}','[]','actor',1,1)"
+  ];
+  await binding.batch(seed.map(s => binding.prepare(s)));
+  const tables: string[] = (await binding.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name").all()).results.map((r: {name: string}) => r.name);
+  const columns: Record<string, string[]> = {};
+  for (const table of tables) {
+    assert.match(table, /^[a-zA-Z_][a-zA-Z0-9_]*$/);
+    columns[table] = (await binding.prepare(`PRAGMA table_info("${table}")`).all()).results.map((r: {name: string}) => r.name);
+    for (const column of columns[table]) assert.match(column, /^[a-zA-Z_][a-zA-Z0-9_]*$/);
+  }
+  async function hashes() {
+    const result: Record<string, string> = {};
+    for (const table of tables) {
+      const rows = (await binding.prepare(`SELECT ${columns[table].map(c => `"${c}"`).join(',')} FROM "${table}" ORDER BY rowid`).all()).results;
+      result[table] = digest(JSON.stringify(rows));
+    }
+    return result;
+  }
+  const before = await hashes();
+  const migration = await readFile('migrations/d1/0010_roster_planning.sql', 'utf8');
+  const statements = migration.split('--> statement-breakpoint').map(s => s.replace(/^--[^\n]*\n/gm, '').trim()).filter(Boolean);
+  assert.equal(statements.length, 13);
+  for (const statement of statements) assert.match(statement, /^(?:CREATE (?:UNIQUE )?(?:TABLE|INDEX) `hr_planning_[a-z_]+`|ALTER TABLE `hr_schedule_plan(?:_item)?` ADD `(?:origin_planning_run_id|planned_site_id|planning_provenance_json)`)/);
+  await binding.batch(statements.map(s => binding.prepare(s)));
+  assert.deepEqual(await hashes(), before);
+  for (const table of ['hr_planning_skill','hr_planning_qualification','hr_planning_profile','hr_planning_run'])
+    assert.equal((await binding.prepare(`SELECT count(*) n FROM ${table}`).first()).n, 0);
+  assert.equal((await binding.prepare('SELECT origin_planning_run_id FROM hr_schedule_plan').first()).origin_planning_run_id, null);
+  const oldItem = await binding.prepare('SELECT planned_site_id, planning_provenance_json FROM hr_schedule_plan_item').first();
+  assert.deepEqual(oldItem, {planned_site_id: null, planning_provenance_json: null});
+  const exec = (s: string) => binding.prepare(s).run();
+  await exec("INSERT INTO hr_planning_skill(id,company_id,code,name,created_by,created_at,updated_at) VALUES ('skill','c','WELD','Synthetic skill','actor',2,2)");
+  await assert.rejects(exec("INSERT INTO hr_planning_skill(id,company_id,code,name,created_by,created_at,updated_at) VALUES ('duplicate','c','WELD','Synthetic skill','actor',2,2)"), /UNIQUE/);
+  await assert.rejects(exec("UPDATE hr_planning_skill SET status='unknown' WHERE id='skill'"), /CHECK/);
+  await exec("INSERT INTO hr_planning_qualification(id,company_id,person_id,skill_id,start_on,reason,confirmed_by,created_at,updated_at) VALUES ('q','c','p','skill','2026-10-26','Synthetic','actor',2,2)");
+  await assert.rejects(exec("UPDATE hr_planning_qualification SET end_on='2026-10-25' WHERE id='q'"), /CHECK/);
+  await assert.rejects(exec("UPDATE hr_planning_qualification SET person_id='missing' WHERE id='q'"), /FOREIGN KEY/);
+  await exec("INSERT INTO hr_planning_profile(id,company_id,key,revision,name,definition_json,created_by,created_at,updated_at) VALUES ('profile','c','key',1,'Synthetic profile','{}','actor',2,2)");
+  await assert.rejects(exec("UPDATE hr_planning_profile SET definition_json='invalid' WHERE id='profile'"), /CHECK/);
+  await assert.rejects(exec("INSERT INTO hr_planning_profile(id,company_id,key,revision,name,definition_json,created_by,created_at,updated_at) VALUES ('duplicate-profile','c','key',1,'Synthetic profile','{}','actor',2,2)"), /UNIQUE/);
+  await exec(`INSERT INTO hr_planning_run(id,company_id,name,start_on,end_on,profile_id,selection_json,selection_hash,input_json,reason,created_by,captured_at,created_at,updated_at) VALUES ('run','c','Synthetic run','2026-10-26','2026-10-26','profile','["p"]','hash','{}','Synthetic','actor',2,2,2)`);
+  await assert.rejects(exec("UPDATE hr_planning_run SET status='published' WHERE id='run'"), /CHECK/);
+  await assert.rejects(exec("UPDATE hr_planning_run SET selection_json='[]' WHERE id='run'"), /CHECK/);
+  await assert.rejects(exec("UPDATE hr_planning_run SET end_on='2026-11-26' WHERE id='run'"), /CHECK/);
+  await assert.rejects(exec("UPDATE hr_planning_run SET plan_id='missing' WHERE id='run'"), /FOREIGN KEY/);
+  await assert.rejects(exec("UPDATE hr_schedule_plan_item SET planned_site_id='missing' WHERE id='old-item'"), /FOREIGN KEY/);
+  assert.deepEqual(await hashes(), before);
+  assert.deepEqual((await binding.prepare('PRAGMA foreign_key_check').all()).results, []);
+  const report = {provider:'isolated-local-workerd-d1',migration:'migrations/d1/0010_roster_planning.sql',statements:13,oldTables:tables.length,oldOriginalColumnsUnchanged:true,newTablesInitiallyEmpty:true,oldProvenanceColumnsNull:true,foreignKeyViolations:0,constraints:['company skill code unique','skill state','qualification date order','qualification person FK','profile JSON valid','profile revision unique','reviewed/published requires feasible review','nonempty captured selection','31 day request bound','run plan FK','planned site FK'],sourceSha256:digest(await readFile('work/m2c3c/d1-migration-probe.ts','utf8')),migrationSha256:digest(migration),passed:true};
+  await writeFile('work/m2c3c/d1-migration.json',JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify(report));
+} finally {
+  await dispose?.();
+  client.close();
+  await cleanupHrTest(directory);
+}

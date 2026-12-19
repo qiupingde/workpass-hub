@@ -1,0 +1,103 @@
+✔ CLI command arguments require a bounded JSON string array (5.2661ms)
+✔ CLI output beyond 512 KiB is rejected before a reply can be accepted (100.578ms)
+✔ CLI native file_change event is rejected (78.7361ms)
+✔ CLI native mcp_tool_call event is rejected (73.9477ms)
+✔ CLI native web_search event is rejected (73.8256ms)
+✔ CLI in-flight cancellation releases the active slot so a subsequent request can run (355.3037ms)
+✔ all HR roles: every action allowlist, every entity read, foreign ids and actor fields (331.3733ms)
+▶ all catalog actions execute through immutable confirmation cards with resolving source links
+  ✔ person.save (451.9303ms)
+  ✔ site.save (324.2429ms)
+  ✔ assignment.save (331.4904ms)
+  ✔ application.save (324.5891ms)
+  ✔ application.transition (419.2637ms)
+  ✔ application.extendIpa (451.3279ms)
+  ✔ task.save (382.2088ms)
+  ✔ employment.save (354.5069ms)
+  ✔ record.save (373.7842ms)
+  ✔ tag.save (312.6374ms)
+  ✔ person.tags.save (476.4885ms)
+  ✔ member.save (285.6376ms)
+  ✔ time.save (416.0896ms)
+  ✔ time.submit (528.3303ms)
+  ✔ time.reject (498.725ms)
+  ✔ time.approve (452.9911ms)
+  ✔ time.void (493.0181ms)
+  ✔ advance.create (334.28ms)
+  ✔ advance.save (414.1863ms)
+  ✔ advance.disburse (438.1766ms)
+  ✔ advance.refund (430.8661ms)
+  ✔ payroll.create (313.0991ms)
+  ✔ payroll.save (431.8743ms)
+  ✔ payroll.allocate (449.5005ms)
+  ✔ payroll.unallocate (423.1988ms)
+  ✔ payroll.approve (466.4443ms)
+  ✔ payment.create (424.4298ms)
+  ✔ payment.reverse (428.957ms)
+  ✔ payroll.void (410.8266ms)
+  ✔ advance.void (535.5514ms)
+  ✔ onboarding.save (456.7693ms)
+✔ all catalog actions execute through immutable confirmation cards with resolving source links (14285.6557ms)
+✔ Agent business prerequisites fail atomically, with a locked failed card and no source link (2866.7412ms)
+✔ different Agent proposals compete for real payroll and advance balances (484.2344ms)
+✔ confirmation binds fresh role and active membership, including stale contexts and role change during model completion (397.6826ms)
+✔ real SQLite failures roll back business batches and lock committed outcomes needing review (279.072ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ read dispatch executes query/get/open/deadlines/describe with real scoped data and source references (103.0689ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+Warning: Invalid PDF header version: broken
+Warning: Invalid PDF header version: broken
+Warning: Indexing all PDF objects
+[hr/pdf] Invalid PDF structure.
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ PDF originals are byte preserved; actor/company/role/expiry isolation and manual review injection hold (378.419ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ a missing retained PDF fails the proposal before any onboarding draft is saved (164.1219ms)
+✔ a source file that cannot be staged after the draft save reverts the draft and fails the proposal (127.2832ms)
+✔ authorized finance, HR, caseworker and assigned foreman confirmations execute real services (504.8332ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ Codex CLI adapter rejects native tool events and invalid JSON using isolated executable fixtures (359.8439ms)
+✔ clearing category selection has an explicit empty tagIds confirmation field (101.0083ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ PDF page boundary accepts 30, rejects 31 and textless sources without attachment rows (43.5294ms)
+✔ turn concurrency and interruption use server versions; model tool limit is bounded (171.7728ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ actual API handlers use authenticated sessions for every role, reject CSRF, impersonation and foreign confirmations (1304.3434ms)
+✔ same action and data repeated by a model produces one immutable card, while distinct data remains distinct (79.4719ms)
+✔ onboarding Agent schema rejects aliases that the business service would silently drop and advertises retained fields (101.3415ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ Agent PDF text limit accepts exactly 250000 extracted characters (156.2927ms)
+✔ Agent PDF text limit rejects one character beyond its extraction bound (77.9372ms)
+[hr/pdf] No password given
+✔ Agent PDF extraction rejects a genuinely password-encrypted synthetic PDF (10.8525ms)
+[hr/agent-provider] { event: 'http_error', status: 301 }
+[hr/agent-provider] { event: 'http_error', status: 302 }
+[hr/agent-provider] { event: 'http_error', status: 307 }
+[hr/agent-provider] { event: 'http_error', status: 308 }
+✔ DeepSeek adapter fixes endpoint, rejects redirects, disables thinking and preserves tool calls (7.5187ms)
+✔ settings are company-admin only, encrypt keys and never expose them in status or history (31.3537ms)
+✔ read tools are automatic, scoped and paginated; foreman cannot query finance or another worker (18.9509ms)
+✔ preparing never changes business records; one concurrent confirmation executes and replay is harmless (123.6127ms)
+✔ unknown tools, foreign IDs and model-controlled versions cannot create a write proposal (22.7365ms)
+✔ cancelled, expired and stale business proposals do not write; changed role loses the conversation (129.4428ms)
+Warning: UnknownErrorException: Ensure that the `standardFontDataUrl` API parameter is provided.
+✔ tool loop can query and prepare; a model claiming saved is overridden until human confirmation (68.587ms)
+✔ PDF attachments are conversation/actor scoped and are preserved only in an approved onboarding draft (192.6683ms)
+✔ lazy workspace reads preserve summaries and company/role scope (18.559ms)
+✔ local subscription trial is explicit, user allowlisted and disabled in production; CLI output is schema validated (3.5872ms)
+✔ model cannot confirm by inventing a tool, even when the user text says approved (49.8161ms)
+✔ invalid PDF uploads and wrong actor fail before creating sources or dossiers (15.5039ms)
+✔ platform provider never falls back to another vendor key or accepts a customer model selection (1.818ms)
+✔ contact text is redacted before persistence and before reaching the model, including replies (36.9428ms)
+✔ local CLI double-encoded tool envelopes are normalized once with the same strict schema (1.9919ms)
+✔ describing an action then promising a future card triggers one bounded preparation follow-up (66.3806ms)
+✔ contact redaction covers common SG, China and India numeric forms without changing ISO dates or SGD formatting (0.7575ms)
+ℹ tests 75
+ℹ suites 0
+ℹ pass 75
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57292.2368

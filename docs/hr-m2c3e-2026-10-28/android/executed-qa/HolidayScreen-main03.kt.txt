@@ -1,0 +1,145 @@
+package com.workpasshub.android.ui.holiday
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.workpasshub.android.data.holiday.*
+import com.workpasshub.android.ui.*
+import java.time.YearMonth
+
+@Composable internal fun ht(en: String, zh: String) = if (LocalConfiguration.current.locales[0].language == "zh") zh else en
+@Composable internal fun holidayLabel(code: String): String = when (code) {
+    "ordinary", "ordinary_calendar_date" -> ht("Ordinary calendar day", "普通日历日期")
+    "public_holiday" -> ht("Public holiday", "公假")
+    "company_public_holiday" -> ht("Company public holiday", "公司公假")
+    "working_override", "company_working_override" -> ht("Company working-day override", "公司指定工作日")
+    "holiday_moved_to_personal_date" -> ht("This public holiday is observed on your substituted date", "此公假已移至个人观察日")
+    "personal_holiday_observed" -> ht("Personal substituted public holiday", "个人替代公假日期")
+    "leave_working_day" -> ht("This working date is counted under the leave policy", "此工作日期按请假政策计入")
+    "leave_public_holiday_excluded" -> ht("Public holiday excluded by the leave policy", "请假政策不计入此公假日期")
+    "leave_non_working_day_excluded" -> ht("Non-working date excluded by the leave policy", "请假政策不计入此非工作日期")
+    "holiday_occurrence_conflict", "holiday_observance_source_conflict", "holiday_observance_collision", "conflict" -> ht("Calendar sources conflict; contact HR", "日历来源冲突，请联系 HR")
+    "holiday_target_already_public_holiday" -> ht("The selected date is already a public holiday", "所选日期已经是公假")
+    "holiday_target_working_override" -> ht("The selected date is a company working-day override", "所选日期为公司指定工作日")
+    "included" -> ht("Included in this leave request", "计入本次请假")
+    "excluded" -> ht("Excluded from this leave request", "不计入本次请假")
+    "unknown" -> ht("Not determined; preview again or contact HR", "尚未确定，请重新预览或联系 HR")
+    "confirmed" -> ht("Confirmed", "已确认")
+    "superseded" -> ht("Replaced", "已替代")
+    "cancelled" -> ht("Cancelled", "已取消")
+    "unsupported" -> ht("This server does not provide personal holiday dates yet", "此服务暂不支持个人公假日期")
+    "unavailable" -> ht("This information is no longer available to your current account", "当前账号已无法读取此资料")
+    "network_error" -> ht("Connection failed. Check your connection and refresh.", "连接失败，请检查网络后刷新。")
+    "invalid_month" -> ht("Use a month from 2000-01 to 2199-12", "请选择 2000-01 至 2199-12 的月份")
+    "invalid_response" -> ht("The server returned incomplete calendar information", "服务返回的日历资料不完整")
+    "request_failed" -> ht("Could not read the information. Refresh to retry.", "资料读取失败，请刷新重试。")
+    else -> ht("Additional calendar condition; contact HR for details", "另有日历条件，请联系 HR 核实")
+}
+
+@Composable internal fun HolidaySources(sources: List<HolidaySource>, onOpen: ((HolidaySource) -> Unit)? = null) {
+    sources.forEach { source ->
+        Text(if (source.kind == "personal_observance") ht("Original public holiday: ", "原公假日期：") + source.originalOn + ht(" → observed on ", " → 个人观察日 ") + source.observedOn else ht("Company calendar: ", "公司日历：") + source.originalOn, style = MaterialTheme.typography.bodySmall)
+        if (onOpen != null && source.kind == "personal_observance" && source.canOpenRecord && source.observanceId != null)
+            TextButton(onClick = { onOpen(source) }, modifier = Modifier.testTag("holiday-source-${source.observanceId}")) { Text(ht("Read confirmed date record", "查看已确认改期记录")) }
+    }
+}
+@Composable internal fun PersonalDayCard(day: PersonalCalendarDay, onOpen: ((HolidaySource) -> Unit)? = null) {
+    Card { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(day.date, style = MaterialTheme.typography.titleMedium)
+        Text(holidayLabel(day.classification), Modifier.testTag("holiday-classification-${day.date}"))
+        day.reasonCodes.distinct().forEach { Text(holidayLabel(it), style = MaterialTheme.typography.bodySmall) }
+        HolidaySources(day.sources, onOpen)
+    } }
+}
+@Composable internal fun LeaveDayExplanations(days: List<LeaveDayExplanation>, saved: Boolean, onOpen: ((HolidaySource) -> Unit)? = null) {
+    if (days.isEmpty()) return
+    Text(if (saved) ht("Date basis saved with this request", "本单保存的逐日依据") else ht("How each requested date is counted", "申请日期如何计入"), style = MaterialTheme.typography.titleSmall)
+    days.forEach { day -> Column(Modifier.fillMaxWidth().testTag("leave-day-${day.date}"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text("${day.date} · ${holidayLabel(day.chargeStatus)}")
+        Text(holidayLabel(day.calendar.classification), style = MaterialTheme.typography.bodySmall)
+        (day.reasonCodes + day.calendar.reasonCodes).distinct().forEach { Text(holidayLabel(it), style = MaterialTheme.typography.bodySmall) }
+        HolidaySources(day.calendar.sources, onOpen)
+    } }
+    if (saved) Text(ht("These are the saved facts, not today's calendar configuration.", "以上为保存时依据，不以今日配置回填。"), style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable fun HolidayScreen(model: WorkPassViewModel) {
+    val state by model.holidayController.state.collectAsStateWithLifecycle()
+    val s = state ?: return; val c = model.holidayController
+    val list = remember(s.view, s.month, s.status, s.history.page, s.detailId) { LazyListState() }
+    BackHandler(onBack = c::back)
+    if (s.error != null) AlertDialog(onDismissRequest = c::dismissError, title = { Text(ht("Read failed", "读取失败")) }, text = { Text(holidayLabel(s.error!!)) }, confirmButton = { TextButton(onClick = c::dismissError, modifier = Modifier.testTag("holiday-error-close")) { Text(ht("Close", "关闭")) } })
+    Surface { Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            TextButton(onClick = c::back, modifier = Modifier.testTag("holiday-back")) { Text(ht("Back", "返回")) }
+            TextButton(onClick = c::refresh, enabled = !s.loading, modifier = Modifier.testTag("holiday-refresh")) { Text(ht("Refresh", "刷新")) }
+        }
+        Column(Modifier.padding(horizontal = 20.dp)) { Text(ht("My public holiday dates", "我的公假安排"), style = MaterialTheme.typography.headlineSmall); Text(s.companyName) }
+        if (s.loading) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("holiday-loading"))
+        if (s.view != HolidayView.DETAIL) Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(s.view == HolidayView.CURRENT, c::current, enabled = !s.loading, label = { Text(ht("Current calendar", "当前日历")) }, modifier = Modifier.testTag("holiday-current"))
+            FilterChip(s.view == HolidayView.HISTORY, { c.history() }, enabled = !s.loading, label = { Text(ht("Confirmed history", "曾确认历史")) }, modifier = Modifier.testTag("holiday-history"))
+        }
+        LazyColumn(Modifier.testTag("holiday-content"), state = list, contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            item { Notice(ht("HR confirms the applicable dates. A date change alone does not create leave credit, work hours or pay.", "适用日期由 HR 确认。改期本身不会新增假额、工时或工资。")) }
+            if (s.view != HolidayView.DETAIL) item { HolidayMonth(s, c) }
+            if (s.unsupported) item { Notice(holidayLabel("unsupported")) }
+            if (s.configuration != null && !s.configuration.canReadOwn) item { Notice(ht("This account has no linked personal holiday record.", "此账号尚无关联的本人公假资料。")) }
+            when (s.view) {
+                HolidayView.CURRENT -> {
+                    if (s.days.isNotEmpty()) item { Text(ht("Calendar classification is separate from your shift or rest-day arrangement.", "日历公假分类与排班工作日、休息日分别判断。"), style = MaterialTheme.typography.bodySmall) }
+                    items(s.days, key = { it.date }) { day -> PersonalDayCard(day) { c.openSource(it, s.identity.membership?.personId) } }
+                }
+                HolidayView.HISTORY -> {
+                    item { Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        listOf("", "confirmed", "superseded", "cancelled").forEach { status -> FilterChip(s.status == status, { c.history(status = status) }, enabled = !s.loading, label = { Text(if (status.isEmpty()) ht("All confirmed history", "全部曾确认记录") else holidayLabel(status)) }, modifier = Modifier.testTag("holiday-filter-${status.ifEmpty { "all" }}")) }
+                    } }
+                    item { Text(ht("The original or substituted date falls in this month. Drafts are not shown.", "原日期或观察日在此月份的记录均可见；不显示草稿。"), style = MaterialTheme.typography.bodySmall) }
+                    if (!s.loading && s.configuration?.canReadOwn == true && s.history.items.isEmpty()) item { Notice(ht("No confirmed records in this month.", "此月份暂无曾确认记录。")) }
+                    items(s.history.items, key = { it.id }) { row -> Card { Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("${row.occurrence.originalOn} → ${row.observedOn}", style = MaterialTheme.typography.titleMedium); Text(holidayLabel(row.status))
+                        if (row.canOpenRecord) TextButton(onClick = { c.openDetail(row) }, enabled = !s.loading, modifier = Modifier.testTag("holiday-record-${row.id}")) { Text(ht("Read saved details", "查看保存详情")) }
+                    } } }
+                    if (s.configuration?.canReadOwn == true) item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        TextButton(onClick = { c.history(s.history.page - 1) }, enabled = !s.loading && s.history.page > 1, modifier = Modifier.testTag("holiday-prev")) { Text(ht("Previous", "上一页")) }
+                        Text("${s.history.page} / ${maxOf(1, (s.history.total + s.history.pageSize - 1) / s.history.pageSize)}")
+                        TextButton(onClick = { c.history(s.history.page + 1) }, enabled = !s.loading && s.history.page * s.history.pageSize < s.history.total, modifier = Modifier.testTag("holiday-next")) { Text(ht("Next", "下一页")) }
+                    } }
+                }
+                HolidayView.DETAIL -> s.detail?.let { row -> item { Card { Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(ht("Saved public holiday date", "保存的公假日期"), style = MaterialTheme.typography.titleLarge)
+                    KeyValue(ht("Original date", "原公假日期"), row.occurrence.originalOn)
+                    KeyValue(ht("Personal observed date", "个人观察日"), row.observedOn)
+                    Text(holidayLabel(row.status), Modifier.testTag("holiday-detail-status"))
+                    Text(if (row.sourceCurrent) ht("Sources still match", "来源仍一致") else ht("Sources have changed; the saved dates remain historical", "来源已变化，保存日期仍为历史依据"), Modifier.testTag("holiday-source-current"))
+                    row.confirmedAt?.let { KeyValue(ht("Confirmed at", "确认时间"), attendanceTime(it, s.configuration!!.timezone)) }
+                    row.cancelledAt?.let { KeyValue(ht("Cancelled at", "取消时间"), attendanceTime(it, s.configuration!!.timezone)) }
+                    if (row.employeeNote.isNotBlank()) Text(row.employeeNote, Modifier.testTag("holiday-employee-note"))
+                    Text(ht("Dates and calendar version below were saved at confirmation; current changes do not rewrite this record.", "本页日期及日历版本来自确认时快照，当前变化不会回写此记录。"), style = MaterialTheme.typography.bodySmall)
+                    KeyValue(ht("Saved calendar version", "保存的日历版本"), row.calendarVersion.toString())
+                    // Management reasons, actor identities, component keys and management capabilities are never rendered here.
+                } } } }
+            }
+        }
+    } }
+}
+@Composable private fun HolidayMonth(s: HolidayState, c: HolidayController) {
+    var month by remember(s.month) { mutableStateOf(s.month) }
+    Column {
+        OutlinedTextField(month, { month = it }, enabled = !s.loading, label = { Text(ht("Month (YYYY-MM)", "月份（YYYY-MM）")) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("holiday-month"))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            TextButton(onClick = { c.month(YearMonth.parse(s.month).minusMonths(1).toString()) }, enabled = !s.loading, modifier = Modifier.testTag("holiday-month-prev")) { Text(ht("Previous month", "上个月")) }
+            TextButton(onClick = { c.month(month.trim()) }, enabled = !s.loading, modifier = Modifier.testTag("holiday-month-apply")) { Text(ht("Read month", "读取月份")) }
+            TextButton(onClick = { c.month(YearMonth.parse(s.month).plusMonths(1).toString()) }, enabled = !s.loading, modifier = Modifier.testTag("holiday-month-next")) { Text(ht("Next month", "下个月")) }
+        }
+    }
+}

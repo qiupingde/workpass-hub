@@ -1,0 +1,472 @@
+import { and, desc, eq, sql } from 'drizzle-orm';
+
+import { db } from '@/core/db';
+import { hrPayroll } from '@/config/db/hr-operations-schema';
+import { hrPayrollAdjustmentPublication } from '@/config/db/hr-payroll-adjustment-schema';
+import { hrPayrollCalculation } from '@/config/db/hr-payroll-settlement-schema';
+import {
+  hrPayrollComponentAllocation,
+  hrPayrollWindow,
+} from '@/config/db/hr-payroll-window-schema';
+import { hrWorkQuantityStatement } from '@/config/db/hr-work-quantity-schema';
+import type {
+  PayrollSettlementConfiguration,
+  PayrollSettlementPage,
+} from '@/config/hr/payroll-settlement';
+import type {
+  PayrollWindowDeferredAllowance,
+  PayrollWindowPeriod,
+  PayrollWindowRounding,
+  PayrollWindowsDetail,
+  PayrollWindowsSummary,
+} from '@/config/hr/payroll-windows';
+import type { HrContext } from '@/config/hr/types';
+
+import { canDiscloseSettlement } from '../payroll-adjustments/access';
+import {
+  adjustmentPayablePeriod,
+  requireSettlementRepresentation,
+  requireV3Collection,
+  requireV3Payroll,
+} from '../payroll-adjustments/compatibility';
+import {
+  currentObligation,
+  settlementDto,
+  unavailableSettlement,
+} from '../payroll-adjustments/financial';
+import {
+  employeePayrollCondition,
+  requirePayrollRead,
+} from '../payroll-settlement/access';
+import { currentPayment } from '../payroll-settlement/read-model';
+import { listPayrolls, readPayroll } from '../payroll-settlement/read-payrolls';
+import { getPayrollSettlement } from '../payroll-settlement/reads';
+import {
+  CHANGED,
+  current,
+  HrError,
+  paging,
+  period,
+  type PayrollRow,
+} from '../payroll-settlement/shared';
+import { readBatch } from '../read-batch';
+import { statementReadCondition } from '../work-quantities/access';
+import { definition, windowRow, type WindowRow } from './control';
+import {
+  requireWindowAllocationCoverage,
+  validateAllocationRows,
+} from './frozen-rounding';
+import { employeeRounding, prepareWindowReversal } from './ledger';
+import { PAYROLL_MONTH_COMPONENT_MAX_CENTS } from './rounding';
+import { naturalMonths, parseWindowIntent } from './validation';
+
+async function descriptor(
+  ctx: HrContext,
+  row: Pick<
+    PayrollRow,
+    | 'mode'
+    | 'period'
+    | 'windowId'
+    | 'companyId'
+    | 'personId'
+    | 'adjustmentCaseId'
+  >,
+  window: WindowRow | undefined,
+  timezone: string
+): Promise<PayrollWindowPeriod> {
+  if (row.adjustmentCaseId)
+    return (await adjustmentPayablePeriod(ctx, row as PayrollRow))!;
+  if (row.windowId) {
+    if (
+      !window ||
+      window.companyId !== row.companyId ||
+      window.personId !== row.personId ||
+      window.id !== row.windowId ||
+      window.postingMonth !== row.period
+    )
+      throw new HrError('Payroll window not found.', 404);
+    return {
+      kind: 'regular_window',
+      windowId: window.id,
+      startOn: window.startOn,
+      endOn: window.endOn,
+      postingMonth: window.postingMonth,
+      scheduledPayOn: window.scheduledPayOn,
+      fixedAllowancePosting: 'month_end',
+      naturalMonths: naturalMonths(definition(window)),
+      timezone: window.timezone,
+    };
+  }
+  const b = period(row.period, timezone);
+  return {
+    kind: row.mode === 'source' ? 'source_month' : 'legacy_month',
+    windowId: null,
+    startOn: b.startOn,
+    endOn: b.endOn,
+    postingMonth: row.period,
+    scheduledPayOn: null,
+    naturalMonths: [row.period],
+    timezone,
+    fixedAllowancePosting: null,
+  };
+}
+async function windowDetail(
+  ctx: HrContext,
+  raw: Record<string, unknown>
+): Promise<PayrollWindowsDetail> {
+  const value = await readPayroll(ctx, raw, true);
+  const { payroll, management } = await requirePayrollRead(
+    ctx,
+    raw.id,
+    raw.scope
+  );
+  if (payroll.version !== value.version) throw new HrError(CHANGED, 409);
+  const window = payroll.windowId
+    ? await windowRow(ctx, payroll.windowId)
+    : undefined;
+  const [calculations, counts] = await readBatch<
+    [Array<typeof hrPayrollCalculation.$inferSelect>, Array<{ n: number }>]
+  >([
+    db()
+      .select()
+      .from(hrPayrollCalculation)
+      .where(
+        and(
+          eq(hrPayrollCalculation.companyId, ctx.companyId),
+          eq(hrPayrollCalculation.id, payroll.currentCalculationId ?? '')
+        )
+      ),
+    db()
+      .select({ n: sql<number>`count(*)` })
+      .from(hrPayrollComponentAllocation)
+      .where(
+        and(
+          eq(hrPayrollComponentAllocation.companyId, ctx.companyId),
+          eq(hrPayrollComponentAllocation.payrollId, payroll.id)
+        )
+      ),
+  ]);
+  const calc = calculations[0],
+    saved = calc ? JSON.parse(calc.resultJson) : null;
+  const reversal =
+    management && window && ['draft', 'approved'].includes(payroll.status)
+      ? await prepareWindowReversal(ctx, payroll)
+      : null;
+  const { period: oldPeriod, periodDetails, intent, ...rest } = value;
+  const result: PayrollWindowsDetail = {
+    ...rest,
+    representation: 'payroll_windows_v2',
+    ...(raw.settlementRepresentation === 'adjustments_v3'
+      ? { settlementRepresentation: 'adjustments_v3' as const }
+      : {}),
+    period: await descriptor(ctx, payroll, window, periodDetails.timezone),
+    intent:
+      management && calc && window
+        ? parseWindowIntent(JSON.parse(calc.inputJson))
+        : intent,
+    roundingAllocationCount: Number(counts[0]?.n ?? 0),
+    deferredAllowanceCount: saved?.deferredAllowances?.length ?? 0,
+    voidBlockerCodes:
+      management && reversal?.blocked
+        ? ['payroll_window_successor_allocation']
+        : [],
+    canVoid: value.canVoid && !reversal?.blocked,
+    canVoidAndReopen: value.canVoidAndReopen && !reversal?.blocked,
+  };
+  if (raw.settlementRepresentation === 'adjustments_v3') {
+    const obligation = await currentObligation(ctx, payroll);
+    result.adjustmentCaseId = management ? payroll.adjustmentCaseId : null;
+    result.canRevalue =
+      management &&
+      ctx.permissions.includes('payroll.write') &&
+      payroll.mode === 'source' &&
+      payroll.status === 'approved' &&
+      !payroll.bankReservedCents;
+    result.adjustmentSettlement =
+      obligation.settlement && obligation.lineage
+        ? (await canDiscloseSettlement(
+            ctx,
+            obligation.lineage.id,
+            obligation.lineage.originalPayrollId,
+            management
+          ))
+          ? {
+              ...settlementDto(obligation.settlement, ctx),
+              canRecordReturn:
+                management &&
+                ctx.permissions.includes('payment.write') &&
+                obligation.settlement.point.recoverableCents > 0,
+            }
+          : unavailableSettlement()
+        : null;
+    if (obligation.lineage) {
+      result.canVoid = false;
+      result.canVoidAndReopen = false;
+      result.canAllocate = false;
+      if (management)
+        result.voidBlockerCodes.push('payroll_adjustment_adopted');
+    }
+    if (payroll.adjustmentCaseId) {
+      const [publication] = await db()
+        .select()
+        .from(hrPayrollAdjustmentPublication)
+        .where(
+          and(
+            eq(hrPayrollAdjustmentPublication.companyId, ctx.companyId),
+            eq(hrPayrollAdjustmentPublication.caseId, payroll.adjustmentCaseId)
+          )
+        )
+        .orderBy(desc(hrPayrollAdjustmentPublication.revision))
+        .limit(1);
+      result.publicationStatus =
+        (publication?.status as 'published' | 'withdrawn' | undefined) ??
+        'unpublished';
+    }
+  }
+  const final = await requirePayrollRead(ctx, payroll.id, raw.scope);
+  if (final.payroll.version !== payroll.version)
+    throw new HrError(CHANGED, 409);
+  await requireV3Payroll(ctx, final.payroll, raw.settlementRepresentation);
+  const currentFinancial = await currentObligation(ctx, final.payroll);
+  result.currentPayment = await currentPayment(
+    ctx,
+    final.payroll,
+    management,
+    currentFinancial
+  );
+  if (raw.settlementRepresentation === 'adjustments_v3') {
+    result.adjustmentSettlement = currentFinancial.settlement
+      ? result.currentPayment.status === 'unavailable'
+        ? unavailableSettlement()
+        : {
+            ...settlementDto(currentFinancial.settlement, ctx),
+            canRecordReturn:
+              management &&
+              ctx.permissions.includes('payment.write') &&
+              currentFinancial.settlement.point.recoverableCents > 0,
+          }
+      : null;
+    if (currentFinancial.lineage) {
+      result.canVoid = false;
+      result.canVoidAndReopen = false;
+      result.canAllocate = false;
+    }
+  }
+  return result;
+}
+async function windowList(
+  ctx: HrContext,
+  raw: Record<string, unknown>
+): Promise<PayrollSettlementPage<PayrollWindowsSummary>> {
+  const list = await listPayrolls(ctx, raw, true);
+  const ids = JSON.stringify(list.items.map((i) => i.id));
+  const [rows, windows] = await readBatch<[PayrollRow[], WindowRow[]]>([
+    db()
+      .select()
+      .from(hrPayroll)
+      .where(
+        sql`${hrPayroll.companyId}=${ctx.companyId} and ${hrPayroll.id} in(select value from json_each(${ids}))`
+      ),
+    db()
+      .select()
+      .from(hrPayrollWindow)
+      .where(
+        sql`${hrPayrollWindow.companyId}=${ctx.companyId} and ${hrPayrollWindow.id} in(select ${hrPayroll.windowId} from ${hrPayroll} where ${hrPayroll.companyId}=${ctx.companyId} and ${hrPayroll.id} in(select value from json_each(${ids})))`
+      ),
+  ]);
+  const config = (await getPayrollSettlement(
+    ctx,
+    { view: 'configuration' },
+    true
+  )) as PayrollSettlementConfiguration;
+  const items = await Promise.all(
+    list.items.map(async (i) => {
+      const row = rows.find((r) => r.id === i.id);
+      if (!row || row.version !== i.version) throw new HrError(CHANGED, 409);
+      return {
+        ...i,
+        representation: 'payroll_windows_v2' as const,
+        ...(raw.settlementRepresentation === 'adjustments_v3'
+          ? { settlementRepresentation: 'adjustments_v3' as const }
+          : {}),
+        period: await descriptor(
+          ctx,
+          row,
+          windows.find((w) => w.id === row.windowId),
+          config.timezone
+        ),
+      };
+    })
+  );
+  const visible: Array<{ id: string; version: number }> = await db()
+    .select({ id: hrPayroll.id, version: hrPayroll.version })
+    .from(hrPayroll)
+    .where(
+      and(
+        sql`${hrPayroll.companyId}=${ctx.companyId} and ${hrPayroll.id} in(select value from json_each(${ids}))`,
+        raw.scope === 'mine' ? employeePayrollCondition(ctx) : undefined
+      )
+    );
+  if (
+    visible.length !== items.length ||
+    visible.some(
+      (r) => !items.some((i) => i.id === r.id && i.version === r.version)
+    )
+  )
+    throw new HrError(CHANGED, 409);
+  await current(ctx);
+  await requireV3Collection(
+    ctx,
+    and(
+      eq(hrPayroll.companyId, ctx.companyId),
+      sql`${hrPayroll.id} in(select value from json_each(${ids}))`,
+      raw.scope === 'mine' ? employeePayrollCondition(ctx) : undefined
+    )!,
+    raw.settlementRepresentation
+  );
+  return { ...list, items };
+}
+async function windowSection(ctx: HrContext, raw: Record<string, unknown>) {
+  const { payroll, management } = await requirePayrollRead(
+      ctx,
+      raw.id,
+      raw.scope
+    ),
+    { page, pageSize } = paging.parse(raw);
+  if (
+    raw.calculationId &&
+    !management &&
+    raw.calculationId !== payroll.currentCalculationId
+  )
+    throw new HrError('Payroll calculation not found.', 404);
+  await requireV3Payroll(ctx, payroll, raw.settlementRepresentation);
+  await requireWindowAllocationCoverage(ctx, payroll);
+  let items: unknown[], total: number;
+  if (raw.view === 'roundingAllocations') {
+    const where = and(
+      eq(hrPayrollComponentAllocation.companyId, ctx.companyId),
+      eq(hrPayrollComponentAllocation.payrollId, payroll.id),
+      raw.calculationId
+        ? eq(
+            hrPayrollComponentAllocation.calculationId,
+            String(raw.calculationId)
+          )
+        : undefined
+    )!;
+    const [rows, counts] = await readBatch<
+      [
+        Array<typeof hrPayrollComponentAllocation.$inferSelect>,
+        Array<{ n: number }>,
+      ]
+    >([
+      db()
+        .select()
+        .from(hrPayrollComponentAllocation)
+        .where(where)
+        .orderBy(
+          desc(hrPayrollComponentAllocation.createdAt),
+          hrPayrollComponentAllocation.id
+        )
+        .limit(pageSize)
+        .offset((page - 1) * pageSize),
+      db()
+        .select({ n: sql<number>`count(*)` })
+        .from(hrPayrollComponentAllocation)
+        .where(where),
+    ]);
+    const checked = await validateAllocationRows(ctx, payroll, rows);
+    items = rows.map((r) => ({
+      id: r.id,
+      kind: r.kind,
+      payrollId: r.payrollId,
+      lineId: r.lineId,
+      createdAt: r.createdAt,
+      reversesId: r.reversesId,
+      rounding: management
+        ? checked.get(r.id)!
+        : employeeRounding(checked.get(r.id)!),
+    }));
+    total = Number(counts[0]?.n ?? 0);
+  } else {
+    const where = and(
+      eq(hrPayrollCalculation.companyId, ctx.companyId),
+      eq(hrPayrollCalculation.payrollId, payroll.id),
+      eq(
+        hrPayrollCalculation.id,
+        String(raw.calculationId ?? payroll.currentCalculationId ?? '')
+      )
+    )!;
+    const relation = sql`${hrPayrollCalculation},json_each(${hrPayrollCalculation.resultJson},'$.deferredAllowances') j`;
+    const [rows, counts] = await readBatch<
+      [Array<{ value: string }>, Array<{ n: number }>]
+    >([
+      db()
+        .select({ value: sql<string>`j.value` })
+        .from(relation)
+        .where(where)
+        .orderBy(sql`cast(j.key as integer)`)
+        .limit(pageSize)
+        .offset((page - 1) * pageSize),
+      db()
+        .select({ n: sql<number>`count(*)` })
+        .from(relation)
+        .where(where),
+    ]);
+    const values = rows.map(
+      (r) => JSON.parse(r.value) as PayrollWindowDeferredAllowance
+    );
+    const readable: Array<{ id: string }> = await db()
+      .select({ id: hrWorkQuantityStatement.id })
+      .from(hrWorkQuantityStatement)
+      .where(
+        and(
+          statementReadCondition(ctx),
+          sql`${hrWorkQuantityStatement.id} in(select value from json_each(${JSON.stringify(values.map((v) => v.statementId))}))`
+        )
+      );
+    items = values.map((v) => ({
+      ...v,
+      canOpenRecord: readable.some((r) => r.id === v.statementId),
+    }));
+    total = Number(counts[0]?.n ?? 0);
+  }
+  const final = await requirePayrollRead(ctx, payroll.id, raw.scope);
+  if (final.payroll.version !== payroll.version)
+    throw new HrError(CHANGED, 409);
+  return { items, total, page, pageSize };
+}
+export async function getPayrollWindows(
+  ctx: HrContext,
+  input: URLSearchParams | Record<string, unknown>
+): Promise<unknown> {
+  const raw =
+    input instanceof URLSearchParams ? Object.fromEntries(input) : input;
+  await current(ctx);
+  requireSettlementRepresentation(raw.settlementRepresentation);
+  if (raw.view === 'configuration') {
+    const original = (await getPayrollSettlement(
+      ctx,
+      raw,
+      true
+    )) as PayrollSettlementConfiguration;
+    return {
+      ...original,
+      representation: 'payroll_windows_v2',
+      ...(raw.settlementRepresentation === 'adjustments_v3'
+        ? { settlementRepresentation: 'adjustments_v3' as const }
+        : {}),
+      supportedKinds: ['regular'],
+      allowancePosting: ['month_end'],
+      limits: {
+        ...original.limits,
+        maxNaturalMonths: 3,
+        maxMonthlyComponentCents: PAYROLL_MONTH_COMPONENT_MAX_CENTS,
+      },
+    };
+  }
+  if (raw.view === 'payrolls') return windowList(ctx, raw);
+  if (raw.view === 'payroll') return windowDetail(ctx, raw);
+  if (raw.view === 'roundingAllocations' || raw.view === 'deferredAllowances')
+    return windowSection(ctx, raw);
+  return getPayrollSettlement(ctx, raw, true);
+}

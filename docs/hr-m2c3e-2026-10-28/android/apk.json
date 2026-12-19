@@ -1,0 +1,45 @@
+{
+  "versionName": "0.11.0",
+  "versionCode": 12,
+  "mainCandidate": "04",
+  "instrumentationCandidate": "04",
+  "signing": "Debug development signing; release APK remains unsigned and is not a publishable delivery",
+  "files": [
+    {
+      "kind": "debug",
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 17448411,
+      "sha256": "0783c2f76c6fe3a534b4e42e8a7f08ea288c80df5364682a97c2d25414dce132"
+    },
+    {
+      "kind": "release-unsigned",
+      "path": "mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 3723530,
+      "sha256": "8fc3493af598722dc57f4b4ee0328786a11f719f2217004d407218a7b14e3e80"
+    },
+    {
+      "kind": "test",
+      "path": "mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1878158,
+      "sha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398"
+    }
+  ],
+  "delivery": {
+    "file": "WorkPassHub-Android-0.11.0-debug.apk",
+    "sha256": "0783c2f76c6fe3a534b4e42e8a7f08ea288c80df5364682a97c2d25414dce132",
+    "bytes": 17448411
+  },
+  "earlyTestApk": {
+    "sha256": "e0df53c39782acb032a2c3196c70a0b19067ca8b3207e55931d2dc522974a54c",
+    "retainedIgnoredFile": "work/m2c3e/android/test-apk-candidate03-first.apk",
+    "firstAttempt": "20261028-041005"
+  },
+  "boundary": "Main03 12 live-language stages; main04 four Chinese label substitutions and two readonly language rechecks. Test APK remains candidate04.",
+  "priorMain": {
+    "candidate": "03",
+    "sha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+    "retainedIgnoredFile": "work/m2c3e/android/old-main03.apk",
+    "metadata": "apk-main03.json",
+    "compiledInputs": "compiled-inputs-main03.json"
+  }
+}

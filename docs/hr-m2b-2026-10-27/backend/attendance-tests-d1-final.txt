@@ -1,0 +1,25 @@
+✔ offline four-event shift preserves both times, true breaks and closed shared clock (1394.0154ms)
+✔ duplicate and mixed replay plus new offline events keep stable IDs and reject different payload (1239.5671ms)
+✔ concurrent identical online event returns one durable event and the same receipt (1104.897ms)
+✔ late live capture remains review evidence and never opens a clock at upload time (768.1637ms)
+✔ offline continuation retains one captured clock version across separately uploaded breaks and out (1215.0521ms)
+✔ competing manual clock-ins retain both evidence receipts with only one canonical open session (1236.7208ms)
+✔ separate offline session keys cannot overlap or bypass the canonical open clock (1113.1607ms)
+✔ online break state prevents out during break and permits inactive employee to finish (1540.6082ms)
+✔ rebinding invalidates captured person and old context without reassigning queued evidence (457.2556ms)
+✔ required missing GPS is review evidence; non-self approval preserves location flags and raw values (2019.1115ms)
+✔ real calculation save and explicit draft creation preserve minutes and reject employee writes (2760.2015ms)
+✔ correction invalidates derived draft and same interval can generate a new version with changed breaks (5638.1939ms)
+✔ submitted downstream time blocks correction approval and leaves immutable raw evidence (1435.7719ms)
+✔ source CAS rejects a prepared write after an independent raw event committed (1067.6845ms)
+✔ historical face projection preserves 22 punches, cross-midnight grouping and idempotent import (1643.3134ms)
+✔ placeholder cancellation preserves original state once raw evidence exists (1134.8294ms)
+✔ event attachment scope covers a missing middle day and atomically detects later source collection changes (1292.7294ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38518.6812

@@ -1,0 +1,37 @@
+{
+  "base": "http://127.0.0.1:3298",
+  "origin": "http://127.0.0.1:3108",
+  "steps": [
+    {
+      "name": "employee-sign-in-with-adb-origin",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "get-session-with-adb-origin",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "sign-out-with-adb-origin",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "old-cookie-invalid-after-sign-out",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "unlisted-origin-rejected",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

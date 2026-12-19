@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "batch": "M3B1",
+  "baseline": "6959017",
+  "recordedAt": "2026-10-28T00:47:55.757Z",
+  "status": "native_scope_verified_preparing_submission",
+  "caseCountMeaning": "13 evidence groups, not 13 independent automated tests; each group states its actual coverage.",
+  "candidates": {
+    "candidate1": {
+      "base": "http://127.0.0.1:3188",
+      "artifactManifestSha256": "4628d90b276b87d3fe6c588ecc54595cd659bff76f53a54f06ee87119cdb6eb8",
+      "scope": "All native business writes, network/permission recovery and initial bilingual checks"
+    },
+    "candidate2": {
+      "base": "http://127.0.0.1:3198",
+      "artifactManifestSha256": "2c38ba02fb5f485daba777057b1a335ed89796e54867644a5799b209add84093",
+      "scope": "Read-only banner/history/current capability/workspace checks; same fixture snapshot. Only two language banner literals changed."
+    }
+  },
+  "cases": [
+    {
+      "id": "B1-W01",
+      "title": "原生仅津贴用途与确认",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "HR原生选择仅计算津贴、预览完整月、保存并确认；明确无adjustment输出，固定月数量1。",
+      "boundary": "默认all/forged模式、旧指纹和原子保护由QP服务测试另证；不是所有津贴公式UI重测。",
+      "evidence": [
+        "web/01-allowance-only-preview.png",
+        "web/01-allowance-only-preview.txt",
+        "web/02-allowance-only-confirmed.png",
+        "web/02-allowance-only-confirmed.txt"
+      ]
+    },
+    {
+      "id": "B1-W02",
+      "title": "原生计薪政策",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "财务原生配置月薪300001分、calendar_days、rich_counted及30分钟加班采用规则，验证、保存并发布。",
+      "boundary": "规则是合成QA配置，不代表法定默认费率或合规结论。",
+      "evidence": [
+        "web/03-native-policy-published.txt"
+      ]
+    },
+    {
+      "id": "B1-W03",
+      "title": "首半期草稿与独立批准",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "明确截止15日生成9/1–15，posting10月、计划支付10/5；月薪150001+OT3000=153001；固定月津贴deferred；财务创建后无自审按钮，独立admin批准。",
+      "boundary": "工资窗口和政策原生；9/5事实/就业/调整政策前置来自真实HTTP准备。计划支付没有实付。",
+      "evidence": [
+        "web/04-first-window-preview.png",
+        "web/04-first-window-preview.txt",
+        "web/05-first-approved-before-second-source.png",
+        "web/05-first-approved-before-second-source.txt"
+      ]
+    },
+    {
+      "id": "B1-W04",
+      "title": "先核定首期再新增后期来源",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "API脚本先精确读取首期approved才新增9/20来源；原生打开旧未采用only单看到stale且可替代，替代用途锁定only，预览/保存/确认新完整月单成功。",
+      "boundary": "新增9/20考勤→补卡/批准→计算/工时核准为API辅助，不冒充工时页面原生录入。工资与计量替代是原生。",
+      "evidence": [
+        "web/06-unadopted-only-stale-replace-allowed.txt",
+        "web/07-only-replacement-confirmed.png",
+        "web/07-only-replacement-confirmed.txt"
+      ]
+    },
+    {
+      "id": "B1-W05",
+      "title": "月末津贴与累计舍入",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "后半期9/16–30原生预览/保存/独立finance批准：月薪150000、OT3000、固定津贴101，总153101；两期月薪合计300001，后期调节-1分。",
+      "boundary": "界面只解释服务端金额，没有自行计算权威金额。任意分数/并发范围由独立自动证据另证。",
+      "evidence": [
+        "web/08-monthend-preview-rounding.png",
+        "web/08-monthend-preview-rounding.txt",
+        "web/09-monthend-approved.txt"
+      ]
+    },
+    {
+      "id": "B1-W06",
+      "title": "两种月份筛选与同月多单",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "posting2026-10 AND coverage2026-09显示两张各自日期单；coverage2026-10保持相同posting得到零条。",
+      "boundary": "不是仅客户端过滤首20条；本批该列表只有两条，不宣称列表第二页手测。",
+      "evidence": [
+        "web/10-two-windows-and-filters.png",
+        "web/10-two-windows-and-filters.txt",
+        "web/11-filter-intersection-empty.txt"
+      ]
+    },
+    {
+      "id": "B1-W07",
+      "title": "31天跨三月与真实来源翻页",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "32天Jan31–Mar03原生表单拒绝；Jan31–Mar02=31天，31分月薪拆Jan1+Feb31+Mar2=34分；来源20+11实际翻页，保存草稿。",
+      "boundary": "跨三月单仍draft；不宣称其批准/发布，也未手测所有闰年组合。",
+      "evidence": [
+        "web/13-invalid-32-day-range-en.txt",
+        "web/14-three-month-preview-en.txt",
+        "web/15-preview-sources-second-page-en.txt",
+        "web/16-three-month-draft-en.png",
+        "web/16-three-month-draft-en.txt"
+      ]
+    },
+    {
+      "id": "B1-W08",
+      "title": "发布未知响应/真实撤权/原样恢复",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "原生publish成功后代理截断，核原receipt也截断；真实finance撤权返回403并清空旧详情，reload仍无金额；恢复同身份reload原unknown，Retry unchanged成功。",
+      "boundary": "仅独立本地QA代理/会员辅助；两个POST key/body/result三哈希相等且publication/receipt/audit各1，见web-recovery。",
+      "evidence": [
+        "web/17-publish-unknown-en.png",
+        "web/17-publish-unknown-en.txt",
+        "web/18-receipt-truncated-preserved.png",
+        "web/18-receipt-truncated-preserved.txt",
+        "web/19-revoked-cleared.txt",
+        "web/20-revoked-reload.png",
+        "web/20-revoked-reload.txt",
+        "web/21-restored-unknown.txt",
+        "web/22-original-retry-published.png",
+        "web/22-original-retry-published.txt"
+      ]
+    },
+    {
+      "id": "B1-W09",
+      "title": "本人可见范围与主动已阅",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "本人列表仅已发布首期和legacy批准记录；未发布后期精确URL拒绝且无旧金额；首期展开只含本单精确/分额/调节，无prior/cumulative，主动ack有独立确认。",
+      "boundary": "DTO实际安全脱敏由后端/HTTP另证；UI截图不代替网络响应安全证明。",
+      "evidence": [
+        "web/29-employee-upgrade-entry.txt",
+        "web/30-employee-only-published.txt",
+        "web/31-employee-current-only-rounding.txt",
+        "web/32-employee-ack-first.txt",
+        "web/33-unpublished-exact-denied.png",
+        "web/33-unpublished-exact-denied.txt"
+      ]
+    },
+    {
+      "id": "B1-W10",
+      "title": "主财务页与通知精确导航",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "modern workspace同屏显示两段实际日期、posting月份及旧legacy，原生点首期到精确ID；预支/实付列表正常；通知明确前后期日期，点后期打开其精确ID。",
+      "boundary": "AI assistant新桥接仅语义测试/静态审查，本轮未原生发问点击。预支/付款本轮只读，不重复声称M3A写入覆盖。",
+      "evidence": [
+        "web/23-workspace-v2-ranges.png",
+        "web/23-workspace-v2-ranges.txt",
+        "web/24-workspace-exact-open.txt",
+        "web/25-workspace-advance.txt",
+        "web/26-workspace-payments.txt",
+        "web/27-notification-periods.txt",
+        "web/28-notification-exact-second.txt"
+      ]
+    },
+    {
+      "id": "B1-W11",
+      "title": "后继依赖与按序作废",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate1",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "后期active时首期显示后继分配阻止且无void；发布后期（未继承首期ack），原生作废后期保留已发布历史153101/current not_payable；再读首期Void入口恢复。",
+      "boundary": "未作废首期、未新reopen，不宣称已付补发或公司封账。",
+      "evidence": [
+        "web/12-prior-void-blocked.png",
+        "web/12-prior-void-blocked.txt",
+        "web/34-second-published-unread.txt",
+        "web/35-successor-void-history.png",
+        "web/35-successor-void-history.txt",
+        "web/36-prior-void-unblocked-after-successor.txt"
+      ]
+    },
+    {
+      "id": "B1-W12",
+      "title": "C2两语言banner和历史回读",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate2",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "最终构建英文/中文仅津贴说明明确工资另行选择核验计算；confirmed only历史仍可读；首期153001和已阅状态保留，后继阻断已解除。",
+      "boundary": "C2仅两条banner literal改变；C1业务写/恢复不倒归C2。",
+      "evidence": [
+        "web/37-c2-first-unblocked-en.txt",
+        "web/38-c2-banner-en.png",
+        "web/38-c2-banner-en.txt",
+        "web/39-c2-banner-only-history-zh.png",
+        "web/39-c2-banner-only-history-zh.txt"
+      ]
+    },
+    {
+      "id": "B1-W13",
+      "title": "C2中文workspace与本人作废历史",
+      "status": "passed_for_listed_assertions",
+      "candidate": "candidate2",
+      "method": "Actual Chrome CUA native interaction by product_audit",
+      "assertions": "中文主财务页精确打开后期；本人中文展开-1分调节，仅本单exact/单独舍入/分配额，void无新ack或管理动作；英文同路径历史153101当前不应付。",
+      "boundary": "C2仅只读复验，无业务写入。默认折叠已验，不宣称全App窄屏/大字视觉完成。",
+      "evidence": [
+        "web/40-c2-workspace-zh.txt",
+        "web/41-c2-exact-void-history-zh.txt",
+        "web/42-c2-employee-void-current-only-zh.png",
+        "web/42-c2-employee-void-current-only-zh.txt",
+        "web/43-c2-employee-void-en.txt"
+      ]
+    }
+  ],
+  "fixture": {
+    "path": "web/api-assisted-fixture.json",
+    "boundary": "Synthetic independent company. API source preparation is not native UI acceptance. Later source was added only after exact GET confirmed native first-half approval."
+  },
+  "nativeFinal": {
+    "candidate": "candidate1",
+    "companyId": "a8dbbe6b-52bf-465b-8b8f-aa41eea60b69",
+    "initialOnlyStatementId": "04cc83c1-3c11-4f0b-b066-eab67fdaf7d4",
+    "replacementOnlyStatementId": "30fb81e4-59d7-416a-9538-67fca912e7d5",
+    "firstPayrollId": "65062f65-01cd-45cb-8241-56984028cc26",
+    "secondPayrollId": "c40c091c-b7bf-4533-8aad-7bc7b6d0e48e",
+    "nativeFacts": [
+      "only create/confirm",
+      "finance policy create/publish",
+      "first preview/draft",
+      "independent admin first approve",
+      "only replacement/confirm after later HTTP source",
+      "second preview/draft",
+      "independent finance second approve",
+      "publication unknown receipt truncation real403 restore unchanged retry",
+      "employee current-only rounding + explicit ack",
+      "successor published then void in permitted order"
+    ],
+    "expected": {
+      "firstBase": 150001,
+      "firstGross": 153001,
+      "secondBase": 150000,
+      "secondGross": 153101,
+      "fixed": 101,
+      "monthlyBaseTotal": 300001
+    },
+    "recordedAt": "2026-10-28T00:23:23.990Z",
+    "crossPayrollId": "35f8bf40-65c4-457b-8648-2e64445beb62",
+    "finalState": {
+      "first": "approved,published-v1,acknowledged,unpaid",
+      "second": "void,published-v1,not-payable",
+      "cross": "draft,not-published"
+    },
+    "writesCompletedAt": "2026-10-28T00:40:43.986Z"
+  },
+  "knownIssues": [
+    {
+      "status": "fixed_in_candidate2_and_read_reverified",
+      "issue": "Old quantity banner claimed payroll adoption was not enabled.",
+      "evidence": [
+        "web/01-allowance-only-preview.txt",
+        "web/development/banner-fix-v3.json",
+        "web/38-c2-banner-en.txt",
+        "web/39-c2-banner-only-history-zh.txt"
+      ]
+    }
+  ],
+  "automationOnly": [
+    "Overlapping/old-month range atomic protection and all entry consumers",
+    "All 250 monthly contribution maximum cases, concurrent conflicts and D1 budgets",
+    "Forbidden forged allowance-only intent and mode-stable source rebuild",
+    "AI assistant exact bridge semantic test"
+  ],
+  "notRepeatedNative": [
+    "Actual payment/allocation writes and reversal from M3A",
+    "Reopen and payroll supplementary/closing batches",
+    "Every statutory/rate/CPF/SDL/FWL scenario",
+    "All languages for every repeated write step"
+  ]
+}

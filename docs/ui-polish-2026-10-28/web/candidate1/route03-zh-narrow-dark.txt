@@ -1,0 +1,61 @@
+- main:
+  - link "返回HR工作台":
+    - /url: /zh/hr
+    - text: 返回HR工作台
+  - button "English"
+  - heading "工时上限与例外" [level=1]:
+    - text: 工时上限与例外
+  - paragraph: 查看同一员工跨工地累计，配置检查阶段，并跟进精确例外审批。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - paragraph: "公司时区: Asia/Singapore"
+  - paragraph: 尚未配置公司上限策略。此状态不代表符合劳动法规。
+  - navigation:
+    - button "查看累计"
+    - button "公司策略"
+    - button "评估历史"
+    - button "例外申请与待办"
+  - heading "查看累计" [level=2]
+  - paragraph: 从工时记录进入可读取该员工对应窗口的累计。也可粘贴当前有权查看的精确工时编号。
+  - generic: 工时编号
+  - textbox "工时编号"
+  - button "读取" [disabled]
+- region "Notifications alt+T"

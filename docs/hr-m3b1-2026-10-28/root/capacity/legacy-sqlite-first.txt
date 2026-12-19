@@ -1,0 +1,13 @@
+PAYROLL_CAPACITY_FACTS {"case":"PC01","syntheticApprovedTimeRows":1000,"originalTimeIdsReadExactly":1000,"sourcePages":20,"activeClaims":1000,"singleApprovalReceipt":true,"overflowRows":1001,"overflowNoPayrollFacts":true}
+PAYROLL_CAPACITY_FACTS {"case":"PC02","realPublishedPayrollPolicyRevisions":31,"realPublishedAllowanceChains":77,"realConfirmedQuantityStatements":1,"realApprovedManagedLeaveSegments":31,"syntheticApprovedTimeRows":31,"configuredComponents":{"monthly_salary":31,"premium_time":31,"unpaid_leave":31,"absence":31,"allowance":77,"bonus":49},"fullLinePages":5,"legalManualCountAtOverflow":50,"rejectedComponents":251,"rejectedCreateNoFacts":true}
+✔ PC01 1000 synthetic approved canonical sources use real payroll lifecycle, full source paging and exact replay; 1001 is rejected (4605.4163ms)
+✔ PC02 250 reachable configured components complete real lifecycle and full paging; legal 251-component intent writes nothing (5270.9895ms)
+﹣ PC03 31 legitimate daily windows preserve 3100000000 cents in one monthly component and reverse the final allocation exactly (0.1357ms) # SKIP
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 19650.264

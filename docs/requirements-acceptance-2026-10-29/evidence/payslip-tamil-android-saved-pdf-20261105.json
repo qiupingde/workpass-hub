@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-05",
+  "scope": "Synthetic published English/Tamil payslip; isolated Android 8 API 26 emulator; Chrome WebView 69.0.3497.100; OS Save as PDF; one page",
+  "pdf_sha256": "012e2a01ee7bf533538b04d9237d61149e57c89d9d9674b7c5afa8bcd789650f",
+  "pdf_bytes": 54064,
+  "pypdf": {
+    "english_title": true,
+    "amount_1500": true,
+    "tamil_heading": false,
+    "null_characters": 139
+  },
+  "pdfplumber": {
+    "english_title": true,
+    "amount_1500": true,
+    "tamil_heading": false,
+    "null_characters": 139
+  },
+  "visual": "English and Tamil appear in rendered page; language quality not reviewed",
+  "outcome": "FAIL: Tamil text extraction",
+  "limitations": [
+    "One synthetic fixture and one emulator WebView version",
+    "No real device, physical printing, production, or other languages",
+    "ADB automation saved PDF while instrumentation was running; instrumentation assertion itself checks preview only",
+    "Initial save after test termination produced an empty PDF; discarded and repeated while test was active"
+  ]
+}

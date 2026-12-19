@@ -1,0 +1,112 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveClaimDraftWithdrawalQaTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=employeeWithdrawsDraftThroughActualService
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveClaimDraftWithdrawalQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Process crashed while executing employeeWithdrawsDraftThroughActualService(com.workpasshub.android.LiveClaimDraftWithdrawalQaTest):
+java.lang.ArrayIndexOutOfBoundsException: length=5120; index=-3856
+	at androidx.compose.runtime.SlotWriter.moveSlotGapTo(SlotTable.kt:4298)
+	at androidx.compose.runtime.SlotWriter.removeSlots(SlotTable.kt:3010)
+	at androidx.compose.runtime.SlotWriter.removeGroup(SlotTable.kt:2035)
+	at androidx.compose.runtime.ComposerKt.removeCurrentGroup(Composer.kt:4487)
+	at androidx.compose.runtime.CompositionImpl.dispose(Composition.kt:879)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.disposeCurrentNodes(SubcomposeLayout.kt:798)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.onRelease(SubcomposeLayout.kt:567)
+	at androidx.compose.ui.node.LayoutNode.onRelease(LayoutNode.kt:1486)
+	at androidx.compose.runtime.internal.RememberEventDispatcher.dispatchRememberObservers(RememberEventDispatcher.kt:213)
+	at androidx.compose.runtime.CompositionImpl.dispose(Composition.kt:882)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.disposeCurrentNodes(SubcomposeLayout.kt:798)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.onRelease(SubcomposeLayout.kt:567)
+	at androidx.compose.ui.node.LayoutNode.onRelease(LayoutNode.kt:1486)
+	at androidx.compose.runtime.internal.RememberEventDispatcher.dispatchRememberObservers(RememberEventDispatcher.kt:213)
+	at androidx.compose.runtime.CompositionImpl.dispose(Composition.kt:882)
+	at androidx.compose.ui.platform.WrappedComposition.dispose(Wrapper.android.kt:154)
+	at androidx.compose.ui.platform.WrappedComposition.onStateChanged(Wrapper.android.kt:165)
+	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.jvm.kt:313)
+	at androidx.lifecycle.LifecycleRegistry.backwardPass(LifecycleRegistry.jvm.kt:266)
+	at androidx.lifecycle.LifecycleRegistry.sync(LifecycleRegistry.jvm.kt:284)
+	at androidx.lifecycle.LifecycleRegistry.moveToState(LifecycleRegistry.jvm.kt:135)
+	at androidx.lifecycle.LifecycleRegistry.handleLifecycleEvent(LifecycleRegistry.jvm.kt:119)
+	at androidx.lifecycle.ReportFragment$Companion.dispatch$lifecycle_runtime_release(ReportFragment.android.kt:181)
+	at androidx.lifecycle.ReportFragment.dispatch(ReportFragment.android.kt:83)
+	at androidx.lifecycle.ReportFragment.onDestroy(ReportFragment.android.kt:73)
+	at android.app.Fragment.performDestroy(Fragment.java:2870)
+	at android.app.FragmentManagerImpl.moveToState(FragmentManager.java:1424)
+	at android.app.FragmentManagerImpl.moveFragmentToExpectedState(FragmentManager.java:1549)
+	at android.app.FragmentManagerImpl.moveToState(FragmentManager.java:1611)
+	at android.app.FragmentManagerImpl.dispatchMoveToState(FragmentManager.java:3039)
+	at android.app.FragmentManagerImpl.dispatchDestroy(FragmentManager.java:3019)
+	at android.app.FragmentController.dispatchDestroy(FragmentController.java:244)
+	at android.app.Activity.performDestroy(Activity.java:7176)
+	at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1248)
+	at androidx.test.runner.MonitoringInstrumentation.callActivityOnDestroy(MonitoringInstrumentation.java:753)
+	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:4425)
+	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:4456)
+	at android.app.ActivityThread.-wrap5(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1654)
+	at android.os.Handler.dispatchMessage(Handler.java:105)
+	at android.os.Looper.loop(Looper.java:164)
+	at android.app.ActivityThread.main(ActivityThread.java:6541)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=employeeWithdrawsDraftThroughActualService
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveClaimDraftWithdrawalQaTest
+INSTRUMENTATION_STATUS: stack=java.lang.ArrayIndexOutOfBoundsException: length=5120; index=-3856
+	at androidx.compose.runtime.SlotWriter.moveSlotGapTo(SlotTable.kt:4298)
+	at androidx.compose.runtime.SlotWriter.removeSlots(SlotTable.kt:3010)
+	at androidx.compose.runtime.SlotWriter.removeGroup(SlotTable.kt:2035)
+	at androidx.compose.runtime.ComposerKt.removeCurrentGroup(Composer.kt:4487)
+	at androidx.compose.runtime.CompositionImpl.dispose(Composition.kt:879)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.disposeCurrentNodes(SubcomposeLayout.kt:798)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.onRelease(SubcomposeLayout.kt:567)
+	at androidx.compose.ui.node.LayoutNode.onRelease(LayoutNode.kt:1486)
+	at androidx.compose.runtime.internal.RememberEventDispatcher.dispatchRememberObservers(RememberEventDispatcher.kt:213)
+	at androidx.compose.runtime.CompositionImpl.dispose(Composition.kt:882)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.disposeCurrentNodes(SubcomposeLayout.kt:798)
+	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.onRelease(SubcomposeLayout.kt:567)
+	at androidx.compose.ui.node.LayoutNode.onRelease(LayoutNode.kt:1486)
+	at androidx.compose.runtime.internal.RememberEventDispatcher.dispatchRememberObservers(RememberEventDispatcher.kt:213)
+	at androidx.compose.runtime.CompositionImpl.dispose(Composition.kt:882)
+	at androidx.compose.ui.platform.WrappedComposition.dispose(Wrapper.android.kt:154)
+	at androidx.compose.ui.platform.WrappedComposition.onStateChanged(Wrapper.android.kt:165)
+	at androidx.lifecycle.LifecycleRegistry$ObserverWithState.dispatchEvent(LifecycleRegistry.jvm.kt:313)
+	at androidx.lifecycle.LifecycleRegistry.backwardPass(LifecycleRegistry.jvm.kt:266)
+	at androidx.lifecycle.LifecycleRegistry.sync(LifecycleRegistry.jvm.kt:284)
+	at androidx.lifecycle.LifecycleRegistry.moveToState(LifecycleRegistry.jvm.kt:135)
+	at androidx.lifecycle.LifecycleRegistry.handleLifecycleEvent(LifecycleRegistry.jvm.kt:119)
+	at androidx.lifecycle.ReportFragment$Companion.dispatch$lifecycle_runtime_release(ReportFragment.android.kt:181)
+	at androidx.lifecycle.ReportFragment.dispatch(ReportFragment.android.kt:83)
+	at androidx.lifecycle.ReportFragment.onDestroy(ReportFragment.android.kt:73)
+	at android.app.Fragment.performDestroy(Fragment.java:2870)
+	at android.app.FragmentManagerImpl.moveToState(FragmentManager.java:1424)
+	at android.app.FragmentManagerImpl.moveFragmentToExpectedState(FragmentManager.java:1549)
+	at android.app.FragmentManagerImpl.moveToState(FragmentManager.java:1611)
+	at android.app.FragmentManagerImpl.dispatchMoveToState(FragmentManager.java:3039)
+	at android.app.FragmentManagerImpl.dispatchDestroy(FragmentManager.java:3019)
+	at android.app.FragmentController.dispatchDestroy(FragmentController.java:244)
+	at android.app.Activity.performDestroy(Activity.java:7176)
+	at android.app.Instrumentation.callActivityOnDestroy(Instrumentation.java:1248)
+	at androidx.test.runner.MonitoringInstrumentation.callActivityOnDestroy(MonitoringInstrumentation.java:753)
+	at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:4425)
+	at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:4456)
+	at android.app.ActivityThread.-wrap5(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:1654)
+	at android.os.Handler.dispatchMessage(Handler.java:105)
+	at android.os.Looper.loop(Looper.java:164)
+	at android.app.ActivityThread.main(ActivityThread.java:6541)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:240)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:767)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

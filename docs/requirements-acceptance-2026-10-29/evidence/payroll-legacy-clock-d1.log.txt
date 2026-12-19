@@ -1,0 +1,24 @@
+✔ AL01 unpaid reduction constrains old payment.create, frozen original and exact old receipt remain intact (6065.865ms)
+✔ AL02 partial pay then downward revaluation releases unpaid first; old payment reversal renormalizes recovery (4970.5095ms)
+✔ AL03 repeated fully-paid revaluation cancels unpaid supplement, never pays original target twice (6457.0381ms)
+✔ AL04 actual cash return and exact reversal are distinct from old payment reversal and settle opposite obligations (6059.5131ms)
+✔ AL05 fixed advance can exceed new entitlement; payment.reverse then old void cannot release adopted allocation (6077.6964ms)
+✔ AL06 new correction payable refuses all regular editing and advance allocation paths (5100.2453ms)
+✔ AL07 employee historical reads hide current money and unpublished corrections without leaking other employees (3825.2765ms)
+✔ AL08 bank reserve uses reduced obligation, rejects revaluation and manual overpayment, release restores only real outstanding (6194.3107ms)
+✔ AL09 bank-linked payment after revaluation cannot reopen an oversized frozen instruction or use generic reversal (4725.4514ms)
+✔ AL10 first adoption and old payment race serialize with no cash/liability drift (3176.9533ms)
+✔ AL11 adjusted bank settlement and permitted exact instruction reopen maintain the whole-lineage equation (5562.7227ms)
+✔ AL12 bank candidates and one batch with sibling adjustment payables use each real obligation and one lineage transition (5418.053ms)
+✔ AL13 actual return reversal cannot invalidate an existing bank instruction; normal release permits the smaller payable (6182.5996ms)
+✔ AL14 a final event insert failure rolls back adoption, valuation heads, payable, receipt and original cash facts (4011.6689ms)
+✔ AL15 first adoption rejects a payroll counter that has no matching actual payment evidence (3059.9579ms)
+✔ AL16 two originals for the same employee retain separate recovery and payable obligations (6124.0777ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102151.1857

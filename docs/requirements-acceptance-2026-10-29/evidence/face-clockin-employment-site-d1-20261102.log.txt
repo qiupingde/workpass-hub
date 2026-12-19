@@ -1,0 +1,44 @@
+✔ pending face clock discovery is tenant scoped, unambiguous and guarded against stale evidence (1478.5943ms)
+✔ multiple unresolved face clock-ins are never guessed as one provisional shift (1525.5984ms)
+✔ unapproved face clock-in can capture clock-out without creating payable time until independent review (2610.1965ms)
+✔ held face punches can be independently approved in sequence without duplicating a shift (5497.7082ms)
+✔ a concurrent approval during pending clock-out aborts the stale write without partial evidence (1959.6397ms)
+✔ pending face clock-out retains evidence at its original site after access is revoked (1545.3663ms)
+✔ new company defaults to face review while older unconfigured companies retain automatic behavior (1858.7185ms)
+✔ concurrent quick-start company creation records one default face policy (249.1922ms)
+✔ company creation rolls back when default face policy cannot be written (86.0366ms)
+✔ switching face attendance to automatic requires explicit risk confirmation and audited reason (619.0019ms)
+✔ automatic face policy HTTP enforces login, role, origin and localized risk confirmation (6130.7777ms)
+✔ revoking the administrator during automatic policy save leaves policy and audit unchanged (454.4666ms)
+✔ historical automatic face policy receipt remains replayable without new risk fields (405.7927ms)
+✔ face review policy isolates companies, rejects legacy bypass, and holds modern attendance (3966.2085ms)
+✔ selected multiple sites are allowed while an explicit empty selection denies new face sessions (888.5994ms)
+✔ revocation during recognition invalidates a pending legacy clock-in without weakening payroll safety (788.5562ms)
+✔ default company sites accept legacy raw attendance without assignment and never derive unauthorized payroll drafts (1335.0467ms)
+✔ bound foreman without self-assignment closes their legacy face shift after site revocation and deactivation (1398.5503ms)
+✔ bound foreman without self-assignment closes their evidence face shift after site revocation and deactivation (1618.5927ms)
+✔ evidence path accepts unassigned default site and keeps GPS and identity results separate (811.0682ms)
+✔ face sessions reject foreign or invented sites and inactive sites before inference (1750.5874ms)
+✔ required location is checked at session creation for missing, denied, stale, low accuracy and outside fixes (1056.6625ms)
+✔ session location evidence captured for a different employee is rejected before a session exists (927.4645ms)
+✔ omitting final location evidence cannot bypass a configured fence after a valid session (765.3117ms)
+✔ site deactivation during provider inference prevents a legacy clock-in commit (539.8887ms)
+✔ session atomic guard detects site deactivation after preparation but before insertion (375.3727ms)
+✔ stopped original site still closes a long cross-midnight unassigned shift; switching sites is denied (1276.4686ms)
+✔ final GPS evidence is re-evaluated and held separately even after an initially valid session (898.063ms)
+✔ revocation during face recognition retains raw evidence for review without starting a clock or payroll input (986.4077ms)
+✔ held face clock-in requires independent correction before the same shift can close (2097.9996ms)
+✔ a GPS fix that expires after session creation cannot use a backdated capture time at final verification (795.7014ms)
+✔ final legacy atomic guard rejects revocation after preparation without partial writes (828.9685ms)
+✔ final evidence atomic guard rejects revocation after preparation without partial writes (849.2033ms)
+✔ face policy changes after legacy preparation abort without a partial clock (721.7388ms)
+✔ face policy changes after evidence preparation abort without a partial clock (761.2445ms)
+✔ policy changed from review to automatic during preparation does not silently apply the old decision (818.2341ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67844.473

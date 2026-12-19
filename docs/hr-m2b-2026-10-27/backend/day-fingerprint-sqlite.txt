@@ -1,0 +1,84 @@
+✔ event pagination counts only rows readable at both original and corrected scopes (368.0354ms)
+✔ cross-date raw session rows are expanded as a whole and never paired from a visible fragment (255.788ms)
+✔ 32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination (360.6845ms)
+✔ a caller session-key collision across two people cannot merge exact session details (297.0423ms)
+✔ month marks a mixed unauthorized source day outside scope without failing other days (374.5112ms)
+✔ live month metrics and anomaly filtering work before any calculation is saved (1289.635ms)
+✔ a mid-shift actual break remains short work despite equal total minutes and no late or early boundary (779.1047ms)
+✔ absence candidates require past planned work; rest, full approved leave and future days do not become absence (1358.5093ms)
+✔ held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics (683.4714ms)
+✔ correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots (760.092ms)
+✔ revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access (381.5656ms)
+✔ a previous-business-date overnight shift is not an absence candidate before its scheduled end (1210.0496ms)
+✔ day-source collection read rejects a concurrent stream revision change (210.8458ms)
+✔ offline four-event shift preserves both times, true breaks and closed shared clock (248.4823ms)
+✔ duplicate and mixed replay plus new offline events keep stable IDs and reject different payload (220.1823ms)
+✔ concurrent identical online event returns one durable event and the same receipt (202.2929ms)
+✔ late live capture remains review evidence and never opens a clock at upload time (189.9213ms)
+✔ offline continuation retains one captured clock version across separately uploaded breaks and out (290.5017ms)
+✔ competing manual clock-ins retain both evidence receipts with only one canonical open session (258.7308ms)
+✔ separate offline session keys cannot overlap or bypass the canonical open clock (220.2228ms)
+✔ online break state prevents out during break and permits inactive employee to finish (348.1987ms)
+✔ rebinding invalidates captured person and old context without reassigning queued evidence (164.1677ms)
+✔ required missing GPS is review evidence; non-self approval preserves location flags and raw values (265.3075ms)
+✔ real calculation save and explicit draft creation preserve minutes and reject employee writes (492.8562ms)
+✔ correction invalidates derived draft and same interval can generate a new version with changed breaks (831.7104ms)
+✔ submitted downstream time blocks correction approval and leaves immutable raw evidence (257.9245ms)
+✔ source CAS rejects a prepared write after an independent raw event committed (207.6079ms)
+✔ historical face projection preserves 22 punches, cross-midnight grouping and idempotent import (715.3176ms)
+✔ placeholder cancellation preserves original state once raw evidence exists (212.842ms)
+✔ event attachment scope covers a missing middle day and atomically detects later source collection changes (243.0873ms)
+✔ next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict (1770.1582ms)
+✔ same-day new evidence still invalidates pending correction and preserves immutable calculation history (1313.4252ms)
+✖ placeholder creation and withdrawal change only their own day business fingerprint (262.8418ms)
+✖ pre-upgrade pending correction hashes tolerate another day but not a later same-day state change (632.0233ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 32
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16665.2171
+
+✖ failing tests:
+
+test at tests\hr-attendance.test.ts:1:25763
+✖ placeholder creation and withdrawal change only their own day business fingerprint (262.8418ms)
+  ZodError: [
+    {
+      "expected": "string",
+      "code": "invalid_type",
+      "path": [
+        "operations",
+        0,
+        "businessDate"
+      ],
+      "message": "Invalid input: expected string, received undefined"
+    }
+  ]
+      at submitCorrection (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\attendance\corrections.ts:538:28)
+      at async correction (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:230:11)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:1036:19)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-attendance.test.ts:1:26845
+✖ pre-upgrade pending correction hashes tolerate another day but not a later same-day state change (632.0233ms)
+  ZodError: [
+    {
+      "expected": "string",
+      "code": "invalid_type",
+      "path": [
+        "operations",
+        0,
+        "businessDate"
+      ],
+      "message": "Invalid input: expected string, received undefined"
+    }
+  ]
+      at submitCorrection (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\attendance\corrections.ts:538:28)
+      at async correction (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:230:11)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:1097:20)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

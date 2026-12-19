@@ -1,0 +1,159 @@
+{
+  "device": "Android 36 x86_64 emulator (not physical phone)",
+  "serverBuild": "candidate5",
+  "fixture": "Dedicated synthetic company created by real local HTTP APIs",
+  "cases": [
+    {
+      "id": "C2-A01",
+      "phase": "employee",
+      "title": "四类来源及精确读取",
+      "status": "passed",
+      "languages": ["zh-CN", "en-US"],
+      "assertions": [
+        "11/02 site、11/03 team、11/04 person、11/05 day_override均scheduled；selected ID与rule等于真实HTTP fixture。",
+        "从UI进入精确来源详情，返回ID/person匹配；员工不可见HR reason。"
+      ],
+      "screenshots": [
+        "screenshots/qa-c2-zh-source-site.png",
+        "screenshots/qa-c2-zh-exact-site.png",
+        "screenshots/qa-c2-zh-source-team.png",
+        "screenshots/qa-c2-zh-exact-team.png",
+        "screenshots/qa-c2-zh-source-person.png",
+        "screenshots/qa-c2-zh-exact-person.png",
+        "screenshots/qa-c2-zh-source-day_override.png",
+        "screenshots/qa-c2-zh-exact-day_override.png",
+        "screenshots/qa-c2-en-source-site.png",
+        "screenshots/qa-c2-en-exact-site.png",
+        "screenshots/qa-c2-en-source-team.png",
+        "screenshots/qa-c2-en-exact-team.png",
+        "screenshots/qa-c2-en-source-person.png",
+        "screenshots/qa-c2-en-exact-person.png",
+        "screenshots/qa-c2-en-source-day_override.png",
+        "screenshots/qa-c2-en-exact-day_override.png"
+      ]
+    },
+    {
+      "id": "C2-A02",
+      "phase": "employee",
+      "title": "不安排、锁定和保护",
+      "status": "passed",
+      "languages": ["zh-CN", "en-US"],
+      "assertions": [
+        "11/06 unassignedReason=explicit且rule=null。",
+        "11/12 no_source、locked=true、reason=null、canUnlock=false；日期标签不误称存在规则。",
+        "10/24 submitted工时产生attendance_adopted保护。"
+      ],
+      "screenshots": [
+        "screenshots/qa-c2-zh-explicit-unassigned.png",
+        "screenshots/qa-c2-zh-locked-unassigned.png",
+        "screenshots/qa-c2-zh-adopted-protection.png",
+        "screenshots/qa-c2-en-explicit-unassigned.png",
+        "screenshots/qa-c2-en-locked-unassigned.png",
+        "screenshots/qa-c2-en-adopted-protection.png"
+      ]
+    },
+    {
+      "id": "C2-A03",
+      "phase": "employee",
+      "title": "跨页及精确历史",
+      "status": "passed",
+      "languages": ["zh-CN", "en-US"],
+      "assertions": [
+        "11/04共22条历史，第一页20条，第二页2条。",
+        "第二页打开最早site模拟，保持manual_simulation；返回仍第二页。",
+        "最新精确ID打开person模拟；未以当前来源改写旧site JSON。"
+      ],
+      "screenshots": [
+        "screenshots/qa-c2-zh-history-page-two.png",
+        "screenshots/qa-c2-zh-old-site-simulation.png",
+        "screenshots/qa-c2-zh-current-person-simulation.png",
+        "screenshots/qa-c2-en-history-page-two.png",
+        "screenshots/qa-c2-en-old-site-simulation.png",
+        "screenshots/qa-c2-en-current-person-simulation.png"
+      ]
+    },
+    {
+      "id": "C2-A04",
+      "phase": "employee",
+      "title": "同一resolver及实际计算历史",
+      "status": "passed",
+      "languages": ["zh-CN", "en-US"],
+      "assertions": [
+        "11/03 team手工模拟使用服务端有效rule、planned480。",
+        "从10/23考勤日latestCalculationId重开当前team计算；sourceCurrent=true、employee canCreateDrafts=false。",
+        "10/23实际证据预览与独立手工预览的scheduleSource相同，规则匹配、planned480；证据标签分别attendance_evidence/manual_simulation。",
+        "历史精确打开旧site计算sourceCurrent=false和新team计算true，旧结果不被补成当前事实。"
+      ],
+      "screenshots": [
+        "screenshots/qa-c2-zh-simulation-team-source.png",
+        "screenshots/qa-c2-zh-reopen-current-actual.png",
+        "screenshots/qa-c2-zh-stale-site-calculation.png",
+        "screenshots/qa-c2-zh-current-team-calculation.png",
+        "screenshots/qa-c2-en-simulation-team-source.png",
+        "screenshots/qa-c2-en-reopen-current-actual.png",
+        "screenshots/qa-c2-en-stale-site-calculation.png",
+        "screenshots/qa-c2-en-current-team-calculation.png"
+      ]
+    },
+    {
+      "id": "C2-A05",
+      "phase": "foreman",
+      "title": "跨夜当前无权与旧历史独立可达",
+      "status": "passed",
+      "languages": ["zh-CN", "en-US"],
+      "assertions": [
+        "第二人10/31当前夜班涉及无权11/01，月页outside_scope且rule=null，无来源/模拟按钮；直接day精确API返回404（接受403/404严格拒绝）。",
+        "独立历史入口仍可读取授权旧白天snapshot，planned480且结束分钟≤1440。"
+      ],
+      "screenshots": [
+        "screenshots/qa-c2-zh-foreman-next-day-denied.png",
+        "screenshots/qa-c2-zh-foreman-old-day-history-readable.png",
+        "screenshots/qa-c2-en-foreman-next-day-denied.png",
+        "screenshots/qa-c2-en-foreman-old-day-history-readable.png"
+      ]
+    },
+    {
+      "id": "C2-A06",
+      "phase": "foreman",
+      "title": "授权跨夜、公假与公司隔离",
+      "status": "passed",
+      "languages": ["zh-CN", "en-US"],
+      "assertions": [
+        "授权人员10/31 NIGHT 1320至1800分钟，实际日期10/31及11/01。",
+        "使用原计划模拟planned450，11/01日历holiday且publicHolidayMinutes>0；画面显示跨日休息。",
+        "切其他公司及切回均清roster与schedule state。"
+      ],
+      "screenshots": [
+        "screenshots/qa-c2-zh-foreman-authorized-night.png",
+        "screenshots/qa-c2-zh-night-next-day-public-holiday.png",
+        "screenshots/qa-c2-zh-company-isolation.png",
+        "screenshots/qa-c2-en-foreman-authorized-night.png",
+        "screenshots/qa-c2-en-night-next-day-public-holiday.png",
+        "screenshots/qa-c2-en-company-isolation.png"
+      ]
+    },
+    {
+      "id": "C2-A07",
+      "phase": "network",
+      "title": "真实连接中断与精确恢复",
+      "status": "passed",
+      "languages": ["zh-CN", "en-US"],
+      "assertions": [
+        "只停止本任务loopback透明TCP代理，关闭已建立连接；不停止3108。",
+        "UI刷新真实失败，snapshot=null且error非空；错误和空详情均有截图。",
+        "恢复代理后刷新相同currentSnapshotId，source kind仍person；退出finally关闭代理并恢复直连adb reverse。"
+      ],
+      "screenshots": [
+        "screenshots/qa-c2-zh-network-unreachable.png",
+        "screenshots/qa-c2-zh-network-restored.png",
+        "screenshots/qa-c2-en-network-unreachable.png",
+        "screenshots/qa-c2-en-network-restored.png"
+      ]
+    }
+  ],
+  "limits": [
+    "Future dates verify schedules and manual simulations only. Actual attendance calculation is 2026-10-23 synthetic HR-approved correction, not a real-person device capture.",
+    "Conflict projection and permission/race negative paths use JVM tests; not claimed as successful UI publication of illegal overlapping plans.",
+    "No new C2 roster CRUD; prior M2A/M2B/C1 actions are retained, not all re-executed in this batch."
+  ]
+}

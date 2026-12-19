@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "repository_commit": "9bcc7fb1",
+  "server_entry_sha256": "14c64f3e8717ab40baa56e05afd5541ba0f1d35b74144ab7a9353bc0ff4ab2d8",
+  "environment": "isolated SQLite, local built server and response-dropping proxy, in-app browser",
+  "identity": "synthetic employee, email fallback login",
+  "observations": [
+    "proxy logged one successful submit response dropped",
+    "first tab displayed unconfirmed result",
+    "new tab displayed same short operation identifier",
+    "new tab recovery reported server confirmed",
+    "removing confirmed reminder enabled withdrawal",
+    "original tab clicked retry and displayed request recorded"
+  ],
+  "database": {
+    "requests_by_status": {
+      "pending": 1
+    },
+    "matching_submit_receipts": 1,
+    "original_phone_unchanged": true
+  },
+  "limitations": [
+    "simulated response loss rather than physical disconnection",
+    "new tab rather than browser process restart",
+    "single tenant and synthetic account",
+    "no cross-device or production data",
+    "no Android or translation quality validation"
+  ]
+}

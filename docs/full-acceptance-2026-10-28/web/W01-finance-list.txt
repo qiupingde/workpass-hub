@@ -1,0 +1,126 @@
+- main:
+  - link "返回工资结算":
+    - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+    - text: 返回工资结算
+  - button "English"
+  - heading "工资更正" [level=1]:
+    - text: 工资更正
+  - paragraph: 基于原工资已冻结的来源重估费率，分别处理审批、发布与实际结算。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+  - navigation "工资更正":
+    - button "更正记录"
+    - button "新建更正"
+    - button "刷新"
+  - generic: 入账月份
+  - textbox "入账月份"
+  - generic: 状态
+  - combobox "状态":
+    - option "全部" [selected]
+    - option "草稿"
+    - option "已批准"
+    - option "已取消"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 无金额差额 · SGD 0.00
+    - paragraph: "2026-09-01 – 2026-09-30 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 13:24:35"
+    - button "查看"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 核定增加 · SGD 103.22
+    - paragraph: "2026-08-01 – 2026-08-31 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 草稿 · 未发布
+    - button "查看"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 无金额差额 · SGD 0.00
+    - paragraph: "2026-09-01 – 2026-09-30 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 12:59:01"
+    - button "查看"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 核定增加 · SGD 100.00
+    - paragraph: "2026-09-01 – 2026-09-30 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 13:00:20"
+    - button "查看"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 核定增加 · SGD 100.00
+    - paragraph: "2026-09-01 – 2026-09-30 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 12:58:44"
+    - button "查看"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 核定减少 · SGD 200.00
+    - paragraph: "2026-09-01 – 2026-09-30 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 12:58:36"
+    - button "查看"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 核定减少 · SGD 100.00
+    - paragraph: "2026-09-01 – 2026-09-30 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 12:58:26"
+    - button "查看"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: 核定增加 · SGD 200.00
+    - paragraph: "2026-09-01 – 2026-09-30 (Asia/Singapore) · 入账月份: 2026-10"
+    - paragraph: "计划支付日期: 2026-10-28"
+    - paragraph: 已批准 · 已发布
+    - paragraph: "发布时间: 2026/10/28 12:58:19"
+    - button "查看"
+  - generic: "总计: 8 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+- region "Notifications alt+T"

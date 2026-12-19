@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "locale": "zh",
+  "role": "admin",
+  "environment": "isolated SQLite copy and local production build",
+  "serverEntrySha256": "1b6b5adab87aa37c67742520d6b39419bdab28badc990db32098f31dddc39b21",
+  "serverEntryHashScope": "server entry only; not a hash of the complete build",
+  "source": "One approved 300-minute synthetic timesheet; two current project allocations of 150 minutes each, prepared through the service.",
+  "result": "Actual report response and rendered rows show the current synthetic employee name and personnel code, with a notice that they come from the current personnel record.",
+  "driver": "tests/browser/hr-project-time-person.driver.js",
+  "limitations": "One synthetic administrator, company and employee; Chinese browser and synthetic session. Does not verify real personnel, historical employee identity, Android, production, other languages, cost amounts or every role."
+}

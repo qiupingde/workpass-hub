@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const trap=resolve('work/m2c3d',`isolation-never-created-${randomUUID()}.db`);
+assert.equal(existsSync(trap),false);
+process.env.DATABASE_PROVIDER='sqlite';
+process.env.DATABASE_URL=`file:${trap.replaceAll('\\','/')}`;
+delete process.env.HR_ROSTER_INTEGRATION_D1;
+const { envConfigs }=await import('../../src/config');
+assert.equal(envConfigs.database_url,process.env.DATABASE_URL);
+await assert.rejects(import('../../tests/helpers/hr-roster-fixture'),/Refuse fixture writes: application database escaped the isolated test URL/);
+assert.equal(existsSync(trap),false,'No application database may be created before the guard');
+console.log(JSON.stringify({passed:true,condition:'Business configuration evaluated before fixture initialization',guard:'Refused before the first db() or fixture application write',trapDatabaseCreated:false,cleanup:'Only isolated fixture temporary directory removed'}));

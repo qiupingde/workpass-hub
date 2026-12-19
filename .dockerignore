@@ -1,0 +1,62 @@
+# deps / build artifacts (rebuilt inside the image)
+node_modules
+.output
+.nitro
+.tanstack
+dist
+build
+src/routeTree.gen.ts
+src/paraglide
+
+# Private environment files are mounted with BuildKit secrets when needed.
+.env
+**/.env
+**/.env.*
+!.env.example
+
+# local database
+data
+drizzle
+
+# vcs / editors / tooling
+.git
+.github
+.vscode
+.idea
+.cursor
+.claude
+# bundled into the build by src/routes/api/admin/agent/skill.ts
+!.claude/skills/shipany-admin
+.agents
+.codex
+.vercel
+.wrangler
+wrangler.jsonc
+wrangler.example.jsonc
+
+# docs & misc
+docs
+README.md
+LICENSE
+.DS_Store
+*.log
+*.pem
+*.tsbuildinfo
+
+# Private project research and reference documents are not application assets
+materials
+
+# Local QA, model downloads, native app toolchains and outputs
+work
+**/local.properties
+**/.gradle
+**/build
+services/face-verifier/models
+services/face-verifier/test-results
+**/__pycache__
+**/*.pyc
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.jks
+**/*.keystore

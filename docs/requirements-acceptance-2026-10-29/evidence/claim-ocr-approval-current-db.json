@@ -1,0 +1,30 @@
+{
+  "database": "isolated SQLite copy of synthetic submitted claim",
+  "status": "approved",
+  "currency": "SGD",
+  "amountCents": 2850,
+  "expectedSupervisor": true,
+  "independentReviewer": true,
+  "entryMode": "manual",
+  "confirmed": true,
+  "attachmentCount": 1,
+  "deniedRequests": {
+    "GET /api/hr/claims 403": 3,
+    "POST /api/hr/claims 403": 1,
+    "GET /api/hr/claim-receipts 403": 2
+  },
+  "artifacts": {
+    "debugApk": {
+      "bytes": 65663122,
+      "sha256": "e9410f1e6d70113d60389cffe257863257da90437c9bc36b0843c0bbd4446545"
+    },
+    "testApk": {
+      "bytes": 2629403,
+      "sha256": "d87fe49530cc9d3a68165183b88dfb17a4b9607e6b890248a91b2458e395d9de"
+    },
+    "serverEntry": {
+      "bytes": 61842,
+      "sha256": "44e3ec9ff45d80fa93e0a8113641c81155ee4a6945976ff7057ee0fa5a5c6588"
+    }
+  }
+}

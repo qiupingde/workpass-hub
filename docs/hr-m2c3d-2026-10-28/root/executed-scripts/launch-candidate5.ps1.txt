@@ -1,0 +1,16 @@
+$ErrorActionPreference = 'Stop'
+$candidatePort = 3148
+$repo = (Get-Location).Path
+$manifest = Get-Content -LiteralPath 'work/m2c3d/build-candidate5-manifest.json' -Raw | ConvertFrom-Json
+if (Get-NetTCPConnection -LocalPort $candidatePort -State Listen -ErrorAction SilentlyContinue) { throw 'Candidate port is already in use; no process will be stopped.' }
+$env:PORT = [string]$candidatePort
+$env:NITRO_PORT = [string]$candidatePort
+$env:HOST = '127.0.0.1'
+$env:NITRO_HOST = '127.0.0.1'
+$stdout = Join-Path $repo 'work/m2c3d/server-candidate5.txt'
+$stderr = Join-Path $repo 'work/m2c3d/server-candidate5-error.txt'
+if ((Test-Path -LiteralPath $stdout) -or (Test-Path -LiteralPath $stderr)) { throw 'Preserve previous launch logs; no overwrite allowed.' }
+$candidateProcess = Start-Process -FilePath (Get-Command node).Source -ArgumentList @('--env-file=.env.development','work/m2c3d/build-candidate5/server/index.mjs') -WorkingDirectory $repo -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+$record = @{pid=$candidateProcess.Id; purpose='isolated local client-recovery acceptance'; port=$candidatePort; artifactManifest=$manifest.artifact.sortedFileManifestSha256; candidate='candidate5'}
+$record | ConvertTo-Json | Set-Content -LiteralPath 'work/m2c3d/server-candidate5-process.json' -Encoding utf8
+$record | ConvertTo-Json -Compress

@@ -1,0 +1,583 @@
+{
+  "baselineCommit": "b8eb762",
+  "stage": "M2-C2",
+  "status": "specific_backend_Web_Android_C2_subconditions_verified; remaining_management_UI_and_full_M1_M6_boundaries_explicit",
+  "sourcePolicy": "W1/W2 and W3 provenance remain distinct; screenshot menus do not establish hidden algorithms",
+  "rows": [
+    {
+      "id": "C2-01",
+      "checkpoints": ["SHR-009"],
+      "source": "W3:T10:R010；S05",
+      "scope": "团队及成员有效期，成员窗不重叠；退队/停用不暗中撤下已发布安排。",
+      "code": {
+        "web": "src/blocks/hr/roster/teams.tsx",
+        "server": "src/modules/hr/roster/teams.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE02", "BE09", "BE16"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "not_applicable_management_is_desktop",
+        "webCases": ["WEB-C2-01"],
+        "webScopeNote": "实际团队新增与1成员；未做退队/停用/重叠窗UI。",
+        "androidCases": [],
+        "androidScopeNote": "本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "从团队建立、成员有效期到发布后退队；显示实际未来影响，明确另做撤下。"
+    },
+    {
+      "id": "C2-02",
+      "checkpoints": ["SHR-009", "SHR-012"],
+      "source": "W3:T10:R010/R013",
+      "scope": "人员/团队/工地来源固定跨页全选与排除，保存完整资格日期窗。",
+      "code": {
+        "web": "src/blocks/hr/roster/create.tsx",
+        "server": "src/modules/hr/roster/capture.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE03", "BE20", "BE21"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "not_applicable_management_is_desktop",
+        "webCases": ["WEB-C2-02"],
+        "webScopeNote": "实际全匹配固定25人125人日跨页；非26人显式选择、非5000浏览器容量。",
+        "androidCases": [],
+        "androidScopeNote": "本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "至少26人跨20/页选择，改变分页不丢名单；预览实际人数/人日，非法容量零草稿。"
+    },
+    {
+      "id": "C2-03",
+      "checkpoints": ["SHR-009"],
+      "source": "W3:T10:R010；S05只证明入口",
+      "scope": "日例外>个人>团队>工地；同层冲突阻断；物化assignment不能再次提升为个人来源。",
+      "code": {
+        "web": "src/blocks/hr/roster/source-summary.tsx",
+        "server": "src/modules/hr/roster/resolution.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE06", "BE07", "BE08"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-03", "WEB-C2-04", "WEB-C2-05"],
+        "webScopeNote": "实际团队覆盖工地后撤下回落；四层全部/同层冲突UI尚未逐项执行。",
+        "androidCases": [
+          {
+            "phase": "employee",
+            "testMethod": "employeeSourcesExactHistoryAndCalculationResolver",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "中英实际读取site/team/person/day_override四类来源，精确来源ID/人员与规则一致，HR reason脱敏；未在手机发布或制造同层冲突，冲突投影仅有协议测试。",
+        "androidCaseIds": ["C2-A01"]
+      },
+      "acceptanceScenario": "四层逐次遮蔽/撤下回落；显示来源与版本；同层冲突不能发布假成功。"
+    },
+    {
+      "id": "C2-04",
+      "checkpoints": ["SHR-001", "SHR-009"],
+      "source": "W3:T10:R002/R010；S10",
+      "scope": "按来源周期复制weekly_rule，用目标星期解析精确发布班次，不追改原版。",
+      "code": {
+        "web": "src/blocks/hr/roster/create.tsx",
+        "server": "src/modules/hr/roster/capture.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE04"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "not_executed_for_this_web_subcondition",
+        "android": "not_applicable_management_is_desktop",
+        "webCases": [],
+        "webScopeNote": "weekly_rule实际Web未执行；BE04和根双库复制专项为后端证据。",
+        "androidCases": [],
+        "androidScopeNote": "本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "来源星期与目标星期不同；到期班次目标报错，不静默改用最新班次。"
+    },
+    {
+      "id": "C2-05",
+      "checkpoints": ["SHR-002", "SHR-009"],
+      "source": "W3:T10:R003/R010；S10/S11",
+      "scope": "day_pattern复制来源实际日规则；自定义日时段本身不提升优先级；实际计算使用覆盖规则。",
+      "code": {
+        "web": "src/blocks/hr/roster/target-editor.tsx",
+        "server": "src/modules/hr/scheduling/preview.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE17"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "not_executed_for_day_pattern_copy_subcondition",
+        "webCases": ["WEB-C2-11"],
+        "webScopeNote": "实际day_pattern三日重复到五日，保持site层并核对11/20日时段；特殊班次与缺来源UI未执行。",
+        "androidCases": [],
+        "androidScopeNote": "复制/编辑仍为桌面操作。手机实际验证一般手工模拟与真实考勤采用同一resolver来源/规则；该断言不充当day_pattern周期复制的移动UI证明。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "复制到不同星期后的起止/休息及分钟一致；团队副本仍是团队层。"
+    },
+    {
+      "id": "C2-06",
+      "checkpoints": ["SHR-009"],
+      "source": "W3:T10:R010，本产品明确选择语义",
+      "scope": "来源无安排默认排除；明确unassigned须显式最高日例外；conflict不能当无来源。",
+      "code": {
+        "web": "src/blocks/hr/roster/create.tsx",
+        "server": "src/modules/hr/roster/capture.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE05"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "not_executed_for_this_web_subcondition",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": [],
+        "webScopeNote": "无来源/显式unassigned/休息日三态为专项证据；本次未完整Web对照。",
+        "androidCases": [
+          {
+            "phase": "employee",
+            "testMethod": "employeeSourcesExactHistoryAndCalculationResolver",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "中英明确不安排explicit且rule=null，与无来源no_source且已锁的日期分别读取；锁理由脱敏且无解锁能力。未手测所有休息日/冲突三态组合或复制缺来源设置。",
+        "androidCaseIds": ["C2-A02"]
+      },
+      "acceptanceScenario": "对比无来源、明确不安排、休息日三种显示和预览；不制造零分钟已排班。"
+    },
+    {
+      "id": "C2-07",
+      "checkpoints": ["SHR-012"],
+      "source": "W3:T10:R013；S10",
+      "scope": "排除日期/星期/已锁日及逐人日例外，原项目保留；预览人数、人日和具体错误。",
+      "code": {
+        "web": "src/blocks/hr/roster/items.tsx",
+        "server": "src/modules/hr/roster/commands.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE11", "BE12"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "not_applicable_management_is_desktop",
+        "webCases": ["WEB-C2-04"],
+        "webScopeNote": "实际撤下草稿逐项排除首日并重预览；日期/星期/锁排除及重开全部UI未执行。",
+        "androidCases": [],
+        "androidScopeNote": "本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "草稿重开保持排除/覆盖；恢复排除后重预览，旧发布manifest不能复用。"
+    },
+    {
+      "id": "C2-08",
+      "checkpoints": ["SHR-012"],
+      "source": "W3:T10:R013",
+      "scope": "每次POST最多100项，GET只读；Web自动POST→GET新version继续，关闭/停止后从服务器游标恢复。",
+      "code": {
+        "web": "src/blocks/hr/roster/preview-runner.ts",
+        "server": "src/modules/hr/roster/commands.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE11"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "not_applicable_management_is_desktop",
+        "webCases": ["WEB-C2-02"],
+        "webScopeNote": "125项完整POST推进已实际通过；关闭/未知响应后恢复的浏览器故障注入未执行。",
+        "androidCases": [],
+        "androidScopeNote": "本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "超过100项实际进度与关闭恢复；手动继续可用；失败停止，无自动发布。"
+    },
+    {
+      "id": "C2-09",
+      "checkpoints": ["SHR-012"],
+      "source": "W3:T10:R013；原子性为本产品实现决定",
+      "scope": "完整无错预览后整计划原子发布；末项失效全部回滚；全排除/零真实变化不发布。",
+      "code": {
+        "web": "src/blocks/hr/roster/plans.tsx",
+        "server": "src/modules/hr/roster/commands.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE19"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "not_applicable_management_is_desktop",
+        "webCases": ["WEB-C2-02", "WEB-C2-03", "WEB-C2-04", "WEB-C2-11"],
+        "webScopeNote": "实际确认后发布125/3/2/5项；末项故障回滚及5000容量为服务测试，不冒充Web。",
+        "androidCases": [],
+        "androidScopeNote": "本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "确认绑定当前version+manifest；实际冲突返回错误，未出现部分发布；5000人日应用容量另验。"
+    },
+    {
+      "id": "C2-10",
+      "checkpoints": ["SHR-009", "SHR-012"],
+      "source": "W3:T10:R010/R013",
+      "scope": "精确替换id/version及原因；已发布计划撤下先建草稿并预览下层回落；draft取消不撤已发布源。",
+      "code": {
+        "web": "src/blocks/hr/roster/items.tsx",
+        "server": "src/modules/hr/roster/commands.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE06", "BE07", "BE09", "BE12"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "not_applicable_management_is_desktop",
+        "webCases": ["WEB-C2-04", "WEB-C2-05", "WEB-C2-10"],
+        "webScopeNote": "实际撤下草稿排除首日、两日回落；停用后撤下和draft取消仅后端已测。",
+        "androidCases": [],
+        "androidScopeNote": "本行管理操作由桌面承担；Android C2不提供团队/成员、计划捕获/复制/编辑/预览/发布/撤下管理，手机读取结果不算本行管理验收。",
+        "androidCaseIds": []
+      },
+      "acceptanceScenario": "停用成员仍可从原sourcePlanId选择；撤下草稿逐项排除可保存；原计划与旧来源仍可查。"
+    },
+    {
+      "id": "C2-11",
+      "checkpoints": ["SHR-012", "ATT-013"],
+      "source": "W3:T10:R013；W3:T09:R014",
+      "scope": "精确日期锁含未安排日；旧入口亦守锁；工资、提交/批准工时、考勤派生草稿独立保护。",
+      "code": {
+        "web": "src/blocks/hr/roster/day.tsx",
+        "server": "src/modules/hr/roster/protection.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE08", "BE13", "BE19"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-05"],
+        "webScopeNote": "实际锁已有安排日；未安排锁、解锁后工资保护为BE13/根专项，未做同条Web。",
+        "androidCases": [
+          {
+            "phase": "employee",
+            "testMethod": "employeeSourcesExactHistoryAndCalculationResolver",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "中英实际读取未安排日锁、无解锁能力/无HR锁理由，以及保护日期attendance_adopted说明；未在手机执行锁写、工资封账或排班变更，阻断写入仍由服务专项证明。",
+        "androidCaseIds": ["C2-A02"]
+      },
+      "acceptanceScenario": "未安排日锁定→变更阻止；解锁不解除已批准工资保护；明确原工时入口而非静默覆盖。"
+    },
+    {
+      "id": "C2-12",
+      "checkpoints": ["SHR-002", "SHR-009", "ATT-010"],
+      "source": "W3:T10:R003/R010；W3:T09:R011",
+      "scope": "相邻业务日按完整跨夜占用含休息核对，边界相接允许；读取和写入完整跨度。",
+      "code": {
+        "web": "src/blocks/hr/roster/day.tsx",
+        "server": "src/modules/hr/roster/resolution.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": [],
+        "backendCaseStatus": "passed_archived_root_D1_integration_and_source_cases",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-08"],
+        "webScopeNote": "实际主管因当前跨夜缺次日权限不可读；相邻重叠与跨月变更为服务专项。",
+        "androidCases": [
+          {
+            "phase": "foreman",
+            "testMethod": "foremanCrossNightScopeAndCompanyIsolation",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "中英工头当前10/31夜班缺11/1范围，页面outside_scope且无规则，精确API拒绝403/404；另一授权夜班22:00至次06:00可读，actualDates跨两日。模拟计划净450，含11/1公假且公假桶大于0；不是断言公假桶等于450，也不是移动端发布相邻冲突。",
+        "rootEvidence": [
+          {
+            "path": "root/history-integration-d1.txt",
+            "cases": [
+              "foreman month projections and exact historical reads recheck the entire overnight scope",
+              "adjacent business days reserve the full overnight span including breaks, while exact half-open boundaries remain legal",
+              "withdrawing an overnight source checks its old next-month span even when the replacement is unassigned"
+            ]
+          },
+          {
+            "path": "root/sources-d1.txt",
+            "cases": [
+              "legacy assignment creation also rejects an adjacent business-day overnight overlap"
+            ]
+          }
+        ],
+        "androidCaseIds": ["C2-A05", "C2-A06"]
+      },
+      "acceptanceScenario": "跨月夜班与次日排班冲突；工头缺次日范围不可读当前整段，不能只检查开始日。"
+    },
+    {
+      "id": "C2-13",
+      "checkpoints": ["SHR-001", "SHR-012"],
+      "source": "W3:T10:R002/R013",
+      "scope": "旧来源/快照独立精确ID可达；旧JSON不回填；当前来源变更不重写历史。",
+      "code": {
+        "web": "src/blocks/hr/roster/history.tsx",
+        "server": "src/modules/hr/roster/reads.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE10", "BE18"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-07", "WEB-C2-08", "WEB-C2-13"],
+        "webScopeNote": "实际22条三页、旧DAY480精确读取；candidate5中英保存时结果只读与保存工地来源已回读。全部旧格式/缺字段变体未逐个Web重测。",
+        "androidCases": [
+          {
+            "phase": "employee",
+            "testMethod": "employeeSourcesExactHistoryAndCalculationResolver",
+            "locales": ["zh-CN", "en-US"]
+          },
+          {
+            "phase": "foreman",
+            "testMethod": "foremanCrossNightScopeAndCompanyIsolation",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "中英历史22条按20+2翻页，精确旧site模拟不回填新person，返回仍第2页；当前无权跨夜的工头仍可读有权旧白班480。旧格式所有变体未逐条移动复测。",
+        "androidCaseIds": ["C2-A03", "C2-A05"]
+      },
+      "acceptanceScenario": "超过20条历史真分页；当前day403仍可独立读授权旧白班；旧snapshot按保存版本显示。"
+    },
+    {
+      "id": "C2-14",
+      "checkpoints": ["ATT-010", "ACC-006"],
+      "source": "W3:T09:R011；W3:T07:R007（ORI-038/097延伸）",
+      "scope": "实际计算按冻结日期/工地读范围；旧格式保守历史sites×span；列表COUNT与exact同权限。",
+      "code": {
+        "web": "src/blocks/hr/roster/history.tsx",
+        "server": "src/modules/hr/attendance/calculation-history.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": [],
+        "backendCaseStatus": "passed_archived_root_D1_history_site_date_six_cases",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-12"],
+        "webScopeNote": "实际旧工地480/stale与新团队480/current历史正向读取均只读；无权原生跨夜新旧格式site×date负例仍为root历史D1专项，不冒充Web负测。",
+        "androidCases": [
+          {
+            "phase": "employee",
+            "testMethod": "employeeSourcesExactHistoryAndCalculationResolver",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "中英精确旧actual为site/sourceCurrent=false，新actual为team/true，员工canCreateDrafts=false；真实来源与手工模拟的resolver来源/规则一致。无权原生夜班site×date/COUNT负例仍是根服务专项；手机没有以正向读取替代该负测。",
+        "rootEvidence": [
+          {
+            "path": "root/history-site-scope-d1.txt",
+            "cases": [
+              "a withdrawn night retains its old full-span authorization even when actual observed work ended before midnight",
+              "an authorized day history stays readable when the new current night extends outside the foreman scope",
+              "saved HR lock rationale and historical lock buttons are redacted from employee and foreman projections without rewriting JSON",
+              "current permissions and active employment govern draft capability while foreman time.write remains supported",
+              "legacy saved calculations without C2 metadata use their frozen shift span and remain byte-for-byte unchanged",
+              "next-day access at a different site cannot unlock native overnight history, for frozen and legacy scope formats"
+            ]
+          }
+        ],
+        "androidCaseIds": ["C2-A04"]
+      },
+      "acceptanceScenario": "次日A撤权但B仍有派工时不能解锁A夜班历史；员工本人仍可读；管理锁理由不向员工/主管泄露。"
+    },
+    {
+      "id": "C2-15",
+      "checkpoints": ["SHR-009", "SHR-012"],
+      "source": "W3:T10:R010/R013，本产品可靠性决策",
+      "scope": "结果未知原请求同key/载荷恢复；跨用户/公司隔离；撤权不可重放旧管理资料。",
+      "code": {
+        "web": "src/blocks/hr/roster/use-roster.tsx",
+        "server": "src/modules/hr/roster/shared.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE01", "BE14"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-09"],
+        "webScopeNote": "实际切公司/返回HR保留上下文；同key未知写恢复有helper/服务验证，无浏览器响应截断证明。",
+        "androidCases": [
+          {
+            "phase": "foreman",
+            "testMethod": "foremanCrossNightScopeAndCompanyIsolation",
+            "locales": ["zh-CN", "en-US"]
+          },
+          {
+            "phase": "network",
+            "testMethod": "actualTransportFailureClearsSourceAndRestoresSameTarget",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "中英切公司清roster及schedule状态；真实loopback代理停止TCP服务后刷新产生错误并清精确snapshot，恢复后重读同ID成功。这是只读失败/恢复，不是管理写入丢回执同key重放，也不代替跨账号迟到响应专项。",
+        "androidCaseIds": ["C2-A06", "C2-A07"]
+      },
+      "acceptanceScenario": "实际断响应后关闭重开→回执或原样重试；异载荷拒绝；切公司/注销不回填旧内容。"
+    },
+    {
+      "id": "C2-16",
+      "checkpoints": ["ACC-006", "ATT-010"],
+      "source": "W3:T07:R007；W3:T09:R011",
+      "scope": "员工及授权工头只读当前来源/日锁/旧历史；团队成员关系不授工作权限。",
+      "code": {
+        "web": "mobile/android/app/src/main/java/com/workpasshub/android/ui/roster/RosterScreen.kt",
+        "server": "src/modules/hr/roster/reads.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": ["BE01", "BE10", "BE18"],
+        "backendCaseStatus": "passed_SQLite_and_D1_per_backend_results",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-08"],
+        "webScopeNote": "真实Web主管仅日期历史且当前无权/旧有权分开；Android实测以其最终报告为准，尚不预填。",
+        "androidCases": [
+          {
+            "phase": "employee",
+            "testMethod": "employeeSourcesExactHistoryAndCalculationResolver",
+            "locales": ["zh-CN", "en-US"]
+          },
+          {
+            "phase": "foreman",
+            "testMethod": "foremanCrossNightScopeAndCompanyIsolation",
+            "locales": ["zh-CN", "en-US"]
+          },
+          {
+            "phase": "network",
+            "testMethod": "actualTransportFailureClearsSourceAndRestoresSameTarget",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "员工与有权工头中英只读来源、日锁、历史；跨夜完整范围与有权旧白班分离；公司切换/请求失败清详情和恢复精确目标均实际通过。团队成员授予权限的负向变更仍为后端专项。",
+        "androidCaseIds": [
+          "C2-A01",
+          "C2-A02",
+          "C2-A03",
+          "C2-A04",
+          "C2-A05",
+          "C2-A06",
+          "C2-A07"
+        ]
+      },
+      "acceptanceScenario": "中英员工/工头精确来源、历史翻页、公司切换、服务请求失败后清旧详情。"
+    },
+    {
+      "id": "C2-17",
+      "checkpoints": ["ACC-012", "UX-006"],
+      "source": "W3:T07:R013；W3:T18:R007",
+      "scope": "中英管理/只读页面、错误/空态、服务器时区及跨夜说明。",
+      "code": {
+        "web": "messages/zh.json",
+        "server": "src/server/hr/error-localization.ts"
+      },
+      "implementation": "implemented_within_C2_scope",
+      "verification": {
+        "backendCases": [],
+        "backendCaseStatus": "not_a_backend_only_UI_locale_assertion; use_actual_Web_Android_evidence",
+        "web": "specific_subconditions_actually_verified",
+        "android": "specific_read_subconditions_actually_verified_candidate5_zh_en",
+        "webCases": ["WEB-C2-03", "WEB-C2-06", "WEB-C2-10", "WEB-C2-13"],
+        "webScopeNote": "中英published页、最终中文发布快照标签及中英只读历史通过；全部表单校验与取消态未逐项Web验证。",
+        "androidCases": [
+          {
+            "phase": "employee",
+            "testMethod": "employeeSourcesExactHistoryAndCalculationResolver",
+            "locales": ["zh-CN", "en-US"]
+          },
+          {
+            "phase": "foreman",
+            "testMethod": "foremanCrossNightScopeAndCompanyIsolation",
+            "locales": ["zh-CN", "en-US"]
+          },
+          {
+            "phase": "network",
+            "testMethod": "actualTransportFailureClearsSourceAndRestoresSameTarget",
+            "locales": ["zh-CN", "en-US"]
+          }
+        ],
+        "androidScopeNote": "employee/foreman/network三个方法各中英执行，最终candidate5六组通过；包含精确来源、历史、跨夜、公假、错误与恢复。未覆盖手机不存在的管理表单，也不声称实体真机或所有错误文案均手测。",
+        "androidCaseIds": [
+          "C2-A01",
+          "C2-A02",
+          "C2-A03",
+          "C2-A04",
+          "C2-A05",
+          "C2-A06",
+          "C2-A07"
+        ]
+      },
+      "acceptanceScenario": "真实中英文按钮、长文案、无权限/空数据/错误页检查，不用资源键配对代替实际可用性。"
+    }
+  ],
+  "retainedUncompleted": [
+    "SHR-010 constraint solver",
+    "SHR-008 period/cross-site accumulated limits and exception approval",
+    "SHR-011 shift allowance quantity/rate source",
+    "EMP-017 remaining person category and standard-hours policy",
+    "SHR-006/PAY-008/M3 money adoption and settlement adjustments",
+    "M1 extensions and M3–M6 full goals"
+  ],
+  "evidenceLevels": {
+    "service": "backend-results.json BE01–BE21 and root named integration/source/history/capacity cases; repeated runs are not additional distinct tests",
+    "http": "backend/http-final.json candidate3 24 assertions; independent of actual browser manipulation",
+    "web": "web-results.json WEB-C2-01..13, candidate1/3/5 retained separately",
+    "android": "candidate5 employee/foreman/network × zh-CN/en-US final six UI executions passed, three distinct instrumentation methods; android/README.md and ui-cases.json define actual scope, JVM/build counts remain separate"
+  },
+  "androidEvidence": {
+    "report": "android/README.md",
+    "cases": "android/ui-cases.json",
+    "source": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveRosterQaTest.kt",
+    "finalExecutionCount": 6,
+    "distinctInstrumentationMethods": 3,
+    "locales": ["zh-CN", "en-US"],
+    "observedFinalSeconds": [
+      {
+        "phase": "network",
+        "locale": "zh-CN",
+        "seconds": 29.77
+      },
+      {
+        "phase": "employee",
+        "locale": "zh-CN",
+        "seconds": 45.94
+      },
+      {
+        "phase": "foreman",
+        "locale": "zh-CN",
+        "seconds": 27.84
+      },
+      {
+        "phase": "employee",
+        "locale": "en-US",
+        "seconds": 40.31
+      },
+      {
+        "phase": "foreman",
+        "locale": "en-US",
+        "seconds": 26.22
+      },
+      {
+        "phase": "network",
+        "locale": "en-US",
+        "seconds": 28.39
+      }
+    ],
+    "note": "The final six executions are a subset of all attempts, not six new independent test methods. Management CRUD/copy/preview/publish remains desktop."
+  }
+}

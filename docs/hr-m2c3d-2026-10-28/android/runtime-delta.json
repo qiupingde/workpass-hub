@@ -1,0 +1,14 @@
+{
+  "oldApkSha256": "3e8b28bfff1a0584ce8a2f853b4e6780393fd59e8b2632f4c448e6cdd29a2e24",
+  "compiledInputsCompared": 93,
+  "unchanged": 92,
+  "changed": [
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/EntitlementController.kt",
+      "oldSha256": "7e1f80fc9953a102066e586e98453f27e5a70b0dcbc1195cd678984784fa3673",
+      "newSha256": "62ccc0671271f0cf06d0c8203dff1bc41a397df65baee7c6fce77cfbfe047aa7"
+    }
+  ],
+  "change": "Only initial first=true 400/409/422 may clear request journal. Unknown replay refusals retain original. Added explanatory comment. Reversing exactly these bytes matches frozen main09 source hash.",
+  "testChange": "Three separate loopback tests for replay400/409/422; existing initial409 test retained. Final real bilingual unknown receipt/revocation recovery reverified separately."
+}

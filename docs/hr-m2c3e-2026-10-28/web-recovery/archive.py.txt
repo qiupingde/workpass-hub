@@ -1,0 +1,23 @@
+"""Archive only safe QA artifacts under ignored work; never include the private journal."""
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+directory=Path(__file__).resolve().parent
+out=directory/'evidence'
+out.mkdir(exist_ok=True)
+names=['proxy.cjs','control.mjs','membership-control.mjs','membership-arm.mjs','verify.py','archive.py']
+for name in names:
+    shutil.copyfile(directory/name,out/(name+'.txt'))
+for name in ['proxy.ndjson','membership.ndjson','before.json','final.json','target.json','README.md','verify-before.py.txt']:
+    shutil.copyfile(directory/name,out/name)
+manifest={'scope':'C3E exact Web recovery QA; safe files only; private credentials/journal excluded','files':[]}
+for filename in sorted(out.iterdir()):
+    if filename.is_file() and filename.name!='manifest.json':
+        raw=filename.read_bytes()
+        manifest['files'].append({'path':filename.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+(out/'manifest.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+for item in manifest['files']:
+    assert hashlib.sha256((out/item['path']).read_bytes()).hexdigest()==item['sha256']
+print(json.dumps({'status':'passed','safeFiles':len(manifest['files']),'privateJournalIncluded':False}))

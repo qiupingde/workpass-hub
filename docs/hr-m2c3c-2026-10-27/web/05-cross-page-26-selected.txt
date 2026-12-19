@@ -1,0 +1,117 @@
+Browser tab: 1196073707, Title: "WorkPass Hub", URL: "http://127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1".
+1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1
+	2 container
+		3 link Description: 返回 HR 工作台, Value: 127.0.0.1:3108/zh/hr
+		4 button English
+		5 heading 自动排班与计划工时, Value: 1
+			6 text 自动排班与计划工时
+		7 text 按技能、工地、人数和明确约束补齐空缺；保留现有人工安排。
+		10 text 公司
+		11 pop up button (collapsed, settable) 公司, Value: M2C3C web mvquay15, Secondary Actions: Expand
+			12 menu
+				13 (disabled) M1 android mvq45xet
+				14 (disabled) M1 web mvq45xet
+				15 (disabled) M1 conflict web mvq5p61t
+				16 (disabled) M1 conflict android mvq5p61t
+				17 (disabled) M2A web mvq7blvu
+				18 (disabled) M2A android mvq7blvu
+				19 (disabled) M2B web mvq9hjn4
+				20 (disabled) M2B android mvq9hjn4
+				21 (disabled) M2C1 web mvqdsouc
+				22 (disabled) M2C1 android mvqdsouc
+				23 (disabled) M2C1 http mvqdsouc
+				24 (disabled) M2C2 web mvqg0qtv
+				25 (disabled) M2C2 android mvqg0qtv
+				26 (disabled) M2C2 http mvqg0qtv
+				27 (disabled) M2C3A web mvqlcths
+				28 (disabled) M2C3A android mvqlcths
+				29 (disabled) M2C3A androidSave mvqlcths
+				30 (disabled) M2C3A http mvqlcths
+				31 (disabled) M2C3B web mvqq9a9i
+				32 (disabled) M2C3B android mvqq9a9i
+				33 (disabled) M2C3B http mvqq9a9i
+				34 (disabled) M2C3C web mvquay15
+				35 (disabled) M2C3C android mvquay15
+				36 (disabled) M2C3C http mvquay15
+		37 text 先维护技能资格和规则，再保存需求、生成建议、复核并发布。生成与复核不会创建实际考勤或工资。
+		38 container 自动排班导航
+			39 button 排班任务
+			40 button 约束规则
+			41 button 技能字典
+			42 button 人员技能资格
+			43 button 预测与已发布记录
+			44 link Description: 维护班次, Value: 127.0.0.1:3108/zh/hr-scheduling?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1
+		45 heading 新建排班任务, Value: 2
+			46 text 新建排班任务
+		47 text 保存的是需求草稿。生成建议后仍需明确复核和发布。
+		48 container
+			49 text 名称
+			50 text field (settable) 名称, Value: QA 26人跨页排班, ID: name
+			51 text 开始日期
+			52 date field (settable) 开始日期, Value: 2026-11-02, ID: base-ui-_r_o_
+				53 container
+					88 stepper
+					89 stepper
+					90 stepper
+				57 pop up button 显示日期选择器 显示日期选择器
+			58 text 结束日期
+			59 date field (settable) 结束日期, Value: 2026-11-08, ID: base-ui-_r_p_
+				60 container
+					91 stepper
+					92 stepper
+					93 stepper
+				64 pop up button 显示日期选择器 显示日期选择器
+			94 heading 候选人员, Value: 3
+				95 text 候选人员
+			96 text field (settable) Description: 搜索人员, ID: base-ui-_r_t_
+			97 button 搜索
+			98 button 选中全部匹配人员 (26)
+				99 text 选中全部匹配人员
+				100 text  (
+				101 text 26
+				102 text )
+			103 button 清空选择
+			104 text 已选人数 : 26
+			105 text 跨页选择会在保存时固定完整名单（最多100人）；后续加入或离开的人员不会自动改变本任务。
+			106 container
+				107 checkbox (settable, integer) Description: Planning web candidate17 · C3C-candidate17, Value: 1
+				108 text Planning web candidate17  ·  C3C-candidate17
+			109 container
+				110 checkbox (settable, integer) Description: Planning web candidate07 · C3C-candidate07, Value: 1
+				111 text Planning web candidate07  ·  C3C-candidate07
+			112 container
+				113 checkbox (settable, integer) Description: Planning web candidate15 · C3C-candidate15, Value: 1
+				114 text Planning web candidate15  ·  C3C-candidate15
+			115 container
+				116 checkbox (settable, integer) Description: Planning web manual · C3C-manual, Value: 1
+				117 text Planning web manual  ·  C3C-manual
+			118 container
+				119 checkbox (settable, integer) Description: Planning web candidate04 · C3C-candidate04, Value: 1
+				120 text Planning web candidate04  ·  C3C-candidate04
+			121 container
+				122 checkbox (settable, integer) Description: Planning web candidate03 · C3C-candidate03, Value: 1
+				123 text Planning web candidate03  ·  C3C-candidate03
+			124 text 总计 :  26  ·  2 / 2
+			125 button 上一页
+			126 button (disabled) 下一页
+			70 heading 选择已发布的约束规则, Value: 3
+				71 text 选择已发布的约束规则
+			72 button QA 周排班规则 · v1
+				73 text QA 周排班规则
+				74 text  · v1
+			75 text 总计 :  1  ·  1 / 1
+			76 button (disabled) 上一页
+			77 button (disabled) 下一页
+			78 heading 人员需求, Value: 3
+				79 text 人员需求
+			80 text 每条需求指定日期、工地、发布班次、所有必需技能和人数。同一人员同一业务日最多占一个名额。
+			81 container
+				82 text 需求条数 :  0 /200 ·  需求总名额 : 0 /1000
+			83 button 添加需求
+			84 text 原因
+			85 text field (settable) 原因, Value: 合成QA：保持人工班、明确未安排与锁，仅补空日, ID: reason
+			86 button 保存规则草稿
+			87 button 关闭
+	9 container Notifications alt+T
+
+The focused UI element is 1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1

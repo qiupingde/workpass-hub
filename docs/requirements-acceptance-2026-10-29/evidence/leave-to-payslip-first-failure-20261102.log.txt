@@ -1,0 +1,23 @@
+✖ leave policy, employee request and independent approval flow into frozen payslip balance (2358.2709ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11755.9862
+
+✖ failing tests:
+
+test at tests\hr-payroll-windows.test.ts:1:47471
+✖ leave policy, employee request and independent approval flow into frozen payslip balance (2358.2709ms)
+  Error [HrError]: Employee employment is not active.
+      at prepareLeaveEmploymentGuard (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\leave-employment.ts:34:11)
+      at async managedSubmit (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave-management\requests.ts:190:27)
+      at async leaveCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\leave.ts:444:21)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-windows.test.ts:1870:19)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    status: 403
+  }

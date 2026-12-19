@@ -1,0 +1,31 @@
+✔ planned, observed, net and counted quantities have separate meanings; input is immutable (2.2448ms)
+✔ overlapping observations and fixed/actual breaks are each counted once (0.2589ms)
+✔ adjacent work intervals do not double-count endpoints or invent break time (0.1871ms)
+✔ missing observations are unresolved, never fabricated zero hours or absence (0.1367ms)
+✔ a break-only observation is shown as evidence with no net work, not absence (0.7664ms)
+✔ unconfirmed early and late time stays outside confirmed overtime buckets (0.2093ms)
+✔ early overtime applies raw minimum before rounding at 14/15/16 minutes (0.2806ms)
+✔ late overtime applies raw minimum before rounding at 14/15/16 minutes (0.1751ms)
+✔ ceil cannot promote time below the minimum, and its positive adjustment remains visible (0.1852ms)
+✔ nearest rounding is half-up, and independent early/late rules do not bleed into each other (0.2557ms)
+✔ grace changes only anomaly flags at boundary, without gifting working time or deducting pay (0.2193ms)
+✔ approved morning leave reduces expected work and lateness without altering the old plan (0.1804ms)
+✔ leave overlapping a fixed lunch reduces expected work only once (0.1188ms)
+✔ actual overlap with approved leave blocks saving but remains in actual work evidence (0.1167ms)
+✔ rest days keep their interval but have zero normal plan and a distinct bucket (0.112ms)
+✔ non-working days without time boundaries retain observed work separately (0.0847ms)
+✔ public holiday overrides the rest bucket; working override suppresses only holiday classification (0.1313ms)
+✔ cross-midnight work uses actual calendar dates, with multiple breaks and next-day leave (0.1968ms)
+✔ cross-year calendar splitting is based on explicit date arithmetic, never machine locale (0.1122ms)
+✔ missing next-day classification blocks a calculation rather than guessing a non-holiday (0.0791ms)
+✔ maximum work warning is based on net evidence, not rounded quantities, and does not truncate (0.1308ms)
+✔ invalid minute geometry cannot produce negative, fractional or NaN working quantities (0.6755ms)
+✔ raw mutually exclusive work buckets conserve minutes across deterministic mixed intervals (17.4608ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.9901

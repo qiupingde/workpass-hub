@@ -1,0 +1,16 @@
+✔ receipt images require bounded matching PNG or JPEG headers before decoding (5.3082ms)
+✔ cancelled image decoding releases a late bitmap without starting recognition (4.6372ms)
+✔ only labelled candidates are returned without raw receipt text (1.9616ms)
+✔ ambiguous or invalid dates, amounts and unlabeled numbers are not guessed (0.3576ms)
+✔ clearly formatted totals retain multiple distinct choices without assuming one is correct (0.1941ms)
+✔ only unambiguous numeric dates are normalized (0.1912ms)
+Estimating resolution as 549
+✔ bundled offline Tesseract recognizes one synthetic receipt into unconfirmed candidates (515.206ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 780.4887

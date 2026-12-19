@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-26T11:19:22.514Z",
+  "base": "http://127.0.0.1:3108",
+  "build": "work/screenshot-audit-2026-10-26/build",
+  "scope": "Local production HTTP smoke only; does not certify authenticated UI flows",
+  "passed": 6,
+  "results": [
+    {
+      "path": "/zh/hr",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/zh/hr-leave",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/zh/hr/bank-exports",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/api/hr/mobile/leave?companyId=audit-anonymous",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "path": "/api/hr/bank-exports?companyId=audit-anonymous",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "path": "/assets/index-MIlumjai.js",
+      "status": 200,
+      "expected": 200
+    }
+  ]
+}

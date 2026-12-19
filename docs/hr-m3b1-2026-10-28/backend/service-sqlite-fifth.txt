@@ -1,0 +1,34 @@
+✔ WB01 explicit window draft/approval/publication/employee safe rounding and original acknowledgement receipt (822.102ms)
+✔ WB02 two halves share one monthly component; stale draft rejects, refresh allocates remainder and inverse order is mandatory (804.6313ms)
+✔ WB03 actual coverage blocks cross-mode overlaps but same posting month and adjacent windows remain independent (449.0259ms)
+✔ WB04 immutable coverage and real three-month salary denominators; 32 days or hidden defaults rejected (389.1306ms)
+✔ WB05 V1 upgrade gate only follows visibility and never leaks unposted or another employee window (490.5583ms)
+✔ WB06 competing overlapping drafts and same-head approvals cannot pass a read-before-write race (389.822ms)
+✔ WB07 approved missing allocation history fails closed without release or receipt; clean draft can void (350.7883ms)
+✔ WB08 old financial actions keep separate same-posting-window obligations; paid window cannot void until reversal (889.4011ms)
+✔ WB09 final atomic head mutation rejects all approval side effects and keeps external competing change (413.9147ms)
+✔ WB10 V1 workspace upgrade does not block internal notifications or agent exact-range records (460.4387ms)
+✔ WB11 corrupted saved rounding cannot be read as employee or manager and cannot release a head (635.3827ms)
+✔ WB12 original approval receipt survives V1 upgrade routing and changed sources, but never revoked actor permissions (372.7074ms)
+✔ WB13 two approved windows for one posting month reserve separately in one real synthetic bank batch and block all payment bypasses (803.9011ms)
+✖ WB14 employee receipt and publication reads reject changed person binding without changing original acknowledgement (423.4042ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14934.113
+
+✖ failing tests:
+
+test at tests\hr-payroll-windows.test.ts:1:26887
+✖ WB14 employee receipt and publication reads reject changed person binding without changing original acknowledgement (423.4042ms)
+  Error [HrError]: This personnel profile is already linked to another account
+      at administrationCommands (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\administration-commands.ts:234:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-windows.test.ts:1039:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }

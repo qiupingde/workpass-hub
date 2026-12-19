@@ -1,0 +1,20 @@
+✔ ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday (6397.6935ms)
+✔ ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance (2157.6571ms)
+✔ ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice (2341.1369ms)
+✔ ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate (2286.354ms)
+✔ server day, half-day and hours previews match charged segments and exclude holidays (2974.9646ms)
+✔ concurrent distinct applications cannot spend the same balance and retry cannot reserve twice (1860.1248ms)
+✔ approval versus withdrawal and repeated rejection release or consume one reservation only (2090.2466ms)
+✔ 24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits (1995.6305ms)
+✔ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (6899.4556ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (5312.964ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (6383.292ms)
+✔ BE13 a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit (2559.7505ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53827.7176

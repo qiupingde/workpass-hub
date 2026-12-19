@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict';
+import { randomUUID, createHash } from 'node:crypto';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+
+const [mode, label = 'status'] = process.argv.slice(2);
+assert.ok(['status', 'assert-active', 'revoke', 'restore'].includes(mode));
+assert.match(label, /^[a-zA-Z0-9-]{1,80}$/);
+const dir = 'work/m2c3e/android';
+const source = JSON.parse(readFileSync(`${dir}/fixture-private.json`, 'utf8'));
+const cases = JSON.parse(readFileSync(`${dir}/cases.json`, 'utf8'));
+const company = source.companies.android;
+assert.equal(cases.status, 'seeded-by-real-http'); assert.equal(company.seedReady, true);
+assert.equal(source.base, 'http://127.0.0.1:3158'); assert.match(company.name, /^C3E Android [a-z0-9]+$/);
+assert.equal(company.companyId, cases.companyId);
+const userId = source.accounts.employee.userId, personId = company.people.primary.id;
+assert.equal(personId, cases.personId); assert.equal(company.memberships.employee.userId, userId);
+assert.equal(company.memberships.employee.personId, personId); assert.equal(company.memberships.employee.role, 'employee');
+const privatePath = `${dir}/membership-journal-private.json`, proofPath = `${dir}/membership-control-proof.json`;
+const journal = existsSync(privatePath) ? JSON.parse(readFileSync(privatePath, 'utf8')) : {};
+const proofs = existsSync(proofPath) ? JSON.parse(readFileSync(proofPath, 'utf8')) : [];
+const save = () => writeFileSync(privatePath, JSON.stringify(journal, null, 2) + '\n', 'utf8');
+const hash = value => createHash('sha256').update(value).digest('hex');
+async function request(path, body) {
+  const response = await fetch(`${source.base}/api/hr/${path}`, { method: body ? 'POST' : 'GET',
+    headers: { Origin: source.base, 'Content-Type': 'application/json', Cookie: source.accounts.admin.cookie },
+    body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });
+  const value = await response.json();
+  assert.ok(response.ok && value.code === 0, `Local fixture membership control HTTP ${response.status}`);
+  return value.data;
+}
+async function current() {
+  const data = await request(`workspace?companyId=${company.companyId}`);
+  const member = data.members.find(value => value.userId === userId);
+  assert.ok(member); assert.equal(member.id, company.memberships.employee.id);
+  assert.equal(member.personId, personId); assert.equal(member.role, 'employee'); return member;
+}
+const before = await current();
+if (mode === 'status' || mode === 'assert-active') {
+  if (mode === 'assert-active') assert.equal(before.active, true, 'Fixture must initially be active');
+  console.log(JSON.stringify({ mode, active: before.active, version: before.version, personBindingPreserved: true }));
+} else {
+  const active = mode === 'restore', key = `${mode}-${label}`;
+  let entry = journal[key];
+  if (!entry) {
+    entry = journal[key] = { before: { active: before.active, version: before.version, personId },
+      body: { companyId: company.companyId, action: 'member.save', data: { id: before.id,
+        email: source.accounts.employee.email, role: 'employee', personId, active,
+        version: before.version, idempotencyKey: randomUUID() } }, createdAt: new Date().toISOString() };
+    save();
+  }
+  if (before.active === active) { entry.alreadyInRequestedState = true; save(); }
+  else if (!entry.result) {
+    assert.equal(before.version, entry.before.version, 'Membership changed; do not regenerate an unknown request');
+    entry.result = await request('command', entry.body); save();
+  }
+  const after = await current(); assert.equal(after.active, active);
+  if (before.active !== active) assert.equal(after.version, before.version + 1);
+  entry.verified = { active: after.active, version: after.version, personId, at: new Date().toISOString() }; save();
+  proofs.push({ mode, label, companyId: company.companyId, membershipHash: hash(before.id), userHash: hash(userId),
+    personHash: hash(personId), beforeVersion: before.version, afterVersion: after.version,
+    activeBefore: before.active, activeAfter: after.active, personBindingPreserved: true,
+    requestKeyHash: hash(entry.body.data.idempotencyKey), payloadHash: hash(JSON.stringify(entry.body)), at: new Date().toISOString() });
+  writeFileSync(proofPath, JSON.stringify(proofs, null, 2) + '\n', 'utf8');
+  console.log(JSON.stringify({ mode, label, active: after.active, version: after.version, personBindingPreserved: true }));
+}

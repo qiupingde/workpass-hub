@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "environment": "isolated SQLite copy, local production build and one-shot HTTP fault proxy",
+  "locale": "zh",
+  "role": "admin",
+  "scenario": "The server committed a 145/155-minute allocation and the proxy replaced the success response with 502. The original page retained the unconfirmed state. A second same-origin tab displayed the same operation reminder, checked the server receipt and then loaded the 145/155 summary. The original tab retried its original request.",
+  "database": "One active allocation at revision 8 with 145/155 minutes; the original retry did not add another revision.",
+  "confirmationMessageRetest": "A second synthetic 502-after-commit at 140/160 was checked in a new tab; the page explicitly displayed that the server confirmed the save. The original tab retried, leaving one active revision 9 and the previous revision 8 superseded.",
+  "localStorage": "Only an identity-scope hash and random operation key are persisted; no minutes or employee details are stored.",
+  "limits": "The real browser exercise used a second tab, not a browser-process restart or physical network outage. Storage may be disabled, cleared, unavailable in another browser or device, or removed by the user. A missing receipt does not prove failure; a delayed original may still commit. Manual removal only removes a reminder. Other actors, real production data, external devices and language visuals were not tested in the browser."
+}

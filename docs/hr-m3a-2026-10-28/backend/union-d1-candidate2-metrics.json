@@ -1,0 +1,30 @@
+{
+  "scope": "actual local workerd D1 service facade; excludes HTTP authentication/context",
+  "metrics": [
+    {
+      "label": "PA19_union_preview",
+      "calls": 14,
+      "batches": 4,
+      "statements": 37,
+      "maxStatementsPerBatch": 10,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 32,
+      "maxBoundValueBytes": 1157,
+      "totalBoundBytes": 14150,
+      "failedCalls": 0
+    },
+    {
+      "label": "PA19_union_approve",
+      "calls": 21,
+      "batches": 6,
+      "statements": 100,
+      "maxStatementsPerBatch": 48,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 32,
+      "maxBoundValueBytes": 21449,
+      "totalBoundBytes": 61235,
+      "failedCalls": 0
+    }
+  ],
+  "claims": "Not production CPU, daily quota or whole-request HTTP measurements."
+}

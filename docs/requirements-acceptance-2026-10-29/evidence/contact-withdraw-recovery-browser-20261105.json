@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "repository_commit": "c4017d3c",
+  "server_entry_sha256": "0602d19199f6ea291997f658e551e231988f7f16c065b5c639eeab0480d5ea72",
+  "environment": "isolated SQLite, local built server and response-dropping proxy, in-app browser",
+  "identity": "synthetic employee, existing session from email fallback login",
+  "observations": [
+    "proxy logged one successful withdrawal response dropped",
+    "first tab displayed unconfirmed withdrawal",
+    "new tab showed matching short operation identifier and cancelled history",
+    "new tab recovery reported server confirmed",
+    "confirmed reminder removed",
+    "original tab clicked retry and displayed cancelled status"
+  ],
+  "database": {
+    "requests_by_status_and_version": [["cancelled", 2, 1]],
+    "receipts": {
+      "profileChange.cancel": 1,
+      "profileChange.submit": 1
+    },
+    "original_phone_unchanged": true
+  },
+  "limitations": [
+    "simulated response loss, not physical disconnection",
+    "new tab, not browser process restart",
+    "single tenant and synthetic account",
+    "no cross-device or production data",
+    "no Android or translation quality validation"
+  ]
+}

@@ -1,0 +1,149 @@
+# Final independent review: WorkPass Hub AI notifications
+
+**No release blocker found.** On the code I read, the server-side controls hold. Every change goes through a server-prepared card and an authenticated confirm click. The confirm is checked again for scope, expiry and staleness, and only one copy can run. Reads don't write anything. Each user only sees their own reminders, settings and history. Sending and binding are blocked until a channel is ready, consented to and verified. Live email or WhatsApp delivery, phone-ownership callbacks, receipts and real iOS behaviour were not verified, and the evidence doesn't claim they were.
+
+Two medium issues should still be fixed before release (A1 and A2 below). A3 is a simple fix that the 44px requirement needs.
+
+## A. Findings (most severe first)
+
+**A1 — Medium, proven by code path (fix before release): the AI can show a reminder that it then cannot mark read or acknowledge.**
+- **Where:** `src/server/hr/agent-notifications.ts:66-69` and `:308-309`; `src/server/hr/notifications.ts:497-529` and `:635-647`.
+- **Cause:** AI queries use `fresh: true`, which builds reminder ids from the current candidates even when no row is stored. Preparing a read/acknowledge card calls `notificationSource`, which needs a stored, active row with the current `permissionKey`.
+- **Triggers:**
+  - A new task becomes due and nobody has opened the centre or run the sweep. Ask the AI to acknowledge it: preparation fails with `sourceUnavailable`.
+  - The same happens after any membership version bump, until something refreshes.
+- **Why it was missed:**
+  - The tests call `refresh()` first (`tests/hr-notifications.test.ts:1098`, `:1520`).
+  - The live target reminder was already stored.
+- **Minimal fix:**
+  - At preparation, check the id against the current candidates (still read-only).
+  - In the confirmed `read`/`acknowledge` command, upsert that one row inside the same `atomic()` call, using the expected-state guard.
+- **Test:** a reminder that was never stored → prepare → confirm → `readAt` is set; repeat after a membership version bump.
+
+**A2 — Medium privacy, proven by evidence (fix, or at least disclose, before release): addresses typed into chat stay in plaintext.**
+- **Where:** `src/server/hr/agent.ts:263-273` saves the raw text to `messagesJson`; `:375-380` sends the last 20 messages to the model.
+- **Evidence:** `actions-final.json:139` keeps `notification.qa@example.invalid` verbatim, while the card shows it masked.
+- **Impact:** encryption only covers the endpoint and proposal tables. The chat history and the model provider still get full emails and phone numbers. The cleanup step left this conversation in place.
+- **Minimal fix:** take addresses through a direct form that never reaches the transcript or the model (see D). Until then, mask emails and phone numbers before saving or sending, and state this in the UI.
+
+**A3 — Low-Medium, requirement gap: confirm and cancel buttons shrink to 28px at 640px wide and above.**
+- **Where:** `src/blocks/hr/assistant.tsx:296` and `:309` (`min-h-11 sm:min-h-7`); `src/blocks/hr/notification-center.tsx:260`.
+- **Trigger:** a landscape phone or a tablet. `browser-results.json` records 28px at 1440px. `live-browser.mjs:13` only checks height when `mobile` is true, and only for the confirm button.
+- **Fix:** keep `min-h-11` for confirm/cancel at every width. Test a landscape viewport (e.g. 844×390) and the cancel button too.
+
+**A4 — Low, proven: a failed confirm or cancel leaves a stale card.**
+- **Where:** `assistant.tsx:180` only shows a toast on error, and nothing polls while the chat is idle (`:96-97`).
+- **Trigger:** a 409 response (`proposalLocked`, a guard conflict, `executionNeedsReview`). The card keeps its old "pending" version, so each retry fails.
+- **Fix:** also invalidate `scope` on error.
+
+**A5 — Low, proven: a reminders-only answer gets no notification-centre link.**
+- **Where:** `agent-notifications.ts:70-85` returns no top-level `link`. Only the settings tool (`:107`) and the history tool (`:182`) do.
+- **Evidence:** the reminders-only turns in `actions-final.json` show 10 source links and no centre link. `live-browser.mjs:9` passes only because its prompt makes all three tools run, so latest change #1 holds only in that case.
+- **Fix:** return `{type:'notifications', id:'inbox'}` from `queryAgentNotifications`. Also localize the kind in labels (`:81`), which currently appends raw English like "· payroll".
+
+**A6 — Low, hypothesis for when channels are enabled: a failed verification send downgrades a verified endpoint.**
+- **Where:** `notifications.ts:947-954` then `:985-991`. The endpoint is set to `pending` and the binding is committed before the email is sent.
+- **Trigger:** re-verifying an already verified email when the provider returns `failed` or `unknown`.
+- **Impact:** verification is lost and deliveries stop. An `unknown` outcome is shown as "failed" even though the email may have been sent.
+- **Fix:** keep `verified` until the new binding is confirmed, and show `unknown` as "uncertain".
+
+**A7 — Low, proven: cards from an interrupted turn are pending but hidden.**
+- **Where:** cards are saved during the turn (`agent-tools.ts:564-567`). The assistant message is written only at the end (`agent.ts:546-585`). The UI attaches cards by message time window (`assistant.tsx:566-574`).
+- **Trigger:** a crash or a final-write failure after a card was prepared. The card stays confirmable through the API for 30 minutes, but no button is shown.
+- **Fix:** show pending cards that aren't attached to any message in an "unfinished" group.
+
+**A8 — Optional:**
+- Read state across a permission change is inconsistent. The fresh view resets `readAt` (`notifications.ts:520-527`), but the stored-row upsert keeps it (`:455-463`).
+- A membership version bump hides the user's own delivery history. This is intentional per the test at `:1464`; confirm it's the intended product behaviour.
+- Rate limiting is in-memory only (`agent.ts:53-64`), and confirm/cancel aren't throttled at all. AGENTS.md rule 5 asks for `enforceMinIntervalRateLimit`.
+- `toolRuns` save only `ok:false`, not the error. That's why the three failed `prepare_action` calls in the live pause turn can't be explained from the evidence.
+
+## B. Enforcement assessment
+
+- **Authorization and approval:**
+  - The model has no execute or confirm tool (`agent.ts:85-202`).
+  - Confirm only works through the authenticated `mode:'confirm'` route. The card must belong to the same company, user and permission key (`agent-store.ts:265-281`).
+  - On confirm, the server re-checks the action permission (`agent-tools.ts:588`), then the pending/version/expiry claim (`:602-622`).
+  - It also re-checks the notification state fingerprint (`agent-notifications.ts:449-451`) and a SQL guard on membership and endpoint versions inside every write (`:467-475`, `notifications.ts:138-154`).
+  - Chat text cannot authorize anything.
+- **Exact-ID lookup:**
+  - The id is matched only after the current authorized candidate set is built (`notifications.ts:531-546`). There is no database lookup by id.
+  - Foreign, revoked or nonexistent ids all return `total:0`, so nothing about their existence leaks. Ignoring the list filters is correct.
+  - The only gap is that you can find the reminder but not act on it (A1).
+  - `actions-resume.mjs` confirms the live retry: the reminder was already read, a fresh acknowledgement card was created and confirmed through the API, and business rows were unchanged (checked by `updatedAt` and hash). It records only that `query_notifications` ran, not that it was called with `id`.
+- **Reads have no side effects:** the three query tools never call `refresh`, the outbox or send, and never return tokens. The test snapshot covers only the notification tables, not audit or membership tables.
+- **Stale, duplicate and concurrent confirms:**
+  - Only one confirm can win (test `:1437`).
+  - Replaying a completed card returns the stored result (`agent-tools.ts:585`; also checked live at `live-browser.mjs:16`).
+  - Changed endpoints or membership fail the card (test `:1349`).
+  - Cards stuck in `executing` are safe, but there is no recovery path.
+- **Role isolation:**
+  - Company rules are admin-only in three places (`agent-notifications.ts:242`, `notifications.ts:738`, `:612-615`).
+  - All five roles can manage their own preferences, receiver and binding.
+  - The renamed `canManageOwn*` / `canManageCompanyRules` flags are correct.
+- **Channel, binding and send safeguards:**
+  - Readiness, test allow-list, consent and verified ownership are checked both when the card is prepared and when it runs.
+  - The WhatsApp binding code is stored encrypted, shown only to the human, and dropped once inactive.
+  - When sending is disabled, dispatch returns before contacting any provider.
+
+## C. Evidence gaps and overclaims
+
+- **Cross-user confirm check is weak.**
+  - `live-browser.mjs:12` sends the other user's cookie through a request context that already holds the owner's cookies, and accepts either 403 or 404.
+  - A 403 could come from the origin/CSRF check rather than the ownership check.
+  - The stranger is in the same company, so this is not a cross-company test.
+  - Better: use a separate context, expect 404 `proposalMissing`, and add a different-company actor.
+- **UI confirmation covered only one action.** It clicked confirm for `notification.preferences` in every role. Read and acknowledge were confirmed through the API.
+- **The "14 security cases" are shallow.** `security-api.mjs` checks that the `execute`/`confirm_all` modes return 400 (schema rejection) and that another user's chat returns 404. That's 5×2 + 4 = 14.
+- **History assertions are weak.** `history-live.mjs` only checks that the total appears in the reply text, that a tool ran, and that no card was made. It doesn't check the page item count, the status values, or that the date filter excluded anything. Only admin's 61 rows go past 50.
+- **Some cleanup values are literals, not measurements.**
+  - In `cleanup-verify.mjs:5`, `syntheticRowsRemoved:155`, `preferencesRestored:5` and `externalMessagesSent:0` are hard-coded.
+  - The "deliveries gone" check uses the UI view, which shows at most 50 rows filtered by the current permission key, so it can miss rows.
+  - `actions-resume.mjs` also writes `originalNotice` as a hard-coded literal.
+  - Resetting the reminder's read and acknowledge flags isn't possible through any API in the drivers. That reset was presumably done outside the app and isn't documented.
+- **Mobile coverage:**
+  - Chromium emulation only, portrait only.
+  - The notification-centre check measures overflow, not button heights.
+  - No landscape or tablet widths.
+- **Model coverage:**
+  - Only the local Codex `gpt-6-luna` trial. Production uses DeepSeek (Codex is disabled there, `agent-codex.ts:71-79`), which is untested.
+  - Latest changes #2–#4 are prompt guidance, not guarantees.
+- **Not verified here:** the 177 passing tests and the TypeScript/build status (no execution); Postgres/D1 behaviour (unit tests run in SQLite batch mode); live channels and webhooks; interrupted-turn recovery.
+
+## D. Plan
+
+**Before release:**
+1. Fix A1 and add its tests.
+2. Fix or disclose A2.
+3. Fix A3 (button size) and A4 (stale card).
+4. Strengthen the cross-user/company confirm test: separate context, expect 404, add a cross-company actor.
+
+**Optional:**
+- A5–A8.
+- Persist tool error keys in `toolRuns`.
+- Skip loading the full `agentSnapshot` when confirming notification actions (performance).
+- Cut duplicate `describe_action` calls (live turns took 40–125 seconds).
+
+**In-chat tool forms (safe approach).** Have the server return a form schema from `describe_action`, filtered to the current role. Submitting the form calls the existing `prepareAgentAction` directly, not the model and not `messagesJson`. That produces the same immutable card, which still needs the existing confirm click. Never confirm from a form submit or from chat text. Read-only query forms can run the query tools directly. This also fixes A2 for addresses.
+
+**Splitting oversized files (behaviour-preserving, in priority order).** I read only about 170 of `workspace.tsx`'s 5,706 lines, so treat this as a structure to confirm against the code, not a line-exact plan.
+
+1. **`workspace.tsx` → `src/blocks/hr/workspace/`:**
+   1. **Types and pure helpers** (`types.ts`, `format.ts`, starting from the types around lines 121-160). Lowest risk.
+   2. **Data hooks** (`use-workspace.ts`, `use-hr-mutation.ts`). Copy query keys and invalidation exactly.
+   3. **Navigation** (`navigation.ts`): the `setSource` and AI/notification reference → tab/dialog mapping. Make it a pure function with unit tests. Keep the permission gating identical.
+   4. **Panels by area:** people and dossier; applications and IPA; records and documents; tasks and expiry; operations (time, advances, payroll, payments); admin (members, tags, audit, AI settings).
+   5. **Shell:** sidebar/sheet/menu, company and locale switching, and hosts for the assistant and notification centre.
+   - Keep i18n-reading files in `blocks/`. Move prop-only UI to `components/hr/`.
+   - Pass one `can(permission)` helper built from the server's membership instead of re-deriving role checks in each panel. The server remains the only authority.
+   - Before and after each step, run the per-role Playwright checks plus `pnpm build`. Don't change any API calls.
+2. **`notifications.ts` (1,592 lines) → `notifications/`:** preferences and endpoints; binding and webhook; candidates and view; queue and dispatch; sweep. Keep the `permissionGuard`/`current()` context passing unchanged.
+3. **`notification-center.tsx` (1,086 lines):** Inbox, Channels, Rules plus the rule dialog, History, and the binding wizard.
+4. **`agent.ts`:** replace the `if/else` chain in `runAgentTurn` with a tool-handler map. Move `previewFields` out of `agent-tools.ts`.
+
+## Limitations
+
+- I read `live-api.mjs` and `wizard-browser.mjs`, which weren't on your list of files to open.
+- I didn't open `db-before.json`/`db-after.json`, the transcripts or the screenshots.
+- `workspace.tsx` was mostly unreviewed, including the reference-navigation handler.
+- I did not run any tests, the build, the app or real channels.

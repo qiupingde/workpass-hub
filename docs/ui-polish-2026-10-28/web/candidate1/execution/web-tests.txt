@@ -1,0 +1,36 @@
+✔ adjustment input requires real dates and keeps planned posting separate from source coverage (2.7381ms)
+✔ inclusive date intersections are rejected only within the same original component (0.23ms)
+✔ rate input does not coerce noninteger or negative money and keeps explicit zero distinct from missing (0.2691ms)
+✔ saved adjustment command is an immutable original payload including source and intent fingerprints (0.4851ms)
+✔ corrupt persisted endpoints, actions, keys and oversized UTF-8 inputs cannot become recoverable commands (2.4271ms)
+✔ receipt acceptance checks action type, case identity and an actual positive version (0.5174ms)
+✔ only a validated initial rejection clears a new attempt; recovery failures never disprove an earlier commit (0.4073ms)
+✔ adjustment client preserves exact preview values and fixed authority/query endpoint (26.277ms)
+✔ an unavailable settlement hides every supplied numeric balance instead of displaying stale or zero values (30.9325ms)
+✔ original payroll payment display fails closed for unavailable current settlement even if stale numbers accompany it (1.1238ms)
+✔ employee component rendering never reveals management before/target amounts while preserving the current frozen effect (2.129ms)
+✔ a frozen decrease is labelled as an entitlement change, not an assertion that money was collected (0.6005ms)
+✔ mixed rates render each dated quantity separately and do not assert a single rate for the whole component (0.9223ms)
+✔ main finance totals retain unknown obligations instead of silently adding them as zero (0.2115ms)
+✔ main workspace uses the versioned view for source and adjustment payrolls and preserves actual adjustment coverage (0.1511ms)
+✔ date templates require an explicit cutoff and respect actual leap and short months (1.5659ms)
+✔ inclusive actual dates can span three months and reject rolling or overlong calendar input (1.4099ms)
+✔ posting month and planned payment are explicit and never substitute for actual coverage (0.4846ms)
+✔ manual absence validates against covered dates rather than the posting month and retains interval guards (1.6277ms)
+✔ unknown original M3A and V2 envelopes preserve their endpoint and full immutable payload (0.6578ms)
+✔ corrupt endpoint metadata cannot reroute policy, finance or unsupported actions (0.1612ms)
+✔ V2 client transmits independent filters and exact preview dates without deriving a month (18.0258ms)
+✔ rendered current-only rounding hides prior totals and displays signed adjustment without input limits (21.302ms)
+✔ validated upgrade failure keeps only the stable upgrade code and no invented replacement instruction (1.0594ms)
+✔ adjustment payable keeps read/payment separation without irrelevant original-payroll void warning or controls (12.0658ms)
+✔ blocked original payroll still explains adopted adjustments and successor allocation without granting void controls (1.3677ms)
+✔ a server-authorized ordinary payroll still exposes both void actions (8.3263ms)
+✔ leave-management audit entity and adopted-payroll reason resolve in both compiled locales (0.2404ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15135.2993

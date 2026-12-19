@@ -1,0 +1,110 @@
+- main:
+  - link "返回工资结算":
+    - /url: /zh/hr-payroll-settlement
+    - text: 返回工资结算
+  - button "English"
+  - heading "工资更正" [level=1]:
+    - text: 工资更正
+  - paragraph: 基于原工资已冻结的来源重估费率，分别处理审批、发布与实际结算。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+  - navigation "工资更正":
+    - button "更正记录"
+    - button "刷新"
+  - heading "M3B2 Web employee · 费率重估" [level=2]
+  - paragraph: 已批准 · 已发布
+  - term: 实际覆盖日期
+  - definition: 2026-09-01 – 2026-09-30
+  - term: 时区
+  - definition: Asia/Singapore
+  - term: 入账月份
+  - definition: 2026-10
+  - term: 计划支付日期
+  - definition: 2026-10-28
+  - term: 批准时间
+  - definition: 2026/10/28 15:37:26
+  - term: 计算版本
+  - definition: "1"
+  - heading "本次更正的冻结影响" [level=3]
+  - generic: 核定增加 · SGD 100.00
+  - paragraph: 后续更正或支付不改写本次核定差额。当前结算情况在下方单独显示。
+  - paragraph: 本轮网页验收：九月标准调整至 SGD 1,200；已阅不表示同意扣款。
+  - heading "本原工资链的当前结算" [level=3]
+  - paragraph: 这些余额包含本原工资链已批准的更正与实际交易，不修改已冻结工资条，也不代表银行已转账。
+  - term: 实际已付
+  - definition: SGD 1,100.00
+  - term: 实际已退回
+  - definition: SGD 100.00
+  - term: 尚未支付义务
+  - definition: SGD 200.00
+  - term: 银行预留
+  - definition: SGD 0.00
+  - term: 当前可支付
+  - definition: SGD 200.00
+  - term: 尚待回收
+  - definition: SGD 0.00
+  - paragraph: "查询时间: 2026/10/28 15:41:43"
+  - paragraph: 审批、发布、已阅与付款各自独立。已阅仅表示阅读，不代表收款或同意扣款。
+  - paragraph: "发布时间: 2026/10/28 15:41:38 · 已发布 · 版本 1"
+  - button "确认已阅" [active]
+  - heading "确认已阅" [level=3]
+  - paragraph: 记录你已阅读此精确发布版本。若请求中断，恢复仍绑定原版本。
+  - checkbox "我已阅读此发布版本。本操作不确认收款，也不授权追扣。"
+  - generic: 我已阅读此发布版本。本操作不确认收款，也不授权追扣。
+  - button "确认" [disabled]
+  - button "关闭"
+  - navigation "工资更正详情分区":
+    - button "项目明细"
+    - button "冻结来源"
+  - article:
+    - strong: 固定月薪
+    - generic: 核定增加 · SGD 100.00
+    - paragraph: 收入 · 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-05, 2026-09-06, 2026-09-07, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30
+    - paragraph: "冻结来源数量: 1 工资月份"
+    - paragraph: 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-05, 2026-09-06, 2026-09-07, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30
+    - paragraph: 1 工资月份 × SGD 1,200.00 / 1 工资月份 · 四舍五入到分
+    - paragraph: 九月原冻结数量不变，新标准 SGD 1,200。
+  - generic: "总计: 1 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - link "查看原工资":
+    - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&id=9e32172f-1e7d-4dd8-b1ed-e4d4a8b54ebf&scope=mine
+  - button "刷新"
+- region "Notifications alt+T"

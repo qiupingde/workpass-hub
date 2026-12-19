@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-04",
+  "baseline": "3fa604f8 plus pending stale-edit fix",
+  "environment": "Chinese in-app browser, current local build, isolated synthetic SQLite and directly created synthetic session",
+  "scenario": [
+    "Open group at version 4 and enter an unsaved synthetic name.",
+    "A separate local service command by the same synthetic administrator changes its name and status, advancing it to version 5.",
+    "Refresh shows the conflict, keeps the unsaved name and disables Save.",
+    "Cancel and reopen show the version 5 name and archived status; Save becomes available."
+  ],
+  "database": "Group remains at version 5 with the name and archived status from the independent service command; the browser did not submit the draft.",
+  "serverEntrySha256": "30b923293b197c40ab51941eea80abb72617101432e0167038afcbd94cfcf107",
+  "limitations": [
+    "The second change was a direct service command by the same synthetic administrator, not a separate human or browser session.",
+    "Refresh detects versions observed at that time; a subsequent race is still handled by server-side optimistic locking.",
+    "Single tenant, Chinese browser and synthetic data; no production, Android or native-language review."
+  ]
+}

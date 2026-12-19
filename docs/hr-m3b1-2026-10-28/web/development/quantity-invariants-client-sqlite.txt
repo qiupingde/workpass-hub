@@ -1,0 +1,20 @@
+✔ window notifications and agent references open the exact company/id management reader without a list lookup (1.8979ms)
+✔ quantity confirmation, exact replay, replacement and cancellation never alter canonical facts or release the cap (588.5973ms)
+✔ quantity later rate versions leave prior-period source current while same-period new facts invalidate the saved draft (443.5647ms)
+✔ quantity employee history only exposes confirmed facts and preserves frozen rates after later publication (256.461ms)
+✔ quantity writes capture one immutable full JSON payload and allow only dedicated persistent actions (0.7618ms)
+✔ malformed 409/200/503 write responses retain unknown result while a valid business rejection is definitive (21.7714ms)
+✔ only a complete id/version receipt is treated as a committed quantity mutation (0.174ms)
+✔ nonpersistent preview and policy test accept AbortSignal without changing existing POST bodies (0.8154ms)
+✔ pending quantity recovery isolates origin/user/company and expires or rejects oversized inputs (1.8215ms)
+✔ unsupported adjusted/site/session and fixed/site combinations are cleared by actual editor transitions (0.2095ms)
+✔ example day totals use all site sources without collapsing IDs or turning missing numbers into zero (0.206ms)
+✔ moving targets preserves every distinct bucket and rejects movement outside list bounds (0.1278ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8708.7984

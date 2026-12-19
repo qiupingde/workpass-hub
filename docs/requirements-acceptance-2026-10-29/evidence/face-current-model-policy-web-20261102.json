@@ -1,0 +1,70 @@
+{
+  "baseline": "1780371",
+  "modelRuns": {
+    "defaultReview": {
+      "status": "passed",
+      "date": "2026-11-02",
+      "backend": "current TypeScript business services with isolated synthetic SQLite",
+      "recognizer": "actual localhost Python YuNet/SFace/MiniFASNet HTTP",
+      "fixtures": "fixed public sample images, no employee images",
+      "checks": [
+        "enrollment and independent review",
+        "public F1 PAD rejection",
+        "exact replay rejection",
+        "same decoded T1 with appended byte rejected",
+        "re-encoded static T1 passed identity and PAD but default review held attendance",
+        "no accepted punch created"
+      ],
+      "limitations": [
+        "No HR HTTP or browser or Android camera",
+        "No GPS fence configured; available location is simulated",
+        "Static test sample is not a live person",
+        "Single-frame PAD cannot prove capture freshness or resistance to re-encoded images",
+        "No independent human review tested",
+        "Not an accuracy or anti-spoof benchmark"
+      ]
+    },
+    "explicitAutomatic": {
+      "status": "passed",
+      "date": "2026-11-02",
+      "backend": "current TypeScript business services with isolated synthetic SQLite",
+      "recognizer": "actual localhost Python YuNet/SFace/MiniFASNet HTTP",
+      "fixtures": "fixed public sample images, no employee images",
+      "checks": [
+        "enrollment and independent review",
+        "public F1 PAD rejection",
+        "exact byte replay rejection",
+        "same decoded T1 with appended byte rejected",
+        "default review rejects old protocol",
+        "re-encoded static T1 accepted after explicit synthetic automatic-risk decision",
+        "same completed session idempotent"
+      ],
+      "limitations": [
+        "No HR HTTP or browser or Android camera",
+        "No GPS fence configured",
+        "Static test sample is not a live person",
+        "Single-frame PAD and byte hash cannot prove capture freshness or resistance to re-encoded images",
+        "Not an accuracy or anti-spoof benchmark"
+      ]
+    }
+  },
+  "legacyPolicyUi": {
+    "environment": "isolated synthetic SQLite, temporary administrator session",
+    "policyRowsBeforeAndAfter": 0,
+    "observed": [
+      "legacy automatic warning shown",
+      "single-frame replay warning shown",
+      "automatic save disabled without reason and acknowledgement",
+      "review selection available",
+      "automatic save enabled with reason and acknowledgement",
+      "editing reason clears acknowledgement and disables save"
+    ],
+    "saved": false
+  },
+  "limitations": [
+    "synthetic data and public sample",
+    "no real employees, cameras or GPS",
+    "no face accuracy or spoof-resistance benchmark",
+    "no normal login or policy submission"
+  ]
+}

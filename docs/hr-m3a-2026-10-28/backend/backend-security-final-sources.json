@@ -1,0 +1,257 @@
+{
+  "candidate": "M3A current backend source after final whitespace/type-only normalization; business execution remains candidate3",
+  "reviewedAt": "2026-10-27T22:34:38.864435+00:00",
+  "baseline": "3fef1c7132964fe6d4de23ce8de60de7952388dd",
+  "productionFiles": [
+    {
+      "path": "src/config/hr/payroll-settlement.ts",
+      "sha256": "1011e4cb87d377abc82fd0115322b3df2cf1377406474e18f819b94d6de30159",
+      "bytes": 23725,
+      "review": "客户端白名单；管理与本人投影、冻结金额/当前支付、可空应计与主动ack分开；无数据库依赖。"
+    },
+    {
+      "path": "src/config/db/hr-payroll-settlement-schema.ts",
+      "sha256": "9523de184ce7ced76060495041fcb21acb1fd61c5f0b19d80b561d36f7ba8f36",
+      "bytes": 10306,
+      "review": "七表外键/状态/日期非NULL CHECK；人月唯一、active claim唯一、当前publication唯一；跨公司关联仍由服务guard验证。"
+    },
+    {
+      "path": "src/config/db/hr-operations-schema.ts",
+      "sha256": "8eb721d4db522c44910773aca1fdfb2126566126ad8b7f99ef85dc98287931fb",
+      "bytes": 8326,
+      "review": "mode与三个nullable关联增量；legacy不伪造计算/发布身份。"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "1f457d2c1e2c036ef0fdc1778557a4d8cff2934dcc10154fbd82d5b5f24fcd2e",
+      "bytes": 28084,
+      "review": "显式导出新表；不运行主库push；0013迁移由root独立验证。"
+    },
+    {
+      "path": "migrations/d1/0013_payroll_settlement.sql",
+      "sha256": "f369c81933fdc8fb9fbdc3605d9ee22960a74f3248daa2b9a657c16703e28ec8",
+      "bytes": 12990,
+      "review": "26条增量DDL，旧值/JSON不改；新表约束与schema一致，回滚及D1探针由root/Android独立执行。"
+    },
+    {
+      "path": "src/routes/api/hr/payroll-settlement.ts",
+      "sha256": "ccc16b1a6e9a5a1e629c4eb1b7ca132db6280e784d78ebc074542da052c08ad4",
+      "bytes": 2120,
+      "review": "GET认证及company上下文；POST写入认证/CSRF、JSON类型、1MiB、action严格白名单；private no-store，统一脱敏错误。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/access.ts",
+      "sha256": "d001b7242d5abc97452c86bd8b09b51c4edf7462533ad559f37b0c4c189f10a9",
+      "bytes": 2216,
+      "review": "finance.read管理与self.read绑定本人分流；新工资需当前published，legacy approved兼容；所有section调用snapshot校验。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/approval.ts",
+      "sha256": "05cb258aec986e230f2b6bf9ebf2ed40757408dca14c92449e58d5e9e69e63ff",
+      "bytes": 6206,
+      "review": "creator/beneficiary不得自审；完整源与金额再验，原子claims/预支settled/审批快照/period/receipt/audit，零付款及银行占用守卫。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/calculation-store.ts",
+      "sha256": "74f5b61fa49648c380b6eb5594d5247e179cd7bc28972d79ed96e5655c2424bc",
+      "bytes": 3058,
+      "review": "不可变计算与分行；每100行一JSON绑定，最大JSON检查；同atomic插入active稳定component claims。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/drafts.ts",
+      "sha256": "950007d0c0d00b4e9fdc56b6cb7c28e036d6b9fc416377578bbb1f3d33d0cd68",
+      "bytes": 5510,
+      "review": "规范化意图后先原回执；精确人/月/版本，预览源和意图hash；保存全体成功或全体回滚，历史计算不覆盖。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/index.ts",
+      "sha256": "61ffe7f8ab4c5f28ddb151f8308f247bf9c817625ee1cd6365136577e27b421c",
+      "bytes": 1248,
+      "review": "只分派已定义动作；各handler自行鉴权，无通用任意table写入口。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/leave-adoption.ts",
+      "sha256": "4bdcd89fa11f1f1e44e3f5e8e27d528529494be8ff75317f4d30546c38837da8",
+      "bytes": 1770,
+      "review": "现有批准月份保守锁加完整claim日期；final leave审批读前与写内采用同条件，拒绝不受影响。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/period.ts",
+      "sha256": "30f3d2fa50853fc482190c03c5928565dba8dbf7cde78922d5bd959575c39c2c",
+      "bytes": 6255,
+      "review": "人/月单链与完整非void集合CAS；旧创建/保存/批准/抵扣/付款/作废入口统一；旧重复已批义务仅精确付款/修复例外。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/persistence.ts",
+      "sha256": "3e122485a90bc9abccbd4086bd4c73a0940e53e5357f6203bc6203d19a3f2ada",
+      "bytes": 4541,
+      "review": "actor/company/action/规范payload精确幂等；权限恢复后最小回执，不再执行；ack撤发布后仅本人原回执；permissionGuard+业务+审计同atomic。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/publications.ts",
+      "sha256": "c054c34cf88891c9db68c9c93214bbbe6ecf751f715b9c43c9f824948e422028",
+      "bytes": 7547,
+      "review": "明确发布、撤回、republish新ID；publication集/状态CAS；ack绑定不可变contentVersion且本人；void不新发布/ack但不自动隐藏旧发布。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-model.ts",
+      "sha256": "c72c8216236b970149ddc6c8c9120fb582d401e2da23846bb94bd98ac3299f36",
+      "bytes": 6825,
+      "review": "新source已批/曾批snapshot身份/金额失配拒绝，绝不退回live金额；legacy部分兼容；付款能力用payment.write。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-payrolls.ts",
+      "sha256": "439c39c0924bb1abd8279bb4b2858c9dbfef91890f99f07f783d8dc6b9e20401",
+      "bytes": 11274,
+      "review": "SQL范围COUNT分页；本人发布门禁；返回前scope/row version/COUNT复查；身份与金额冻结、当前支付独立。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-sections.ts",
+      "sha256": "b8021f0b8d69d122ea9066b781724d0b6a620c4a5531cf7941844065e1a0a13a",
+      "bytes": 12718,
+      "review": "原单鉴权后分行/来源/计算/付款/抵扣真分页；员工管理原因/reference为空；source精确canOpen当前权限；银行关联支付不可通用冲回。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/reads.ts",
+      "sha256": "f394768c60272548c6e4a4cfa827863997a094d30684c68d45682fa04f67b08e",
+      "bytes": 7834,
+      "review": "管理选人/候选明确finance.read；字面instr搜索UTF8上限；本人无任意人查询；回执单独最小投影。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/shared.ts",
+      "sha256": "95e1307d2eb45fe9bf21c73d5c1cbea84cb31f3e9df4e6a1ef6aa8fce3a851ab",
+      "bytes": 5088,
+      "review": "输入/日期/金额/页大小有界；参数化SQL；EXCEPT元组+count防同数替换/phantom，boolean按SQLite0/1归一；完整JSON字节上限。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-data.ts",
+      "sha256": "23677d1a50918b05f65fb9992b95e0a06145961584f4fe387f44d0ad60f65481",
+      "bytes": 8394,
+      "review": "公司/人完整批准工时、就业、按实际日期规则、完整managed收费段、所选confirmed计量及抵扣集合；每个源集同SQL守卫，日期边界clamp。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-money.ts",
+      "sha256": "5a675028e4e1c12da5c33365be884d8723c44202ca84ef5ff5a5ce4ac474839b",
+      "bytes": 17797,
+      "review": "金额由服务计算；稳定组件不含显示名，经济费率BigInt约分；无薪/缺勤union；ended缺日期、无收入日扣减、缺费率均阻断；不从权益ticks猜分钟。 C3无薪/缺勤说明分别归属，跨日文字按日期稳定去重；员工管理原因仍空，经济组件/单次舍入不变。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-quantities.ts",
+      "sha256": "e142a183f9a7655f74069c6df1b2ad8f6b92b0d33b7a1436fb6ee633557be089",
+      "bytes": 5011,
+      "review": "单次有界union采集后恢复各原statement窗口及按日政策；完整source fingerprint复核；前月businessDate跨月片段可解释，不扩大公共31日输入。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-time.ts",
+      "sha256": "81bcb1407a7b6f4d785a6d530727916a947c0fa3b550d5149b603207fbe2d30e",
+      "bytes": 12435,
+      "review": "完整linked rich日验证后全日分桶再实际日分配；businessDate锚定规则；active wholeAllocation fingerprint一致；C2新增wholeSourceDates区分实际工作日期。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/sources.ts",
+      "sha256": "da2d52242eb262a9d15ad0488636d4e6d66e3d1054559a7eb27128ac23680a1a",
+      "bytes": 6610,
+      "review": "全体source/claim冲突阻断，source semantic与原子readset区分；未适用未来规则、批准自身allocation状态不误报语义过期；bounded row总字节。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/validation.ts",
+      "sha256": "bfa220fbe5936adeb021ab0fe3fa267ccb7bb7e979815160cdfe9b60eb75c378",
+      "bytes": 3801,
+      "review": "strict输入，manual类型/金额/数量/日期/重复key/缺勤总数约束；不接受调用者gross/net或claim。"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/voids.ts",
+      "sha256": "2ddc6a4af394dbadd170bf8df063436c7873b98a6ed546afb16bcbdbf612cb8c",
+      "bytes": 6769,
+      "review": "只能未付且无银行占用；释放claim/还原预支/原子reopen；不复制旧已抵扣额、不删除历史publication。"
+    },
+    {
+      "path": "src/modules/hr/operations/payroll-commands.ts",
+      "sha256": "35b426e80d59abc6d63eaec45772cbca1cc9a5db375b4d2a5290cc81f470682f",
+      "bytes": 16780,
+      "review": "原财务权限保留；原回执先于可变业务来源读取；原正常化payload稳定，source旧写由shared period拒绝。"
+    },
+    {
+      "path": "src/modules/hr/operations/payment-commands.ts",
+      "sha256": "c0a7276bc63e6071c033d9f9e2a08ddeedf9f2296c7672a0cc2c1b5c144c43c8",
+      "bytes": 7649,
+      "review": "payment.write不扩大HR；原回执先恢复；现有原子支付余额与银行绑定保护保留。"
+    },
+    {
+      "path": "src/modules/hr/operations/time-adoption.ts",
+      "sha256": "c8250b0214d175aa6109bb0ce28600796d7721bb06d34862e047a6f56a7a9a1c",
+      "bytes": 4516,
+      "review": "读/写同谓词：approved月锁+actual/business/wholeSourceDates；仅旧rich缺字段保守次日；claim释放后解除，普通新日班不多锁。"
+    },
+    {
+      "path": "src/modules/hr/operations/write.ts",
+      "sha256": "5053cb54d74205e80abcdce102678462f0ea40277da679ce26525e8c57747a8b",
+      "bytes": 8904,
+      "review": "通用旧命令回执重验当次membership/role/person；period适配before/after组成原atomic，不拆提交。"
+    },
+    {
+      "path": "src/modules/hr/leave.ts",
+      "sha256": "3f533b2ec5f38f80f06d8159a99d99e8730fca8cefc574fa5cb88339934ff0f9",
+      "bytes": 12665,
+      "review": "仅最终approved接入采用锁；旧rejected/cancel路径保留，current原审批权限仍由原服务检查。"
+    },
+    {
+      "path": "src/modules/hr/leave-management/requests.ts",
+      "sha256": "b03155994da8333fd4d55827f0db8bfc0a62bd56c9ef1c9ef41ea6c7698f4eab",
+      "bytes": 18211,
+      "review": "最终多步审批才采用guard；资金预占转用、任务、状态与采用guard处于同atomic。"
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/revocations.ts",
+      "sha256": "a4550966cc504c7f37cffbfad8f8a0504eec9ba5922ca4d9a8e440e8bc8eef91",
+      "bytes": 19161,
+      "review": "原退款月份锁保留并扩外月完整claim；列表blockers与执行同条件；仍可拒绝撤销，不能返还已采用来源。"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/preview.ts",
+      "sha256": "258daeedd2fd2daa68619134c1487c3eaa2ab41f709a201298e1d3b313876a99",
+      "bytes": 5783,
+      "review": "从已有guarded source纯装配，默认接口行为不变；不新增读取副作用。"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/source-data.ts",
+      "sha256": "aa14b5b9422197dc47173676e9f9c6b438e161cccfd15995aae7e4a6abf17659",
+      "bytes": 18633,
+      "review": "内部选项仅服务传入；公共period仍31天；union上限93日、三倍集合限额且超限拒绝；全scope/个人日型/来源guard保留；actualSlices只内部返回。"
+    },
+    {
+      "path": "src/modules/hr/work-quantities/statements.ts",
+      "sha256": "6da1e637bb644eec6102b443767983661ef981a7bf27f042d38c8517255aae5b",
+      "bytes": 11282,
+      "review": "原逐月保护改完整实际/依赖日期集合一次guard，确认/替代/取消不能绕已采用外月来源。"
+    }
+  ],
+  "testSources": [
+    {
+      "path": "tests/hr-payroll-settlement.test.ts",
+      "sha256": "2be44ef8d5f19fe75af9cd70f637a89b73b7184ce0fbb19b52992bd224b5d6cc",
+      "bytes": 51634
+    },
+    {
+      "path": "tests/helpers/hr-work-quantities-fixture.ts",
+      "sha256": "0cbf1e755b55dddff6690f4bd0df6e289a75005c33965c55aa7af47d895bf4f6",
+      "bytes": 12357
+    },
+    {
+      "path": "tests/hr-bank-export.test.ts",
+      "sha256": "5778a5681d8ba04fa45afcabb507cdb5c66eaabed3d03727dc3269e71458c5a0",
+      "bytes": 36308
+    },
+    {
+      "path": "tests/hr-operations.test.ts",
+      "sha256": "ae7d93b43e28f51d79a2d59fe667c3b2d03fd35f141aecfe06947873e5802e2d",
+      "bytes": 29988
+    }
+  ],
+  "scannerStatus": "manual review only; root final staged scan pending",
+  "normalizationProofs": [
+    "docs/hr-m3a-2026-10-28/root/formatting/proof.json",
+    "docs/hr-m3a-2026-10-28/root/formatting/type-only-proof.json",
+    "docs/hr-m3a-2026-10-28/root/formatting/candidate5-byte-comparison.json"
+  ]
+}

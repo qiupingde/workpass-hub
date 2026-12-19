@@ -1,0 +1,177 @@
+[
+  {
+    "id": "C1-A01",
+    "scope": "Chinese",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "First page 20 and second page 6; all_matching selection remains 26 across pages and toggled exclusions.",
+      "Server fixed 26 entries; separate exclusion persisted 1."
+    ],
+    "evidence": [
+      "logs/ui-prepare-zh-CN-161202.txt",
+      "screenshots/qa-c1-2026-10-27-cross-page-selection.png"
+    ]
+  },
+  {
+    "id": "C1-A02",
+    "scope": "English",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "Explicit selection includes all 26 person IDs across 20/6 pages, no first-page-only batch."
+    ],
+    "evidence": [
+      "logs/ui-prepare-en-US-161622.txt",
+      "screenshots/qa-c1-2026-10-28-cross-page-selection.png"
+    ]
+  },
+  {
+    "id": "C1-A03",
+    "scope": "Both",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "Empty server input draft has zero targets.",
+      "Template 480 normal / 0 OT / 60 break; A override 420 / 60, B 450 normal / 90 break; changing shared remark preserves overrides.",
+      "Force-stop/reopen reads original server batch and template."
+    ],
+    "evidence": [
+      "logs/ui-prepare-zh-CN-161202.txt",
+      "logs/ui-prepare-en-US-161622.txt",
+      "logs/ui-lose-response-zh-CN-161256.txt",
+      "logs/ui-lose-response-en-US-162224.txt"
+    ]
+  },
+  {
+    "id": "C1-A04",
+    "scope": "Both",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "Server previewComplete true for all 26; save unit confirms all-or-nothing.",
+      "Real upstream committed 10 before transparent response truncation.",
+      "Client shows unknown result and persists original request, never claims success from HTTP status."
+    ],
+    "evidence": [
+      "logs/proxy-zh-CN-161256.ndjson",
+      "logs/proxy-en-US-162224.ndjson",
+      "screenshots/qa-c1-2026-10-28-response-unknown.png"
+    ]
+  },
+  {
+    "id": "C1-A05",
+    "scope": "Both",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "After real process death, original request key/body hash survives.",
+      "Direct real receipt returns 10 identical target IDs/versions; three hashes match upstream observation."
+    ],
+    "evidence": [
+      "recovery-proof.json",
+      "logs/ui-resume-zh-CN-161310.txt",
+      "logs/ui-resume-en-US-162254.txt"
+    ]
+  },
+  {
+    "id": "C1-A06",
+    "scope": "Both",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "QA normal API creates a late overlapping timesheet after preview.",
+      "Second unit UI save is blocked; all 10 targets null; first unit 10 IDs unchanged.",
+      "QA normal API voids conflict; UI repreview then saves units 2 and 3."
+    ],
+    "evidence": [
+      "logs/ui-resume-zh-CN-161310.txt",
+      "logs/ui-resume-en-US-162254.txt",
+      "screenshots/qa-c1-2026-10-28-unit-2-save-blocked.png"
+    ]
+  },
+  {
+    "id": "C1-A07",
+    "scope": "Chinese",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "Exactly 25 targets after saving; excluded row remains excluded and both canEdit/canExclude false after unit generation."
+    ],
+    "evidence": [
+      "logs/ui-resume-zh-CN-161310.txt",
+      "qa-c1-2026-10-27-proof.json"
+    ]
+  },
+  {
+    "id": "C1-A08",
+    "scope": "Both",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "Exact target opened by ID and edited through native single-timesheet form.",
+      "Submitting stale target version is blocked and all targets remain drafts.",
+      "Explicit unit.refresh then full preview permits separate submissions."
+    ],
+    "evidence": [
+      "logs/ui-resume-tail-zh-CN-161455.txt",
+      "logs/ui-resume-en-US-162254.txt",
+      "screenshots/qa-c1-2026-10-28-unit-1-submit-blocked.png"
+    ]
+  },
+  {
+    "id": "C1-A09",
+    "scope": "Both",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "Completed batch has Chinese 25 / English 26 submitted targets, not approved.",
+      "First unit target IDs stable and exact target retains edited remark."
+    ],
+    "evidence": [
+      "qa-c1-2026-10-27-proof.json",
+      "qa-c1-2026-10-28-proof.json",
+      "logs/ui-resume-en-US-162254.txt"
+    ]
+  },
+  {
+    "id": "C1-A10",
+    "scope": "Both",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "HR can read final server batch.",
+      "Employee has no batch entry and every returned timesheet personId matches current binding.",
+      "Role logout/login uses real server; no locally forged roles."
+    ],
+    "evidence": [
+      "logs/ui-resume-tail-zh-CN-161455.txt",
+      "logs/ui-resume-en-US-162254.txt"
+    ]
+  },
+  {
+    "id": "C1-A11",
+    "scope": "Final APK Chinese",
+    "result": "passed",
+    "layer": "real-service UI",
+    "assertions": [
+      "After English layout fix, Chinese real login/reopen verifies completed and 25 submitted by server readback.",
+      "This is read-only final-layout verification, not a second execution of the Chinese write flow."
+    ],
+    "evidence": [
+      "logs/ui-readback-zh-CN-162527.txt",
+      "screenshots/qa-c1-2026-10-27-final-layout-readback.png"
+    ]
+  },
+  {
+    "id": "C1-A12",
+    "scope": "JVM / Android system",
+    "result": "passed",
+    "layer": "unit / instrumentation, not real backend authorization mutation",
+    "assertions": [
+      "17 new JVM tests include 106-person preview across 3 POSTs, company/account isolation, 401/403 and 409 recovery.",
+      "3 real Keystore tests verify encryption, identity AAD, process-independent reopen and corruption preservation."
+    ],
+    "evidence": ["jvm-cases.json", "logs/journal-instrument-final.txt"]
+  }
+]

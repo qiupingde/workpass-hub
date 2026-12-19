@@ -1,0 +1,34 @@
+{
+  "candidate": "migration-attempt-03",
+  "startedAt": "2026-10-28T04:34:27.673494+00:00",
+  "scope": "Read-only B1 local database backup, isolated SQLite upgrade; no deployment and no original database migration",
+  "migrationSha256": "99365037531888ff0f643423d36d3981602b6edbc2ad534e508fb2ad82f93040",
+  "statementCount": 24,
+  "passed": true,
+  "oldTablesPreserved": 128,
+  "allOldColumnsAndRowsUnchanged": true,
+  "newEmptyTables": [
+    "hr_payroll_adjustment",
+    "hr_payroll_adjustment_acknowledgement",
+    "hr_payroll_adjustment_calculation",
+    "hr_payroll_adjustment_publication",
+    "hr_payroll_cash_return",
+    "hr_payroll_lineage",
+    "hr_payroll_obligation",
+    "hr_payroll_obligation_event",
+    "hr_payroll_valuation_event"
+  ],
+  "oldRowsNewColumnsNull": {
+    "hr_payroll": [
+      "adjustment_case_id"
+    ],
+    "hr_payroll_month_component": [
+      "last_valuation_event_id"
+    ]
+  },
+  "tailFailureAllDdlAndRowsRolledBack": true,
+  "repeatRejectedWithoutChange": true,
+  "foreignKeyViolations": 0,
+  "integrity": "ok",
+  "snapshotSha256": "996384de8f7fa91c0ae2e8321d5cc1a07d0908948bdd4b7c4c4c2bb8f334fdfc"
+}

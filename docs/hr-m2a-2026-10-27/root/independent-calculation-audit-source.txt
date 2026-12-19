@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { calculateSchedule } from '../../src/modules/hr/scheduling/calculation';
+import type { ScheduleCalculationInput, ScheduleInterval, ScheduleMinuteBuckets, ScheduleShiftDefinition } from '../../src/config/hr/scheduling';
+
+const interval=(s:number,e:number):ScheduleInterval=>({startMinute:s,endMinute:e});
+const round={minimumMinutes:15,roundingMinutes:15 as const,rounding:'floor' as const};
+const def:ScheduleShiftDefinition={code:'AUDIT',name:'Synthetic audit',enabled:true,validFrom:'2026-01-01',validUntil:null,days:[],earlyOvertime:round,lateOvertime:round,restDay:round,publicHoliday:round,lateGraceMinutes:5,earlyLeaveGraceMinutes:5,graceMode:'anomaly_only',maxWorkMinutes:600};
+const base=():ScheduleCalculationInput=>structuredClone({businessDate:'2026-11-02',rule:{weekday:1,dayType:'work',startMinute:540,endMinute:1080,breaks:[interval(720,780)]},definition:def,observed:[interval(540,1080)],actualBreaks:[],earlyOvertimeConfirmed:false,lateOvertimeConfirmed:false,calendar:[{date:'2026-11-02',holiday:false,holidayName:null,workingOverride:false},{date:'2026-11-03',holiday:false,holidayName:null,workingOverride:false}],approvedLeave:[]});
+const contains=(list:ScheduleInterval[],m:number)=>list.some(v=>m>=v.startMinute&&m<v.endMinute);
+const keys=['normalMinutes','earlyOvertimeMinutes','lateOvertimeMinutes','restDayMinutes','publicHolidayMinutes','nonWorkingDayMinutes','unconfirmedEarlyMinutes','unconfirmedLateMinutes'] as const;
+let seed=738113;
+const rnd=(n:number)=>{seed=(seed*48271)%2147483647;return seed%n;};
+for(let sample=0;sample<400;sample++){
+ const x=base();
+ x.rule.startMinute=rnd(1440);x.rule.endMinute=Math.min(2880,x.rule.startMinute+1+rnd(1440));
+ x.rule.dayType=(['work','rest','non_work'] as const)[rnd(3)];
+ x.rule.breaks=Array.from({length:4},()=>{const a=x.rule.startMinute!+rnd(x.rule.endMinute!-x.rule.startMinute!);return interval(a,a+1+rnd(x.rule.endMinute!-a));});
+ x.observed=Array.from({length:6},()=>{const a=rnd(2879);return interval(a,a+1+rnd(2880-a));});
+ x.actualBreaks=Array.from({length:4},()=>{const a=rnd(2879);return interval(a,a+1+rnd(2880-a));});
+ x.approvedLeave=Array.from({length:4},(_,i)=>{const a=rnd(1439);return {id:'synthetic-'+i,version:1,date:x.calendar[rnd(2)].date,startMinute:a,endMinute:a+1+rnd(1440-a)};});
+ x.earlyOvertimeConfirmed=!!rnd(2);x.lateOvertimeConfirmed=!!rnd(2);
+ for(const cal of x.calendar){cal.holiday=!!rnd(2);cal.workingOverride=!!rnd(2);}
+ const expected=Object.fromEntries(keys.map(k=>[k,0])) as Record<typeof keys[number],number>;
+ const leaves=x.approvedLeave.map(l=>interval(l.startMinute+(l.date===x.businessDate?0:1440),l.endMinute+(l.date===x.businessDate?0:1440)));
+ let planned=0,shouldWork=0,observed=0,net=0,leaveOverlap=0;
+ const expectedSet:number[]=[],netSet:number[]=[];
+ for(let m=0;m<2880;m++){
+   const plannedAt=x.rule.dayType==='work'&&m>=x.rule.startMinute!&&m<x.rule.endMinute!&&!contains(x.rule.breaks,m);
+   if(plannedAt){planned++;if(!contains(leaves,m)){shouldWork++;expectedSet.push(m);}}
+   if(!contains(x.observed,m))continue;observed++;
+   if(contains([...x.actualBreaks,...x.rule.breaks],m))continue;net++;netSet.push(m);
+   if(contains(leaves,m))leaveOverlap++;
+   const c=x.calendar[Math.floor(m/1440)];
+   if(c.holiday&&!c.workingOverride)expected.publicHolidayMinutes++;
+   else if(x.rule.dayType==='rest')expected.restDayMinutes++;
+   else if(x.rule.dayType==='non_work')expected.nonWorkingDayMinutes++;
+   else if(m<x.rule.startMinute!)expected[x.earlyOvertimeConfirmed?'earlyOvertimeMinutes':'unconfirmedEarlyMinutes']++;
+   else if(m>=x.rule.endMinute!)expected[x.lateOvertimeConfirmed?'lateOvertimeMinutes':'unconfirmedLateMinutes']++;
+   else expected.normalMinutes++;
+ }
+ const original=structuredClone(x),r=calculateSchedule(x);
+ assert.deepEqual(x,original,'input mutation');
+ assert.equal(r.plannedMinutes,planned);assert.equal(r.expectedMinutes,shouldWork);
+ assert.equal(r.observedMinutes,observed);assert.equal(r.netObservedMinutes,net);
+ assert.equal(r.rawBuckets!.breakMinutes,observed-net);assert.equal(r.rawBuckets!.leaveOverlapMinutes,leaveOverlap);
+ for(const key of keys)assert.equal(r.rawBuckets![key],expected[key],key+' case '+sample);
+ assert.equal(r.rawBuckets!.lateArrivalMinutes,netSet.length?expectedSet.filter(m=>m<netSet[0]).length:0);
+ assert.equal(r.rawBuckets!.earlyDepartureMinutes,netSet.length?expectedSet.filter(m=>m>netSet.at(-1)!).length:0);
+ assert.equal(r.blockers.includes('approved_leave_overlap'),leaveOverlap>0);
+ assert.equal(keys.reduce((n,k)=>n+r.buckets![k],0),net+r.roundingDeltaMinutes!);
+}
+const internal=base();internal.observed=[interval(540,660),interval(840,1080)];
+const gap=calculateSchedule(internal);assert.equal(gap.rawBuckets!.lateArrivalMinutes,0);assert.equal(gap.rawBuckets!.earlyDepartureMinutes,0);assert.equal(gap.expectedMinutes!-gap.netObservedMinutes!,120);
+const missing=calculateSchedule({...base(),observed:[]});assert.equal(missing.rawBuckets,null);assert.equal(missing.netObservedMinutes,null);assert.ok(missing.blockers.includes('missing_observations'));
+const fullLeave=base();fullLeave.approvedLeave=[{id:'synthetic-leave',version:1,date:'2026-11-02',startMinute:0,endMinute:1440}];const f=calculateSchedule(fullLeave);assert.equal(f.expectedMinutes,0);assert.equal(f.rawBuckets!.leaveOverlapMinutes,480);assert.ok(f.blockers.includes('approved_leave_overlap'));
+const result={status:'passed',randomMinuteOracleCases:400,focusedAssertions:['internal gap is not late/early; no automatic absence','missing observations preserve null actual quantities','approved full-day leave blocks actual overlap while preserving raw evidence'],sourceSha256:createHash('sha256').update(readFileSync('src/modules/hr/scheduling/calculation.ts')).digest('hex'),scope:'Independent local pure-function audit; no HTTP, payroll or device claim.'};
+writeFileSync('work/m2a/independent-calculation-audit.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result));

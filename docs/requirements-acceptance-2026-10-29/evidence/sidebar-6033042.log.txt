@@ -1,0 +1,21 @@
+✔ actual sidebar link invokes the shared drawer-close callback (2.9626ms)
+✔ actual role navigation links keep tenant and active page, and self payroll uses own scope (3.5544ms)
+✔ sidebar failure exposes an accessible retry using existing messages in all eight languages (73.2519ms)
+✔ sidebar recovery button invokes the supplied retry (0.3765ms)
+✔ neutral sidebar placeholders expose only state and safe recovery in all locales (60.4693ms)
+✔ all registered HR pages receive the shell across supported locales, but lookalike paths do not (1.4081ms)
+✔ home links round-trip company and only whitelisted active section state (0.973ms)
+✔ bootstrap authorization is bound to the current user and requested company (0.2188ms)
+✔ session changes, failed refresh and out-of-order company responses cannot revive the prior sidebar (0.2307ms)
+✔ URL company change hides the previous sidebar before state synchronization (0.1681ms)
+✔ native replaceState overrides only its observed router revision (0.1303ms)
+✔ administrator gets registered destination links, while self and manager roles do not inherit privileged links (0.3672ms)
+✔ empty sidebar onboarding requires the exact current user and no tenant or permissions (0.1632ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11394.4125

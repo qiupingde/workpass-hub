@@ -1,0 +1,58 @@
+✔ PL01 approval projection is finance-only, read-only and keeps unposted annual entitlement separate (2431.1814ms)
+✔ PL02 legacy posted arithmetic excludes unposted monthly accrual and uses confirmed full employment coverage (1401.6592ms)
+✔ PL03 lot balances preserve all posted counters, future, expired eligibility and day/minute units independently (3007.9182ms)
+✔ PL04 unresolvable automatic accrual is explicitly unknown while posted balances remain precise (1787.7627ms)
+✔ PL05 automatic lot accrual counts completed unposted periods only and never grants them in the snapshot (1531.9589ms)
+✔ PL06 closed legacy balance stays explanatory and is not counted again with its receiving account (1822.5384ms)
+✔ PL07 new-account and new-current-policy phantoms invalidate a previously empty snapshot (1699.8327ms)
+✔ PL08 same-count counter change invalidates snapshot even without a version bump and preserves the captured object (1599.4816ms)
+✔ PL09 posted automatic event and employment phantom are protected independently of account versions (1707.9522ms)
+✔ PL10 effective date uses the captured leave calendar timezone and its absent-row guard (1470.3894ms)
+✔ PA01 legacy mobile exact/list/count enforce source publication and preserve legacy approved compatibility (2086.4966ms)
+✔ PA02 published void remains frozen history with zero current payable; unpublished void and draft stay hidden (1434.2321ms)
+✔ PA03 bound HR and foreman receive own capability and mine-only salary scope without financial authority (1563.0512ms)
+✔ PA04 source employee identity/amounts are frozen while current payments stay live (981.3263ms)
+✖ PA05 financial HTML retains finance-only scope and does not gain employee access through publication (931.5309ms)
+✔ PA06 legacy historical duplicates paginate exactly and never imply extra source approvals (1406.4124ms)
+✔ PA07 existing contexts become unusable after actual revocation or person rebinding (1102.7011ms)
+✔ PA08 withdrawal after the payroll row SELECT prevents amounts from escaping in the response (1393.5377ms)
+✔ PA09 actual member revocation after row retrieval is rechecked before response delivery (1304.2291ms)
+✔ PP01 policy test validates structure only and creates no policy, audit or receipt (1511.3131ms)
+✔ PP02 salary policy uses current finance permissions without granting HR or foreman salary access (2328.4913ms)
+✔ PP03 draft saves CAS, keeps the employee chain fixed and validates identity pairs (1296.6323ms)
+✔ PP04 publishing requires explicit applicability, latest token, and preserves immutable predecessors (1838.2478ms)
+✔ PP05 backdated predecessor and superseded draft publication fail without side effects (1572.0875ms)
+✔ PP06 exact original requests replay once after later changes and keys cannot cross actors or payloads (1373.4047ms)
+✔ PP07 same-person first creation race produces one chain and no loser facts (1189.5451ms)
+✔ PP08 mutation at the draft write boundary loses CAS and rolls back the original receipt/audit (1337.3742ms)
+✔ PP09 competing latest publication is rechecked inside the atomic batch (1571.2066ms)
+✔ PP10 revocation at write boundary protects the policy and no original receipt is committed (1260.6901ms)
+✔ PP11 management lists have exact person/status filters, counts and stable paging (1584.8326ms)
+✔ PB01 previous business-day loading retains exact two-date PH buckets without expanding canonical month or original default (6791.6326ms)
+✔ PB02 whole-day normal adjustment allocates once across months using the declared order (5525.7138ms)
+✔ PB03 any modified linked actual date invalidates the complete rich source and exposes no partial slices (5298.0543ms)
+✔ PB04 a previous-month linked-time mutation fails the captured October atomic source guard (5296.7793ms)
+✔ PB05 previous-day option respects the supported date lower bound and remains opt-in (1311.3055ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 34
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134758.7356
+
+✖ failing tests:
+
+test at tests\hr-payroll-legacy-access.test.ts:1:9237
+✖ PA05 financial HTML retains finance-only scope and does not gain employee access through publication (931.5309ms)
+  Error [HrError]: Payroll snapshot is unavailable or invalid.
+      at payrollSnapshot (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\read-model.ts:73:13)
+      at requirePayrollRead (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\access.ts:47:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async readPayrollStatementInput (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\server\hr\payslip-read.ts:14:23)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-legacy-access.test.ts:342:17)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }

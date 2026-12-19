@@ -1,0 +1,13 @@
+{
+  "base": "http://127.0.0.1:3298",
+  "origin": "http://127.0.0.1:3108",
+  "steps": [
+    {
+      "name": "employee-sign-in-with-adb-origin",
+      "status": 403,
+      "expected": 200,
+      "passed": false
+    }
+  ],
+  "error": "AssertionError [ERR_ASSERTION]: employee-sign-in-with-adb-origin\n\n403 !== 200\n"
+}

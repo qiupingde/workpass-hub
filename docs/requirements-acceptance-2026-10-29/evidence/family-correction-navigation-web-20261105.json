@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-05",
+  "environment": "isolated SQLite development server, synthetic employee, Chinese web UI, candidate test gates enabled",
+  "steps": [
+    "Opened family correction draft and entered synthetic name and reason",
+    "Company selector and page sign-out disabled; instruction visible",
+    "Clicked attendance sidebar link and sidebar sign-out; remained on the same page and draft values were retained",
+    "Cancelled draft, controls re-enabled, and attendance link navigated successfully"
+  ],
+  "limitations": [
+    "No submitted request or uncertain-response browser scenario",
+    "No real company, actual network failure, account revocation or Android",
+    "Browser close, crash and restart recovery not tested; drafts are not persisted"
+  ]
+}

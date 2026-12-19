@@ -1,0 +1,186 @@
+{
+  "completedAt": "2026-10-28T07:54:59.014090+00:00",
+  "passed": true,
+  "base": "http://127.0.0.1:3238",
+  "candidate": "C3 immutable build",
+  "onlyHttpGets": true,
+  "sourceDatabaseOpenedForHttp": false,
+  "checks": [
+    {
+      "name": "restore login HTML",
+      "method": "GET",
+      "endpoint": "/zh/sign-in",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 11446,
+      "sha256": "2d41abb36a46b27c3af8d3415a7549f65923f0b0edcd1c9c386153510ca658ab",
+      "cacheControl": null,
+      "contentType": "text/html; charset=utf-8",
+      "passed": true
+    },
+    {
+      "name": "anonymous HR access remains denied",
+      "method": "GET",
+      "endpoint": "/api/hr/payroll-adjustments",
+      "status": 401,
+      "expectedStatus": 401,
+      "bytes": 39,
+      "sha256": "eaa2c9a6e7cc812f35afb4c68be0305118e2e7b5a0b385be9d645c87058f49d2",
+      "cacheControl": "private, no-store",
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "restored source payroll frozen totals",
+      "method": "GET",
+      "endpoint": "/api/hr/payroll-windows",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 3278,
+      "sha256": "96761b774395334f6f839c7f48b73a299e48e9ee9a90cf76d5ceb5faf598f8d9",
+      "cacheControl": "private, no-store",
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "restored current adjustment liability",
+      "method": "GET",
+      "endpoint": "/api/hr/payroll-adjustments",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 2508,
+      "sha256": "e54a83de808deb7bbbe5c26d2ace2a91ee786910c50eab8c2c1c6033082e641e",
+      "cacheControl": "private, no-store",
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "restored employee hidden financial projection",
+      "method": "GET",
+      "endpoint": "/api/hr/payroll-adjustments",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 1747,
+      "sha256": "69cade97ba5e477bfb122fda5e85c10f885efdba309e1fba43a952dd6bce2897",
+      "cacheControl": "private, no-store",
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "restored exact acknowledgement receipt",
+      "method": "GET",
+      "endpoint": "/api/hr/payroll-adjustments",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 165,
+      "sha256": "d8d094cda8f18420fd33cc3f400effa7514f9194a25ce02e088dff88b65463d3",
+      "cacheControl": "private, no-store",
+      "contentType": "application/json",
+      "passed": true
+    },
+    {
+      "name": "restored attendance private file 265ac5a66515",
+      "method": "GET",
+      "endpoint": "/api/hr/attendance-files",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 71969,
+      "sha256": "bdcef686ee499e96df24ba4757b3aa772efa08ef413a00ce375443276d91c4ee",
+      "cacheControl": "private, no-store",
+      "contentType": "image/jpeg",
+      "passed": true
+    },
+    {
+      "name": "restored attendance private file 573fd8d1fccf",
+      "method": "GET",
+      "endpoint": "/api/hr/attendance-files",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 137,
+      "sha256": "8ee1bb11680b2877a33ddddf569f50ccd61260945e86c6d1b9b95b87cbd9fb46",
+      "cacheControl": "private, no-store",
+      "contentType": "image/png",
+      "passed": true
+    },
+    {
+      "name": "restored attendance private file 02f8017d7cb5",
+      "method": "GET",
+      "endpoint": "/api/hr/attendance-files",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 137,
+      "sha256": "8ee1bb11680b2877a33ddddf569f50ccd61260945e86c6d1b9b95b87cbd9fb46",
+      "cacheControl": "private, no-store",
+      "contentType": "image/png",
+      "passed": true
+    },
+    {
+      "name": "restored attendance private file c2c4a3adfa24",
+      "method": "GET",
+      "endpoint": "/api/hr/attendance-files",
+      "status": 200,
+      "expectedStatus": 200,
+      "bytes": 137,
+      "sha256": "8ee1bb11680b2877a33ddddf569f50ccd61260945e86c6d1b9b95b87cbd9fb46",
+      "cacheControl": "private, no-store",
+      "contentType": "image/png",
+      "passed": true
+    }
+  ],
+  "fileChecks": [
+    {
+      "table": "hr_attendance_attachment",
+      "referenceHash": "265ac5a6651536b3719412330fb0b8b5ef20f6b52d585db0c62ecd7aa92143e2",
+      "httpVerified": true,
+      "bytes": 71969,
+      "sha256": "bdcef686ee499e96df24ba4757b3aa772efa08ef413a00ce375443276d91c4ee",
+      "matchesFrozenMetadata": true,
+      "matchesRestoredFile": true
+    },
+    {
+      "table": "hr_attendance_attachment",
+      "referenceHash": "573fd8d1fccfd0822db3d7e7f136bde9fe20a42c5032224a38c99429d7c95337",
+      "httpVerified": true,
+      "bytes": 137,
+      "sha256": "8ee1bb11680b2877a33ddddf569f50ccd61260945e86c6d1b9b95b87cbd9fb46",
+      "matchesFrozenMetadata": true,
+      "matchesRestoredFile": true
+    },
+    {
+      "table": "hr_attendance_attachment",
+      "referenceHash": "02f8017d7cb5a4315f800c222579335b22fd4f5cffd747fc7cc33c1b4d48d0ed",
+      "httpVerified": true,
+      "bytes": 137,
+      "sha256": "8ee1bb11680b2877a33ddddf569f50ccd61260945e86c6d1b9b95b87cbd9fb46",
+      "matchesFrozenMetadata": true,
+      "matchesRestoredFile": true
+    },
+    {
+      "table": "hr_attendance_attachment",
+      "referenceHash": "c2c4a3adfa249f2efb31506d52087eb88327a3077625894cf9193a1008365451",
+      "httpVerified": true,
+      "bytes": 137,
+      "sha256": "8ee1bb11680b2877a33ddddf569f50ccd61260945e86c6d1b9b95b87cbd9fb46",
+      "matchesFrozenMetadata": true,
+      "matchesRestoredFile": true
+    },
+    {
+      "table": "hr_document",
+      "referenceHash": "ab681189eb7bd9cfda074ae30aa46590f4c8ac46f90efea4750fcd28e2a2dd6d",
+      "httpVerified": false,
+      "reason": "No existing authorized QA session located for this document company; byte restoration already verified, no identity was forged or granted"
+    }
+  ],
+  "payrollFrozenNetCents": 100000,
+  "currentPayableCents": 120000,
+  "actualPaidCents": 0,
+  "originalAcknowledgementReceiptExact": true,
+  "allRestoredTableCanonicalHashesUnchangedAfterHttp": true,
+  "integrity": "ok",
+  "foreignKeyViolationCount": 0,
+  "limitations": [
+    "One restored hr_document file has no located existing authorized QA session for its company, so its bytes/hash are verified but its authenticated download endpoint was not exercised.",
+    "No onboarding or agent attachment rows existed in the backup; those endpoint restore paths were not exercised.",
+    "Local SQLite and local file adapter only; not a production D1/R2 disaster recovery certification."
+  ]
+}

@@ -1,0 +1,21 @@
+✔ maps text cells and converts currency exactly without losing employee zeroes (3.5497ms)
+✔ marks every duplicate employee and period, including differently cased codes (0.3805ms)
+✔ rejects invalid dates, unsafe money, formula-like employee codes and deductions beyond gross (0.3026ms)
+✔ rejects ambiguous mappings, malformed cell types and oversized input (1.3279ms)
+✔ marks absent cells and preserves exact maximum without silently rounding (0.2737ms)
+✔ extracts bounded workbook parts from an actual ZIP without disk writes (4.1091ms)
+✔ rejects non-ZIP, truncated data and workbooks missing essential parts (1.0767ms)
+✔ rejects traversal, oversized entries and invalid CRC (30.5084ms)
+✔ rejects repeated central directory entry names (1.1302ms)
+✔ reads a real synthetic XLSX created by openpyxl; XML stays untrusted (5.9916ms)
+✔ rejects unsupported encryption flags and claimed size smaller than the actual expansion (10.4186ms)
+✔ rejects too many entries and excessive aggregate expansion (93.4593ms)
+✔ streams a part larger than a compressed chunk without changing bytes (18.2356ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 664.8197

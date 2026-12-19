@@ -1,0 +1,172 @@
+{
+  "observedAt": "2026-10-28T07:23:00.801232+00:00",
+  "candidate": "C3",
+  "base": "http://127.0.0.1:3228",
+  "method": "GET only; reused existing synthetic QA sessions; no login, POST or database mutation",
+  "checks": [
+    {
+      "accountRole": "admin",
+      "view": "configuration",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "capabilities": {
+        "canReadManagement": true,
+        "canCreate": true,
+        "canApprove": true,
+        "canRecordReturn": true,
+        "canReadMine": false
+      }
+    },
+    {
+      "accountRole": "admin",
+      "view": "cases",
+      "status": 200,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "hr",
+      "view": "configuration",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "capabilities": {
+        "canReadManagement": false,
+        "canCreate": false,
+        "canApprove": false,
+        "canRecordReturn": false,
+        "canReadMine": false
+      }
+    },
+    {
+      "accountRole": "hr",
+      "view": "cases",
+      "status": 403,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "finance",
+      "view": "configuration",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "capabilities": {
+        "canReadManagement": true,
+        "canCreate": true,
+        "canApprove": true,
+        "canRecordReturn": true,
+        "canReadMine": false
+      }
+    },
+    {
+      "accountRole": "finance",
+      "view": "cases",
+      "status": 200,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "foreman",
+      "view": "configuration",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "capabilities": {
+        "canReadManagement": false,
+        "canCreate": false,
+        "canApprove": false,
+        "canRecordReturn": false,
+        "canReadMine": false
+      }
+    },
+    {
+      "accountRole": "foreman",
+      "view": "cases",
+      "status": 403,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "employee",
+      "view": "configuration",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "capabilities": {
+        "canReadManagement": false,
+        "canCreate": false,
+        "canApprove": false,
+        "canRecordReturn": false,
+        "canReadMine": true
+      }
+    },
+    {
+      "accountRole": "employee",
+      "view": "cases",
+      "status": 403,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "caseworker",
+      "path": "/api/hr/payroll-adjustments",
+      "view": "configuration",
+      "status": 200,
+      "cacheControl": "private, no-store",
+      "capabilities": {
+        "canReadManagement": false,
+        "canCreate": false,
+        "canApprove": false,
+        "canRecordReturn": false,
+        "canReadMine": false
+      }
+    },
+    {
+      "accountRole": "caseworker",
+      "path": "/api/hr/payroll-adjustments",
+      "view": "cases",
+      "status": 403,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "employee",
+      "path": "/api/hr/payroll-adjustments",
+      "view": "cases",
+      "status": 200,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "anonymous",
+      "path": "/api/hr/workspace",
+      "view": null,
+      "status": 401,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "anonymous",
+      "path": "/api/hr/payroll-adjustments",
+      "view": "configuration",
+      "status": 401,
+      "cacheControl": "private, no-store"
+    },
+    {
+      "accountRole": "anonymous",
+      "path": "/zh/sign-in",
+      "view": null,
+      "status": 500,
+      "cacheControl": null,
+      "accept": "application/json"
+    },
+    {
+      "accountRole": "anonymous",
+      "path": "/zh/sign-in",
+      "accept": "text/html",
+      "status": 200,
+      "bytes": 11446,
+      "contentType": "text/html; charset=utf-8",
+      "recheck": true
+    },
+    {
+      "accountRole": "anonymous",
+      "path": "/zh/sign-in",
+      "accept": "application/json",
+      "status": 500,
+      "bytes": 49,
+      "contentType": "application/json",
+      "recheck": true
+    }
+  ],
+  "completedAt": "2026-10-28T07:27:31.318651+00:00"
+}

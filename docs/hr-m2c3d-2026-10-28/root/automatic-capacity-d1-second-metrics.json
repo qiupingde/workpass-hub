@@ -1,0 +1,66 @@
+{
+  "provider": "local-workerd-d1",
+  "scope": "Actual service calls; excludes HTTP authentication and production latency/CPU guarantees.",
+  "measurements": [
+    {
+      "label": "EDCAP01-preview",
+      "calls": 6,
+      "batches": 1,
+      "statements": 7,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 401,
+      "maxBindingsPerStatement": 4,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 443,
+      "failedCalls": 0
+    },
+    {
+      "label": "EDCAP01-apply",
+      "calls": 9,
+      "batches": 2,
+      "statements": 54,
+      "maxStatementsPerBatch": 45,
+      "maxSqlBytes": 1039,
+      "maxBindingsPerStatement": 12,
+      "maxBoundValueBytes": 90201,
+      "totalBoundBytes": 2858798,
+      "failedCalls": 0
+    },
+    {
+      "label": "EDCAP01-replay",
+      "calls": 4,
+      "batches": 0,
+      "statements": 4,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 342,
+      "maxBindingsPerStatement": 3,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 290,
+      "failedCalls": 0
+    },
+    {
+      "label": "EDCAP01-accounts",
+      "calls": 7,
+      "batches": 1,
+      "statements": 12,
+      "maxStatementsPerBatch": 6,
+      "maxSqlBytes": 859,
+      "maxBindingsPerStatement": 6,
+      "maxBoundValueBytes": 40,
+      "totalBoundBytes": 856,
+      "failedCalls": 0
+    },
+    {
+      "label": "EDCAP01-preview-after-posted",
+      "calls": 7,
+      "batches": 2,
+      "statements": 9,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 626,
+      "maxBindingsPerStatement": 4,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 678,
+      "failedCalls": 0
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+✔ D1 migration numbering is contiguous apart from documented gaps (4.2715ms)
+✔ table rebuilds never qualify columns with the temporary __new_ table name (41.9044ms)
+✔ full D1 migration chain applies on an empty database and matches the Drizzle schema (10510.5776ms)
+﹣ full D1 migration chain applies with the system sqlite3 engine (0.162ms) # sqlite3 CLI not installed; the static __new_ check still guards this
+✔ full D1 migration chain applies on local workerd D1, one batch per file (4618.7702ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 15873.6753

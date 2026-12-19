@@ -1,0 +1,18 @@
+{
+  "environment": "isolated local SQLite and service; synthetic company, actors and funds",
+  "preparation": "The service fixture created and paid a synthetic payroll and published an unpaid-leave policy and approval workflow. A synthetic earlier employment spell was added to satisfy the current-date employment gate. No leave request or correction draft was pre-created.",
+  "employeeWeb": "A synthetic employee used the Chinese website to preview and submit one 8-hour unpaid-leave request overlapping the paid payroll.",
+  "reviewerWeb": "The designated reviewer attempted ordinary final approval; the server rejected it because approved payroll protected the dates. The request stayed pending.",
+  "makerWeb": "A different synthetic maker opened the request-linked correction page, previewed -SGD 60 and created a draft; no approval button was shown to the maker.",
+  "reviewerCorrectionWeb": "The designated reviewer approved the draft through the correction page. The page displayed approved and SGD 60 recoverable.",
+  "readOnlyDatabaseAssertions": {
+    "uniqueCorrectionCount": 1,
+    "reviewerDiffersFromMaker": true,
+    "leaveStatus": "approved",
+    "originalPayrollPaidCents": 100000,
+    "correctionDeltaCents": -6000,
+    "recoverableCents": 6000,
+    "returnedCents": 0
+  },
+  "limitations": "Policy and payroll were prepared by services. Dates, employees and funds were synthetic. The test did not use employee-number login, Android, other languages, a second tenant, actual bank payments, production data or production migrations. The employee preview exposed an outdated blanket warning, corrected separately in source."
+}

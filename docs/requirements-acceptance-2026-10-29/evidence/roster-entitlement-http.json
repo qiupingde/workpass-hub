@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "network": "local-real-http",
+  "gate": "test-only",
+  "operations": [
+    {
+      "view": "configuration",
+      "status": 200
+    },
+    {
+      "view": "accounts",
+      "status": 200
+    },
+    {
+      "view": "account",
+      "status": 200
+    },
+    {
+      "view": "lots",
+      "status": 200
+    },
+    {
+      "view": "ledger",
+      "status": 200
+    },
+    {
+      "view": "cycles",
+      "status": 200
+    },
+    {
+      "action": "grant.confirm",
+      "status": 200,
+      "replay": "same result",
+      "receipt": 200
+    },
+    {
+      "action": "maintenance.preview",
+      "status": 200,
+      "canApply": true,
+      "expiryTicks": 40
+    },
+    {
+      "action": "maintenance.apply",
+      "status": 200,
+      "receipt": 200
+    },
+    {
+      "action": "legacyTransfer.preview",
+      "status": 200,
+      "canConfirm": true,
+      "totalMinutes": 900
+    },
+    {
+      "action": "legacyTransfer.confirm",
+      "status": 200,
+      "receipt": 200
+    }
+  ]
+}

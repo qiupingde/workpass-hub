@@ -1,0 +1,47 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveRosterQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveRosterQaTest:
+INSTRUMENTATION_STATUS: test=actualTransportFailureClearsSourceAndRestoresSameTarget
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveRosterQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected null, but was:<RosterDay(personId=16f78350-01e7-4fe6-b6b1-e8b78b3e3c79, personName=Roster android worker 01, businessDate=2026-11-03, timezone=Asia/Singapore, scheduleSource=RosterScheduleSource(resolverVersion=c2-1, businessDate=2026-11-03, status=scheduled, unassignedReason=null, selected=RosterSelectedSource(recordType=plan_item, id=d8e8f547-e6b5-4060-bf0c-267848616d87, version=2, kind=team, label=Synthetic Android team, planId=db2c5091-4ead-4506-8fa6-df60e10e281c, planRevision=1, assignmentId=e9ad00a4-c7b5-47ab-9c86-224d5d3497a5, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true), highestCandidateCount=1, shadowedCandidateCount=1, semanticFingerprint=d9b6b0518d0c90517a7dcc47d078bd42bf7fdbe3a010dfe0915841413ac84ac3, effectiveRule=ScheduleDayRule(weekday=2, dayType=work, startMinute=540, endMinute=1080, breaks=[ScheduleInterval(startMinute=720, endMinute=780)])), dayControl=RosterDayControl(version=2, locked=false, reason=null, protectionCodes=[], canLock=false, canUnlock=false), rule=ScheduleDayRule(weekday=2, dayType=work, startMinute=540, endMinute=1080, breaks=[ScheduleInterval(startMinute=720, endMinute=780)]), actualDates=[2026-11-03], candidates=[RosterSelectedSource(recordType=plan_item, id=68655814-e720-4cc2-a350-0b2e809452ef, version=2, kind=site, label=Roster android Site A, planId=65ae52fb-3a98-4e26-8911-f9dfa431d19b, planRevision=1, assignmentId=c309cd94-96a4-46f5-859d-4f348e6597c4, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true), RosterSelectedSource(recordType=plan_item, id=d8e8f547-e6b5-4060-bf0c-267848616d87, version=2, kind=team, label=Synthetic Android team, planId=db2c5091-4ead-4506-8fa6-df60e10e281c, planRevision=1, assignmentId=e9ad00a4-c7b5-47ab-9c86-224d5d3497a5, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true)], latestSnapshotId=null, latestCalculationId=null, canReadHistory=true)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at com.workpasshub.android.LiveRosterQaTest.actualTransportFailureClearsSourceAndRestoresSameTarget(LiveRosterQaTest.kt:116)
+
+INSTRUMENTATION_STATUS: stream=
+Error in actualTransportFailureClearsSourceAndRestoresSameTarget(com.workpasshub.android.LiveRosterQaTest):
+java.lang.AssertionError: expected null, but was:<RosterDay(personId=16f78350-01e7-4fe6-b6b1-e8b78b3e3c79, personName=Roster android worker 01, businessDate=2026-11-03, timezone=Asia/Singapore, scheduleSource=RosterScheduleSource(resolverVersion=c2-1, businessDate=2026-11-03, status=scheduled, unassignedReason=null, selected=RosterSelectedSource(recordType=plan_item, id=d8e8f547-e6b5-4060-bf0c-267848616d87, version=2, kind=team, label=Synthetic Android team, planId=db2c5091-4ead-4506-8fa6-df60e10e281c, planRevision=1, assignmentId=e9ad00a4-c7b5-47ab-9c86-224d5d3497a5, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true), highestCandidateCount=1, shadowedCandidateCount=1, semanticFingerprint=d9b6b0518d0c90517a7dcc47d078bd42bf7fdbe3a010dfe0915841413ac84ac3, effectiveRule=ScheduleDayRule(weekday=2, dayType=work, startMinute=540, endMinute=1080, breaks=[ScheduleInterval(startMinute=720, endMinute=780)])), dayControl=RosterDayControl(version=2, locked=false, reason=null, protectionCodes=[], canLock=false, canUnlock=false), rule=ScheduleDayRule(weekday=2, dayType=work, startMinute=540, endMinute=1080, breaks=[ScheduleInterval(startMinute=720, endMinute=780)]), actualDates=[2026-11-03], candidates=[RosterSelectedSource(recordType=plan_item, id=68655814-e720-4cc2-a350-0b2e809452ef, version=2, kind=site, label=Roster android Site A, planId=65ae52fb-3a98-4e26-8911-f9dfa431d19b, planRevision=1, assignmentId=c309cd94-96a4-46f5-859d-4f348e6597c4, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true), RosterSelectedSource(recordType=plan_item, id=d8e8f547-e6b5-4060-bf0c-267848616d87, version=2, kind=team, label=Synthetic Android team, planId=db2c5091-4ead-4506-8fa6-df60e10e281c, planRevision=1, assignmentId=e9ad00a4-c7b5-47ab-9c86-224d5d3497a5, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true)], latestSnapshotId=null, latestCalculationId=null, canReadHistory=true)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at com.workpasshub.android.LiveRosterQaTest.actualTransportFailureClearsSourceAndRestoresSameTarget(LiveRosterQaTest.kt:116)
+
+INSTRUMENTATION_STATUS: test=actualTransportFailureClearsSourceAndRestoresSameTarget
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 22.015
+There was 1 failure:
+1) actualTransportFailureClearsSourceAndRestoresSameTarget(com.workpasshub.android.LiveRosterQaTest)
+java.lang.AssertionError: expected null, but was:<RosterDay(personId=16f78350-01e7-4fe6-b6b1-e8b78b3e3c79, personName=Roster android worker 01, businessDate=2026-11-03, timezone=Asia/Singapore, scheduleSource=RosterScheduleSource(resolverVersion=c2-1, businessDate=2026-11-03, status=scheduled, unassignedReason=null, selected=RosterSelectedSource(recordType=plan_item, id=d8e8f547-e6b5-4060-bf0c-267848616d87, version=2, kind=team, label=Synthetic Android team, planId=db2c5091-4ead-4506-8fa6-df60e10e281c, planRevision=1, assignmentId=e9ad00a4-c7b5-47ab-9c86-224d5d3497a5, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true), highestCandidateCount=1, shadowedCandidateCount=1, semanticFingerprint=d9b6b0518d0c90517a7dcc47d078bd42bf7fdbe3a010dfe0915841413ac84ac3, effectiveRule=ScheduleDayRule(weekday=2, dayType=work, startMinute=540, endMinute=1080, breaks=[ScheduleInterval(startMinute=720, endMinute=780)])), dayControl=RosterDayControl(version=2, locked=false, reason=null, protectionCodes=[], canLock=false, canUnlock=false), rule=ScheduleDayRule(weekday=2, dayType=work, startMinute=540, endMinute=1080, breaks=[ScheduleInterval(startMinute=720, endMinute=780)]), actualDates=[2026-11-03], candidates=[RosterSelectedSource(recordType=plan_item, id=68655814-e720-4cc2-a350-0b2e809452ef, version=2, kind=site, label=Roster android Site A, planId=65ae52fb-3a98-4e26-8911-f9dfa431d19b, planRevision=1, assignmentId=c309cd94-96a4-46f5-859d-4f348e6597c4, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true), RosterSelectedSource(recordType=plan_item, id=d8e8f547-e6b5-4060-bf0c-267848616d87, version=2, kind=team, label=Synthetic Android team, planId=db2c5091-4ead-4506-8fa6-df60e10e281c, planRevision=1, assignmentId=e9ad00a4-c7b5-47ab-9c86-224d5d3497a5, shiftId=b82f9dbf-7365-41d7-bee1-2f72298d9dab, shiftRevision=1, canOpenRecord=true)], latestSnapshotId=null, latestCalculationId=null, canReadHistory=true)>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotNull(Assert.java:756)
+	at org.junit.Assert.assertNull(Assert.java:738)
+	at org.junit.Assert.assertNull(Assert.java:748)
+	at com.workpasshub.android.LiveRosterQaTest.actualTransportFailureClearsSourceAndRestoresSameTarget(LiveRosterQaTest.kt:116)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

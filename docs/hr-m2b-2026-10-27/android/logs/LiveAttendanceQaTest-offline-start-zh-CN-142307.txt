@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveAttendanceQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveAttendanceQaTest:
+INSTRUMENTATION_STATUS: test=actualOfflineRestartAndRecoveryStages
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveAttendanceQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveAttendanceQaTest.record(LiveAttendanceQaTest.kt:60)
+	at com.workpasshub.android.LiveAttendanceQaTest.actualOfflineRestartAndRecoveryStages(LiveAttendanceQaTest.kt:98)
+
+INSTRUMENTATION_STATUS: stream=
+Error in actualOfflineRestartAndRecoveryStages(com.workpasshub.android.LiveAttendanceQaTest):
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveAttendanceQaTest.record(LiveAttendanceQaTest.kt:60)
+	at com.workpasshub.android.LiveAttendanceQaTest.actualOfflineRestartAndRecoveryStages(LiveAttendanceQaTest.kt:98)
+
+INSTRUMENTATION_STATUS: test=actualOfflineRestartAndRecoveryStages
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 21.245
+There was 1 failure:
+1) actualOfflineRestartAndRecoveryStages(com.workpasshub.android.LiveAttendanceQaTest)
+androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 15000 ms
+	at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:755)
+	at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:362)
+	at com.workpasshub.android.LiveAttendanceQaTest.record(LiveAttendanceQaTest.kt:60)
+	at com.workpasshub.android.LiveAttendanceQaTest.actualOfflineRestartAndRecoveryStages(LiveAttendanceQaTest.kt:98)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

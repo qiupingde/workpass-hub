@@ -1,0 +1,8 @@
+2026-10-28 startup attempt, before any candidate3 server was launched:
+The explicit legacy powershell.exe -NoProfile -File invocation rejected the local script:
+"cannot be loaded because running scripts is disabled on this system"
+CategoryInfo: SecurityError; FullyQualifiedErrorId: UnauthorizedAccess
+
+No execution-policy setting was changed. The next attempt invokes the same
+local script through the existing tool-provided PowerShell session.
+The separate readonly database verification succeeded and did not start a server.

@@ -1,0 +1,19 @@
+# HR module boundaries
+
+Existing route imports remain stable through the original entry files. Internal modules use direct imports so orchestration does not depend on a barrel that re-exports itself.
+
+| Entry                                   | Responsibilities                                                                                                                                                                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/blocks/hr/workspace.tsx`           | Session/loading states and workspace shell. `workspace/state.tsx` owns queries, cache keys and state; `model.ts` composes form and view factories. Domain views, forms, navigation, source actions, dialogs, timeline, audit and payroll editing live in separate files. |
+| `src/blocks/hr/onboarding-wizard.tsx`   | Draft selection and dialog. `onboarding/editor-state.tsx` owns saving, extraction and review state; four step components render source, identity, application and completeness review.                                                                                   |
+| `src/blocks/hr/notification-center.tsx` | Centre layout. Its folder contains state/query handling, inbox, channels, rules, history and the two dialogs.                                                                                                                                                            |
+| `src/server/hr/notifications.ts`        | Compatibility exports for shared scope/settings, candidates, inbox, commands, ownership binding, delivery queue/dispatch and scheduled sweep.                                                                                                                            |
+| `src/server/hr/agent-tools.ts`          | Compatibility exports for authorized record queries, relation validation, previews, preparation and confirmation. Notification-only operations skip loading the complete business snapshot.                                                                              |
+| `src/modules/hr/core.ts`                | Compatibility exports for context/scope, schemas, audit, guarded persistence, company identity, workspace reads and command routing. Commands are grouped into personnel, application and administration handlers.                                                       |
+| `src/modules/hr/operations.ts`          | Compatibility exports for money/time validation, atomic writes and audit, time scope, read queries and command routing. Time, advances, payroll and payments have separate command handlers.                                                                             |
+
+Server membership and source checks remain authoritative. Preserve query keys/invalidation, atomic guards, optimistic versions, idempotency, financial links and audit snapshots when extending these modules. UI visibility is not an authorization boundary.
+
+Notification receiver forms only prepare a proposal. They must never submit a `confirm` request or put receiving addresses into model messages. Read tools must not refresh/materialize reminders or dispatch the outbox. Keep at least 44px touch targets on confirmation buttons and notification wizard controls, including landscape phones.
+
+For interrupted financial executions, surface the card and investigate the linked business record. Do not reset an executing operation to pending automatically; the business write may already have succeeded.

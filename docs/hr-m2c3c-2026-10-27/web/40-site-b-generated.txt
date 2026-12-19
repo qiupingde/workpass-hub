@@ -1,0 +1,138 @@
+Browser tab: 1196073707, Title: "WorkPass Hub", URL: "http://127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1&runId=4eb15965-c569-41e1-aea7-35b23e4c8bd4".
+1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1&runId=4eb15965-c569-41e1-aea7-35b23e4c8bd4
+	2 container
+		3 link Description: 返回 HR 工作台, Value: 127.0.0.1:3108/zh/hr
+		4 button English
+		5 heading 自动排班与计划工时, Value: 1
+			6 text 自动排班与计划工时
+		7 text 按技能、工地、人数和明确约束补齐空缺；保留现有人工安排。
+		10 text 公司
+		11 pop up button (collapsed, settable) 公司, Value: M2C3C web mvquay15, Secondary Actions: Expand
+			12 menu
+				13 (disabled) M1 android mvq45xet
+				14 (disabled) M1 web mvq45xet
+				15 (disabled) M1 conflict web mvq5p61t
+				16 (disabled) M1 conflict android mvq5p61t
+				17 (disabled) M2A web mvq7blvu
+				18 (disabled) M2A android mvq7blvu
+				19 (disabled) M2B web mvq9hjn4
+				20 (disabled) M2B android mvq9hjn4
+				21 (disabled) M2C1 web mvqdsouc
+				22 (disabled) M2C1 android mvqdsouc
+				23 (disabled) M2C1 http mvqdsouc
+				24 (disabled) M2C2 web mvqg0qtv
+				25 (disabled) M2C2 android mvqg0qtv
+				26 (disabled) M2C2 http mvqg0qtv
+				27 (disabled) M2C3A web mvqlcths
+				28 (disabled) M2C3A android mvqlcths
+				29 (disabled) M2C3A androidSave mvqlcths
+				30 (disabled) M2C3A http mvqlcths
+				31 (disabled) M2C3B web mvqq9a9i
+				32 (disabled) M2C3B android mvqq9a9i
+				33 (disabled) M2C3B http mvqq9a9i
+				34 (disabled) M2C3C web mvquay15
+				35 (disabled) M2C3C android mvquay15
+				36 (disabled) M2C3C http mvquay15
+				37 (disabled) M2C3C http mvqvspk9
+		38 text 先维护技能资格和规则，再保存需求、生成建议、复核并发布。生成与复核不会创建实际考勤或工资。
+		39 container 自动排班导航
+			40 button 排班任务
+			41 button 约束规则
+			42 button 技能字典
+			43 button 人员技能资格
+			44 button 预测与已发布记录
+			45 link Description: 维护班次, Value: 127.0.0.1:3108/zh/hr-scheduling?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1
+		46 heading QA B工地历史权限, Value: 2
+			47 text QA B工地历史权限
+		48 definition list
+			49 container 期间
+				50 text 期间
+			51 text 2026-11-07 – 2026-11-07
+			52 container 状态
+				53 text 状态
+			54 text 已生成
+			55 container 求解结果
+				56 text 求解结果
+			57 text 完整可行建议
+			58 container 固定人数
+				59 text 固定人数
+			60 text 1
+			61 container 需求条数
+				62 text 需求条数
+			63 text 1
+			64 container 需求总名额
+				65 text 需求总名额
+			66 text 1
+			67 container 现有安排满足名额
+				68 text 现有安排满足名额
+			69 text 0
+			70 container 建议新增名额
+				71 text 建议新增名额
+			72 text 1
+			73 container 未满足名额
+				74 text 未满足名额
+			75 text 0
+			76 container 固定规则版本
+				77 text 固定规则版本
+			78 text QA 周排班规则 · v1
+		79 container
+			80 heading 固定规则版本: QA 周排班规则 · v1, Value: 3
+				81 text 固定规则版本 :  QA 周排班规则  · v 1
+			82 definition list
+				83 container 最小班间休息（分钟，0表示不设间隔）
+					84 text 最小班间休息（分钟，0表示不设间隔）
+				85 text 480
+				86 container 每周起始日
+					87 text 每周起始日
+				88 text 星期一
+				89 container 最多连续工作日
+					90 text 最多连续工作日
+				91 text 6
+				92 container 每日计划净分钟上限
+					93 text 每日计划净分钟上限
+				94 text 600
+				95 container 每周计划净分钟上限
+					96 text 每周计划净分钟上限
+				97 text 3000
+				98 container 每月计划净分钟上限
+					99 text 每月计划净分钟上限
+				100 text 12000
+			101 text 按公司当地时钟计算完整班次外层时段的间隔；班内休息不算班间休息。
+		102 text 完整建议已通过约束核验，但不声称是最优解。复核后才可发布。
+		103 text 来源仍有效
+		104 container
+			105 text 原因 :  QA 独立新增B工地；旧A方案历史不被改写。
+		106 text 现有安排、明确未安排日和锁定日全部保留。只有无来源的空日可新增；现有安排必须确证工地、班次与技能才计入需求。
+		107 button 编辑
+		108 button 生成完整建议
+		109 container
+			110 text 复核或取消说明
+			111 text entry area (settable) 复核或取消说明
+		112 button (disabled) 确认已复核
+		113 button (disabled) 取消未发布任务
+		114 button (collapsed) 查看保存的需求, Secondary Actions: Expand
+			115 text 查看保存的需求
+		116 container
+			117 heading 固定安排与建议, Value: 3
+				118 text 固定安排与建议
+			119 container
+				120 text Planning web primary  ·  2026-11-07
+			121 text 建议新增安排
+			122 container
+				123 text Planning web site B  ·  Planning web day  · v 1
+			124 container
+				125 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			126 container
+				127 text 未发布  · 尚未核验当前来源
+			128 text 总计 :  1  ·  1 / 1
+			129 button (disabled) 上一页
+			130 button (disabled) 下一页
+		131 container
+			132 text 查看此人的方案预测
+			133 pop up button (collapsed, settable) 查看此人的方案预测, Value: 请选择, Secondary Actions: Expand
+				134 menu
+					135 (selected) 请选择
+					136 Planning web primary · C3C-primary
+	9 container Notifications alt+T
+
+The focused UI element is 1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1&runId=4eb15965-c569-41e1-aea7-35b23e4c8bd4

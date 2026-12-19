@@ -1,0 +1,33 @@
+{
+  "recordedAt": "2026-10-27T06:56:12.936Z",
+  "tests": {
+    "hr": { "passed": 496, "failed": 0, "skipped": 0 },
+    "other": { "passed": 48, "failed": 0, "skipped": 2 },
+    "atomic": { "passed": 11, "failed": 0, "skipped": 0 }
+  },
+  "note": "Component test logs overlap the full HR run. Do not sum them or treat the counts as requirement coverage. Read-only HTTP checks are separate from tests and CUA operations. Final full HR regression and build-acceptance include the day-specific fingerprint, historical snapshot visibility and sourceCurrent changes. Earlier 490-case/build-verified evidence is retained as the pre-fix run.",
+  "sha256": {
+    "all-hr-tests.txt": "30be45cb3cc89205c2c39676eead4f2977004c54b36da61c453db22be5b3823b",
+    "all-hr-tests-before-day-fix.txt": "663b4638ba88df28d235444055d3b4e354a9b2127bc7d074d744dfe15903b731",
+    "other-tests.txt": "6a2d2207e31d9089f967b61ff93bd6323848affb89a461d8d8e02c1a1b0e3054",
+    "atomic-tests.txt": "80aebbf19bb854fb38fe1a353bc5b4461ffe441ddef3c2d0b14c8384e82a6b75",
+    "geolocation-tests.txt": "68b8ad77873072cb494b09e41aeaf80b568dcc86453eed1f64a613b362cb08f9",
+    "pairing-tests.txt": "7a8940960f4c6690653544eb404efa2e843e57613263c38e1f3ad33b2527f3a9",
+    "time-bridge-tests.txt": "e3ae2be1c2167f0d0d2087f3df218c0efdd4b4558410a79f615defa99cb48fd3",
+    "attachment-tests-sqlite.txt": "d551ccdf248abf439036162a511381a02445c91f77f41390629f3bf78ae5837b",
+    "attachment-tests-d1.txt": "fb552b745b1a2c9f5a8267f698840b290f661fc92e4a47671c8aae3e71c45d51",
+    "fence-tests-sqlite.txt": "d9b0b21fe95f0669e4831f231e5102722b70a3c42f11ef16137a33f67af13599",
+    "fence-tests-d1.txt": "cbab03c90c190d9619d308ae65691e25c8e8cb613bd84d3e14d919dba05136df",
+    "integration-tests-sqlite.txt": "a3c6a2a71f038f9cdd70f9bc5f01c9ac595d091f71190eea5b89b46d97641b56",
+    "integration-tests-d1.txt": "8f9d1e9ac5f8d98373e956ecaf4fda968426e7467286160d42c73e9d10b62219",
+    "build-acceptance.txt": "682c4b358e29f295d0cfb73d99e44b351b9cc8c7c9e6ddfd3ac7e0cd18058475",
+    "typecheck-acceptance.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-verified.txt": "7ed47439b9248ca57f7db92a4a4436ba4418ab138dde232489f72c3e9298782d",
+    "typecheck-verified.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-verified-runtime.json": "b2f102b27031daeba410cb41362486e94eb81769d6b4c7e353bc2990b82fd161",
+    "frozen-web-runtime.json": "2e8277759b9f5c32049324ba40bc23159c5f77f1d70382a170775588c8617a8c",
+    "http-delivery.json": "92e14290d3d260b21b7dc3dcc4fb5559826d31bfdcaa15f14fd202e602303342",
+    "verify-delivery-http.mjs": "10f92c5a434306a5372b07512063343b064ccdb27f6852f196d7534efbb1f44e",
+    "local-migration-summary.json": "c3e42037f47ffd2f1f72791529a410e3b530a379ebbf400e4b097f22da2f42dc"
+  }
+}

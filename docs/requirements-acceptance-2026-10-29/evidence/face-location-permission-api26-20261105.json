@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-05",
+  "device": "Android emulator API 26",
+  "applicationId": "com.workpasshub.android.facepermissionv220261105",
+  "debugApkSha256": "3e58b5562b6104dc468663924fcfd2f901ab58b151372c5f377fc8f64a26c9c7",
+  "testApkSha256": "84be66763f1ce6a7126bf7abb8004904702c3ac83c4a0758fc88007355c2941c",
+  "instrumentation": [
+    {
+      "class": "FaceLocationEntryUiTest",
+      "result": "OK (2 tests)",
+      "scope": "synthetic callbacks and preference wrapper; no system permission dialog"
+    },
+    {
+      "class": "FaceLocationSystemPermissionUiTest",
+      "result": "OK (1 test)",
+      "scope": "actual emulator system permission prompt denied; re-entry with missing saved marker uses Android rationale, explicit retry; test harness, no GPS or backend"
+    }
+  ],
+  "limitations": "No physical device, production package, real location, employee or attendance write. The system permission test uses the shared entry effect and preference logic in a test harness, simulates an absent marker after denial rather than a real app upgrade; permanent denial and OEM behavior remain unverified."
+}

@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-27",
+  "baseline": "30947b1",
+  "scope": "Owned M2-C1 Web diff only; not backend or Android security completion",
+  "files": [
+    {
+      "path": "src/blocks/hr/time-batches-workspace.tsx",
+      "sha256": "2055f10b40ea0e54bbcb9360c78204b46805a55c85c792f6d9eb25cd0fd6666f",
+      "coverage": "session/current company boot；URL精确batchId；账号/公司身份闭包拒绝迟到跳转；无权限不自动回退别家公司",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/company.tsx",
+      "sha256": "230d9975839fad819063b632546defa6e15d9d922d48eed07a7ddfdc6dd4c8e2",
+      "coverage": "configuration当前能力先于所有操作；401/403/404清当前scope恢复信封；查询中不显示旧内容",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/common.tsx",
+      "sha256": "04c1c4947a08d8fdc705440b00710d18417f546943e0e16f72f81978bed2097b",
+      "coverage": "加载/请求中隐藏数据；错误优先；分页真实total，越界可回最后页；React文本渲染",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/create.tsx",
+      "sha256": "b46a3c7bd330bd447e2592a9d57d9b957d7ea49363277f3f5120d32591136706",
+      "coverage": "20/页跨页ID集合；all_matching由服务端展开，排除Set去重；日期/工地/搜索换域清选择；无默认八小时/空值造零",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/detail.tsx",
+      "sha256": "0287d1506e8c50212ca4029b8590c74501e6f0e3bd5eec25d23d747615b5fd78",
+      "coverage": "单次POST推进预览，GET只读；完整进度独立显示；模板只未生成项，取消需理由且不删已生成记录",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/items.tsx",
+      "sha256": "d788c7838efbeccfe8d0ad5776d72c0ec0144fbf99a7e22decaea50a31e0a7f1",
+      "coverage": "available=false先返回最小摘要，不显示旧姓名/输入/目标；canEdit/canExclude/current version；精确ID详情仍重新授权",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/list.tsx",
+      "sha256": "90b276512478cc03636f269b87807063bcce16451269587d8640ac7912e920ab",
+      "coverage": "服务器分页与active/cancelled真实筛选；精确批次恢复；不读workspace前20人冒充完整范围",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/units.tsx",
+      "sha256": "28c716eaeec5e20a8b44463e4fa63ef29392ef81ee3f80328097ff8b32ef12bf",
+      "coverage": "单元成员/revision/hash由服务端；previewComplete及can*双重限制；保存与提交明确分开，无批量批准",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/time-input.tsx",
+      "sha256": "b65548eeed08f7780555cd50a6da135bab8f10b70fac07767e22711e00e93950",
+      "coverage": "空白与明确0区分；整数边界/成对时段由前后端验证；覆盖字段独立开关，24:00明确选取；不渲染HTML",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/use-batches.tsx",
+      "sha256": "9a2cc3089fdd575e8caf7f1b0faea05383b5e7ce4016c593a28dae98418bf524",
+      "coverage": "Query键含user/company/view/params、AbortSignal和gcTime0；原信封同key重试/receipt回读；blocked单元明确失败；401/403/404重新确认configuration；迟到回执不写新公司UI",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/recovery.ts",
+      "sha256": "7b1616d9c75b98ba851a1b229f16ff0575461d8ecbac8a3f718cf99ab46c01ef",
+      "coverage": "同源/user/company隔离、版本1/24h/512KiB限制；只存未确认请求，不存姓名/响应/附件/凭据；损坏过期不自动重发",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/time-batches/recovery-cleanup.tsx",
+      "sha256": "ea3a07f762183ee7e23bf1d3b45ada120330e53c4ba1d919345adb42ac7c2e2c",
+      "coverage": "全局认证状态确认退出/换账号清旧信封；普通网络失败不伪装退出删除未知写入；无自动重试",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "0cd3f7972eb7de5103ae2f0f720f1ae514069f47ca9c1d34cd250d6b8c27d287",
+      "coverage": "入口按time.write，不给只读财务/员工批次能力；携带companyId",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "sha256": "aaa8799fbc385fbecea01ad008b605632f96312ebe2b810addfc43bd8be6f2f5",
+      "coverage": "工头入口携带当前company；页面及服务端仍重验time.write，入口不作为授权",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/routes/hr-time-batches.tsx",
+      "sha256": "c8a44beb025cb6413cafe0bca611afba565a925a0e60078ef4996a75aec283dc",
+      "coverage": "仅页面路由，不导入服务端模块或直接提供数据",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "55292cfcd10e2b1d8502bebf0388911c8a42b7e9b152cd2f2a921854f121749e",
+      "coverage": "只挂载认证信封清理组件，未增加业务后台执行或外部网络目标",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "messages/en.json",
+      "sha256": "83260e6440a1caa829a5b4369f68621dcbaa124d96c55fb606fa35d7acd43449",
+      "coverage": "仅hr.timeBatch新增双语；区分输入草稿、工时草稿、已提交；定位/工资无新声明",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "3fca9c9d7e606b8b51aacb0f46d35d641824c3dff46443ce9629046a08489438",
+      "coverage": "同英文键配对；明确单元原子/整批部分、跨夜分日期、空值不等于0",
+      "result": "static-reviewed-no-open-high-medium"
+    },
+    {
+      "path": "tests/hr-time-batch-web.test.mjs",
+      "sha256": "c09c1db577ea55d8d6ccc6daca4d84332f5e21f375236720067ae8a1ad0e4782",
+      "coverage": "4个独立纯浏览器存储替身案例；不声称真实网络/浏览器/服务端通过，无私人fixture",
+      "result": "static-reviewed-no-open-high-medium"
+    }
+  ],
+  "tests": {
+    "command": "node --import tsx --test tests/hr-time-batch-web.test.mjs",
+    "distinctCases": 4,
+    "passed": 4,
+    "failed": 0,
+    "evidence": "web/recovery-tests.txt",
+    "level": "Node browser-storage substitute; not live browser or TCP"
+  },
+  "boundaries": [
+    "Actual 26-person server-draft/partial-failure/25-submitted workflow and final-build restore/detail/refresh passed; see web-results.md.",
+    "Actual Web TCP response interruption and complete logout/company-change/authorization-revocation browser scenarios were not executed; static/helper evidence is not presented as UI acceptance.",
+    "Global deterministic scanner and staged scan belong to root",
+    "sessionStorage survives same-tab reload, not a guarantee of durable recovery after tab/browser storage destruction; persisted batches remain server source of truth"
+  ],
+  "actualBrowserEvidence": "web-results.md"
+}

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "batch": "M2-C3E",
+  "status": "candidate1-native-complete-candidate2-translation-readback-passed",
+  "candidate": "candidate1",
+  "base": "http://localhost:3158",
+  "companyId": "cc3f5684-6a13-4184-ae6d-daecd65ff939",
+  "browserTab": "1196073715",
+  "preparation": "fixture-core.mjs: 27 real HTTP preparation writes; these are not native UI coverage",
+  "records": {
+    "first": "468e4a21-06e5-4e90-8716-68422eb8a811",
+    "replacement": "b594f2be-8d0a-4bcc-87b8-33063c0e0b55",
+    "recoveryDraft": "0122f099-493d-4be1-a18f-b46034293e13"
+  },
+  "cases": [
+    {
+      "id": "E-W01",
+      "status": "passed",
+      "scope": "Native Chinese person + occurrence selection, draft save/reopen, HR private basis and employee-visible note",
+      "evidence": [
+        "web/01-native-draft-zh.txt",
+        "web/01-native-draft-zh.jpg"
+      ]
+    },
+    {
+      "id": "E-W02",
+      "status": "passed",
+      "scope": "Before/after Jan04→06, exact original schedule09-17, empty impact page, reason/ack required, native confirmation",
+      "evidence": [
+        "web/02-preview-source-and-empty-impacts-zh.txt",
+        "web/03-confirmed-zh.txt",
+        "web/03-confirmed-zh.jpg"
+      ]
+    },
+    {
+      "id": "E-W03",
+      "status": "passed",
+      "scope": "Replacement draft preserves original occurrence; Jan09 otherPH and Jan10 working override block confirmation; rest targetJan08 allowed only as preview, not confirmed",
+      "evidence": [
+        "web/04-other-ph-blocked.txt",
+        "web/05-working-override-blocked.txt",
+        "web/06-rest-target-preview-only.txt"
+      ]
+    },
+    {
+      "id": "E-W04",
+      "status": "passed",
+      "scope": "Native replacement Jan07; exact old confirmedJan06 becomes superseded, original note/time remain, no old edit/cancel",
+      "evidence": [
+        "web/07-superseded-original-history.txt",
+        "web/07-superseded-original-history.jpg"
+      ]
+    },
+    {
+      "id": "E-W05",
+      "status": "passed",
+      "scope": "Employee sees two own current/historical records, precise detail and note; no HR basis/reason or management actions; Jan04 ordinary/Jan07 PH",
+      "evidence": [
+        "web/08-employee-detail-redacted.txt",
+        "web/09-employee-current-days-zh.txt"
+      ]
+    },
+    {
+      "id": "E-W06",
+      "status": "passed",
+      "scope": "Legacy-minute managed Jan04–07 day request preview1440, available9600, four day explanations with Jan07 excluded; changing end clears preview and disables submit; restore/repreview/native submit pending and frozen explanations",
+      "evidence": [
+        "web/10-managed-legacy-preview-day-explanations.txt",
+        "web/11-managed-input-change-disables-submit.txt",
+        "web/12-managed-submitted-frozen-explanations.txt"
+      ]
+    },
+    {
+      "id": "E-W07",
+      "status": "passed",
+      "scope": "Pending adopted leave blocks observance cancellation even with reason/ack; impacts1 includes precise original leave; native HR reject through original workflow then repreview unblocks",
+      "evidence": [
+        "web/13-adopted-leave-cancel-blocked-exact-source.txt",
+        "web/14-cancel-repreview-after-leave-rejected.txt"
+      ]
+    },
+    {
+      "id": "E-W08",
+      "status": "passed-with-translation-observation",
+      "scope": "Current Jan07 simulation09–17 planned480, PH480, normal0 and precise personal source; exact old Jan06 snapshot remains normal480/PH0 and missing-source notice, no current backfill",
+      "evidence": [
+        "web/15-current-personal-ph-480-preview.txt",
+        "web/16-old-snapshot-no-current-backfill.txt"
+      ],
+      "observation": "Chinese oldHistoryMissing notice is English in candidate1; root approved final translation-only fix after candidate1 acceptance.",
+      "resolution": "Translation observation corrected and exact old snapshot re-read on candidate2; original candidate1 evidence and status preserved."
+    },
+    {
+      "id": "E-W09",
+      "status": "passed",
+      "scope": "Confirmed observance blocks component edit; after native English cancellation, component can be configured, retained through unrelated Feb01 calendar save/reload, explicitly cleared, then explicitly configured again",
+      "evidence": [
+        "web/17-calendar-component-change-adopted-blocked.txt",
+        "web/18-native-cancelled-en.txt",
+        "web/19-component-preserved-after-unrelated-save.txt",
+        "web/20-component-explicit-clear.txt"
+      ]
+    },
+    {
+      "id": "E-W10",
+      "status": "passed",
+      "scope": "English native draft→confirm upstream commit with truncated response→receipt body truncation retains unknown→actual membership403 hides details→revoked reload denied→same actor restored reload recovers original envelope→unchanged POST confirmed, original confirmation time retained",
+      "evidence": [
+        "web/21-recovery-confirm-ready-en.txt",
+        "web/22b-unknown-recovery-panel.txt",
+        "web/23b-receipt-error-settled.txt",
+        "web/24-real-receipt-403-clears-private-detail.txt",
+        "web/25-revoked-reload-no-private-state.txt",
+        "web/26-same-identity-restored-original-unknown.txt",
+        "web/27-original-retry-confirmed.txt"
+      ],
+      "independentProof": [
+        "web-recovery/README.md",
+        "web-recovery/final.json",
+        "web-recovery/manifest.json"
+      ]
+    },
+    {
+      "id": "E-W11",
+      "status": "passed",
+      "scope": "Complete-scope foreman readsJan20 PH minimum day projection without personal detail link/HR reason; manual exact observance URL denied by identity; comparison employee remains ordinary and09–17 unchanged",
+      "evidence": [
+        "web/28-foreman-day-minimal-no-personal-source-link.txt",
+        "web/29-foreman-personal-record-denied.txt",
+        "web/30-comparison-no-personal-override.txt"
+      ]
+    }
+  ],
+  "observations": [
+    "Tester manually tried unsupported /en/ prefix and saw404; actual English button correctly uses unprefixed route and preserves company/id. This is a tester route error, not product defect.",
+    "One stale accessibility node after month-picker remount caused a tool error; re-read tree and selected current node. No business write failure.",
+    "Some viewport JPEGs show upper section only; complete accessibility text supplies assertions. No screenshot count is used as a test count."
+  ],
+  "notYetNativeVerified": [
+    "Web page2 people/history/impacts",
+    "restricted-date foreman native path (service/Android evidence separate)",
+    "actual attendance/quantity/payroll dependency combinations",
+    "same-request company-switch or logout while unresolved (focused source/helper evidence only)"
+  ],
+  "countBoundary": "11 grouped native browser scenarios, not 11 independent automated methods; not every branch repeated in both languages.",
+  "candidate2Verification": {
+    "candidate": "candidate2",
+    "base": "http://localhost:3168",
+    "status": "passed",
+    "scope": "Read-only exact old Jan06 simulation: corrected Chinese missing-source notice, saved company calendar v1, normal480/PH0, no write action; not a rerun of the 11 candidate1 business groups.",
+    "evidence": [
+      "web/31-candidate2-old-snapshot-zh-fixed.txt",
+      "web/31-candidate2-old-snapshot-zh-fixed.jpg"
+    ],
+    "dictionaryOnly": "holiday_source_changed corrected Chinese text asserted in dictionary-candidate2.json; no new native error-path execution claimed."
+  }
+}

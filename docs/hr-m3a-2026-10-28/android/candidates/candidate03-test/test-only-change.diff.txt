@@ -1,0 +1,28 @@
+--- candidate02-test
++++ candidate03-test
+@@ -47,8 +47,9 @@
+     private fun setMonth(period: String) {
+         if (c.state.value!!.view != PayrollView.LIST) click("payroll-back")
+         if (c.state.value!!.month != period) {
+-            tag("payroll-list").performScrollToNode(hasText(c.state.value!!.month))
+-            compose.onNodeWithText(c.state.value!!.month).performClick(); qa.selectDate(YearMonth.parse(period).atDay(1)); idle()
++            val monthButton = hasText(c.state.value!!.month) and hasClickAction()
++            tag("payroll-list").performScrollToNode(monthButton)
++            compose.onNode(monthButton).performClick(); qa.selectDate(YearMonth.parse(period).atDay(1)); idle()
+         }
+     }
+     private fun open(row: JsonObject) {
+@@ -80,7 +81,12 @@
+         assumeTrue(qa.args.getString("phase") == "reads"); start(); val main = input("main"); open(main)
+         val detail = c.state.value!!.detail!!; assertEquals(main.getValue("netCents").jsonPrimitive.long, detail.totals.netCents); assertEquals("published", detail.publicationStatus); assertEquals("employee", detail.projection); assertNull(detail.managementNote); assertNull(detail.intent); shot("published-frozen-money-current-payments")
+         tab(PayrollTab.LINES); assertTrue(c.state.value!!.lines!!.total >= main.getValue("minimumLineRows").jsonPrimitive.int)
+-        assertTrue(c.state.value!!.lines!!.items.all { it.managementReason == null }); shot("exact-fraction-rate-rounded-lines")
++        assertTrue(c.state.value!!.lines!!.items.all { it.managementReason == null })
++        val allowance = c.state.value!!.lines!!.items.single { it.category == "allowance" }
++        assertEquals(PayrollExactFraction("91", "12"), allowance.quantity); assertEquals(948L, allowance.amountCents); assertEquals("hour", allowance.unit); assertEquals(125L, allowance.rate!!.minorUnits)
++        tag("payroll-detail").performScrollToNode(hasText(allowance.label))
++        compose.onNodeWithText("91/12 " + if(language() == "zh") "小时" else "hours").assertIsDisplayed()
++        compose.onNodeWithText("SGD 9.48").assertIsDisplayed(); shot("exact-fraction-rate-rounded-lines")
+         if (c.state.value!!.lines!!.total > 20) { click("payroll-lines-next", "payroll-detail"); assertEquals(2, c.state.value!!.lines!!.page); shot("lines-page-two") }
+         tab(PayrollTab.SOURCES); assertTrue(c.state.value!!.sources!!.total >= main.getValue("minimumSourceRows").jsonPrimitive.int)
+         var attempts = 0; while(c.state.value!!.sources!!.items.none { it.reference.key == main.v("sourceKey") } && attempts++ < 25 && c.state.value!!.sources!!.page * 20 < c.state.value!!.sources!!.total) click("payroll-sources-next", "payroll-detail")

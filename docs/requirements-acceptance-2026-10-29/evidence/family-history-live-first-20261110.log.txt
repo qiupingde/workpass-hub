@@ -1,0 +1,80 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=employeeReadsOwnApprovedCorrection
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in employeeReadsOwnApprovedCorrection(com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (Text + InputText + EditableText contains 'Synthetic employee correction' (ignoreCase: false))
+Nodes found:
+1) Node #317 at (l=36.0, t=174.0, r=274.0, b=194.0)px
+Text = '[Synthetic employee correction]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 2 siblings
+2) Node #370 at (l=24.0, t=243.0, r=210.0, b=265.0)px
+Text = '[Synthetic employee correction]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 12 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest.employeeReadsOwnApprovedCorrection(LiveFamilyCorrectionHistoryQaTest.kt:44)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=employeeReadsOwnApprovedCorrection
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (Text + InputText + EditableText contains 'Synthetic employee correction' (ignoreCase: false))
+Nodes found:
+1) Node #317 at (l=36.0, t=174.0, r=274.0, b=194.0)px
+Text = '[Synthetic employee correction]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 2 siblings
+2) Node #370 at (l=24.0, t=243.0, r=210.0, b=265.0)px
+Text = '[Synthetic employee correction]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 12 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest.employeeReadsOwnApprovedCorrection(LiveFamilyCorrectionHistoryQaTest.kt:44)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 26.908
+There was 1 failure:
+1) employeeReadsOwnApprovedCorrection(com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (Text + InputText + EditableText contains 'Synthetic employee correction' (ignoreCase: false))
+Nodes found:
+1) Node #317 at (l=36.0, t=174.0, r=274.0, b=194.0)px
+Text = '[Synthetic employee correction]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 2 siblings
+2) Node #370 at (l=24.0, t=243.0, r=210.0, b=265.0)px
+Text = '[Synthetic employee correction]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 12 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.LiveFamilyCorrectionHistoryQaTest.employeeReadsOwnApprovedCorrection(LiveFamilyCorrectionHistoryQaTest.kt:44)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

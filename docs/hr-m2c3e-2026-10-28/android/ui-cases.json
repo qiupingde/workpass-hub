@@ -1,0 +1,424 @@
+{
+  "device": "WorkPassTest Android 36 x86_64 emulator",
+  "notPhysicalDevice": true,
+  "server": {
+    "hostPort": 3158,
+    "candidate": "candidate1"
+  },
+  "distinctMethods": 6,
+  "attempts": 15,
+  "passedAttempts": 14,
+  "failedAttempts": 1,
+  "cases": [
+    {
+      "id": "C3E-A01",
+      "phase": "reads",
+      "title": "本人跨月公假、分页曾确认历史与精确原单",
+      "assertions": [
+        "原公假日=false，观察日=true，明确本人来源",
+        "历史total=22、第二页2条",
+        "精确旧superseded记录sourceCurrent=false",
+        "服务端管理理由null，手机无管理入口"
+      ],
+      "runs": [
+        {
+          "attempt": "20261028-041125",
+          "phase": "reads",
+          "locale": "zh-CN",
+          "passed": true,
+          "screenshotCount": 4,
+          "startedAt": "2026-10-28T04:11:26.4201627+08:00",
+          "durationSeconds": 23.62,
+          "log": "logs/ui-reads-zh-CN-20261028-041125.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-reads-zh-CN-20261028-041125.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-reads-zh-20261028-041125-exact-personal-record.png",
+            "screenshots/qa-c3e-reads-zh-20261028-041125-history-second-page.png",
+            "screenshots/qa-c3e-reads-zh-20261028-041125-original-holiday-moved.png",
+            "screenshots/qa-c3e-reads-zh-20261028-041125-saved-history-source-current-separate.png"
+          ]
+        },
+        {
+          "attempt": "20261028-041526",
+          "phase": "reads",
+          "locale": "en-US",
+          "passed": true,
+          "screenshotCount": 4,
+          "startedAt": "2026-10-28T04:15:26.6601672+08:00",
+          "durationSeconds": 30.86,
+          "log": "logs/ui-reads-en-US-20261028-041526.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-reads-en-US-20261028-041526.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-reads-en-20261028-041526-exact-personal-record.png",
+            "screenshots/qa-c3e-reads-en-20261028-041526-history-second-page.png",
+            "screenshots/qa-c3e-reads-en-20261028-041526-original-holiday-moved.png",
+            "screenshots/qa-c3e-reads-en-20261028-041526-saved-history-source-current-separate.png"
+          ]
+        }
+      ],
+      "main04ReadonlyRechecks": [
+        {
+          "attempt": "20261028-043248",
+          "phase": "reads",
+          "locale": "zh-CN",
+          "passed": true,
+          "screenshotCount": 4,
+          "startedAt": "2026-10-28T04:32:49.2655899+08:00",
+          "durationSeconds": 31.9,
+          "log": "logs/ui-reads-zh-CN-20261028-043248.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-reads-zh-CN-20261028-043248.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "0783c2f76c6fe3a534b4e42e8a7f08ea288c80df5364682a97c2d25414dce132",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-reads-zh-20261028-043248-exact-personal-record.png",
+            "screenshots/qa-c3e-reads-zh-20261028-043248-history-second-page.png",
+            "screenshots/qa-c3e-reads-zh-20261028-043248-original-holiday-moved.png",
+            "screenshots/qa-c3e-reads-zh-20261028-043248-saved-history-source-current-separate.png"
+          ]
+        },
+        {
+          "attempt": "20261028-043332",
+          "phase": "reads",
+          "locale": "en-US",
+          "passed": true,
+          "screenshotCount": 4,
+          "startedAt": "2026-10-28T04:33:33.0341654+08:00",
+          "durationSeconds": 31.59,
+          "log": "logs/ui-reads-en-US-20261028-043332.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-reads-en-US-20261028-043332.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "0783c2f76c6fe3a534b4e42e8a7f08ea288c80df5364682a97c2d25414dce132",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-reads-en-20261028-043332-exact-personal-record.png",
+            "screenshots/qa-c3e-reads-en-20261028-043332-history-second-page.png",
+            "screenshots/qa-c3e-reads-en-20261028-043332-original-holiday-moved.png",
+            "screenshots/qa-c3e-reads-en-20261028-043332-saved-history-source-current-separate.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3E-A02",
+      "phase": "leave",
+      "title": "无 lot 资金的 managed 请假预览、提交与待审撤回",
+      "assertions": [
+        "本人预览540分钟；included/excluded日期与fixture逐项相等",
+        "funding=null且generic previewFingerprint存在",
+        "提交后保存的dayExplanations与已见预览相等",
+        "原生撤回pending后精确API读取cancelled"
+      ],
+      "runs": [
+        {
+          "attempt": "20261028-041154",
+          "phase": "leave",
+          "locale": "zh-CN",
+          "passed": true,
+          "screenshotCount": 3,
+          "startedAt": "2026-10-28T04:11:54.9159931+08:00",
+          "durationSeconds": 37.59,
+          "log": "logs/ui-leave-zh-CN-20261028-041154.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-leave-zh-CN-20261028-041154.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-leave-zh-20261028-041154-managed-minutes-seen-date-basis.png",
+            "screenshots/qa-c3e-leave-zh-20261028-041154-pending-request-cancelled.png",
+            "screenshots/qa-c3e-leave-zh-20261028-041154-submitted-saved-date-basis.png"
+          ]
+        },
+        {
+          "attempt": "20261028-041618",
+          "phase": "leave",
+          "locale": "en-US",
+          "passed": true,
+          "screenshotCount": 3,
+          "startedAt": "2026-10-28T04:16:19.1195293+08:00",
+          "durationSeconds": 32.33,
+          "log": "logs/ui-leave-en-US-20261028-041618.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-leave-en-US-20261028-041618.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-leave-en-20261028-041618-managed-minutes-seen-date-basis.png",
+            "screenshots/qa-c3e-leave-en-20261028-041618-pending-request-cancelled.png",
+            "screenshots/qa-c3e-leave-en-20261028-041618-submitted-saved-date-basis.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3E-A03",
+      "phase": "network",
+      "title": "真实 TCP 中断清空资料并恢复精确读取",
+      "assertions": [
+        "关闭专属代理连接后实际出现错误",
+        "详情/configuration/日期/历史清空",
+        "恢复后同一精确ID重新读取"
+      ],
+      "runs": [
+        {
+          "attempt": "20261028-041241",
+          "phase": "network",
+          "locale": "zh-CN",
+          "passed": true,
+          "screenshotCount": 2,
+          "startedAt": "2026-10-28T04:12:42.0370656+08:00",
+          "durationSeconds": 38.9,
+          "log": "logs/ui-network-zh-CN-20261028-041241.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-network-zh-CN-20261028-041241.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-network-zh-20261028-041241-tcp-error-private-record-cleared.png",
+            "screenshots/qa-c3e-network-zh-20261028-041241-tcp-restored-exact-record.png"
+          ]
+        },
+        {
+          "attempt": "20261028-041707",
+          "phase": "network",
+          "locale": "en-US",
+          "passed": true,
+          "screenshotCount": 2,
+          "startedAt": "2026-10-28T04:17:08.1003046+08:00",
+          "durationSeconds": 33.23,
+          "log": "logs/ui-network-en-US-20261028-041707.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-network-en-US-20261028-041707.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-network-en-20261028-041707-tcp-error-private-record-cleared.png",
+            "screenshots/qa-c3e-network-en-20261028-041707-tcp-restored-exact-record.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3E-A04",
+      "phase": "revoke",
+      "title": "当前会员撤权清空资料并恢复原绑定",
+      "assertions": [
+        "仅独立合成公司employee会员active=false",
+        "公假详情/configuration/日期/历史及M1列表清空",
+        "原person/role绑定恢复active后精确记录可读"
+      ],
+      "runs": [
+        {
+          "attempt": "20261028-041327",
+          "phase": "revoke",
+          "locale": "zh-CN",
+          "passed": true,
+          "screenshotCount": 2,
+          "startedAt": "2026-10-28T04:13:27.9159087+08:00",
+          "durationSeconds": 31.18,
+          "log": "logs/ui-revoke-zh-CN-20261028-041327.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-revoke-zh-CN-20261028-041327.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-revoke-zh-20261028-041327-membership-restored.png",
+            "screenshots/qa-c3e-revoke-zh-20261028-041327-membership-revoked-all-private-values-cleared.png"
+          ]
+        },
+        {
+          "attempt": "20261028-041807",
+          "phase": "revoke",
+          "locale": "en-US",
+          "passed": true,
+          "screenshotCount": 2,
+          "startedAt": "2026-10-28T04:18:07.4742326+08:00",
+          "durationSeconds": 27.74,
+          "log": "logs/ui-revoke-en-US-20261028-041807.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-revoke-en-US-20261028-041807.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-revoke-en-20261028-041807-membership-restored.png",
+            "screenshots/qa-c3e-revoke-en-20261028-041807-membership-revoked-all-private-values-cleared.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3E-A05",
+      "phase": "lose-submit",
+      "title": "真实提交已生效但响应截断，保留加密原信封",
+      "assertions": [
+        "代理确认上游提交成功后才截断响应",
+        "原生显示未知，未冒充成功",
+        "加密journal保留原key/body/previewFingerprint，不添加fundingFingerprint"
+      ],
+      "runs": [
+        {
+          "attempt": "20261028-041408",
+          "phase": "lose-submit",
+          "locale": "zh-CN",
+          "passed": true,
+          "screenshotCount": 2,
+          "startedAt": "2026-10-28T04:14:09.2543945+08:00",
+          "durationSeconds": 34.35,
+          "log": "logs/ui-lose-submit-zh-CN-20261028-041408.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-lose-submit-zh-CN-20261028-041408.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-lose-submit-zh-20261028-041408-managed-minutes-seen-date-basis.png",
+            "screenshots/qa-c3e-lose-submit-zh-20261028-041408-unknown-minute-request-original-fingerprint-retained.png"
+          ]
+        },
+        {
+          "attempt": "20261028-042004",
+          "phase": "lose-submit",
+          "locale": "en-US",
+          "passed": true,
+          "screenshotCount": 2,
+          "startedAt": "2026-10-28T04:20:04.5558521+08:00",
+          "durationSeconds": 33.89,
+          "log": "logs/ui-lose-submit-en-US-20261028-042004.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-lose-submit-en-US-20261028-042004.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-lose-submit-en-20261028-042004-managed-minutes-seen-date-basis.png",
+            "screenshots/qa-c3e-lose-submit-en-20261028-042004-unknown-minute-request-original-fingerprint-retained.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3E-A06",
+      "phase": "recover-submit",
+      "title": "进程重启按原回执恢复，不重复提交",
+      "assertions": [
+        "runner force-stop后重开应用",
+        "读取相等原加密信封并查原leaveReceipt",
+        "key/body/target哈希与截断代理证据一致",
+        "获得原pending单后才清journal"
+      ],
+      "runs": [
+        {
+          "attempt": "20261028-041450",
+          "phase": "recover-submit",
+          "locale": "zh-CN",
+          "passed": true,
+          "screenshotCount": 1,
+          "startedAt": "2026-10-28T04:14:51.0087686+08:00",
+          "durationSeconds": 12.83,
+          "log": "logs/ui-recover-submit-zh-CN-20261028-041450.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-recover-submit-zh-CN-20261028-041450.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-recover-submit-zh-20261028-041450-reopened-original-receipt-frozen-date-basis.png"
+          ]
+        },
+        {
+          "attempt": "20261028-042048",
+          "phase": "recover-submit",
+          "locale": "en-US",
+          "passed": true,
+          "screenshotCount": 1,
+          "startedAt": "2026-10-28T04:20:48.8818062+08:00",
+          "durationSeconds": 11.95,
+          "log": "logs/ui-recover-submit-en-US-20261028-042048.txt",
+          "device": "Android 36 x86_64 emulator",
+          "serverCandidate": "candidate1",
+          "hostPort": 3158,
+          "caseFile": "cases.json",
+          "capturedCaseFile": "inputs/cases-recover-submit-en-US-20261028-042048.json",
+          "caseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "deviceCaseSha256": "8bd9d4ff3304132bb150dac093722f292da52b642fbe00ef44a69b9c34c10524",
+          "mainApkSha256": "d3bc21af8ebc3080cdef395a021009bac2dbafdb8c8dcbf3b55d81e4020dfcad",
+          "testApkSha256": "8ff6653b580fd649ba311c822c88f7454762026670c832c5a82519c1c4fbc398",
+          "screenshots": [
+            "screenshots/qa-c3e-recover-submit-en-20261028-042048-reopened-original-receipt-frozen-date-basis.png"
+          ]
+        }
+      ]
+    }
+  ],
+  "main03LanguageExecutions": 12,
+  "main04ReadonlyExecutions": 2,
+  "versionBoundary": "Main03 completed six methods in both languages. Main04 changes four Chinese labels only and reruns reads in both languages; no full-flow claim for main04."
+}

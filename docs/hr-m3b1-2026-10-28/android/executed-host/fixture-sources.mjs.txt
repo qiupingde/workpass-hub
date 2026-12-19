@@ -1,0 +1,302 @@
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+
+import { api, get, save, state, step } from './fixture-lib.mjs';
+
+const f = state.companies.android;
+assert.ok(f?.coreReady);
+async function rich(key, date, startMinute, endMinute) {
+  const round = { minimumMinutes: 0, roundingMinutes: 1, rounding: 'floor' };
+  const definition = {
+    code: `M3B1${key.toUpperCase()}`,
+    name: `Synthetic ${key} payroll source`,
+    enabled: true,
+    validFrom: date,
+    validUntil: date,
+    days: Array.from({ length: 7 }, (_, i) => ({
+      weekday: i + 1,
+      dayType: 'work',
+      startMinute,
+      endMinute,
+      breaks: [],
+    })),
+    earlyOvertime: round,
+    lateOvertime: round,
+    restDay: round,
+    publicHoliday: round,
+    lateGraceMinutes: 0,
+    earlyLeaveGraceMinutes: 0,
+    graceMode: 'anomaly_only',
+    maxWorkMinutes: null,
+  };
+  const shift = await step(f, `${key}-shift`, 'scheduling', 'shift.save', {
+    definition,
+  });
+  await step(f, `${key}-shift-publish`, 'scheduling', 'shift.publish', {
+    id: shift.id,
+    version: 1,
+  });
+  await step(f, `${key}-assignment`, 'scheduling', 'assignment.save', {
+    personId: f.people.primary.id,
+    shiftId: shift.id,
+    startOn: date,
+    endOn: date,
+  });
+  if (!f.steps[`${key}-correction`]) {
+    const days = await get(
+      'attendance',
+      f,
+      { view: 'days', personId: f.people.primary.id, month: date.slice(0, 7) },
+      'employee'
+    );
+    const day = days.days.find((x) => x.businessDate === date);
+    assert.ok(day?.sourceFingerprint);
+    const sessionKey = randomUUID(),
+      baseAt = Date.parse(`${date}T00:00:00+08:00`);
+    const operations = [
+      ['clock_in', startMinute],
+      ['clock_out', endMinute],
+    ].map(([eventKind, minute]) => ({
+      kind: 'add_event',
+      clientRef: randomUUID(),
+      sessionKey,
+      eventKind,
+      siteId: f.siteId,
+      occurredAt: baseAt + minute * 60000,
+    }));
+    await step(
+      f,
+      `${key}-correction`,
+      'attendance',
+      'correction.submit',
+      {
+        personId: f.people.primary.id,
+        businessDate: date,
+        sourceFingerprint: day.sourceFingerprint,
+        operations,
+        reason:
+          'Synthetic manually reviewed historical source, not device capture',
+        attachmentIds: [],
+      },
+      'employee'
+    );
+  }
+  const correction = f.steps[`${key}-correction`].result;
+  await step(
+    f,
+    `${key}-review`,
+    'attendance',
+    'correction.review',
+    {
+      id: correction.id,
+      version: 1,
+      decision: 'approved',
+      reason: 'Synthetic independent event correction review',
+    },
+    'hr'
+  );
+  const input = {
+    personId: f.people.primary.id,
+    businessDate: date,
+    earlyOvertimeConfirmed: true,
+    lateOvertimeConfirmed: true,
+  };
+  if (!f.steps[`${key}-calculation`]) {
+    const p = await api(
+      'attendance',
+      f.companyId,
+      'calculation.preview',
+      input,
+      'hr'
+    );
+    assert.equal(p.blockers.length, 0);
+    f.expected ??= {};
+    f.expected[key] = p;
+    save();
+    await step(
+      f,
+      `${key}-calculation`,
+      'attendance',
+      'calculation.save',
+      { ...input, expectedFingerprint: p.sourceFingerprint },
+      'hr'
+    );
+  }
+  const calc = f.steps[`${key}-calculation`].result,
+    p = f.expected[key];
+  const draft = await step(
+    f,
+    `${key}-derive`,
+    'attendance',
+    'drafts.create',
+    { calculationId: calc.id, expectedFingerprint: p.sourceFingerprint },
+    'hr'
+  );
+  assert.ok(draft.ids.length > 0);
+  for (const [i, id] of draft.ids.entries()) {
+    await step(
+      f,
+      `${key}-submit-${i}`,
+      'command',
+      'time.submit',
+      { id, version: 1 },
+      'hr'
+    );
+    await step(f, `${key}-approve-${i}`, 'command', 'time.approve', {
+      id,
+      version: 2,
+    });
+  }
+  return {
+    date,
+    calculationId: calc.id,
+    timesheetIds: draft.ids,
+    correctionId: correction.id,
+  };
+}
+f.sources.crossMonth = await rich('night', '2026-08-31', 1320, 1800);
+save();
+f.sources.fraction = await rich('fraction', '2026-09-15', 540, 635);
+save();
+const fraction = (numerator, denominator = 1) => ({ numerator, denominator });
+const date = '2026-09-01';
+const definition = {
+  code: 'M3B1HOUR',
+  name: 'Synthetic fractional-hour allowance',
+  effectiveFrom: date,
+  effectiveUntil: '2026-09-30',
+  applicabilityNote:
+    'Explicit synthetic rate for local UI acceptance, no legal rate inference',
+  measurement: 'canonical_work',
+  unit: 'hour',
+  occurrence: 'calendar_date',
+  perSite: false,
+  minimumMinutes: 1,
+  dayMode: 'whole',
+  dailyMinutes: 480,
+  fixedPeriod: 'calendar_month',
+  proration: 'calendar_days',
+  maximumQuantity: null,
+  stackingGroup: 'M3B1HOUR',
+  allowStacking: false,
+  rate: { currency: 'SGD', minorUnits: 125, per: fraction(1) },
+  examples: [
+    {
+      name: '60 minutes is one hour',
+      sources: {
+        period: { startOn: date, endOn: date },
+        days: [
+          {
+            date,
+            normalMinutes: 60,
+            overtimeMinutes: 0,
+            timesheetIds: ['example'],
+            sites: [
+              {
+                siteId: 'example-site',
+                normalMinutes: 60,
+                overtimeMinutes: 0,
+                timesheetIds: ['example'],
+              },
+            ],
+          },
+        ],
+        richDays: [],
+        sessions: [],
+        reasonCodes: [],
+      },
+      expectedQuantity: fraction(1),
+    },
+  ],
+};
+const policy = await step(
+  f,
+  'allowance-save',
+  'work-quantities',
+  'allowancePolicy.save',
+  { definition },
+  'hr'
+);
+await step(
+  f,
+  'allowance-publish',
+  'work-quantities',
+  'allowancePolicy.publish',
+  { ...policy, expectedLatestPublishedId: null },
+  'hr'
+);
+const fixedDefinition = {
+  ...definition,
+  code: 'M3B1FIXED',
+  name: 'Synthetic fixed monthly benefit',
+  unit: 'fixed_period',
+  stackingGroup: 'M3B1FIXED',
+  rate: { currency: 'SGD', minorUnits: 5000, per: fraction(1) },
+  examples: [{
+    name: 'Explicit full-month fixed benefit',
+    sources: { ...definition.examples[0].sources, period: { startOn: '2026-09-01', endOn: '2026-09-30' } },
+    expectedQuantity: fraction(1),
+  }],
+};
+const fixed = await step(f, 'fixed-allowance-save', 'work-quantities', 'allowancePolicy.save', {definition: fixedDefinition}, 'hr');
+await step(f, 'fixed-allowance-publish', 'work-quantities', 'allowancePolicy.publish', {...fixed, expectedLatestPublishedId:null}, 'hr');
+if (!f.steps['quantity-create']) {
+  const preview = await api(
+    'work-quantities',
+    f.companyId,
+    'preview',
+    {
+      personId: f.people.primary.id,
+      startOn: '2026-09-01',
+      endOn: '2026-09-30',
+      mode: 'allowance_only',
+    },
+    'hr'
+  );
+  assert.equal(preview.status, 'ready');
+  assert.ok(
+    preview.allowances.some(
+      (a) =>
+        a.date === '2026-09-15' &&
+        a.quantity.numerator === 19 &&
+        a.quantity.denominator === 12
+    )
+  );
+  await step(
+    f,
+    'quantity-create',
+    'work-quantities',
+    'statement.create',
+    {
+      personId: f.people.primary.id,
+      startOn: '2026-09-01',
+      endOn: '2026-09-30',
+      mode: 'allowance_only',
+      expectedFingerprint: preview.sourceFingerprint,
+    },
+    'hr'
+  );
+}
+const statement = await step(
+  f,
+  'quantity-confirm',
+  'work-quantities',
+  'statement.confirm',
+  {
+    ...f.steps['quantity-create'].result,
+    reason: 'Explicit synthetic quantity confirmation before payroll use',
+  },
+  'hr'
+);
+f.sources.quantityStatementId = statement.id;
+f.sourcesReady = true;
+save();
+console.log(
+  JSON.stringify({
+    status: 'sources-seeded-by-real-http',
+    companyId: f.companyId,
+    crossMonthBusinessDate: '2026-08-31',
+    fraction: { numerator: 19, denominator: 12 },
+    nativeUiExecuted: false,
+  })
+);

@@ -1,0 +1,44 @@
+✔ event pagination counts only rows readable at both original and corrected scopes (3497.5213ms)
+✔ cross-date raw session rows are expanded as a whole and never paired from a visible fragment (2107.2498ms)
+✔ 32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination (2713.3044ms)
+✔ a caller session-key collision across two people cannot merge exact session details (1051.2705ms)
+✔ month marks a mixed unauthorized source day outside scope without failing other days (2651.8411ms)
+✔ live month metrics and anomaly filtering work before any calculation is saved (18563.0944ms)
+✔ a mid-shift actual break remains short work despite equal total minutes and no late or early boundary (8366.4354ms)
+✔ absence candidates require past planned work; rest, full approved leave and future days do not become absence (23187.2829ms)
+✔ held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics (9049.4923ms)
+✔ correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots (18055.2657ms)
+✔ revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access (2503.2719ms)
+✔ a previous-business-date overnight shift is not an absence candidate before its scheduled end (30667.3842ms)
+✔ day-source collection read rejects a concurrent stream revision change (740.7006ms)
+✔ offline four-event shift preserves both times, true breaks and closed shared clock (2530.81ms)
+✔ duplicate and mixed replay plus new offline events keep stable IDs and reject different payload (2033.4513ms)
+✔ concurrent identical online event returns one durable event and the same receipt (1883.5325ms)
+✔ late live capture remains review evidence and never opens a clock at upload time (1096.0195ms)
+✔ offline continuation retains one captured clock version across separately uploaded breaks and out (1946.0116ms)
+✔ competing manual clock-ins retain both evidence receipts with only one canonical open session (1747.4957ms)
+✔ separate offline session keys cannot overlap or bypass the canonical open clock (1518.4496ms)
+✔ online break state prevents out during break and permits inactive employee to finish (2350.5877ms)
+✔ rebinding invalidates captured person and old context without reassigning queued evidence (781.6542ms)
+✔ required missing GPS is review evidence; non-self approval preserves location flags and raw values (2420.9571ms)
+✔ real calculation save and explicit draft creation preserve minutes and reject employee writes (2967.3934ms)
+✔ correction invalidates derived draft and same interval can generate a new version with changed breaks (5062.7083ms)
+✔ submitted downstream time blocks correction approval and leaves immutable raw evidence (1393.5543ms)
+✔ source CAS rejects a prepared write after an independent raw event committed (1037.5347ms)
+✔ historical face projection preserves 22 punches, cross-midnight grouping and idempotent import (1337.4824ms)
+✔ placeholder cancellation preserves original state once raw evidence exists (1119.8292ms)
+✔ event attachment scope covers a missing middle day and atomically detects later source collection changes (1119.2865ms)
+✔ next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict (20490.7119ms)
+✔ same-day new evidence still invalidates pending correction and preserves immutable calculation history (11852.0514ms)
+✔ placeholder creation and withdrawal change only their own day business fingerprint (1863.8331ms)
+✔ pre-upgrade pending correction hashes tolerate another day but not a later same-day state change (4768.7287ms)
+✔ calculation timesheet dependencies cover actual dates only, including the next date for overnight work (11696.4965ms)
+✔ pre-upgrade calculation remains readable with its original hashes and requires a new calculation before draft creation (20811.6116ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144881.6662

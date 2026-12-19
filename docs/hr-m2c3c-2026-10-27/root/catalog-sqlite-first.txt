@@ -1,0 +1,33 @@
+✔ PC01 skills normalize stable codes; duplicate and stale edits leave no partial receipts (305.6444ms)
+✔ PC02 employee, foreman and finance cannot read or maintain qualification catalogs (193.9806ms)
+✔ PC03 qualification binds exact company/person/skill and cannot be rebound (420.389ms)
+✔ PC04 concurrent overlapping qualifications commit exactly one row, receipt and audit (214.0893ms)
+✔ PC05 adjacent qualification windows work; revocation preserves history and cannot silently reactivate (253.2426ms)
+✔ PC06 inactive skill blocks qualification changes while reasoned revocation remains possible (260.7015ms)
+✔ PC07 profile publication requires explicit applicability; copying published input preserves old rules (237.3793ms)
+✔ PC08 profile latest-publication CAS prevents stale publication and non-monotonic revision (280.1883ms)
+✔ PC09 concurrent profile edits use version CAS and do not change another company (389.5353ms)
+✔ PC10 actual 21-row pagination and literal search do not truncate or expand wildcard input (511.8223ms)
+✖ PC11 revoked current membership denies stale context reads and original receipt replay (160.7913ms)
+✔ PC12 malformed profile and qualification fields cannot create persistent catalog artifacts (195.9862ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11952.6355
+
+✖ failing tests:
+
+test at tests\hr-roster-planning-catalog.test.ts:1:10597
+✖ PC11 revoked current membership denies stale context reads and original receipt replay (160.7913ms)
+  Error [HrError]: Record changed. Reload before saving.
+      at expectedVersion (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\persistence.ts:68:11)
+      at administrationCommands (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\administration-commands.ts:215:5)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-planning-catalog.test.ts:430:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }

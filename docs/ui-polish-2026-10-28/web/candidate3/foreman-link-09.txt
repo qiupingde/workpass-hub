@@ -1,0 +1,61 @@
+- banner:
+  - paragraph: WorkPass Hub
+  - paragraph: 工头工作台 · Conflict reviewer
+  - button "通知中心":
+  - button "EN"
+  - button "退出登录":
+- main:
+  - navigation "工作空间":
+    - link "工时上限与例外":
+      - /url: /zh/hr-work-limits?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+    - link "批量工时":
+      - /url: /zh/hr-time-batches?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 批量工时
+    - link "考勤与补卡":
+      - /url: /zh/hr-attendance?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 考勤与补卡
+    - link "休假权益与账户":
+      - /url: /zh/hr-leave-entitlements?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 休假权益与账户
+    - link "自动排班与计划工时":
+      - /url: /zh/hr-roster-planning?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 自动排班与计划工时
+    - link "个人公假日期":
+      - /url: /zh/hr-holiday-observances?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 个人公假日期
+    - link "计量与津贴":
+      - /url: /zh/hr-work-quantities?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 计量与津贴
+    - link "排班与工时模拟":
+      - /url: /zh/hr-scheduling?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班与工时模拟
+    - link "请假申请与审批" [active]:
+      - /url: /zh/hr-leave?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 请假申请与审批
+  - heading "今天的工时" [level=1]
+  - paragraph: 选工地、找工人，登记工时后提交审核。
+  - button "刷新":
+  - combobox "选择公司": M3B2 Web mvrn7tiz
+  - button "前一天":
+  - textbox "出勤日期": 2026-10-28
+  - button "后一天":
+  - button "今天"
+  - radiogroup "工地":
+    - radio "我的全部工地" [checked]
+  - paragraph: "0"
+  - paragraph: 人员安排
+  - paragraph: "0"
+  - paragraph: 尚未登记
+  - paragraph: "0"
+  - paragraph: 待审核工时
+  - textbox "搜索工人姓名、人员编号或工地"
+  - button "全部" [pressed]
+  - button "未登记"
+  - button "待提交 / 退回"
+  - button "待审核"
+  - button "已审核"
+  - paragraph: 当天没有人员安排，请联系管理员分配工地和工人。
+  - paragraph: 新加坡时间 SGT · 新加坡元 SGD · 仅显示你负责的工地及人员
+- button "AI 助手":
+  - generic: AI 助手
+- region "Notifications alt+T"

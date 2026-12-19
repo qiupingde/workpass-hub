@@ -1,0 +1,375 @@
+{
+  "candidate": "candidate3",
+  "base": "http://127.0.0.1:3228",
+  "kind": "same-DB follow-up only; C1 evidence remains C1",
+  "historicalReceiptReads": 30,
+  "exactOriginalPostReplays": 30,
+  "originalPayloadHashesAndMinimalResults": [
+    {
+      "step": "http-draft-increase",
+      "action": "draft.create",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "9453f196-8ce3-4ecb-9ad0-75ea27b7022e",
+        "version": 1,
+        "caseId": "9453f196-8ce3-4ecb-9ad0-75ea27b7022e"
+      },
+      "originalPayloadHash": "f4c7b08885d98e9e53d2f35abccfebeba8d0e1b5bd466c34a3e681e57e6dbfab"
+    },
+    {
+      "step": "http-approve-increase",
+      "action": "approve",
+      "role": "admin",
+      "result": {
+        "entity": "adjustment",
+        "id": "9453f196-8ce3-4ecb-9ad0-75ea27b7022e",
+        "version": 2,
+        "caseId": "9453f196-8ce3-4ecb-9ad0-75ea27b7022e"
+      },
+      "originalPayloadHash": "1b42373cfd27f604e64bbe59ee9858e7e84e72ec336700b4afedf609ffbb83b7"
+    },
+    {
+      "step": "http-publish-increase-first",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "c599961e-51be-456e-9af0-8e3f3002dc04",
+        "version": 1,
+        "caseId": "9453f196-8ce3-4ecb-9ad0-75ea27b7022e"
+      },
+      "originalPayloadHash": "10e1f642c48a1c128f17309ed9ff3cd06bd29938c6ce47908498c2271db39609"
+    },
+    {
+      "step": "http-draft-decrease_unpaid",
+      "action": "draft.create",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "85836e7a-9c3b-4948-93bc-606351450aef",
+        "version": 1,
+        "caseId": "85836e7a-9c3b-4948-93bc-606351450aef"
+      },
+      "originalPayloadHash": "71614a992fb90aa8baa6e71405482efa951805075a6a2065786f12e624366246"
+    },
+    {
+      "step": "http-approve-decrease_unpaid",
+      "action": "approve",
+      "role": "admin",
+      "result": {
+        "entity": "adjustment",
+        "id": "85836e7a-9c3b-4948-93bc-606351450aef",
+        "version": 2,
+        "caseId": "85836e7a-9c3b-4948-93bc-606351450aef"
+      },
+      "originalPayloadHash": "4288a8e499bf162ca1ecfce188369953800f2d14d0b617644221b528cd6980d9"
+    },
+    {
+      "step": "http-publish-decrease_unpaid-first",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "db2befa1-2924-4bab-863d-c144366561a0",
+        "version": 1,
+        "caseId": "85836e7a-9c3b-4948-93bc-606351450aef"
+      },
+      "originalPayloadHash": "131e10e4d761dfb68b77011c28f3d34e45438cc24af1c600179c5ba5c5128ae6"
+    },
+    {
+      "step": "http-draft-recover",
+      "action": "draft.create",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "5eecabb1-6ef1-4b42-bf77-f39c3663f501",
+        "version": 1,
+        "caseId": "5eecabb1-6ef1-4b42-bf77-f39c3663f501"
+      },
+      "originalPayloadHash": "626a5458160e97b454a6829e624b01f738e2f986e0185452cdbedc690baf8707"
+    },
+    {
+      "step": "http-approve-recover",
+      "action": "approve",
+      "role": "admin",
+      "result": {
+        "entity": "adjustment",
+        "id": "5eecabb1-6ef1-4b42-bf77-f39c3663f501",
+        "version": 2,
+        "caseId": "5eecabb1-6ef1-4b42-bf77-f39c3663f501"
+      },
+      "originalPayloadHash": "cd032cc138d3a26f13c8b8642f76bd12b0b38ab85b5b7769fd1e28cdece89da0"
+    },
+    {
+      "step": "http-publish-recover-first",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "d69f7746-0073-4abc-ad0e-e47d7aaf26d3",
+        "version": 1,
+        "caseId": "5eecabb1-6ef1-4b42-bf77-f39c3663f501"
+      },
+      "originalPayloadHash": "eaa85c002229610927814336ebe8dbdd1cbee2a102a3b71f60f729df0baec35f"
+    },
+    {
+      "step": "http-return-partial",
+      "action": "cashReturn.create",
+      "role": "finance",
+      "result": {
+        "entity": "cash_return",
+        "id": "38afaddf-9d60-4970-914c-bad18eb4756f",
+        "version": 1,
+        "caseId": "5eecabb1-6ef1-4b42-bf77-f39c3663f501"
+      },
+      "originalPayloadHash": "a1f640ad05640374816781167b45edc67ddeece3362ab412cff02875cf4d33d9"
+    },
+    {
+      "step": "http-draft-release_recovery",
+      "action": "draft.create",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6",
+        "version": 1,
+        "caseId": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6"
+      },
+      "originalPayloadHash": "74094d1353d9472da8cb2748053f012aa31d276837e7b9f1f205e4d42f2371f2"
+    },
+    {
+      "step": "http-approve-release_recovery",
+      "action": "approve",
+      "role": "admin",
+      "result": {
+        "entity": "adjustment",
+        "id": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6",
+        "version": 2,
+        "caseId": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6"
+      },
+      "originalPayloadHash": "97e8a450f2391f1b8e6db326c4234e414261dd45c13af813fedf69fad7c214fe"
+    },
+    {
+      "step": "http-publish-release_recovery-first",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "c1045de7-3c6c-4c15-be72-de37be152fe7",
+        "version": 1,
+        "caseId": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6"
+      },
+      "originalPayloadHash": "a425bbb93519f52d2aa9ab154a1f47681753b587d087810e4fadb437b467775b"
+    },
+    {
+      "step": "http-reverse-cross-case",
+      "action": "cashReturn.reverse",
+      "role": "finance",
+      "result": {
+        "entity": "cash_return",
+        "id": "09e4b241-97d6-4343-8a8b-7f7525daf048",
+        "version": 1,
+        "caseId": "5eecabb1-6ef1-4b42-bf77-f39c3663f501"
+      },
+      "originalPayloadHash": "645af39c30e1d082d02823105ad8d63345499bdf0188508368b2abce93968878"
+    },
+    {
+      "step": "http-return-replacement",
+      "action": "cashReturn.create",
+      "role": "finance",
+      "result": {
+        "entity": "cash_return",
+        "id": "5d1f08f1-f6d2-4779-9b4e-71cc406877dd",
+        "version": 1,
+        "caseId": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6"
+      },
+      "originalPayloadHash": "aeaf6d15157af08859602e607913e7e69bfeb680e672d29b4e9c77143943e2ba"
+    },
+    {
+      "step": "http-draft-after_return",
+      "action": "draft.create",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "16fb3644-2b47-4b63-89d6-716eb97dac30",
+        "version": 1,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "feaf745421f498288ee25f90799ddecff1b765f4c1fa39219966939758284682"
+    },
+    {
+      "step": "http-approve-after_return",
+      "action": "approve",
+      "role": "admin",
+      "result": {
+        "entity": "adjustment",
+        "id": "16fb3644-2b47-4b63-89d6-716eb97dac30",
+        "version": 2,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "368196584f576995264cbd86425e5b0466e812c4765c1a5134fc697553eaac0a"
+    },
+    {
+      "step": "http-publish-after_return-first",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "18e6d96e-4280-48e9-83f8-2cf112e42b08",
+        "version": 1,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "5fe1fa0b124bdcf2e2e66c62cad35482ab1667d79e49a7b88926f2217033458e"
+    },
+    {
+      "step": "http-draft-zero",
+      "action": "draft.create",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "f0a3a650-012c-42c5-a890-96a35ed80c0a",
+        "version": 1,
+        "caseId": "f0a3a650-012c-42c5-a890-96a35ed80c0a"
+      },
+      "originalPayloadHash": "0bc41a0aec23bbb15a05ae5248cc42342cad9f7abb4b20bc819b4be7cff5781c"
+    },
+    {
+      "step": "http-approve-zero",
+      "action": "approve",
+      "role": "admin",
+      "result": {
+        "entity": "adjustment",
+        "id": "f0a3a650-012c-42c5-a890-96a35ed80c0a",
+        "version": 2,
+        "caseId": "f0a3a650-012c-42c5-a890-96a35ed80c0a"
+      },
+      "originalPayloadHash": "180b8cee199369b03426a0b681a3a48b9de1d85ddfa3f99c78022d1521f2500f"
+    },
+    {
+      "step": "http-publish-zero-first",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "d82e9190-0218-4f22-9572-942774bd96b7",
+        "version": 1,
+        "caseId": "f0a3a650-012c-42c5-a890-96a35ed80c0a"
+      },
+      "originalPayloadHash": "d49040824a4ad6447e759a46743f685b70689aae6b96987e801e5b8baf376841"
+    },
+    {
+      "step": "http-draft-mixed",
+      "action": "draft.create",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "7991fa99-ba7a-417a-9250-b7f9ac57c7dc",
+        "version": 1,
+        "caseId": "7991fa99-ba7a-417a-9250-b7f9ac57c7dc"
+      },
+      "originalPayloadHash": "133656568eaea68bf47ab5c07ee187f8c8a2b5d912da18917f1cea29b75fac14"
+    },
+    {
+      "step": "http-refresh-mixed",
+      "action": "draft.refresh",
+      "role": "finance",
+      "result": {
+        "entity": "adjustment",
+        "id": "7991fa99-ba7a-417a-9250-b7f9ac57c7dc",
+        "version": 2,
+        "caseId": "7991fa99-ba7a-417a-9250-b7f9ac57c7dc"
+      },
+      "originalPayloadHash": "6263c46539c11e922a24be67761c107b7496d06d1efcf32a83af00b0451b0e5b"
+    },
+    {
+      "step": "http-withdraw-unknown-ack",
+      "action": "publication.withdraw",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "18e6d96e-4280-48e9-83f8-2cf112e42b08",
+        "version": 2,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "1dec4c489c9fe525d52b74f30e6ddeafb8aaa3ef36149d981f9ee17cf8c12041"
+    },
+    {
+      "step": "http-publish-after_return-republished",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "5fad8e73-9cf1-468b-b04a-9f7d2f7febaf",
+        "version": 1,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "144f7a53986b7561bbbc4e1d01cb709a6cb1ef1f727fd61b16fbf13971383e31"
+    },
+    {
+      "step": "http-withdraw-unknown-ack-v2",
+      "action": "publication.withdraw",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "5fad8e73-9cf1-468b-b04a-9f7d2f7febaf",
+        "version": 2,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "a494280eafada2fb52e7bb81a5bb69b29fafdd2ba64cc313665f3128b981076f"
+    },
+    {
+      "step": "http-publish-after_return-republished-v2",
+      "action": "publication.publish",
+      "role": "finance",
+      "result": {
+        "entity": "publication",
+        "id": "1a32768d-0ee2-47dc-a187-93a9983ca797",
+        "version": 1,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "d0af6f515a2a09f6de7c92ffadb4d5a887c062183c707d80446f82b05ceadf4f"
+    },
+    {
+      "step": "http-ack-republished-v2",
+      "action": "acknowledge",
+      "role": "employee",
+      "result": {
+        "entity": "acknowledgement",
+        "id": "376840f9-f307-4345-b48d-b9b86b19f1c2",
+        "version": 1,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "72695fe2c7fc808663b0f22d12362268339133c5b9fc7b95fedd094977f64089"
+    },
+    {
+      "step": "unknownAck",
+      "action": "acknowledge",
+      "role": "employee",
+      "result": {
+        "entity": "acknowledgement",
+        "id": "52ab21ba-f692-419a-81bd-bef5d36c86e4",
+        "version": 1,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "adc06bcf6e6891abbe4fece57992ec94689ec4945781940dd33d8b77f7179e54"
+    },
+    {
+      "step": "unknownAckV2",
+      "action": "acknowledge",
+      "role": "employee",
+      "result": {
+        "entity": "acknowledgement",
+        "id": "c7a2d3ba-207a-4f6f-a8ba-b9f51eb99abd",
+        "version": 1,
+        "caseId": "16fb3644-2b47-4b63-89d6-716eb97dac30"
+      },
+      "originalPayloadHash": "ce7dd65e05c24c8187c1e86bfc947897e231ced06dbcc2048ba7b78e2299e2ac"
+    }
+  ],
+  "overpaymentRejected": 409,
+  "employeeManagementScopeRejected": 403,
+  "businessSnapshotBeforeHash": "ff06ecd4bf22dcf8dd4272382ab47427c80ae66b0328bca57b93171143c5fd1e",
+  "businessSnapshotAfterHash": "ff06ecd4bf22dcf8dd4272382ab47427c80ae66b0328bca57b93171143c5fd1e",
+  "businessFactsUnchanged": true,
+  "nativeWebVerified": false
+}

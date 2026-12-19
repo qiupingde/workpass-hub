@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "repository_commit": "732e605c",
+  "component_sha256": "0945572ce8b8c95a8f9aef7b6627e2e683c7c8fb046b929160fbcad68fd5c16b",
+  "environment": "local production build, isolated SQLite copy synchronized to development schema, in-app browser",
+  "scenario": "synthetic employee request created and submitted through service; independent supervisor logged in using email fallback, reviewed and approved in browser",
+  "observed": {
+    "before": "submitted",
+    "after": "approved",
+    "original": "JPY 1500",
+    "equivalent": "JPY 100 to SGD 0.90",
+    "converted_amount_cents": 1350,
+    "currency": "SGD",
+    "paid_cents": 0,
+    "allocated_cents": 0,
+    "reviewer_is_applicant": false
+  },
+  "limitations": [
+    "no employee browser creation or receipt upload in this run",
+    "single company and one synthetic supervisor",
+    "no actual cash, banking, real rate verification or production migration",
+    "no mobile, other language or real device"
+  ]
+}

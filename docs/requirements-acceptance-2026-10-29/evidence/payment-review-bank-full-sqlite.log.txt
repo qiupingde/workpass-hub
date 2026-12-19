@@ -1,0 +1,42 @@
+﹣ test-only payment review gate blocks bank payment pathways without affecting other tenants (0.7821ms) # SKIP
+✔ payment review gate never queries candidate storage outside its test-only switch (4.5293ms)
+﹣ test-only review mode races fail closed for bank creation, export, download and reconciliation (0.0869ms) # SKIP
+✔ bank reconciliation uses each tenant civil day and guards time zone changes (568.3649ms)
+✔ bank reopen uses tenant civil date and rechecks original facts (542.6226ms)
+✔ bank bank_rejected uses tenant civil date and rechecks original facts (440.2372ms)
+✔ bank bank_returned uses tenant civil date and rechecks original facts (519.4031ms)
+✔ normalized comparison is tenant scoped, detects mismatches and never changes payment state (4721.8432ms)
+✔ normalized comparison rejects malformed CSV, embedded newlines and excessive rows (1.5507ms)
+✔ normalized comparison rejects a damaged snapshot that aliases two instructions to one item (226.6882ms)
+✔ bank exports require explicit authority and encryption without plaintext fallback (76.4673ms)
+✔ profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text (184.5836ms)
+✔ revoking membership during an encrypted write rolls back the profile, receipt and audit together (38.1927ms)
+✔ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (264.353ms)
+✔ freezing reserves exact server remainder and blocks manual payment and payroll void (208.4606ms)
+✔ concurrent batch creation and actual manual payments never overreserve or overpay (298.7835ms)
+✔ concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment (240.8137ms)
+✔ exported cancellation requires evidence; submitted status is not payment and needs bank cancellation (250.8075ms)
+✔ evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment (275.0125ms)
+✔ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (277.4594ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (240.8418ms)
+✔ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (305.4087ms)
+✔ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (336.9823ms)
+✔ competing cancellation and first export cannot release payroll and leave an active bank file together (159.4758ms)
+✔ revocation while downloading an encrypted export prevents release of the file (160.084ms)
+✔ different idempotency keys racing to reconcile one item create exactly one ledger payment (183.9639ms)
+✔ a changed beneficiary account cannot be paid until a different user confirms it (226.5846ms)
+✔ one bank-rejected item is released alone; the paid items and submitted batch stay intact (285.0664ms)
+✔ a bank return reverses only that posted payment and leaves a distinct returned state (234.9543ms)
+✔ one bank transaction reference cannot settle items in two different batches (340.3311ms)
+✔ a file downloaded by someone else cannot be self-attested as never submitted (204.3489ms)
+✔ only the downloader may attest that an exported file was never submitted (174.9342ms)
+✔ payroll carrying reimbursement source cannot enter bank or manual payment while allocation is disabled (153.3901ms)
+✔ bank read exposes only the tenant approved payables without any bank configuration or write (180.3799ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 23344.4055

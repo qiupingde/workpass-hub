@@ -1,0 +1,24 @@
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (2128.9405ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (398.7315ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (1004.3176ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (718.3647ms)
+✔ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (932.4874ms)
+✔ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (679.9038ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (494.8858ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (874.6472ms)
+✔ BE09 confirming bound self is forbidden even when a different HR created the statement (490.6512ms)
+✔ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (2153.8109ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (1312.7523ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (1609.8555ms)
+✔ BE13 a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit (536.6177ms)
+✔ BE14 confirmation and cancellation race has one CAS winner and claims follow the committed state (532.8591ms)
+✔ BE15 next-actual-month approved payroll freezes confirm/replacement/cancel without deleting historical claims (2243.6366ms)
+✔ BE16 work-quantity reasons remain in manager audit only, not finance time-read/audit-read workspace (553.2375ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26192.461

@@ -1,0 +1,358 @@
+{
+  "baselineCommit": "39858ca03480ae9c22618f618a4bbc94e9f4acb2",
+  "build": "candidate1",
+  "deployment": "local loopback production build, not a production deployment",
+  "sources": [
+    {
+      "path": "messages/en.json",
+      "sha256": "6f9403cf37e287da9118445d4358b1c0c8381ae252af5153b15dd2cfa3747c9c"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "93119ed138243f072d9e8e0da8542db2abc37bda1f7c44842201e7b060d6d84a"
+    },
+    {
+      "path": "migrations/d1/0015_payroll_adjustments.sql",
+      "sha256": "99365037531888ff0f643423d36d3981602b6edbc2ad534e508fb2ad82f93040"
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "90c15287cc99b222795c60a044459fa58e8c9c8b79c7f439729d7ba8cfe37459"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments-workspace.tsx",
+      "sha256": "00500268f410a95dc5fcda2e781a522eb9e5416f07747ee7a938fb79a6cebabd"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/actions.tsx",
+      "sha256": "40d3a6c83c4cbd1cdd7f4d11c75c3182eb75cf84c16b2aa2fb5be9265c57f185"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/cash-returns.tsx",
+      "sha256": "d9ad1a1c57bdfb66d27aaf430c3814cc34abff87b5788750aa7bba4b1156ab46"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/common.tsx",
+      "sha256": "2a9d0fe80dfff408cab22956e8b456c7f77e73869f743f3788ddff78218d1cdf"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/company.tsx",
+      "sha256": "adfe464ca3ad0c1f7db340c4dadc521628759f38cfec9fa35b09082872fb2b68"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/detail-pages.tsx",
+      "sha256": "7e4830c331593b4d11b608d9a9ddd7a56110eef1c4f056b7edd1464f00d8d67c"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/detail.tsx",
+      "sha256": "92350826004f608100f2954823aa048ca39f6bd92abf2b85900cebeaf307ec1a"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/list.tsx",
+      "sha256": "028f7062f76aba9ca0cc561c20a5acd444ed3d26a728382fee5b23ed99d880c2"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/original-picker.tsx",
+      "sha256": "4a42eae4e70c99dae6825aae9f5a4d0095002176c89d67c8fba7a6f57f1b3a15"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/preview.tsx",
+      "sha256": "da30f9890b56b97a3af26dcaadc1d3be96590773a6078b0b34b52db32e14ae7b"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/rate-editor.tsx",
+      "sha256": "c56ad051fb4b83a6e9a12283a8f9b7a1fc79584d2282ec151bc64c4a83ed95d7"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/recovery-cleanup.tsx",
+      "sha256": "9697a1d2a891763ed0cfa7054dae83e21a62f309313ee0553fbe86543c2e7a15"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/recovery.ts",
+      "sha256": "c1f15a5000e175320436c79f0ff3ddb47c57643e82c919264183852cfe95d499"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/results.tsx",
+      "sha256": "3d0a2afdea45e17cf83f830ba7dd4e6bb35f6a2a74d97d637a26d045706c27fb"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/use-adjustments.tsx",
+      "sha256": "3132a324d75d14ee2dc9789916cb4d5fdb922da9693a0ea60ba4f8c69ce68529"
+    },
+    {
+      "path": "src/blocks/hr/payroll-adjustments/validation.ts",
+      "sha256": "7ba350bc59ba57468337abe5dda45fee827ff65e0056900c46c2daeb7dd96972"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/company.tsx",
+      "sha256": "6bb44361e92565053e60cb2f945f2a691c8290c915967ebd9263de49ecef8088"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/current-payment.tsx",
+      "sha256": "0e44e992be91bb406b95852cfaec63af5a973183805e2bd9e170aa94e5946263"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/detail.tsx",
+      "sha256": "d02ac6770d615a0e35f130a268fa4805d8f5b31bfb1910117dcb9c873af7c32d"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/finance-actions.tsx",
+      "sha256": "d9c357c42f5f98b53664340335c57295dd8bb7ca77a077e6fbd2ba7e591d89b7"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/list.tsx",
+      "sha256": "046f4b156a60280ae6c6fc451003b6542ae06f9b568fb10d239f1e3421ff11b1"
+    },
+    {
+      "path": "src/blocks/hr/payroll-settlement/validation.ts",
+      "sha256": "eba7e651b17f6a2a2a31f9c2fe44f072a684aba9c3cff23b7deccae5d55cf5d1"
+    },
+    {
+      "path": "src/blocks/hr/workspace/finance.tsx",
+      "sha256": "4fa54c3d6f7ad0d0b22edb29a3fff95c82e35dece76e39d14e6e1648468814a6"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "a748859bb88c4d7e644a222aabb0684e9291eafeb8cc4de984d066643588faa7"
+    },
+    {
+      "path": "src/blocks/hr/workspace/source-actions.tsx",
+      "sha256": "0c41794b4f5fb8060aada39287c4457aa3de6567e9b035526b6e3aab20e17b89"
+    },
+    {
+      "path": "src/blocks/hr/workspace/state.tsx",
+      "sha256": "cc7dbde42a82be42974f48487a8cd9d2d028ba79ddb5ced8f4d4c5a58bece525"
+    },
+    {
+      "path": "src/blocks/hr/workspace/types.tsx",
+      "sha256": "aa59d53586c54b0179d3f9c8f6839c649150661218fe167fc4bd62c4998d09f8"
+    },
+    {
+      "path": "src/config/db/hr-operations-schema.ts",
+      "sha256": "a06d2df0038f805147f931cfac82c99fccdd3f1615aeb09329436f1331ff6773"
+    },
+    {
+      "path": "src/config/db/hr-payroll-adjustment-schema.ts",
+      "sha256": "5a4ce8ef804263522e92ae00b70d764fb4db207fec1a5f2def620e7df41e4327"
+    },
+    {
+      "path": "src/config/db/hr-payroll-window-schema.ts",
+      "sha256": "416b8e5f1f4767337bdb365ff8550e6ae92d50df477796d3f1d25a640b3e1619"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "760bcc455b2f7833b124fa75654c23d0ee8f42a7c150c4e898418efbc56f3be9"
+    },
+    {
+      "path": "src/config/hr/payroll-adjustments.ts",
+      "sha256": "36eb3581e9c915444573bf55e3dce4a3ff4ccdbd787be008ec272981acf3c164"
+    },
+    {
+      "path": "src/config/hr/payroll-settlement.ts",
+      "sha256": "943f4a11ea2373810eb66a31a81721651ecd9b0b300d3ad9dd271a71acb8290c"
+    },
+    {
+      "path": "src/config/hr/payroll-windows.ts",
+      "sha256": "f152c94c4c1b0c97f36ff19420551c58f3c9526f71e3fb1319656323f18c0243"
+    },
+    {
+      "path": "src/lib/hr-payroll-adjustments-client.ts",
+      "sha256": "fa69ea71561205074054e2d95bd932cf25fc9a6ac734a89075dc37acac8efc81"
+    },
+    {
+      "path": "src/lib/hr-payroll-windows-client.ts",
+      "sha256": "2157a14ceab3a42d71042b462e16c965b96925444b5acb0b18d743214ce25ae6"
+    },
+    {
+      "path": "src/lib/hr-payroll-workspace.ts",
+      "sha256": "0f20500a324bc8585875f2350c16ab60f22f77c10149acc191acf3f0fc03c9d2"
+    },
+    {
+      "path": "src/modules/hr/bank-export/persistence.ts",
+      "sha256": "4201d27476c393d037052326073ecf1455ddf7907e757c326251b1cdcd9e934b"
+    },
+    {
+      "path": "src/modules/hr/bank-export/reconciliation.ts",
+      "sha256": "0c614c870a71151f75f8337021e093bac801c66ffe8f7d3f8fb4da5477de47c9"
+    },
+    {
+      "path": "src/modules/hr/bank-export/service.ts",
+      "sha256": "7480267b4bc4f9250278617df8169590ba62b424f5cd6df53cef987d945a7729"
+    },
+    {
+      "path": "src/modules/hr/operations/queries.ts",
+      "sha256": "edbc873dfe5443d64d623ed9e33342a4d512fd9a613a24b45c08a65f410874f9"
+    },
+    {
+      "path": "src/modules/hr/operations/write.ts",
+      "sha256": "7a74c5b9e2a68b668dbe69da462d7bdb3a1ff7ad6a5cba9ef926638da070f9e6"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/access.ts",
+      "sha256": "bf108ebe79cd26fb6f9371cbb78e1f9813be64dbb1236925cb31e3ded26cb165"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/cash-returns.ts",
+      "sha256": "13c21aad0b3a9230d3225dea899d5cad8cc685ef09d76cc609ee980584cc9314"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/commands.ts",
+      "sha256": "c81cb7d469455eac64349d6cc44d08ccc2a401781f5cfc73bc4656f70b757daf"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/compatibility.ts",
+      "sha256": "c767edbc8cd1b17e349a72b833375db014802a15ca89ad46ff9ba560623729f5"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/financial.ts",
+      "sha256": "d373b8a11446e505b805f09518c2056ddc86f7c000e63d6405908f51df90044f"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/frozen.ts",
+      "sha256": "95d5e7b589d55a916cff52638fdb1b478a07cfbc9bb581ff958bdd665a01b38d"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/index.ts",
+      "sha256": "b2709d39fbd4cba98d397e59572db7e2bd63ee8be730082c0f433c6a2ed51bee"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/math.ts",
+      "sha256": "141d61a9887a49ac6afa013d5bdddf5b57ab252aeb377be3c9493bd1d6d7045d"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/original.ts",
+      "sha256": "599f7dae50d8f1c6b7a01d1cfda2f26232a5788bb78e917ec6095e940c177df4"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/persistence.ts",
+      "sha256": "ac60a80e86c008697b139ad94f6fadc535e874f94e7101e20c6e8d30c203b41e"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/preview.ts",
+      "sha256": "8b897311fe31a899dd9bc04e4a29e2b77715848b7e4b80d6361d8259fbea96e7"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/publications.ts",
+      "sha256": "20fcc3e3633fad11dab9372e87ff3456602087e42e270d2c6163f9dfefbb28e2"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/reads.ts",
+      "sha256": "1fd5fba2672f61e00364cf7eb7b884df21ced67af796dc979f9b555554b48407"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/shared.ts",
+      "sha256": "ec677545a047288bc07753670d1f1393dab9d4ed1727f96c2ee4278c12c62c8c"
+    },
+    {
+      "path": "src/modules/hr/payroll-adjustments/valuation-ledger.ts",
+      "sha256": "f53c9ebfba3423d2f4a95a45fcb230499879c181e22d221209559cb8a4733984"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/access.ts",
+      "sha256": "bb5556c31d5396b99c9490d58fbcb4b3b1cf5e8a97d4b72b399874e614e959cf"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/period.ts",
+      "sha256": "71e0acc72cb1dfed6b2de2e1b34546a3b145faab7b2eb19c5ca50c44ec252f84"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-model.ts",
+      "sha256": "0d566691e68706764054b8167eedd812ef83ce79f6b97af700d5e3b1b8b499b2"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-payrolls.ts",
+      "sha256": "572285b10eb24a674322ca3893a27c9efb9abcdc35d224139f8317165ff35b2e"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-sections.ts",
+      "sha256": "c985ec4337008818dde8076d3e3d71dbb46f6682bf133083e4767a6e64971afa"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/reads.ts",
+      "sha256": "ee000fd6d26f557befd0ab7417eefb53ba51e194a6b26baf9f4f141324a52703"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/voids.ts",
+      "sha256": "d5ff1befa005d68a37258704760558d7dd549ef88abf2fa9b1aaaf3c71190808"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/compatibility.ts",
+      "sha256": "b2803b11a9729680e0b46610003eab488bbadbda2502fa2389767e7b1070da7d"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/control.ts",
+      "sha256": "71b3335396d1da6221fd5c678418b8046c17d1b74089ff9c579afc8daf3fc158"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/ledger.ts",
+      "sha256": "4c99d6ad816aa7e252af398439b4361ff241e0319ccba238dbf8ec51d8e0cd5a"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/protection.ts",
+      "sha256": "c34264313b0ad0d4352bf36b2c08ad087dd6891a0911c19821d0af9502b41423"
+    },
+    {
+      "path": "src/modules/hr/payroll-windows/reads.ts",
+      "sha256": "7228d780dc12a8335e1927604c2e57356155bff3e4b609054dc0e723790de7fb"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "e8da7ab35ce6e04eed91de49ab7fc1c21ce0ec833bdfcb841a67f8b2685a5685"
+    },
+    {
+      "path": "src/routes/api/hr/payroll-adjustments.ts",
+      "sha256": "6ab9e581c876eee2960f17936f890d331caa31621827eb08921c312f1f1b1e3f"
+    },
+    {
+      "path": "src/routes/api/hr/workspace.ts",
+      "sha256": "d3d1944e653c3b1099f64db95cf2d6c3a15014c6c5e852c5b6e84c8c383c275d"
+    },
+    {
+      "path": "src/routes/hr-payroll-adjustments.tsx",
+      "sha256": "028d9f5381472ea3aeadc35b638ad5e44650b0b7e855e85c9cff3679a205f88c"
+    },
+    {
+      "path": "src/server/hr/agent-tools/records.ts",
+      "sha256": "2a6496b8b2df075e2e27e34304f74ae27c071286711735b709d6d938b95beb92"
+    },
+    {
+      "path": "src/server/hr/notifications/candidates.ts",
+      "sha256": "2ad3b809cd422d5bf4e4912c6ff391db064ab4c7793fc673562d446d79432034"
+    },
+    {
+      "path": "src/server/hr/payslip-read.ts",
+      "sha256": "bc4c353d50536dc5e43b327b0da61e2dd7fa899a5617073cdac18b2ccb390d88"
+    }
+  ],
+  "buildInputs": [
+    {
+      "path": "package.json",
+      "sha256": "73d0fc480bd5e6cac883c4048857302182bf9c9aec3acd657f87c219cc84c8a5"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "06d09e3175cc9ff0bbe9ddc0aeef62d6ad2abe7b6c0a151c65068d2c2825f2f1"
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "4ca6ad4369b029be1c1e62c22fb35ec332d84add60f39f40bea9d5da3ed94bea"
+    },
+    {
+      "path": "scripts/db-setup.mjs",
+      "sha256": "60af1291ee699577226674b70509a92a0a3f5196ce3a1679c04507c4a79bece8"
+    },
+    {
+      "path": "scripts/prepare-ocr.mjs",
+      "sha256": "05ac674715077596e9ec65837abafbd4106a1eb5759ac1b4f851126ff15e19d8"
+    },
+    {
+      "path": "patches/drizzle-kit@0.31.10.patch",
+      "sha256": "f69264c5980077ae859f4119867d70c366ac8cd3da0a69909244281a3774b865"
+    }
+  ],
+  "artifact": {
+    "fileCount": 445,
+    "bytes": 89026963,
+    "sortedFileManifestSha256": "fd3f6605fabdcec6e77c09dcfed3f29d74fb62266e321bb2eeb60fcb4038ac0f"
+  }
+}

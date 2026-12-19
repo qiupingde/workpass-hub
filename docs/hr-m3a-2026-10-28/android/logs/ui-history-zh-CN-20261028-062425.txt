@@ -1,0 +1,101 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LivePayrollSettlementQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LivePayrollSettlementQaTest:
+INSTRUMENTATION_STATUS: test=legacyAndVoidedHistoryDoNotInventPublicationOrCurrentPayability
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LivePayrollSettlementQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (Text + InputText + EditableText contains '2026-10' (ignoreCase: false))
+Nodes found:
+1) Node #563 at (l=427.0, t=610.0, r=654.0, b=715.0)px
+Focused = 'false'
+Role = 'Button'
+Text = '[2026-10]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 7 siblings
+2) Node #612 at (l=95.0, t=1421.0, r=260.0, b=1484.0)px
+Text = '[2026-10]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 13 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:402)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.setMonth(LivePayrollSettlementQaTest.kt:51)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.open(LivePayrollSettlementQaTest.kt:55)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.legacyAndVoidedHistoryDoNotInventPublicationOrCurrentPayability(LivePayrollSettlementQaTest.kt:103)
+
+INSTRUMENTATION_STATUS: stream=
+Error in legacyAndVoidedHistoryDoNotInventPublicationOrCurrentPayability(com.workpasshub.android.LivePayrollSettlementQaTest):
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (Text + InputText + EditableText contains '2026-10' (ignoreCase: false))
+Nodes found:
+1) Node #563 at (l=427.0, t=610.0, r=654.0, b=715.0)px
+Focused = 'false'
+Role = 'Button'
+Text = '[2026-10]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 7 siblings
+2) Node #612 at (l=95.0, t=1421.0, r=260.0, b=1484.0)px
+Text = '[2026-10]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 13 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:402)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.setMonth(LivePayrollSettlementQaTest.kt:51)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.open(LivePayrollSettlementQaTest.kt:55)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.legacyAndVoidedHistoryDoNotInventPublicationOrCurrentPayability(LivePayrollSettlementQaTest.kt:103)
+
+INSTRUMENTATION_STATUS: test=legacyAndVoidedHistoryDoNotInventPublicationOrCurrentPayability
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 21.581
+There was 1 failure:
+1) legacyAndVoidedHistoryDoNotInventPublicationOrCurrentPayability(com.workpasshub.android.LivePayrollSettlementQaTest)
+java.lang.AssertionError: Failed to inject touch input.
+Reason: Expected exactly '1' node but found '2' nodes that satisfy: (Text + InputText + EditableText contains '2026-10' (ignoreCase: false))
+Nodes found:
+1) Node #563 at (l=427.0, t=610.0, r=654.0, b=715.0)px
+Focused = 'false'
+Role = 'Button'
+Text = '[2026-10]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, RequestFocus, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 7 siblings
+2) Node #612 at (l=95.0, t=1421.0, r=260.0, b=1484.0)px
+Text = '[2026-10]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 13 siblings
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performTouchInput(Actions.kt:402)
+	at androidx.compose.ui.test.AndroidActions.performClickImpl(Actions.android.kt:23)
+	at androidx.compose.ui.test.ActionsKt.performClick(Actions.kt:60)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.setMonth(LivePayrollSettlementQaTest.kt:51)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.open(LivePayrollSettlementQaTest.kt:55)
+	at com.workpasshub.android.LivePayrollSettlementQaTest.legacyAndVoidedHistoryDoNotInventPublicationOrCurrentPayability(LivePayrollSettlementQaTest.kt:103)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

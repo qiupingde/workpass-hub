@@ -1,0 +1,12 @@
+{
+  "environment": "Continuation of the same synthetic leave, correction and payroll used in leave-payroll-resolution-android-20261103; isolated SQLite service and Android 8.0 API 26 emulator.",
+  "serverChecks": "Before publication, the employee-context service read returned no financial snapshot. An employee-context publication attempt was denied. A payroll manager explicitly published the leave correction and then the financial snapshot using service commands.",
+  "financialSnapshot": {
+    "correctionDeltaCents": -6000,
+    "targetNetCents": 94000,
+    "paidCents": 100000,
+    "recoverableCents": 6000
+  },
+  "android": "The original employee signed in with an employee number. The existing authenticated-service Android test opened the exact published payslip, asserted target net and correction values, and displayed the -SGD 60 correction in the payroll detail.",
+  "limitations": "Before-publication and authorization checks used service calls rather than Android UI. Publication was performed with service commands, not the web interface. The snapshot is a disclosed as-of view; no real payment, deduction, bank operation, production data, physical device, second tenant or other language was tested."
+}

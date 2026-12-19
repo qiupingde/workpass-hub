@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveEntitlementQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveEntitlementQaTest:
+INSTRUMENTATION_STATUS: test=revokedMembershipHidesAllFundsAndRestoredAccessReadsAgain
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveEntitlementQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.workpasshub.android.LiveEntitlementQaTest.selectCompany(LiveEntitlementQaTest.kt:244)
+	at com.workpasshub.android.LiveEntitlementQaTest.start(LiveEntitlementQaTest.kt:59)
+	at com.workpasshub.android.LiveEntitlementQaTest.start$default(LiveEntitlementQaTest.kt:50)
+	at com.workpasshub.android.LiveEntitlementQaTest.revokedMembershipHidesAllFundsAndRestoredAccessReadsAgain(LiveEntitlementQaTest.kt:201)
+
+INSTRUMENTATION_STATUS: stream=
+Error in revokedMembershipHidesAllFundsAndRestoredAccessReadsAgain(com.workpasshub.android.LiveEntitlementQaTest):
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.workpasshub.android.LiveEntitlementQaTest.selectCompany(LiveEntitlementQaTest.kt:244)
+	at com.workpasshub.android.LiveEntitlementQaTest.start(LiveEntitlementQaTest.kt:59)
+	at com.workpasshub.android.LiveEntitlementQaTest.start$default(LiveEntitlementQaTest.kt:50)
+	at com.workpasshub.android.LiveEntitlementQaTest.revokedMembershipHidesAllFundsAndRestoredAccessReadsAgain(LiveEntitlementQaTest.kt:201)
+
+INSTRUMENTATION_STATUS: test=revokedMembershipHidesAllFundsAndRestoredAccessReadsAgain
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 4.622
+There was 1 failure:
+1) revokedMembershipHidesAllFundsAndRestoredAccessReadsAgain(com.workpasshub.android.LiveEntitlementQaTest)
+java.util.NoSuchElementException: Collection contains no element matching the predicate.
+	at com.workpasshub.android.LiveEntitlementQaTest.selectCompany(LiveEntitlementQaTest.kt:244)
+	at com.workpasshub.android.LiveEntitlementQaTest.start(LiveEntitlementQaTest.kt:59)
+	at com.workpasshub.android.LiveEntitlementQaTest.start$default(LiveEntitlementQaTest.kt:50)
+	at com.workpasshub.android.LiveEntitlementQaTest.revokedMembershipHidesAllFundsAndRestoredAccessReadsAgain(LiveEntitlementQaTest.kt:201)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

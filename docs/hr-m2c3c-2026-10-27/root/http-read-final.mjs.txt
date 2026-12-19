@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const state=JSON.parse(readFileSync('work/m2c3c/http-final-state.json','utf8'));
+const f=state.companies.http, runId=f.httpAcceptance.publishedRunId, personId=f.people.primary.id;
+const results=[];
+async function get(role,query,path='roster-planning') {
+ const response=await fetch(state.base+'/api/hr/'+path+'?'+new URLSearchParams({companyId:f.companyId,...query}),{headers:role?{Cookie:state.accounts[role].cookie}:{}});
+ return {status:response.status,body:await response.json()};
+}
+async function check(name,fn){await fn();results.push({name,passed:true});}
+await check('R01 final candidate still rejects unauthenticated reads',async()=>assert.equal((await get(null,{view:'configuration'})).status,401));
+let own;
+await check('R02 employee frozen projection and exact published record remain readable',async()=>{
+ const r=await get('employee',{view:'publishedRun',id:runId});assert.equal(r.status,200);own=r.body.data;
+ assert.equal(own.forecast.plannedNetMinutes,120);assert.equal(own.forecast.actualUsage.windows[0].actualMinutes,95);
+ const choice=own.choices[0];assert.ok(choice.canOpenRecord&&choice.planItemId);
+ assert.equal((await get('employee',{view:'source',personId,businessDate:choice.businessDate,recordType:'plan_item',id:choice.planItemId},'roster')).status,200);
+});
+await check('R03 manager retains published status and immutable complete counts',async()=>{
+ const r=await get('hr',{view:'run',id:runId});assert.equal(r.status,200);assert.equal(r.body.data.status,'published');assert.deepEqual(r.body.data.counts,{fixed:0,proposed:1,unfilled:0});
+});
+await check('R04 restricted supervisor still cannot open the old exact source path',async()=>{
+ const c=own.choices[0];assert.equal((await get('finance',{view:'source',personId,businessDate:c.businessDate,recordType:'plan_item',id:c.planItemId},'roster')).status,404);
+});
+const report={candidate:'candidate4',scope:'Final Web-only correction deployment, authenticated read-only smoke against prior real HTTP fixture; not a repeat of 15 mutation cases',scriptSha256:createHash('sha256').update(readFileSync('work/m2c3c/http-read-final.mjs')).digest('hex'),results};
+writeFileSync('work/m2c3c/http-candidate4-read.json',JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({candidate:'candidate4',passed:results.length,failed:0}));

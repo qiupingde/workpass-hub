@@ -1,0 +1,278 @@
+- main:
+  - link "返回工资结算":
+    - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+    - text: 返回工资结算
+  - button "English"
+  - heading "工资更正" [level=1]:
+    - text: 工资更正
+  - paragraph: 基于原工资已冻结的来源重估费率，分别处理审批、发布与实际结算。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+  - navigation "工资更正":
+    - button "更正记录"
+    - button "新建更正"
+    - button "刷新"
+  - heading "新建更正" [level=2]
+  - paragraph: 核对原已批准事实并填写费率更正生效范围。保存仅创建草稿，须由另一位有权人员批准。
+  - button "重新选择原工资"
+  - heading "原工资 · M3B2 Web employee · M3B2W-primary" [level=3]
+  - paragraph: 2026-09-01 – 2026-09-30 · 常规日期范围
+  - paragraph: "工资归属月份: 2026-10 · 计划支付日期: 2026-10-20"
+  - term: 原核定收入
+  - definition: SGD 1,000.00
+  - term: 原核定扣项
+  - definition: SGD 0.00
+  - term: 原已结预支抵扣
+  - definition: SGD 0.00
+  - term: 原冻结净工资
+  - definition: SGD 1,000.00
+  - heading "本原工资链的当前结算" [level=3]
+  - paragraph: 这些余额包含本原工资链已批准的更正与实际交易，不修改已冻结工资条，也不代表银行已转账。
+  - term: 最新核定收入减扣项
+  - definition: SGD 1,100.00
+  - term: 原已结预支抵扣
+  - definition: SGD 0.00
+  - term: 最新净权益
+  - definition: SGD 1,100.00
+  - term: 净现金流出
+  - definition: SGD 1,000.00
+  - term: 实际已付
+  - definition: SGD 1,100.00
+  - term: 实际已退回
+  - definition: SGD 100.00
+  - term: 尚未支付义务
+  - definition: SGD 100.00
+  - term: 银行预留
+  - definition: SGD 0.00
+  - term: 当前可支付
+  - definition: SGD 100.00
+  - term: 尚待回收
+  - definition: SGD 0.00
+  - paragraph: "查询时间: 2026/10/28 15:30:47"
+  - generic: 入账月份
+  - textbox "入账月份": 2026-10
+  - generic: 计划支付日期
+  - textbox "计划支付日期": 2026-10-28
+  - heading "选择项目与新费率" [level=3]
+  - paragraph: 选择原项目、生效日期和新费率。数量与原始来源事实保持冻结，翻页不会清除已选更正。
+  - article:
+    - strong: 固定月薪
+    - generic: 无金额差额 · SGD 0.00
+    - paragraph: 收入 · 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-05, 2026-09-06, 2026-09-07, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30
+    - paragraph: "冻结来源数量: 1 工资月份"
+    - paragraph: 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-05, 2026-09-06, 2026-09-07, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30
+    - paragraph: 1 工资月份 × SGD 1,000.00 / 1 工资月份 · 四舍五入到分
+    - term: 更正前估值
+    - definition: SGD 1,000.00
+    - term: 目标估值
+    - definition: SGD 1,000.00
+    - paragraph: Monthly salary
+  - button "添加此项目的费率更正"
+  - generic: "总计: 1 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - strong: 费率更正 1
+  - button "移除"
+  - paragraph: 固定月薪 · 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-05, 2026-09-06, 2026-09-07, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30
+  - generic: 生效起日
+  - textbox "生效起日": 2026-09-01
+  - generic: 生效止日
+  - textbox "生效止日": 2026-09-30
+  - generic: 费率金额（SGD）
+  - textbox "费率金额（SGD）": "1200.00"
+  - generic: 费率对应数量分子
+  - spinbutton "费率对应数量分子": "1"
+  - generic: 费率对应数量分母
+  - spinbutton "费率对应数量分母": "1"
+  - generic: 金额分舍入方式
+  - combobox "金额分舍入方式":
+    - option "四舍五入到分" [selected]
+    - option "向下取整到分"
+    - option "向上取整到分"
+  - generic: 员工可见说明
+  - textbox "员工可见说明": 九月原冻结数量不变，新标准 SGD 1,200。
+  - generic: 员工可见备注
+  - textbox "员工可见备注": 本轮网页验收：九月标准调整至 SGD 1,200；已阅不表示同意扣款。
+  - generic: 管理端更正依据
+  - textbox "管理端更正依据": Synthetic full Web acceptance 2026-10-28; immutable September original; current target 1200.
+  - button "预览"
+  - heading "重估预览" [level=3]
+  - paragraph:
+    - generic: 核定增加 · SGD 100.00
+  - term: 此前核定权益
+  - definition: SGD 1,100.00
+  - term: 目标核定权益
+  - definition: SGD 1,200.00
+  - term: 最新净权益
+  - definition: SGD 1,200.00
+  - term: 新增应付义务
+  - definition: SGD 100.00
+  - term: 解除尚未支付义务
+  - definition: SGD 0.00
+  - term: 新增待回收义务
+  - definition: SGD 0.00
+  - term: 解除尚未回收义务
+  - definition: SGD 0.00
+  - paragraph: 仅在本原工资链内，先解除尚未结清的相反义务，剩余差额才成为应付或待回收。本预览不登记付款或退款。
+  - heading "项目明细" [level=4]
+  - article:
+    - strong: 固定月薪
+    - generic: 核定增加 · SGD 100.00
+    - paragraph: 收入 · 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-05, 2026-09-06, 2026-09-07, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30
+    - paragraph: "冻结来源数量: 1 工资月份"
+    - paragraph: 2026-09-01, 2026-09-02, 2026-09-03, 2026-09-04, 2026-09-05, 2026-09-06, 2026-09-07, 2026-09-08, 2026-09-09, 2026-09-10, 2026-09-11, 2026-09-12, 2026-09-13, 2026-09-14, 2026-09-15, 2026-09-16, 2026-09-17, 2026-09-18, 2026-09-19, 2026-09-20, 2026-09-21, 2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-09-26, 2026-09-27, 2026-09-28, 2026-09-29, 2026-09-30
+    - paragraph: 1 工资月份 × SGD 1,200.00 / 1 工资月份 · 四舍五入到分
+    - term: 更正前估值
+    - definition: SGD 1,100.00
+    - term: 目标估值
+    - definition: SGD 1,200.00
+    - paragraph: 九月原冻结数量不变，新标准 SGD 1,200。
+  - generic: "总计: 1 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - heading "冻结来源" [level=4]
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-01
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-02
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-03
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-04
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-05
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-06
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-07
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-08
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-09
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-10
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-11
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-12
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-13
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-14
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-15
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-16
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-17
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-18
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-19
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - article:
+    - heading "冻结计薪政策 · M3B2 synthetic monthly salary" [level=4]
+    - paragraph: 尚未采用 · 2026-09-20
+    - generic "展开完整来源依据"
+    - paragraph: 此处显示获准查看的工资来源摘要，原单据另行检查权限。
+  - generic: "总计: 30 · 1/2"
+  - button "上一页" [disabled]
+  - button "下一页"
+  - checkbox "我已核对本次更正，确认保存为待审批草稿。"
+  - generic: 我已核对本次更正，确认保存为待审批草稿。
+  - button "保存草稿" [disabled]
+  - button "关闭"
+- region "Notifications alt+T"

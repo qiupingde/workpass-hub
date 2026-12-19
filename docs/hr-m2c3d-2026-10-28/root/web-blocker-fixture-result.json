@@ -1,0 +1,24 @@
+{
+  "kind": "API-assisted synthetic fixture, not native UI acceptance",
+  "base": "http://localhost:3138",
+  "companyId": "910ececd-9fc9-4876-b848-0af2baa999a6",
+  "personId": "ebd9b761-e01b-4af9-8fd6-1c8c015e8761",
+  "policyId": "757fc4ac-d9ee-4fbf-945e-4055af8e4a34",
+  "accountId": "d973b30b-769e-4cab-8510-f14bf83ef307",
+  "leaveId": "5821a68b-50ba-4851-a548-913c3f445335",
+  "payrollId": "44473fda-5e1d-40f9-9ae2-df362f26c974",
+  "revocationId": "d64427c2-a5cf-479f-9580-4ffe14f169be",
+  "date": "2027-11-15",
+  "revocation": {
+    "status": "pending",
+    "canReview": true,
+    "blockers": [
+      "Approved payroll must be resolved before revoking this leave or refunding its funding."
+    ]
+  },
+  "account": {
+    "usedTicks": 2,
+    "availableTicks": 0
+  },
+  "scriptSha256": "4d9f219f00e06bb6d70edeb00157e346f139eda8d4e46c6050448b6a8db5c6db"
+}

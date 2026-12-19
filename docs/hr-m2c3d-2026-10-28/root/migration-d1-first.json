@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "provider": "isolated-local-workerd-d1",
+  "migration": "migrations/d1/0011_leave_entitlements.sql",
+  "migrationSha256": "36ae5a81ae9ef971a3b1d950a5c84e3e5e49e534a059c010d5eba1284b408f7d",
+  "scriptSha256": "ee651680606bf9936b41186aa4710f5045cf016637606eb502d734de24f6775a",
+  "statements": 26,
+  "oldTableCount": 107,
+  "newTables": [
+    "hr_leave_entitlement_account",
+    "hr_leave_entitlement_allocation",
+    "hr_leave_entitlement_cycle",
+    "hr_leave_entitlement_event",
+    "hr_leave_entitlement_lot",
+    "hr_leave_revocation"
+  ],
+  "originalColumnValuesUnchanged": true,
+  "jsonBytesUnchanged": true,
+  "rollbackRestoredSchemaAndData": true,
+  "repeatMigrationRejected": true,
+  "foreignKeyViolations": 0,
+  "constraints": [
+    "account unit and scale must agree",
+    "legacy closure requires permanent metadata",
+    "legacy balance closure requires target and snapshot",
+    "legacy managed row must retain real balance",
+    "managed funding cannot reference both accounts",
+    "old ledger still requires its real balance",
+    "one account/year cycle",
+    "settlement requires complete frozen result",
+    "ineligible generation expiry does not equal eligible-minus-carried",
+    "carry cannot exceed eligible amount",
+    "no zero grant placeholder",
+    "quantity stays within exact integer budget",
+    "lot buckets conserve grant",
+    "reversal requires complete amount",
+    "source claim cannot be reused",
+    "allocation positive tick count",
+    "allocation explicit lifecycle",
+    "one pending revocation per leave",
+    "reviewed revocation requires reviewer and timestamp"
+  ]
+}

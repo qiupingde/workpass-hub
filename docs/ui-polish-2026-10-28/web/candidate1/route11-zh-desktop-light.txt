@@ -1,0 +1,68 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - heading "排班与工时模拟" [level=1]:
+    - text: 排班与工时模拟
+  - paragraph: 维护班次发布版本、人员生效期安排，并按公司日历查看排班和计算解释。模拟结果不自动写入考勤、工资或审批。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - paragraph: "公司时区: Asia/Singapore · 公司日历版本: 1"
+  - navigation "排班与工时模拟":
+    - button "月排班"
+    - button "人员安排"
+    - button "计算模拟"
+    - button "已保存模拟"
+    - button "班次版本"
+  - link "排班计划与团队":
+    - /url: /zh/hr-roster?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+  - link "自动排班与计划工时":
+    - /url: /zh/hr-roster-planning?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+  - generic: 月份
+  - textbox "月份": 2026-10
+  - generic: 搜索授权人员（姓名或编号）
+  - textbox "搜索授权人员（姓名或编号）"
+  - button "M3B2 Web employee · M3B2W-primary"
+  - generic: "总计: 1 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+  - generic: 请先选择一名员工。
+- region "Notifications alt+T"

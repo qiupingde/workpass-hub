@@ -1,0 +1,213 @@
+{
+  "scope": "8 native methods x 2 languages =16 final candidate3 stages; API-assisted setup and controls are separate",
+  "cases": [
+    {
+      "id": "M3A-A01",
+      "phase": "reads",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "Employee exact published payroll; authoritative frozen net and separate current payment",
+        "24 line and 57 source pagination; management fields null",
+        "Visible localized system title; custom allowance label preserved; visible exact 91/12 hours, SGD1.25/hour, rounded SGD9.48",
+        "Exact authorized original and 9/30 whole-day provenance; adjacent-month slice explicitly not charged in October",
+        "Approval snapshot day/minute balances remain independent; current payment/reversal and advance allocation; GET leaves acknowledgement unchanged"
+      ],
+      "attemptIds": [
+        "20261028-063433",
+        "20261028-063537"
+      ],
+      "logs": [
+        "logs/ui-reads-zh-CN-20261028-063433.txt",
+        "logs/ui-reads-en-US-20261028-063537.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-reads-zh-20261028-063433-adopted-and-current-advance-allocation.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-approval-posted-day-minute-balances.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-authorized-exact-original.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-current-payment-and-reversal-records.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-exact-fraction-rate-rounded-lines.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-lines-page-two.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-localized-system-pay-title.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-published-frozen-money-current-payments.png",
+        "screenshots/qa-m3a-reads-zh-20261028-063433-whole-day-adjacent-month-not-double-paid.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-adopted-and-current-advance-allocation.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-approval-posted-day-minute-balances.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-authorized-exact-original.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-current-payment-and-reversal-records.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-exact-fraction-rate-rounded-lines.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-lines-page-two.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-localized-system-pay-title.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-published-frozen-money-current-payments.png",
+        "screenshots/qa-m3a-reads-en-20261028-063537-whole-day-adjacent-month-not-double-paid.png"
+      ]
+    },
+    {
+      "id": "M3A-A02",
+      "phase": "history",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "Legacy approved retains net without invented publication/quantity/rate",
+        "Previously published void retains historical net, zero current payable, no new acknowledgement button",
+        "API-assisted precise hidden unpublished/withdrawn/foreign payroll requests return403/404"
+      ],
+      "attemptIds": [
+        "20261028-063632",
+        "20261028-063707"
+      ],
+      "logs": [
+        "logs/ui-history-zh-CN-20261028-063632.txt",
+        "logs/ui-history-en-US-20261028-063707.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-history-zh-20261028-063632-legacy-no-fabricated-quantity-publication.png",
+        "screenshots/qa-m3a-history-zh-20261028-063632-published-void-history-not-payable.png",
+        "screenshots/qa-m3a-history-en-20261028-063707-legacy-no-fabricated-quantity-publication.png",
+        "screenshots/qa-m3a-history-en-20261028-063707-published-void-history-not-payable.png"
+      ]
+    },
+    {
+      "id": "M3A-A03",
+      "phase": "ack",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "UI explicitly confirms reading immutable publication content version",
+        "Server exact readback matches read_only acknowledgement; no payment or financial approval write"
+      ],
+      "attemptIds": [
+        "20261028-063750",
+        "20261028-063822"
+      ],
+      "logs": [
+        "logs/ui-ack-zh-CN-20261028-063750.txt",
+        "logs/ui-ack-en-US-20261028-063822.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-ack-zh-20261028-063750-explicit-read-confirmed.png",
+        "screenshots/qa-m3a-ack-en-20261028-063822-explicit-read-confirmed.png"
+      ]
+    },
+    {
+      "id": "M3A-A04",
+      "phase": "network",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "Loopback TCP proxy actually closes existing connections",
+        "Read error clears all amounts; restored route rereads exact payroll"
+      ],
+      "attemptIds": [
+        "20261028-063937",
+        "20261028-064016"
+      ],
+      "logs": [
+        "logs/ui-network-zh-CN-20261028-063937.txt",
+        "logs/ui-network-en-US-20261028-064016.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-network-zh-20261028-063937-tcp-error-amounts-cleared.png",
+        "screenshots/qa-m3a-network-zh-20261028-063937-tcp-restored-exact-payroll.png",
+        "screenshots/qa-m3a-network-en-20261028-064016-tcp-error-amounts-cleared.png",
+        "screenshots/qa-m3a-network-en-20261028-064016-tcp-restored-exact-payroll.png"
+      ]
+    },
+    {
+      "id": "M3A-A05",
+      "phase": "revoke",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "Host API helper revokes only exact synthetic employee membership using current CAS version",
+        "Native refresh clears configuration, amount lists/details and visible pending",
+        "Same bound membership restored; exact authorized payroll rereads"
+      ],
+      "attemptIds": [
+        "20261028-064125",
+        "20261028-064200"
+      ],
+      "logs": [
+        "logs/ui-revoke-zh-CN-20261028-064125.txt",
+        "logs/ui-revoke-en-US-20261028-064200.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-revoke-zh-20261028-064125-membership-restored-exact-payroll.png",
+        "screenshots/qa-m3a-revoke-zh-20261028-064125-membership-revoked-private-payroll-cleared.png",
+        "screenshots/qa-m3a-revoke-en-20261028-064200-membership-restored-exact-payroll.png",
+        "screenshots/qa-m3a-revoke-en-20261028-064200-membership-revoked-private-payroll-cleared.png"
+      ]
+    },
+    {
+      "id": "M3A-A06",
+      "phase": "lose",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "UI acknowledgement reaches real upstream; proxy truncates one successful response after commit",
+        "Client shows unknown and clears amounts; original identity/publication/key retained in Keystore journal",
+        "Only body/key/result hashes enter transport proof"
+      ],
+      "attemptIds": [
+        "20261028-064239",
+        "20261028-064410"
+      ],
+      "logs": [
+        "logs/ui-lose-zh-CN-20261028-064239.txt",
+        "logs/ui-lose-en-US-20261028-064410.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-lose-zh-20261028-064239-unknown-ack-original-key-preserved.png",
+        "screenshots/qa-m3a-lose-en-20261028-064410-unknown-ack-original-key-preserved.png"
+      ]
+    },
+    {
+      "id": "M3A-A07",
+      "phase": "recover",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "Force-stopped process reopens original encrypted acknowledgement",
+        "Receipt original key/body/target hashes match committed upstream; journal clears only after known receipt",
+        "English publication withdrawn via host API between lose/recover: receipt remains known success while amounts404; Chinese details remain readable"
+      ],
+      "attemptIds": [
+        "20261028-064312",
+        "20261028-064442"
+      ],
+      "logs": [
+        "logs/ui-recover-zh-CN-20261028-064312.txt",
+        "logs/ui-recover-en-US-20261028-064442.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-recover-zh-20261028-064312-restarted-original-receipt-confirmed.png",
+        "screenshots/qa-m3a-recover-en-20261028-064442-restarted-original-receipt-confirmed.png"
+      ]
+    },
+    {
+      "id": "M3A-A08",
+      "phase": "management",
+      "status": "passed",
+      "device": "Android36 x86_64 emulator, not physical device",
+      "assertions": [
+        "Existing finance management read scope remains available",
+        "No acknowledgement or new financial management write UI",
+        "Current payment history read in authorized scope"
+      ],
+      "attemptIds": [
+        "20261028-064513",
+        "20261028-064541"
+      ],
+      "logs": [
+        "logs/ui-management-zh-CN-20261028-064513.txt",
+        "logs/ui-management-en-US-20261028-064541.txt"
+      ],
+      "screenshots": [
+        "screenshots/qa-m3a-management-zh-20261028-064513-authorized-finance-payment-history.png",
+        "screenshots/qa-m3a-management-zh-20261028-064513-authorized-finance-read-only-details.png",
+        "screenshots/qa-m3a-management-en-20261028-064541-authorized-finance-payment-history.png",
+        "screenshots/qa-m3a-management-en-20261028-064541-authorized-finance-read-only-details.png"
+      ]
+    }
+  ]
+}

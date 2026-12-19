@@ -1,0 +1,28 @@
+✔ own organization returns only scoped assigned labels and guards stale facts and sessions (8897.4104ms)
+✔ own work history is paged, tenant-scoped, minimal and revoked sessions cannot read (1511.0756ms)
+✔ own work history HTTP rejects other tenants and arbitrary person parameters (1389.5531ms)
+✔ exact contact lookup reaches an older record without crossing tenant or person boundaries (1567.6649ms)
+✔ profile notices are opt-in, role scoped, privacy minimal and disappear when access changes (6330.1256ms)
+✔ legacy refresh does not deactivate profile notices outside its declared format (3024.4831ms)
+✔ a profile notice cannot be marked read after concurrent approval (1257.0379ms)
+✔ an employee with HR permissions does not receive their own review notice (1101.4555ms)
+✔ profile inbox does not return or persist data after session revocation during the request (1050.7909ms)
+✔ a rejected contact request creates an important private result for its applicant (902.6765ms)
+✔ clearing an existing contact field requires independent approval (740.7083ms)
+✔ contact request is unchanged until independent approval, with role and tenant boundaries (1746.7549ms)
+✔ stale data, revoked permissions and concurrent decisions cannot overwrite profile (1144.5845ms)
+✔ concurrent idempotent submissions produce one request and stale submissions roll back (912.7923ms)
+✔ unversioned contact changes block approval and damaged requests can be rejected (735.1075ms)
+✔ revoked session blocks submission, sensitive reads, approval and receipt recovery (1010.7898ms)
+✔ profile change HTTP enforces identity, tenant, independent review and CSRF (4659.4471ms)
+✔ review queue keyset pagination is stable when timestamps are equal (799.2059ms)
+✔ relinked employee cannot recover another profile receipt and prior request cannot be approved (727.0091ms)
+✔ review snapshot changes and mid-transaction reason changes prevent approval (645.8332ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58767.7752

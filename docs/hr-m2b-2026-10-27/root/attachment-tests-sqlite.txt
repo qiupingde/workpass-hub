@@ -1,0 +1,20 @@
+✔ staged evidence belongs only to its uploader; downloads have private safe headers (516.871ms)
+✔ upload checks company/person/date scope and does not grant finance attendance evidence access (608.0727ms)
+✔ same upload key and bytes replay once; changed metadata or bytes conflict (303.9507ms)
+✔ concurrent identical uploads keep one metadata row and one file (221.2944ms)
+✔ concurrent different payloads cannot reuse an upload key or leave a losing file (220.692ms)
+✔ evidence rejects ambiguous multipart, zero/oversize, forged MIME and PDF as event photo (239.6517ms)
+✔ bound evidence requires a real authorized parent, never only a guessed parent ID (210.2252ms)
+✔ a stale context cannot read or replay an attachment after revocation or rebinding (230.967ms)
+✔ file integrity is checked before returning bytes (187.2605ms)
+✔ revocation during a slow storage read is detected before returning bytes (207.3787ms)
+✔ revocation during object upload rolls back metadata and deletes only its own object (184.4377ms)
+✔ request streaming cap and content type are enforced independently of file metadata (207.5527ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11628.5844

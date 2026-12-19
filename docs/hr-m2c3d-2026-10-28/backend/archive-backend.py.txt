@@ -1,0 +1,76 @@
+from pathlib import Path
+import json, hashlib, re, shutil, datetime
+root = Path.cwd()
+out = root/'docs/hr-m2c3d-2026-10-28/backend'
+out.mkdir(parents=True,exist_ok=True)
+logs = [
+ 'service-sqlite-sixth.txt','service-d1-final.txt','service-d1-final-metrics.json',
+ 'service-d1-projection-final.txt','service-d1-projection-final-metrics.json',
+ 'projection-sqlite-first.txt','projection-d1-first.txt','backend-tsc-projection.txt',
+ 'service-d1-second.txt','affected-leave-d1-first.txt','affected-managed-leave-d1-final.txt',
+ 'legacy-marker-sqlite.txt','legacy-marker-d1.txt','legacy-closed-atomic-d1.txt',
+ 'service-sqlite-first.txt','service-sqlite-ed01.txt','isolation-guard-probe.txt',
+ 'automatic-capacity-d1-first.txt','automatic-capacity-d1-first-metrics.json',
+ 'automatic-capacity-d1-second.txt','automatic-capacity-d1-second.json','automatic-capacity-d1-second-metrics.json',
+ 'automatic-capacity-sqlite-second.txt','automatic-capacity-sqlite-second.json',
+ 'invariants-second.txt','invariants-d1-first.txt',
+ 'migration-sqlite-second.txt','migration-sqlite-third.txt','migration-d1-first.txt',
+ 'migration-sqlite-third.json','migration-d1-first.json','backend-tsc-seventh.txt'
+]
+for name in logs:
+ p=root/'work/m2c3d'/name
+ if not p.exists(): raise SystemExit(f'Pending evidence: {name}')
+ if name=='service-d1-projection-final.txt' and not re.search(r'pass 20\b',p.read_text(encoding='utf-8-sig',errors='replace')): raise SystemExit('Final 20-case D1 suite incomplete')
+ if name=='service-d1-final.txt' and not re.search(r'pass 19\b',p.read_text(encoding='utf-8-sig',errors='replace')): raise SystemExit('Final D1 suite incomplete')
+ shutil.copyfile(p,out/name)
+
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def rec(p):return {'path':p.relative_to(root).as_posix(),'sha256':digest(p),'bytes':p.stat().st_size}
+backend=[p for p in (root/'src/modules/hr/leave-entitlements').glob('*.ts') if not p.name.startswith('math') and p.name!='kernel-contract.ts']
+backend += [root/'tests/hr-leave-entitlements.test.ts']
+backend += [root/p for p in ['src/modules/hr/leave.ts','src/config/db/hr-leave-entitlement-schema.ts','src/config/db/hr-leave-management-schema.ts','src/config/db/schema.sqlite.ts','migrations/d1/0011_leave_entitlements.sql','src/modules/hr/leave-management/balances.ts','src/modules/hr/leave-management/configuration.ts','src/modules/hr/leave-management/preview.ts','src/modules/hr/leave-management/requests.ts','src/modules/hr/leave-management/shared.ts','src/routes/api/hr/leave-entitlements.ts','src/routes/api/hr/leave-management.ts','src/server/hr/error-localization.ts','src/server/hr/leave-entitlement-errors.ts']]
+review_notes={
+ 'leave.ts':'Original own/review SQL scope retained; extra minimal revocation capabilities only after original authorization, membership/binding revalidated before return.',
+ 'leave-projection.ts':'One tenant-filtered bounded-page query; self/entitlement manager only; pending precedence; no reason/account/refund disclosure; payroll blocks approval not requesting.',
+ 'accrual.ts':'Current identity, confirmed employment full-set/version guards, zero-period event, inactive historical due, atomic period uniqueness.',
+ 'bulk.ts':'Parameterized JSON INSERT SELECT, 200 rows/256 KiB per value, no independent commits or ignored duplicate conflicts.',
+ 'funding.ts':'Full eligible SQL aggregate, deterministic bounded FEFO prefix, due plus reserve in one transaction, frozen allocation refunds and original expiry.',
+ 'grants.ts':'Manager permission, active target, published policy, explicit quantity, permanent source claim, untouched/unexpired reversal.',
+ 'index.ts':'Finite view/action dispatch; leaveReceipt limited to current actor/company/employee binding and original leave readability.',
+ 'legacy.ts':'All old-year versions and set guard, zero reservations, minute-only transfer, permanent key closure, explicit automatic-start overlap check.',
+ 'maintenance.ts':'Full selected annual set and frozen annual cap; source guards include employment; inactive does not skip missing earned due; no partial annual settlement.',
+ 'persistence.ts':'Atomic membership guard, receipt, mutation and sensitive audit; replay verifies actor, action and canonical payload plus current target access.',
+ 'policy-guard.ts':'Published policy key funding kind/unit/automatic mode immutable in atomic guard.',
+ 'reads.ts':'Company plus own/manager scope before count/page; minimal source projection; personal basis/reason withheld; due computations batched.',
+ 'revocations.ts':'Non-self reviewer and requester separation, request/revocation CAS, payroll guard, original allocation refund, closed balance refund routing; rejection remains allowed.',
+ 'shared.ts':'Bounded Zod identifiers/dates/quantities, current membership, tenant/person access, account CAS and permanent legacy closure condition.',
+ 'sources.ts':'Whole rich-day validation and linked approved time guards; actual chosen PH-date raw work only; source claim independent of calculation revision.',
+ 'state.ts':'Account CAS serializes lot/cycle source set; cycle updates deduplicated; settled state preserved; bulk grants retain database constraints.',
+ 'validation.ts':'Finite funding options and bounded integers; no executable company scripts or invented statutory threshold.',
+}
+review=[]
+for p in sorted(backend):
+ note=review_notes.get(p.name)
+ if '/tests/' in p.as_posix():note='Dynamic business imports follow isolated fixture setup; synthetic SQL seeding and injected batch races are explicit; checks assert no partial mutation, safe replay and exact current authorization.'
+ if p.as_posix().endswith('leave-management/balances.ts'):note='Permanent legacy key closure across years; actual due guards retained. Closure marker timezone is separated from employment marker name; conditions unchanged.'
+ elif '/leave-management/' in p.as_posix():note='M1 integration preserves original workflow/scope and old aggregate path; new funding path explicitly selected and guarded; replay before recalculation.'
+ elif '/config/db/' in p.as_posix() or '/migrations/' in p.as_posix():note='Six real tables, foreign keys and conservation/unique checks; legacy balance ALTER preserves references; managed XOR funding columns preserve old JSON.'
+ elif '/routes/' in p.as_posix():note='Session/company lookup, CSRF-protected mutation, action allowlist, body limit, private no-store responses and localized safe blockers.'
+ elif '/server/' in p.as_posix():note='Known error/code localization and safe labels; no exception stack or management reason exposed by translation.'
+ review.append({**rec(p),'review':note,'finding':'No remaining reproducible HIGH/MEDIUM found in this reviewed file.'})
+(out/'source-review-manifest.json').write_text(json.dumps({'basis':'ea6b37c','capturedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':review,'limitations':['Manual source review is not a penetration test or proof of absence of defects.','Math and UI are independently owned; this manifest identifies backend-owned changes only.']},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def parsed(name):
+ text=(out/name).read_text(encoding='utf-8-sig',errors='replace')
+ data={k:int(re.findall(r'\b'+k+r'\s+(\d+)',text)[-1]) for k in ['tests','pass','fail','skipped'] if re.findall(r'\b'+k+r'\s+(\d+)',text)}
+ data['cases']=[{'title':m.group(1),'milliseconds':float(m.group(2)),'status':'passed'} for m in re.finditer(r'^✔ (.+) \(([\d.]+)ms\)',text,re.M)]
+ return data
+shutil.copyfile(Path(__file__), out/'archive-backend.py.txt')
+checks={n:parsed(n) for n in logs if n.endswith('.txt')}
+(out/'backend-results.json').write_text(json.dumps({'scope':'C3D backend; no production deployment, legal compliance, UI or device claim','baseCommit':'ea6b37c','capturedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'tests':checks,'evidence':[rec(out/n) for n in logs], 'sourceManifest':rec(out/'source-review-manifest.json'),'archiveScript':rec(out/'archive-backend.py.txt'),'currentTestSource':rec(root/'tests/hr-leave-entitlements.test.ts'),'executedSourceBoundary':'Final service-d1-projection-final runs ED01-ED20 after the actual Android UI exposed a missing M1 revocation projection. Its service checks are not HTTP or device evidence. Earlier service-d1-final is pre-projection 19/19; SQLite ED20 passes separately, full final SQLite belongs to root validation.','commands':{
+ 'mainSQLite':'npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-entitlements.test.ts',
+ 'mainD1':"HR_ROSTER_INTEGRATION_D1=1 HR_ROSTER_METRICS_PATH=work/m2c3d/service-d1-projection-final-metrics.json npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-entitlements.test.ts",
+ 'affectedD1':"HR_LEAVE_MANAGEMENT_D1=1 HR_LEAVE_D1=1 HR_CONFLICT_D1=1 npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-leave-management.test.ts tests/hr-leave.test.ts tests/hr-leave-attendance.test.ts",
+ 'managedD1Final':"HR_LEAVE_MANAGEMENT_D1=1 npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-management.test.ts",
+ 'maximumD1':"HR_ROSTER_INTEGRATION_D1=1 HR_ENTITLEMENT_CAPACITY=1 npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-entitlements-capacity.test.ts",
+ 'typecheck':'npx --yes pnpm@10.20.0 exec tsc --noEmit'},'isolationIncident':{'description':'Initial static imports loaded the development database before fixture isolation. Seven synthetic companies, 28 synthetic users and 14 people were created. The first seven tests failed; these are not passing isolated evidence.','repair':'Business imports moved after isolated fixture; shared fixture now checks exact temporary database URL and provider before any database/write access. Root handled backup and exact synthetic cleanup.','rootCleanupEvidence':rec(root/'work/m2c3d/cleanup-test-isolation-result.json'),'noPrivateIdsPublished':True},'limits':['250 relevant lots and 500 allocation entries are operation budgets, not lifetime account limits.','Maintenance requires the whole selected annual set and blocks an oversized annual set; it does not reset the cap in chunks.','PH Observance/personal substituted holiday dates and payroll adoption remain distinct future work.','Local D1 metrics exclude HTTP authentication and are not production CPU or deployment evidence.']},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'out':str(out),'reviewedFiles':len(review),'tests':{n:{k:v for k,v in x.items() if k!='cases'} for n,x in checks.items()}},ensure_ascii=False))

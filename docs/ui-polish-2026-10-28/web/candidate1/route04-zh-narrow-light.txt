@@ -1,0 +1,74 @@
+- main:
+  - link "返回 HR 工作台":
+    - /url: /zh/hr
+    - text: 返回 HR 工作台
+  - button "English"
+  - heading "计量与津贴" [level=1]:
+    - text: 计量与津贴
+  - paragraph: 解释核准工时、规则调整和津贴数量；确认计量不会自动生成工资金额。
+  - generic: 公司
+  - combobox "公司":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - paragraph: 本公司尚未配置已发布的计量规则。已有授权历史仍可查看。
+  - navigation "计量工作台导航":
+    - button "计量单"
+    - button "新建计量单"
+    - button "工时调整规则"
+    - button "津贴规则"
+  - heading "计量单" [level=2]
+  - generic: 范围
+  - combobox "范围":
+    - option "本人"
+    - option "授权团队" [selected]
+  - generic: 状态
+  - combobox "状态":
+    - option "全部" [selected]
+    - option "草稿"
+    - option "计量已确认"
+    - option "已取消"
+    - option "已替代"
+  - checkbox "筛选指定员工"
+  - generic: 筛选指定员工
+  - paragraph: 列表保留历史状态。打开精确记录后才核对来源当前性。
+  - generic: 没有符合条件且有权查看的计量单。
+  - generic: "总计: 0 · 1/1"
+  - button "上一页" [disabled]
+  - button "下一页" [disabled]
+- region "Notifications alt+T"

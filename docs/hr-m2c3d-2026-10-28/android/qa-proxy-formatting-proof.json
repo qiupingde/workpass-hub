@@ -1,0 +1,41 @@
+{
+  "scope": "Restore exact QA proxy bytes used by prior live tests after lint-staged formatting. Current production and instrumentation inputs are unchanged. No test or source runtime re-executed.",
+  "hookBackup": "ad39e20927ab8d1dbfbae00571ba89bfb42c7db0",
+  "hookIndexParent": "4a25f38e30fd21f746377f6069c8b9f6481ef980",
+  "commitAfterHook": "7e34ae09",
+  "originalSourceManifestSha256": "7f7420e52817fc10b88007e770c69afb9d1d976850daa9d3da9ebdc748b1f85f",
+  "originalSecurityReviewSha256": "f9417c3ac3a5005b41581782c36ec01b01929080c9b4f74b9a7fd5f55852f21f",
+  "files": [
+    {
+      "path": "mobile/android/qa/c3d-drop-response-proxy.cjs",
+      "executedArchive": "executed-qa/c3d-drop-response-proxy.cjs.txt",
+      "executedSha256": "12def6bd2ce1251c81db50a6495c070cabfd4c348a6c570a853ca62bdef735dd",
+      "gitIndexBlobSha256": "12def6bd2ce1251c81db50a6495c070cabfd4c348a6c570a853ca62bdef735dd",
+      "currentSha256": "6a132ace7095002da3e18d3118ed191f7cad3f0aedcf1884121bd336e5c87c8d",
+      "executedBytes": 5261,
+      "currentBytes": 5274,
+      "lineEndingReconstruction": "none; index blob already matches executed working-tree bytes exactly (LF)",
+      "prettierOutputExactlyMatchesCurrent": true,
+      "prettierOutputSha256": "6a132ace7095002da3e18d3118ed191f7cad3f0aedcf1884121bd336e5c87c8d",
+      "bothVersionsParseAsCommonJs": true
+    },
+    {
+      "path": "mobile/android/qa/c3d-read-network-proxy.cjs",
+      "executedArchive": "executed-qa/c3d-read-network-proxy.cjs.txt",
+      "executedSha256": "59f54fcbed63dcaa7d15b74efe39be97d69c920fa2ab0f95dabfa4aa601b7482",
+      "gitIndexBlobSha256": "59f54fcbed63dcaa7d15b74efe39be97d69c920fa2ab0f95dabfa4aa601b7482",
+      "currentSha256": "74d3692b772afad3f159eef90903d831337b04c556f8536678500a797ab9c53c",
+      "executedBytes": 1359,
+      "currentBytes": 1437,
+      "lineEndingReconstruction": "none; index blob already matches executed working-tree bytes exactly (LF)",
+      "prettierOutputExactlyMatchesCurrent": true,
+      "prettierOutputSha256": "74d3692b772afad3f159eef90903d831337b04c556f8536678500a797ab9c53c",
+      "bothVersionsParseAsCommonJs": true
+    }
+  ],
+  "checkedAt": "2026-10-27T19:16:13.504521+00:00",
+  "prettierVersion": "3.8.4",
+  "configFile": ".prettierrc.json",
+  "configSha256": "af8964aca4392eff174e946ab8a7757bda79dfdb652fbddfc5921129ca25c531",
+  "preservation": "Archived .cjs.txt files keep exact execution bytes and are not formatter inputs. Current source/security manifests may now refresh to current formatted QA bytes; fixed compiled inputs, instrument inputs, test logs, screenshots, APK and request proofs remain unchanged."
+}

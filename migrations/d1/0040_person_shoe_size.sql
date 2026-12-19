@@ -1,0 +1,1 @@
+ALTER TABLE hr_person ADD COLUMN shoe_size TEXT NOT NULL DEFAULT '';

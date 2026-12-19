@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import { api, base, ensureAuth, save, state, step } from './fixture-lib.mjs';
+await ensureAuth('employee');
+const f = state.companies.http;
+assert.ok(f?.cases['adopted charged leave blocks calendar cancellation']?.passed, 'Complete primary HTTP acceptance first');
+const input = { policyId: f.steps.policy.result.id, leaveType: 'other', unit: 'day', startOn: '2026-12-24', endOn: '2026-12-24', reason: 'Synthetic old APK unaffected date' };
+const submitted = await step(f, 'legacy-untouched-submit', 'mobile/leave', 'submit', input, 'employee');
+const original = f.steps['legacy-untouched-submit'];
+assert.equal(original.data.previewFingerprint, undefined);
+const repeated = await api(original.path, f.companyId, original.action, original.data, 'employee');
+assert.deepEqual(repeated, submitted);
+const list = await api(`mobile/leave?companyId=${f.companyId}&scope=mine&id=${submitted.id}`, f.companyId, undefined, undefined, 'employee');
+assert.equal(list.items.length, 1);
+assert.equal(list.items[0].id, submitted.id);
+assert.equal(list.items[0].status, 'pending');
+writeFileSync('work/m2c3e/http/legacy-compatibility-results.json', JSON.stringify({ status: 'passed', candidate: state.serverCandidate, server: base, cases: [ { name: 'Old APK managed submit without previewFingerprint remains compatible on untouched zero-revision dates', passed: true }, { name: 'Original old-APK payload replays the same successful receipt without duplicate request', passed: true } ], scope: 'Two additional authenticated HTTP checks after the separate 17-check primary run; no native UI coverage.', requestId: submitted.id, companyId: f.companyId }, null, 2) + '\n');
+console.log(JSON.stringify({ status: 'passed', cases: 2, candidate: state.serverCandidate }));

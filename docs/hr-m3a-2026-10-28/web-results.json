@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "baseline": "3fef1c7",
+  "environment": "local Chrome native UI, synthetic independent Web company; no real payroll or external payments",
+  "companyId": "7cee7303-c636-4095-a863-a10d9361d9e0",
+  "oldPayrollId": "030d606f-a107-45cb-8343-9453f9a1fcbc",
+  "reopenedPayrollId": "66097bd9-153d-436a-beb4-9fb59972484f",
+  "candidate3ArtifactSha256": "e9f303c9a8c273313b6c7e06ecaaf7c6ed969c201aac330d0f92d8cce7142e38",
+  "status": "specified_native_flows_verified_not_entire_M3",
+  "caseCount": 16,
+  "caseCountMeaning": "product assertion groups, not independent automated tests or completion percentage",
+  "cases": [
+    {
+      "id": "M3A-W01",
+      "title": "金融角色与精确入口",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate2/candidate3",
+      "assertions": [
+        "工头没有工资管理入口；C3精确工资页拒绝且无金额。",
+        "管理配置/写入由admin、finance执行，没有默认扩大HR/主管金额权限。"
+      ],
+      "evidence": [
+        "web/native/01-foreman-no-payroll-navigation.txt",
+        "web/native/01-foreman-no-payroll-navigation.jpg",
+        "web/native/13-c3-foreman-financial-detail-denied.txt",
+        "web/native/13-c3-foreman-financial-detail-denied.jpg"
+      ],
+      "boundary": "截图01仅证明导航；精确拒绝证据采用13。跨公司/改绑组合由自动与HTTP测试覆盖，未全部重复手测。"
+    },
+    {
+      "id": "M3A-W02",
+      "title": "两版原生人员政策",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate2",
+      "assertions": [
+        "原生选择primary、创建/结构测试/发布v1：2026-09-01月薪300000分、lateOT1500分/小时。",
+        "从v1派生并发布v2：2026-10-16月薪330000分、lateOT1800分/小时；原版本保留。",
+        "显式rich_counted、earliest_first、calendar_days、half_up及无薪/缺勤10分/分钟；没有隐藏法定默认。"
+      ],
+      "evidence": [
+        "web/native/02-policy-v1-published.txt",
+        "web/native/02-policy-v1-published.jpg",
+        "web/native/03-two-policy-versions.txt",
+        "web/native/03-two-policy-versions.jpg"
+      ],
+      "boundary": "Web本次实际采用月薪/rich_counted；normal_time/canonical/confirmed_adjusted其他组合按服务测试，不冒称全UI。"
+    },
+    {
+      "id": "M3A-W03",
+      "title": "金额独立真值与无薪/缺勤去重",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate2",
+      "assertions": [
+        "原生选择已确认津贴、1234分奖金、234分其他扣款、10/5 16–18缺勤。",
+        "独立oracle：315484月薪+1100OT+67小时津贴+2固定津贴+1234奖金=317887收入。",
+        "480分钟无薪+净60分钟缺勤+234分人工扣款=5634扣款；预支前净312253。",
+        "同一经济组件两版改名/等价per不拆舍入；2/3小时×101分=67分，固定月按15/31+16/31合计2分。"
+      ],
+      "evidence": [
+        "web/native/04-preview-oracle-before-advance.txt",
+        "web/native/04-preview-oracle-before-advance.jpg",
+        "web/native/05-unpaid-explanation-issue-c2.txt",
+        "web/native/05-unpaid-explanation-issue-c2.jpg"
+      ],
+      "boundary": "C2无薪行错误借用缺勤说明，金额正确但归因失败；没有批准错误版本，修复与复验见W07。"
+    },
+    {
+      "id": "M3A-W04",
+      "title": "来源真实分页",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate2",
+      "assertions": [
+        "原生预览来源total44、每页20，实际点击并读取第2与第3页。",
+        "未把第一页当全部，最后页展示剩余条目。"
+      ],
+      "evidence": [
+        "web/native/06-preview-sources-page2.txt",
+        "web/native/06-preview-sources-page2.jpg",
+        "web/native/07-preview-sources-page3.txt",
+        "web/native/07-preview-sources-page3.jpg"
+      ],
+      "boundary": "Web没有用1000条操作浏览器；1000来源全20页是PC01服务容量证据。"
+    },
+    {
+      "id": "M3A-W05",
+      "title": "草稿与预支抵扣",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate2",
+      "assertions": [
+        "原生保存草稿，创建者没有批准按钮。",
+        "从真实候选选择10000分已发预支并明确分配，净额变302253。",
+        "分配后source stale且要求显式刷新；没有自动批准。"
+      ],
+      "evidence": [
+        "web/native/08-draft-advance-source-stale.txt",
+        "web/native/08-draft-advance-source-stale.jpg"
+      ],
+      "boundary": "预支申请/实发为独立HTTP前置，不计原生UI创建；本轮未单独手测unallocate或多页预支候选。"
+    },
+    {
+      "id": "M3A-W06",
+      "title": "完整跨月来源与实际月分配",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate2",
+      "assertions": [
+        "读取9/30完整夜班480分钟和两个已核准工时links。",
+        "实际分配明确9/30 120分钟仅证据、10/1 360分钟计入10月。"
+      ],
+      "evidence": [
+        "web/native/09-full-cross-month-source.txt",
+        "web/native/09-full-cross-month-source.jpg",
+        "web/native/10-actual-month-slices.txt",
+        "web/native/10-actual-month-slices.jpg"
+      ],
+      "boundary": "完整外月依赖守卫由PA20等服务测试证明；界面查看不等于注入并发改源测试。"
+    },
+    {
+      "id": "M3A-W07",
+      "title": "真实归因缺陷修复及旧计算保留",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "C3重算预览：无薪仅安全无薪标签，缺勤才带输入说明，原金额全部不变。",
+        "保存刷新生成计算v2，旧v1历史保留；系统标题中文而自定义项目不覆盖。"
+      ],
+      "evidence": [
+        "web/native/11-c3-corrected-unpaid-attribution.txt",
+        "web/native/11-c3-corrected-unpaid-attribution.jpg",
+        "web/native/12-c3-calculation-history-preserved.txt",
+        "web/native/12-c3-calculation-history-preserved.jpg"
+      ],
+      "boundary": "C2失败截图保留；不把C3事实倒写旧计算。10项客户端测试另列。"
+    },
+    {
+      "id": "M3A-W08",
+      "title": "独立批准不自动公开",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "finance与创建admin不同，原生确认并批准。",
+        "已批准但未发布时employee列表仅legacy8月；新来源10月不可见。"
+      ],
+      "evidence": [
+        "web/native/14-independent-approved-unpublished.txt",
+        "web/native/14-independent-approved-unpublished.jpg",
+        "web/native/15b-employee-unpublished-hidden-legacy-visible.txt",
+        "web/native/15b-employee-unpublished-hidden-legacy-visible.jpg"
+      ],
+      "boundary": "15截图因捕获helper绑定到manager错误，完整保留但排除为员工证据；正确员工证据是15b。"
+    },
+    {
+      "id": "M3A-W09",
+      "title": "legacy兼容不造来源",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "本人旧人工8月已批准234567分可读。",
+        "原样保留人工标签，无伪造数量、费率或publishedAt，不提供新发布ack。"
+      ],
+      "evidence": [
+        "web/native/16-legacy-no-fabricated-sources.txt",
+        "web/native/16-legacy-no-fabricated-sources.jpg"
+      ],
+      "boundary": "只读现有legacy；未在本轮修改旧工资。"
+    },
+    {
+      "id": "M3A-W10",
+      "title": "真实丢回包/撤权/原键恢复",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "publication.publish在上游200/code0已提交后一次截断，UI未知并锁其他写。",
+        "原receipt成功body被截断仍保留未知；真实finance会员暂停后receipt403，详情及管理入口清空。",
+        "原角色/绑定恢复后reload原信封仍可核对，直接Retry unchanged成功。",
+        "独立辅助proof：两POST key/body/result三hash相同，恰1publication、1receipt、1发布audit，原工资/两计算/39claims不变。"
+      ],
+      "evidence": [
+        "web/native/17-publication-committed-response-lost.txt",
+        "web/native/17-publication-committed-response-lost.jpg",
+        "web/native/18-receipt-body-truncated-unknown-retained.txt",
+        "web/native/18-receipt-body-truncated-unknown-retained.jpg",
+        "web/native/20-revoked-finance-clears-details.txt",
+        "web/native/20-revoked-finance-clears-details.jpg",
+        "web/native/21-restored-identity-original-envelope.txt",
+        "web/native/21-restored-identity-original-envelope.jpg",
+        "web/native/22-publication-replay-restored.txt",
+        "web/native/22-publication-replay-restored.jpg"
+      ],
+      "boundary": "代理与会员CAS为精确合成辅助；原生点击是Web。只记录hash不公开key/body/凭证；代理结束且会员恢复。"
+    },
+    {
+      "id": "M3A-W11",
+      "title": "主动已阅与批准时假额",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "employee发布v1可读后主动勾选/确认已阅，GET未自动签收。",
+        "day余额5/2天、minute123分钟各自显示；明确批准时已入账而非月末、应计不自动入账。",
+        "原生员工页面不显示PRIVATE-WEB管理标记。"
+      ],
+      "evidence": [
+        "web/native/19-employee-ack-and-frozen-leave-balances.txt",
+        "web/native/19-employee-ack-and-frozen-leave-balances.jpg",
+        "web/native/19b-posted-day-and-minute-visible.txt",
+        "web/native/19b-posted-day-and-minute-visible.jpg"
+      ],
+      "boundary": "本例legacy无薪允许负余额-480，不将其混入day/minute资金账户或默认为0；未测所有应计未知组合。"
+    },
+    {
+      "id": "M3A-W12",
+      "title": "付款记录、超额禁用与冲正",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "原生本地合成付款100001分，当前已付100001/剩余202252，冻结净302253不变。",
+        "输入剩余多1分202253且日期/确认齐备，提交禁用，零额外付款请求。",
+        "原生冲正填写原因与日期，付款历史2条：原付款已冲正、关联冲正入账；paid回0。"
+      ],
+      "evidence": [
+        "web/native/23-partial-payment.txt",
+        "web/native/23-partial-payment.jpg",
+        "web/native/24-overpayment-disabled.txt",
+        "web/native/24-overpayment-disabled.jpg",
+        "web/native/25-payment-reversal-history.txt",
+        "web/native/25-payment-reversal-history.jpg",
+        "web/native/25b-linked-reversal-and-original.txt",
+        "web/native/25b-linked-reversal-and-original.jpg"
+      ],
+      "boundary": "无外部转账。25注释中的负号指经济效果，界面实际以正1000.01加“付款冲正”类别表示，25b明确实屏；银行预留另由服务/HTTP验收。"
+    },
+    {
+      "id": "M3A-W13",
+      "title": "撤回与重发版本门禁",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "原生withdraw填写原因；employee精确链接拒绝且旧金额清空，列表只剩legacy。",
+        "原生重新发布v2；英文页面v2没有沿用v1已阅时间，重新显示主动已阅按钮。"
+      ],
+      "evidence": [
+        "web/native/26-withdrawn-employee-exact-hidden.txt",
+        "web/native/26-withdrawn-employee-exact-hidden.jpg",
+        "web/native/26b-withdrawn-list-hidden.txt",
+        "web/native/26b-withdrawn-list-hidden.jpg",
+        "web/native/27-english-publication-v2-unacknowledged.txt",
+        "web/native/27-english-publication-v2-unacknowledged.jpg"
+      ],
+      "boundary": "没有再点击v2ack，随后作废时该入口消失。"
+    },
+    {
+      "id": "M3A-W14",
+      "title": "原子作废并关联新草稿",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "原生voidAndReopen只执行一次：旧单030d…作废，新66097…草稿净312253、抵扣0、未批准未公开。",
+        "旧v2未主动withdraw，员工中英文仍读已发布void历史，历史净302253保留，当前not_payable/应付0/无新ack。",
+        "点击旧历史关联新工资，精确新draft拒绝并清旧内容。"
+      ],
+      "evidence": [
+        "web/native/28-atomic-void-and-new-draft.txt",
+        "web/native/28-atomic-void-and-new-draft.jpg",
+        "web/native/29-voided-published-history-english.txt",
+        "web/native/29-voided-published-history-english.jpg",
+        "web/native/31-linked-draft-remains-hidden.txt",
+        "web/native/31-linked-draft-remains-hidden.jpg"
+      ],
+      "boundary": "没有单独再void已void记录；新draft不自动复制已结算预支。后续已付补发/封账不是本批能力。"
+    },
+    {
+      "id": "M3A-W15",
+      "title": "精确原单再次授权",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "employee在冻结来源点击精确Oct2工时ID，实际原接口返回本人已批准09–18:20、normal480/OT20/break60。",
+        "详情仅只读，无编辑/批准；工资摘要不替代原单授权。"
+      ],
+      "evidence": [
+        "web/native/30-exact-authorized-source-readonly.txt",
+        "web/native/30-exact-authorized-source-readonly.jpg"
+      ],
+      "boundary": "只手测time分支；leave/quantity精确读权限组合仍由focused/API与Android证据分别限定。"
+    },
+    {
+      "id": "M3A-W16",
+      "title": "双语与隐私边界",
+      "status": "passed_with_explicit_boundaries",
+      "candidate": "candidate3",
+      "assertions": [
+        "中文管理主链，英文员工v2未读及void历史，切换保留company/id。",
+        "系统工资标题本地化，用户自定义中文奖金/扣款及津贴名称在英文保留。",
+        "员工明细、假额、来源原单不包含4个PRIVATE-WEB管理原因标记。"
+      ],
+      "evidence": [
+        "web/native/27-english-publication-v2-unacknowledged.txt",
+        "web/native/27-english-publication-v2-unacknowledged.jpg",
+        "web/native/29-voided-published-history-english.txt",
+        "web/native/29-voided-published-history-english.jpg",
+        "web/native/30-exact-authorized-source-readonly.txt",
+        "web/native/30-exact-authorized-source-readonly.jpg"
+      ],
+      "boundary": "未把所有管理写流程声称中英各一遍；S04紧凑摘要/默认折叠与M6信息密度优化尚未完成。"
+    }
+  ],
+  "oracle": {
+    "currency": "SGD",
+    "salaryCents": 315484,
+    "overtimeCents": 1100,
+    "allowanceCents": 69,
+    "manualBonusCents": 1234,
+    "grossCents": 317887,
+    "unpaidCents": 4800,
+    "netAbsenceCents": 600,
+    "manualDeductionCents": 234,
+    "otherDeductionsCents": 5634,
+    "allocatedCents": 10000,
+    "approvedNetCents": 302253
+  },
+  "knownIssue": {
+    "id": "M3A-WEB-001",
+    "candidate2": "Unpaid line incorrectly borrowed same-day manual absence explanation and management reason; amount unaffected.",
+    "resolution": "Candidate3 backend source attribution fixed, UI system titles localized, native explicit refresh verified before independent approval; candidate2 evidence retained."
+  },
+  "captureCorrections": [
+    {
+      "file": "web/native/15-employee-unpublished-hidden-legacy-visible.jpg",
+      "excluded": true,
+      "reason": "Captured wrong manager tab; employee assertion uses15b."
+    },
+    {
+      "file": "web/native/25-payment-reversal-history.txt",
+      "reason": "Minus sign in journal note describes economic reversal; literal UI uses positive amount with reversal kind, proven25b."
+    }
+  ],
+  "rawObservations": {
+    "attemptJournal": "web/attempts.ndjson",
+    "captures": 35,
+    "screenshots": 35,
+    "notCaseCount": true
+  },
+  "assistedFixture": "web/api-assisted-source-fixture.json",
+  "recovery": "web-recovery/README.md",
+  "remaining": [
+    "All policy/role/currency/basis combinations not manually exercised; only declared cases.",
+    "Web native does not prove1000source browsing; separate service capacity tests.",
+    "Unallocate, full-payment, bank export/occupancy UI and separate void-only branch were not repeated here.",
+    "Published files/PDF/sharing, CPF/SDL/FWL, paid adjustments and closed payroll remain later work.",
+    "S04 compact presentation/default folding remains M6; no production/legal/physical-device certification."
+  ]
+}

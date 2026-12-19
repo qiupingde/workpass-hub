@@ -1,0 +1,44 @@
+✔ payroll preview shows only authorized pending leave and month-scoped submitted claims as advisory (1305.2469ms)
+✔ pending-source advisory is not returned after membership revocation during read (371.2613ms)
+✔ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (701.4333ms)
+✔ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (454.2035ms)
+✔ batch candidate inspection is advisory, paginated and tenant scoped (7171.7684ms)
+✔ pending timesheet is excluded from payroll and approval invalidates the earlier preview (691.6572ms)
+✔ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (411.7237ms)
+✔ payroll receipt replay rejects malformed or action-incompatible objects (494.5451ms)
+✔ disabling self payslip blocks published payroll and acknowledgement replay without disabling clock (584.3311ms)
+✔ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (548.6823ms)
+✔ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (729.3361ms)
+✔ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (575.7248ms)
+✔ PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage (449.5546ms)
+✔ advance candidates fail closed when internal staged installments exist (578.8722ms)
+✔ advance candidates show missing cash evidence as unknown and cannot select it (607.5949ms)
+✔ source payroll preview rejects future cash before calculating a deduction (573.1163ms)
+✔ PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal (807.7642ms)
+✔ PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once (1044.2172ms)
+✔ allowance translations survive quantity confirmation and payroll without changing money (478.1389ms)
+✔ PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap (2363.602ms)
+✔ PA11 complete rich business day is paid across two months once, with external-month adopted-date protection (2041.3039ms)
+✔ PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight (489.587ms)
+✔ PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary (523.3006ms)
+✔ PA14 new source snapshots fail closed for missing, malformed, mismatched identity and inconsistent amounts (681.0533ms)
+✔ PA15 original legacy finance receipts recover before changed person preconditions, but never after actor revocation (386.7291ms)
+✔ PA16 final unpaid leave approval is blocked by adopted payroll, while rejection remains possible (585.2862ms)
+✔ PA17 a rich external-business-day claim blocks approved leave revocation outside the payroll month (1339.3141ms)
+✔ PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid (3498.5494ms)
+✔ PA19 union loading preserves each saved statement window and ignores policy versions outside that window (790.1468ms)
+✔ PA20 complete rich source dates freeze a next-month dependency without a work slice; precise day claims and released claims do not overlock (2637.3788ms)
+✔ PA25 a manual absence over approved worked minutes blocks instead of paying and deducting the same time (402.6014ms)
+✔ experimental reimbursement freezes approved claim, blocks payments and releases on unpaid void (644.2351ms)
+✔ experimental claim approval and external payment compete atomically (407.2611ms)
+✔ experimental full cash payment allocates several approved claims and reverses all atomically (498.2281ms)
+✔ experimental bank reconciliation and return keep multiple claims in step with full payroll (1186.4723ms)
+✔ a legacy overnight time source cannot reuse one unknown break to hide two days of absence overlap (614.4886ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52481.8579

@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-27T05:11:37.656Z",
+  "baseline": "b3046c6f756f64c6116ffcb420a6af6454f004c3",
+  "goalStatus": "active",
+  "scope": "M2-A versioned schedules and manual simulation only",
+  "nodeRegression": {
+    "tests": 412,
+    "passed": 410,
+    "failed": 0,
+    "skipped": 2,
+    "hrPassed": 351
+  },
+  "schedulingBackend": { "distinct": 11, "sqlite": 11, "d1": 11 },
+  "pureCalculation": {
+    "distinct": 23,
+    "includedInHr": true,
+    "independentOracleCases": 400,
+    "independentTargetedAssertions": 3
+  },
+  "migration": {
+    "sqliteTests": 3,
+    "d1ProbeGroups": 5,
+    "localOldTablesUnchanged": 75,
+    "productionTouched": false
+  },
+  "http": {
+    "distinctAssertions": 22,
+    "preDeliveryPassed": 22,
+    "finalPassed": 22
+  },
+  "android": {
+    "versionName": "0.3.0",
+    "versionCode": 4,
+    "jvmDistinct": 59,
+    "jvmExecutions": 118,
+    "instrumentationDistinctMethods": 1,
+    "instrumentationExecutions": 2,
+    "languages": ["zh-CN", "en-US"],
+    "screenshots": 18,
+    "lint": {
+      "debug": { "errors": 0, "warnings": 25 },
+      "release": { "errors": 0, "warnings": 25 }
+    },
+    "physicalDevice": false,
+    "debugApkSha256": "a6a1301ec3cc8941a38dd13c8b8304249cfb1740599f32d5dfa1bc9a1b493c7e",
+    "deliveryFile": "WorkPassHub-Android-0.3.0-debug.apk",
+    "sourceManifestSha256": "9edfe3c8667326b3c7f929b9386f33b139ed1500af04e692e5e633c52852ddcc",
+    "evidenceManifestSha256": "39f0a514fc25439351621e57a1ea59510b3ebebfb7cb188142edfcdf652795ac"
+  },
+  "finalBuild": {
+    "directory": "work/m2a/build-delivery",
+    "passed": true,
+    "typecheckPassed": true,
+    "runtimeFiles": 33,
+    "runtimeManifestSha256": "cbb7b905c55319ac312c60b97294fb40b79b7c321f6551dcac55b1833c1d579b",
+    "note": "Main UI ran on build-final; three backend formatting-only source changes preceded final rebuild. Final HTTP and browser history reread passed."
+  },
+  "knownFailedAttempt": {
+    "type": "typecheck",
+    "file": "root/typecheck-delivery.txt",
+    "cause": "Archived D1 probe retained source-relative imports after being copied to docs.",
+    "fixed": "Archive import paths corrected; final tsc exit 0. Runtime source unchanged."
+  },
+  "security": {
+    "manual": "security-review.md",
+    "manualHigh": 0,
+    "manualMedium": 0,
+    "worktreePassed": true,
+    "exactStagedScanRequiredBeforeCommit": true,
+    "logs": "ignored work/m2a/security-*.txt; final scan result reported in the task"
+  },
+  "remaining": [
+    "M2-B raw events/GPS/corrections/offline",
+    "M2-C work approval and calculation linkage",
+    "M3 payroll source deduplication/publish/receipt/lock",
+    "Other retained M1/M4-M6 requirements and external acceptance"
+  ],
+  "documentationNote": "Final formatting changed QA documents and archived probe whitespace only. Build/test/runtime source hashes verified unchanged."
+}

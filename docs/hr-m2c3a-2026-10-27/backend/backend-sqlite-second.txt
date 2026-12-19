@@ -1,0 +1,30 @@
+✔ WL01 unconfigured remains explicit; save limits aggregate across sites and rollback rejected writes (280.1015ms)
+✔ WL02 submit stage reserves once; approval has zero delta; reject releases occupation (332.3045ms)
+✔ WL03 approval stage counts approved only; reductions stay allowed under a new stricter policy (375.4453ms)
+✔ WL04 new save without ID gets a fixed exception target, another reviewer, one consumption and exact replay (389.1461ms)
+✖ WL05 self review is forbidden both for requester and target-bound reviewer; revoked reviewer cannot execute (290.4526ms)
+✔ WL06 unrelated day preserves exception; same-day change and changing it back invalidate source (414.3958ms)
+✔ WL07 two prepared inserts cannot cross a shared cap; legal concurrent writes increment daily revision without loss (486.4366ms)
+✔ WL08 warn success and replay return transaction-time safe aggregates, not later totals (244.4586ms)
+✔ WL09 employee usage is exact and safe; cross company and withdrawn scope cannot read evaluation or receipt (508.465ms)
+✔ WL10 exception privacy stays out of finance audit and replay payload conflicts cannot mutate history (292.7145ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10173.6569
+
+✖ failing tests:
+
+test at tests\hr-work-limits.test.ts:1:9401
+✖ WL05 self review is forbidden both for requester and target-bound reviewer; revoked reviewer cannot execute (290.4526ms)
+  Error [HrError]: This personnel profile is already linked to another account
+      at administrationCommands (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\administration-commands.ts:234:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-limits.test.ts:98:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }

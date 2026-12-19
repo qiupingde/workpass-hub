@@ -1,0 +1,72 @@
+✖ work-limit exception covers the complete attendance derivation while original events remain intact (1190.8341ms)
+✖ work-limit warning is returned from the committed attendance snapshot and stays fixed on replay (471.7743ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7712.1666
+
+✖ failing tests:
+
+test at tests\hr-attendance.test.ts:1:33952
+✖ work-limit exception covers the complete attendance derivation while original events remain intact (1190.8341ms)
+  Error: Failed query: select (select coalesce(json_group_array(json_object('personId',json_extract(w.value,'$.personId'),'window',json_extract(w.value,'$.window'),'metric',json_extract(w.value,'$.metric'),'startDate',json_extract(w.value,'$.startDate'),'endDate',json_extract(w.value,'$.endDate'),'maxMinutes',json_extract(w.value,'$.maxMinutes'),'previousMinutes',json_extract(w.value,'$.previousMinutes'),'proposedMinutes',json_extract(w.value,'$.proposedMinutes'),'overByMinutes',json_extract(w.value,'$.proposedMinutes')-json_extract(w.value,'$.maxMinutes'))),'[]') from "hr_audit_log",json_each("after_json") w where "id"=? and "company_id"=? and json_extract(w.value,'$.mode')='warn' and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.previousMinutes') and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.maxMinutes')) from "hr_audit_log" where ("hr_audit_log"."company_id" = ? and "hr_audit_log"."id" = ?)
+  params: 72713c92-e618-4c76-9b76-36e69a74226d,7cb5c675-9546-431b-a4c2-8d9f35c72387,7cb5c675-9546-431b-a4c2-8d9f35c72387,72713c92-e618-4c76-9b76-36e69a74226d
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async Object.result (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\work-limits\plan.ts:88:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:1424:13)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    query: `select (select coalesce(json_group_array(json_object('personId',json_extract(w.value,'$.personId'),'window',json_extract(w.value,'$.window'),'metric',json_extract(w.value,'$.metric'),'startDate',json_extract(w.value,'$.startDate'),'endDate',json_extract(w.value,'$.endDate'),'maxMinutes',json_extract(w.value,'$.maxMinutes'),'previousMinutes',json_extract(w.value,'$.previousMinutes'),'proposedMinutes',json_extract(w.value,'$.proposedMinutes'),'overByMinutes',json_extract(w.value,'$.proposedMinutes')-json_extract(w.value,'$.maxMinutes'))),'[]') from "hr_audit_log",json_each("after_json") w where "id"=? and "company_id"=? and json_extract(w.value,'$.mode')='warn' and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.previousMinutes') and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.maxMinutes')) from "hr_audit_log" where ("hr_audit_log"."company_id" = ? and "hr_audit_log"."id" = ?)`,
+    params: [ '72713c92-e618-4c76-9b76-36e69a74226d', '7cb5c675-9546-431b-a4c2-8d9f35c72387', '7cb5c675-9546-431b-a4c2-8d9f35c72387', '72713c92-e618-4c76-9b76-36e69a74226d' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: ambiguous column name: id
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }
+
+test at tests\hr-attendance.test.ts:1:37992
+✖ work-limit warning is returned from the committed attendance snapshot and stays fixed on replay (471.7743ms)
+  Error: Failed query: select (select coalesce(json_group_array(json_object('personId',json_extract(w.value,'$.personId'),'window',json_extract(w.value,'$.window'),'metric',json_extract(w.value,'$.metric'),'startDate',json_extract(w.value,'$.startDate'),'endDate',json_extract(w.value,'$.endDate'),'maxMinutes',json_extract(w.value,'$.maxMinutes'),'previousMinutes',json_extract(w.value,'$.previousMinutes'),'proposedMinutes',json_extract(w.value,'$.proposedMinutes'),'overByMinutes',json_extract(w.value,'$.proposedMinutes')-json_extract(w.value,'$.maxMinutes'))),'[]') from "hr_audit_log",json_each("after_json") w where "id"=? and "company_id"=? and json_extract(w.value,'$.mode')='warn' and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.previousMinutes') and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.maxMinutes')) from "hr_audit_log" where ("hr_audit_log"."company_id" = ? and "hr_audit_log"."id" = ?)
+  params: 85e300b7-2c64-4c84-8041-640623759257,1f4d4992-c7a0-49f7-b1e3-279591d8a647,1f4d4992-c7a0-49f7-b1e3-279591d8a647,85e300b7-2c64-4c84-8041-640623759257
+      at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:10)
+      at async LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:16)
+      at async Object.result (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\work-limits\plan.ts:88:15)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-attendance.test.ts:1551:15)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    query: `select (select coalesce(json_group_array(json_object('personId',json_extract(w.value,'$.personId'),'window',json_extract(w.value,'$.window'),'metric',json_extract(w.value,'$.metric'),'startDate',json_extract(w.value,'$.startDate'),'endDate',json_extract(w.value,'$.endDate'),'maxMinutes',json_extract(w.value,'$.maxMinutes'),'previousMinutes',json_extract(w.value,'$.previousMinutes'),'proposedMinutes',json_extract(w.value,'$.proposedMinutes'),'overByMinutes',json_extract(w.value,'$.proposedMinutes')-json_extract(w.value,'$.maxMinutes'))),'[]') from "hr_audit_log",json_each("after_json") w where "id"=? and "company_id"=? and json_extract(w.value,'$.mode')='warn' and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.previousMinutes') and json_extract(w.value,'$.proposedMinutes')>json_extract(w.value,'$.maxMinutes')) from "hr_audit_log" where ("hr_audit_log"."company_id" = ? and "hr_audit_log"."id" = ?)`,
+    params: [ '85e300b7-2c64-4c84-8041-640623759257', '1f4d4992-c7a0-49f7-b1e3-279591d8a647', '1f4d4992-c7a0-49f7-b1e3-279591d8a647', '85e300b7-2c64-4c84-8041-640623759257' ],
+    cause: Error [LibsqlError]: SQLITE_ERROR: ambiguous column name: id
+        at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+        at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+        at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+        at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:288:58)
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+        at LibSQLPreparedQuery.values (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:286:21)
+        at LibSQLPreparedQuery.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:214:27)
+        at SQLiteSelectBase.all (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:950:26)
+        at SQLiteSelectBase.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\select.ts:962:15)
+        at SQLiteSelectBase.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+      code: 'SQLITE_ERROR',
+      rawCode: 1,
+      [cause]: { code: 'SQLITE_ERROR', rawCode: 1 }
+    }
+  }

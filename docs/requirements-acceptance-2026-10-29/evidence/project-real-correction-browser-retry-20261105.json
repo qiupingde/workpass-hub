@@ -1,0 +1,27 @@
+{
+  "scope": "isolated SQLite, synthetic HR, Chinese browser, real correction service",
+  "realCorrectionApproved": true,
+  "correctedPayrollExcluded": true,
+  "remainingWindowCents": 154839,
+  "assignedCents": 0,
+  "outsideScopeCount": 1,
+  "historyNotVisibleDisclosure": true,
+  "limitations": [
+    "correction approved via service, not browser form",
+    "synthetic session and data",
+    "no Android, real employees or production",
+    "other languages not visually reviewed",
+    "first browser attempt committed a synthetic allocation before the test script failed; retry used a fresh isolated database",
+    "prior allocation is preserved but has no current UI history view",
+    "corrected payroll excluded; corrected project allocation not implemented"
+  ],
+  "databaseVerification": {
+    "historyCount": 1,
+    "historyActiveCount": 1,
+    "historyOriginalPayroll": true,
+    "historyAmountCents": 10000,
+    "approvedCorrections": 1,
+    "lineageCount": 1,
+    "originalsStillApproved": 2
+  }
+}

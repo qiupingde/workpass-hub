@@ -1,0 +1,271 @@
+{
+  "cases": [
+    {
+      "id": "C3D-A01",
+      "title": "Typed own accounts, server ledger pagination and frozen annual cycle",
+      "phase": "reads",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-023954",
+        "20261028-024026"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [],
+      "allAttempts": [
+        "20261028-021003",
+        "20261028-023954",
+        "20261028-024026"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-reads-zh-20261028-023954-day-account-typed.png",
+        "screenshots/qa-c3d-reads-zh-20261028-023954-exact-lot-minimal-source.png",
+        "screenshots/qa-c3d-reads-zh-20261028-023954-frozen-annual-cycle-recorded-rule.png",
+        "screenshots/qa-c3d-reads-zh-20261028-023954-ledger-second-page.png",
+        "screenshots/qa-c3d-reads-zh-20261028-023954-minute-account-separate.png",
+        "screenshots/qa-c3d-reads-en-20261028-024026-day-account-typed.png",
+        "screenshots/qa-c3d-reads-en-20261028-024026-exact-lot-minimal-source.png",
+        "screenshots/qa-c3d-reads-en-20261028-024026-frozen-annual-cycle-recorded-rule.png",
+        "screenshots/qa-c3d-reads-en-20261028-024026-ledger-second-page.png",
+        "screenshots/qa-c3d-reads-en-20261028-024026-minute-account-separate.png"
+      ],
+      "boundary": null
+    },
+    {
+      "id": "C3D-A02",
+      "title": "Day funding, native approval, revocation withdraw/re-request and HR refund",
+      "phase": "day-flow",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-022902",
+        "20261028-023811"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [],
+      "allAttempts": [
+        "20261028-021115",
+        "20261028-022507",
+        "20261028-022902",
+        "20261028-023059",
+        "20261028-023811"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-resume-day-zh-20261028-022902-funds-restored-authoritative-account.png",
+        "screenshots/qa-c3d-resume-day-zh-20261028-022902-original-cancelled-history-preserved.png",
+        "screenshots/qa-c3d-resume-day-zh-20261028-022902-revocation-request-pending.png",
+        "screenshots/qa-c3d-resume-day-zh-20261028-022902-revocation-withdrawn-original-valid.png",
+        "screenshots/qa-c3d-resume-day-zh-20261028-022902-whole-revocation-approved-native.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-day-preview-units-separate.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-day-submitted-frozen-funding.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-funds-restored-authoritative-account.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-original-cancelled-history-preserved.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-original-leave-approved-native.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-revocation-request-pending.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-revocation-withdrawn-original-valid.png",
+        "screenshots/qa-c3d-day-flow-en-20261028-023811-whole-revocation-approved-native.png"
+      ],
+      "boundary": "Chinese original submit/HR approval happened on candidate3; candidate4 resume exercises original approved request through refund. English is independent full candidate4 chain."
+    },
+    {
+      "id": "C3D-A03",
+      "title": "Minute allocation and pending cancellation release",
+      "phase": "minute-flow",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-024057",
+        "20261028-024131"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [],
+      "allAttempts": [
+        "20261028-021442",
+        "20261028-024057",
+        "20261028-024131"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-minute-flow-zh-20261028-024057-minute-allocation-released.png",
+        "screenshots/qa-c3d-minute-flow-zh-20261028-024057-minute-preview-units-separate.png",
+        "screenshots/qa-c3d-minute-flow-zh-20261028-024057-minute-submitted-frozen-funding.png",
+        "screenshots/qa-c3d-minute-flow-zh-20261028-024057-pending-minute-leave-cancelled.png",
+        "screenshots/qa-c3d-minute-flow-en-20261028-024131-minute-allocation-released.png",
+        "screenshots/qa-c3d-minute-flow-en-20261028-024131-minute-preview-units-separate.png",
+        "screenshots/qa-c3d-minute-flow-en-20261028-024131-minute-submitted-frozen-funding.png",
+        "screenshots/qa-c3d-minute-flow-en-20261028-024131-pending-minute-leave-cancelled.png"
+      ],
+      "boundary": null
+    },
+    {
+      "id": "C3D-A04",
+      "title": "Due preview then explicit user posting",
+      "phase": "accrual",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-024204",
+        "20261028-024230"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [],
+      "allAttempts": [
+        "20261028-024204",
+        "20261028-024230"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-accrual-zh-20261028-024204-due-accrual-preview-not-posted.png",
+        "screenshots/qa-c3d-accrual-zh-20261028-024204-explicit-accrual-posted.png",
+        "screenshots/qa-c3d-accrual-en-20261028-024230-due-accrual-preview-not-posted.png",
+        "screenshots/qa-c3d-accrual-en-20261028-024230-explicit-accrual-posted.png"
+      ],
+      "boundary": null
+    },
+    {
+      "id": "C3D-A05",
+      "title": "Actual TCP failure clears detail; exact authorized read after recovery",
+      "phase": "network",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-024257",
+        "20261028-024330"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [],
+      "allAttempts": [
+        "20261028-024257",
+        "20261028-024330"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-network-zh-20261028-024257-tcp-error-clears-sensitive-lot.png",
+        "screenshots/qa-c3d-network-zh-20261028-024257-tcp-restored-exact-read.png",
+        "screenshots/qa-c3d-network-en-20261028-024330-tcp-error-clears-sensitive-lot.png",
+        "screenshots/qa-c3d-network-en-20261028-024330-tcp-restored-exact-read.png"
+      ],
+      "boundary": null
+    },
+    {
+      "id": "C3D-A06",
+      "title": "Membership revocation clears entitlement and M1 state; restored binding reads again",
+      "phase": "revoke",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-024712",
+        "20261028-024732"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [],
+      "allAttempts": [
+        "20261028-024646",
+        "20261028-024712",
+        "20261028-024732"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-revoke-zh-20261028-024712-membership-restored-current-read.png",
+        "screenshots/qa-c3d-revoke-zh-20261028-024712-revoked-private-values-cleared.png",
+        "screenshots/qa-c3d-revoke-en-20261028-024732-membership-restored-current-read.png",
+        "screenshots/qa-c3d-revoke-en-20261028-024732-revoked-private-values-cleared.png"
+      ],
+      "boundary": null
+    },
+    {
+      "id": "C3D-A07",
+      "title": "Committed response loss retains original encrypted funding request",
+      "phase": "lose-submit",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-024809",
+        "20261028-024856",
+        "20261028-025543",
+        "20261028-025634"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [
+        "20261028-025543",
+        "20261028-025634"
+      ],
+      "allAttempts": [
+        "20261028-024809",
+        "20261028-024856",
+        "20261028-025543",
+        "20261028-025634"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-lose-submit-zh-20261028-024809-day-preview-units-separate.png",
+        "screenshots/qa-c3d-lose-submit-zh-20261028-024809-unknown-original-request-retained.png",
+        "screenshots/qa-c3d-lose-submit-en-20261028-024856-day-preview-units-separate.png",
+        "screenshots/qa-c3d-lose-submit-en-20261028-024856-unknown-original-request-retained.png",
+        "screenshots/qa-c3d-lose-submit-zh-20261028-025543-day-preview-units-separate.png",
+        "screenshots/qa-c3d-lose-submit-zh-20261028-025543-unknown-original-request-retained.png",
+        "screenshots/qa-c3d-lose-submit-en-20261028-025634-day-preview-units-separate.png",
+        "screenshots/qa-c3d-lose-submit-en-20261028-025634-unknown-original-request-retained.png"
+      ],
+      "boundary": null
+    },
+    {
+      "id": "C3D-A08",
+      "title": "Process restart queries exact receipt and matches original body/key/result hashes",
+      "phase": "recover-submit",
+      "finalCandidate": "candidate4",
+      "passedLocales": [
+        "en-US",
+        "zh-CN"
+      ],
+      "finalAttempts": [
+        "20261028-024841",
+        "20261028-024931",
+        "20261028-025618",
+        "20261028-025705"
+      ],
+      "finalApkSha256": "f03680917a712f39c8f2a4dbe681da7fef86aa4c054db1030664d3914e18e509",
+      "finalApkAttempts": [
+        "20261028-025618",
+        "20261028-025705"
+      ],
+      "allAttempts": [
+        "20261028-024841",
+        "20261028-024931",
+        "20261028-025618",
+        "20261028-025705"
+      ],
+      "screenshots": [
+        "screenshots/qa-c3d-recover-submit-zh-20261028-024841-reopened-original-receipt-and-frozen-funding.png",
+        "screenshots/qa-c3d-recover-submit-zh-20261028-024841-restored-identity-recovers-original-key-and-fingerprint.png",
+        "screenshots/qa-c3d-recover-submit-zh-20261028-024841-revoked-receipt-hides-ui-preserves-encrypted-original.png",
+        "screenshots/qa-c3d-recover-submit-en-20261028-024931-reopened-original-receipt-and-frozen-funding.png",
+        "screenshots/qa-c3d-recover-submit-en-20261028-024931-restored-identity-recovers-original-key-and-fingerprint.png",
+        "screenshots/qa-c3d-recover-submit-en-20261028-024931-revoked-receipt-hides-ui-preserves-encrypted-original.png",
+        "screenshots/qa-c3d-recover-submit-zh-20261028-025618-reopened-original-receipt-and-frozen-funding.png",
+        "screenshots/qa-c3d-recover-submit-zh-20261028-025618-restored-identity-recovers-original-key-and-fingerprint.png",
+        "screenshots/qa-c3d-recover-submit-zh-20261028-025618-revoked-receipt-hides-ui-preserves-encrypted-original.png",
+        "screenshots/qa-c3d-recover-submit-en-20261028-025705-reopened-original-receipt-and-frozen-funding.png",
+        "screenshots/qa-c3d-recover-submit-en-20261028-025705-restored-identity-recovers-original-key-and-fingerprint.png",
+        "screenshots/qa-c3d-recover-submit-en-20261028-025705-revoked-receipt-hides-ui-preserves-encrypted-original.png"
+      ],
+      "boundary": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "synthetic": true,
+  "repository_commit_for_browser": "da09037c",
+  "environment": "local production build, copied synthetic SQLite, Chinese in-app browser, synthetic email fallback login",
+  "fixture": "Synthetic approved 60-minute timesheet inserted directly into test database, with synthetic names ÉLODIE SYNTHETIC and ÖSTRA SYNTHETIC",
+  "observed": {
+    "administrator_sidebar": "time management visible",
+    "lowercase_employee_and_site_filter_count": 1,
+    "normal_unallocated_minutes": 60,
+    "changed_filter_hides_old_result": true,
+    "nonmatching_filter_count": 0,
+    "employee_sidebar": "no management time summary entry",
+    "employee_direct_endpoint": "permission denied",
+    "database_readonly": {
+      "approved_count": 1,
+      "normal_minutes": 60,
+      "overtime_minutes": 0
+    },
+    "old_helper_copy": "Incorrectly referred to database case rules; corrected in subsequent source edit, not in the browser build",
+    "updated_helper_copy": "Chinese browser on rebuilt local application shows current employee name, number and site name"
+  },
+  "limitations": [
+    "Synthetic data and manually inserted approved timesheet",
+    "One tenant, Chinese interface and email fallback login",
+    "No full time entry or approval workflow",
+    "No production, Android, other locales or full project-cost report",
+    "Only Chinese corrected helper text was viewed; other seven translations lack browser and native-speaker review"
+  ]
+}

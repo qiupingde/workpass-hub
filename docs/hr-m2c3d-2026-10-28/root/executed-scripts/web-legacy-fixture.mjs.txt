@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import {copyFileSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const filename='work/m2c3d/web-legacy-fixture-private.json';
+if(!existsSync(filename))copyFileSync('work/m2c3d/web-fixture-private.json',filename);
+process.env.M2C3D_FIXTURE_PATH=filename;process.env.M2C3D_BASE='http://localhost:3138';
+const {api,state,step,save}=await import('./fixture-lib.mjs');
+const f=state.companies.web,personId=f.people.primary.id;
+assert.equal(f.companyId,'910ececd-9fc9-4876-b848-0af2baa999a6');
+const common={leaveType:'other',dailyMinutes:540,dayStartTime:'09:00',workWeek:[1,2,3,4,5,6,7],entitlementMode:'manual',annualGrantMinutes:0,monthlyAccrualMinutes:0,allowNegative:false,allowedUnits:['day','half_day','hours']};
+const definitions={legacy:{...common,code:'C3DWEBOLD',name:'C3D Web legacy close source'},target:{...common,code:'C3DWEBNEW',name:'C3D Web legacy successor',funding:{kind:'entitlement_lots',unit:'minute',grantTicks:0,grantStartOn:'2027-01-01',automaticExpiry:{kind:'none'},carry:{enabled:false,ratioBasisPoints:0,capTicks:0,validMonths:6,maxGenerations:0},manualSourceKind:'manual_confirmation',electionGroup:'syntheticLegacyTransfer',applicabilityNote:'Synthetic isolated legacy transfer verification'}}};
+const policies={};
+for(const [name,definition]of Object.entries(definitions)){
+ policies[name]=await step(f,`legacy-ui-policy-${name}`,'leave-management','policy.save',{definition});
+ await step(f,`legacy-ui-publish-${name}`,'leave-management','policy.publish',{id:policies[name].id,version:1});
+}
+for(const [year,minutes]of [[2025,120],[2026,960]])await step(f,`legacy-ui-adjust-${year}`,'leave-management','entitlement.adjust',{personId,policyId:policies.legacy.id,year,version:0,mode:'adjust',minutes,reason:'Synthetic API-assisted legacy UI fixture'});
+const input={policyId:policies.legacy.id,leaveType:'other',startOn:'2026-12-21',endOn:'2026-12-21',unit:'day'};
+const leave=await step(f,'legacy-ui-submit','mobile/leave','submit',{...input,reason:'Synthetic approved legacy request before native closing'},'employee');
+const read=(path,query,role='hr')=>api(path+'?'+new URLSearchParams({companyId:f.companyId,...query}),f.companyId,null,null,role);
+let row=(await read('mobile/leave',{id:leave.id},'employee')).items[0];
+if(row.status==='pending')await api('mobile/leave',f.companyId,'review',{id:row.id,version:row.version,decision:'approved',reason:'Synthetic original legacy approval preserved'},'hr');
+row=(await read('mobile/leave',{id:leave.id},'employee')).items[0];assert.equal(row.status,'approved');assert.equal(row.durationMinutes,540);
+const items=await read('leave-entitlements',{view:'legacyPolicies',personId});
+const legacy=items.items.find(x=>x.code==='C3DWEBOLD');assert.ok(legacy);assert.equal(legacy.name,definitions.legacy.name);
+const preview=await api('leave-entitlements',f.companyId,'legacyTransfer.preview',{personId,legacyPolicyKey:legacy.key,targetPolicyId:policies.target.id,validFrom:'2026-01-01',expiresOn:null,automaticGrantStartOn:'2027-01-01',reason:'Synthetic native UI transfer pending'});
+assert.equal(preview.canConfirm,true,JSON.stringify(preview.blockers));assert.equal(preview.totalMinutes,540);assert.equal(preview.targetAccountId,null);
+const result={scope:'API-assisted synthetic seed plus read-only transfer preview; no transfer confirmed',companyId:f.companyId,personId,legacyPolicyId:policies.legacy.id,legacyPolicyKey:legacy.key,targetPolicyId:policies.target.id,leaveId:leave.id,leaveStatus:row.status,leaveCoverageMinutes:row.durationMinutes,expectedTransferMinutes:540,expectedLaterApprovedRevocationRefundMinutes:540,preview,scriptSha256:createHash('sha256').update(readFileSync('work/m2c3d/web-legacy-fixture.mjs')).digest('hex')};
+writeFileSync('work/m2c3d/web-legacy-fixture-result.json',JSON.stringify(result,null,2)+'\n');save();console.log(JSON.stringify({...result,preview:undefined}));

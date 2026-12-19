@@ -1,0 +1,40 @@
+✔ maps text cells and converts currency exactly without losing employee zeroes (4.5028ms)
+✔ marks every duplicate employee and period, including differently cased codes (0.4653ms)
+✔ rejects invalid dates, unsafe money, formula-like employee codes and deductions beyond gross (0.3484ms)
+✔ rejects ambiguous mappings, malformed cell types and oversized input (1.4591ms)
+✔ marks absent cells and preserves exact maximum without silently rounding (0.3362ms)
+✔ company preview uses real tenant data, checks current permissions, and never writes payroll (1039.9869ms)
+✔ matches only the specified company and flags duplicates and historical status for review (2.5376ms)
+✔ refuses identity matching for hidden or otherwise unsafe employee cells (0.4811ms)
+✔ preserves leading zeroes and rejects invalid snapshot structure (1.2252ms)
+✔ maps actual XLSX cells to candidates and refuses cached formula amounts (27.2385ms)
+✔ flags numeric employee numbers and hidden rows without treating them as valid identities (16.332ms)
+✔ preserves actual noncontiguous worksheet row numbers (11.2287ms)
+✔ rejects missing sheet, missing header and duplicate mappings (15.5186ms)
+✔ does not silently use a hidden header (8.3931ms)
+✔ requires an explicit sheet and preserves hidden sheet status (8.8304ms)
+✔ does not misread a styled numeric date as payroll money (7.7559ms)
+✔ does not treat inherited row, column or altered default date formats as money (41.3835ms)
+✔ requires a trustworthy linked General style and rejects built-in format redefinition (11.188ms)
+✔ extracts bounded workbook parts from an actual ZIP without disk writes (6.6119ms)
+✔ rejects non-ZIP, truncated data and workbooks missing essential parts (1.7064ms)
+✔ rejects traversal, oversized entries and invalid CRC (47.471ms)
+✔ rejects repeated central directory entry names (1.856ms)
+✔ reads a real synthetic XLSX created by openpyxl; XML stays untrusted (9.4801ms)
+✔ rejects unsupported encryption flags and claimed size smaller than the actual expansion (13.3175ms)
+✔ rejects too many entries and excessive aggregate expansion (132.988ms)
+✔ streams a part larger than a compressed chunk without changing bytes (20.8709ms)
+✔ reads a real spreadsheet with typed text, numbers and formulas without evaluating formulas (20.5011ms)
+✔ resolves linked shared strings and keeps numeric employee codes numeric (23.7465ms)
+✔ exposes hidden rows, columns and sheets rather than silently omitting them (14.3295ms)
+✔ rejects external relationships, macros, DOCTYPE and merged cells (46.5782ms)
+✔ rejects ambiguous coordinates, invalid hidden flags and mislabelled inline values (34.0481ms)
+✔ rejects missing shared string relationship and namespace-spoofed sheet data (16.532ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10915.3492

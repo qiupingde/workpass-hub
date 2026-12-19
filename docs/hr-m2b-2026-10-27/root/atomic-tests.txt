@@ -1,0 +1,19 @@
+✔ [batch] a failing statement rolls back every earlier one (415.4451ms)
+✔ [batch] a failing guard aborts with AtomicGuardError and writes nothing (12.8035ms)
+✔ [batch] concurrent settlements of one order grant exactly once (34.3852ms)
+✔ [batch] an order marked paid by other means is not granted again (26.2759ms)
+✔ [batch] a paid order moved back to pending is never granted again (78.4212ms)
+✔ [batch] concurrent consumes never overdraw and never half-charge (91.2685ms)
+✔ [batch] one charge can span more grants than D1's 100-parameter limit (1469.8932ms)
+✔ [batch] revoking twice restores once (43.407ms)
+✔ [batch] an AI task without enough credits leaves no task behind (27.3688ms)
+✔ [batch] concurrent renewals of one period create one order (36.2631ms)
+✔ [batch] an invite code can't be redeemed past maxUses (51.8746ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7442.635

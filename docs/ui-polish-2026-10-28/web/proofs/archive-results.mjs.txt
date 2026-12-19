@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { basename, dirname, join, relative } from 'node:path';
+
+const root = 'docs/ui-polish-2026-10-28/web';
+const sha = b => createHash('sha256').update(b).digest('hex');
+const records = [];
+function copy(source, target) {
+  assert.ok(existsSync(source), source);
+  assert.ok(!existsSync(target), `Do not overwrite ${target}`);
+  mkdirSync(dirname(target), { recursive: true });
+  copyFileSync(source, target);
+  const bytes = readFileSync(source);
+  assert.equal(sha(bytes), sha(readFileSync(target)));
+  records.push({ source, publicPath: target, bytes: bytes.length, sha256: sha(bytes) });
+}
+const baseFiles = ['artifact-files.json','build-execution.json','build-inputs-before.json','build-inputs-verified.json','build-manifest.json','build.txt'];
+const runningFiles = ['database-reuse.json','readiness.json','server-process.json'];
+const testFiles = ['tsc-execution.json','tsc-inputs-before.json','tsc-inputs-verified.json','tsc.txt','web-tests-inputs-before.json','web-tests-inputs-verified.json','web-tests.txt'];
+for (const candidate of ['candidate1','candidate2','candidate3']) {
+  const files = [...baseFiles];
+  if (candidate !== 'candidate2') files.push(...runningFiles, ...testFiles);
+  if (candidate === 'candidate3') files.push('web-tests-execution.json','server-start-first-attempt.txt');
+  for (const file of files) copy(`work/ui-polish/web/${candidate}/${file}`, `${root}/${candidate}/execution/${file}`);
+}
+copy('work/full-acceptance/web-ui-fixes-tests.txt', `${root}/failures/initial-ssr-png-import.txt`);
+copy('work/ui-polish/web/audit-entity-source-inventory.txt', `${root}/audit-entity-source-inventory.txt`);
+copy('work/ui-polish/web/audit-label-additions.json', `${root}/audit-label-additions.json`);
+for (const source of ['tests/hr-web-action-visibility.test.ts','work/ui-polish/web/freeze-inputs.mjs','work/ui-polish/web/capture-build.mjs','work/ui-polish/web/start-candidate.ps1','work/ui-polish/web/verify-reused-db.py']) {
+  copy(source, `${root}/proofs/${basename(source)}.txt`);
+}
+const before = JSON.parse(readFileSync('work/ui-polish/web/candidate1/build-inputs-before.json','utf8')).files;
+const after = JSON.parse(readFileSync('work/ui-polish/web/candidate3/build-inputs-before.json','utf8')).files;
+const oldByPath = new Map(before.map(f=>[f.path,f.sha256]));
+const afterByPath = new Map(after.map(f=>[f.path,f.sha256]));
+const changed = after.filter(f=>oldByPath.get(f.path)!==f.sha256).map(f=>({...f,beforeSha256:oldByPath.get(f.path)??null}));
+const removed = before.filter(f=>!afterByPath.has(f.path));
+writeFileSync(`${root}/candidate1-to-candidate3-production-delta.json`,JSON.stringify({beforeCount:before.length,afterCount:after.length,changed,removed},null,2)+'\n');
+const journalChecks = [];
+for (const candidate of ['candidate1','candidate3']) {
+  const journal = JSON.parse(readFileSync(`${root}/${candidate}/ui-journal.json`,'utf8'));
+  assert.equal(new Set(journal.events.map(e=>e.id)).size,journal.events.length);
+  let overflows = 0;
+  for (const e of journal.events) {
+    assert.equal(sha(readFileSync(`${root}/${candidate}/${e.id}.png`)),e.screenshotSha256);
+    if(e.measured.documentWidth>e.measured.viewport.width) overflows++;
+  }
+  journalChecks.push({candidate,captures:journal.events.length,screenshotHashesMatched:journal.events.length,wholeDocumentOverflows:overflows});
+}
+writeFileSync(`${root}/archive-source-manifest.json`,JSON.stringify({copiedAt:new Date().toISOString(),files:records,journalChecks},null,2)+'\n');
+console.log(JSON.stringify({copied:records.length,journalChecks,changedProductionFiles:changed.map(f=>f.path)}));

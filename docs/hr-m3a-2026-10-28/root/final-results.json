@@ -1,0 +1,171 @@
+{
+  "candidate": "candidate3",
+  "artifact": {
+    "fileCount": 434,
+    "bytes": 88383935,
+    "sortedFileManifestSha256": "e9f303c9a8c273313b6c7e06ecaaf7c6ed969c201aac330d0f92d8cce7142e38"
+  },
+  "currentBuildInputsMatched": 936,
+  "runtimeDifferenceFromC2": [
+    "src/blocks/hr/payroll-settlement/results.tsx",
+    "src/blocks/hr/payroll-settlement/validation.ts",
+    "src/modules/hr/payroll-settlement/source-money.ts"
+  ],
+  "suites": {
+    "hr": {
+      "tests": 940,
+      "pass": 940,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    "other": {
+      "tests": 61,
+      "pass": 59,
+      "fail": 0,
+      "skipped": 2,
+      "cancelled": 0
+    },
+    "legacyAccessLocalD1": {
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  },
+  "hrCapacityFlags": [
+    "HR_ROSTER_CAPACITY",
+    "HR_ROSTER_PLANNING_CAPACITY",
+    "HR_WORK_LIMIT_CAPACITY",
+    "HR_WORK_QUANTITY_CAPACITY",
+    "HR_WORK_QUANTITIES_RICH_CAPACITY",
+    "HR_ENTITLEMENT_CAPACITY",
+    "HR_PAYROLL_SETTLEMENT_CAPACITY"
+  ],
+  "http": {
+    "passed": true,
+    "checks": 39,
+    "scope": "Actual local authenticated HTTP using synthetic C2 fixture retained in the C3 database; not native UI coverage"
+  },
+  "otherSkips": "Two POSIX owner-only permission assertions are unsupported on Windows; these runs do not certify Windows ACLs.",
+  "earlier": {
+    "candidate1": "partial stopped, not passed",
+    "candidate2HR": {
+      "tests": 939,
+      "pass": 933,
+      "fail": 6,
+      "skipped": 0
+    },
+    "candidate2RootD1": {
+      "tests": 35,
+      "pass": 34,
+      "fail": 1
+    },
+    "correctedFixtureFailures": "Five old financial fixtures attempted a now-prohibited duplicate regular person/month payroll; one access fixture omitted required frozen fields. All original financial assertions retained. C3 separately corrects actual deduction explanation attribution and Web system-name localization."
+  },
+  "completeGoal": false,
+  "sourceDatabaseDeployment": false,
+  "files": [
+    {
+      "path": "builds/build-candidate3.txt",
+      "bytes": 66918,
+      "sha256": "dbcaf7540e7928c664e985aedcdbf466bd4f4a14ad46348d8fcbe17144e29bf3"
+    },
+    {
+      "path": "builds/build-candidate3-manifest.json",
+      "bytes": 13738,
+      "sha256": "6161c362252c08d69920d3a04aaa9b457b69465ede55c847178abc09cd91139f"
+    },
+    {
+      "path": "builds/candidate3-build-inputs-before.json",
+      "bytes": 140695,
+      "sha256": "57a9200c93f9fa620ac607cc6b89f2a1c676a483073ddb5c11905795659eef72"
+    },
+    {
+      "path": "builds/candidate3-build-inputs-verified.json",
+      "bytes": 198,
+      "sha256": "bca8af1bc19664b839dc893eb0409cb6a8e24b46f2ab42a904be4bfefa2e1d35"
+    },
+    {
+      "path": "builds/tsc-candidate3.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final/hr-candidate3.txt",
+      "bytes": 103879,
+      "sha256": "75a8f89a53d9e91df2252d16d231c4f9350384f72930024cda8a5d6be7f3c310"
+    },
+    {
+      "path": "final/other-candidate3.txt",
+      "bytes": 10539,
+      "sha256": "57c1b3a08f5b0c2393c6083d2446b27433047ae9e2c08050bb631162f0a10836"
+    },
+    {
+      "path": "final/legacy-access-candidate3-d1.txt",
+      "bytes": 1149,
+      "sha256": "a3e1cad04cac16b5070baa196ccf1e51d35655161445e479b520b063a36b9635"
+    },
+    {
+      "path": "final/candidate3-hr-inputs-before.json",
+      "bytes": 158703,
+      "sha256": "ecc1b37fbffd2e876bb2ff6b24863a3a8ef925be8087ff3e058b1ad4cb56e9cd"
+    },
+    {
+      "path": "final/candidate3-hr-inputs-verified.json",
+      "bytes": 194,
+      "sha256": "7f309fb4245d25bf80101217118b2f3ba0a42a7162856ecbcb994098f07ae701"
+    },
+    {
+      "path": "final/candidate3-other-inputs-before.json",
+      "bytes": 158703,
+      "sha256": "676eb977feb938deac4fa7d1bbf7523d76e923aead62bc2c701701fe6be3e0eb"
+    },
+    {
+      "path": "final/candidate3-other-inputs-verified.json",
+      "bytes": 194,
+      "sha256": "01d3de6e2f639436275446a8065d4069b362108140c4163af6270438c5365d61"
+    },
+    {
+      "path": "final/candidate3-access-d1-inputs-before.json",
+      "bytes": 158703,
+      "sha256": "676eb977feb938deac4fa7d1bbf7523d76e923aead62bc2c701701fe6be3e0eb"
+    },
+    {
+      "path": "final/candidate3-access-d1-inputs-verified.json",
+      "bytes": 194,
+      "sha256": "7d5f2ad3197682358b65400d30ccd8e61772b44dda6bad43ac64ae8b6afc7aa1"
+    },
+    {
+      "path": "http/http-candidate3-first.json",
+      "bytes": 10681,
+      "sha256": "19fe4ffa2bb6d686996dafe9b6a689fc107cd2cf31213f731cafdfee2a680ffc"
+    },
+    {
+      "path": "http/http-candidate3-first.txt",
+      "bytes": 78,
+      "sha256": "77acd274766004c51611712dbe45152271a4bdda70ad025b13aafe8659abf298"
+    },
+    {
+      "path": "http/database-candidate3-copy.json",
+      "bytes": 570,
+      "sha256": "b12a160b888c87a89579be076ad3d7245c5b300553c1abe3675d37e0152047fd"
+    },
+    {
+      "path": "http/server-candidate3-process.json",
+      "bytes": 518,
+      "sha256": "933c51a26da219ea25891bfa189d5002f328a5ee2e54b23aaef7b9f7900925d4"
+    },
+    {
+      "path": "http/http-read-acceptance-candidate3.mjs.txt",
+      "bytes": 8535,
+      "sha256": "8731a3a382caa908d2b651e16040f6a0c428e44bb151ea850f61540b9db4b57a"
+    },
+    {
+      "path": "http/http-read-acceptance-candidate2.mjs.txt",
+      "bytes": 7811,
+      "sha256": "675744fc9df0bffe51faf74b2b7ede65d2b0b83434308e00d5dc6a2b5ada8ce7"
+    }
+  ]
+}

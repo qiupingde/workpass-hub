@@ -1,0 +1,61 @@
+param([ValidateSet('zh-CN','en-US')][string]$Locale='zh-CN',[Parameter(Mandatory=$true)][ValidatePattern('^candidate[0-9]+$')][string]$ServerCandidate)
+$ErrorActionPreference='Stop'
+$repo=(Resolve-Path (Join-Path $PSScriptRoot '../../..')).Path
+Set-Location $repo
+$env:M3B1_BASE='http://127.0.0.1:3188'
+$env:M3B1_SERVER_CANDIDATE=$ServerCandidate
+$adb='C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/work/android-sdk/platform-tools/adb.exe'
+$stamp=Get-Date -Format 'yyyyMMdd-HHmmss'
+$label="revoke-$Locale-$stamp"
+$directory=Join-Path $repo 'work/m3b1/android'
+$helperLog=Join-Path $directory "revoke-host-$label.txt"
+$stdout=Join-Path $directory "runner-revoke-$label.txt"
+$stderr=Join-Path $directory "runner-revoke-$label.stderr.txt"
+$runner=(Resolve-Path mobile/android/qa/run-m3b1-local.ps1).Path
+$params=(Resolve-Path work/m3b1/android/private-args.json).Path
+$cases=(Resolve-Path work/m3b1/android/cases.json).Path
+$marker='/sdcard/Android/data/com.workpasshub.android.debug/files/qa-m3b1-revoke-stage.txt'
+$process=$null
+$attemptedRevoke=$false
+$restored=$false
+$initialActiveVerified=$false
+function Control([string]$Mode,[string]$Label){
+  & node work/m3b1/android/fixture-control.mjs $Mode $Label >> $helperLog 2>&1
+  if($LASTEXITCODE -ne 0){throw "Membership fixture control failed: $Mode"}
+}
+try {
+  Control 'assert-active' $label
+  $initialActiveVerified=$true
+  & $adb -s emulator-5554 shell "echo waiting > $marker"
+  if($LASTEXITCODE -ne 0){throw 'Cannot initialize isolated membership marker'}
+  $argv=@('-NoProfile','-File',('"'+$runner+'"'),'-ParamsPath',('"'+$params+'"'),'-CasesPath',('"'+$cases+'"'),'-AdbPath',('"'+$adb+'"'),'-Phase','revoke','-Locale',$Locale,'-HostPort','3188','-ServerCandidate',$ServerCandidate)
+  $process=Start-Process -FilePath (Get-Command pwsh).Source -ArgumentList $argv -WindowStyle Hidden -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
+  $limit=(Get-Date).AddMinutes(5)
+  while(-not $process.HasExited -and (Get-Date) -lt $limit){
+    $stage=(& $adb -s emulator-5554 shell cat $marker 2>$null|Out-String).Trim()
+    if($stage -eq 'ready' -and -not $attemptedRevoke){
+      $attemptedRevoke=$true
+      Control 'revoke' $label
+      & $adb -s emulator-5554 shell "echo revoked > $marker"
+    }
+    if($stage -eq 'failed' -and $attemptedRevoke -and -not $restored){
+      Control 'restore' $label
+      $restored=$true
+      & $adb -s emulator-5554 shell "echo restored > $marker"
+    }
+    Start-Sleep -Milliseconds 250
+    $process.Refresh()
+  }
+  if(-not $process.HasExited){throw 'Bounded membership UI phase timed out'}
+  if($process.ExitCode -ne 0){throw 'Membership UI phase failed; preserve runner log'}
+  if(-not $attemptedRevoke -or -not $restored){throw 'Membership control cycle incomplete'}
+} finally {
+  try { if($initialActiveVerified -and $attemptedRevoke -and -not $restored){Control 'restore' "$label-finally"} }
+  finally {
+    if($process -and -not $process.HasExited){Stop-Process -Id $process.Id; & $adb -s emulator-5554 shell am force-stop com.workpasshub.android.debug}
+    & $adb -s emulator-5554 reverse tcp:3108 tcp:3188
+    if($initialActiveVerified){Control 'assert-active' "$label-final"}
+  }
+}
+Get-Content -LiteralPath $helperLog
+Get-Content -LiteralPath $stdout -Tail 20

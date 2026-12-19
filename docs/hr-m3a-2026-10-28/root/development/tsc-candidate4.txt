@@ -1,0 +1,20 @@
+src/modules/hr/payroll-settlement/read-sections.ts(157,7): error TS2322: Type '{ id: string; version: number; kind: "payroll_payment" | "payroll_reversal"; status: "posted" | "reversed"; currency: string; amountCents: number; paidOn: string; method: string; reversesPaymentId: string | null; createdAt: number; managementReference: string | null; managementReason: string | null; canReverse: bool...' is not assignable to type 'PayrollSettlementAllocation[] | PayrollSettlementPayment[]'.
+  Type '{ id: string; version: number; kind: "payroll_payment" | "payroll_reversal"; status: "posted" | "reversed"; currency: string; amountCents: number; paidOn: string; method: string; reversesPaymentId: string | null; createdAt: number; managementReference: string | null; managementReason: string | null; canReverse: bool...' is not assignable to type 'PayrollSettlementAllocation[]'.
+    Type '{ id: string; version: number; kind: "payroll_payment" | "payroll_reversal"; status: "posted" | "reversed"; currency: string; amountCents: number; paidOn: string; method: string; reversesPaymentId: string | null; createdAt: number; managementReference: string | null; managementReason: string | null; canReverse: bool...' is missing the following properties from type 'PayrollSettlementAllocation': advanceId, adoptedAmountCents, adoptedAt, currentStatus, and 4 more.
+work/m3a/formatted/calculation-store.ts(13,29): error TS2307: Cannot find module './shared' or its corresponding type declarations.
+work/m3a/formatted/calculation-store.ts(14,45): error TS2307: Cannot find module './sources' or its corresponding type declarations.
+work/m3a/formatted/calculation-store.ts(64,27): error TS7006: Parameter 'line' implicitly has an 'any' type.
+work/m3a/formatted/calculation-store.ts(64,33): error TS7006: Parameter 'ordinal' implicitly has an 'any' type.
+work/m3a/formatted/calculation-store.ts(89,26): error TS7006: Parameter 'c' implicitly has an 'any' type.
+work/m3a/formatted/drafts.ts(12,69): error TS2307: Cannot find module './shared' or its corresponding type declarations.
+work/m3a/formatted/drafts.ts(13,39): error TS2307: Cannot find module './sources' or its corresponding type declarations.
+work/m3a/formatted/drafts.ts(19,8): error TS2307: Cannot find module './validation' or its corresponding type declarations.
+work/m3a/formatted/drafts.ts(109,33): error TS7006: Parameter 'l' implicitly has an 'any' type.
+work/m3a/formatted/period.ts(21,8): error TS2307: Cannot find module './shared' or its corresponding type declarations.
+work/m3a/formatted/persistence.ts(15,67): error TS2307: Cannot find module '../core' or its corresponding type declarations.
+work/m3a/formatted/persistence.ts(16,47): error TS2307: Cannot find module './shared' or its corresponding type declarations.
+work/m3a/formatted/publications.ts(26,8): error TS2307: Cannot find module './shared' or its corresponding type declarations.
+work/m3a/formatted/voids.ts(26,8): error TS2307: Cannot find module './shared' or its corresponding type declarations.
+work/m3a/formatted/voids.ts(27,39): error TS2307: Cannot find module './sources' or its corresponding type declarations.
+work/m3a/formatted/voids.ts(28,45): error TS2307: Cannot find module './validation' or its corresponding type declarations.
+work/m3a/formatted/voids.ts(188,37): error TS7006: Parameter 'l' implicitly has an 'any' type.

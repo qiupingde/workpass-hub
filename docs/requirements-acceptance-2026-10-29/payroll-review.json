@@ -1,0 +1,476 @@
+{
+  "PAY-001": {
+    "status": "部分验证",
+    "note": "预支服务和付款/退款历史有隔离测试；每类客户凭证与网页余额展开需验。 预支归还日期不得早于发放日，缺发放日期的旧记录需先核对；隔离 SQLite/D1 还覆盖同日、幂等及退款与冲正并发。 现有全额模式在归还或工资抵扣时按原子守卫核对实际过账付款的金额、人员、币种和日期；不一致的历史数据需人工核对，网页尚未提前显示缺凭据状态。分次发放仍未开放，未来需逐笔资金账本。 全额模式进一步校验归还、工资分配和历史发放冲正配对；损坏记录待核对并阻止相关写入。隔离 SQLite/D1 各 43 项组合回归通过，独立复验覆盖孤儿冲正及归还冲正后重发；同日多笔历史发放不支持通过旧接口单笔冲正，真实历史迁移仍需核对。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:189",
+      "docs/requirements-acceptance-2026-10-29/advance-cash-guard-independent-audit.md",
+      "docs/requirements-acceptance-2026-10-29/advance-partial-integration-gap.md",
+      "work/business-journey-20261029/advance-dates-sqlite-final.log",
+      "work/business-journey-20261029/advance-dates-d1-final.log",
+      "work/business-journey-20261029/advance-operations-full-final.log",
+      "work/business-journey-20261029/advance-cash-date-operations-sqlite.log",
+      "work/business-journey-20261029/advance-cash-date-operations-d1.log",
+      "work/business-journey-20261029/pay004-reissue-final-sqlite-20261101.log",
+      "work/business-journey-20261029/pay004-reissue-final-d1-20261101.log",
+      "work/business-journey-20261029/advance-independent-initial.md"
+    ]
+  },
+  "PAY-002": {
+    "status": "部分验证",
+    "note": "隔离测试覆盖多笔预支、多个工资及部分付款反查关联；两端网页逐笔反查尚未复验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:189"
+    ]
+  },
+  "PAY-003": {
+    "status": "部分验证",
+    "note": "隔离测试覆盖分配并发、重试及冲正余额；不同数据库及所有撤销交叉组合待验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-operations.test.ts:303",
+      "tests/hr-payroll-settlement.test.ts:501"
+    ]
+  },
+  "PAY-004": {
+    "status": "存在缺口",
+    "note": "新增独立预支审核：草稿由有权且非制单人、编辑人及受益人的审核人批准，冻结审核依据后方能全额发放；冲正新记录回已审核，历史无审核凭据回草稿再审核。SQLite/D1 隔离运营回归覆盖角色、租户、并发、权限及历史路径；历史审计缺失时无法证明排除所有历史编辑人。尚不支持分次发放，真实历史库迁移、网页和 Android 动线仍待验。 0044 完整迁移链在两种隔离数据库验证了少量合成旧预支保留；审核独立性由服务守卫执行，数据库不可变触发器需实际执行迁移。 发放日期不得早于预支业务日期，同日可发放；SQLite/D1 运营回归验证日期拒绝、无付款和修正后幂等重试，但未专门注入预读后日期变化的竞态。 财务预支详情新增审核事实读取和展示，隔离 SQLite/D1 验证 finance.read、成员停用和跨租户；实际登录态 HTTP 和浏览器交互未验。 网页暂不预先隐藏本人不可审核的按钮，服务端会拒绝；异常损坏的审批事实尚无自助修复流程。 上轮冻结构建的隔离 HTTP 联调验证独立财务审核与审核详情权限；尚未验证浏览器和本轮后续修改。 现有全额模式在归还或工资抵扣时按原子守卫核对实际过账付款的金额、人员、币种和日期；不一致的历史数据需人工核对，网页尚未提前显示缺凭据状态。分次发放仍未开放，未来需逐笔资金账本。 新版财务视图对缺失/不一致的现金凭据显示需核对并禁用相关操作；verified_v1 能力门控确保旧客户端异常时收到 409，而不是无法处理的空值。 冻结构建的隔离 HTTP 测试覆盖正常旧版数字、异常旧版 409、新版不可选及角色租户边界；非浏览器或 Android 验收。 API 26 合成真实服务动线覆盖管理员制单、独立财务审核、全额发放、工资发布及员工查看抵扣；没有测试安卓审批界面或分次发放。 分次发放、归还和逐笔冲正仅在隔离内部事务测试中运行，未接 API、工资分配或客户端；旧视图遇该内部状态失败关闭，不代表分次功能已交付。 未来日期的预支付款在新加坡业务日期到来前不能预留；旧式及现代工资批准事务复核付款和预留快照，SQLite/D1 独立故障注入验证。 分次实际发放、归还、旧式工资预留及普通现代 source 工资草稿预留只在隔离内部服务验证；SQLite/D1 各 16 项，内部普通月工资预览及刷新可携带分次付款快照并复核事实，SQLite/D1 组合各 18 项；审查发现查询间付款被改可能使预览失真，常规两库测试验证修复后拒绝，修复后的独立复验被自动安全审核中止，尚未获得结果。普通月工资的分次预支审批现仅在 NODE_ENV=test 的内部合成服务试验；SQLite/D1 验证独立审批、现金并发变更回滚和公开审批回执拒绝。公开发布、作废重开、更正、登记付款及新建银行批次现对内部试验状态失败关闭；SQLite/D1 合成测试验证抵扣保持及关键写入竞态拒绝。公开分次入口、客户端、工资窗口、员工投影、实际银行及迁移仍未接入，不能开放给客户。 网页预支审核入口现依据服务端独立性提示显示，制单人、编辑人和受益人不能看到按钮；SQLite/D1 运营回归及合成中文网页独立审核通过。提示非授权，提交仍重验；分次预支、真实历史和安卓审核仍未完成。 分次预支五个内部试验写入口增加仅测试环境门禁，生产和开发模式拒绝；隔离 SQLite/D1 验证无付款、预留或预支变动，正式部分发放仍被拒绝。环境标记不能证明数据库隔离；分次功能、生产历史与跨端业务闭环仍未完成。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:979",
+      "migrations/d1/0044_advance_approval.sql",
+      "tests/hr-advance-approval-migration.test.ts",
+      "docs/requirements-acceptance-2026-10-29/migration-0044-evidence.md",
+      "src/modules/hr/advance-approval-read.ts",
+      "src/routes/api/hr/advance-approval.ts",
+      "docs/requirements-acceptance-2026-10-29/advance-cash-guard-independent-audit.md",
+      "docs/requirements-acceptance-2026-10-29/advance-partial-integration-gap.md",
+      "docs/requirements-acceptance-2026-10-29/advance-partial-integration-gap.md",
+      "docs/requirements-acceptance-2026-10-29/payroll-cash-independent-review.md",
+      "docs/requirements-acceptance-2026-10-29/advance-partial-integration-gap.md",
+      "docs/requirements-acceptance-2026-10-29/advance-approval-eligibility.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/advance-staged-prod-gate-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/advance-staged-prod-gate-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/advance-staged-only-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/advance-source-gate-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/advance-public-gate-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/advance-public-gate-d1-20261103.log.txt",
+      "work/business-journey-20261029/advance-approval-operations-sqlite-final2.log",
+      "work/business-journey-20261029/advance-approval-operations-d1-final2.log",
+      "work/business-journey-20261029/advance-approval-date-sqlite.log",
+      "work/business-journey-20261029/advance-approval-date-d1.log",
+      "work/business-journey-20261029/advance-approval-date-i18n.log",
+      "work/business-journey-20261029/advance-approval-agent-sqlite-final2.log",
+      "work/business-journey-20261029/advance-approval-payroll-full-sqlite-final.log",
+      "work/business-journey-20261029/advance-approval-read-sqlite-final.log",
+      "work/business-journey-20261029/advance-approval-read-d1-final.log",
+      "work/business-journey-20261029/http-onboard-approval/result.json",
+      "work/business-journey-20261029/advance-cash-date-operations-sqlite.log",
+      "work/business-journey-20261029/advance-cash-date-operations-d1.log",
+      "work/business-journey-20261029/advance-cash-projection-sqlite-final.log",
+      "work/business-journey-20261029/advance-cash-projection-d1-final.log",
+      "work/business-journey-20261029/advance-cash-http/evidence.md",
+      "work/business-journey-20261029/advance-cash-payroll-full-d1.log",
+      "work/business-journey-20261029/android-advance-independent-approval/evidence.md",
+      "work/business-journey-20261029/pay004-source-preview-recheck-sqlite.log",
+      "work/business-journey-20261029/pay004-source-preview-recheck-d1.log",
+      "work/business-journey-20261029/staged-advance-independent/sqlite-final3.log",
+      "work/business-journey-20261029/staged-advance-independent/d1-final3.log",
+      "work/business-journey-20261029/future-cash-modern-regression-sqlite.log",
+      "work/business-journey-20261029/future-cash-modern-regression-d1.log"
+    ]
+  },
+  "PAY-005": {
+    "status": "部分验证",
+    "note": "工资按整数分处理收入、扣减、预支等；不代表 CPF 等法定项目已具备。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:922"
+    ]
+  },
+  "PAY-006": {
+    "status": "部分验证",
+    "note": "来源窗口及跨月来源保护已有实现；多人多原单补发和所有月中月末组合未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-payroll-source-bridge.test.ts:92",
+      "tests/hr-payroll-settlement.test.ts:890"
+    ]
+  },
+  "PAY-007": {
+    "status": "存在缺口",
+    "note": "W3:T13:R008 是扩充检查点，不是 Word 原文。网页可对最多 10 人逐项预览并逐人复核创建工资草稿；个人预览出现已验证冲突时，复核权限后显示服务端本地化原因；合成财务在隔离中文浏览器验证冲突员工阻止建批次、排除后另一人经逐项复核创建草稿，付款记录为零；其他语言、真实数据及断网恢复未验；新增当前用户可见待审请假及涉及月份待审报销的查询时提示，但不保证覆盖全部来源、不自动计入工资且不锁定状态。完整名单与逐项排除原因、全部待审来源、复制上一期和实际付款事实隔离仍未完成；真实网页操作、Android 管理端、母语与生产负载未验。 财务可通过工资提示进入权限限定的只读待审报销列表，不获得审批权；工资入口可按员工及涉及自然月分页查询；新版普通待审列表也先按权限分页；旧服务及客户端仍有限量和过滤顺序限制，分页读取不是完整来源快照。 批次读取和逐项重试现核对回执、员工、窗口与初始计算指纹；支持能力声明的新客户端可隔离单项异常回执；旧客户端及非回执元数据异常仍可能阻止整批读取，完整批次及真实数据未验。 可见待审数量及记录编号、版本在返回前随授权一起原子复核；同数量替换或版本变化会拒绝旧结果并要求重新预览，SQLite/D1 故障注入已验证。不锁定后续变化或工资保存，也不是全部来源核对，生产性能和浏览器尚未验证。\n\n隔离中文网页补验：财务选择两名合成员工预览，创建两项批次，重新核对第一人来源后创建工资草稿，再填写原因取消批次。页面及只读数据库核对首人草稿保留、第二项取消、新期间只有一份草稿且付款为零；既有政策和人员预置。未验证本次预览后来源并发变化、其他租户、断网或真实付款。\n\n隔离网页发现创建草稿后仍显示操作前的无重叠预览；现开始创建草稿或取消批次时清除旧人员预检查、选择及多人预览，即使请求结果不确定也需重新查询。合成网页复测：创建第一人草稿后旧结果消失，重查显示该员工重叠工资从零变为一；取消剩余项目再次清除预检查。只读数据库核对草稿保留、另一人未创建且未付款；本次未模拟网页断网及其他用户并发变化。\n\n隔离中文网页响应丢失演练：一次性本地代理等待单人草稿保存成功后断开响应；页面显示结果无法确认并清除旧预览，重新加载批次后显示该草稿已创建，只读数据库核对期间内仅一份草稿且未付款。仅覆盖一个合成租户和成功后丢响应的时序，不代表真实网络、重启或并发变更均已验收。 2026-11-10 工资候选名单在隔离 HTTP 测试中复现读取时撤销会话后仍返回员工数据；旧工资结算和新版工资窗口两个入口返回前新增会话及权限原子复核，SQLite 和本地 D1 受控测试拒绝旧响应。名单仍是可变化的参考信息，其他工资接口、真实网络及完整批次闭环未因此验收。 2026-11-10 候选列表、多人预览和批次恢复现显示工号及完整人员档案编号以辅助区分同名员工；SQLite／本地 D1 合成服务测试覆盖同名人员跨页和无工号，八语言组件静态渲染及预览逻辑通过。未验真实浏览器交互、真实员工、生产与母语译文，完整批次仍有缺口。 2026-11-10 隔离中文浏览器以合成财务账号选择两名同名员工，预览及既有批次恢复均可区分工号和人员档案编号；两人工资预览均提示重叠且未创建工资。当时发现工资记录主列表只显示姓名，同名同期间和金额难以区分；随后管理端列表增加工号和档案编号，SQLite／本地 D1 测试验证批准后改号仍显示冻结工号、员工自助响应不新增工号及跨租户隔离，静态渲染覆盖同名同金额。此项记录时主列表尚未浏览器复测，后续复测见下；无工号浏览器、真实人员及生产仍未验。 2026-11-10 隔离中文浏览器补验同名同期间同金额工资列表，两人工号及编号可区分，点击进入不同工资并由隔离库核对员工归属。发现草稿详情标题仍仅显示姓名；现管理详情标题也显示标识，SQLite／本地 D1 服务测试覆盖冻结工号及员工本人响应不新增工号，八语言静态渲染通过。此项记录时详情修复后尚未浏览器复测，后续复测见下；真实员工及生产未验。 2026-11-10 隔离中文浏览器从同名工资列表分别打开两条草稿，标题均显示正确工号及档案编号且侧边栏存在；合成 SQLite／本地 D1 补测其他员工、员工管理范围及其他租户均不能读取该工资。未在浏览器实测本人视图、无工号或冻结工号，也未验证真实员工及生产。 2026-11-10 合成 SQLite／本地 D1 复现工资预览后新增待审请假与报销，来源指纹不变；内部批次服务仍可按旧指纹创建并保存草稿，重新预览的可见待审数量已变化。测试不经过公开 HTTP 或网页，待审项目未被证明计入工资；允许继续的业务规则尚待确定，PAY-007 仍存在缺口。 2026-11-10 隔离 SQLite 复现批次创建及取消提交前撤销会话仍写入；现创建、取消和逐项保存事务复核会话，回执及批次读取、逐项预览返回前复核。SQLite／本地 D1 各 9 项受控会话撤销及重试测试通过；真实网络、所有错误响应时序及完整批次未验，待审来源规则仍待确认。",
+    "evidence": [
+      "src/blocks/hr/payroll-settlement/batch-candidates.tsx",
+      "src/blocks/hr/payroll-settlement/batch-recovery.tsx",
+      "src/modules/hr/payroll-windows/batch-staged.ts",
+      "src/routes/api/hr/payroll-batches.ts",
+      "tests/hr-payroll-windows.test.ts",
+      "tests/hr-payroll-batch-create.test.ts",
+      "tests/hr-payroll-batch-cancel.test.ts",
+      "tests/hr-payroll-batch-web.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-batch-journey-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-batch-journey-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-batch-partial-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-batch-partial-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/payroll-batch-gap.md",
+      "src/modules/hr/payroll-settlement/pending-sources.ts",
+      "tests/hr-payroll-pending-real.test.ts",
+      "docs/requirements-acceptance-2026-10-29/payroll-batch-gap.md",
+      "tests/hr-claim-view-selection.test.ts",
+      "tests/hr-claims-live.test.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/claim-pending-read-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/claim-pending-read-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/claim-pending-view-web-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/claim-focus-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/claim-focus-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/claim-focus-ui-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-receipt-target-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-receipt-target-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-receipt-i18n-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-isolation-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-isolation-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-isolation-http-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-isolation-http-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/batch-isolation-web-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/receipt-shape-before-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/receipt-shape-final-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/receipt-shape-final-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/receipt-shape-reopen-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/receipt-shape-reopen-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/receipt-shape-batch-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/receipt-shape-batch-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-pending-race-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-batch-browser-20261103.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-batch-snapshot-refresh-20261103.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-batch-response-loss-20261103.json",
+      "src/modules/hr/payroll-settlement/batch-candidates.ts",
+      "tests/hr-payroll-settlement.test.ts",
+      "src/blocks/hr/payroll-settlement/batch-person-identity.tsx",
+      "src/blocks/hr/payroll-settlement/list.tsx",
+      "src/modules/hr/payroll-settlement/read-model.ts",
+      "src/modules/hr/payroll-settlement/read-payrolls.ts",
+      "src/blocks/hr/payroll-settlement/detail-heading.tsx",
+      "tests/hr-payroll-legacy-window-summary.test.tsx"
+    ]
+  },
+  "PAY-008": {
+    "status": "部分验证",
+    "note": "测试验证无薪假、缺勤与来源工资去重及来源保护；没有报销业务来源，人工调整覆盖范围亦需单独验。 新增跨月手工缺勤与历史跨午夜工时的保守重叠保护，SQLite/D1 隔离预览测试通过；休息位置或工时钟点未知时要求人工核对，可能阻止实际不冲突的旧记录，真实页面和生产并发未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-payroll-settlement.test.ts:656",
+      "src/modules/hr/payroll-settlement/validation.ts:50",
+      "docs/requirements-acceptance-2026-10-29/payroll-absence-cross-window-2026-11-01.md"
+    ]
+  },
+  "PAY-009": {
+    "status": "存在缺口",
+    "note": "工资政策版本和工资类型存在；计税及 CPF 工资类别未见完整引擎，不能以版本字段代替。",
+    "evidence": [
+      "src/modules/hr/payroll-settlement/policy-validation.ts:31",
+      "src/config/hr/payroll-settlement.ts"
+    ]
+  },
+  "PAY-010": {
+    "status": "部分验证",
+    "note": "已有原结算重新估值及防重复计算测试；未采用来源补发、多原单/任意差额与所有生效期间尚未覆盖。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-payroll-adjustment-sources.test.ts:523"
+    ]
+  },
+  "PAY-011": {
+    "status": "部分验证",
+    "note": "服务区分批准、支付与余额；仅隔离账本验证，真实银行回盘尚无证据。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "tests/hr-operations.test.ts:189"
+    ]
+  },
+  "PAY-012": {
+    "status": "部分验证",
+    "note": "隔离测试覆盖分次付款、反向记录及并发超付保护；真实支付凭证与银行回盘未验。人工付款与冲正在事务中复核公司、人员、原付款及父记录关系、币种和日期；SQLite/D1 注入删除、跨租户转移、错绑和读取后修改并验证回滚。非 SGD 或关联异常的历史账务失败关闭，需人工核对，不能据此称支持多币种。未来日期的预支付款在新加坡业务日期到来前不能预留；旧式及现代工资批准事务复核付款和预留快照。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "docs/requirements-acceptance-2026-10-29/evidence/payment-reversal-date-race-sqlite.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payment-reversal-date-race-d1.log.txt",
+      "docs/requirements-acceptance-2026-10-29/payment-currency-guard.md",
+      "tests/hr-operations.test.ts:189",
+      "tests/hr-operations.test.ts:402",
+      "docs/requirements-acceptance-2026-10-29/payroll-cash-independent-review.md",
+      "work/business-journey-20261029/advance-dates-sqlite-final.log",
+      "work/business-journey-20261029/advance-dates-d1-final.log",
+      "work/business-journey-20261029/advance-operations-full-final.log",
+      "work/business-journey-20261029/future-cash-modern-regression-sqlite.log",
+      "work/business-journey-20261029/future-cash-modern-regression-d1.log"
+    ]
+  },
+  "PAY-013": {
+    "status": "存在缺口",
+    "note": "隔离测试候选支持租户设置、付款草稿、队列、取消、驳回和独立复核原子入账；已提供仅测试开发环境可用的网页候选。银行路径提供冻结在途工件和双人记录人工结果的内部候选；已导出文件无法收回、真实银行证据不可自动验证，银行候选尚无公开入口及事务级会话防护。候选尚无正式迁移或生产开关，旧生产入口仍直接登记，不能称已有强制双人复核。人工工资付款和银行实际事件按租户时区拒绝未来日期并在写入时复核配置；历史记录不自动修改。 2026-11-10 隔离中文网页的测试候选中，管理员提交付款草稿后未登记付款，独立财务勾选确认并登记，数据库核对一条合成记录；工资通过服务独立审核。错误的直接预置旧工资因审批依据缺失被拒。仅测试候选，未实际转账、上线或验收断网恢复。 原 14 项候选回归曾因伪造已批准旧工资而有 9 项被新审批证据保护拦截；改为通过服务独立审核的工资后，SQLite／本地 D1 各 14 项通过，审批依据损坏后的拒绝和恢复重试另作定向测试。 2026-11-10 测试门禁下在途银行恢复制单和取消现传递可信会话到原子写入，制单、取消和终审的并发回执恢复重验会话；SQLite/D1 合成测试覆盖写前撤销、同键重试和另一请求先成功后的撤权。HTTP 路由仍拒绝候选动作，未连接真实银行或开放生产。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/operations-tests-20261029.tap",
+      "src/modules/hr/operations/payment-commands.ts:79",
+      "docs/requirements-acceptance-2026-10-29/payment-review-candidate.md",
+      "docs/requirements-acceptance-2026-10-29/payment-review-bank-gate-candidate.md",
+      "docs/requirements-acceptance-2026-10-29/payment-review-bank-inflight-candidate.md",
+      "docs/requirements-acceptance-2026-10-29/payment-date-regression.md",
+      "docs/requirements-acceptance-2026-10-29/payroll-payment-tenant-clock.md",
+      "docs/requirements-acceptance-2026-10-29/bank-event-tenant-clock.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/payment-review-candidate-sqlite.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payment-review-candidate-d1.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payment-review-mode-sqlite.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payment-review-mode-d1.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-future-guard-sqlite.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-future-guard-d1.log.txt",
+      "docs/requirements-acceptance-2026-10-29/payment-review-browser-candidate-20261110.md",
+      "tests/hr-bank-export.test.ts"
+    ]
+  },
+  "PAY-014": {
+    "status": "部分验证",
+    "note": "测试覆盖发布撤回与原工资不可修改，调整记录有原单重估；公司封账及任意已批来源重算未齐。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-payroll-settlement.test.ts:315",
+      "tests/hr-payroll-settlement.test.ts:350",
+      "tests/hr-payroll-adjustment-sources.test.ts:426"
+    ]
+  },
+  "PAY-015": {
+    "status": "存在缺口",
+    "note": "员工已发布 source 工资提供浏览器打印或另存 PDF；经财务明确公开的资金快照可显示登记付款和冲正日期、快照时间，未公开或已撤回的记录不显示；登记不等于银行确认。SQLite/D1 及独立竞态测试覆盖公开与撤回；当前冻结构建另用合成员工在隔离网页验证登录、工资明细和打印页正向显示，样本的历史工资在工号生成前发布；现显示“未记录”，不会回填后来生成的工号。SQLite/D1 各 1 项服务测试通过；新文案未复验多语言视觉，未保存 PDF。工资单查看改为嵌入工资详情，隔离中文网页及 Chrome 验证左侧导航仍可见；退出后内置浏览器不再显示工资内容。两个浏览器的打印点击自动化均超时，无法判断实际打印结果，预览和保存 PDF 未验。对照 MOM 的 12 项要求，真实付款确认、适用的独立加班期间及实付合计等仍有缺口；冻结身份、工资行分类和特殊窗口仍待验证，不能据此认定合规。 旧管理打印接口仍只支持旧版工资；新增普通工资窗口的管理打印入口，要求 finance.read，采用员工可见的已发布历史版本及公开财务快照。隔离 SQLite/D1 测试覆盖管理员、财务、员工、跨租户、撤回及读取中撤回；未验证真实浏览器打印、全部撤权竞态或生产环境。特殊窗口、未发布工资与可复用的公司项目及其他来源名称翻译仍未覆盖。 更新后的工资窗口完整回归在 SQLite 和本地 D1 各通过 46 项，不等于生产或网页打印验收。 管理员合成数据的隔离浏览器中已展开工资条并观察侧边栏、英文和孟加拉语及公开付款；本次通过测试会话而非正常登录，点击打印超时，PDF 和真实打印仍未验证。 另在最后一次工资条守卫查询前停用财务成员，SQLite/D1 均拒绝返回；该测试不覆盖全部角色政策变更或最终检查后到响应抵达之间的时序。 发现公司自定义项目名称碰巧与系统项目相同时会被误译：修复前合成奖金被错误翻译，修复后系统翻译仅用于类别及系统标识匹配的项目；缺类别的历史行保留原文。SQLite/D1 针对性测试通过；当时尚无自定义名称的翻译配置。 新版普通工资窗口的人工项目可逐次录入八语译名并随计算版本保留；旧编辑器遗漏译文时预览及保存被拒绝。隔离 SQLite/D1 各 50 项窗口回归、旧版 SQLite 35 项及表单静态检查通过；人工译文由公司填写，非自动翻译；当时津贴等其他来源、公司复用配置、旧工资补译、多语言母语审校和 Android 仍待验收。 合成数据库隔离网页验证管理员新建和保存中孟译文、重新打开草稿、独立财务审核发布及员工与财务查看英孟工资条；国籍通过直接修改隔离副本设置，使用测试会话且未验证实际打印或正常登录。 网页工资明细和预览按当前界面语言展示人工项目名称，缺译文回退原文；隔离员工网页在同一合成工资检查中文和孟加拉语名称及金额。员工说明仍为原文；津贴译名现随政策版本和计量结果冻结，同码汇总的名称或译名不一致时回退原名；SQLite/D1 合成测试和中文管理草稿回读已验证，实际打印、安卓页面及母语审校仍待验证。 安卓现在读取人工项目译名并按应用语言显示；API 26 模拟器以合成账号登录本地服务，检查一个已发布奖金的中文、孟加拉语和泰米尔语回退及金额；真机、其他语言和母语审校未验。 安卓 debug JVM 单元测试 507 项通过，不能视为设备或业务全面验收。 已补测合成管理员在人员档案保存 Malaysia 国籍和自动语言，再从员工工资打开英语/马来语工资条；未验证新员工建档、实际打印、正常登录或母语质量。 后续津贴政策已支持配置名称译文，其他来源与公司复用配置仍未覆盖。 Android 8 模拟器已读取合成已发布津贴并验证中孟译名、泰米尔语回退；真实设备、其他语言和母语审校待验。 隔离网页新增验证：HR 保存印度 Tamil Nadu、自动语言后员工工资条显示英泰米尔语，再由 HR 显式设为印地语，员工端显示英印地语；仍未验正常登录、实际打印或母语质量。 Android 8 模拟器用合成员工登录并打开系统打印预览，可见英泰米尔语两页；未保存 PDF 或验证实际打印、真机及母语质量。 补充基本资料页的原籍地区展示，隔离管理员网页已验证；旧服务及受限角色的浏览器显示仍需复验。\n\n同码汇总译名后续修复：政策版本的某种语言译名冲突或缺失时，只移除该语言，其他所有来源一致的译名仍保留；合成 SQLite/D1 分别验证一致、冲突、缺失及汇总金额一致，并验证发布后的英孟工资条保留一致译名、冲突中文回退原名。仅影响重新计算，不改写已发布历史；未验证真实打印、母语质量及全部多版本组合。\n\n工资项目原名称非英语时的补充：隔离 SQLite 与本地 D1 均验证人工项目配置英文及孟加拉译名后，工资发布打印 HTML 展示英孟、英中与英文名称；缺少中文译名时中文回退原名称。测试首次误把项目放入相邻样例，第二次使用了不支持的人工项目类别，修正测试数据后通过。实际打印、母语审校及未提供英文译名的其他来源仍需验收。 2026-11-05: automatic payslip language recognizes selected native country names; explicit employee choice wins. Synthetic SQLite/D1 payslip HTTP tests cover Bengali and Burmese names; unknown spellings fall back to English. Not a real printing, Android or translation review. 2026-11-05: new-person service registration with Indian Tamil Nadu and automatic preference followed by payroll publication and employee payslip HTTP returned English and Tamil; an HR override returned English and Hindi. Synthetic SQLite/D1; form forwarding checked separately, no real browser registration or actual printing. 2026-11-05: the real onboarding wizard was missing home region and payslip preference. Added both to the wizard and draft schema. Synthetic SQLite browser registration retained India, Tamil Nadu and automatic preference; SQLite and D1 focused tests cover persistence and legacy defaults. SQLite onboarding suite passed 32; D1 suite had one unrelated work-history test fail with ECONNRESET again on retry. Actual printing, Android, real users and production migration remain unverified. After loading the test UI module before the local D1 bridge starts, the complete D1 onboarding suite passed 32 tests, including the previously reset work-history case. This is not a production D1 reliability test. Existing-person linking preserves that profile's region and language in focused SQLite/D1 tests. 2026-11-05: the person created in the isolated browser onboarding journey received a synthetic payroll created and approved by service commands. Finance and the linked employee viewed the same English/Tamil payslip in the browser using temporary sessions; print action timed out, so PDF and physical printing remain unverified. Synthetic SQLite with development schema synchronization, not normal login, Android or production. 2026-11-05: Android 8 emulator used the same synthetic person and published payroll, signed in by employee number, and opened the system print preview showing English/Tamil. Initial login failed because fixture employment began in 2030; it was directly adjusted in the isolated database before retry, after payroll publication. No PDF saved, printer, real device or production validation. A second synthetic payroll was created, independently approved and published after the fixture employment adjustment; the same employee logged in on Android 8 and viewed the English/Tamil print preview. The database confirmed approved status and separate reviewer. The employment setup is still directly modified synthetic data, and PDF saving, physical printing, real devices and production remain unverified. 2026-11-05 Android 离线打印嵌入五种文字的本地 Noto 字体及许可；API 26 测试 WebView 禁网并以测试专用 JavaScript 检查五种文字的两种字重均能加载，未发起 HTTP 请求。首次把本地页面请求也计入外部请求导致断言失败，改为只计 HTTP(S) 后通过。未验实际工资单打印、PDF、真机、旧 WebView 字形视觉或打印机。 后续使用带离线字体的独立 Android 8 测试包，合成员工通过工号登录隔离服务，打开已发布工资的系统打印预览；画面可见英语与泰米尔语、工资期间和净额。该预览不能证明字体实际选用、所有字形正确、保存 PDF、真实打印机、其他语言、真机或生产环境。 2026-11-05 Android 8 合成员工实际工资打印预览补测英语与孟加拉语、缅甸语、泰语和印地语；个人语言设置由隔离数据库直接修改。缅甸语两页预览发现假期余额标题孤立在第一页，单独设置标题分页未生效；将标题与首段组合后复测，标题与说明同在第二页。其他语言截图为修改前，未验证 PDF、真实打印机、翻译母语质量、真实员工或真机。 2026-11-05 合成英语／泰米尔工资条的 Chrome PDF 曾出现泰米尔提取空字符；更换随包字体后两种工具可提取完整样例标题，Android 8 离线字体和系统预览通过。未验证安卓 PDF 提取、真实打印、其他语言、真机及生产。 2026-11-05: Android 8 Chrome WebView 69 synthetic actual saved PDF renders Tamil visibly, but both pypdf and pdfplumber fail to extract the Tamil heading and find 139 NUL characters. Unresolved compatibility defect; not a pass. Android 10 API 29 WebView 74 synthetic saved PDF independently shows the same Tamil extraction failure (139 NULs); 35 ToUnicode glyph mappings point to U+0000. Still unresolved; modern WebView and real devices untested. Android 16 emulator WebView 133: synthetic saved PDF Tamil heading and amount extracted in both tools without NULs; PDF tools reported font bounding-box warnings. One sample only, first preview failed, old WebViews remain unresolved. Fixed free-text nationality prototype-property edge case: unknown constructor and __proto__ now default to English while explicit language remains authoritative; synthetic published payslip HTTP targeted tests passed on SQLite and local D1. No browser, Android or production validation. 2026-11-10 后续：旧版管理打印页改善月份、付款日期、缺失身份字段和审核时间；允许 HR 为手工工资行配置多语言名称，审核后冻结，旧编辑器不可悄悄覆盖。隔离 SQLite/D1、英文网页与英孟打印页的合成场景通过；旧工资不会自动翻译，旧手工工资员工端发布、真实打印及旧安卓 PDF 提取仍未完成。 2026-11-10 修复已公开付款事件的网页与员工打印工资条：原付款显示正数、冲正显示负数，与安卓现有展示一致；只改变展示，未改变账本。隔离 SQLite 通过工资审核发布、现金登记、冲正及公开，再验证打印 HTML 和英文网页组件；实际银行转账、浏览器打印、真机及生产未验。本地 D1 两次均在创建合成用户夹具时 ECONNRESET，未运行到业务断言，D1 未通过。 后续将工资测试所需应用模块移到本地 D1 桥启动前加载，并在加载前选择 D1 提供方、保留隔离库和提供方断言；同一合成工资的审核、发布、付款、冲正、公开、英文网页组件及八语言打印符号定向测试在本地 D1 通过。日志关闭 Node 警告输出。先前两次连接重置是失败记录，重排后通过不证明生产 D1 或真实网络稳定，也未验证实际银行、浏览器打印或真机。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "src/blocks/hr/payroll-settlement/detail.tsx",
+      "docs/requirements-acceptance-2026-10-29/payroll-itemised-audit-2026-11-01.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-management-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-management-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-window-management-gap-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-window-management-gap-d1-20261102.log.txt",
+      "src/server/hr/payslip-read.ts",
+      "src/modules/hr/payroll-windows/compatibility.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-window-manager-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-window-manager-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-window-manager-full-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-window-manager-full-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/payslip-manager-browser-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-manager-revocation-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-manager-revocation-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-label-collision-before-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-label-collision-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-label-collision-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-label-full-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-label-full-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-label-boundary-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-label-boundary-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-label-form-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-label-legacy-sqlite-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/manual-payslip-label-browser-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-detail-label-i18n-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/payroll-detail-i18n-browser-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/android-payroll-label-i18n-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/android-payroll-label-unit-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/android-payroll-label-live-first-failed-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/android-payroll-label-live-api26-20261102.log.txt",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollTranslatedLabelQaTest.kt",
+      "docs/requirements-acceptance-2026-10-29/evidence/android-payroll-label-full-unit-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-nationality-registration-20261102.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-malaysia-registration-20261102.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/allowance-i18n-window-d1-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/allowance-i18n-android-api26-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/payslip-region-browser-2026-11-02.md",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-region-android-api26-20261102.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-region-android-api26-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-region-android-first-failed-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/person-region-profile-20261102.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-nonenglish-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/manual-payslip-nonenglish-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/payslip-native-country-20261105.md",
+      "src/config/hr/payslip-language.ts",
+      "tests/hr-payslip-language.test.ts",
+      "tests/hr-work-history-form.test.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/onboarding-payslip-android-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/onboarding-payslip-android-20261105.log.txt",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveEmployeePayslipPrintQaTest.kt",
+      "docs/requirements-acceptance-2026-10-29/evidence/onboarding-payslip-current-android-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/onboarding-payslip-current-android-20261105.log.txt",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/ui/payroll/PayslipOfflineFontsTest.kt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-offline-font-live-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-offline-font-live-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-bn-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-my-before-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-my-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-th-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-hi-20261105.png",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-bn-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-my-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-th-20261105.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-print-hi-20261105.log.txt",
+      "tests/hr-payslip-font-bundle.test.ts",
+      "tests/manual/check-payslip-tamil-pdf.py",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-tamil-pdf-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-tamil-android-saved-pdf-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-tamil-android-api29-pdf-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-tamil-android-api36-pdf-20261105.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-language-inherited-key-20261105.json",
+      "work/business-journey-20261029/payslip-web-live/evidence.md",
+      "work/business-journey-20261029/payslip-historical-id-sqlite.log",
+      "work/business-journey-20261029/payslip-historical-id-d1.log",
+      "work/business-journey-20261029/print-atomic-sqlite.log",
+      "work/business-journey-20261029/print-atomic-d1.log",
+      "work/business-journey-20261029/payslip-adjustment-race-fixed-sqlite.log",
+      "work/business-journey-20261029/payslip-adjustment-race-fixed-d1.log",
+      "tests/browser/hr-legacy-payroll-translation.driver.js",
+      "tests/hr-payslip.test.ts",
+      "tests/hr-payroll-windows.test.ts",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-reversal-sqlite-20261110.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-reversal-d1-failure-20261110.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payslip-reversal-d1-preload-20261110.log.txt"
+    ]
+  },
+  "PAY-016": {
+    "status": "部分验证",
+    "note": "员工 V4 使用已公开发布版本和 as-of 历史财务快照，不返回实时付款计数；旧员工移动/V3 协议须升级，管理 V3 保留。SQLite/D1 覆盖跨租户、未公开付款等价及原发布/关联更正撤回和成员停用竞态；API 26 合成模拟器已在最终服务构建验证快照、非空历史预支及打印预览，未在该版本重存 PDF。真机、真实旧服务、多语言及完整网页仍待验；旧手工工资、补假来源和部分规模边界不支持，其他接口需继续审查。 Android 8 模拟器以合成员工工号登录独立本地服务，通过工资界面打开工资构成和历史预支分配，并检查工资行和历史分配说明可见；舍入和延期津贴仅通过客户端控制器完成读取，月工资样本没有对应入口或非空记录。未验证生产、真机、并发时的设备界面或所有角色。 后续在 Android 8 模拟器上使用升级后的合成窗口工资副本，通过界面打开非空舍入和延期津贴，并进入该津贴的原始计量记录；仅覆盖员工、单租户及正向链路，不代表真机、全部窗口组合或生产迁移验收。",
+    "evidence": [
+      "src/server/hr/employee-payslip.ts",
+      "src/routes/api/hr/payslip.ts",
+      "tests/hr-payroll-windows.test.ts",
+      "migrations/d1/0037_payroll_public_financial_snapshot.sql",
+      "docs/requirements-acceptance-2026-10-29/android-unit-20261102.md",
+      "tests/hr-payroll-adjustment-sources.test.ts",
+      "docs/business-journey-2026-10-29/payroll-section-emulator-2026-11-03.md",
+      "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollSectionBindingQaTest.kt",
+      "docs/business-journey-2026-10-29/payroll-window-emulator-2026-11-03.md",
+      "work/business-journey-20261029/android-payroll-print/design.md",
+      "work/business-journey-20261029/android-payroll-asof/acceptance.md"
+    ]
+  },
+  "PAY-017": {
+    "status": "部分验证",
+    "note": "本轮测试核对批准时假额快照状态及来源；分期标记、脱敏账户完整组合、限时分享和下载未全面验证。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-payroll-leave-snapshot.test.ts:213",
+      "src/blocks/hr/payroll-settlement/detail.tsx:235"
+    ]
+  },
+  "PAY-018": {
+    "status": "部分验证",
+    "note": "财务按记账月比较冻结原工资，在限定条件下支持单笔普通费率重估及单个无薪补假来源的权益变动，不把应付或付款当作工资差额。财务须手工提出来源记账月，由不同且非原补假制单人的授权财务人员审核；可经独立审核撤销并重新归属，原记录及已公开快照保留。隔离 SQLite/D1 覆盖归属、撤销、权限、并发及比较；系统不自动检查会计期间封账。2026-11-09 隔离中文网页验证了一笔合成工资和前月无工资的比较、工资详情下钻；客户端拒绝不兼容或金额不一致的响应。多来源或后续谱系、旧工资等仍受阻断，更多网页场景及完整汇总尚未验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-comparison-browser-20261109.png",
+      "tests/hr-payroll-comparison-contract.test.ts",
+      "docs/business-journey-2026-10-29/payroll-comparison.md",
+      "src/modules/hr/payroll-windows/comparison.ts",
+      "tests/hr-payroll-comparison.test.ts",
+      "src/modules/hr/payroll-windows/packed-select.ts",
+      "docs/business-journey-2026-10-29/payroll-comparison-d1-test.log",
+      "migrations/d1/0042_leave_source_month_assignment.sql",
+      "tests/hr-leave-source-month-migration.test.ts",
+      "tests/hr-leave-source-approval-candidate.test.ts",
+      "docs/business-journey-2026-10-29/leave-source-month-sqlite-frozen.log",
+      "docs/business-journey-2026-10-29/leave-source-month-d1-frozen.log",
+      "docs/requirements-acceptance-2026-10-29/migration-0043-evidence.md"
+    ]
+  },
+  "PAY-019": {
+    "status": "存在缺口",
+    "note": "未发现根据SC/PR身份、年龄、OW/AW/TW和生效版本自动计算的完整 CPF 引擎；不将工资普通扣减冒充该功能。",
+    "evidence": [
+      "src/modules/hr/payroll-settlement/math.ts",
+      "src/modules/hr/core/company.ts:59"
+    ]
+  },
+  "PAY-020": {
+    "status": "存在缺口",
+    "note": "未发现 SDL 适用范围、上下限、舍入与来源版本的完整法定计算引擎；本条不作法律结论。",
+    "evidence": ["src/modules/hr/payroll-settlement/math.ts"]
+  },
+  "PAY-021": {
+    "status": "存在缺口",
+    "note": "未找到完整 FWL 雇主成本独立账本及禁止向员工转嫁的专门守卫；普通扣款检查不足以证明。",
+    "evidence": ["src/modules/hr/payroll-settlement/policy-validation.ts"]
+  },
+  "PAY-022": {
+    "status": "存在缺口",
+    "note": "普通扣款配置不等于按类别记录适用依据、同意、通知和限制；未找到完整闭环。",
+    "evidence": ["src/modules/hr/payroll-settlement/policy-validation.ts"]
+  },
+  "PAY-023": {
+    "status": "存在缺口",
+    "note": "正式预支接口只允许按批准金额一次全额发放，即使已经审批也拒绝部分发放；分次预支为未公开的测试候选。手工登记工资支持多次付款，但银行批次按当前未预留的全部应付余额生成单一账户指令；两银行账户/现金/支票的规则分摊、生效期及尾差处理尚未实现和验收。 新增无副作用的分摊计算候选，按整数分和显式尾差优先级计算并校验有效期；尚无公开接口、账户核验、余额预留或付款闭环，不能用于实际发薪。 新增内部真实工资余额与已确认账户的只读预览候选，SQLite/D1 测试权限、租户、余额和并发预留；未接入公开 API、页面或付款，预览可能在返回后过期。 银行付款网页现提供单次只读分配试算（一个确认银行账户、现金与支票），隔离浏览器与 SQLite/D1 路由测试通过；不保存规则、不预留或付款，双账户及完整执行对账仍未实现。 新增每名员工两个独立复核的收款账户及双账户只读试算；隔离 SQLite/D1 回归、迁移和工资批准快照测试通过，网页合成数据试算不产生付款或预留。正式银行批次仍只预留全部余额到主账户，不支持保存规则或实际多渠道分配；旧版本及生产迁移须按升级说明停机切换。 新网页制单时固定勾选时的工资和主账户版本，服务端复核后才建立批次；隔离 SQLite/D1 验证账户变更并重确认后的旧请求被拒。旧客户端仍可省略版本，必须停用旧页面，强制版本门控未完成。 后续公开银行批次 HTTP 入口现强制收款版本，旧客户端请求被拒；内部直接服务仍兼容旧参数，其他入口若新增须强制校验。 隔离中文网页补验已选工资的账户变更并复核：刷新后提交清除旧选择、无预留；重新核对选择后可创建未导出测试批次。实际多渠道执行仍未完成。 现新增已确认账户的单笔部分银行指令，可分别预留、导出、登记银行结果和取消；隔离 SQLite/D1 覆盖两账户、现金混用、余额并发及租户权限。网页提供单笔入口，但不保存或自动执行规则，不保证多渠道原子分配；含报销工资仍受整笔限制，真实银行和 Android 未验。 新增按租户员工保存分配规则及生效日期，修改保留版本并校验账户版本及日期重叠；隔离数据库覆盖并发、权限、历史、损坏和迁移。规则暂不能自动加载试算或执行付款，不能认定完整闭环。 现可按已保存规则的当前版本进行只读试算，按保存的尾差优先级计算并核查规则、日期、账户、工资和权限；返回后仍可能过期，尚无规则审批或多渠道原子执行。 新增不占款的分配草稿及取消历史，隔离 SQLite/D1 和中文网页验证未产生付款或预留；规则审批、多渠道原子执行、实际银行与 Android 仍未验。工资不再批准时网页不能选择该工资取消草稿，需补入口。 现有独立未取消草稿列表，工资作废后仍可在网页取消；隔离数据库与中文网页验证，网页使用直接修改测试状态模拟作废；超过 100 条未取消草稿需补分页。 已在隔离 SQLite/D1 通过真实工资作废服务测试草稿可见、取消、作废后拒绝重建及并发；网页实际发起作废尚未端到端复验。 隔离中文网页已补测管理员从工作台正常作废未付款工资，返回银行页面查看并取消草稿；发现并修复同一浏览器页面切换旧缓存。其他设备实时同步、规则审批和多渠道执行仍未验。 新增未取消草稿分页，SQLite/D1 以 101 条同时间记录验证稳定翻页、取消与租户隔离；隔离中文网页翻至第三页取消后可返回上一页。旧接口和单笔工资取消历史仍有 100 条上限。 单笔工资的取消历史新增分页，当前草稿单独读取；101 条合成历史在隔离 SQLite/D1 和中文网页跨三页验证并取消当前草稿，未产生付款或改变预留。旧接口仍有限额，实际多渠道执行仍未实现。 银行导出完整回归在隔离 SQLite 与 D1 各 55 项通过、8 项默认关闭试验测试跳过；单独启用测试开关后所选试验测试各 10 项通过，不代表真实银行或开放试验功能。 2026-11-04 修复单员工付款分配草稿读取失败仍显示缓存金额：模拟 HTTP 的组件测试验证重新读取中、403 后隐藏当前及历史草稿，并可重试成功；缓存仍在浏览器内存，不代表真实撤权竞态、其他页面或生产已验收。 2026-11-04 规则重新读取中或失败时现隐藏并作废旧付款分配试算，重新读取成功后须重新试算；模拟组件测试覆盖 403、重试及迟到的旧试算响应，未验证真实浏览器或多会话撤权。 2026-11-04 隔离中文网页对合成工资完成分配试算、重新进入页面后遇代理注入规则 403、重试及重新试算；数据库确认无预留、付款或草稿。页签切换未触发同页后台刷新，已有预览遇 403 仍仅组件模拟，真实撤权和生产未验。",
+    "evidence": [
+      "src/blocks/hr/bank-export-workspace/open-split-plans.tsx",
+      "src/modules/hr/bank-export/split-plan-draft.ts",
+      "src/blocks/hr/bank-export-workspace/split-plan-drafts.tsx",
+      "migrations/d1/0067_payroll_split_plan_drafts.sql",
+      "tests/hr-payroll-split-plan-draft-migration.test.ts",
+      "tests/hr-operations.test.ts",
+      "src/modules/hr/operations/advance-commands.ts",
+      "src/modules/hr/bank-export/service.ts",
+      "src/config/db/hr-bank-export-schema.ts",
+      "docs/requirements-acceptance-2026-10-29/advance-partial-integration-gap.md",
+      "docs/requirements-acceptance-2026-10-29/payroll-payment-split-candidate-20261103.md",
+      "src/modules/hr/operations/payment-split-preview.ts",
+      "tests/hr-payroll-payment-split-preview.test.ts",
+      "src/modules/hr/bank-export/payment-split-candidate.ts",
+      "tests/hr-bank-export.test.ts",
+      "src/blocks/hr/bank-export-workspace/split-preview.tsx",
+      "src/routes/api/hr/bank-exports.ts",
+      "migrations/d1/0065_bank_beneficiary_slots.sql",
+      "tests/hr-bank-beneficiary-slots-migration.test.ts",
+      "tests/hr-payroll-settlement.test.ts",
+      "src/modules/hr/bank-export/split-rule.ts",
+      "src/blocks/hr/bank-export-workspace/split-rule-editor.tsx",
+      "migrations/d1/0066_payroll_split_rules.sql",
+      "tests/hr-payroll-split-rule-migration.test.ts",
+      "src/modules/hr/bank-export/saved-split-preview.ts",
+      "src/blocks/hr/bank-export-workspace/saved-split-preview.tsx",
+      "docs/requirements-acceptance-2026-10-29/split-plan-history-pagination.md",
+      "docs/requirements-acceptance-2026-10-29/split-plan-history-pagination.md",
+      "tests/hr-split-plan-access-refresh.test.tsx",
+      "tests/hr-saved-split-preview-access.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/split-rule-refresh-web-20261104.json",
+      "docs/requirements-acceptance-2026-10-29/evidence/split-rule-refresh-web-20261104.log.txt"
+    ]
+  },
+  "PAY-024": {
+    "status": "存在缺口",
+    "note": "已提供需工资写入与财务查看权限的 XLSX 只读预览、字段映射、逐行问题和员工匹配；日期检查区分已登记窗口重叠与无可靠窗口的未知覆盖，旧客户端带日期请求拒绝。虚构 SQLite、本地 D1、模拟页面及部分桌面浏览器流程已测；确认写入、写入时重检与冲突保护、合同和币种校验、跨批去重及并发保护仍未实现，不能作为完整工资导入验收。 修正检查工作表时隐藏行值仍返回的问题，合成 XLSX 的接口测试在 SQLite 和本地 D1 验证隐藏值清空、可见表头保留；未覆盖全部 Excel 特性及真实浏览器。 候选预览也不再使用隐藏行、列或工作表的值；隐藏行接口测试确认金额为空且不匹配员工。 2026-11-10 隔离 HTTP 处理器复现上传期间会话被撤销后仍返回检查结果；现返回前原子检查会话与权限。SQLite 和本地 D1 各 9 项相关测试通过，包括文件检查及员工匹配两种模式的会话撤销注入；真实网络、浏览器和生产并发未验。此修复不补齐实际导入写入。 2026-11-10 重新查看 S16，只能确认存在 Excel 导入入口，无法据截图推断导入语义。SQLite／本地 D1 合成工资预览证明将已含月薪的收入总额作为额外收入会从 SGD 3,000 增至 SGD 6,000；未创建工资。导入用途与项目口径待确认，写入仍未实现。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/payroll-import-candidates.md",
+      "src/modules/hr/payroll-import/company-preview.ts",
+      "src/server/hr/payroll-import-http.ts",
+      "src/blocks/hr/payroll-settlement/import-preview.tsx",
+      "tests/hr-payroll-import-company-preview.test.ts",
+      "tests/hr-payroll-import-web-interaction.test.tsx",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-inherited-styles-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-web-20261102.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-browser-20261102.jpg",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-revoked-20261102.jpg",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-history-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-history-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-history-20261103.jpg",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-history-detail-20261103.jpg",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-coverage-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-coverage-d1-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-unknown-coverage-sqlite-20261103.log.txt",
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-import-unknown-coverage-d1-20261103.log.txt",
+      "tests/hr-payroll-settlement.test.ts"
+    ]
+  },
+  "PAY-025": {
+    "status": "部分验证",
+    "note": "来源工资的输入/费率快照、独立审批和来源变化保护经隔离服务测试；不是完整法定引擎或客户数据验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/payroll-tests-20261029.tap",
+      "tests/hr-payroll-settlement.test.ts:170",
+      "tests/hr-payroll-settlement.test.ts:241"
+    ]
+  }
+}

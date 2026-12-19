@@ -1,0 +1,119 @@
+{
+  "candidate": "candidate3",
+  "productionBuildManifest": "4bb42519252fbe5982ada6ddabb8bd148cf68ca283d4fc3ad36367adf1e6ab45",
+  "scope": "Independent review reproductions and fixed-source service regressions; all databases are isolated synthetic fixtures, never the candidate service database",
+  "findings": [
+    {
+      "id": "AR01",
+      "trigger": "Original wage100000, actual payment60000, approved revaluation50000 leaves P0/R10000; delete only its original obligation while preserving the lineage.",
+      "before": "Operations incorrectly returned unpaid40000. Bank candidate read also succeeded instead of failing closed. Direct original detail and payment1 already rejected.",
+      "fix": "Operations and bank adoption sets now include lineage originalPayrollId, forcing verified currentObligation capture.",
+      "verification": "SQLite and actual local D1 reject with the specific HrError409 frozen-valuation failure; arbitrary exceptions cannot pass."
+    },
+    {
+      "id": "AR02/AR04",
+      "trigger": "A real authorized adjustment withdrawal is interleaved after the outer original-payroll disclosure query or at the inner original-payroll final authorization query.",
+      "before": "The original V3 response retained paid/full settlement values including recoverable10000 after withdrawal.",
+      "fix": "Employee visibility and hidden approved adjustments use one disclosure predicate; original payment/settlement fields are derived consistently after final reads from a fresh captured settlement.",
+      "verification": "Both deterministic SQLite hooks must actually fire, the publication is confirmed withdrawn, and current money becomes unavailable with null numbers. No mock response is substituted."
+    },
+    {
+      "id": "AR03",
+      "trigger": "Two same-company/same-person originals A/B with returns5000/10000; corrupt only A return.caseId to B while its lineageId remains A; request exact A return reversal with B lineageVersion.",
+      "before": "The command succeeded and changed business facts across the two chains.",
+      "fix": "Return, case and lineage identity are validated before preparation and guarded atomically with original financial/link fields.",
+      "verification": "SQLite and actual local D1 reject409 and all tracked return, lineage, obligation, obligation-event and receipt tables remain byte-equivalent before/after the failed command."
+    }
+  ],
+  "commands": [
+    {
+      "command": "pnpm exec tsx --test tests/hr-payroll-adjustment-read-review.test.ts",
+      "provider": "sqlite",
+      "passed": 4,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "command": "HR_PAYROLL_ADJUSTMENT_READ_REVIEW_D1=1 pnpm exec tsx --test --test-name-pattern='AR0[13]' tests/hr-payroll-adjustment-read-review.test.ts",
+      "provider": "actual-local-workerd-d1",
+      "passed": 2,
+      "failed": 0,
+      "exitCode": 0
+    }
+  ],
+  "inputIntegrity": {
+    "productionFiles": 996,
+    "testAndTransitiveImports": 6,
+    "beforeAndAfterIdentical": true
+  },
+  "historicalEvidence": "Pre-fix failures are preserved as exploratory review evidence, not relabelled as passing C1/C2 candidate executions. The first bank diagnostic used the wrong display-field name and omitted its amount; its successful read is the finding, while later strict fixed tests verify the intended rejection.",
+  "nativeWebVerified": false,
+  "secretScan": "Exact private passwords, cookies and emails absent; private fixtures excluded",
+  "files": [
+    {
+      "file": "web-read-review-first.txt",
+      "size": 2638,
+      "sha256": "25af3dd023dbcb0c589449dd83d3040b135ee93a4ebae2b7bde086717755484d"
+    },
+    {
+      "file": "web-read-review-first-executed.ts.txt",
+      "size": 5648,
+      "sha256": "37721e420bb675ce6fbe0b2bd65709abef6b5eb0ad3c3a95d831ca513383f378"
+    },
+    {
+      "file": "web-read-review-second.txt",
+      "size": 2559,
+      "sha256": "25dfccc41d38222c98f84af0633ff74593ef53678f8def657c0a76fac46ecd3a"
+    },
+    {
+      "file": "web-read-review-cash-first.txt",
+      "size": 1111,
+      "sha256": "7d7b481e4e896b28bdd2ef0e1a27e8098a6a2674d2d07db66e133f00af514498"
+    },
+    {
+      "file": "web-read-review-cash-first-executed.ts.txt",
+      "size": 10909,
+      "sha256": "32f157ebd9ff5eaf1219cb3f1c47666e1fc2eb92f7e54ad762f0384f456ff8e7"
+    },
+    {
+      "file": "web-read-review-fixed-projections.txt",
+      "size": 786,
+      "sha256": "017453e08e55ffceba2d40c16ea7649b29f13d011f6fa532b3deb83b037cbb0b"
+    },
+    {
+      "file": "web-read-review-c3-sqlite.txt",
+      "size": 995,
+      "sha256": "0c23bcb90d634597344888e1e02edd8b11fe92d09abd0f7ed1fdc51211b66ea6"
+    },
+    {
+      "file": "web-read-review-c3-d1.txt",
+      "size": 561,
+      "sha256": "df6b4e229d1ee7964e77ecb184c2175094d8983bd58b43b4329dff2f54d3a5b8"
+    },
+    {
+      "file": "web-review-c3-inputs-before.json",
+      "size": 150200,
+      "sha256": "7bbde1c60ff8f112100a1fbc1fa9b45bc09585f0a8f6914b017d1d221c1cdcdd"
+    },
+    {
+      "file": "web-review-c3-inputs-verified.json",
+      "size": 198,
+      "sha256": "b11922607f440137ed887634bb1fed73cd767113e8e967c48e6bdae0325a4582"
+    },
+    {
+      "file": "web-review-c3-test-imports-before.json",
+      "size": 1103,
+      "sha256": "fcbea3c805470f616fc59cd0419d356d264856e3851e85d8a8d3dac313258c75"
+    },
+    {
+      "file": "web-review-c3-test-imports-verified.json",
+      "size": 170,
+      "sha256": "2e054c89949f408689b30c3f35c8d756f499d3f0d67e9736a2dfafa84aa1116d"
+    },
+    {
+      "file": "executed-final-review.test.ts.txt",
+      "size": 13935,
+      "sha256": "11caa3f998e07049e93f4841bdd4044a8ffb6dd0695f6a8f9bd7abded75ac304"
+    }
+  ]
+}

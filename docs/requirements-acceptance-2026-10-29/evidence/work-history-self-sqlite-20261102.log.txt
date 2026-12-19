@@ -1,0 +1,26 @@
+✔ own work history is paged, tenant-scoped, minimal and revoked sessions cannot read (805.9128ms)
+✔ own work history HTTP rejects other tenants and arbitrary person parameters (13463.9556ms)
+✔ exact contact lookup reaches an older record without crossing tenant or person boundaries (1362.3852ms)
+✔ profile notices are opt-in, role scoped, privacy minimal and disappear when access changes (3877.8314ms)
+✔ a profile notice cannot be marked read after concurrent approval (475.078ms)
+✔ an employee with HR permissions does not receive their own review notice (362.2106ms)
+✔ profile inbox does not return or persist data after session revocation during the request (344.3588ms)
+✔ a rejected contact request creates an important private result for its applicant (305.6983ms)
+✔ clearing an existing contact field requires independent approval (277.3053ms)
+✔ contact request is unchanged until independent approval, with role and tenant boundaries (596.8703ms)
+✔ stale data, revoked permissions and concurrent decisions cannot overwrite profile (446.9742ms)
+✔ concurrent idempotent submissions produce one request and stale submissions roll back (923.987ms)
+✔ unversioned contact changes block approval and damaged requests can be rejected (302.8097ms)
+✔ revoked session blocks submission, sensitive reads, approval and receipt recovery (494.7336ms)
+✔ profile change HTTP enforces identity, tenant, independent review and CSRF (2402.4514ms)
+✔ review queue keyset pagination is stable when timestamps are equal (350.5639ms)
+✔ relinked employee cannot recover another profile receipt and prior request cannot be approved (317.4655ms)
+✔ review snapshot changes and mid-transaction reason changes prevent approval (298.8397ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44435.2551

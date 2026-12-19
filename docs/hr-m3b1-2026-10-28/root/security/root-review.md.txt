@@ -1,0 +1,17 @@
+# M3B1 根任务增量人工审查
+
+范围为根任务负责的实际日期保护、旧客户端门禁、现代财务工作台桥接及对应测试。各方业务/Web/Android 文件另由所属代理审查，提交前仍须执行统一 worktree 与 staged 扫描。本记录不替代生产攻击测试。
+
+| 文件组 | 可达路径及结论 |
+| --- | --- |
+| payroll-windows/protection、operations/time-adoption、payroll-settlement/leave-adoption | 公司、人员、approved 状态与实际 window 关系都在相关子查询内校验。所有外部日期/ID均参数绑定，批量日期作为有界 JSON 参数使用，不拼 SQL 字符串。旧整月仍按真实月保护；新窗口按实际覆盖及 wholeBusinessDate/wholeActualDates/wholeSourceDates 保护，postingMonth 不能扩张或规避保护。缺旧依赖字段采用保守次日保护。读预检与最终 atomic guard 同谓词。 |
+| attendance/corrections、time-batches/shared、roster/protection | 保留已提交/批准工时和来源锁，替换的仅是错误整入账月工资判据。批量逐人员/日期匹配，公司隔离和角色检查由原入口保留。预检之后批准工资仍由 atomic guard 阻止整个写入；无法只完成部分人员。排班 read 的 JSON protectedDates 是服务端 SQL 生成，不是客户端载荷。 |
+| leave-entitlements/revocations | 假期实际覆盖、完整采用依赖和本次确实产生的退款日期分别检查；entitlement_lots 与已关闭旧余额的退款时点保持原政策事实。列表能力和实际决定使用一致条件。原额度/版本守卫和退款流水仍在同一原子批次内，不能因改入账月绕过，也不会仅因无关月份工资阻止合法退款。 |
+| mobile、payslip-read | V1 门禁位于原授权范围内，集合检查覆盖完整过滤结果而非首屏，查询前后复查；未发布或他人工资不会因升级码泄露存在性。精确旧 HTML 先 requirePayrollRead 管理权限，再拒绝无法忠实表示的窗口。新表示不扩大旧 HTML 员工权限。 |
+| routes/api/hr/workspace、workspace/state/types/finance/source-actions、lib/hr-payroll-workspace | GET 在原身份/公司鉴权后严格验证 windows_v2 协商；该标记只影响工资表示，不授予财务权限。新缓存key隔离表示。新窗口显示实际起止与入账月，跳转固定站内路由并 URLSearchParams 编码。旧工资原动作保留，新工资进入V2动作门禁，不把半月送旧HTML或旧审批接口。React文本渲染，无raw HTML或外部URL。 |
+| time-batch-errors | 仅匹配更新后的精确业务消息并本地化，无通用异常原文暴露。 |
+| tests | 来源、跨夜、真实窗口、余额退款、old/V2与容量断言真实验证服务行为。大规模synthetic来源明确标识，不伪称真人或真实银行数据。修正旧提示regex不放松状态/零写入断言；0014链补齐并继续断言新表为空和旧事实不变。 |
+
+已复核相关路由认证、CSRF、体积限制及异常响应；没引入新依赖、外部发送、环境凭据或动态网络地址。公开证据只包含合成测试及hash；本地DB、session、密码和私有fixture不得加入提交。
+
+在上述增量范围，未发现尚未处理的可达 HIGH/MEDIUM 问题。最终扫描、输入对应和两端实际验收由根汇总分别记录，不能把本表当作完整M1–M6验收。

@@ -1,0 +1,77 @@
+✔ server input draft and per-person overrides persist; saved time input survives later common template changes (228.0434ms)
+✔ selection rejects duplicates and cross-company employees and treats percent search literally (191.3669ms)
+✔ concurrent same-key creation captures one durable batch and different payload is rejected (102.1662ms)
+✔ concurrent unit replay and receipt recovery return the same targets and exactly one audit per saved row (167.5703ms)
+✔ template update invalidates an old unit manifest without creating any targets (143.1366ms)
+✔ incomplete input yields a durable blocked receipt; corrected complete overrides recover without fake zero time (218.6687ms)
+✔ external time edits require explicit refresh; refresh preserves current numbers and submission does not restore old values (221.7898ms)
+✖ membership revocation and dated assignment loss block execution; unavailable row can only be excluded (190.1609ms)
+✔ cancel versus save has one CAS winner and cancellation never deletes committed time (130.9329ms)
+✔ prepared manual write cannot bypass payroll approved after preflight; approve and reject also freeze (134.486ms)
+✔ invalid minutes and wrong-day intervals are blocked while explicit zero and 24:00 boundary retain exact intent (241.9817ms)
+✖ database constraints reject accidental target rebinding and input-stage fake success (80.8358ms)
+✖ C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-time-batches.test.ts (10787.0688ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 10
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20431.6492
+
+✖ failing tests:
+
+test at tests\hr-time-batches.test.ts:1:10868
+✖ membership revocation and dated assignment loss block execution; unavailable row can only be excluded (190.1609ms)
+  Error [HrError]: Record changed. Reload before saving.
+      at expectedVersion (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\persistence.ts:68:11)
+      at administrationCommands (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\administration-commands.ts:215:5)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-time-batches.test.ts:101:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }
+
+test at tests\hr-time-batches.test.ts:1:14546
+✖ database constraints reject accidental target rebinding and input-stage fake success (80.8358ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /constraint/i. Input:
+  
+  'Error: Failed query: update "hr_time_batch_item" set "stage" = ? where "hr_time_batch_item"."id" = ?\n' +
+    'params: saved,abf4f3f7-755c-4e64-a971-88488f2a0eab'
+  
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-time-batches.test.ts:124:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Failed query: update "hr_time_batch_item" set "stage" = ? where "hr_time_batch_item"."id" = ?
+    params: saved,abf4f3f7-755c-4e64-a971-88488f2a0eab
+        at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+        at async LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:10)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-time-batches.test.ts:124:2)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+      [cause]: LibsqlError: SQLITE_CONSTRAINT_CHECK: CHECK constraint failed: hr_time_batch_item_target
+          at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+          at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+          at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+          at <anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:199:57)
+          at LibSQLPreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:18)
+          at LibSQLPreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\libsql\session.ts:197:21)
+          at QueryPromise.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\update.ts:443:26)
+          at QueryPromise.execute (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\query-builders\update.ts:459:53)
+          at QueryPromise.then (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\query-promise.ts:31:15) {
+        [cause]: [Object]
+      }
+    },
+    expected: /constraint/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\hr-time-batches.test.ts:1:2776
+✖ C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-time-batches.test.ts (10787.0688ms)
+  [Error: EBUSY: resource busy or locked, unlink 'C:\Users\ADMINI~1\AppData\Local\Temp\workpass-time-batches-ImBxRr\test.db'] { errno: -4082, code: 'EBUSY', syscall: 'unlink', path: 'C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\workpass-time-batches-ImBxRr\\test.db' }

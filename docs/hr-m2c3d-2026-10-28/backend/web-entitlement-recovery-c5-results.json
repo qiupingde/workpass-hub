@@ -1,0 +1,37 @@
+{
+  "candidate": "C5",
+  "upstreamPort": 3148,
+  "artifactManifest": "2aad212c787bc3d0f629aa1c585bbd370e6e5a45378ea957021fcb9357c97c3c",
+  "proxyPort": 3118,
+  "proxyPid": 88676,
+  "proxyStopped": true,
+  "outcome": "passed_transport_database_and_reported_ui_recovery",
+  "businessWritesByVerifier": false,
+  "transportAndDatabaseProof": "Two successful POSTs have identical request-key/body/result hashes. One exact grant lot, source claim, grant event, operation receipt and audit. Receipt body truncated once only after real success; actual server403 forwarded unchanged.",
+  "webObservationReportedBy": "product_audit",
+  "webObservation": "grant response truncated -> unknown panel; receipt body truncated -> visible error and retained panel; HR revoked v4 -> actual403 and visible private state cleared; reload while revoked; restored v5 -> reload retained unknown envelope; direct Retry unchanged returned same grant and cleared pending. Screenshots47-51 are owned by Web report.",
+  "scope": "Synthetic Web company/primary/day-policy/new reference C3D-WEB-UNKNOWN-GRANT-C5 only; no credentials/body/raw keys logged.",
+  "previousAttempt": "C4 failed client recovery after permission restoration; preserved separately, not counted as this successful replay.",
+  "files": [
+    {
+      "path": "web-entitlement-recovery-proxy-c5.cjs.txt",
+      "sha256": "4ce86e80c8d4b2469a5296fea5c9d693179a087f1127d70064599ad750bff154",
+      "bytes": 8198
+    },
+    {
+      "path": "web-entitlement-recovery-proxy-c5.ndjson",
+      "sha256": "69625cbe449f1086cead2e97db03c0947af374828d059550c75b4116d1f2519a",
+      "bytes": 2307
+    },
+    {
+      "path": "verify-web-entitlement-recovery-c5.py.txt",
+      "sha256": "8a695af18f9873ef3f8ec3b8f1c99b162384a175b1c8fedda9d296130599dbed",
+      "bytes": 6033
+    },
+    {
+      "path": "web-entitlement-recovery-proof-c5-final.json",
+      "sha256": "e3fc6fb832c193d6b225c63b70d59b7b79c446f800736102911ff7c99b6b0db6",
+      "bytes": 1826
+    }
+  ]
+}

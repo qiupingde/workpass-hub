@@ -1,0 +1,688 @@
+{
+  "baselineCommit": "0fab8b471771d6f56a6d6e4e954d36057c5bfe14",
+  "scope": "S23-S32",
+  "items": [
+    {
+      "id": "S23",
+      "title": "银行工资文件导出",
+      "source": {
+        "id": "S23",
+        "filename": "微信图片_20261026105153_49_2.png",
+        "width": 1794,
+        "height": 892,
+        "sha256": "17d3ca838f783b27aa5dd2b245b1837c4e1c9695e29a16834f46c0c83d0c764f",
+        "groups": "BNK",
+        "path": "materials/competitor-screenshots/微信图片_20261026105153_49_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "partial-working-tree",
+      "visibleFeatures": [
+        "必填值日、银行/分行代码、付款账号和账户名称；GIRO普通/快速等渠道选项。",
+        "按员工勾选与搜索；支持部门、组别、职位、类别、工资组等筛选。",
+        "标准/旧版/新版文件格式与导出按钮；截图顶部标题裁切，不能仅凭裁切标题确定全部银行规范。"
+      ],
+      "currentImplementation": [
+        "已提交基线仅有人工工资与付款。另一个用户Task已在当前未提交工作区加入银行目录、公司规范、加密收款账户、付款批次、导出原件、在途预留及人工对账；最终运行验证见总览。",
+        "当前工作区声明式CSV/定长模板可配置字段/编码/换行；UOB旧版3.04和Maybank 2018子集有专用序列化代码和启用确认。这里仅记静态实现，不代表现行银行认可。"
+      ],
+      "gaps": [
+        "七组银行当前格式均需当期规范/确认；不能把通用可配置模板记作七家全部兼容。",
+        "员工部门/工资组等组织筛选、自动银行回执解析及部分金额退回尚未实现；银行实际收款未联调。"
+      ],
+      "consistencyRequirements": [
+        "净薪=收入−其他扣款−预支抵扣；可新增付款=净薪−已付−银行在途预留。导出/提交不能增加已付。",
+        "批次必须冻结批准工资、收款账户和格式版本；取消/更正必须说明银行端状态，不能释放仍可能执行的指令。",
+        "组织筛选只改变候选集合；权限、付款余额与已批准状态仍须由服务端逐人验证。"
+      ],
+      "notProvableFromScreenshot": [
+        "图片不能证明字节格式、当前cut-off、费用、银行开通条件或实际支付成功。"
+      ],
+      "checkpointIds": [
+        "BNK-001",
+        "BNK-003",
+        "BNK-004",
+        "BNK-005",
+        "BNK-006",
+        "BNK-007",
+        "BNK-010",
+        "BNK-012",
+        "BNK-018"
+      ],
+      "relatedScreens": [],
+      "codeEvidence": [
+        {
+          "path": "src/config/hr/bank-export.ts",
+          "line": 1,
+          "purpose": "七银行目录、待银行确认状态及格式契约",
+          "sha256": "6855d1b9ceb9a619af34a459a39336b19225bb2b12b6ec10006b644e29d3286f",
+          "baselineSha256": null,
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/config/db/hr-bank-export-schema.ts",
+          "line": 23,
+          "purpose": "付款配置、收款人、批次和项目实体",
+          "sha256": "77e8b6048ae75da6977909f488850f6614bfa301d4ab3ffd89f8c483c3420f66",
+          "baselineSha256": null,
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/modules/hr/bank-export/service.ts",
+          "line": 119,
+          "purpose": "服务端命令、预留、导出与逐项人工对账",
+          "sha256": "d017582b11a528d59403d9fcd5ae2d10ed6cbab1cd68b810e2537b4a49f9b572",
+          "baselineSha256": null,
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/blocks/hr/bank-export-workspace/profile-form.tsx",
+          "line": 1,
+          "purpose": "配置与启用界面",
+          "sha256": "bda8208a1b77a8b47ee25d816fd55c2bcbb7f1585e863c7328f948304734e9e7",
+          "baselineSha256": null,
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/modules/hr/operations/payment-commands.ts",
+          "line": 64,
+          "purpose": "新增手工付款与银行预留共用金额约束",
+          "sha256": "b23512500723e1d02f192e70ec808615209ff70f0ab3289e967e0aeed6f545af",
+          "baselineSha256": "0a501fc303751bab4dde794ec2900fbb5efef6ea0799ee12b1fa87e10ae34238",
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S24",
+      "title": "入离职向导字段配置",
+      "source": {
+        "id": "S24",
+        "filename": "微信图片_20261026105423_51_2.png",
+        "width": 1801,
+        "height": 894,
+        "sha256": "4d29e8cf808966630e31472a60a60af333fb4beff5cd2abb2fbb8e3b5b36fe1c",
+        "groups": "EMP DOC",
+        "path": "materials/competitor-screenshots/微信图片_20261026105423_51_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "partial",
+      "visibleFeatures": [
+        "介绍→字段属性→清单设置→完成的设置向导；必填复选框、自动保存说明、自定义字段链接。",
+        "基础、配偶、国内/海外地址、紧急联系人、教育、工作经历、银行字段分组；取消必填仍允许候选人选择填写。"
+      ],
+      "currentImplementation": [
+        "现有建档草稿、身份/申请核对、资料清单、明确延期理由和提交门槛；固定基础字段及detailsJson可存部分扩展资料。"
+      ],
+      "gaps": [
+        "无公司级必填/可选字段编辑器、字段配置版本、自定义字段结构及完整入离职流程；JSON扩展槽不等于可配置表单。",
+        "配偶、地址、紧急联系人和工作经历等结构化界面未全覆盖。"
+      ],
+      "consistencyRequirements": [
+        "字段必填策略应冻结于已提交申请，发布新版后不应令旧申请突然不合格。",
+        "离职应协调雇佣、权限、未结考勤/请假、最后工资和付款；目前分散实体不能证明该闭环已完成。"
+      ],
+      "notProvableFromScreenshot": [
+        "截图未展示条件必填、版本发布、草稿自动保存失败、访问权限和离职审批规则。"
+      ],
+      "checkpointIds": ["EMP-004", "EMP-005", "EMP-016"],
+      "relatedScreens": [],
+      "codeEvidence": [
+        {
+          "path": "src/modules/hr/onboarding.ts",
+          "line": 216,
+          "purpose": "固定提交前资料核对规则",
+          "sha256": "f1b8ac3b7bcd56465cee7ab9c792884d704bbf0c6befcb68f2297ed31d0cb8f2",
+          "baselineSha256": "ce84cba3fbabd4675e8594a960deffc6880a4664f2312925ac3dadea62acedff",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/blocks/hr/workspace/PersonnelForms.tsx",
+          "line": 24,
+          "purpose": "当前人员及档案表单",
+          "sha256": "11ff66cb2deddbe09d1fd4a11eb103d15871c77f7e8096848aa9c655779166f4",
+          "baselineSha256": "0cb29899a394ee6393b989790a1f64e0adb37959909e7ca20502577fc673f32e",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/config/db/hr-core-schema.ts",
+          "line": 41,
+          "purpose": "人员与扩展资料结构",
+          "sha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "baselineSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S25",
+      "title": "工资、雇佣身份和发放比例",
+      "source": {
+        "id": "S25",
+        "filename": "微信图片_20261026105733_52_2.png",
+        "width": 1764,
+        "height": 813,
+        "sha256": "32da17667f771a1e945d160f1f4cb7de8a3aa97d2382460b0f425b49258aeea2",
+        "groups": "EMP PAY BNK",
+        "path": "materials/competitor-screenshots/微信图片_20261026105733_52_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "partial",
+      "visibleFeatures": [
+        "工资总额/币种/组成；每月两次发薪可使用百分比或固定数额的说明。",
+        "雇主CPF、雇佣类型、身份证件类型、NRIC/WP/FIN字段。",
+        "BANK GIRO1/2、CASH、CHEQUE1/2多行分配；银行/分行/账号/百分比；保存后按比例排序说明。"
+      ],
+      "currentImplementation": [
+        "公司CPF号与SGD、人员FIN/WP、IPA声明工资条款、人工工资行和付款方式已存在。",
+        "新增银行工作区当前每公司每人一个收款人账户；该唯一键不支持截图的多账户分配。"
+      ],
+      "gaps": [
+        "固定额/比例多渠道发放、同月两次发薪/明确月中月末期间、统一身份证件类型、NRIC专用字段未覆盖。",
+        "个人工资配置→版本化工资计算→多笔支付指令的联动未完成。"
+      ],
+      "consistencyRequirements": [
+        "同一工资的所有分配金额必须精确合计净薪；百分比总和、分币尾差归属与固定额优先级需确定并测试。",
+        "修改收款账户应影响未来新批次，不能改写已经导出批次。"
+      ],
+      "notProvableFromScreenshot": [
+        "截图不证明比例合计100%校验、账户真伪校验、尾差规则或双发薪周期法律口径。"
+      ],
+      "checkpointIds": ["BNK-002", "EMP-014", "PAY-006", "PAY-023"],
+      "relatedScreens": ["S26"],
+      "codeEvidence": [
+        {
+          "path": "src/config/db/hr-core-schema.ts",
+          "line": 16,
+          "purpose": "公司CPF/币种与人员身份字段",
+          "sha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "baselineSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/modules/hr/onboarding.ts",
+          "line": 576,
+          "purpose": "IPA声明工资条款",
+          "sha256": "f1b8ac3b7bcd56465cee7ab9c792884d704bbf0c6befcb68f2297ed31d0cb8f2",
+          "baselineSha256": "ce84cba3fbabd4675e8594a960deffc6880a4664f2312925ac3dadea62acedff",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/modules/hr/operations/payroll-commands.ts",
+          "line": 63,
+          "purpose": "人工工资单命令",
+          "sha256": "e07585575d47fe8919694a1cf3b7d8c9d62892001a0263030c9880706ce3da10",
+          "baselineSha256": "964c60d15343bc2e12b53a4ac120f18cb38b4e47ef3016f2382b6e58584c2b08",
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/config/db/hr-bank-export-schema.ts",
+          "line": 57,
+          "purpose": "当前一人一个收款人账户",
+          "sha256": "77e8b6048ae75da6977909f488850f6614bfa301d4ab3ffd89f8c483c3420f66",
+          "baselineSha256": null,
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S26",
+      "title": "工资发放分配的更新/取消",
+      "source": {
+        "id": "S26",
+        "filename": "微信图片_20261026105826_53_2.png",
+        "width": 1742,
+        "height": 731,
+        "sha256": "925a8fd3bce7eb4ed14f477ef35aac59d2e23c598ed51770c71f40434cb4ad3a",
+        "groups": "BNK",
+        "path": "materials/competitor-screenshots/微信图片_20261026105826_53_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "partial",
+      "visibleFeatures": [
+        "S25下半部续图：雇主CPF、雇佣/身份证类型及银行/现金/支票比例表；必填提示和UPDATE/CANCEL。"
+      ],
+      "currentImplementation": [
+        "现有人员、档案及工资表单可修改/取消；银行工作区可维护单一收款人。不能把相同按钮视为此分配模型已实现。"
+      ],
+      "gaps": [
+        "截图对应的多账户工资分配保存与校验未做；这是S25同一模块的补充证据，不重复计算独立模块。"
+      ],
+      "consistencyRequirements": [
+        "取消编辑不得留下部分银行/比例变更；并发保存应有版本冲突。",
+        "排序仅为显示，不能改变金额归属或重排导致账户错配。"
+      ],
+      "notProvableFromScreenshot": [
+        "截图仅显示动作入口，不能证明提交原子性、审批和校验实现。"
+      ],
+      "checkpointIds": ["BNK-002", "PAY-023"],
+      "relatedScreens": ["S25"],
+      "codeEvidence": [
+        {
+          "path": "src/config/db/hr-bank-export-schema.ts",
+          "line": 57,
+          "purpose": "单一收款人结构",
+          "sha256": "77e8b6048ae75da6977909f488850f6614bfa301d4ab3ffd89f8c483c3420f66",
+          "baselineSha256": null,
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/blocks/hr/workspace/PersonnelForms.tsx",
+          "line": 24,
+          "purpose": "当前基础表单边界",
+          "sha256": "11ff66cb2deddbe09d1fd4a11eb103d15871c77f7e8096848aa9c655779166f4",
+          "baselineSha256": "0cb29899a394ee6393b989790a1f64e0adb37959909e7ca20502577fc673f32e",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S27",
+      "title": "CPF在线提交、文件及历史",
+      "source": {
+        "id": "S27",
+        "filename": "微信图片_20261026105857_54_2.png",
+        "width": 1325,
+        "height": 877,
+        "sha256": "ca8a31be36f983e5fb4caadc4c51d86cbe4ccd18baceb26edaf8f8684b820b8e",
+        "groups": "INT PAY",
+        "path": "materials/competitor-screenshots/微信图片_20261026105857_54_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "missing",
+      "visibleFeatures": [
+        "在线提交/历史；缴费类型、公司、雇主CPF号、通知代码、缴费年月、利息。",
+        "月末/月中/奖金选择；CPF文件格式与EZPay选项；提交者证件、扣款/PayNow/MEPS与日期。",
+        "员工搜索、勾选及组织分组筛选。"
+      ],
+      "currentImplementation": [
+        "仅公司CPF号码等基础资料和手工工资数据可对应；现有银行工资文件不是CPF缴费文件。"
+      ],
+      "gaps": [
+        "CPF工资分类/年度月度上限计算、缴费批次、提交文件、官方提交、历史状态及回执未实现。"
+      ],
+      "consistencyRequirements": [
+        "OW/AW/TW、雇主与员工缴费要分开；不能把总工资与普通工资重复累加。",
+        "工资批准、CPF生成、已提交、已接受和已支付须分别建状态；重试不可重复缴费。"
+      ],
+      "notProvableFromScreenshot": [
+        "当前官方费率/上限/格式/通道不能由图片确定；本轮不把图中文字作为现行政策结论。"
+      ],
+      "checkpointIds": ["INT-001"],
+      "relatedScreens": ["S20", "S21"],
+      "codeEvidence": [
+        {
+          "path": "src/config/db/hr-core-schema.ts",
+          "line": 16,
+          "purpose": "CPF号码仅为公司字段",
+          "sha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "baselineSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/modules/hr/operations/payroll-commands.ts",
+          "line": 63,
+          "purpose": "当前手工工资模型",
+          "sha256": "e07585575d47fe8919694a1cf3b7d8c9d62892001a0263030c9880706ce3da10",
+          "baselineSha256": "964c60d15343bc2e12b53a4ac120f18cb38b4e47ef3016f2382b6e58584c2b08",
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/routes/api/hr/integrations.ts",
+          "line": 1,
+          "purpose": "集成能力边界与未开启写入",
+          "sha256": "f4f38052f273642d952273e4d05624408167f8106a917d6288c62b70745a0df0",
+          "baselineSha256": "2265e9269e7f9b3c6d33d05e47c426154bae3f4eaa72f6b79503531efdf2e615",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S28",
+      "title": "MOM员工资料校验与申报（具体服务归属待确认）",
+      "source": {
+        "id": "S28",
+        "filename": "微信图片_20261026110211_57_2.png",
+        "width": 1835,
+        "height": 860,
+        "sha256": "19623887b50de25627a344a0a19e161f92dc2f7841c2e659fc1fa55890c9b742",
+        "groups": "INT EMP",
+        "path": "materials/competitor-screenshots/微信图片_20261026110211_57_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "missing",
+      "visibleFeatures": [
+        "在线提交/历史、公司UEN；导入与填写/验证页签。",
+        "员工表格含主要职责、职业组、雇员类别、付款模式、场所类型、邮编、街道、PWM职级等必填字段。",
+        "黄色说明列出其接口不接受的若干字段；这里只记录截图声明。"
+      ],
+      "currentImplementation": [
+        "已有内部WP/IPA申请、资料与状态记录，公司UEN/雇主字段；integration接口明确live=false、写入501。"
+      ],
+      "gaps": [
+        "MOM专用字段和枚举、导入映射/行级错误、官方提交/回执历史未做；内部标记批准不是官方核验。",
+        "原INT-002将OED等资料申报列为独立模块；图中具体MOM服务归属需核实，不能按WP/IPA申请界面处理。"
+      ],
+      "consistencyRequirements": [
+        "员工资料/OED等申报应有独立数据快照与申报批次；现有WP申请快照只是可参考的设计模式，不能直接充当对应实体。人工状态、官方回执和最后查询时间应分开。",
+        "不能将同名字段盲映射，不同申报目的的字段/枚举由目标接口定义。"
+      ],
+      "notProvableFromScreenshot": [
+        "图片不证明现行MOM接口合同、API可得性、身份认证或提交权限。"
+      ],
+      "checkpointIds": ["INT-002"],
+      "relatedScreens": [],
+      "codeEvidence": [
+        {
+          "path": "src/config/db/hr-core-schema.ts",
+          "line": 67,
+          "purpose": "内部申请与官方状态记录字段",
+          "sha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "baselineSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/config/db/hr-core-schema.ts",
+          "line": 92,
+          "purpose": "现有WP申请快照，仅供设计参考，并非员工资料申报实体",
+          "sha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "baselineSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/routes/api/hr/integrations.ts",
+          "line": 1,
+          "purpose": "官方集成尚未启用",
+          "sha256": "f4f38052f273642d952273e4d05624408167f8106a917d6288c62b70745a0df0",
+          "baselineSha256": "2265e9269e7f9b3c6d33d05e47c426154bae3f4eaa72f6b79503531efdf2e615",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S29",
+      "title": "实施、数据迁移、培训与支持",
+      "source": {
+        "id": "S29",
+        "filename": "微信图片_20261026110330_58_2.png",
+        "width": 1226,
+        "height": 758,
+        "sha256": "f61967a53c56d99d73a77b4d9f324ee65c1863b9e2fcd929813f73407cc76894",
+        "groups": "OPS",
+        "path": "materials/competitor-screenshots/微信图片_20261026110330_58_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "delivery-gap",
+      "visibleFeatures": [
+        "销售确认后配置专门支持/实施人员，远程协助，再交接；实施前沟通、迁移、培训及后续讨论。"
+      ],
+      "currentImplementation": [
+        "仓库有部署、测试与使用说明，可以作为实施材料；尚无真实客户迁移演练、培训签到或支持交接验收。"
+      ],
+      "gaps": [
+        "该图属于服务和交付承诺，应有迁移模板/演练/回滚、培训材料、支持渠道和交接记录；不是新增一个按钮即可对应。"
+      ],
+      "consistencyRequirements": [
+        "迁移必须校验人员去重、期初假额、未结预支、工资和付款余额一致；上线前后对账并保留迁移批次。"
+      ],
+      "notProvableFromScreenshot": [
+        "图中营销描述不证明我们已提供相同人员配置、服务时效或协议。"
+      ],
+      "checkpointIds": ["OPS-001", "OPS-002", "OPS-003"],
+      "relatedScreens": [],
+      "codeEvidence": [
+        {
+          "path": "docs/qa-2026-10-26/TEST-EVIDENCE.md",
+          "line": 1,
+          "purpose": "上一轮测试交付，仅证明所列本地场景",
+          "sha256": "6e1b5ac5ca8c2ba2d2eff65f94287718f06835296289224b84ff7bd2910086e5",
+          "baselineSha256": "6e1b5ac5ca8c2ba2d2eff65f94287718f06835296289224b84ff7bd2910086e5",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "HR-README.md",
+          "line": 1,
+          "purpose": "当前项目说明而非客户服务履约证据",
+          "sha256": "5fb5dc00696ed84ef9e668fa2a0543fb1e591a3ce44399eab952465160e8751a",
+          "baselineSha256": "5fb5dc00696ed84ef9e668fa2a0543fb1e591a3ce44399eab952465160e8751a",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S30",
+      "title": "按人员的项目工时成本报表",
+      "source": {
+        "id": "S30",
+        "filename": "微信图片_20261026111358_59_2.png",
+        "width": 1282,
+        "height": 899,
+        "sha256": "6597b32c405d603775a9db532c540cabeeb16ad6d195e57386ee78a851972735",
+        "groups": "COST ATT PAY",
+        "path": "materials/competitor-screenshots/微信图片_20261026111358_59_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "missing",
+      "visibleFeatures": [
+        "时间范围/生成时间/页码；项目→工作组→工作→员工→日期的层级。",
+        "普通工时、OT 1.0/1.5/2.0/3.0/Flat、费率、普通/分档加班金额及合计；员工/工作/工作组/项目小计。"
+      ],
+      "currentImplementation": [
+        "当前有工地、日期分配、分钟制普通/单一加班工时及手工工资；没有该报表的作业层级、分档工时与成本费率。"
+      ],
+      "gaps": [
+        "项目/作业/工作组、按日期生效费率、多档OT和成本分摊报表未实现。"
+      ],
+      "consistencyRequirements": [
+        "报表工时必须说明批准状态、时区、日期归属、费率版本与舍入粒度；层级小计应可下钻到原始行。",
+        "原图部分日期行显示的工时合计可超过24小时，不能直接作为单人单日日钟上限样例；须先明确是否累积/导入/多班聚合，不能机械复刻。"
+      ],
+      "notProvableFromScreenshot": [
+        "图片未提供原始打卡和报表算法，无法仅靠显示值验证每项来源真实性。"
+      ],
+      "checkpointIds": [
+        "COST-001",
+        "COST-002",
+        "COST-003",
+        "COST-005",
+        "COST-006"
+      ],
+      "relatedScreens": ["S31"],
+      "codeEvidence": [
+        {
+          "path": "src/config/db/hr-core-schema.ts",
+          "line": 118,
+          "purpose": "工地与日期分配非作业成本层级",
+          "sha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "baselineSha256": "287be00eb03cd81e6041b2314f6891c9e400ef941ed938a11e275a749e6dfcbc",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        },
+        {
+          "path": "src/config/db/hr-operations-schema.ts",
+          "line": 13,
+          "purpose": "普通/单档OT分钟制工时",
+          "sha256": "1b7b5e19253238c3d5a312f5f176b984b9d7cc99638e49435c14f04df4fe04aa",
+          "baselineSha256": "4c97f95252e1a4d7d7f043eedd11128084aedd39f71e8fee93ca7d76fd3e9210",
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/modules/hr/operations/payroll-commands.ts",
+          "line": 63,
+          "purpose": "手工工资与项目成本未建立自动映射",
+          "sha256": "e07585575d47fe8919694a1cf3b7d8c9d62892001a0263030c9880706ce3da10",
+          "baselineSha256": "964c60d15343bc2e12b53a4ac120f18cb38b4e47ef3016f2382b6e58584c2b08",
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S31",
+      "title": "项目成本报表续页与跨项目归集",
+      "source": {
+        "id": "S31",
+        "filename": "微信图片_20261026111358_60_2.png",
+        "width": 1322,
+        "height": 800,
+        "sha256": "271a8a7f7c480f533bc733a6923f739f15ada15ad5bf627352f54df61da741ea",
+        "groups": "COST",
+        "path": "materials/competitor-screenshots/微信图片_20261026111358_60_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "missing",
+      "visibleFeatures": [
+        "S30续页，同一人员可跨项目归集；日期行费率可不同；普通与1.5档加班金额和各层级小计。",
+        "可见两位金额行加总关系一致；未在报告中复制示例人员姓名或金额。"
+      ],
+      "currentImplementation": [
+        "现有工地按人汇总可作为输入；没有同等成本计算与输出。"
+      ],
+      "gaps": [
+        "有效期费率、拆分工时、成本中心和跨项目对账未做；与S30按同一报表族跟踪。"
+      ],
+      "consistencyRequirements": [
+        "分钟转小时与金额舍入应固定在同一层级；显示四舍五入不等于内部精度。",
+        "跨项目合计必须解释未分配工时、雇主成本与工资差额；不应无条件要求项目成本=净发薪。"
+      ],
+      "notProvableFromScreenshot": [
+        "图片不能证明内部小数精度、费率变更历史或是否包含雇主税费。"
+      ],
+      "checkpointIds": ["COST-001", "COST-002", "COST-004", "COST-006"],
+      "relatedScreens": ["S30"],
+      "codeEvidence": [
+        {
+          "path": "src/config/db/hr-operations-schema.ts",
+          "line": 13,
+          "purpose": "当前工时粒度",
+          "sha256": "1b7b5e19253238c3d5a312f5f176b984b9d7cc99638e49435c14f04df4fe04aa",
+          "baselineSha256": "4c97f95252e1a4d7d7f043eedd11128084aedd39f71e8fee93ca7d76fd3e9210",
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        },
+        {
+          "path": "src/modules/hr/operations/payroll-commands.ts",
+          "line": 63,
+          "purpose": "当前工资金额口径",
+          "sha256": "e07585575d47fe8919694a1cf3b7d8c9d62892001a0263030c9880706ce3da10",
+          "baselineSha256": "964c60d15343bc2e12b53a4ac120f18cb38b4e47ef3016f2382b6e58584c2b08",
+          "gitState": "working-tree-change",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": true
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    },
+    {
+      "id": "S32",
+      "title": "奖励计划、功能提升和PSG资格说明",
+      "source": {
+        "id": "S32",
+        "filename": "微信图片_20261026111707_61_2.png",
+        "width": 1752,
+        "height": 586,
+        "sha256": "833fdfab9b07bb51a1a12a4b27ed41e73189831780f2db485e2d3f331b21e4a2",
+        "groups": "OPS",
+        "path": "materials/competitor-screenshots/微信图片_20261026111707_61_2.png",
+        "manifestHashVerified": true
+      },
+      "inspection": "Original image viewed individually at original resolution; 2026-10-26",
+      "status": "delivery-gap",
+      "visibleFeatures": [
+        "表格文字列出Rewards Program、New Features Enhancement和PSG资格条目，附官方资助入口。"
+      ],
+      "currentImplementation": [
+        "没有对应已承诺的奖励计划/客户服务流程或资助资格核验功能；该图应留在商业与交付需求清单。"
+      ],
+      "gaps": [
+        "商业条款、资格确认、供应商资格和申请支持范围待单独定义；不能算HR业务页面已覆盖。"
+      ],
+      "consistencyRequirements": [
+        "产品功能可用、供应商资质、客户资格、申请获批须分别取证；不能由截图推断本项目获批准。"
+      ],
+      "notProvableFromScreenshot": [
+        "该图不是现行法规/资助资格证据；若用于真实销售需另查当期官方条件。本轮不作政策结论。"
+      ],
+      "checkpointIds": ["OPS-004"],
+      "relatedScreens": [],
+      "codeEvidence": [
+        {
+          "path": "HR-README.md",
+          "line": 1,
+          "purpose": "当前项目能力说明，没有该商业承诺",
+          "sha256": "5fb5dc00696ed84ef9e668fa2a0543fb1e591a3ce44399eab952465160e8751a",
+          "baselineSha256": "5fb5dc00696ed84ef9e668fa2a0543fb1e591a3ce44399eab952465160e8751a",
+          "gitState": "same-as-baseline",
+          "evidenceLevel": "static-code",
+          "workingTreeFeature": false
+        }
+      ],
+      "validation": "Screenshot observation and code trace in this audit; earlier QA results are not a re-run; in-progress bank code is not certified bank compatibility."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { api, save, state, step } from './fixture-lib.mjs';
+
+const candidate=process.argv[2], attempt=process.argv[3]??'first';
+assert.match(candidate??'',/^candidate\d+$/);assert.match(attempt,/^[a-z0-9-]+$/);
+const f=state.companies.http,results=[],personId=f?.people.primary.id;
+assert.ok(f?.coreReady);
+const output=`work/m2c3d/http-${candidate}-${attempt}.json`;
+assert.ok(!existsSync(output),'Keep every executed attempt immutable');
+const manifest=JSON.parse(readFileSync(`work/m2c3d/build-${candidate}-manifest.json`,'utf8'));
+async function request(role,path,query,action,data,extra={}){
+  if(action)await new Promise(r=>setTimeout(r,1600));
+  const response=await fetch(`${state.base}/api/hr/${path}`+(action?'':'?'+new URLSearchParams({companyId:f.companyId,...query})),{method:action?'POST':'GET',headers:{Origin:state.base,'Content-Type':'application/json',...(role?{Cookie:state.accounts[role].cookie}:{}),...extra},body:action?JSON.stringify({companyId:f.companyId,action,data}):undefined});
+  return {status:response.status,cache:response.headers.get('cache-control'),body:await response.json()};
+}
+async function read(role,query,path='leave-entitlements'){const r=await request(role,path,query);assert.equal(r.status,200,JSON.stringify(r.body));assert.equal(r.body.code,0);assert.equal(r.cache,'private, no-store');return r.body.data;}
+async function post(role,action,data,path='leave-entitlements'){const r=await request(role,path,null,action,data);assert.equal(r.status,200,JSON.stringify(r.body));assert.equal(r.body.code,0);return r.body.data;}
+async function check(name,fn){try{await fn();results.push({name,passed:true});console.log('PASS '+name);}catch(e){results.push({name,passed:false,error:e.message});throw e;}finally{writeFileSync(output,JSON.stringify({candidate,attempt,scope:'Actual authenticated local HTTP against captured build; synthetic company only',artifactManifest:manifest.artifact.sortedFileManifestSha256,scriptSha256:createHash('sha256').update(readFileSync('work/m2c3d/http-acceptance.mjs')).digest('hex'),results},null,2)+'\n');}}
+const account=id=>read('employee',{view:'account',id});
+const cmd=(key,action,data,role='hr')=>step(f,`${candidate}-${attempt}-${key}`,'leave-entitlements',action,data,role);
+const leave=async id=>(await read('employee',{id},'mobile/leave')).items[0];
+const dayInput={policyId:f.policies.day.id,leaveType:'other',startOn:'2026-12-15',endOn:'2026-12-15',unit:'half_day',halfDay:'am'};
+let pending,approved,revocation,dayBefore,preview,grantResult;
+await check('H01 unauthenticated reads and foreign-origin mutations are rejected',async()=>{
+  assert.equal((await request(null,'leave-entitlements',{view:'configuration'})).status,401);
+  assert.equal((await request('hr','leave-entitlements',null,'grant.preview',{}, {Origin:'https://untrusted.example.test'})).status,403);
+});
+await check('H02 role and exact person/account boundaries precede list totals and management data',async()=>{
+  assert.equal((await read('employee',{view:'configuration'})).canManage,false);
+  for(const q of [{view:'people'},{view:'legacyPolicies',personId},{view:'phSources',personId,holidayOn:'2026-12-25'},{view:'revocations',scope:'review'}])assert.equal((await request('employee','leave-entitlements',q)).status,403);
+  assert.equal((await request('employee','leave-entitlements',{view:'accounts',personId:f.people.other.id})).status,404);
+  assert.equal((await request('employee','leave-entitlements',null,'grant.preview',{})).status,403);
+  const other=JSON.parse(readFileSync('work/m2c3d/web-cases.json','utf8'));
+  assert.equal((await request('hr','leave-entitlements',{companyId:other.companyId,view:'account',id:f.accounts.day})).status,404);
+});
+await check('H03 paginated lots and ledger preserve totals and manager-only reasons remain private',async()=>{
+  for(const view of ['lots','ledger']){
+    const a=await read('employee',{view,accountId:f.accounts.day,page:1,pageSize:20}),b=await read('employee',{view,accountId:f.accounts.day,page:2,pageSize:20});
+    assert.equal(a.total,21);assert.equal(b.total,21);assert.equal(a.items.length,20);assert.equal(b.items.length,1);assert.equal(new Set([...a.items,...b.items].map(x=>x.id)).size,21);
+    assert.ok([...a.items,...b.items].every(x=>x.managementReason===null));
+    if(view==='lots'){const detail=await read('employee',{view:'lot',id:a.items[0].id});assert.equal(detail.applicabilityBasis,null);assert.equal(detail.lot.canReverse,false);assert.equal(detail.lot.source.sourceCurrent,null);}
+  }
+  const c=await read('employee',{view:'cycles',accountId:f.accounts.day});assert.equal(c.items[0].year,2027);assert.equal(c.items[0].carriedTicks,null);assert.equal(c.items[0].carryRule.capTicks,4);
+});
+await check('H04 read-only due accrual and typed day/minute balances are not silently posted',async()=>{
+  const before=await read('employee',{view:'accounts'}),after=await read('employee',{view:'accounts'});assert.deepEqual(after,before);
+  assert.equal(before.items.length,4);const annual=before.items.find(x=>x.id===f.accounts.accrualZh);assert.equal(annual.availableTicks,2);assert.equal(annual.accrualDueTicks,28);assert.equal(annual.unit,'day');
+  assert.equal(before.items.find(x=>x.id===f.accounts.minute).availableTicks,1200);dayBefore=await account(f.accounts.day);assert.equal(dayBefore.availableTicks,42);
+});
+await check('H05 half-day preview separates 270 coverage minutes from one half-day tick',async()=>{
+  preview=await read('employee',{view:'preview',...dayInput},'leave-management');assert.equal(preview.canSubmit,true,JSON.stringify(preview.blockers));assert.equal(preview.durationMinutes,270);assert.equal(preview.funding.requiredTicks,1);assert.equal(preview.funding.unit,'day');assert.equal(preview.funding.coverageMinutes,270);
+  assert.deepEqual(await account(f.accounts.day),dayBefore);
+  const key=randomUUID();const bad=await request('employee','mobile/leave',null,'submit',{...dayInput,reason:'Synthetic stale fingerprint attempt',fundingFingerprint:'0'.repeat(64),idempotencyKey:key});assert.equal(bad.status,409);
+  assert.equal((await request('employee','leave-entitlements',{view:'leaveReceipt',requestKey:key})).status,404);assert.deepEqual(await account(f.accounts.day),dayBefore);
+});
+await check('H06 pending reservation and exact original submit receipt recover without duplicate funding',async()=>{
+  const data={...dayInput,reason:'Synthetic original half-day request',fundingFingerprint:preview.funding.fingerprint,idempotencyKey:randomUUID()};
+  pending=await post('employee','submit',data,'mobile/leave');f.httpPending={id:pending.id,data};save();
+  assert.deepEqual(await post('employee','submit',data,'mobile/leave'),pending);assert.deepEqual(await read('employee',{view:'leaveReceipt',requestKey:data.idempotencyKey}),pending);
+  assert.equal((await request('hr','leave-entitlements',{view:'leaveReceipt',requestKey:data.idempotencyKey})).status,404);
+  const a=await account(f.accounts.day);assert.equal(a.reservedTicks,1);assert.equal(a.availableTicks,41);assert.equal(a.usedTicks,0);
+  assert.equal((await request('employee','mobile/leave',null,'submit',{...data,reason:'Different payload'})).status,409);
+});
+await check('H07 approval uses frozen allocation; approved leave cannot use the pending-cancel path',async()=>{
+  await post('hr','review',{id:pending.id,version:1,decision:'approved',reason:'Original HTTP approval retained'},'mobile/leave');approved=await leave(pending.id);assert.equal(approved.status,'approved');assert.equal(approved.version,2);
+  const a=await account(f.accounts.day);assert.equal(a.usedTicks,1);assert.equal(a.reservedTicks,0);
+  assert.equal((await request('employee','mobile/leave',null,'cancel',{id:pending.id,version:2})).status,409);assert.equal((await leave(pending.id)).status,'approved');
+});
+await check('H08 revocation request preserves approved leave and only another authorized reviewer refunds it',async()=>{
+  revocation=await cmd('revoke-request','revocation.request',{requestId:pending.id,version:2,reason:'Synthetic whole leave revocation'},'employee');
+  assert.equal((await leave(pending.id)).status,'approved');assert.equal((await account(f.accounts.day)).usedTicks,1);
+  const r=await read('employee',{view:'revocation',id:revocation.id});assert.equal(r.status,'pending');assert.equal(r.refund.ticks,1);assert.equal(r.refund.unit,'day');assert.equal(r.canReview,false);
+  assert.equal((await request('employee','leave-entitlements',null,'revocation.review',{id:r.id,version:1,decision:'approved',reason:'Forbidden self-review',idempotencyKey:randomUUID()})).status,403);
+  const saved=await cmd('revoke-approve','revocation.review',{id:r.id,version:1,decision:'approved',reason:'Independent HR accepted revocation'});
+  const original=f.steps[`${candidate}-${attempt}-revoke-approve`];assert.deepEqual(await post('hr',original.action,original.data),saved);
+  const after=await leave(pending.id);assert.equal(after.status,'cancelled');assert.equal(after.reviewReason,approved.reviewReason);assert.equal((await account(f.accounts.day)).availableTicks,42);assert.equal((await account(f.accounts.day)).usedTicks,0);
+});
+await check('H09 employee explicit annual accrual posts one period and exact replay never grants again',async()=>{
+  const input={personId,policyId:f.policies.accrualZh.id},p=await post('employee','accrual.preview',input);assert.equal(p.canApply,true);assert.equal(p.totalTicks,28);assert.equal(p.periods.length,1);
+  const r=await cmd('annual','accrual.apply',{...input,fingerprint:p.fingerprint},'employee'),saved=f.steps[`${candidate}-${attempt}-annual`];assert.deepEqual(await post('employee',saved.action,saved.data),r);
+  const a=await account(f.accounts.accrualZh);assert.equal(a.availableTicks,30);assert.equal(a.accrualDueTicks,0);assert.equal(a.canAccrue,false);assert.deepEqual(await read('employee',{view:'receipt',requestKey:saved.data.idempotencyKey}),r);
+  assert.equal((await request('hr','leave-entitlements',{view:'receipt',requestKey:saved.data.idempotencyKey})).status,404);
+});
+await check('H10 grant and full unused reversal are auditable; replay and source reuse do not restore credit',async()=>{
+  const input={personId,policyId:f.policies.minute.id,ticks:37,validFrom:'2026-01-01',expiresOn:null,source:{kind:'manual_confirmation',reference:`HTTP-${candidate}-${attempt}`},applicabilityBasis:'Private synthetic applicability',reason:'Private synthetic manager reason'};
+  const p=await post('hr','grant.preview',input);assert.equal(p.canConfirm,true);grantResult=await cmd('grant','grant.confirm',{...input,fingerprint:p.fingerprint});
+  const saved=f.steps[`${candidate}-${attempt}-grant`];assert.deepEqual(await post('hr',saved.action,saved.data),grantResult);assert.equal((await account(f.accounts.minute)).availableTicks,1237);
+  const detail=await read('hr',{view:'lot',id:grantResult.id});assert.equal(detail.lot.canReverse,true);assert.equal(detail.applicabilityBasis,input.applicabilityBasis);
+  const reversed=await cmd('reverse','grant.reverse',{id:grantResult.id,version:detail.lot.version,reason:'Unused synthetic grant reversed'});const rs=f.steps[`${candidate}-${attempt}-reverse`];assert.deepEqual(await post('hr',rs.action,rs.data),reversed);assert.equal((await account(f.accounts.minute)).availableTicks,1200);
+  assert.equal((await read('hr',{view:'lot',id:grantResult.id})).lot.canReverse,false);const again=await post('hr','grant.preview',input);assert.equal(again.canConfirm,false);assert.ok(again.blockers.length);
+});
+await check('H11 unready settlement and bilingual nested funding blockers cannot be submitted',async()=>{
+  const p=await post('hr','maintenance.preview',{accountId:f.accounts.day,settleYear:2027});assert.equal(p.canApply,false);assert.ok(p.blockers.length);
+  const values={view:'preview',policyId:f.policies.minute.id,leaveType:'other',startOn:'2026-12-17',endOn:'2026-12-19',unit:'day'};
+  const en=await request('employee','leave-management',values,null,null,{'x-hr-locale':'en'}),zh=await request('employee','leave-management',values,null,null,{'x-hr-locale':'zh'});
+  assert.equal(en.status,200);assert.equal(zh.status,200);assert.equal(en.body.data.canSubmit,false);assert.equal(zh.body.data.canSubmit,false);assert.ok(en.body.data.funding.blockers.includes('entitlement_insufficient'));assert.deepEqual(zh.body.data.funding.blockers,en.body.data.funding.blockers);assert.ok(zh.body.data.blockers.some(x=>/[\u3400-\u9fff]/.test(x)));assert.notDeepEqual(zh.body.data.blockers,en.body.data.blockers);
+});
+await check('H12 invalid bounds and unknown mutation fields reject without exposing internals',async()=>{
+  for(const q of [{view:'accounts',page:0},{view:'lots',accountId:f.accounts.day,pageSize:51}])assert.equal((await request('employee','leave-entitlements',q)).status,400);
+  const r=await request('hr','leave-entitlements',null,'grant.reverse',{id:grantResult.id,version:1,reason:'Unknown field',overridePermission:true,idempotencyKey:randomUUID()});assert.equal(r.status,400);assert.ok(!/SQLITE|stack|node_modules|D1_ERROR/.test(JSON.stringify(r.body)));
+});
+f.httpAcceptance={candidate,attempt,leaveId:pending.id,revocationId:revocation.id,grantLotId:grantResult.id};save();console.log(JSON.stringify({candidate,passed:results.length,failed:0}));

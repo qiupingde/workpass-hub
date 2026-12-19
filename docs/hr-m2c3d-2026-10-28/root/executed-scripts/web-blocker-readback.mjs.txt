@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+process.env.M2C3D_FIXTURE_PATH='work/m2c3d/web-blocker-fixture-private.json';
+process.env.M2C3D_BASE='http://localhost:3138';
+const {api,state}=await import('./fixture-lib.mjs');
+const f=JSON.parse(readFileSync('work/m2c3d/web-blocker-fixture-result.json','utf8'));
+assert.equal(state.companies.web.companyId,f.companyId);
+const read=(path,query)=>api(path+'?'+new URLSearchParams({companyId:f.companyId,...query}),f.companyId,null,null,'hr');
+const leave=(await read('mobile/leave',{id:f.leaveId,scope:'review'})).items[0];
+const revocation=await read('leave-entitlements',{view:'revocation',id:f.revocationId});
+const account=await read('leave-entitlements',{view:'account',id:f.accountId});
+const ledger=await read('leave-entitlements',{view:'ledger',accountId:f.accountId,page:1,pageSize:20});
+assert.equal(leave.status,'approved');assert.equal(revocation.status,'rejected');
+assert.equal(account.usedTicks,2);assert.equal(account.availableTicks,0);assert.equal(account.reservedTicks,0);
+assert.equal(ledger.total,3);assert.equal(ledger.items.length,3);
+const result={scope:'Independent GET-only C4 readback after native Web HR rejection',companyId:f.companyId,leaveId:f.leaveId,leaveStatus:leave.status,revocationId:f.revocationId,revocationStatus:revocation.status,accountId:f.accountId,account:{usedTicks:account.usedTicks,availableTicks:account.availableTicks,reservedTicks:account.reservedTicks},ledger,scriptSha256:createHash('sha256').update(readFileSync('work/m2c3d/web-blocker-readback.mjs')).digest('hex')};
+writeFileSync('work/m2c3d/web-blocker-readback-result.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({passed:true,leaveStatus:leave.status,revocationStatus:revocation.status,ledgerTotal:ledger.total,account:result.account}));

@@ -1,0 +1,32 @@
+✔ pairs a work span and independent break intervals without double deduction (1.4915ms)
+✔ unordered delivery uses occurrence time while input arrays remain unchanged (0.3854ms)
+✔ session keys never infer a pair across separate captures (0.248ms)
+✔ valid open clock does not fabricate clock-out or absence (0.0928ms)
+✔ an open break remains open without inventing its end (0.085ms)
+✔ held events neither mutate state nor acquire pairing eligibility (0.1056ms)
+✔ all held input yields evidence ids and no fabricated session (0.0874ms)
+✔ duplicate clock-in preserves evidence but produces no adoptable intervals (0.1108ms)
+✔ duplicate clock-out preserves evidence but produces no adoptable intervals (0.081ms)
+✔ orphan clock-out preserves evidence but produces no adoptable intervals (0.9175ms)
+✔ orphan break-end preserves evidence but produces no adoptable intervals (0.1004ms)
+✔ nested breaks preserves evidence but produces no adoptable intervals (0.0592ms)
+✔ break before clock-in preserves evidence but produces no adoptable intervals (0.0771ms)
+✔ clock-out during break preserves evidence but produces no adoptable intervals (0.0535ms)
+✔ break after clock-out preserves evidence but produces no adoptable intervals (0.0669ms)
+✔ site mismatch preserves evidence but produces no adoptable intervals (0.0317ms)
+✔ ambiguous simultaneous actions preserves evidence but produces no adoptable intervals (7.3321ms)
+✔ reverse device time preserves evidence but produces no adoptable intervals (0.0959ms)
+✔ separate same-day sessions and site transfer do not merge travel time (0.1647ms)
+✔ cross-night is preserved in real timestamps without local day truncation (0.061ms)
+✔ maximum duration includes breaks and rejects only above exact limit (0.0891ms)
+✔ duplicate identity is rejected rather than silently collapsing different evidence (0.3121ms)
+✔ invalid timestamps, missing association and invalid duration fail closed (0.1556ms)
+✔ every permutation of a short valid stream returns the same deterministic evidence (0.4874ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.5484

@@ -1,0 +1,99 @@
+{
+  "scope": "Isolated synthetic SQLite service observation; no legal conclusion; no live DB access",
+  "businessDate": "2026-10-29",
+  "annualDate": "2026-10-29",
+  "unpaidDate": "2026-11-05",
+  "policySchemaFields": [
+    "code",
+    "name",
+    "leaveType",
+    "dailyMinutes",
+    "dayStartTime",
+    "workWeek",
+    "entitlementMode",
+    "annualGrantMinutes",
+    "monthlyAccrualMinutes",
+    "allowNegative",
+    "funding",
+    "allowedUnits"
+  ],
+  "observations": [
+    {
+      "case": "legacy-annual-active-person-with-no-employment",
+      "scope": "funding omitted; legacy annual mode only",
+      "employmentRows": 0,
+      "balanceBeforeSubmit": {
+        "policyId": "2137bad6-6d56-4aa6-98a7-b47dafa13181",
+        "availableMinutes": 4800,
+        "grantedMinutes": 0,
+        "accrualDueMinutes": 4800,
+        "reservedMinutes": 0,
+        "usedMinutes": 0
+      },
+      "preview": {
+        "durationMinutes": 480,
+        "availableMinutes": 4800,
+        "blockers": []
+      },
+      "persistedAfterSubmit": {
+        "grantedMinutes": 4800,
+        "reservedMinutes": 480,
+        "usedMinutes": 0,
+        "annualGranted": true
+      },
+      "conclusion": "Preview exposes the whole 4800-minute annual grant and submit posts it without employment history. Read is a projection, not a persisted grant until submission."
+    },
+    {
+      "case": "legacy-annual-first-day-employment",
+      "employmentStartOn": "2026-10-29",
+      "balance": {
+        "policyId": "2137bad6-6d56-4aa6-98a7-b47dafa13181",
+        "availableMinutes": 4800,
+        "grantedMinutes": 0,
+        "accrualDueMinutes": 4800,
+        "reservedMinutes": 0,
+        "usedMinutes": 0
+      },
+      "preview": {
+        "durationMinutes": 480,
+        "availableMinutes": 4800,
+        "blockers": []
+      },
+      "conclusion": "A first-day employee gets the same full annual projection; no waiting-period or join-date proration is applied by this legacy annual branch."
+    },
+    {
+      "case": "unpaid-PolicyDraft-defaults-versus-explicit-allowNegative",
+      "initialConfig": {
+        "funding": "omitted",
+        "entitlementMode": "manual",
+        "annualGrantMinutes": 0,
+        "monthlyAccrualMinutes": 0,
+        "allowNegative": false
+      },
+      "initialPreview": {
+        "durationMinutes": 480,
+        "availableMinutes": 0,
+        "blockers": ["Insufficient leave balance."]
+      },
+      "initialSubmit": "blocked with insufficient balance",
+      "revisedConfig": {
+        "allowNegative": true
+      },
+      "revisedPreview": {
+        "durationMinutes": 480,
+        "availableMinutes": 0,
+        "blockers": []
+      },
+      "revisedSubmit": {
+        "id": "3e773c8f-7abe-471a-9975-792bac5ef997",
+        "status": "pending"
+      },
+      "conclusion": "Selecting unpaid does not automatically disable balance checks; the default configuration blocks one day. An explicit allowNegative revision permits submission."
+    }
+  ],
+  "limitations": [
+    "Only legacy annual/manual policies without funding were executed. New entitlement_lots funding has a separate eligibility mechanism and is not covered by the legacy annual conclusion.",
+    "Workflow applicant routing selects an approval route; it is not a policy-specific eligibility roster or waiting-period setting.",
+    "No browser UI was exercised. PolicyDraft defaults were read from source."
+  ]
+}

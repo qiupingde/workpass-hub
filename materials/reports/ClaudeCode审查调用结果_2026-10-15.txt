@@ -1,0 +1,14 @@
+已实际调用本地 Claude Code CLI。
+
+模式：-p（--print，CLI 参数为小写）
+模型：claude-opus-5-5
+审查材料：当前源码的脱敏副本、42 轮真实 AI 对话证据、177 项回归测试及构建记录、实际测试脚本。
+
+结果：账号服务拒绝访问，未进行源码读取，未生成审查意见。
+
+Claude Code 原始错误：
+Your organization has disabled Claude subscription access for Claude Code · Use an Anthropic API key instead, or ask your admin to enable access
+
+CLI 当前使用已登录的 Claude 订阅账号；当前进程没有 Anthropic API 或其他云供应商配置。需要组织管理员恢复 Claude Code 订阅访问，或在本地配置可用的 Anthropic API 后重试。
+
+本轮未变更应用代码或账号配置，未发送通知。英文审查提示词已另存，原始调用事件保留在 work/claude-notification-review/claude-events.jsonl。

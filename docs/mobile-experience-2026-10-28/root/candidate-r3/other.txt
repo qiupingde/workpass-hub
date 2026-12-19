@@ -1,0 +1,422 @@
+TAP version 13
+# Subtest: all registered operations have matching handlers, unique method/path and JSON schemas
+ok 1 - all registered operations have matching handlers, unique method/path and JSON schemas
+  ---
+  duration_ms: 139.045
+  type: 'test'
+  ...
+# Subtest: agent permissions are exactly its RBAC roles, and roles can never exceed the operator
+ok 2 - agent permissions are exactly its RBAC roles, and roles can never exceed the operator
+  ---
+  duration_ms: 179.7852
+  type: 'test'
+  ...
+# Subtest: RBAC writes cannot exceed the caller: no self-escalation to super_admin
+ok 3 - RBAC writes cannot exceed the caller: no self-escalation to super_admin
+  ---
+  duration_ms: 305.3859
+  type: 'test'
+  ...
+# Subtest: admin keys are hash-only, expire, revoke immediately, and never cross with product keys
+ok 4 - admin keys are hash-only, expire, revoke immediately, and never cross with product keys
+  ---
+  duration_ms: 187.8801
+  type: 'test'
+  ...
+# Subtest: analytics_report computes period metrics and the previous-period comparison
+ok 5 - analytics_report computes period metrics and the previous-period comparison
+  ---
+  duration_ms: 149.0287
+  type: 'test'
+  ...
+# Subtest: machine writes require idempotency, replay once, reject changed input, and survive concurrent retries
+ok 6 - machine writes require idempotency, replay once, reject changed input, and survive concurrent retries
+  ---
+  duration_ms: 129.8063
+  type: 'test'
+  ...
+# Subtest: input failures do not mutate data; dispatcher cannot bypass scopes
+ok 7 - input failures do not mutate data; dispatcher cannot bypass scopes
+  ---
+  duration_ms: 49.4192
+  type: 'test'
+  ...
+# Subtest: post create/read/update/delete works through the common REST boundary
+ok 8 - post create/read/update/delete works through the common REST boundary
+  ---
+  duration_ms: 145.6688
+  type: 'test'
+  ...
+# Subtest: configuration secrets are masked and audit never exposes payloads or raw credentials
+ok 9 - configuration secrets are masked and audit never exposes payloads or raw credentials
+  ---
+  duration_ms: 76.122
+  type: 'test'
+  ...
+# Subtest: remote MCP lists scoped tools, executes a tool, and rejects missing token / foreign origin
+ok 10 - remote MCP lists scoped tools, executes a tool, and rejects missing token / foreign origin
+  ---
+  duration_ms: 163.1418
+  type: 'test'
+  ...
+# Subtest: stdio MCP and standalone skill client use the published API contract
+ok 11 - stdio MCP and standalone skill client use the published API contract
+  ---
+  duration_ms: 806.0242
+  type: 'test'
+  ...
+# Subtest: skill client manages several projects in a private store and never prints keys
+    # Subtest: credential file has POSIX owner-only permissions
+    ok 1 - credential file has POSIX owner-only permissions # SKIP POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test
+      ---
+      duration_ms: 0.1497
+      type: 'test'
+      ...
+    1..1
+ok 12 - skill client manages several projects in a private store and never prints keys
+  ---
+  duration_ms: 760.7799
+  type: 'test'
+  ...
+# Subtest: credential CLI creates agents, writes a private key file and never prints the key
+    # Subtest: credential file has POSIX owner-only permissions
+    ok 1 - credential file has POSIX owner-only permissions # SKIP POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test
+      ---
+      duration_ms: 0.1089
+      type: 'test'
+      ...
+    1..1
+ok 13 - credential CLI creates agents, writes a private key file and never prints the key
+  ---
+  duration_ms: 5287.2706
+  type: 'test'
+  ...
+# Subtest: browser sessions still read and write, while foreign origins and bad bearer headers are rejected
+ok 14 - browser sessions still read and write, while foreign origins and bad bearer headers are rejected
+  ---
+  duration_ms: 441.0528
+  type: 'test'
+  ...
+# Subtest: legacy MCP clients can initialize and list tools on the stateless HTTP endpoint
+ok 15 - legacy MCP clients can initialize and list tools on the stateless HTTP endpoint
+  ---
+  duration_ms: 31.0351
+  type: 'test'
+  ...
+# Subtest: setting a password replaces the hash and signs the user out
+ok 16 - setting a password replaces the hash and signs the user out
+  ---
+  duration_ms: 178.1365
+  type: 'test'
+  ...
+# Subtest: an OAuth-only user gets an email/password login
+ok 17 - an OAuth-only user gets an email/password login
+  ---
+  duration_ms: 171.4971
+  type: 'test'
+  ...
+# Subtest: a user whose roles exceed the caller's permissions is refused
+ok 18 - a user whose roles exceed the caller's permissions is refused
+  ---
+  duration_ms: 5.3399
+  type: 'test'
+  ...
+# Subtest: agent API keys and short passwords are refused
+ok 19 - agent API keys and short passwords are refused
+  ---
+  duration_ms: 1.5184
+  type: 'test'
+  ...
+# Subtest: [batch] a failing statement rolls back every earlier one
+ok 20 - [batch] a failing statement rolls back every earlier one
+  ---
+  duration_ms: 593.7824
+  type: 'test'
+  ...
+# Subtest: [batch] a failing guard aborts with AtomicGuardError and writes nothing
+ok 21 - [batch] a failing guard aborts with AtomicGuardError and writes nothing
+  ---
+  duration_ms: 16.021
+  type: 'test'
+  ...
+# Subtest: [batch] concurrent settlements of one order grant exactly once
+ok 22 - [batch] concurrent settlements of one order grant exactly once
+  ---
+  duration_ms: 32.5385
+  type: 'test'
+  ...
+# Subtest: [batch] an order marked paid by other means is not granted again
+ok 23 - [batch] an order marked paid by other means is not granted again
+  ---
+  duration_ms: 22.7264
+  type: 'test'
+  ...
+# Subtest: [batch] a paid order moved back to pending is never granted again
+ok 24 - [batch] a paid order moved back to pending is never granted again
+  ---
+  duration_ms: 76.3073
+  type: 'test'
+  ...
+# Subtest: [batch] concurrent consumes never overdraw and never half-charge
+ok 25 - [batch] concurrent consumes never overdraw and never half-charge
+  ---
+  duration_ms: 108.5845
+  type: 'test'
+  ...
+# Subtest: [batch] one charge can span more grants than D1's 100-parameter limit
+ok 26 - [batch] one charge can span more grants than D1's 100-parameter limit
+  ---
+  duration_ms: 1431.2727
+  type: 'test'
+  ...
+# Subtest: [batch] revoking twice restores once
+ok 27 - [batch] revoking twice restores once
+  ---
+  duration_ms: 34.5144
+  type: 'test'
+  ...
+# Subtest: [batch] an AI task without enough credits leaves no task behind
+ok 28 - [batch] an AI task without enough credits leaves no task behind
+  ---
+  duration_ms: 23.6188
+  type: 'test'
+  ...
+# Subtest: [batch] concurrent renewals of one period create one order
+ok 29 - [batch] concurrent renewals of one period create one order
+  ---
+  duration_ms: 25.756
+  type: 'test'
+  ...
+# Subtest: [batch] an invite code can't be redeemed past maxUses
+ok 30 - [batch] an invite code can't be redeemed past maxUses
+  ---
+  duration_ms: 37.6541
+  type: 'test'
+  ...
+# Subtest: consuming more than the balance changes nothing
+ok 31 - consuming more than the balance changes nothing
+  ---
+  duration_ms: 33.6387
+  type: 'test'
+  ...
+# Subtest: a consume spanning several grants deducts exactly once
+ok 32 - a consume spanning several grants deducts exactly once
+  ---
+  duration_ms: 17.26
+  type: 'test'
+  ...
+# Subtest: revoking the same consumption twice restores it once
+ok 33 - revoking the same consumption twice restores it once
+  ---
+  duration_ms: 17.3165
+  type: 'test'
+  ...
+# Subtest: consume rejects non-positive or fractional amounts
+ok 34 - consume rejects non-positive or fractional amounts
+  ---
+  duration_ms: 1.5109
+  type: 'test'
+  ...
+# initial role "super_admin" carries admin permissions; not assigned
+# initial role "editor" carries admin permissions; not assigned
+# Subtest: an admin role set as the signup default is never granted
+ok 35 - an admin role set as the signup default is never granted
+  ---
+  duration_ms: 36.2568
+  type: 'test'
+  ...
+# Subtest: a non-admin signup role is still granted
+ok 36 - a non-admin signup role is still granted
+  ---
+  duration_ms: 31.6376
+  type: 'test'
+  ...
+# Subtest: a CNY notification whose amount differs from the order is refused and grants nothing
+ok 37 - a CNY notification whose amount differs from the order is refused and grants nothing
+  ---
+  duration_ms: 28.161
+  type: 'test'
+  ...
+# Subtest: a matching CNY notification settles the order
+ok 38 - a matching CNY notification settles the order
+  ---
+  duration_ms: 37.5437
+  type: 'test'
+  ...
+# Subtest: re-pointing an endpoint requires re-entering its saved secret
+ok 39 - re-pointing an endpoint requires re-entering its saved secret
+  ---
+  duration_ms: 0.6893
+  type: 'test'
+  ...
+# Subtest: rate limiting ignores cookies and keys authenticated callers by user
+ok 40 - rate limiting ignores cookies and keys authenticated callers by user
+  ---
+  duration_ms: 3.6811
+  type: 'test'
+  ...
+# Subtest: the admin order edit can only close unpaid orders
+ok 41 - the admin order edit can only close unpaid orders
+  ---
+  duration_ms: 93.953
+  type: 'test'
+  ...
+# Subtest: the Plausible script must come from plausible.io or a deployment-listed host
+ok 42 - the Plausible script must come from plausible.io or a deployment-listed host
+  ---
+  duration_ms: 5.0776
+  type: 'test'
+  ...
+# Subtest: webhook and callback racing on one order grant credits and create the subscription once
+ok 43 - webhook and callback racing on one order grant credits and create the subscription once
+  ---
+  duration_ms: 49.6335
+  type: 'test'
+  ...
+# Subtest: a late failure event from a stale read never downgrades a paid order
+ok 44 - a late failure event from a stale read never downgrades a paid order
+  ---
+  duration_ms: 4.0115
+  type: 'test'
+  ...
+# Subtest: duplicate renewal deliveries for one period create one renewal order and one grant
+ok 45 - duplicate renewal deliveries for one period create one renewal order and one grant
+  ---
+  duration_ms: 54.2059
+  type: 'test'
+  ...
+# Subtest: refund deducts the order grant first, marks the order refunded and cannot run twice
+ok 46 - refund deducts the order grant first, marks the order refunded and cannot run twice
+  ---
+  duration_ms: 103.6959
+  type: 'test'
+  ...
+# Subtest: partly spent credits: deducts from other grants, never below zero
+ok 47 - partly spent credits: deducts from other grants, never below zero
+  ---
+  duration_ms: 96.4863
+  type: 'test'
+  ...
+# Subtest: deductCredits override, including 0
+ok 48 - deductCredits override, including 0
+  ---
+  duration_ms: 85.0107
+  type: 'test'
+  ...
+# Subtest: paid order on an unconfigured provider is rejected without changing state
+ok 49 - paid order on an unconfigured provider is rejected without changing state
+  ---
+  duration_ms: 14.1538
+  type: 'test'
+  ...
+# Subtest: an in-flight refund blocks a second one
+ok 50 - an in-flight refund blocks a second one
+  ---
+  duration_ms: 27.8368
+  type: 'test'
+  ...
+# [events] unregistered kind: made_up
+# [events] failed to record paywall_hit: DrizzleQueryError: Failed query: insert into "user_event" ("id", "user_id", "kind", "detail", "source", "created_at") values (?, ?, ?, ?, ?, ?)
+# params: cecdc295-6f4c-493b-b81b-d263de9ca510,missing-user,paywall_hit,,server,1793187558075
+#     at LibSQLPreparedQuery.queryWithCache (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\sqlite-core\\session.ts:80:11)
+#     at async LibSQLPreparedQuery.run (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\libsql\\session.ts:197:10)
+#     at async recordEvent (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\src\\modules\\events\\service.ts:69:5)
+#     at async TestContext.<anonymous> (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\tests\\user-events.test.ts:94:5)
+#     at async Test.run (node:internal/test_runner/test:1113:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+#   query: 'insert into "user_event" ("id", "user_id", "kind", "detail", "source", "created_at") values (?, ?, ?, ?, ?, ?)',
+#   params: [
+#     'cecdc295-6f4c-493b-b81b-d263de9ca510',
+#     'missing-user',
+#     'paywall_hit',
+#     null,
+#     'server',
+#     1793187558075
+#   ],
+#   cause: LibsqlError: SQLITE_CONSTRAINT_FOREIGNKEY: FOREIGN KEY constraint failed
+#       at mapSqliteError (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:372:16)
+#       at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:277:15)
+#       at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+#       ... 5 lines matching cause stack trace ...
+#       at QueryPromise.then (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\query-promise.ts:31:15) {
+#     code: 'SQLITE_CONSTRAINT_FOREIGNKEY',
+#     rawCode: 787,
+#     [cause]: SqliteError: FOREIGN KEY constraint failed
+#         at convertError (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\libsql@0.4.7\\node_modules\\libsql\\index.js:51:12)
+#         at Statement.run (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\libsql@0.4.7\\node_modules\\libsql\\index.js:301:13)
+#         at executeStmt (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:270:34)
+#         at Sqlite3Client.execute (file:///C:/Users/Administrator/Documents/Codex/2026-10-26/new-chat/outputs/workpass-hub/node_modules/.pnpm/@libsql+client@0.14.0/node_modules/@libsql/client/lib-esm/sqlite3.js:79:16)
+#         at <anonymous> (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\libsql\\session.ts:199:57)
+#         at LibSQLPreparedQuery.queryWithCache (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\sqlite-core\\session.ts:78:18)
+#         at LibSQLPreparedQuery.run (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\libsql\\session.ts:197:21)
+#         at QueryPromise.run (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\sqlite-core\\query-builders\\insert.ts:398:26)
+#         at QueryPromise.execute (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\sqlite-core\\query-builders\\insert.ts:414:53)
+#         at QueryPromise.then (C:\\Users\\Administrator\\Documents\\Codex\\2026-10-26\\new-chat\\outputs\\workpass-hub\\node_modules\\.pnpm\\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\\node_modules\\src\\query-promise.ts:31:15) {
+#       code: 'SQLITE_CONSTRAINT_FOREIGNKEY',
+#       rawCode: 787
+#     }
+#   }
+# }
+# Subtest: detail must be flat, small and well-keyed
+ok 51 - detail must be flat, small and well-keyed
+  ---
+  duration_ms: 1.8049
+  type: 'test'
+  ...
+# Subtest: the browser may only report kinds registered with client: true
+ok 52 - the browser may only report kinds registered with client: true
+  ---
+  duration_ms: 0.3088
+  type: 'test'
+  ...
+# Subtest: recordEvent writes registered kinds and refuses others without throwing
+ok 53 - recordEvent writes registered kinds and refuses others without throwing
+  ---
+  duration_ms: 18.4539
+  type: 'test'
+  ...
+# Subtest: POST /api/events refuses cross-origin and signed-out callers
+ok 54 - POST /api/events refuses cross-origin and signed-out callers
+  ---
+  duration_ms: 135.6484
+  type: 'test'
+  ...
+# Subtest: the timeline shows product events and custom sources
+ok 55 - the timeline shows product events and custom sources
+  ---
+  duration_ms: 8.883
+  type: 'test'
+  ...
+# Subtest: a payment never shows before its order was created
+ok 56 - a payment never shows before its order was created
+  ---
+  duration_ms: 23.7693
+  type: 'test'
+  ...
+# Subtest: events from every source merge newest first
+ok 57 - events from every source merge newest first
+  ---
+  duration_ms: 11.7876
+  type: 'test'
+  ...
+# Subtest: paging (desc) returns every event exactly once
+ok 58 - paging (desc) returns every event exactly once
+  ---
+  duration_ms: 65.8828
+  type: 'test'
+  ...
+# Subtest: paging (asc) returns every event exactly once
+ok 59 - paging (asc) returns every event exactly once
+  ---
+  duration_ms: 62.8742
+  type: 'test'
+  ...
+1..59
+# tests 61
+# suites 0
+# pass 59
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 31281.4308

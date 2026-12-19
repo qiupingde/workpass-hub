@@ -1,0 +1,106 @@
+"""Read-only B1 backup + isolated B2 migration verification; never print source rows."""
+import datetime
+import hashlib
+import json
+import pathlib
+import sqlite3
+
+root = pathlib.Path.cwd().resolve()
+source = root / 'work/m3b1/database-candidate2.db'
+migration = root / 'migrations/d1/0015_payroll_adjustments.sql'
+base = root / 'work/m3b2'
+attempt = 1
+while (base / ('migration-attempt-%02d' % attempt)).exists():
+    attempt += 1
+out = base / ('migration-attempt-%02d' % attempt)
+out.mkdir(parents=True)
+target = out / 'database.db'
+assert source.is_file() and migration.is_file()
+assert target.resolve().is_relative_to(base)
+script = migration.read_text(encoding='utf-8')
+statements, pending = [], ''
+for line in script.splitlines(keepends=True):
+    pending += line
+    if sqlite3.complete_statement(pending):
+        statements.append(pending)
+        pending = ''
+assert not pending.strip(), 'Trailing incomplete migration'
+
+def quoted(name):
+    return '"' + name.replace('"', '""') + '"'
+
+def columns(c):
+    return {name: [row[1] for row in c.execute('PRAGMA table_info('+quoted(name)+')')]
+            for (name,) in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")}
+
+def fingerprint(c, fields):
+    hashes = {}
+    for table, cols in fields.items():
+        rows = c.execute('SELECT '+','.join(map(quoted, cols))+' FROM '+quoted(table))
+        values = sorted(json.dumps(tuple(row), ensure_ascii=False, separators=(',', ':'), default=lambda b: {'bytes': b.hex()}) for row in rows)
+        hashes[table] = hashlib.sha256('\n'.join(values).encode()).hexdigest()
+    return hashes
+
+def migrate(c, fault=False):
+    c.execute('BEGIN IMMEDIATE')
+    try:
+        for statement in statements:
+            c.execute(statement)
+        if fault:
+            c.execute('INSERT INTO deliberately_missing_m3b2_table VALUES (1)')
+        c.commit()
+    except Exception:
+        c.rollback()
+        raise
+
+result = {'candidate':'migration-attempt-%02d' % attempt, 'startedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          'scope':'Read-only B1 local database backup, isolated SQLite upgrade; no deployment and no original database migration',
+          'migrationSha256':hashlib.sha256(migration.read_bytes()).hexdigest(), 'statementCount':len(statements)}
+with sqlite3.connect(source.as_uri()+'?mode=ro', uri=True) as original:
+    original.execute('PRAGMA query_only=ON')
+    original.execute('BEGIN')
+    old_fields = columns(original)
+    old_hashes = fingerprint(original, old_fields)
+    with sqlite3.connect(target) as clone:
+        original.backup(clone)
+        clone.execute('PRAGMA foreign_keys=ON')
+        assert fingerprint(clone, old_fields) == old_hashes
+        before_schema = list(clone.execute('SELECT name,type,sql FROM sqlite_master ORDER BY name,type'))
+        try:
+            migrate(clone, fault=True)
+        except sqlite3.OperationalError as error:
+            assert 'deliberately_missing_m3b2_table' in str(error)
+        else:
+            raise AssertionError('Fault injection did not fail')
+        assert list(clone.execute('SELECT name,type,sql FROM sqlite_master ORDER BY name,type')) == before_schema
+        assert fingerprint(clone, old_fields) == old_hashes
+        migrate(clone)
+        assert fingerprint(clone, old_fields) == old_hashes
+        new_fields = columns(clone)
+        added = sorted(set(new_fields)-set(old_fields))
+        assert len(added) == 9
+        for name in added:
+            assert clone.execute('SELECT count(*) FROM '+quoted(name)).fetchone()[0] == 0
+        added_columns = {table: sorted(set(new_fields[table])-set(cols)) for table,cols in old_fields.items() if set(new_fields[table])!=set(cols)}
+        assert added_columns == {'hr_payroll':['adjustment_case_id'],'hr_payroll_month_component':['last_valuation_event_id']}
+        for table,cols in added_columns.items():
+            for column in cols:
+                assert clone.execute('SELECT count(*) FROM '+quoted(table)+' WHERE '+quoted(column)+' IS NOT NULL').fetchone()[0] == 0
+        success_schema = list(clone.execute('SELECT name,type,sql FROM sqlite_master ORDER BY name,type'))
+        try:
+            migrate(clone)
+        except sqlite3.OperationalError:
+            pass
+        else:
+            raise AssertionError('Repeated migration must refuse')
+        assert list(clone.execute('SELECT name,type,sql FROM sqlite_master ORDER BY name,type')) == success_schema
+        assert fingerprint(clone, old_fields) == old_hashes
+        assert clone.execute('PRAGMA integrity_check').fetchone() == ('ok',)
+        assert list(clone.execute('PRAGMA foreign_key_check')) == []
+    original.rollback()
+assert hashlib.sha256(migration.read_bytes()).hexdigest() == result['migrationSha256'], 'Migration changed during verification'
+result.update({'passed':True,'oldTablesPreserved':len(old_fields),'allOldColumnsAndRowsUnchanged':True,'newEmptyTables':added,
+               'oldRowsNewColumnsNull':added_columns,'tailFailureAllDdlAndRowsRolledBack':True,'repeatRejectedWithoutChange':True,
+               'foreignKeyViolations':0,'integrity':'ok','snapshotSha256':hashlib.sha256(target.read_bytes()).hexdigest()})
+(out/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+print(json.dumps(result,ensure_ascii=False))

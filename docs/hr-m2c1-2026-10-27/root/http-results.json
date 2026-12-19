@@ -1,0 +1,105 @@
+{
+  "startedAt": "2026-10-27T08:12:26.442Z",
+  "scope": "Actual local production-build HTTP; synthetic dedicated company; not browser or Android acceptance",
+  "checks": [
+    {
+      "name": "anonymous configuration requires login",
+      "status": "passed",
+      "http": 401
+    },
+    {
+      "name": "employee cannot create bulk time",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "finance read access does not grant time writes",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "foreman configuration comes from current permissions with private caching",
+      "status": "passed",
+      "http": 200,
+      "unitSize": 10
+    },
+    {
+      "name": "candidate pages contain all 26 assigned employees with no duplication",
+      "status": "passed",
+      "total": 26,
+      "pageSizes": [20, 6]
+    },
+    {
+      "name": "cross-origin cookie mutations are rejected before business processing",
+      "status": "passed",
+      "http": 403
+    },
+    {
+      "name": "empty input is a persistent batch, not 26 zero-hour timesheets",
+      "status": "passed",
+      "selected": 26,
+      "saved": 0
+    },
+    {
+      "name": "120-character original key recovers identical create result through receipt and replay",
+      "status": "passed",
+      "keyLength": 120
+    },
+    {
+      "name": "same key cannot silently create a different request",
+      "status": "passed",
+      "http": 409
+    },
+    {
+      "name": "exact batch ID cannot be read in another authorized company",
+      "status": "passed",
+      "http": 404
+    },
+    {
+      "name": "complete blank-template preview produces all 26 row errors in Chinese",
+      "status": "passed",
+      "errors": 26,
+      "localized": true
+    },
+    {
+      "name": "template update resets preview and saves only explicit values",
+      "status": "passed",
+      "normalMinutes": 480,
+      "breakMinutes": 60
+    },
+    {
+      "name": "saving a unit creates ten drafts and does not submit or approve them",
+      "status": "passed",
+      "generated": 10,
+      "targetIdsSha256": "5810325d9da7042d08800cea8ab6289c280cffa91262cba7d6fdf9ec4a48a836"
+    },
+    {
+      "name": "unknown-response recovery returns exactly the same ten targets",
+      "status": "passed",
+      "sameTargets": true
+    },
+    {
+      "name": "submission is a separate transition and precise target IDs remain unchanged",
+      "status": "passed",
+      "submitted": 10
+    },
+    {
+      "name": "HTTP 200 blocked outcome is not a successful second submission",
+      "status": "passed",
+      "http": 200,
+      "outcome": "blocked",
+      "targets": 0
+    },
+    {
+      "name": "cancelling remainder preserves ten submitted records and receipt recovery",
+      "status": "cancelled",
+      "saved": 10,
+      "submitted": 10
+    }
+  ],
+  "finishedAt": "2026-10-27T08:12:26.881Z",
+  "counts": {
+    "passed": 16,
+    "failed": 0
+  }
+}

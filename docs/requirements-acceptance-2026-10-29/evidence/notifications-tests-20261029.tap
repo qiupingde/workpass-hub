@@ -1,0 +1,44 @@
+✔ disabled / placeholders make no external request while inbox and progress work (3373.2106ms)
+✔ refresh deduplicates, paginates, filters and acknowledge preserves source task (474.4935ms)
+✔ own account, role, company, and current site assignment scope are rechecked (261.3051ms)
+✔ permit issued suppresses original IPA expiry while permit expiry remains (121.0809ms)
+✔ consent, encryption and verified ownership are required; secrets never returned (131.8284ms)
+✔ email binding requires signed-in owner, exact token, TTL and cannot replay (239.409ms)
+✔ WhatsApp binding is two-phase, exact sender only; signed receipts cannot regress (182.9907ms)
+✔ one WhatsApp number cannot be verified by a different account (250.7962ms)
+✔ test mode whitelist blocks all HTTP for unlisted recipient (88.927ms)
+✔ preferences version conflict prevents stale overwrite (113.1748ms)
+✔ daily aggregation and concurrent dispatch issue one provider request (250.2032ms)
+✔ pause and resolved business state cancel queued delivery before HTTP (379.3369ms)
+✔ revoked membership version invalidates previously queued events even after restore (210.8043ms)
+✔ network timeout remains unknown and is never automatically resent (153.5029ms)
+✔ definitive WhatsApp failure queues consented email fallback exactly once (294.722ms)
+✔ Cloudflare provider preserves recipient arrays and does not invent email as message ID (0.4465ms)
+✔ signed webhook enforces WABA / phone identity, verifies handshake and ignores forged bodies (431.0705ms)
+✔ authenticated API blocks anonymous, cross-site and forged-account mutations (467.7013ms)
+✔ quiet hours defer normal delivery, 429 retries are capped, rule withdrawal cancels (658.8297ms)
+✔ asynchronous WhatsApp failure queues one email fallback; repeated receipt is harmless (329.0189ms)
+✔ agent notification queries are fresh, paginated, strictly read-only and never disclose credentials or binding tokens (514.083ms)
+✔ all five roles: every notification action requires immutable confirmation, own scope, and executes only once (9875.6398ms)
+✔ cancelled, expired, stale and tampered notification cards cannot change settings or rebind (617.3779ms)
+✔ agent sends exactly its approved test, not existing unrelated queued notifications (398.0257ms)
+✔ unconfigured channel and unverified or unconsented addresses cannot prepare an agent send (292.4608ms)
+✔ model tool loop queries notifications without a confirmation and cannot execute a mutation or obtain binding nonce (498.7631ms)
+✔ changed receiver and revoked membership reject approved send cards before any provider request (388.0942ms)
+✔ approved binding nonce reaches only the human UI and disappears after confirmation, never a later model turn (285.7607ms)
+✔ concurrent confirmation of one notification test card makes only one provider request (316.77ms)
+✔ agent delivery history pages beyond 50 rows, filters SGT dates and drops records after membership change (686.4182ms)
+✔ exact reminder lookup finds read items beyond the first page without writes or cross-account access (691.8743ms)
+✔ fresh never-stored reminders prepare without writes and materialize only after confirmation (575.8443ms)
+✔ membership version refresh and confirmed fresh action use consistent read state (479.645ms)
+✔ failed or uncertain re-verification preserves existing verified consented receivers (225.5205ms)
+✔ preparing from a direct receiver form never stores contacts in a transcript or plaintext proposal (478.2167ms)
+✔ reminder link categories use the chat locale independently of delivery language (154.5123ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34355.0798

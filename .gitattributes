@@ -1,0 +1,21 @@
+# Preserve upstream patch context and extracted fixed-position banking references.
+patches/*.patch -whitespace
+materials/research/competitor-spec/research/*.txt -whitespace
+# Preserve original tool log whitespace in this batch's archived test evidence.
+docs/hr-m2a-2026-10-27/**/*.txt -whitespace
+docs/hr-m2b-2026-10-27/**/*.txt -whitespace
+# Keep this batch's captured evidence byte-identical across Git checkouts.
+docs/hr-m2c3b-2026-10-27/** -text -whitespace
+docs/hr-m2c3c-2026-10-27/** -text -whitespace
+docs/hr-m2c3d-2026-10-28/** -text -whitespace
+docs/hr-m2c3e-2026-10-28/** -text -whitespace
+docs/hr-m3a-2026-10-28/** -text -whitespace
+docs/hr-m3b1-2026-10-28/** -text -whitespace
+docs/hr-m3b2-2026-10-28/** -text -whitespace
+docs/full-acceptance-2026-10-28/** -text -whitespace
+docs/ui-polish-2026-10-28/** -text -whitespace
+docs/mobile-experience-2026-10-28/** -text -whitespace
+docs/i18n-visual-2026-10-28/** -text -whitespace
+
+# Candidate schema guards compare SQLite's stored SQL exactly.
+migrations/candidates/project_wage_revision_review.sql text eol=lf

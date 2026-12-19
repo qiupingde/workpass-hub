@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-05",
+  "scope": "Synthetic English/Tamil published payslip; isolated Android 10 API 29 emulator, WebView 74.0.3729.185, OS Save as PDF",
+  "pdf_sha256": "90ab11f1143ec4fb0d197e116ce2d7c64edb8c43db2575af874f570335153bb1",
+  "pdf_bytes": 54098,
+  "pages": 1,
+  "pypdf": {
+    "english_title": true,
+    "amount_1500": true,
+    "tamil_heading": false,
+    "null_characters": 139
+  },
+  "pdfplumber": {
+    "english_title": true,
+    "amount_1500": true,
+    "tamil_heading": false,
+    "null_characters": 139
+  },
+  "font_cmap": "Lohit-Tamil ToUnicode contains 35 glyph entries mapped to U+0000",
+  "visual": "English and Tamil visible; native-language quality not assessed",
+  "outcome": "FAIL: Tamil text extraction",
+  "limitations": [
+    "One synthetic sample and emulator WebView version; no real device, other languages, physical printer or production",
+    "Instrumentation asserts preview only; system PDF save performed with ADB",
+    "Initial save after test ended was empty and discarded; retried while instrumentation running"
+  ]
+}

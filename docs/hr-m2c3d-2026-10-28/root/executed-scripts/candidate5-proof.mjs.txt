@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+const load=p=>JSON.parse(readFileSync(p,'utf8'));
+const before=load('work/m2c3d/build-candidate4-manifest.json'),after=load('work/m2c3d/build-candidate5-manifest.json');
+assert.deepEqual(before.sources.map(x=>x.path),after.sources.map(x=>x.path));assert.deepEqual(before.buildInputs,after.buildInputs);
+const old=new Map(before.sources.map(x=>[x.path,x.sha256]));
+const changed=after.sources.filter(x=>old.get(x.path)!==x.sha256);
+assert.deepEqual(changed.map(x=>x.path),['src/blocks/hr/leave-entitlements/recovery.ts','src/blocks/hr/leave-entitlements/use-entitlements.tsx']);
+const earlier=load('work/m2c3d/full-hr-final-inputs-before.json'),current=load('work/m2c3d/full-hr-candidate5-inputs-before.json');
+assert.deepEqual(earlier.map(x=>x.path),current.map(x=>x.path));
+const previousInputs=new Map(earlier.map(x=>[x.path,x.sha256]));
+const changedInputs=current.filter(x=>previousInputs.get(x.path)!==x.sha256);
+assert.deepEqual(changedInputs.map(x=>x.path),[...changed.map(x=>x.path),'tests/hr-leave-entitlements-web.test.ts']);
+const result={from:'candidate4',to:'candidate5',fromArtifact:before.artifact.sortedFileManifestSha256,toArtifact:after.artifact.sortedFileManifestSha256,changedRuntimeSources:changed,changedRegressionInputs:changedInputs,unchangedBackendSchemaMigrationsMessagesDependencies:true,reason:'Actual native Web test reproduced loss of an unknown committed request after temporary company permission loss; preserve actor/company-scoped recovery envelope until confirmed success, with existing logout/user-change/TTL cleanup.',limitations:'C4 failure evidence and prior client steps retain their original candidate attribution. C5 has a new full HR run and focused native recovery test; no prior evidence is overwritten.'};
+writeFileSync('work/m2c3d/candidate4-to-candidate5.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({changedSources:changed.length,changedRegressionInputs:changedInputs.length,backendUnchanged:true}));

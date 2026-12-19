@@ -1,0 +1,83 @@
+Browser tab: 1196073699, Title: "WorkPass Hub", URL: "http://127.0.0.1:3139/hr?companyId=35cc2d0a-1b60-4f80-adc1-4f90dd2c42f3".
+1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3139/hr?companyId=35cc2d0a-1b60-4f80-adc1-4f90dd2c42f3
+	2 container
+		3 container Notifications alt+T
+		4 container Enter time
+			5 heading Enter time, Value: 2, ID: base-ui-_r_12_
+				6 text Enter time
+			7 text Record each site and shift separately. With start and end times, normal + overtime must equal elapsed time minus breaks; overlapping shifts are not allowed. Submit for HR review.
+			8 container
+				9 text Person
+				81 combo box (collapsed, settable) Description: Person, Value: Limit web worker 10, ID: personId, Secondary Actions: Expand
+				33 text Worksite
+				34 Description: Worksite, ID: siteId
+					35 radio button Limit web visible site A, Value: 1
+				36 text Work date
+				37 date field (settable) Description: Work date, Value: 2026-10-27, ID: date
+					38 container
+						39 stepper
+						40 stepper
+						41 stepper
+					42 pop up button 显示日期选择器 显示日期选择器
+				43 text Start time (optional)
+				44 time field (settable) Description: Start time (optional), ID: startTime
+					45 container
+						82 stepper
+						83 stepper
+					48 pop up button 显示时间选择器 显示时间选择器
+				49 text Choose the start time using your device’s time picker. Leave both times blank for a manual daily total.
+				50 text End time (optional)
+				51 time field (settable) Description: End time (optional), ID: endTime
+					52 container
+						84 stepper
+						85 stepper
+					55 pop up button 显示时间选择器 显示时间选择器
+				56 checkbox 24:00 · end of day, Value: 0
+				57 text Choose the end time or select 24:00 for the end of this day. Split work across midnight into two dates.
+				58 text Unpaid break (minutes)
+				59 stepper (settable, integer) Description: Unpaid break (minutes), Value: 0, ID: breakMinutes
+				60 checkbox 0 min, Value: 1
+				61 checkbox 30 min, Value: 0
+				62 checkbox 60 min, Value: 0
+				63 text Normal hours
+				64 stepper (settable, integer) Description: Normal hours, Value: 1, ID: normalHours
+				65 checkbox 4 hours, Value: 0
+				66 checkbox 8 hours, Value: 0
+				67 checkbox 10 hours, Value: 0
+				68 text Minute precision: use up to two decimals, e.g. 4 h 10 min = 4.17. With start and end times, normal + overtime must equal the interval minus breaks.
+				69 text Overtime hours
+				70 stepper (settable, integer) Description: Overtime hours, Value: 0, ID: otHours
+				71 checkbox 0 hours, Value: 1
+				72 checkbox 1 hours, Value: 0
+				73 checkbox 2 hours, Value: 0
+				74 checkbox 4 hours, Value: 0
+				75 text Work notes
+				76 text entry area (settable) Work notes, ID: remark
+				77 button Check work limits
+				78 button Cancel
+				79 button Save record
+			80 button Close
+		86 container Work limits and exceptions
+			87 heading Work limits and exceptions, Value: 2, ID: base-ui-_r_1f_
+				88 text Work limits and exceptions
+			89 text The original input is retained. Preview only checks it; creating an evaluation saves a record. Neither automatically executes the timesheet operation.
+			103 text Request failed. Check your connection and try again.
+			104 text The result of this request is unknown. Check or retry the unchanged request. Recovery remains available after closing this page.
+			105 button Check receipt
+			106 button Retry unchanged request
+			90 container
+				91 text Company time zone :  Asia/Singapore
+			92 text Totals use canonical timesheets across this employee’s worksites in the company. Every write is checked again.
+			93 container
+				94 button View usage
+				95 button Evaluations
+				96 button Exceptions and reviews
+				97 button Original operation
+			98 text The original input is retained. Preview only checks it; creating an evaluation saves a record. Neither automatically executes the timesheet operation.
+			99 text Save timesheet draft
+			107 text Request failed. Check your connection and try again.
+			100 button (disabled) Preview usage impact
+			101 button (disabled) Create evaluation
+			102 button Close
+
+The focused UI element is 1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3139/hr?companyId=35cc2d0a-1b60-4f80-adc1-4f90dd2c42f3

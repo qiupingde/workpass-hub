@@ -1,0 +1,41 @@
+✔ bound correction attachments follow the real parent scope and freeze once bound (4095.6948ms)
+✔ competing correction submissions can bind an attachment to only one parent (2156.0727ms)
+✔ review/cancel race commits exactly one decision and never a partial effective event view (2292.4735ms)
+✔ replace_event cannot import a site from a different company even when HR reviews (3271.7158ms)
+✔ a new correction can explicitly supersede an approved one while preserving original evidence (3468.9661ms)
+✔ later evidence invalidates an old pending correction instead of being overwritten (4353.0526ms)
+✔ manual capture cannot claim a verified face source or a different employee (1054.3954ms)
+✔ a correction with unchanged start/end invalidates the old draft and can create a new source version (7988.3762ms)
+✔ submitted attendance sources cannot be changed underneath the timesheet approval flow (4716.7702ms)
+✔ a withdrawn night retains its old full-span authorization even when actual observed work ended before midnight (4872.5105ms)
+✔ an authorized day history stays readable when the new current night extends outside the foreman scope (4468.5875ms)
+✔ saved HR lock rationale and historical lock buttons are redacted from employee and foreman projections without rewriting JSON (4817.3537ms)
+✔ current permissions and active employment govern draft capability while foreman time.write remains supported (5123.8993ms)
+✔ legacy saved calculations without C2 metadata use their frozen shift span and remain byte-for-byte unchanged (4037.4912ms)
+✔ next-day access at a different site cannot unlock native overnight history, for frozen and legacy scope formats (7525.9788ms)
+✔ foreman month projections and exact historical reads recheck the entire overnight scope (3220.1198ms)
+✔ adding a shadowed candidate or a display-only lock preserves calculation semantics while stale prepared writes remain invalid (3115.4363ms)
+✔ adjacent business days reserve the full overnight span including breaks, while exact half-open boundaries remain legal (2942.1148ms)
+✔ withdrawing an overnight source checks its old next-month span even when the replacement is unassigned (2171.3991ms)
+✔ all matching captures every page once, preserves exclusions and advances preview only through POST (3591.967ms)
+✔ team member date windows are captured exactly; joining a team grants no worksite scope and later exits retain published sources (2538.5727ms)
+✔ four source layers resolve once and withdrawal reveals lower layers without reclassifying materialized assignments (6683.1805ms)
+✔ a shadowed conflicting lower source is a real mutation, while withdrawing the covering source cannot reveal that conflict (3733.7256ms)
+✔ weekly copying uses the target weekday, day-pattern copying repeats source rules, and neither promotes a team source (4070.4234ms)
+✔ locking an unassigned date preserves read access and blocks both plan publication and the legacy assignment endpoint (2132.2784ms)
+✔ same original publish request recovers after a lost response; changed payload and revoked access cannot reuse the receipt (1175.4578ms)
+✔ a last-item lock committed after preflight rolls back the entire real publish batch (1422.8107ms)
+✔ publishing a new shift revision does not invalidate the exact older revision still assigned to the day (224.0033ms)
+✔ renaming a company or person keeps business fingerprints stable while atomic authorization claims still reject an old prepared write (176.4945ms)
+✔ an unassigned day retains a currently authorized route to the exact immutable historical preview (179.8583ms)
+✔ legacy assignment creation also rejects an adjacent business-day overnight overlap (144.5256ms)
+✔ legacy schedule writes cannot silently change a month whose payroll is already approved (132.8136ms)
+✔ an explicit replacement of the adopted shift changes the business fingerprint and retains old snapshot content (260.1406ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101775.0128

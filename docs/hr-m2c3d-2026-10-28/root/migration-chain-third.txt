@@ -1,0 +1,69 @@
+✖ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (7403.35ms)
+✔ repeated SQLite push preserves the complete HR schema, CHECKs and existing records (11181.6653ms)
+✔ SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0 (13792.4757ms)
+{"passed":true,"provider":"isolated-libsql-sqlite","migration":"migrations/d1/0011_leave_entitlements.sql","migrationSha256":"36ae5a81ae9ef971a3b1d950a5c84e3e5e49e534a059c010d5eba1284b408f7d","scriptSha256":"ee651680606bf9936b41186aa4710f5045cf016637606eb502d734de24f6775a","statements":26,"oldTableCount":107,"newTables":["hr_leave_entitlement_account","hr_leave_entitlement_allocation","hr_leave_entitlement_cycle","hr_leave_entitlement_event","hr_leave_entitlement_lot","hr_leave_revocation"],"originalColumnValuesUnchanged":true,"jsonBytesUnchanged":true,"rollbackRestoredSchemaAndData":true,"repeatMigrationRejected":true,"foreignKeyViolations":0,"constraints":["account unit and scale must agree","legacy closure requires permanent metadata","legacy balance closure requires target and snapshot","legacy managed row must retain real balance","managed funding cannot reference both accounts","old ledger still requires its real balance","one account/year cycle","settlement requires complete frozen result","ineligible generation expiry does not equal eligible-minus-carried","carry cannot exceed eligible amount","no zero grant placeholder","quantity stays within exact integer budget","lot buckets conserve grant","reversal requires complete amount","source claim cannot be reused","allocation positive tick count","allocation explicit lifecycle","one pending revocation per leave","reviewed revocation requires reviewer and timestamp"]}
+✔ C3D migration preserves all legacy columns and FK history, rolls back on failure, and enforces funding invariants (5856.808ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33740.8379
+
+✖ failing tests:
+
+test at tests\hr-db-push.test.ts:1:516
+✖ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (7403.35ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No changes detected/. Input:
+  
+  '[⣷] Pulling schema from database...\n' +
+    '\x1B[2K\x1B[1G[✓] Pulling schema from database...\n' +
+    '\n' +
+    ' Warning  You are about to execute current statements:\n' +
+    '\n' +
+    'PRAGMA foreign_keys=OFF;\n' +
+    'CREATE TABLE `__new_hr_leave_balance` (\n' +
+    '\t`id` text PRIMARY KEY NOT NULL,\n' +
+    '\t`company_id` text NOT NULL,\n' +
+    '\t`person_id` text NOT NULL,\n' +
+    '\t`policy_key` text NOT NULL,\n' +
+    '\t`year` integer NOT NULL,\n' +
+    '\t`granted_minutes` integer DEFAULT 0 NOT NULL,\n' +
+    '\t`accrued_minutes` integer DEFAULT 0 NOT NULL,\n' +
+    '\t`adjusted_minutes` integer DEFAULT 0 NOT NULL,\n' +
+    '\t`reserved_minutes` integer DEFAULT 0 NOT NULL,\n' +
+    '\t`used_minutes` integer DEFAULT 0 NOT NULL,\n' +
+    '\t`accrued_through` integer DEFAULT 0 NOT NULL,\n' +
+    '\t`annual_granted` integer DEFAULT false NOT NULL,\n' +
+    '\t`version` integer DEFAULT 1 NOT NULL,\n' +
+    '\t`updated_at` integer NOT NULL,\n' +
+    '\t`closed_at` integer,\n' +
+    '\t`closed_to_account_id` text,\n' +
+    '\t`closure_snapshot_json` text,\n' +
+    '\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tFOREIGN KEY (`closed_to_account_id`) REFERENCES `hr_leave_entitlement_account`(`id`) ON UPDATE no action ON DELETE no action,\n' +
+    '\tCONSTRAINT "hr_leave_balance_nonnegative_usage" CHECK("__new_hr_leave_balance"."reserved_minutes">=0 and "__new_hr_leave_balance"."used_minutes">=0 and "__new_hr_leave_balance"."granted_minutes">=0 and "__new_hr_leave_balance"."accrued_minutes">=0),\n' +
+    '\tCONSTRAINT "hr_leave_balance_closed" CHECK((closed_at is null and closed_to_account_id is null and closure_snapshot_json is null) or (closed_at is not null and closed_to_account_id is not null and closure_snapshot_json is not null and json_valid(closure_snapshot_json)))\n' +
+    ');\n' +
+    '\n' +
+    'INSERT INTO `__new_hr_leave_balance`("id", "company_id", "person_id", "policy_key", "year", "granted_minutes", "accrued_minutes", "adjusted_minutes", "reserved_minutes", "used_minutes", "accrued_through", "annual_granted", "version", "updated_at", "closed_at", "closed_to_account_id", "closure_snapshot_json") SELECT "id", "company_id", "person_id", "policy_key", "year", "granted_minutes", "accrued_minutes", "adjusted_minutes", "reserved_minutes", "used_minutes", "accrued_through", "annual_granted", "version", "updated_at", "closed_at", "closed_to_account_id", "closure_snapshot_json" FROM `hr_leave_balance`;\n' +
+    'DROP TABLE `hr_leave_balance`;\n' +
+    'ALTER TABLE `__new_hr_leave_balance` RENAME TO `hr_leave_balance`;\n' +
+    'CREATE UNIQUE INDEX `hr_leave_balance_person_policy_year` ON `hr_leave_balance` (`company_id`,`person_id`,`policy_key`,`year`);\n' +
+    'PRAGMA foreign_keys=ON;\n' +
+    '\n' +
+    '[✓] Changes applied\n'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-db-push.test.ts:240:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[⣷] Pulling schema from database...\n\x1B[2K\x1B[1G[✓] Pulling schema from database...\n\n Warning  You are about to execute current statements:\n\nPRAGMA foreign_keys=OFF;\nCREATE TABLE `__new_hr_leave_balance` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`company_id` text NOT NULL,\n\t`person_id` text NOT NULL,\n\t`policy_key` text NOT NULL,\n\t`year` integer NOT NULL,\n\t`granted_minutes` integer DEFAULT 0 NOT NULL,\n\t`accrued_minutes` integer DEFAULT 0 NOT NULL,\n\t`adjusted_minutes` integer DEFAULT 0 NOT NULL,\n\t`reserved_minutes` integer DEFAULT 0 NOT NULL,\n\t`used_minutes` integer DEFAULT 0 NOT NULL,\n\t`accrued_through` integer DEFAULT 0 NOT NULL,\n\t`annual_granted` integer DEFAULT false NOT NULL,\n\t`version` integer DEFAULT 1 NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`closed_at` integer,\n\t`closed_to_account_id` text,\n\t`closure_snapshot_json` text,\n\tFOREIGN KEY (`company_id`) REFERENCES `hr_company`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`person_id`) REFERENCES `hr_person`(`id`) ON UPDATE no action ON DELETE no action,\n\tFOREIGN KEY (`closed_to_account_id`) REFERENCES `hr_leave_entitlement_account`(`id`) ON UPDATE no action ON DELETE no action,\n\tCONSTRAINT "hr_leave_balance_nonnegative_usage" CHECK("__new_hr_leave_balance"."reserved_minutes">=0 and "__new_hr_leave_balance"."used_minutes">=0 and "__new_hr_leave_balance"."granted_minutes">=0 and "__new_hr_leave_balance"."accrued_minutes">=0),\n\tCONSTRAINT "hr_leave_balance_closed" CHECK((closed_at is null and closed_to_account_id is null and closure_snapshot_json is null) or (closed_at is not null and closed_to_account_id is not null and closure_snapshot_json is not null and json_valid(closure_snapshot_json)))\n);\n\nINSERT INTO `__new_hr_leave_balance`("id", "company_id", "person_id", "policy_key", "year", "granted_minutes", "accrued_minutes", "adjusted_minutes", "reserved_minutes", "used_minutes", "accrued_through", "annual_granted", "version", "updated_at", "closed_at", "closed_to_account_id", "closure_snapshot_json") SELECT "id", "company_id", "person_id", "policy_key", "year", "granted_minutes", "accrued_minutes", "adjusted_minutes", "reserved_minutes", "used_minutes", "accrued_through", "annual_granted", "version", "updated_at", "closed_at", "closed_to_account_id", "closure_snapshot_json" FROM `hr_leave_balance`;\nDROP TABLE `hr_leave_balance`;\nALTER TABLE `__new_hr_leave_balance` RENAME TO `hr_leave_balance`;\nCREATE UNIQUE INDEX `hr_leave_balance_person_policy_year` ON `hr_leave_balance` (`company_id`,`person_id`,`policy_key`,`year`);\nPRAGMA foreign_keys=ON;\n\n[✓] Changes applied\n',
+    expected: /No changes detected/,
+    operator: 'match',
+    diff: 'simple'
+  }

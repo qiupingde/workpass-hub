@@ -1,0 +1,22 @@
+{
+  "provider": "isolated-local-workerd-d1",
+  "migration": "migrations/d1/0008_work_limits.sql",
+  "statements": 10,
+  "oldTables": 94,
+  "oldDataUnchanged": true,
+  "newTablesInitiallyEmpty": true,
+  "historicalDayRevisionsNotBackfilled": true,
+  "foreignKeyViolations": 0,
+  "constraints": [
+    "one current policy",
+    "current policy must be published",
+    "positive source revision",
+    "real person FK",
+    "real policy FK",
+    "consumed requires audit fields",
+    "one exception per evaluation"
+  ],
+  "sourceSha256": "bb73d7b3e7954072c638dc5588cfba1e9ada0e300cadc5f731d3a91904ec2bd8",
+  "migrationSha256": "6b4b5b3e3bf5300ccdd4144837336355e2fdd514b69652c2a7b43b071ef66405",
+  "passed": true
+}

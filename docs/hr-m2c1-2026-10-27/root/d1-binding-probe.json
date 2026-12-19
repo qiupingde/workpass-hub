@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-27T07:29:37.867Z",
+  "scope": "Real local workerd D1 binding infrastructure probe only; not time-batch application acceptance or production/Free CPU certification.",
+  "metrics": [
+    {
+      "label": "1000 rows from one bound JSON collection",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 116,
+      "maxBindingsPerStatement": 1,
+      "maxBoundValueBytes": 36891,
+      "totalBoundBytes": 36891,
+      "failedCalls": 0
+    },
+    {
+      "label": "10-statement batch is one binding call",
+      "calls": 1,
+      "batches": 1,
+      "statements": 10,
+      "maxStatementsPerBatch": 10,
+      "maxSqlBytes": 45,
+      "maxBindingsPerStatement": 2,
+      "maxBoundValueBytes": 7,
+      "totalBoundBytes": 100,
+      "failedCalls": 0
+    },
+    {
+      "label": "last-statement constraint failure rolls back the batch",
+      "calls": 1,
+      "batches": 1,
+      "statements": 2,
+      "maxStatementsPerBatch": 2,
+      "maxSqlBytes": 45,
+      "maxBindingsPerStatement": 2,
+      "maxBoundValueBytes": 13,
+      "totalBoundBytes": 17,
+      "failedCalls": 1
+    }
+  ],
+  "finalRows": 1010,
+  "passed": true
+}

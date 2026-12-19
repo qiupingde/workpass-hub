@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {copyFileSync,existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const file='work/m2c3d/web-blocker-fixture-private.json';
+if(!existsSync(file))copyFileSync('work/m2c3d/web-fixture-private.json',file);
+process.env.M2C3D_FIXTURE_PATH=file;
+process.env.M2C3D_BASE='http://localhost:3138';
+const {api,exactGrant,save,state,step}=await import('./fixture-lib.mjs');
+const f=state.companies.web, personId=f.people.primary.id;
+assert.equal(f.companyId,'910ececd-9fc9-4876-b848-0af2baa999a6');
+const b=f.blockerFixture??={};save();
+const definition={code:'C3DWEBBLOCKER',name:'C3D Web payroll lock verification',leaveType:'other',dailyMinutes:540,dayStartTime:'09:00',workWeek:[1,2,3,4,5,6,7],entitlementMode:'manual',annualGrantMinutes:0,monthlyAccrualMinutes:0,allowNegative:false,allowedUnits:['day','half_day'],funding:{kind:'entitlement_lots',unit:'day',grantTicks:0,grantStartOn:'2026-01-01',automaticExpiry:{kind:'none'},carry:{enabled:false,ratioBasisPoints:0,capTicks:0,validMonths:6,maxGenerations:0},manualSourceKind:'manual_confirmation',electionGroup:'syntheticPayrollBlocker',applicabilityNote:'Synthetic independent local test account; not statutory default'}};
+const policy=await step(f,'blocker-policy-valid','leave-management','policy.save',{definition});
+await step(f,'blocker-policy-publish','leave-management','policy.publish',{id:policy.id,version:1});
+const grant=await exactGrant(f,'blocker-grant',{personId,policyId:policy.id,ticks:2,validFrom:'2026-01-01',expiresOn:null,source:{kind:'manual_confirmation',reference:'C3D-WEB-PAYROLL-BLOCKER'},applicabilityBasis:'Synthetic isolated payroll lock account',reason:'API assisted UI acceptance fixture'});
+const input={policyId:policy.id,leaveType:'other',startOn:'2027-11-15',endOn:'2027-11-15',unit:'day'};
+if(!b.leaveId){
+ const preview=await api('leave-management?'+new URLSearchParams({companyId:f.companyId,view:'preview',...input}),f.companyId,null,null,'employee');
+ assert.equal(preview.canSubmit,true,JSON.stringify(preview.blockers));
+ b.leaveId=(await step(f,'blocker-submit','mobile/leave','submit',{...input,reason:'Synthetic independent payroll lock acceptance',fundingFingerprint:preview.funding.fingerprint},'employee')).id;save();
+}
+const leaveRead=async()=> (await api(`mobile/leave?companyId=${f.companyId}&id=${b.leaveId}`,f.companyId,null,null,'employee')).items[0];
+let leave=await leaveRead();
+if(leave.status==='pending'){await api('mobile/leave',f.companyId,'review',{id:b.leaveId,version:leave.version,decision:'approved',reason:'Synthetic approval before independent payroll lock'},'hr');}
+leave=await leaveRead();assert.equal(leave.status,'approved');
+const payroll=await step(f,'blocker-payroll','command','payroll.create',{personId,period:'2027-11',grossCents:0,otherDeductionsCents:0,notes:'Synthetic local UI blocker fixture; no payment'});
+if(!b.payrollApproved){await api('command',f.companyId,'payroll.approve',{id:payroll.id,version:1,ruleReviewNote:'Synthetic zero-value payroll for revocation lock UI acceptance; no payment'},'admin');b.payrollApproved=true;save();}
+const revocation=await step(f,'blocker-revocation','leave-entitlements','revocation.request',{requestId:b.leaveId,version:leave.version,reason:'Synthetic payroll-blocked leave revocation; HR will reject via native UI'},'employee');
+const detail=await api(`leave-entitlements?companyId=${f.companyId}&view=revocation&id=${revocation.id}`,f.companyId,null,null,'hr');
+assert.equal(detail.status,'pending');assert.equal(detail.canReview,true);assert.ok(detail.blockers.length>0);
+const lot=await api(`leave-entitlements?companyId=${f.companyId}&view=lot&id=${grant.id}`,f.companyId,null,null,'hr');
+const account=await api(`leave-entitlements?companyId=${f.companyId}&view=account&id=${lot.lot.accountId}`,f.companyId,null,null,'hr');
+assert.equal(account.usedTicks,2);assert.equal(account.availableTicks,0);
+const result={kind:'API-assisted synthetic fixture, not native UI acceptance',base:state.base,companyId:f.companyId,personId,policyId:policy.id,accountId:account.id,leaveId:b.leaveId,payrollId:payroll.id,revocationId:revocation.id,date:input.startOn,revocation:{status:detail.status,canReview:detail.canReview,blockers:detail.blockers},account:{usedTicks:account.usedTicks,availableTicks:account.availableTicks},scriptSha256:createHash('sha256').update(readFileSync('work/m2c3d/web-blocker-fixture.mjs')).digest('hex')};
+writeFileSync('work/m2c3d/web-blocker-fixture-result.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

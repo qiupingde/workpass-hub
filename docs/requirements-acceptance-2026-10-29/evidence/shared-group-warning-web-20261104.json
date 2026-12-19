@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-04",
+  "baseline": "c0ffaec3 plus pending shared-group warning changes",
+  "environment": "Chinese in-app browser, local current production build, isolated copied synthetic SQLite",
+  "scenario": [
+    "Open an archived reusable work group with two linked synthetic projects; page displays both and warns the list may be stale.",
+    "A separate local service command activates the group and links a third synthetic project. The administrator refreshes the catalog and the third project appears."
+  ],
+  "database": "The synthetic group is active at version 4 and has three linked projects.",
+  "serverEntrySha256": "34c4672c97382bcbdb1a1702b7fadd51b92cfbadc6e4bf23f70d5565dd935961",
+  "limitations": [
+    "The browser did not save the edit; existing form fields and version remained from before the refresh. Server version checking is still required; stale-edit UX needs improvement.",
+    "Single tenant and administrator; fixture session was created directly rather than through login.",
+    "Other languages lack native-speaker and visual review; no real company, Android, or production test.",
+    "Warning and refresh do not create a transactional snapshot or prevent another change after refresh."
+  ]
+}

@@ -1,0 +1,36 @@
+✖ pending source changes before response fail closed and can be refreshed (3673.378ms)
+✖ C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-pending-race.test.ts (0.2317ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19280.5261
+
+✖ failing tests:
+
+test at tests\hr-payroll-pending-race.test.ts:1:1952
+✖ pending source changes before response fail closed and can be refreshed (3673.378ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-pending-race.test.ts:34:9)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /changed/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\hr-payroll-pending-race.test.ts:1:1876
+✖ C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-pending-race.test.ts (0.2317ms)
+  Error: Refusing cleanup outside an isolated test directory
+      at cleanupHrTest (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-test-cleanup.ts:29:11)
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-pending-race.test.ts:21:46)
+      at async TestHook.run (node:internal/test_runner/test:1113:7)
+      at async Test.runHook (node:internal/test_runner/test:1024:9)
+      at async after (node:internal/test_runner/test:1064:9)
+      at async Test.run (node:internal/test_runner/test:1132:7)

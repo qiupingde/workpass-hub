@@ -1,0 +1,47 @@
+✔ draft edits and published copies preserve immutable published definitions with one current version (150.5315ms)
+✔ publish validates both the draft version and the explicit current policy, without partial retirement (98.2957ms)
+✔ competing publications with the same expected current policy cannot both win (119.3752ms)
+✖ deactivation needs a reason and current version, retains history and is exactly idempotent (75.7846ms)
+✖ policy IDs, writes, lists and prior receipts remain company and current-permission scoped (111.8997ms)
+✔ invalid rules, spoofed state and partial identity inputs fail before writing (47.2851ms)
+✔ version history is paginated in stable revision order and never mutates on read (108.692ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6358.2095
+
+✖ failing tests:
+
+test at tests\hr-work-limit-policies.test.ts:1:5937
+✖ deactivation needs a reason and current version, retains history and is exactly idempotent (75.7846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'Company explicitly suspends this test policy'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-limit-policies.test.ts:229:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'Company explicitly suspends this test policy',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-work-limit-policies.test.ts:1:7283
+✖ policy IDs, writes, lists and prior receipts remain company and current-permission scoped (111.8997ms)
+  Error [HrError]: Record changed. Reload before saving.
+      at expectedVersion (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\persistence.ts:68:11)
+      at administrationCommands (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\administration-commands.ts:215:5)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-limit-policies.test.ts:252:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    status: 409
+  }

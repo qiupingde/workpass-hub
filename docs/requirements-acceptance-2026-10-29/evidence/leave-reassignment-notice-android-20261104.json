@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "device": "Android 8 API 26 emulator",
+  "service": "test-gated local Vite and isolated SQLite",
+  "journey": "replacement reads in-app notice, opens review list, approves; notice disappears",
+  "reviewerIndependentOfApplicant": true,
+  "noticeMarkedRead": true,
+  "reservedMinutes": 0,
+  "usedMinutes": 480,
+  "instrumentationTests": 1,
+  "failures": 0,
+  "limitations": [
+    "single synthetic tenant and fixed single-stage request, reassignment preseeded",
+    "200-item bound and list navigation, not exact request deep link",
+    "no employee reassignment notice, push, email or web notice",
+    "no physical phone, production migration or non-default-language visual verification"
+  ]
+}

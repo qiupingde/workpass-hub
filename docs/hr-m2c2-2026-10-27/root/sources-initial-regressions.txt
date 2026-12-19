@@ -1,0 +1,101 @@
+✖ publishing a new shift revision does not invalidate the exact older revision still assigned to the day (166.9404ms)
+✖ renaming a company or person keeps business fingerprints stable while atomic authorization claims still reject an old prepared write (121.0875ms)
+✖ an unassigned day retains a currently authorized route to the exact immutable historical preview (127.5594ms)
+✖ legacy assignment creation also rejects an adjacent business-day overnight overlap (134.4562ms)
+✖ legacy schedule writes cannot silently change a month whose payroll is already approved (122.6176ms)
+✔ an explicit replacement of the adopted shift changes the business fingerprint and retains old snapshot content (155.1531ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5579.4528
+
+✖ failing tests:
+
+test at tests\hr-roster-source-regressions.test.ts:1:4554
+✖ publishing a new shift revision does not invalidate the exact older revision still assigned to the day (166.9404ms)
+  AssertionError [ERR_ASSERTION]: isCurrent is catalogue metadata, not the adopted day rule
+  + actual - expected
+  
+  + 'f0883bae9f44abaed1824124f166cc3b67bd49d24d46efb7da7eb10c0a37dabc'
+  - '160b74d617e2258dfcbbe03e560d4409396928ff944de3ec77489f1c92ce1432'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-source-regressions.test.ts:152:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'f0883bae9f44abaed1824124f166cc3b67bd49d24d46efb7da7eb10c0a37dabc',
+    expected: '160b74d617e2258dfcbbe03e560d4409396928ff944de3ec77489f1c92ce1432',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-roster-source-regressions.test.ts:1:5281
+✖ renaming a company or person keeps business fingerprints stable while atomic authorization claims still reject an old prepared write (121.0875ms)
+  AssertionError [ERR_ASSERTION]: identity labels and administrative versions do not change calculated minutes
+  + actual - expected
+  
+  + 'cfaf3b20a727afe3bfbb39a87329790e0309a4aeb505a0eced080119d762b819'
+  - 'fdf700f16df5374a414f3d1e08bd7c801334b0a3ee11c2f0214d69b30d69b9db'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-source-regressions.test.ts:183:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'cfaf3b20a727afe3bfbb39a87329790e0309a4aeb505a0eced080119d762b819',
+    expected: 'fdf700f16df5374a414f3d1e08bd7c801334b0a3ee11c2f0214d69b30d69b9db',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-roster-source-regressions.test.ts:1:6266
+✖ an unassigned day retains a currently authorized route to the exact immutable historical preview (127.5594ms)
+  AssertionError [ERR_ASSERTION]: history entry must not depend on a currently selected assignment
+  + actual - expected
+  
+  + null
+  - 'ab5e3328-80d3-4fb2-b93f-dedeb0a3eaba'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-source-regressions.test.ts:219:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 'ab5e3328-80d3-4fb2-b93f-dedeb0a3eaba',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-roster-source-regressions.test.ts:1:7427
+✖ legacy assignment creation also rejects an adjacent business-day overnight overlap (134.4562ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: 22:00–next 10:00 overlaps the following 09:00 shift
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-source-regressions.test.ts:255:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at tests\hr-roster-source-regressions.test.ts:1:8148
+✖ legacy schedule writes cannot silently change a month whose payroll is already approved (122.6176ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection: new schedule cannot change an adopted historical month through the old endpoint
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-source-regressions.test.ts:283:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'rejects',
+    diff: 'simple'
+  }

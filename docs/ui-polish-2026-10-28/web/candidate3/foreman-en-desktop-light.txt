@@ -1,0 +1,61 @@
+- banner:
+  - paragraph: WorkPass Hub
+  - paragraph: Foreman workspace · Conflict reviewer
+  - button "Notification centre":
+  - button "中文"
+  - button "Sign out":
+- main:
+  - navigation "Workspace":
+    - link "Work limits and exceptions":
+      - /url: /hr-work-limits?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+    - link "Batch work hours":
+      - /url: /hr-time-batches?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Batch work hours
+    - link "Attendance & corrections":
+      - /url: /hr-attendance?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Attendance & corrections
+    - link "Leave entitlements and accounts":
+      - /url: /hr-leave-entitlements?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Leave entitlements and accounts
+    - link "Automatic roster planning":
+      - /url: /hr-roster-planning?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Automatic roster planning
+    - link "Personal public holidays":
+      - /url: /hr-holiday-observances?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Personal public holidays
+    - link "Work quantities and allowances":
+      - /url: /hr-work-quantities?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Work quantities and allowances
+    - link "Scheduling & time simulation":
+      - /url: /hr-scheduling?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Scheduling & time simulation
+    - link "Leave requests":
+      - /url: /hr-leave?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: Leave requests
+  - heading "Today’s time entries" [level=1]
+  - paragraph: Choose a site and worker, record their time, then submit for review.
+  - button "Refresh":
+  - combobox "Select company": M3B2 Web mvrn7tiz
+  - button "Previous day":
+  - textbox "Work date": 2026-10-28
+  - button "Next day":
+  - button "Today"
+  - radiogroup "Worksite":
+    - radio "All my sites" [checked]
+  - paragraph: "0"
+  - paragraph: Assignments
+  - paragraph: "0"
+  - paragraph: Not recorded
+  - paragraph: "0"
+  - paragraph: Awaiting review
+  - textbox "Search worker name, personnel code or site"
+  - button "All" [pressed]
+  - button "Not recorded"
+  - button "Draft / returned"
+  - button "Awaiting review"
+  - button "Approved"
+  - paragraph: No assignments for this date. Ask your administrator to assign workers and sites.
+  - paragraph: Asia/Singapore · SGT · SGD · Only your assigned sites and workers are shown
+- button "AI assistant":
+  - generic: AI assistant
+- region "Notifications alt+T"

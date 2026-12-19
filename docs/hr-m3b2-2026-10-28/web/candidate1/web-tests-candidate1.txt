@@ -1,0 +1,42 @@
+✔ adjustment input requires real dates and keeps planned posting separate from source coverage (2.039ms)
+✔ inclusive date intersections are rejected only within the same original component (0.1664ms)
+✔ rate input does not coerce noninteger or negative money and keeps explicit zero distinct from missing (0.22ms)
+✔ saved adjustment command is an immutable original payload including source and intent fingerprints (0.2284ms)
+✔ corrupt persisted endpoints, actions, keys and oversized UTF-8 inputs cannot become recoverable commands (0.9741ms)
+✔ receipt acceptance checks action type, case identity and an actual positive version (0.2115ms)
+✔ only a validated initial rejection clears a new attempt; recovery failures never disprove an earlier commit (0.1841ms)
+✔ adjustment client preserves exact preview values and fixed authority/query endpoint (15.8342ms)
+✔ an unavailable settlement hides every supplied numeric balance instead of displaying stale or zero values (21.295ms)
+✔ original payroll payment display fails closed for unavailable current settlement even if stale numbers accompany it (1.7813ms)
+✔ employee component rendering never reveals management before/target amounts while preserving the current frozen effect (3.3203ms)
+✔ a frozen decrease is labelled as an entitlement change, not an assertion that money was collected (1.2449ms)
+✔ mixed rates render each dated quantity separately and do not assert a single rate for the whole component (1.8445ms)
+✔ main finance totals retain unknown obligations instead of silently adding them as zero (0.2088ms)
+✔ main workspace uses the versioned view for source and adjustment payrolls and preserves actual adjustment coverage (0.1248ms)
+✔ system payroll labels localize calculated categories without replacing custom or legacy labels (1.0662ms)
+✔ payroll amount input parses cents without binary rounding and rejects silent coercion or limits (0.3055ms)
+✔ payroll dates and midnight are explicit and do not normalize invalid calendar input (1.1407ms)
+✔ policy mode compatibility prevents duplicate absence/adjustment or canonical/detailed premiums (1.018ms)
+✔ intent validation keeps manual/absence explanations and month ranges explicit (0.2904ms)
+✔ payroll journal freezes source and intent fingerprints and separates minimal finance command replay (0.5773ms)
+✔ minimal mutation receipts validate type and original action without restoring hidden amounts (0.216ms)
+✔ unknown writes retain exact input across recovery rejection while initial validated rejections are definitive (21.5169ms)
+✔ payroll recovery envelope is origin user company isolated with bounded lifetime (0.5859ms)
+✔ payroll public state meanings have bilingual labels without conflating void, published and acknowledgement (10.1871ms)
+✔ date templates require an explicit cutoff and respect actual leap and short months (1.7453ms)
+✔ inclusive actual dates can span three months and reject rolling or overlong calendar input (1.4232ms)
+✔ posting month and planned payment are explicit and never substitute for actual coverage (0.5447ms)
+✔ manual absence validates against covered dates rather than the posting month and retains interval guards (0.866ms)
+✔ unknown original M3A and V2 envelopes preserve their endpoint and full immutable payload (0.6988ms)
+✔ corrupt endpoint metadata cannot reroute policy, finance or unsupported actions (0.291ms)
+✔ V2 client transmits independent filters and exact preview dates without deriving a month (24.6838ms)
+✔ rendered current-only rounding hides prior totals and displays signed adjustment without input limits (22.0798ms)
+✔ validated upgrade failure keeps only the stable upgrade code and no invented replacement instruction (0.8616ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13236.1569

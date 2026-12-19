@@ -1,0 +1,16 @@
+{
+  "environment": "isolated local SQLite, synthetic actors and data",
+  "preparation": "The service fixture created a synthetic paid payroll, configured and published an unpaid leave policy and approval workflow, and submitted the employee leave request. A synthetic earlier employment spell satisfied the current-date employment gate. No correction draft was pre-created.",
+  "webMaker": "A synthetic maker logged into the Chinese website, opened the adjustment page with the request ID, previewed a -SGD 60 change and created one draft. The maker saw no approval control.",
+  "webReviewer": "A different synthetic reviewer logged in, saw the same -SGD 60 draft, and approved it; the page displayed approved and SGD 60 recoverable.",
+  "readOnlyDatabaseAssertions": {
+    "uniqueCorrectionCount": 1,
+    "reviewerDiffersFromMaker": true,
+    "leaveStatus": "approved",
+    "originalPayrollPaidCents": 100000,
+    "correctionDeltaCents": -6000,
+    "recoverableCents": 6000,
+    "returnedCents": 0
+  },
+  "limitations": "The policy, request and initial payroll payment were prepared through services, not the website or Android. Data and funds were synthetic. Actual bank transfers, production migration, real employees, multiple tenants, other languages, Android and unsupported correction types were not tested."
+}

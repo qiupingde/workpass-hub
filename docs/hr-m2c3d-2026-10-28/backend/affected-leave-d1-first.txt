@@ -1,0 +1,73 @@
+✔ legacy whole-day leave blocks attendance approval while preserving the submitted source (1785.1518ms)
+✔ approved attendance blocks leave until the conflicting entry is explicitly voided (2049.3697ms)
+✔ racing leave and attendance approvals cannot both commit (1554.3957ms)
+✔ hour and half-day leave use real segments; exact adjacent intervals are allowed (1664.2816ms)
+✔ minute overlap and unknown positive attendance intervals block managed leave (3469.9198ms)
+✔ zero attendance and another tenant do not consume a leave interval (2807.2504ms)
+✔ published conditional routes freeze revisions and explicit employee approvers can review only their stage (4583.7014ms)
+✔ any concurrent reviewers advance exactly once; all approvals require both decisions and do not use balance early (3808.9354ms)
+✔ server day, half-day and hours previews match charged segments and exclude holidays (4345.5182ms)
+✔ concurrent distinct applications cannot spend the same balance and retry cannot reserve twice (3098.5926ms)
+✔ approval versus withdrawal and repeated rejection release or consume one reservation only (3933.1626ms)
+✔ self approval, cross-company access, changed binding and revoked stage member are rejected (5182.7018ms)
+✔ foreman nodes require every requested calendar date again at decision, including non-working gaps (2666.1337ms)
+✔ configuration and calendar obey private projections; inbox follows the current workflow stage (3014.4387ms)
+✔ monthly accrual needs confirmed employment and excludes partial, ended and interrupted months (2866.9849ms)
+✔ annual zero grant is recorded once and policy publication cannot retroactively regrant (2052.7038ms)
+✔ pending request survives later policy publication and applies its frozen duration and unit (2300.9085ms)
+✔ negative-balance policy is explicit; ordinary adjustment cannot consume reserved leave (3431.5906ms)
+✔ explicit any/all approver lists cannot silently shrink after revocation or include the applicant (5159.8852ms)
+✔ old companies accept explicit day units and old requests stay legacy after policy publication (1725.97ms)
+✔ 24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits (2274.9668ms)
+✔ completed reviewer history stays readable and the same reviewer receives a fresh next-stage inbox item (2844.0639ms)
+✔ management HTTP enforces session/CSRF/company boundaries and localizes preview blockers (9872.3967ms)
+✔ finance cannot bypass private leave balances or reasons through workspace audit and timeline (2308.1488ms)
+✖ an employment change between monthly planning and atomic application cannot over-accrue (1241.8181ms)
+✔ annual accrual follows the company year at the UTC year boundary (1664.8218ms)
+✔ submit binds the caller, paginates and handles concurrent retries with one audit (762.0762ms)
+✔ overlap races, inclusive endpoints, invalid dates and date-range limit are enforced (646.3411ms)
+✔ withdrawal and rejection release dates; approval is final and creates no payroll or time (1196.1699ms)
+✔ review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval (1046.3233ms)
+✔ competing review and withdrawal commit one final state and transition audit (455.0033ms)
+✔ revoked membership and changed employee binding cannot commit a request or receipt (112.71ms)
+✔ HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict (8846.3327ms)
+✔ adjacent assignments cover every leave date, and withdrawing coverage removes review authority (1107.7803ms)
+✔ two reviewers cannot approve and reject the same version or repeat a terminal transition (460.9781ms)
+✔ revoked reviewer role blocks a stale context without a transition or audit (371.684ms)
+✔ rebinding and promoting an applicant does not allow self approval or idempotency key reuse (964.9186ms)
+✔ HTTP refreshes company access and employee binding on an existing authenticated session (896.9201ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 37
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 160783.1781
+
+✖ failing tests:
+
+test at tests\hr-leave-management.test.ts:1:26424
+✖ an employment change between monthly planning and atomic application cannot over-accrue (1241.8181ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Employment changed/. Input:
+  
+  'Error: This legacy leave policy has been permanently closed for this employee.'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-management.test.ts:1165:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: This legacy leave policy has been permanently closed for this employee.
+        at atomic (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\core\db\atomic.ts:125:23)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-leave-management.test.ts:1165:3)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7),
+    expected: /Employment changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

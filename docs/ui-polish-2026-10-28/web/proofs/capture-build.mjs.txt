@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+const candidate=process.argv[2]; assert.match(candidate??'',/^candidate[1-9][0-9]*$/);
+const root=`work/ui-polish/web/${candidate}`, directory=`${root}/runtime`;
+assert.ok(!existsSync(directory),'Candidate output is immutable');
+const verified=JSON.parse(readFileSync(`${root}/build-inputs-verified.json`,'utf8'));
+assert.equal(verified.passed,true);
+const sha=b=>createHash('sha256').update(b).digest('hex');
+cpSync('.output',directory,{recursive:true,force:false,errorOnExist:true});
+const files=[];
+function walk(folder){for(const item of readdirSync(folder,{withFileTypes:true})){
+ const p=join(folder,item.name);if(item.isDirectory())walk(p);else if(item.isFile())files.push({path:relative(directory,p).replaceAll('\\','/'),bytes:statSync(p).size,sha256:sha(readFileSync(p))});
+}}
+walk(directory);files.sort((a,b)=>a.path.localeCompare(b.path));
+writeFileSync(`${root}/artifact-files.json`,JSON.stringify(files,null,2)+'\n');
+const manifest={candidate,baseCommit:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),purpose:'Local UI candidate; not production deployment',capturedAt:new Date().toISOString(),productionInputCount:verified.fileCount,productionInputManifestSha256:verified.manifestSha256,fileCount:files.length,bytes:files.reduce((n,f)=>n+f.bytes,0),artifactManifestSha256:sha(JSON.stringify(files))};
+writeFileSync(`${root}/build-manifest.json`,JSON.stringify(manifest,null,2)+'\n');console.log(JSON.stringify(manifest));

@@ -1,0 +1,141 @@
+{
+  "scope": "M3B2a backend revaluation; synthetic isolated databases only; no production deployment or bank transmission",
+  "productionSource": "C3 frozen: orphan payment guard, lineage-aware finance reads, terminal employee disclosure projection, exact cash-return association and atomic relation guards",
+  "hashes": {
+    "src/modules/hr/payroll-adjustments/financial.ts": "e91c9cab115021bd0405dbb7064c3d92ddadf8a6c3a9c538ce37c78595c05ced",
+    "tests/hr-payroll-adjustment-sources.test.ts": "0a1a6f0ff9bd5210a90b1b587f86ba3a090c0a62f568077db4b76ea25708c3a8",
+    "tests/hr-payroll-adjustment-capacity.test.ts": "3d2adcda3fcae81d155949f53cc96217dbc3d6d714760c2e3e98ef7d6f86c69c",
+    "migrations/d1/0015_payroll_adjustments.sql": "99365037531888ff0f643423d36d3981602b6edbc2ad534e508fb2ad82f93040"
+  },
+  "checks": [
+    {
+      "name": "C2 SQLite root financial integrations and backend source contracts",
+      "passed": 26,
+      "log": "backend-c2-sqlite.txt"
+    },
+    {
+      "name": "C2 actual local workerd D1 source contracts",
+      "passed": 10,
+      "log": "backend-source-d1-c2.txt"
+    },
+    {
+      "name": "C2 actual local workerd D1 orphan failure rollback (all payroll/payment/receipt/lineage/event rows unchanged)",
+      "passed": 1,
+      "log": "backend-orphan-c2-rollback-d1.txt"
+    },
+    {
+      "name": "Actual local workerd D1 reachable capacity boundaries",
+      "passed": 2,
+      "log": "backend-capacity-d1-first.txt",
+      "metrics": "backend-capacity-d1-metrics.json"
+    },
+    {
+      "name": "TypeScript with all added tests",
+      "passed": true,
+      "log": "tsc-backend-c2-tests.txt"
+    }
+  ],
+  "capacity": {
+    "case250": {
+      "lines": 250,
+      "rateChanges": 250,
+      "sources": 282,
+      "maxBindingsPerStatement": 23,
+      "maxSqlBytes": 1042,
+      "maxBoundValueBytes": 1020623,
+      "maxStatementsPerBatch": 1457
+    },
+    "case1000": {
+      "lines": 1,
+      "sources": 1000,
+      "maxBindingsPerStatement": 23,
+      "maxSqlBytes": 1042,
+      "maxBoundValueBytes": 941581,
+      "maxStatementsPerBatch": 29
+    },
+    "overflow": "251 rate changes refused before writes; 1001 original sources rejected before payroll adoption",
+    "limitations": "Boundaries tested using two reachable fixtures. Combined 126 allowance chains + 781 time rows is blocked by existing C3B quantity_output_limit_exceeded; local D1 results do not establish deployed CPU limits."
+  },
+  "failureEvidenceRetained": [
+    "backend-orphan-first.txt",
+    "backend-capacity-sqlite-first.txt",
+    "backend-source-first.txt",
+    "backend-source-second.txt",
+    "web-read-review-first.txt",
+    "web-read-review-cash-first.txt",
+    "backend-read-review-fixed-first.txt"
+  ],
+  "coveredSourceKinds": [
+    "monthly salary",
+    "minute/hour normal and canonical overtime",
+    "confirmed adjusted rich normal deduction and late overtime",
+    "unpaid leave and absence exact coverage",
+    "quantity allowance",
+    "fixed month-end allowance",
+    "manual bonus"
+  ],
+  "coveredMath": [
+    "same-original unpaid/partial/paid",
+    "repeated target no extra payable",
+    "zero and negative target",
+    "fixed settled advance",
+    "real cash return and reversal",
+    "all old payment/bank paths normalized",
+    "signed individual component rounding while earned total nonnegative",
+    "ordinary B1 approval and tail void after revaluation"
+  ],
+  "uncommitted": true,
+  "finalChecks": [
+    {
+      "name": "C3 SQLite root16 + independent reviewer4 + source10",
+      "passed": 30,
+      "skipped": 0,
+      "log": "backend-c3-regressions.txt"
+    },
+    {
+      "name": "C3 actual local workerd D1 source10 + reachable capacity2",
+      "passed": 12,
+      "skipped": 0,
+      "log": "backend-d1-final-source-capacity.txt",
+      "metrics": "backend-capacity-d1-c3-metrics.json"
+    }
+  ],
+  "finalInputVerification": {
+    "manifest": "backend-c3-input-manifest.json",
+    "fileCount": 272,
+    "changed": [],
+    "verifiedAt": "2026-10-28T05:21:13.235444+00:00"
+  },
+  "finalCapacityMetrics": [
+    {
+      "label": "AC01-revalue-approve-250-lines",
+      "calls": 12,
+      "batches": 3,
+      "statements": 1476,
+      "maxStatementsPerBatch": 1457,
+      "maxSqlBytes": 1042,
+      "maxBindingsPerStatement": 23,
+      "maxBoundValueBytes": 1020623,
+      "totalBoundBytes": 2455898,
+      "failedCalls": 0
+    },
+    {
+      "label": "AC02-revalue-approve-1000",
+      "calls": 12,
+      "batches": 3,
+      "statements": 48,
+      "maxStatementsPerBatch": 29,
+      "maxSqlBytes": 1042,
+      "maxBindingsPerStatement": 23,
+      "maxBoundValueBytes": 941581,
+      "totalBoundBytes": 1836320,
+      "failedCalls": 0
+    }
+  ],
+  "finalBoundaryNotes": [
+    "Payroll lists retain frozen totals; finance current balances require verified lineage membership.",
+    "Unavailable employee settlement always nulls currentPayment and adjustmentSettlement after terminal authorization/disclosure check.",
+    "Cash-return reversal cannot use a return from another lineage even for the same company and person.",
+    "Production deployment, bank transmission, full Android/Web acceptance, final broad HR regression and delivery are parent responsibilities; this file claims backend service checks only."
+  ]
+}

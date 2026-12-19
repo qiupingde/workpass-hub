@@ -1,0 +1,24 @@
+✔ organization translations migration preserves existing names and legacy inserts (1141.5762ms)
+✔ authoritative facts are empty before explicit configuration and never infer old free text (73.781ms)
+✔ same names across tenants remain independent; foreign person and organization IDs are rejected (125.9198ms)
+✔ unit kinds, duplicate names, ambiguous groups and spoofed attributes are rejected (86.9361ms)
+✔ profile copies explicit stable IDs and inactive units stop matching while remaining repairable (165.0841ms)
+✔ organization names retain per-language values, legacy edits and tenant isolation (172.5957ms)
+✔ role and employee data scope are enforced for every organization entry point (42.2655ms)
+✔ profile creation, modification, deletion and person updates invalidate frozen facts (136.0931ms)
+✔ a bound foreman can resolve their own profile without a site assignment but not unassigned peers (99.504ms)
+✔ renamed, deactivated or deleted selected units invalidate the same submit guard (153.84ms)
+✔ cross-company facts cannot be supplied to a commit guard (96.5261ms)
+✔ concurrent first profile writes and concurrent unit edits have exactly one winner (117.668ms)
+✔ failure in the audit write rolls back organization changes in the batch (73.5624ms)
+✔ current effective permission revocation cannot be bypassed with an old HR context (69.5989ms)
+✔ 50 groups remain within the D1 parameter budget and are checked atomically (752.659ms)
+✔ inactive employee cannot receive new organization configuration or workflow facts (68.0289ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7195.6301

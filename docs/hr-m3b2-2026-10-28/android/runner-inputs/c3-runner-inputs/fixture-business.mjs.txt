@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {api,get,payroll,save,state,step} from './fixture-lib.mjs';
+export const f=state.companies.android;
+assert.ok(f?.coreReady);
+const lastDay=month=>new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5)),0)).toISOString().slice(0,10);
+export const caseRead=(id,role='admin')=>get('payroll-adjustments',f,{view:'case',scope:role==='employee'?'mine':'management',id},role);
+export async function original(key,month,{paid=true,personId=f.people.primary.id,sourceMonth=false}={}) {
+ const endpoint=sourceMonth?'payroll-settlement':'payroll-windows';
+ if(!f.payrolls[key]) {
+  const intent={personId,timeSelection:'all_approved_in_period',quantityStatementIds:[],absenceDays:[],manualLines:[],employeeNote:'Synthetic original payroll preserved during rate revaluation',managementNote:'PRIVATE synthetic finance source review',...(sourceMonth?{period:month}:{window:{kind:'regular',startOn:month+'-01',endOn:lastDay(month),postingMonth:month,scheduledPayOn:lastDay(month),fixedAllowancePosting:'month_end'}})};
+  let result=f.steps[key+'-draft']?.result;
+  if(!result){const p=await api(endpoint,f.companyId,'preview',{intent});assert.equal(p.status,'ready');result=await step(f,key+'-draft',endpoint,'draft.create',{intent,expectedSourceFingerprint:p.sourceFingerprint,expectedIntentFingerprint:p.intentFingerprint});}
+  f.payrolls[key]={id:result.id,month,sourceMonth};save();
+ }
+ const id=f.payrolls[key].id;
+ if(!f.steps[key+'-approve']?.result){const d=await payroll(f,id);await step(f,key+'-approve','payroll-windows','approve',{id,version:d.version,calculationId:d.calculationId,expectedSourceFingerprint:d.sourceFingerprint,reason:'Independent synthetic finance approval'},'finance');}
+ if(paid&&!f.steps[key+'-paid-bank']?.result){const d=await payroll(f,id);assert.equal(d.totals.netCents,100000);await step(f,key+'-paid-bank','command','payment.create',{payrollId:id,version:d.version,amountCents:100000,paidOn:lastDay(month),method:'bank',reference:`Synthetic actual payment ${key}`},'finance');}
+ if(!f.steps[key+'-published']?.result){const d=await payroll(f,id);await step(f,key+'-published','payroll-windows','publication.publish',{id,version:d.version,calculationId:d.calculationId,expectedLatestPublicationId:d.publication?.id??null,confirmedRelease:true});}
+ return id;
+}
+export async function revalue(key,originalPayrollId,minorUnits,{published=true,from,until,postingMonth='2026-12'}={}) {
+ if(!f.adjustments[key]) {
+  const lines=await get('payroll-adjustments',f,{view:'originalLines',id:originalPayrollId,page:1,pageSize:50});
+  const base=lines.items.find(x=>x.category==='monthly_salary');assert.ok(base?.rate);assert.equal(lines.items.length,1);
+  const dates=[...base.actualDates].sort();
+  const intent={kind:'revaluation',originalPayrollId,postingMonth,scheduledPayOn:postingMonth+'-28',rateChanges:[{originalLineId:base.originalLineId,effectiveFrom:from??dates[0],effectiveUntil:until??dates.at(-1),rate:{...base.rate,minorUnits},employeeExplanation:'Explicit synthetic effective-date rate correction'}],employeeNote:'Synthetic adjustment. Reading is not agreement to repayment.',managementReason:'PRIVATE synthetic independent rate basis'};
+  let result=f.steps[key+'-draft']?.result;
+  if(!result){const p=await api('payroll-adjustments',f.companyId,'preview',{intent});if(p.status!=='ready'){f.lastBlockedPreview={key,preview:p};save();throw Error('Blocked revaluation preview; preserved private detail');}result=await step(f,key+'-draft','payroll-adjustments','draft.create',{intent,expectedSourceFingerprint:p.sourceFingerprint,expectedIntentFingerprint:p.intentFingerprint});}
+  f.adjustments[key]={id:result.id,originalPayrollId,postingMonth};save();
+ }
+ const id=f.adjustments[key].id;
+ if(!f.steps[key+'-approve']?.result){const d=await caseRead(id);await step(f,key+'-approve','payroll-adjustments','approve',{id,version:d.version,calculationId:d.calculationId,expectedSourceFingerprint:d.sourceFingerprint,reason:'Independent synthetic revaluation approval'},'finance');}
+ if(published&&!f.steps[key+'-published']?.result){const d=await caseRead(id);await step(f,key+'-published','payroll-adjustments','publication.publish',{id,version:d.version,calculationId:d.calculationId});}
+ return id;
+}
+export async function exact(key) {const d=await caseRead(f.adjustments[key].id,'employee');return {caseId:d.id,postingMonth:d.postingMonth,direction:d.effect.direction,amountCents:d.effect.amountCents,settlementAvailability:d.currentSettlement.availability,publicationId:d.publication?.id,contentVersion:d.publication?.contentVersion,originalPayrollId:f.adjustments[key].originalPayrollId,originalNetCents:100000};}

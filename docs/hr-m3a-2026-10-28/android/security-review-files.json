@@ -1,0 +1,136 @@
+{
+  "scope": "Every changed Android production/test/QA file; README separately documentation-only",
+  "files": [
+    {
+      "path": "mobile/android/app/build.gradle.kts",
+      "sha256": "9fb4ba20698e4717d576d21116ed4d38e91fc788fdad041f1fa273cff784f4b1",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Only version0.12.0/code13; no added dependency/signing secret."
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollSettlementQaTest.kt",
+      "sha256": "b895832a23ef21f79bd865428e0dac5993e5857baeb6703984427629d2c0dba3",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Private credentials only via ignored instrument arguments; isolated synthetic company; actual UI writes; API readback/helper distinct; proof hashes exclude original key/body."
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/PayrollJournalTest.kt",
+      "sha256": "79b854e9f48ee50aee6ec6108504d72c005218338cc6434647b1642115d158e0",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Real Keystore tests use unique own cache directories; AAD, reopen, damaged record, cross-instance competition; no unrelated deletion."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/payroll/PayrollJournal.kt",
+      "sha256": "54f5a76f0aae594e36429e585878d817a715afd8ad85a36c13571cd48c181b86",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Keystore AES-GCM+Aad/AtomicFile/processLock; fixed minimal acknowledgement only; no amounts/credentials; same identity/key/content prevents overwrite."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/payroll/PayrollSettlement.kt",
+      "sha256": "a526ac75798261dfbb1a1633d20895b6f80f436d1393dc2dbb20996bf7cdd31e",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Fixed API path/query builder; explicit mine/management; bounds/null validation; employee whitelist; authoritative integer amounts and exact fractions."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+      "sha256": "63527ac6bd3359bf7f82918f4d660dcb3f62dd232180e05d72f84bb6186b63ac",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Navigation renders one controller-owned payroll state; no old broad-list fallback."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+      "sha256": "4903410240f2813d1eaea4c475d1f4680f5c2ad20d2077a4f30da22a3a2725c7",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Identity/company/session changes clear payroll generation and cache; old duplicated list removed."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollComponents.kt",
+      "sha256": "6aeb9f0fdff5702425879894bf3a3a381c24988536de3ba9ac0057494c37fcb1",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Bounded localized system codes; generic unknown message; no raw server exception display."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollDetails.kt",
+      "sha256": "038cfb6bfac370847cfc4c7669a8e13d5be62ebb43816edc97adfb2528001d11",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Compose literal text; frozen evidence separate from current payment; day/minute independent; no server URL execution or HTML."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollScreen.kt",
+      "sha256": "cf769cbc2a957423aac1aa7797f7d731c765d83fe2432f763ad9abed9e0ecab1",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Only employee read acknowledgement write; financial management remains read-only; no implicit GET acknowledgement."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollSettlementController.kt",
+      "sha256": "613d9de7c6562a0d721737cf4fda61140c305f20f69e73fcdcdeeb8ab59f62d7",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Full identity+generation; clears money at read start/denial/network; exact current authorization for originals; unknown payload remains immutable; known receipt separate from withdrawn detail."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollText.kt",
+      "sha256": "cc8d20cb8a8459a50b923e8053e826f849cc127bf713416d95c6086035962cde",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Strict calculated category/premium whitelist; exact explanation equality; anchored system absence source key; custom and legacy text unchanged."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementFixtures.kt",
+      "sha256": "bcbf51d491e3f8222ae82758410fe8e5bc6b8d5150472ebe0021a382060c412f",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Synthetic mock HTTP only; no real account or financial data."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementRaceTest.kt",
+      "sha256": "68645196c097f24dc7eca83389bd677096cf03d6022782efad40ce4c8bc13cba",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Non-cooperative late responses and all identity dimensions cannot restore prior private amounts."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementTest.kt",
+      "sha256": "ba1b0440c4befc90e207eb9784b9e1b0e46d1535b48a782354a96996fc0d9b5e",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "DTO, permissions, published/legacy/void, integer/fraction boundaries and fixed unknown request/receipt assertions."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollTextTest.kt",
+      "sha256": "0dc701d1e108fc8380720662cd023a1ed8a01355ff1326d702e0992519ed65f3",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Negative collision cases preserve manual/allowance/legacy text; strict source classification."
+    },
+    {
+      "path": "mobile/android/qa/m3a-drop-response-proxy.cjs",
+      "sha256": "5ce39909037299094cf5660262237142d05e9c1595bc4f67178334def9e206a0",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Loopback only, bounded body/decompression, fixed loopback upstream range, only matching company ack200 is truncated; logs hashes not credentials.",
+      "executedArchive": "executed-qa/m3a-drop-response-proxy.cjs.txt"
+    },
+    {
+      "path": "mobile/android/qa/m3a-read-network-proxy.cjs",
+      "sha256": "5399a1f3c2bb42f7d83d850de5346b3f355ce5cdccb7ed9779f965d1c2ec484a",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Loopback TCP proxy, no payload inspection/logging, own sockets closed; no external target.",
+      "executedArchive": "executed-qa/m3a-read-network-proxy.cjs.txt"
+    },
+    {
+      "path": "mobile/android/qa/run-m3a-local.ps1",
+      "sha256": "4b61c3770c3b51e7afa843db10c8e35980aef3a8477feda1ae23a695ebb6ae05",
+      "result": "no reachable HIGH/MEDIUM",
+      "review": "Explicit local emulator and company; bounded fault phase, free-port selection; closes only owned processes; finally restores direct reverse; no credential command echo.",
+      "executedArchive": "executed-qa/run-m3a-local.ps1.txt"
+    }
+  ],
+  "hostHelperFiles": [
+    {
+      "path": "work/m3a/android/fixture-control.mjs",
+      "sha256": "39d7cf655f77d6e235b76bdf1775c0419adee8dde43dc3e3100cedbe79a23413",
+      "executedArchive": "executed-qa/fixture-control.mjs.txt",
+      "review": "Only own synthetic company/member/person; current CAS version and original journal; credential values never logged; restore guarded by initial active state and attempted revocation. Withdrawal requires actual acknowledgement first."
+    },
+    {
+      "path": "work/m3a/android/run-revoke-local.ps1",
+      "sha256": "c51399940c82e389bd556814c9cad3800d14244fa3e18dec319648d07069ebc0",
+      "executedArchive": "executed-qa/run-revoke-local.ps1.txt",
+      "review": "Only own synthetic company/member/person; current CAS version and original journal; credential values never logged; restore guarded by initial active state and attempted revocation. Withdrawal requires actual acknowledgement first."
+    }
+  ]
+}

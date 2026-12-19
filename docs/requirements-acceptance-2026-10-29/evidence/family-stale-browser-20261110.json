@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "environment": "isolated SQLite and development service, test gates enabled",
+  "employee_session": "injected synthetic session",
+  "hr_update": "internal service call",
+  "first_stale_request": "generic failure; cancel and re-read displayed updated record",
+  "final_stale_request": "Chinese conflict guidance displayed",
+  "before_version": 5,
+  "current_version": 6,
+  "correction_count_before_and_after": 5,
+  "new_correction_created": false,
+  "family_payload_encrypted": true,
+  "limitations": [
+    "No normal employee login, HR browser, D1, physical device or production",
+    "Other languages not reviewed by native speakers",
+    "Development hot reload interrupted an intermediate attempt; a fresh tab and new HR update passed",
+    "Initial helper redirected to an incorrect route and a cold page request timed out"
+  ]
+}

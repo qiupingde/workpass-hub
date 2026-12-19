@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-27",
+  "baseline": "63cecdd88708d505572c758badf97f2d7affa228",
+  "status": "passed_with_scope_limits",
+  "environment": {
+    "baseUrl": "http://localhost:3108",
+    "locale": "zh",
+    "syntheticCompanyOnly": true,
+    "productionDataTouched": false
+  },
+  "builds": {
+    "businessInteraction": "work/m1-conflicts/build-final",
+    "companyContextAndFinalReadback": "work/m1-conflicts/build-context",
+    "changedFilesBetweenBuilds": [
+      "src/blocks/hr/workspace/state.tsx",
+      "src/blocks/hr/face-workspace.tsx",
+      "src/blocks/hr/leave-workspace.tsx"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "restricted-summary",
+      "status": "pass",
+      "observation": "Designated reviewer sees ID/date/time and contact-HR hint, without linked-detail action.",
+      "screenshot": "screenshots/web-reviewer-summary.png",
+      "sha256": "1c239c3c8e4050ab469d5f0fba9fc9e9d83234bb9b3e65e923d4abe08b9823cd"
+    },
+    {
+      "id": "approval-blocked",
+      "status": "pass",
+      "observation": "After first-stage approval, HR final approval is blocked by approved overlapping time; reason input retained.",
+      "screenshot": "screenshots/web-blocked-approval.png",
+      "sha256": "a2bec6b0ab140df537a1a2b8f95cb5b6f0d6849fa11690f50817d41acb68e8cc"
+    },
+    {
+      "id": "exact-time",
+      "status": "pass",
+      "observation": "HR opens the precise conflicting approved timesheet; existing authorized void action is available.",
+      "screenshot": "screenshots/web-exact-time.png",
+      "sha256": "a4ec25c5b52d3e165c7b61857f2e8aca3592eaf9df1c35943d8460ecc7c6b3fb"
+    },
+    {
+      "id": "write-revocation",
+      "status": "pass",
+      "observation": "Temporarily deactivated synthetic HR membership before submitting void. 403 removes stale detail; membership restored afterward.",
+      "screenshot": "screenshots/web-revoked-detail.png",
+      "sha256": "96066ee550286029a6cf3f5a78c3787e65d643922bffd2aff9e0bc814f2a6855"
+    },
+    {
+      "id": "time-void",
+      "status": "pass",
+      "observation": "HR supplies reason and voids the wrong timesheet through existing guarded command; original record retained.",
+      "screenshot": "screenshots/web-time-void.png",
+      "sha256": "2a6a1f02d35e6eb118bd2e2d2c9103ecfa57f029524851e7e0f220fbfd9f3583"
+    },
+    {
+      "id": "conflicts-cleared",
+      "status": "pass",
+      "observation": "Returning to the original conflict list after void shows zero conflicts.",
+      "screenshot": "screenshots/web-conflict-resolved.png",
+      "sha256": "2c4e3489261bc9cfff09f8d52d14992e2ac474bf706831c9f2ebb6aa189bb698"
+    },
+    {
+      "id": "approval-recovery",
+      "status": "pass",
+      "observation": "Original leave receives HR final approval, both stages complete.",
+      "screenshot": "screenshots/web-final-approved.png",
+      "sha256": "96f065812e13d4a02dc99e6f831f7b18af61eba827a2e6e7aa5d9e42e2fb032f"
+    },
+    {
+      "id": "reverse-leave",
+      "status": "pass",
+      "observation": "Submitted time B remains blocked by approved leave B; linked exact leave detail is readable, without approved cancellation.",
+      "screenshot": "screenshots/web-reverse-leave-detail.png",
+      "sha256": "1fbed318949b3ee05f328fb817b81b229637f538f54936c5a12b1913d6ebb086"
+    },
+    {
+      "id": "leave-company-return",
+      "status": "pass",
+      "observation": "Previously selected another company, then entered leave with web company; Return HR preserves web company.",
+      "screenshot": "screenshots/web-company-return.png",
+      "sha256": "d6db3ebf12a2cf05fed1ed964d9d05254984f84ecd0c3be55448f42b334b51da"
+    },
+    {
+      "id": "face-company-return",
+      "status": "pass",
+      "observation": "Entered face from the web company and returned; URL and selected company remain the same.",
+      "screenshot": "screenshots/web-face-company-return.png",
+      "sha256": "d6db3ebf12a2cf05fed1ed964d9d05254984f84ecd0c3be55448f42b334b51da"
+    },
+    {
+      "id": "invalid-company",
+      "status": "pass",
+      "observation": "Unknown company URL displays no-access/read error without falling back to previously selected company data.",
+      "screenshot": "screenshots/web-invalid-company.png",
+      "sha256": "44624cd0a5deee0f436babeb16b5fd3f39fdbd3b078dd3ca26d67d3cb99af2b3"
+    },
+    {
+      "id": "final-build-readback",
+      "status": "pass",
+      "observation": "Final build shows previously completed approval and both history steps.",
+      "screenshot": "screenshots/web-final-build-approved.png",
+      "sha256": "96f065812e13d4a02dc99e6f831f7b18af61eba827a2e6e7aa5d9e42e2fb032f"
+    }
+  ],
+  "notClaimed": [
+    "No new English browser walkthrough.",
+    "No real multi-page list over 20 in browser; backend pagination tests are separate.",
+    "No production or physical-device acceptance.",
+    "No approved-leave cancellation or salary effect.",
+    "No deterministic in-query permission/version mutation fault injection."
+  ]
+}

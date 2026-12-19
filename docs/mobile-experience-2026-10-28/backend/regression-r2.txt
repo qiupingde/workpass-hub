@@ -1,0 +1,49 @@
+✖ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (7839.8396ms)
+✔ repeated SQLite push preserves the complete HR schema, CHECKs and existing records (11252.5163ms)
+✔ SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0 (12614.3924ms)
+✔ employee login migration preserves old records, rolls back completely and rejects replay (7154.6664ms)
+✔ company directory is explicitly opted in, bounded and exposes only public labels (35.7224ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (447.4034ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (3946.3682ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (480.7429ms)
+✔ issuing an existing linked account retains its password and personnel code (349.6205ms)
+✔ same employee number in another company maps only to its own identity and password (484.8334ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (164.4711ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (44.3768ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (205.2156ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (157.741ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (297.3551ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33482.1375
+
+✖ failing tests:
+
+test at tests\hr-db-push.test.ts:1:516
+✖ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (7839.8396ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /No changes detected/. Input:
+  
+  '[⣷] Pulling schema from database...\n' +
+    '\x1B[2K\x1B[1G[✓] Pulling schema from database...\n' +
+    '\n' +
+    ' Warning  You are about to execute current statements:\n' +
+    '\n' +
+    'CREATE UNIQUE INDEX `hr_company_login_public_code_unique` ON `hr_company_login` (`public_code`);\n' +
+    '\n' +
+    '[✓] Changes applied\n'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-db-push.test.ts:299:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[⣷] Pulling schema from database...\n\x1B[2K\x1B[1G[✓] Pulling schema from database...\n\n Warning  You are about to execute current statements:\n\nCREATE UNIQUE INDEX `hr_company_login_public_code_unique` ON `hr_company_login` (`public_code`);\n\n[✓] Changes applied\n',
+    expected: /No changes detected/,
+    operator: 'match',
+    diff: 'simple'
+  }

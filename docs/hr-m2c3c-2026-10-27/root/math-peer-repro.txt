@@ -1,0 +1,3 @@
+{"case":"lookback-source-capture","requiredContext":{"startOn":"2026-05-31","endOn":"2026-06-30"},"explanation":"A May30 23:59..May31 23:59 fixed duty leaves one minute before the Jun1 midnight demand; May30 lies outside requested context","returned":"feasible"}
+{"case":"unknown-prior-night-rest","returned":"feasible","expected":"not feasible because an ambiguous previous-night source can violate the minimum rest"}
+{"case":"known-overlapping-current-sources","planned":1080,"days":[{"date":"2026-11-02","plannedNetMinutes":1080,"sourceIds":["day","night"],"unknownCodes":[]}],"expected":"Unknown conflict, or if valid union semantics were intended 1020 rather than duplicated 1080"}

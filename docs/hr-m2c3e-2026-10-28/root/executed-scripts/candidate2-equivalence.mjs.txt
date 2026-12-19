@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const hash = p => createHash('sha256').update(readFileSync(p)).digest('hex');
+const read = p => JSON.parse(readFileSync(p, 'utf8'));
+const oldManifestPath = 'work/m2c3e/build-candidate1-inputs-before.json';
+const newManifestPath = 'work/m2c3e/build-candidate2-inputs-before.json';
+const first = read(oldManifestPath).files;
+const second = read(newManifestPath).files;
+assert.equal(first.length, 877);
+assert.deepEqual(first.map(x => x.path), second.map(x => x.path));
+const changed = first.flatMap((x, i) => x.sha256 === second[i].sha256 ? [] : [{ path: x.path, before: x.sha256, after: second[i].sha256 }]);
+assert.deepEqual(changed.map(x => x.path), ['messages/zh.json']);
+const original = 'work/m2c3e/messages-zh-candidate1.json.txt';
+assert.equal(hash(original), changed[0].before);
+assert.equal(hash('messages/zh.json'), changed[0].after);
+const a = read(original), b = read('messages/zh.json');
+assert.deepEqual(Object.keys(a), Object.keys(b));
+const keys = Object.keys(a).filter(k => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+assert.deepEqual(keys.sort(), ['hr.holidays.issue.holiday_source_changed', 'hr.holidays.oldHistoryMissing']);
+assert.ok(keys.every(k => typeof a[k] === 'string' && typeof b[k] === 'string'));
+const result = {
+  passed: true,
+  productionInputCount: first.length,
+  changed,
+  literals: keys.map(key => ({ key, before: a[key], after: b[key] })),
+  originalBytes: { path: original, sha256: hash(original), provenance: 'Reconstructed by reversing exactly two known literal replacements after candidate1; byte count and SHA256 match the original pre-build candidate1 manifest. Not presented as an independently captured before-file.' },
+  manifests: [oldManifestPath, newManifestPath].map(path => ({ path, sha256: hash(path) })),
+  boundary: 'Full HR 843/843 and main Web business actions ran against candidate1. Candidate2 received its own build, tsc, focused Web tests and actual localized UI verification. No backend, DTO, migration or business logic changed between these two candidates.',
+};
+writeFileSync('work/m2c3e/candidate2-equivalence.json', JSON.stringify(result, null, 2) + '\n');
+console.log(JSON.stringify({ passed: true, inputs: first.length, changedFiles: changed.length, changedLiterals: keys.length }));

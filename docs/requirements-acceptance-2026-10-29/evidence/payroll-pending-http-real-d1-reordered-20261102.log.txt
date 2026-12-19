@@ -1,0 +1,46 @@
+✖ real leave and claim submissions appear in payroll advisory until independently decided (467.5738ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44114.5697
+
+✖ failing tests:
+
+test at tests\hr-payroll-pending-real.test.ts:1:3064
+✖ real leave and claim submissions appear in payroll advisory until independently decided (467.5738ms)
+  Error: Failed query: insert into "user" ("id", "name", "email", "email_verified", "image", "created_at", "updated_at", "utm_source", "ip", "locale", "utm_campaign", "utm_term", "utm_medium", "utm_content", "referrer", "country", "type") values (?, ?, ?, ?, null, (cast((julianday('now') - 2440587.5)*86400000 as integer)), (cast((julianday('now') - 2440587.5)*86400000 as integer)), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  params: 9b73612d-041f-460a-b65d-e5dd14b9dc41,Synthetic quantity user,9b73612d-041f-460a-b65d-e5dd14b9dc41@quantity-test.example,0,,,,,,,,,,user
+      at D1PreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:80:11)
+      at async D1PreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\d1\session.ts:202:10)
+      ... 3 lines matching cause stack trace ...
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    query: `insert into "user" ("id", "name", "email", "email_verified", "image", "created_at", "updated_at", "utm_source", "ip", "locale", "utm_campaign", "utm_term", "utm_medium", "utm_content", "referrer", "country", "type") values (?, ?, ?, ?, null, (cast((julianday('now') - 2440587.5)*86400000 as integer)), (cast((julianday('now') - 2440587.5)*86400000 as integer)), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    params: [ '9b73612d-041f-460a-b65d-e5dd14b9dc41', 'Synthetic quantity user', '9b73612d-041f-460a-b65d-e5dd14b9dc41@quantity-test.example', 0, '', '', '', '', '', '', '', '', '', 'user' ],
+    cause: TypeError: fetch failed
+        at Object.processResponse (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\undici@7.29.1\node_modules\undici\lib\web\fetch\index.js:237:16)
+        at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\undici@7.29.1\node_modules\undici\lib\web\fetch\index.js:1081:19
+        at node:internal/process/task_queues:149:7
+        at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+        at AsyncResource.runMicrotask (node:internal/process/task_queues:146:8)
+        at C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\undici@7.29.1\node_modules\undici\index.js:157:7
+        at async fetch4 (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\miniflare@5.20261019.1-beta_@types+node@22.19.17\node_modules\miniflare\dist\src\index.js:90275:20)
+        at async ProxyClientBridge.dispatchFetch (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\miniflare@5.20261019.1-beta_@types+node@22.19.17\node_modules\miniflare\dist\src\index.js:135265:22)
+        at async #parseAsyncResponse (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\miniflare@5.20261019.1-beta_@types+node@22.19.17\node_modules\miniflare\dist\src\index.js:120505:17)
+        at async D1PreparedQuery.queryWithCache (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\sqlite-core\session.ts:78:12)
+        at async D1PreparedQuery.run (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\node_modules\.pnpm\drizzle-orm@0.44.7_@cloudfl_b8f9f5b2a2b11809652553b54ca327cf\node_modules\src\d1\session.ts:202:10)
+        at async quantityFixture (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\helpers\hr-work-quantities-fixture.ts:26:5)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-pending-real.test.ts:57:13)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+      [cause]: Error: read ECONNRESET
+          at TCP.onStreamRead (node:internal/stream_base_commons:216:20) {
+        errno: -4077,
+        code: 'ECONNRESET',
+        syscall: 'read'
+      }
+    }
+  }

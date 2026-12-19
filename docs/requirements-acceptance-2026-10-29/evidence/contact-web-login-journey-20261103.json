@@ -1,0 +1,7 @@
+{
+  "environment": "A separate local SQLite clone of an existing synthetic tenant, local server and Chinese in-app browser. Only fictional accounts and contact values were used.",
+  "employee": "The employee searched the company and signed in using employee number and password, requested a change from empty phone to a fictional phone number, and saw a pending request. A read-only database check confirmed the phone was unchanged before approval.",
+  "reviewer": "After signing out, a different company administrator signed in with their existing test account, opened the personnel page, inspected before and after values, entered a review note and approved the request.",
+  "return": "The original employee signed back in by employee number and saw the approved history and review note. A read-only database check confirmed status approved, distinct applicant and reviewer, request version 2, person version 3 and the expected fictional phone.",
+  "limitations": "This covered one phone update, one company, Chinese UI and a local server, not disconnection, other contact fields, all roles, other languages, physical devices, sensitive bank data, external notification delivery or production."
+}

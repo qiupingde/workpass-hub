@@ -1,0 +1,35 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveFacePermissionRecoveryQaTest:
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=deniedPermissionOpensApplicationSettingsAndRefreshesAfterGrant
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveFacePermissionRecoveryQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in deniedPermissionOpensApplicationSettingsAndRefreshesAfterGrant(com.workpasshub.android.LiveFacePermissionRecoveryQaTest):
+java.lang.NoSuchMethodError: No virtual method grantRuntimePermission(Ljava/lang/String;Ljava/lang/String;)V in class Landroid/app/UiAutomation; or its super classes (declaration of 'android.app.UiAutomation' appears in /system/framework/framework.jar)
+	at com.workpasshub.android.LiveFacePermissionRecoveryQaTest.deniedPermissionOpensApplicationSettingsAndRefreshesAfterGrant(LiveFacePermissionRecoveryQaTest.kt:60)
+
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: test=deniedPermissionOpensApplicationSettingsAndRefreshesAfterGrant
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveFacePermissionRecoveryQaTest
+INSTRUMENTATION_STATUS: stack=java.lang.NoSuchMethodError: No virtual method grantRuntimePermission(Ljava/lang/String;Ljava/lang/String;)V in class Landroid/app/UiAutomation; or its super classes (declaration of 'android.app.UiAutomation' appears in /system/framework/framework.jar)
+	at com.workpasshub.android.LiveFacePermissionRecoveryQaTest.deniedPermissionOpensApplicationSettingsAndRefreshesAfterGrant(LiveFacePermissionRecoveryQaTest.kt:60)
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 6.889
+There was 1 failure:
+1) deniedPermissionOpensApplicationSettingsAndRefreshesAfterGrant(com.workpasshub.android.LiveFacePermissionRecoveryQaTest)
+java.lang.NoSuchMethodError: No virtual method grantRuntimePermission(Ljava/lang/String;Ljava/lang/String;)V in class Landroid/app/UiAutomation; or its super classes (declaration of 'android.app.UiAutomation' appears in /system/framework/framework.jar)
+	at com.workpasshub.android.LiveFacePermissionRecoveryQaTest.deniedPermissionOpensApplicationSettingsAndRefreshesAfterGrant(LiveFacePermissionRecoveryQaTest.kt:60)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

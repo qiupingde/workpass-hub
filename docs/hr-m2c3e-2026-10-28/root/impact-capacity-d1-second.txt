@@ -1,0 +1,38 @@
+✔ C3E 5000 real dependencies remain bounded and reject 5001 or stale atomic adoption (25734.6283ms)
+ℹ {"case":"5000 sources","prepareAndPageMs":12023,"atomicGuardMs":12660,"scope":"Local test elapsed time; not a production latency guarantee."}
+✖ C3E authorized SQL pages count 25 readable records separately from hidden payroll impact (1460.5971ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39451.8888
+
+✖ failing tests:
+
+test at tests\hr-holiday-impact-capacity.test.ts:4:2049
+✖ C3E authorized SQL pages count 25 readable records separately from hidden payroll impact (1460.5971ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /adopted records/. Input:
+  
+  'Error: Personal calendar changed. Preview again before continuing.'
+  
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-holiday-impact-capacity.test.ts:166:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Personal calendar changed. Preview again before continuing.
+        at atomic (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\core\db\atomic.ts:125:23)
+        at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-holiday-impact-capacity.test.ts:166:3)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7),
+    expected: /adopted records/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

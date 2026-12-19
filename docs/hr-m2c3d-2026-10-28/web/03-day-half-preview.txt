@@ -1,0 +1,110 @@
+Browser tab: 1196073711, Title: "WorkPass Hub", URL: "http://localhost:3138/zh/hr-leave?companyId=910ececd-9fc9-4876-b848-0af2baa999a6".
+1 AXWebArea WorkPass Hub, URL: localhost:3138/zh/hr-leave?companyId=910ececd-9fc9-4876-b848-0af2baa999a6
+	2 container
+		3 link Description: 返回 HR 工作台, Value: localhost:3138/zh/hr
+		4 heading 假期管理, Value: 1
+			5 text 假期管理
+		6 text 申请假期、查看审批进度，并管理公司的假期政策。
+		7 text 公司
+		8 pop up button (collapsed, settable) 公司, Value: M2C3D web mvqzqcc1, Secondary Actions: Expand
+			9 menu
+				10 (disabled) M1 android mvq45xet
+				11 (disabled) M1 web mvq45xet
+				12 (disabled) M1 conflict web mvq5p61t
+				13 (disabled) M1 conflict android mvq5p61t
+				14 (disabled) M2A web mvq7blvu
+				15 (disabled) M2A android mvq7blvu
+				16 (disabled) M2B web mvq9hjn4
+				17 (disabled) M2B android mvq9hjn4
+				18 (disabled) M2C1 web mvqdsouc
+				19 (disabled) M2C1 android mvqdsouc
+				20 (disabled) M2C1 http mvqdsouc
+				21 (disabled) M2C2 web mvqg0qtv
+				22 (disabled) M2C2 android mvqg0qtv
+				23 (disabled) M2C2 http mvqg0qtv
+				24 (disabled) M2C3A web mvqlcths
+				25 (disabled) M2C3A android mvqlcths
+				26 (disabled) M2C3A androidSave mvqlcths
+				27 (disabled) M2C3A http mvqlcths
+				28 (disabled) M2C3B web mvqq9a9i
+				29 (disabled) M2C3B android mvqq9a9i
+				30 (disabled) M2C3B http mvqq9a9i
+				31 (disabled) M2C3C web mvquay15
+				32 (disabled) M2C3C android mvquay15
+				33 (disabled) M2C3C http mvquay15
+				34 (disabled) M2C3C http mvqvspk9
+				35 (disabled) M2C3D android mvqzncjd
+				36 (disabled) M2C3D web mvqzqcc1
+				37 (disabled) M2C3D http mvqzv7zu
+		38 container 假期管理
+			39 button 申请与审批
+			40 button 假期余额
+			41 button 团队日历
+			42 link Description: 休假权益与账户, Value: localhost:3138/zh/hr-leave-entitlements?companyId=910ececd-9fc9-4876-b848-0af2baa999a6
+		43 heading 申请请假, Value: 2
+			72 text 申请请假
+		44 container
+			73 text 假期政策
+			45 pop up button (collapsed, settable) 假期政策, Value: C3D web day · v1, Secondary Actions: Expand
+				46 menu
+					47 C3D web accrualEn · v1
+					74 C3D web accrualZh · v1
+					75 (selected) C3D web day · v1
+					76 C3D web minute · v1
+			77 text 开始日期
+			48 date field (settable) 开始日期, Value: 2026-12-01, ID: startOn
+				49 container
+					88 stepper
+					89 stepper
+					90 stepper
+				53 pop up button 显示日期选择器 显示日期选择器
+			91 text 半天和小时申请仅限同一天。 申请单位
+			60 pop up button (collapsed, settable) 申请单位, Value: 半天, Secondary Actions: Expand
+				61 menu
+					62 整天
+					80 (selected) 半天
+			92 text 半天时段
+			93 pop up button (collapsed, settable) 半天时段, Value: 上午, Secondary Actions: Expand
+				94 menu
+					95 (selected) 上午
+					96 下午
+			81 text 请假事由（必填）
+			63 text entry area (settable) 请假事由（必填）, Value: Web C3D 中文半天申请与独立撤销验收
+		97 button 预览时长和审批路径
+		98 container 审批路径
+			99 container
+				100 text 计算后的申请时长 :  270 分钟  · 4.5 小时
+			101 container
+				102 text 假期政策  v 1  · 审批流程  v 1  · All configured leave
+			103 container
+				104 heading 假额预览（尚未预占）, Value: 3
+					105 text 假额预览（尚未预占）
+				106 text 休假覆盖分钟 :  270 分钟  ·  本次扣用权益 : 0.5 天 已入账可用 : 21 天  · 应入账尚未入账 : 0 天  · 本次日期范围可用 : 21 天 本次按天数扣假额，半天扣0.5天。上面的分钟数表示本次覆盖的工作时间，不用它换算天数。
+				107 button (expanded) 按日期和批次分配, Secondary Actions: Collapse
+					108 text 按日期和批次分配
+				119 content list
+					120 container
+						121 text 2026-12-01  ·  0.5 天  · 有效期 :  2026-01-01  →  2027-12-31 已入账额度
+			109 content list
+				110 container
+					111 text HR confirmation ·  或签：一人通过  · 当前节点
+					112 content list
+						113 container
+							114 text M1 admin · 待审批
+						115 container
+							116 text M1 hr · 待审批
+			117 text 提交时预占额度，最终批准才转为已用；驳回或撤回会释放预占额度。
+		118 button 提交审批
+		66 button 我的申请
+		67 pop up button (collapsed, settable) Description: 状态, Value: 全部状态, Secondary Actions: Expand
+			68 menu
+				69 (selected) 全部状态
+				83 待审批
+				84 已批准
+				85 已驳回
+				86 已撤回
+		70 button 刷新
+		87 text 暂无符合条件的请假申请。
+	71 container Notifications alt+T
+
+The focused UI element is 107 button (expanded) 按日期和批次分配, Secondary Actions: Collapse

@@ -1,0 +1,72 @@
+{
+  "source": "actual model conversation before fix",
+  "toolRuns": [
+    {
+      "name": "query_notifications",
+      "label": "查询本人提醒",
+      "ok": true
+    },
+    {
+      "name": "get_notification_settings",
+      "label": "查看绑定进度和通知设置",
+      "ok": true
+    },
+    {
+      "name": "query_notification_deliveries",
+      "label": "查询本人发送记录",
+      "ok": true
+    }
+  ],
+  "references": [
+    {
+      "type": "payroll",
+      "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+      "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+    },
+    {
+      "type": "payroll",
+      "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+      "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+    },
+    {
+      "type": "payroll",
+      "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+      "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+    },
+    {
+      "type": "payroll",
+      "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+      "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+    },
+    {
+      "type": "payroll",
+      "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+      "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+    },
+    {
+      "type": "payroll",
+      "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+      "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+    },
+    {
+      "type": "timesheet",
+      "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+      "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+    },
+    {
+      "type": "application",
+      "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+      "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+    },
+    {
+      "type": "application",
+      "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+      "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+    },
+    {
+      "type": "application",
+      "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+      "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+    }
+  ]
+}

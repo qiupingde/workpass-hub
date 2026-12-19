@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-05",
+  "environment": "Android 8 API 26, isolated application ID and synthetic SQLite service",
+  "scenario": "Local proxy deletes the synthetic employee session before forwarding the first withdrawal; app receives real 401, signs in again and retries its stored request.",
+  "observed": {
+    "revoked_sessions": 1,
+    "first_http_status": 401,
+    "retry_http_status": 200,
+    "same_idempotency_key": true,
+    "request_status": "cancelled",
+    "request_version": 2,
+    "cancel_receipts": 1,
+    "reserve_entries": 1,
+    "release_entries": 1,
+    "minutes_each": 480
+  },
+  "apk_sha256": "1196de951bf22523d37eb7c303a4be358197ddc0f12885beb00b85288b8ff2e9",
+  "test_apk_sha256": "1855e7b2ad83de587710f84a66dac9cb9d9bfcde2a3ad2a388da077c6cf6991a",
+  "limitations": [
+    "Session is revoked before the request reaches authentication, not during the database transaction.",
+    "Synthetic employee, one tenant and emulator; no physical device, production or real network outage.",
+    "The scenario does not verify uninstall, key loss or every permission race."
+  ]
+}

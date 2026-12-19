@@ -1,0 +1,36 @@
+✔ C3E 5000 real dependencies remain bounded and reject 5001 or stale atomic adoption (1121.8255ms)
+ℹ {"case":"5000 sources","prepareAndPageMs":230,"atomicGuardMs":52,"scope":"Local test elapsed time; not a production latency guarantee."}
+✔ C3E authorized SQL pages count 25 readable records separately from hidden payroll impact (431.6454ms)
+✔ planned, observed, net and counted quantities have separate meanings; input is immutable (2.959ms)
+✔ overlapping observations and fixed/actual breaks are each counted once (0.9706ms)
+✔ adjacent work intervals do not double-count endpoints or invent break time (0.2726ms)
+✔ missing observations are unresolved, never fabricated zero hours or absence (0.1852ms)
+✔ a break-only observation is shown as evidence with no net work, not absence (0.2483ms)
+✔ unconfirmed early and late time stays outside confirmed overtime buckets (0.209ms)
+✔ early overtime applies raw minimum before rounding at 14/15/16 minutes (0.4459ms)
+✔ late overtime applies raw minimum before rounding at 14/15/16 minutes (0.2476ms)
+✔ ceil cannot promote time below the minimum, and its positive adjustment remains visible (0.2307ms)
+✔ nearest rounding is half-up, and independent early/late rules do not bleed into each other (0.3501ms)
+✔ grace changes only anomaly flags at boundary, without gifting working time or deducting pay (0.3452ms)
+✔ approved morning leave reduces expected work and lateness without altering the old plan (0.2205ms)
+✔ leave overlapping a fixed lunch reduces expected work only once (0.4138ms)
+✔ actual overlap with approved leave blocks saving but remains in actual work evidence (0.2794ms)
+✔ rest days keep their interval but have zero normal plan and a distinct bucket (0.2468ms)
+✔ non-working days without time boundaries retain observed work separately (0.1772ms)
+✔ public holiday overrides the rest bucket; working override suppresses only holiday classification (0.1891ms)
+✔ cross-midnight work uses actual calendar dates, with multiple breaks and next-day leave (0.2463ms)
+✔ cross-year calendar splitting is based on explicit date arithmetic, never machine locale (0.1673ms)
+✔ missing next-day classification blocks a calculation rather than guessing a non-holiday (0.1163ms)
+✔ a daytime calculation reconstructs unchanged from its actual-date evidence alone (0.2059ms)
+✔ the next date is required by any actual cross-midnight source but not the exclusive midnight endpoint (0.3465ms)
+✔ maximum work warning is based on net evidence, not rounded quantities, and does not truncate (0.8149ms)
+✔ invalid minute geometry cannot produce negative, fractional or NaN working quantities (1.4759ms)
+✔ raw mutually exclusive work buckets conserve minutes across deterministic mixed intervals (30.2875ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10205.8513

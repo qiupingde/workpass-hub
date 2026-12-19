@@ -1,0 +1,28 @@
+✖ AC01 actual D1 legal 250 lines,1000 sources,250 rate changes preview/save/approve and all pages; overflow writes nothing (8187.2304ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16284.9997
+
+✖ failing tests:
+
+test at tests\hr-payroll-adjustment-capacity.test.ts:1:11019
+✖ AC01 actual D1 legal 250 lines,1000 sources,250 rate changes preview/save/approve and all pages; overflow writes nothing (8187.2304ms)
+  AssertionError [ERR_ASSERTION]: [{"code":"quantity_output_limit_exceeded","date":null,"policyId":null}]
+  
+  'blocked' !== 'ready'
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-capacity.test.ts:546:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'blocked',
+    expected: 'ready',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

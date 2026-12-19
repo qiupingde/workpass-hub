@@ -1,0 +1,34 @@
+✔ maps text cells and converts currency exactly without losing employee zeroes (3.7253ms)
+✔ marks every duplicate employee and period, including differently cased codes (0.4823ms)
+✔ rejects invalid dates, unsafe money, formula-like employee codes and deductions beyond gross (1.2319ms)
+✔ rejects ambiguous mappings, malformed cell types and oversized input (1.7151ms)
+✔ marks absent cells and preserves exact maximum without silently rounding (0.3895ms)
+✔ maps actual XLSX cells to candidates and refuses cached formula amounts (19.2088ms)
+✔ flags numeric employee numbers and hidden rows without treating them as valid identities (12.0651ms)
+✔ preserves actual noncontiguous worksheet row numbers (10.7354ms)
+✔ rejects missing sheet, missing header and duplicate mappings (8.5978ms)
+✔ does not silently use a hidden header (7.6246ms)
+✔ requires an explicit sheet and preserves hidden sheet status (7.6785ms)
+✔ does not misread a styled numeric date as payroll money (8.1446ms)
+✔ extracts bounded workbook parts from an actual ZIP without disk writes (6.6284ms)
+✔ rejects non-ZIP, truncated data and workbooks missing essential parts (1.6024ms)
+✔ rejects traversal, oversized entries and invalid CRC (43.4881ms)
+✔ rejects repeated central directory entry names (1.7147ms)
+✔ reads a real synthetic XLSX created by openpyxl; XML stays untrusted (8.1538ms)
+✔ rejects unsupported encryption flags and claimed size smaller than the actual expansion (12.0805ms)
+✔ rejects too many entries and excessive aggregate expansion (103.8125ms)
+✔ streams a part larger than a compressed chunk without changing bytes (23.7925ms)
+✔ reads a real spreadsheet with typed text, numbers and formulas without evaluating formulas (19.6411ms)
+✔ resolves linked shared strings and keeps numeric employee codes numeric (25.8863ms)
+✔ exposes hidden rows, columns and sheets rather than silently omitting them (9.7ms)
+✔ rejects external relationships, macros, DOCTYPE and merged cells (36.838ms)
+✔ rejects ambiguous coordinates, invalid hidden flags and mislabelled inline values (29.5813ms)
+✔ rejects missing shared string relationship and namespace-spoofed sheet data (18.2139ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 995.6063

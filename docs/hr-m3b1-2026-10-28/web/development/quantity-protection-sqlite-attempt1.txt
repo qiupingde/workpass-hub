@@ -1,0 +1,96 @@
+✖ QP01 chronological first-half approval permits new later work and an allowance-only whole-month statement without releasing adjustment claims (460.5019ms)
+✔ QP02 missing and explicit all retain the original fingerprint; allowance-only is bound, cannot forge all or change replacement purpose (533.912ms)
+✖ QP03 active direct allowance adoption is rechecked atomically after preflight and controls read/write capabilities (281.214ms)
+✖ QP04 confirmed-adjusted time claims protect their statement even without a quantity-statement money claim (283.4312ms)
+✔ QP05 legacy approved payroll keeps whole-month protection for a new allowance-only statement (435.7046ms)
+✖ QP06 adjustment protection includes the immutable planned next day even when actual work ends before midnight (278.5915ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9892.1996
+
+✖ failing tests:
+
+test at tests\hr-quantity-payroll-protection.test.ts:1:5784
+✖ QP01 chronological first-half approval permits new later work and an allowance-only whole-month statement without releasing adjustment claims (460.5019ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async payrollPolicy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:122:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:198:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests\hr-quantity-payroll-protection.test.ts:1:9271
+✖ QP03 active direct allowance adoption is rechecked atomically after preflight and controls read/write capabilities (281.214ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async payrollPolicy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:122:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:311:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-quantity-payroll-protection.test.ts:1:10149
+✖ QP04 confirmed-adjusted time claims protect their statement even without a quantity-statement money claim (283.4312ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async payrollPolicy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:122:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:348:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)
+
+test at tests\hr-quantity-payroll-protection.test.ts:1:12020
+✖ QP06 adjustment protection includes the immutable planned next day even when actual work ends before midnight (278.5915ms)
+  ZodError: [
+    {
+      "code": "unrecognized_keys",
+      "keys": [
+        "entity",
+        "payrollId",
+        "reopenedPayrollId"
+      ],
+      "path": [],
+      "message": "Unrecognized keys: \"entity\", \"payrollId\", \"reopenedPayrollId\""
+    }
+  ]
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:304:10)
+      at async payrollPolicy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:122:3)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-quantity-payroll-protection.test.ts:422:3)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

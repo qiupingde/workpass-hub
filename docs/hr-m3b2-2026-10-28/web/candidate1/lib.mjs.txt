@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+export const directory = 'work/m3b2/web-fixture';
+mkdirSync(directory, { recursive: true });
+export const base = process.env.M3B2_BASE;
+assert.match(base ?? '', /^http:\/\/127\.0\.0\.1:32[0-9]{2}$/);
+assert.equal(process.env.M3B2_BASE, base, 'Explicit new candidate loopback address required');
+assert.match(process.env.M3B2_SERVER_CANDIDATE ?? '', /^candidate[0-9]+$/);
+const filename = `${directory}/private.json`;
+const old = JSON.parse(readFileSync('work/m3a/web-fixture/private.json', 'utf8'));
+export const state = existsSync(filename) ? JSON.parse(readFileSync(filename, 'utf8')) : {
+  runId: Date.now().toString(36), base, serverCandidate: process.env.M3B2_SERVER_CANDIDATE,
+  password: old.password, accounts: structuredClone(old.accounts), companies: {},
+};
+assert.equal(state.base, base);
+state.serverCandidate = process.env.M3B2_SERVER_CANDIDATE;
+export const save = () => writeFileSync(filename, JSON.stringify(state, null, 2) + '\n', 'utf8');
+export const hash = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');
+const wait = ms => new Promise(done => setTimeout(done, ms));
+const proof = value => appendFileSync(`${directory}/http-proof.ndjson`, JSON.stringify({ at: new Date().toISOString(), serverCandidate: state.serverCandidate, ...value }) + '\n', 'utf8');
+const allowed = new Set(['command', 'mobile', 'workspace', 'mobile/leave', 'mobile/payrolls', 'leave-management', 'leave-entitlements', 'attendance', 'scheduling', 'work-quantities', 'payroll-settlement', 'payroll-windows', 'payroll-adjustments']);
+export async function ensureAuth(role) {
+  assert.ok(['admin', 'hr', 'reviewer', 'employee', 'finance'].includes(role));
+  const account = state.accounts[role];
+  const current = await fetch(`${base}/api/auth/get-session`, { headers: { Origin: base, Cookie: account.cookie }, signal: AbortSignal.timeout(30000) });
+  const session = await current.json();
+  if (current.ok && session?.user?.id === account.userId) return;
+  const response = await fetch(`${base}/api/auth/sign-in/email`, { method: 'POST',
+    headers: { Origin: base, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: account.email, password: state.password }), signal: AbortSignal.timeout(30000) });
+  const value = await response.json();
+  assert.ok(response.ok && value.user?.id === account.userId, 'Synthetic local session could not be renewed');
+  const cookies = response.headers.getSetCookie().map(cookie => cookie.split(';')[0]);
+  assert.ok(cookies.length > 0); account.cookie = cookies.join('; '); save();
+  proof({ endpoint: 'auth/sign-in/email', role, status: response.status, result: 'synthetic_session_renewed' });
+}
+export async function api(path, companyId, action, data, role = 'admin') {
+  assert.ok(allowed.has(path.split('?')[0]));
+  const body = action ? JSON.stringify({ ...(companyId ? { companyId } : {}), action, data }) : undefined;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    if (action) await wait(1600);
+    let response;
+    try {
+      response = await fetch(`${base}/api/hr/${path}`, { method: action ? 'POST' : 'GET',
+        headers: { Origin: base, 'Content-Type': 'application/json', 'X-HR-Locale': 'en', Cookie: state.accounts[role].cookie }, body,
+        signal: AbortSignal.timeout(45000) });
+    } catch {
+      proof({ endpoint: path.split('?')[0], action: action ?? 'read', role, requestHash: hash(body ?? path), result: 'transport_unknown' });
+      throw Object.assign(new Error('Local fixture transport unknown; original pending request preserved.'), { transportUnknown: true });
+    }
+    const text = await response.text();
+    proof({ endpoint: path.split('?')[0], action: action ?? 'read', role, status: response.status, requestHash: hash(body ?? path), responseHash: hash(text) });
+    if (response.status === 429 && attempt < 4) { await wait(45000); continue; }
+    let json;
+    try { json = JSON.parse(text); } catch { throw Object.assign(new Error('Malformed response; preserve original request.'), { transportUnknown: true }); }
+    if (!response.ok || json.code !== 0) {
+      writeFileSync(`${directory}/last-error-private.json`, JSON.stringify({ path, action, data, role, status: response.status, response: json }, null, 2));
+      throw new Error(`${path.split('?')[0]}/${action ?? 'read'} HTTP ${response.status}; details in private diagnostic file`);
+    }
+    return json.data;
+  }
+  throw new Error('Bounded local fixture rate-limit retries exhausted');
+}
+export async function step(f, key, path, action, data, role = 'admin') {
+  const noRequestKey = path === 'mobile/leave' && ['review', 'cancel'].includes(action);
+  const entry = f.steps[key] ??= { path, action, role, data: noRequestKey ? { ...data } : { ...data, idempotencyKey: randomUUID() } };
+  assert.equal(entry.path, path); assert.equal(entry.action, action); assert.equal(entry.role, role); save();
+  if (!entry.result) {
+    if (action === 'company.create' && entry.attemptedAt) {
+      const boot = await api('mobile', undefined, undefined, undefined, role);
+      const matches = boot.companies.filter(c => c.name === entry.data.name);
+      assert.equal(matches.length, 1, 'Unknown company creation needs exact local readback before retry');
+      entry.result = { id: matches[0].id }; save(); return entry.result;
+    }
+    if (entry.transportUnknown && (noRequestKey || (path === 'command' && !/^(time|advance|payroll|payment)\./.test(action))))
+      throw new Error('Unknown core fixture command needs exact readback; no blind second write.');
+    entry.attemptedAt ??= new Date().toISOString(); save();
+    try { entry.result = await api(entry.path, f.companyId, entry.action, entry.data, entry.role); }
+    catch (error) { entry.transportUnknown = error.transportUnknown === true; save(); throw error; }
+    save();
+  }
+  return entry.result;
+}
+export const get = (f, path, query = {}, role = 'admin') => api(path + '?' + new URLSearchParams({ companyId: f.companyId, ...query }), f.companyId, undefined, undefined, role);
+export async function exactGrant(f, key, input) {
+  if (f.steps[key]) return step(f, key, 'leave-entitlements', 'grant.confirm', input);
+  const p = await api('leave-entitlements', f.companyId, 'grant.preview', input);
+  assert.equal(p.canConfirm, true, JSON.stringify(p.blockers));
+  return step(f, key, 'leave-entitlements', 'grant.confirm', { ...input, fingerprint: p.fingerprint });
+}

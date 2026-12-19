@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const state=JSON.parse(readFileSync('work/m2c3d/web-legacy-fixture-private.json','utf8'));
+const fixture=JSON.parse(readFileSync('work/m2c3d/web-legacy-fixture-result.json','utf8'));
+const f=state.companies.web;assert.equal(f.companyId,fixture.companyId);
+const accountId='87ba9c74-cf4e-48d4-ab3d-fa5a40641ccc',revocationId='52bb10e7-971a-4d1a-9154-f60334b989f1';
+async function read(path,query){const r=await fetch('http://localhost:3148/api/hr/'+path+'?'+new URLSearchParams({companyId:f.companyId,...query}),{headers:{Cookie:state.accounts.admin.cookie},signal:AbortSignal.timeout(10000)});const b=await r.json();assert.equal(r.status,200);assert.equal(b.code,0);return b.data;}
+const years=[];
+for(const year of [2025,2026,2027]){const b=(await read('leave-management',{view:'balances',personId:fixture.personId,year})).items.find(x=>x.policyKey===fixture.legacyPolicyKey);assert.ok(b);assert.equal(b.availableMinutes,0);assert.equal(b.usedMinutes,0);assert.equal(b.adjustedMinutes,0);assert.equal(b.closedToAccountId,accountId);years.push(b);}
+const leave=(await read('mobile/leave',{scope:'review',id:fixture.leaveId})).items[0];assert.equal(leave.status,'cancelled');assert.equal(leave.reviewReason,'Synthetic original legacy approval preserved');
+const revocation=await read('leave-entitlements',{view:'revocation',id:revocationId});assert.equal(revocation.status,'approved');assert.equal(revocation.refund.ticks,540);
+const account=await read('leave-entitlements',{view:'account',id:accountId});assert.equal(account.availableTicks,1080);assert.equal(account.usedTicks,0);assert.equal(account.reservedTicks,0);
+const lots=await read('leave-entitlements',{view:'lots',accountId,page:1,pageSize:20}),ledger=await read('leave-entitlements',{view:'ledger',accountId,page:1,pageSize:20});
+assert.equal(lots.total,3);assert.equal(ledger.total,5);assert.equal(ledger.items.filter(x=>x.kind==='legacy_close').length,2);assert.equal(ledger.items.filter(x=>x.kind==='legacy_transfer').length,2);assert.equal(ledger.items.filter(x=>x.kind==='legacy_refund').length,1);assert.equal(ledger.items.find(x=>x.kind==='legacy_refund').requestId,fixture.leaveId);
+assert.equal(new Set(lots.items.map(x=>x.id)).size,3);
+const result={scope:'Independent GET-only C5 readback after native Web close/transfer and approved old-leave revocation',base:'http://localhost:3148',companyId:f.companyId,personId:fixture.personId,legacyPolicyKey:fixture.legacyPolicyKey,accountId,leave:{id:leave.id,status:leave.status,reviewReason:leave.reviewReason},revocationId,years,account,lots,ledger,scriptSha256:createHash('sha256').update(readFileSync('work/m2c3d/web-legacy-readback.mjs')).digest('hex')};
+writeFileSync('work/m2c3d/web-legacy-readback-result.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({passed:true,legacyYearsClosed:years.map(x=>x.year),oldAvailable:years.map(x=>x.availableMinutes),newAvailable:account.availableTicks,lotCount:lots.total,ledgerCount:ledger.total,leaveStatus:leave.status}));

@@ -1,0 +1,37 @@
+{
+  "candidate": "C4",
+  "upstreamPort": 3138,
+  "proxyPort": 3117,
+  "proxyPid": 98060,
+  "proxyStopped": true,
+  "businessWritesByVerifier": false,
+  "outcome": "failed_client_recovery_after_permission_restore",
+  "transportAndDatabaseProof": "Grant committed once, then first response truncated; same-key successful receipt body truncated; actual server receipt403 preserved. One lot/claim/event/receipt/audit, zero observed unchanged POST replays.",
+  "webObservationReportedBy": "product_audit",
+  "webObservation": "Unknown request panel was lost after receipt403; after HR restoration and Refresh no recovery action remained. This is a real C4 client defect; no replay success claimed.",
+  "nextAttempt": "C5 uses a new reference and isolated proxy3118; not yet executed.",
+  "scope": "Synthetic Web company only; original payload, cookies, headers and CSRF forwarded without modification. Hash-only log; read-only SQLite verification.",
+  "proofDevelopmentNote": "Initial read-only proof script used wrong audit/scale column names and failed; corrected against schema before final query-only proof. No write was attempted.",
+  "files": [
+    {
+      "path": "web-entitlement-recovery-proxy-c4.cjs.txt",
+      "sha256": "3cc51dd76803c0b255a97b92184daba0b93b2a07a1fac27a26aa7a04f51ae187",
+      "bytes": 8339
+    },
+    {
+      "path": "web-entitlement-recovery-proxy-c4.ndjson",
+      "sha256": "d09a3378a9e14c3413b64e7d9318733093491efa6d6d3ae48dd14bf7e8f269c3",
+      "bytes": 1751
+    },
+    {
+      "path": "verify-web-entitlement-recovery-c4.py.txt",
+      "sha256": "9fc33ca7f3689b9c83deb5e209a6f3ece84824fe4a21c8c6ebf4f69c83cb2856",
+      "bytes": 5888
+    },
+    {
+      "path": "web-entitlement-recovery-proof-c4-final-failed-recovery.json",
+      "sha256": "e980b81774bfbd8041c6dc22a92b07270de16d5a36466195196d5c2b6559ae58",
+      "bytes": 1708
+    }
+  ]
+}

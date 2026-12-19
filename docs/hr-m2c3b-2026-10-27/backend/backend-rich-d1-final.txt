@@ -1,0 +1,25 @@
+✔ 31 complete rich business-days remain set-based through preview/create/confirm/history/replay/replacement (155216.9561ms)
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (4476.6182ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (2035.6144ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (3749.2594ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (4243.2057ms)
+✔ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (5488.5529ms)
+✔ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (4719.9247ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (3097.4405ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (5000.1886ms)
+✔ BE09 confirming bound self is forbidden even when a different HR created the statement (3627.8287ms)
+✔ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (9506.9366ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (6598.3351ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (7345.2519ms)
+✔ BE13 a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit (3929.8741ms)
+✔ BE14 confirmation and cancellation race has one CAS winner and claims follow the committed state (3580.2816ms)
+✔ BE15 next-actual-month approved payroll freezes confirm/replacement/cancel without deleting historical claims (9592.0933ms)
+✔ BE16 work-quantity reasons remain in manager audit only, not finance time-read/audit-read workspace (3172.3504ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173159.9103

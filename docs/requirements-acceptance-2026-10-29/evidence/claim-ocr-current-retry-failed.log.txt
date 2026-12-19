@@ -1,0 +1,40 @@
+com.workpasshub.android.LiveClaimReceiptOcrQaTest:
+Error in attachedReceiptCanBeReadReviewedAndSubmittedToRealService(com.workpasshub.android.LiveClaimReceiptOcrQaTest):
+java.lang.AssertionError: Failed to assert the following: (is enabled)
+Semantics of the node:
+Node #1504 at (l=99.0, t=2328.0, r=352.0, b=2438.0)px
+Role = 'Button'
+Text = '[Submit]'
+[Disabled]
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 13 siblings
+Selector used: (Text + InputText + EditableText contains 'Submit' (ignoreCase: false))
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertIsEnabled(Assertions.kt:60)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.attachedReceiptCanBeReadReviewedAndSubmittedToRealService(LiveClaimReceiptOcrQaTest.kt:101)
+
+
+Time: 27.244
+There was 1 failure:
+1) attachedReceiptCanBeReadReviewedAndSubmittedToRealService(com.workpasshub.android.LiveClaimReceiptOcrQaTest)
+java.lang.AssertionError: Failed to assert the following: (is enabled)
+Semantics of the node:
+Node #1504 at (l=99.0, t=2328.0, r=352.0, b=2438.0)px
+Role = 'Button'
+Text = '[Submit]'
+[Disabled]
+Actions = [ClearTextSubstitution, GetTextLayoutResult, OnClick, SetTextSubstitution, ShowTextSubstitution]
+MergeDescendants = 'true'
+Has 13 siblings
+Selector used: (Text + InputText + EditableText contains 'Submit' (ignoreCase: false))
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertIsEnabled(Assertions.kt:60)
+	at com.workpasshub.android.LiveClaimReceiptOcrQaTest.attachedReceiptCanBeReadReviewedAndSubmittedToRealService(LiveClaimReceiptOcrQaTest.kt:101)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1

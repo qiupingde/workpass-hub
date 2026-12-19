@@ -1,0 +1,2055 @@
+{
+  "generatedAt": "2026-10-27T22:04:48.915Z",
+  "state": "development-service-capacity-evidence",
+  "sourceSnapshotTiming": "This 37-file focused snapshot is captured after execution. The original pre-optimization snapshot remains capacity-results-pre-optimization.json; final-inputs-before.json plus final-inputs-verification.json separately attest all 1009 non-generated source/test/config inputs across the final D1 run. Neither statement is an HTTP/UI or production build acceptance claim.",
+  "databaseIsolation": "Each node:test invocation selects a fresh temporary SQLite database before dynamic runtime imports; the D1 invocation copies this schema into an isolated local workerd binding.",
+  "fixtureScope": "Approved canonical time rows are synthetic SQL seeds. Policies, managed leave, C3B statements, payroll preview/create/independent approve/publication/read/replay are real service operations, not HTTP or browser acceptance.",
+  "metricsScope": "Real local D1 binding calls inside labelled service operations only. Fixture setup and HTTP authentication are excluded. Maxima are per labelled operation, not a complete request budget.",
+  "attempts": [
+    {
+      "path": "work/m3a/capacity/sqlite-first.txt",
+      "sha256": "ddbd8a400523c3b7ef5c69de33127decb022a8043e82f6679ab35ed5caf5fc9f",
+      "bytes": 2687,
+      "totals": {
+        "tests": 2,
+        "pass": 1,
+        "fail": 1,
+        "skipped": 0
+      },
+      "metrics": [],
+      "metricMaximaPerMeasuredServiceCall": {
+        "calls": 0,
+        "statements": 0,
+        "maxStatementsPerBatch": 0,
+        "maxSqlBytes": 0,
+        "maxBindingsPerStatement": 0,
+        "maxBoundValueBytes": 0,
+        "totalBoundBytes": 0
+      },
+      "facts": [
+        {
+          "case": "PC02",
+          "realPublishedPayrollPolicyRevisions": 31,
+          "realPublishedAllowanceChains": 77,
+          "realConfirmedQuantityStatements": 1,
+          "realApprovedManagedLeaveSegments": 31,
+          "syntheticApprovedTimeRows": 31,
+          "configuredComponents": {
+            "monthly_salary": 31,
+            "premium_time": 31,
+            "unpaid_leave": 31,
+            "absence": 31,
+            "allowance": 77,
+            "bonus": 49
+          },
+          "fullLinePages": 5,
+          "legalManualCountAtOverflow": 50,
+          "rejectedComponents": 251,
+          "rejectedCreateNoFacts": true
+        }
+      ]
+    },
+    {
+      "path": "work/m3a/capacity/sqlite-second.txt",
+      "sha256": "99426749090d2f5d5a884435bbe121268c0b0fca4e8655a504701b75e6fcf5b5",
+      "bytes": 3807,
+      "totals": {
+        "tests": 2,
+        "pass": 0,
+        "fail": 2,
+        "skipped": 0
+      },
+      "metrics": [],
+      "metricMaximaPerMeasuredServiceCall": {
+        "calls": 0,
+        "statements": 0,
+        "maxStatementsPerBatch": 0,
+        "maxSqlBytes": 0,
+        "maxBindingsPerStatement": 0,
+        "maxBoundValueBytes": 0,
+        "totalBoundBytes": 0
+      },
+      "facts": []
+    },
+    {
+      "path": "work/m3a/capacity/sqlite-third.txt",
+      "sha256": "e0374926a86c8002313e0b819bfdff55c607cc6e2776e14a14c25a020f173db4",
+      "bytes": 1080,
+      "totals": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "metrics": [],
+      "metricMaximaPerMeasuredServiceCall": {
+        "calls": 0,
+        "statements": 0,
+        "maxStatementsPerBatch": 0,
+        "maxSqlBytes": 0,
+        "maxBindingsPerStatement": 0,
+        "maxBoundValueBytes": 0,
+        "totalBoundBytes": 0
+      },
+      "facts": [
+        {
+          "case": "PC01",
+          "syntheticApprovedTimeRows": 1000,
+          "originalTimeIdsReadExactly": 1000,
+          "sourcePages": 20,
+          "activeClaims": 1000,
+          "singleApprovalReceipt": true,
+          "overflowRows": 1001,
+          "overflowNoPayrollFacts": true
+        },
+        {
+          "case": "PC02",
+          "realPublishedPayrollPolicyRevisions": 31,
+          "realPublishedAllowanceChains": 77,
+          "realConfirmedQuantityStatements": 1,
+          "realApprovedManagedLeaveSegments": 31,
+          "syntheticApprovedTimeRows": 31,
+          "configuredComponents": {
+            "monthly_salary": 31,
+            "premium_time": 31,
+            "unpaid_leave": 31,
+            "absence": 31,
+            "allowance": 77,
+            "bonus": 49
+          },
+          "fullLinePages": 5,
+          "legalManualCountAtOverflow": 50,
+          "rejectedComponents": 251,
+          "rejectedCreateNoFacts": true
+        }
+      ]
+    },
+    {
+      "path": "work/m3a/capacity/d1-first.txt",
+      "sha256": "eb939cbd1cf8f4d82497097067adf9c86e9a6782446ba05ad92f2fdae5358149",
+      "bytes": 17268,
+      "totals": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "metrics": [
+        {
+          "label": "PC01-preview-1000",
+          "calls": 6,
+          "batches": 1,
+          "statements": 15,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 44001,
+          "totalBoundBytes": 45733,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-preview-1001-rejected",
+          "calls": 4,
+          "batches": 1,
+          "statements": 13,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 430,
+          "totalBoundBytes": 1581,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-draft-create",
+          "calls": 7,
+          "batches": 2,
+          "statements": 36,
+          "maxStatementsPerBatch": 21,
+          "maxSqlBytes": 1460,
+          "maxBindingsPerStatement": 20,
+          "maxBoundValueBytes": 460756,
+          "totalBoundBytes": 1093531,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-draft-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-draft-read",
+          "calls": 8,
+          "batches": 2,
+          "statements": 23,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 44001,
+          "totalBoundBytes": 46334,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-independent-approve",
+          "calls": 13,
+          "batches": 3,
+          "statements": 73,
+          "maxStatementsPerBatch": 43,
+          "maxSqlBytes": 1865,
+          "maxBindingsPerStatement": 18,
+          "maxBoundValueBytes": 63201,
+          "totalBoundBytes": 832335,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-approve-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-approve-receipt",
+          "calls": 6,
+          "batches": 0,
+          "statements": 6,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 269,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 472,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-approved-read",
+          "calls": 8,
+          "batches": 2,
+          "statements": 23,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 44001,
+          "totalBoundBytes": 46334,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-publication",
+          "calls": 5,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 6,
+          "maxSqlBytes": 557,
+          "maxBindingsPerStatement": 12,
+          "maxBoundValueBytes": 227,
+          "totalBoundBytes": 1951,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-employee-read",
+          "calls": 9,
+          "batches": 1,
+          "statements": 15,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1302,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-1",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9018,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-2",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9020,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-3",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-4",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-5",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-6",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-7",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-8",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-9",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-10",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-11",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-12",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-13",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-14",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-15",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-16",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-17",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-18",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-19",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-20",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-after-last-page",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1226,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-mine-lines-page-1",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 977,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-mine-lines-after-last-page",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 979,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-C3B-preview-77-fixed",
+          "calls": 10,
+          "batches": 3,
+          "statements": 24,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 1089,
+          "totalBoundBytes": 11249,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-C3B-create",
+          "calls": 11,
+          "batches": 4,
+          "statements": 44,
+          "maxStatementsPerBatch": 20,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 176937,
+          "totalBoundBytes": 360991,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-C3B-confirm",
+          "calls": 15,
+          "batches": 4,
+          "statements": 99,
+          "maxStatementsPerBatch": 71,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 572229,
+          "totalBoundBytes": 2130961,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-preview-251-components",
+          "calls": 14,
+          "batches": 4,
+          "statements": 37,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 20804,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-create-251-rejected",
+          "calls": 14,
+          "batches": 4,
+          "statements": 37,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 20803,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-preview-250-components",
+          "calls": 14,
+          "batches": 4,
+          "statements": 37,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 20804,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-draft-create",
+          "calls": 15,
+          "batches": 5,
+          "statements": 74,
+          "maxStatementsPerBatch": 37,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 490682,
+          "totalBoundBytes": 1280801,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-draft-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-draft-read",
+          "calls": 16,
+          "batches": 5,
+          "statements": 45,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 21405,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-independent-approve",
+          "calls": 21,
+          "batches": 6,
+          "statements": 102,
+          "maxStatementsPerBatch": 50,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 64759,
+          "totalBoundBytes": 231152,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-approve-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-approve-receipt",
+          "calls": 6,
+          "batches": 0,
+          "statements": 6,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 269,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 472,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-approved-read",
+          "calls": 16,
+          "batches": 5,
+          "statements": 45,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 21405,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-publication",
+          "calls": 5,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 6,
+          "maxSqlBytes": 557,
+          "maxBindingsPerStatement": 12,
+          "maxBoundValueBytes": 227,
+          "totalBoundBytes": 1951,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-employee-read",
+          "calls": 9,
+          "batches": 1,
+          "statements": 15,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1302,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-1",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 617,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-2",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 619,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-3",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-4",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-5",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-after-last-page",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-1",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9018,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-2",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 976,
+          "totalBoundBytes": 5120,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-3",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 664,
+          "totalBoundBytes": 3873,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-4",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1795,
+          "totalBoundBytes": 8397,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-5",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1288,
+          "totalBoundBytes": 6369,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-6",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1225,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-after-last-page",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1225,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-1",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 977,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-2",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 979,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-3",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-4",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-5",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-after-last-page",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        }
+      ],
+      "metricMaximaPerMeasuredServiceCall": {
+        "calls": 21,
+        "statements": 102,
+        "maxStatementsPerBatch": 71,
+        "maxSqlBytes": 4008,
+        "maxBindingsPerStatement": 32,
+        "maxBoundValueBytes": 572229,
+        "totalBoundBytes": 2130961
+      },
+      "facts": [
+        {
+          "case": "PC01",
+          "syntheticApprovedTimeRows": 1000,
+          "originalTimeIdsReadExactly": 1000,
+          "sourcePages": 20,
+          "activeClaims": 1000,
+          "singleApprovalReceipt": true,
+          "overflowRows": 1001,
+          "overflowNoPayrollFacts": true
+        },
+        {
+          "case": "PC02",
+          "realPublishedPayrollPolicyRevisions": 31,
+          "realPublishedAllowanceChains": 77,
+          "realConfirmedQuantityStatements": 1,
+          "realApprovedManagedLeaveSegments": 31,
+          "syntheticApprovedTimeRows": 31,
+          "configuredComponents": {
+            "monthly_salary": 31,
+            "premium_time": 31,
+            "unpaid_leave": 31,
+            "absence": 31,
+            "allowance": 77,
+            "bonus": 49
+          },
+          "fullLinePages": 5,
+          "legalManualCountAtOverflow": 50,
+          "rejectedComponents": 251,
+          "rejectedCreateNoFacts": true
+        }
+      ]
+    },
+    {
+      "path": "work/m3a/capacity/d1-final.txt",
+      "sha256": "63fe5014e60c88e5613974ebbe0f072f6a1a4e466c46747fa055aa27bae9ef7f",
+      "bytes": 17268,
+      "totals": {
+        "tests": 2,
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0
+      },
+      "metrics": [
+        {
+          "label": "PC01-preview-1000",
+          "calls": 6,
+          "batches": 1,
+          "statements": 15,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 44001,
+          "totalBoundBytes": 45733,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-preview-1001-rejected",
+          "calls": 4,
+          "batches": 1,
+          "statements": 13,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 430,
+          "totalBoundBytes": 1581,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-draft-create",
+          "calls": 7,
+          "batches": 2,
+          "statements": 36,
+          "maxStatementsPerBatch": 21,
+          "maxSqlBytes": 1460,
+          "maxBindingsPerStatement": 20,
+          "maxBoundValueBytes": 460756,
+          "totalBoundBytes": 1093531,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-draft-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-draft-read",
+          "calls": 8,
+          "batches": 2,
+          "statements": 23,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 44001,
+          "totalBoundBytes": 46334,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-independent-approve",
+          "calls": 13,
+          "batches": 3,
+          "statements": 73,
+          "maxStatementsPerBatch": 43,
+          "maxSqlBytes": 1865,
+          "maxBindingsPerStatement": 18,
+          "maxBoundValueBytes": 63201,
+          "totalBoundBytes": 832335,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-approve-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-approve-receipt",
+          "calls": 6,
+          "batches": 0,
+          "statements": 6,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 269,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 472,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-approved-read",
+          "calls": 8,
+          "batches": 2,
+          "statements": 23,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 826,
+          "maxBindingsPerStatement": 6,
+          "maxBoundValueBytes": 44001,
+          "totalBoundBytes": 46334,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-publication",
+          "calls": 5,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 6,
+          "maxSqlBytes": 557,
+          "maxBindingsPerStatement": 12,
+          "maxBoundValueBytes": 227,
+          "totalBoundBytes": 1951,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-employee-read",
+          "calls": 9,
+          "batches": 1,
+          "statements": 15,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1302,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-1",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9018,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-2",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9020,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-3",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-4",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-5",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-6",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-7",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-8",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-9",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-10",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-11",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-12",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-13",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-14",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-15",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-16",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-17",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-18",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-19",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-page-20",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9021,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-sources-after-last-page",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1226,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-mine-lines-page-1",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 977,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC01-mine-lines-after-last-page",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 979,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-C3B-preview-77-fixed",
+          "calls": 10,
+          "batches": 3,
+          "statements": 24,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 1089,
+          "totalBoundBytes": 11249,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-C3B-create",
+          "calls": 11,
+          "batches": 4,
+          "statements": 44,
+          "maxStatementsPerBatch": 20,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 176937,
+          "totalBoundBytes": 360991,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-C3B-confirm",
+          "calls": 15,
+          "batches": 4,
+          "statements": 99,
+          "maxStatementsPerBatch": 71,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 572229,
+          "totalBoundBytes": 2130961,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-preview-251-components",
+          "calls": 14,
+          "batches": 4,
+          "statements": 37,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 20808,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-create-251-rejected",
+          "calls": 14,
+          "batches": 4,
+          "statements": 37,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 20807,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-preview-250-components",
+          "calls": 14,
+          "batches": 4,
+          "statements": 37,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 20808,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-draft-create",
+          "calls": 15,
+          "batches": 5,
+          "statements": 74,
+          "maxStatementsPerBatch": 37,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 490682,
+          "totalBoundBytes": 1280805,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-draft-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-draft-read",
+          "calls": 16,
+          "batches": 5,
+          "statements": 45,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 21409,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-independent-approve",
+          "calls": 21,
+          "batches": 6,
+          "statements": 102,
+          "maxStatementsPerBatch": 50,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 64759,
+          "totalBoundBytes": 231156,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-approve-replay",
+          "calls": 5,
+          "batches": 0,
+          "statements": 5,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 235,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 363,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-approve-receipt",
+          "calls": 6,
+          "batches": 0,
+          "statements": 6,
+          "maxStatementsPerBatch": 0,
+          "maxSqlBytes": 269,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 472,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-approved-read",
+          "calls": 16,
+          "batches": 5,
+          "statements": 45,
+          "maxStatementsPerBatch": 10,
+          "maxSqlBytes": 3231,
+          "maxBindingsPerStatement": 32,
+          "maxBoundValueBytes": 7663,
+          "totalBoundBytes": 21409,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-publication",
+          "calls": 5,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 6,
+          "maxSqlBytes": 557,
+          "maxBindingsPerStatement": 12,
+          "maxBoundValueBytes": 227,
+          "totalBoundBytes": 1951,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-employee-read",
+          "calls": 9,
+          "batches": 1,
+          "statements": 15,
+          "maxStatementsPerBatch": 7,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1302,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-1",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 3,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 617,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-2",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 619,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-3",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-4",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-page-5",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-lines-after-last-page",
+          "calls": 7,
+          "batches": 1,
+          "statements": 8,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 485,
+          "maxBindingsPerStatement": 4,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 620,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-1",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1951,
+          "totalBoundBytes": 9018,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-2",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 976,
+          "totalBoundBytes": 5120,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-3",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 664,
+          "totalBoundBytes": 3873,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-4",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1795,
+          "totalBoundBytes": 8397,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-5",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 1288,
+          "totalBoundBytes": 6369,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-page-6",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1225,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-sources-after-last-page",
+          "calls": 9,
+          "batches": 2,
+          "statements": 13,
+          "maxStatementsPerBatch": 4,
+          "maxSqlBytes": 4008,
+          "maxBindingsPerStatement": 10,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 1225,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-1",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 977,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-2",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 979,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-3",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-4",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-page-5",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        },
+        {
+          "label": "PC02-mine-lines-after-last-page",
+          "calls": 9,
+          "batches": 1,
+          "statements": 10,
+          "maxStatementsPerBatch": 2,
+          "maxSqlBytes": 626,
+          "maxBindingsPerStatement": 5,
+          "maxBoundValueBytes": 36,
+          "totalBoundBytes": 980,
+          "failedCalls": 0
+        }
+      ],
+      "metricMaximaPerMeasuredServiceCall": {
+        "calls": 21,
+        "statements": 102,
+        "maxStatementsPerBatch": 71,
+        "maxSqlBytes": 4008,
+        "maxBindingsPerStatement": 32,
+        "maxBoundValueBytes": 572229,
+        "totalBoundBytes": 2130961
+      },
+      "facts": [
+        {
+          "case": "PC01",
+          "syntheticApprovedTimeRows": 1000,
+          "originalTimeIdsReadExactly": 1000,
+          "sourcePages": 20,
+          "activeClaims": 1000,
+          "singleApprovalReceipt": true,
+          "overflowRows": 1001,
+          "overflowNoPayrollFacts": true
+        },
+        {
+          "case": "PC02",
+          "realPublishedPayrollPolicyRevisions": 31,
+          "realPublishedAllowanceChains": 77,
+          "realConfirmedQuantityStatements": 1,
+          "realApprovedManagedLeaveSegments": 31,
+          "syntheticApprovedTimeRows": 31,
+          "configuredComponents": {
+            "monthly_salary": 31,
+            "premium_time": 31,
+            "unpaid_leave": 31,
+            "absence": 31,
+            "allowance": 77,
+            "bonus": 49
+          },
+          "fullLinePages": 5,
+          "legalManualCountAtOverflow": 50,
+          "rejectedComponents": 251,
+          "rejectedCreateNoFacts": true
+        }
+      ]
+    }
+  ],
+  "sourceSnapshot": [
+    {
+      "path": "src/config/db/hr-payroll-settlement-schema.ts",
+      "bytes": 10306,
+      "sha256": "9523de184ce7ced76060495041fcb21acb1fd61c5f0b19d80b561d36f7ba8f36"
+    },
+    {
+      "path": "src/config/hr/payroll-calculation.ts",
+      "bytes": 3834,
+      "sha256": "1c6aa060593f5cafcd51ed5cdf2edcbbf746940c4e32b1443c5928fd2eb9553e"
+    },
+    {
+      "path": "src/config/hr/payroll-settlement.ts",
+      "bytes": 23725,
+      "sha256": "1011e4cb87d377abc82fd0115322b3df2cf1377406474e18f819b94d6de30159"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/access.ts",
+      "bytes": 2216,
+      "sha256": "d001b7242d5abc97452c86bd8b09b51c4edf7462533ad559f37b0c4c189f10a9"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/approval-leave.ts",
+      "bytes": 16534,
+      "sha256": "3f8d065d4858e69e6342e3359b41ccae98696764edb230d4fb1c1e2e39fc1e18"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/approval.ts",
+      "bytes": 6206,
+      "sha256": "05cb258aec986e230f2b6bf9ebf2ed40757408dca14c92449e58d5e9e69e63ff"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/calculation-store.ts",
+      "bytes": 3098,
+      "sha256": "0045a800c200802d513f60b652f2f6b232048b4c41c63f668523eb9c43889ca4"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/drafts.ts",
+      "bytes": 5576,
+      "sha256": "8631bff2ad53076d9b3741e0e727680d5fcf8f2de522a059a0dd696660dd228c"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/index.ts",
+      "bytes": 1248,
+      "sha256": "61ffe7f8ab4c5f28ddb151f8308f247bf9c817625ee1cd6365136577e27b421c"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/leave-adoption.ts",
+      "bytes": 1770,
+      "sha256": "4bdcd89fa11f1f1e44e3f5e8e27d528529494be8ff75317f4d30546c38837da8"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/math-coverage.ts",
+      "bytes": 3789,
+      "sha256": "a71e776cab26e6824e889916ba430622f2cf0b246138793d9ba37c21acde09e8"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/math-fractions.ts",
+      "bytes": 2792,
+      "sha256": "d90df319aa4fa1362d61b85b005cf2ada0a32d043661a959a0eb97a53ae1c586"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/math-time.ts",
+      "bytes": 4717,
+      "sha256": "48d28bfb563cad6e3d3cd48590f0f43aa3810e68e75361b02e9cff47af2c7449"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/math.ts",
+      "bytes": 3896,
+      "sha256": "314193af648333e74ba13f604b13b9dc0d27d0bf9e23697480c8782192394827"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/period.ts",
+      "bytes": 6305,
+      "sha256": "1d35cf44051d94cbe36ee429647cfa5a7df4804a4009e23d64d7ce723d109b2c"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/persistence.ts",
+      "bytes": 4615,
+      "sha256": "86fdeb4925b508ac6827dad1d6cf408a4695c903502a8a847ef3dfedeb851161"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/policies.ts",
+      "bytes": 10554,
+      "sha256": "a28549466ac2b4eceb2c54fc97a9616941d68fc212d300b3b86dee2ce1650ee9"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/policy-validation.ts",
+      "bytes": 4698,
+      "sha256": "268bdcc45451ae61aef39b8d3149d3d320277c07fa9f710bed3ce2f2654baa9d"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/publications.ts",
+      "bytes": 7637,
+      "sha256": "2d01147318aa5e0327b5ce1867fb8fe210e32f9cf529463c4178b1fe0ad354d3"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-model.ts",
+      "bytes": 6825,
+      "sha256": "c72c8216236b970149ddc6c8c9120fb582d401e2da23846bb94bd98ac3299f36"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-payrolls.ts",
+      "bytes": 11274,
+      "sha256": "439c39c0924bb1abd8279bb4b2858c9dbfef91890f99f07f783d8dc6b9e20401"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/read-sections.ts",
+      "bytes": 12638,
+      "sha256": "24e35c11cfe2661607fc1a8602c78b811306a987347006c1e2a689b885b41480"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/reads.ts",
+      "bytes": 7834,
+      "sha256": "f394768c60272548c6e4a4cfa827863997a094d30684c68d45682fa04f67b08e"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/shared.ts",
+      "bytes": 5088,
+      "sha256": "95e1307d2eb45fe9bf21c73d5c1cbea84cb31f3e9df4e6a1ef6aa8fce3a851ab"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-data.ts",
+      "bytes": 8394,
+      "sha256": "23677d1a50918b05f65fb9992b95e0a06145961584f4fe387f44d0ad60f65481"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-money.ts",
+      "bytes": 16839,
+      "sha256": "754b4c32d23b6897d4fb7fe841d029951b85614b2f5ce821db74a2fca39ecb0c"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-quantities.ts",
+      "bytes": 5011,
+      "sha256": "e142a183f9a7655f74069c6df1b2ad8f6b92b0d33b7a1436fb6ee633557be089"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/source-time.ts",
+      "bytes": 11861,
+      "sha256": "28d11a48938c34ed6a31eac951f4f075201a4c3bcc4a60c4ac9c5e2062754326"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/sources.ts",
+      "bytes": 6610,
+      "sha256": "da2d52242eb262a9d15ad0488636d4e6d66e3d1054559a7eb27128ac23680a1a"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/validation.ts",
+      "bytes": 3801,
+      "sha256": "bfa220fbe5936adeb021ab0fe3fa267ccb7bb7e979815160cdfe9b60eb75c378"
+    },
+    {
+      "path": "src/modules/hr/payroll-settlement/voids.ts",
+      "bytes": 6849,
+      "sha256": "45779ad09d4d07c003bb440368f9f80e66ec0141308cb32fc8f0cf6180e33c8b"
+    },
+    {
+      "path": "tests/helpers/d1-metrics.ts",
+      "bytes": 4175,
+      "sha256": "a76f40f042ce9ded2d6eb294d982bdb2942f91bad1730cac54e4f2a141597467"
+    },
+    {
+      "path": "tests/helpers/hr-payroll-policy-fixture.ts",
+      "bytes": 1345,
+      "sha256": "b266e657e86f28e85c2202dd5b6d53e82b016b19125937f06d9556bcbbba6e6a"
+    },
+    {
+      "path": "tests/helpers/hr-test-cleanup.ts",
+      "bytes": 1457,
+      "sha256": "67ac5487102a88767376c37ccabd1a14e7abe9b246e1a3d4279ed3eb619937b3"
+    },
+    {
+      "path": "tests/helpers/hr-work-quantities-fixture.ts",
+      "bytes": 12291,
+      "sha256": "7d484f38528a3c6c11cb64a69dc0c0f01b946254f4caf4f61c828a6af564e9b0"
+    },
+    {
+      "path": "tests/helpers/local-d1.ts",
+      "bytes": 1427,
+      "sha256": "e5a23b101f4dd2d8f83814ab2c36380aff866a0cdfa8e93ba01b44ea2e93da4d"
+    },
+    {
+      "path": "tests/hr-payroll-settlement-capacity.test.ts",
+      "bytes": 23364,
+      "sha256": "1a92bcee67cf4b5dcf8603c9e4570550895098ab6d3cf57e48548329ee442032"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "producer": "Separate user task: 调研新加坡银行工资批量支付与 HR 桌面流程",
+  "source": "implementation-verification/http-result.json",
+  "environment": "http://127.0.0.1:3110",
+  "data": "synthetic only",
+  "checks": [
+    "unauthenticated rejected",
+    "masked read view",
+    "export does not post payment",
+    "repeat export immutable",
+    "download checksum and leading zeroes",
+    "cross-company artifact rejected",
+    "submission does not post payment",
+    "evidence reconciliation and replay",
+    "correction restores in-flight reservation",
+    "cancelled artifact blocked"
+  ],
+  "passed": 10
+}

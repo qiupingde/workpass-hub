@@ -1,0 +1,26 @@
+✔ system payroll labels localize calculated categories without replacing custom or legacy labels (1.3545ms)
+✔ payroll amount input parses cents without binary rounding and rejects silent coercion or limits (0.3829ms)
+✔ payroll dates and midnight are explicit and do not normalize invalid calendar input (1.1802ms)
+✔ policy mode compatibility prevents duplicate absence/adjustment or canonical/detailed premiums (0.9587ms)
+✔ intent validation keeps manual/absence explanations and month ranges explicit (0.3008ms)
+✔ payroll journal freezes source and intent fingerprints and separates minimal finance command replay (0.5502ms)
+✔ minimal mutation receipts validate type and original action without restoring hidden amounts (0.1932ms)
+✔ unknown writes retain exact input across recovery rejection while initial validated rejections are definitive (17.0727ms)
+✔ payroll recovery envelope is origin user company isolated with bounded lifetime (0.5216ms)
+✔ payroll public state meanings have bilingual labels without conflating void, published and acknowledgement (8.3586ms)
+✔ date templates require an explicit cutoff and respect actual leap and short months (1.4563ms)
+✔ inclusive actual dates can span three months and reject rolling or overlong calendar input (1.263ms)
+✔ posting month and planned payment are explicit and never substitute for actual coverage (0.3882ms)
+✔ manual absence validates against covered dates rather than the posting month and retains interval guards (0.6246ms)
+✔ unknown original M3A and V2 envelopes preserve their endpoint and full immutable payload (0.3208ms)
+✔ corrupt endpoint metadata cannot reroute policy, finance or unsupported actions (0.1105ms)
+✔ V2 client transmits independent filters and exact preview dates without deriving a month (17.1213ms)
+✔ new period, deferred and rounding meanings have both language labels (7.4876ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 530.6437

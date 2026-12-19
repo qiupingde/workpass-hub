@@ -1,0 +1,48 @@
+✔ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (3016.4486ms)
+✔ repeated SQLite push preserves the complete HR schema, CHECKs and existing records (4628.5303ms)
+✔ SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0 (5301.6207ms)
+✔ published shifts and existing assignments freeze their exact revision; copies never overwrite history (402.2607ms)
+✔ concurrent overlapping schedules and concurrent replacements have one winner and preserve reasoned history (345.994ms)
+✖ company, bound identity and current supervisor date ranges constrain every schedule read and write (485.4295ms)
+✔ overnight previews and month details require supervisor coverage of both actual calendar dates (434.6889ms)
+✔ empty or absent data is explicitly blocked, invalid definitions reject, and inactive employees cannot receive new schedules or snapshots (319.0951ms)
+✔ saved simulation snapshots are idempotent immutable and never create attendance or expose management audit to finance (330.8266ms)
+✔ M1 approved leave supplies only minimal intervals and blocks conflicting observed time without silently deleting work (320.4271ms)
+✔ atomic snapshot source claims reject calendar, assignment, employee and newly approved leave changes after planning (1085.645ms)
+✔ server pagination preserves scoped person and shift discovery rather than silently truncating candidates (510.6695ms)
+✔ authenticated scheduling route refuses anonymous, cross-company and employee maintenance; preview remains a simulation (5694.3889ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15964.6893
+
+✖ failing tests:
+
+test at tests\hr-scheduling.test.ts:1:8056
+✖ company, bound identity and current supervisor date ranges constrain every schedule read and write (485.4295ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /permission/. Input:
+  
+  'HrError: Permission denied: schedule.manage'
+  
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-scheduling.test.ts:76:2)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: HrError: Permission denied: schedule.manage
+        at assertPermission (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\core\context.ts:64:11)
+        at manager (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\scheduling\shared.ts:28:65)
+        at async schedulingCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\scheduling\commands.ts:12:3)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-scheduling.test.ts:76:2)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7),
+    expected: /permission/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1,0 +1,97 @@
+✖ C3E 5000 real dependencies remain bounded and reject 5001 or stale atomic adoption (16869.3801ms)
+✖ C3E authorized SQL pages count 25 readable records separately from hidden payroll impact (247.3385ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27110.5683
+
+✖ failing tests:
+
+test at tests\hr-holiday-impact-capacity.test.ts:4:89
+✖ C3E 5000 real dependencies remain bounded and reject 5001 or stale atomic adoption (16869.3801ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  ... Skipped lines
+  [
+    'fd47bdd2-f08f-4af5-837d-df3c322cc8ad',
+    'fd672902-37d3-496e-b9ad-5c279c4d2e27',
+    'fd71205a-ee91-4aab-8373-de584b2a29e9',
+    'fd7630b4-24dd-41c5-ba32-f0ea685b52f0',
+    'fd7b8c69-cd0f-4eef-8606-74196ac2eecf',
+    'fd7e6ccf-34be-49a5-89f8-bcc75d67cab2',
+    'fd95b39d-be23-44ca-8c06-5b88c19db6ae',
+    'fda863ed-838c-431e-b653-0946a3726efe',
+    'fdb8c654-d6b6-4f04-b943-3eab214f53eb',
+    'fdd93e95-6ef6-455e-ba88-dbaa28a8e608',
+    'fdedf58b-e4a9-4847-9dff-4ea04ae122f1',
+    'fdf7fdf3-c8c8-4ba4-98c3-7620b3ba819a',
+    'fdf94053-b6c5-42f0-bb82-c2322ba3484b',
+    'fe0d47de-abf6-4875-bc5c-524261d04109',
+    'fe115bd3-fdf5-4866-ad8a-044d3f4954e8',
+    'fe1b9917-5a4f-4418-9fc1-fc8aa67c7a49',
+    'fe3c88c4-2e3a-45a4-b2d6-98f5168a8452',
+    'fe6c5ae8-526e-477f-9841-b6cf83a77ee8',
+    'fe8020a7-3641-4217-8c4f-44a278ade54b',
+    'fe9556bb-dbc1-4903-877c-321e139dbe2d',
+    'fe9dbc72-43a2-43ff-8f3e-1dd5ef235da6',
+    'fea86425-36c8-4f01-9464-a92cf743bc23',
+    'feb75095-6344-499c-be68-b6b462d8599c',
+    'feb897f1-dbb3-4908-942f-473a3cb41b98',
+    'fec882f5-d73d-4713-8684-d8311a698c51',
+    'feff0250-21e7-48fc-8e3d-9b20c48c377e',
+    'ff0cd422-bed7-4ae7-b4d3-aa3706bf22dc',
+    'ff0e34a0-25de-48aa-909c-5f36b38ca2b2',
+    'ff1e0363-d7d9-4d45-b97f-42cc7e707afe',
+    'ff24a1c1-90b3-4636-a097-4c4e0cd4c457',
+    'ff24edbd-dac4-409b-b9f6-3c38cc867233',
+    'ff30958b-2af7-494f-98d6-395ffe398445',
+    'ff3522ba-6ae9-4f6a-927a-6cd451c3d242',
+    'ff3f2c45-0a47-42fc-b3c1-d2a6d2a86ef4',
+    'ff4859e6-2ec4-43e0-ac0a-6b3a978bc69c',
+    'ff495522-ac8d-4a8f-af31-27c8f522d2f1',
+    'ff536ea6-d58e-4926-8979-cde4ef17f03b',
+    'ff5c10d0-4b0c-4a00-b0a7-5e424de4818f',
+    'ff8ec771-6146-4ce8-bd23-55754c9ed0eb',
+    'ff90a5d3-eccd-42a2-83db-8961fdeda30a',
+    'ff94d4fc-8c8f-416f-a7aa-eb8cb5f6ac3e',
+    'ffbbe18c-953c-4c8c-a916-bfde3b67d472',
+    'ffbc69c7-94f5-430d-beee-e16934b8558c',
+    'ffbf47ad-4dbf-4481-8c7c-8d5821e33ec0',
+    'ffc4b960-4f24-46d9-96b3-376d718b67f7',
+    'ffd496e6-b161-44b4-bff4-6fb8f0ca7ee4',
+    'ffd9de42-04b6-4915-b39a-c3e5f6bd0c61',
+    'ffdfe895-85a0-429e-ad7a-77544a6ff1a2',
+    'fff046e9-4fa5-4523-bc6d-b722b175abb4',
+  ...}
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-holiday-impact-capacity.test.ts:57:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-holiday-impact-capacity.test.ts:4:2014
+✖ C3E authorized SQL pages count 25 readable records separately from hidden payroll impact (247.3385ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  []
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-holiday-impact-capacity.test.ts:157:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

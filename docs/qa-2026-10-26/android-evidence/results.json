@@ -1,0 +1,281 @@
+{
+  "baseline": "3c964a0",
+  "date": "2026-10-26",
+  "environment": "Android 36 Google APIs x86_64 emulator, WHPX, headless; not a physical device",
+  "uniqueJvmTests": 24,
+  "unit": [
+    {
+      "variant": "testDebugUnitTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0
+    },
+    {
+      "variant": "testReleaseUnitTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0
+    }
+  ],
+  "lint": {
+    "debug": {
+      "errors": 0,
+      "warnings": 26
+    },
+    "release": {
+      "errors": 0,
+      "warnings": 26
+    }
+  },
+  "hashes": [
+    {
+      "file": "debug/app-debug.apk",
+      "bytes": 15261504,
+      "sha256": "de45209cefeca27c740e0c3134c14256e3d410badc3639f4d75c09e4c315824c"
+    },
+    {
+      "file": "release/app-release-unsigned.apk",
+      "bytes": 2997391,
+      "sha256": "7a85771d80072cfe74c8e8125e78ef2f53bc0346a0998f818dbadef672a37639"
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "LiveRolesQaTest",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:29:13.7018056+08:00",
+      "durationSeconds": 88.55,
+      "passed": true,
+      "log": "logs/A01.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-07-16",
+      "id": "A01",
+      "junitSeconds": 87.378,
+      "screenshots": [
+        "screenshots/A01-qa-company-b-empty-payroll.png",
+        "screenshots/A01-qa-employee-home.png",
+        "screenshots/A01-qa-employee-payroll-authoritative.png",
+        "screenshots/A01-qa-role-admin.png",
+        "screenshots/A01-qa-role-caseworker.png",
+        "screenshots/A01-qa-role-finance.png",
+        "screenshots/A01-qa-role-foreman.png",
+        "screenshots/A01-qa-role-hr.png"
+      ],
+      "phase": "Business flows before narrow startup fix"
+    },
+    {
+      "scenario": "LiveTimeQaTest",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:30:58.3578666+08:00",
+      "durationSeconds": 90.36,
+      "passed": true,
+      "log": "logs/A02.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-07-23",
+      "id": "A02",
+      "junitSeconds": 88.547,
+      "screenshots": [
+        "screenshots/A02-qa-employee-approved-time.png",
+        "screenshots/A02-qa-time-returned.png",
+        "screenshots/A02-qa-time-submitted.png"
+      ],
+      "phase": "Business flows before narrow startup fix"
+    },
+    {
+      "scenario": "LiveLeaveSmokeTest",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:32:49.3511098+08:00",
+      "durationSeconds": 50.46,
+      "passed": true,
+      "log": "logs/A03.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-08-06",
+      "id": "A03",
+      "junitSeconds": 49.245,
+      "screenshots": [
+        "screenshots/A03-smoke-leave-approved-employee.png",
+        "screenshots/A03-smoke-leave-approved-hr.png",
+        "screenshots/A03-smoke-leave-submitted.png"
+      ],
+      "phase": "Business flows before narrow startup fix"
+    },
+    {
+      "scenario": "LiveInboxQaTest",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:33:40.3250515+08:00",
+      "durationSeconds": 48.18,
+      "passed": true,
+      "log": "logs/A04.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-08-13",
+      "id": "A04",
+      "junitSeconds": 46.998,
+      "screenshots": [
+        "screenshots/A04-qa-employee-notification-source.png",
+        "screenshots/A04-qa-foreman-declined-leave.png",
+        "screenshots/A04-qa-inbox-read-without-approval.png"
+      ],
+      "phase": "Business flows before narrow startup fix"
+    },
+    {
+      "scenario": "LiveCameraSmokeTest",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:34:28.9097399+08:00",
+      "durationSeconds": 21.37,
+      "passed": true,
+      "log": "logs/A05.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-08-20",
+      "id": "A05",
+      "junitSeconds": 20.321,
+      "screenshots": [
+        "screenshots/A05-smoke-camera-denied.png",
+        "screenshots/A05-smoke-camera-permission.png",
+        "screenshots/A05-smoke-camera-photo.png",
+        "screenshots/A05-smoke-camera-preview.png"
+      ],
+      "phase": "Business flows before narrow startup fix"
+    },
+    {
+      "scenario": "ConnectionErrorSmokeTest",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:34:50.6227045+08:00",
+      "durationSeconds": 21.16,
+      "passed": true,
+      "log": "logs/A06.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-08-20",
+      "id": "A06",
+      "junitSeconds": 19.816,
+      "screenshots": [
+        "screenshots/A06-qa-service-recovered-home.png",
+        "screenshots/A06-qa-unreachable-service.png"
+      ],
+      "phase": "Business flows before narrow startup fix"
+    },
+    {
+      "scenario": "LiveSessionPersistenceQaTest#prepareSession",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:40:50.5542319+08:00",
+      "durationSeconds": 18.17,
+      "passed": true,
+      "log": "logs/A07.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-10-01",
+      "id": "A07",
+      "junitSeconds": 16.934,
+      "screenshots": ["screenshots/A07-qa-session-before-process-restart.png"],
+      "phase": "Retested on final startup fix"
+    },
+    {
+      "scenario": "LiveSessionPersistenceQaTest#restoreAfterProcessRestart",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:41:09.0894682+08:00",
+      "durationSeconds": 6.5,
+      "passed": true,
+      "log": "logs/A08.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-10-08",
+      "id": "A08",
+      "junitSeconds": 5.128,
+      "screenshots": [
+        "screenshots/A08-qa-session-before-process-restart.png",
+        "screenshots/A08-qa-session-restored-process.png"
+      ],
+      "phase": "Retested on final startup fix"
+    },
+    {
+      "scenario": "LiveSessionPersistenceQaTest#signedOutAfterProcessRestart",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:41:15.9041386+08:00",
+      "durationSeconds": 4.71,
+      "passed": true,
+      "log": "logs/A09.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-10-08",
+      "id": "A09",
+      "junitSeconds": 3.279,
+      "screenshots": [
+        "screenshots/A09-qa-session-before-process-restart.png",
+        "screenshots/A09-qa-session-restored-process.png",
+        "screenshots/A09-qa-signed-out-after-process-restart.png"
+      ],
+      "phase": "Retested on final startup fix"
+    },
+    {
+      "scenario": "LiveSessionPersistenceQaTest#prepareServerRevokedSession",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:41:20.9512317+08:00",
+      "durationSeconds": 17.25,
+      "passed": true,
+      "log": "logs/A10.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-10-08",
+      "id": "A10",
+      "junitSeconds": 16.085,
+      "screenshots": [],
+      "phase": "Retested on final startup fix"
+    },
+    {
+      "scenario": "LiveSessionPersistenceQaTest#revokedCookieAfterProcessRestartShowsExpiryAndClearsSession",
+      "locale": "zh-CN",
+      "startedAt": "2026-10-26T18:41:38.4445249+08:00",
+      "durationSeconds": 4.95,
+      "passed": true,
+      "log": "logs/A11.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-10-08",
+      "id": "A11",
+      "junitSeconds": 3.761,
+      "screenshots": ["screenshots/A11-qa-server-revoked-session-error.png"],
+      "phase": "Retested on final startup fix"
+    },
+    {
+      "scenario": "LiveEmployeeSmokeTest",
+      "locale": "en-US",
+      "startedAt": "2026-10-26T18:41:43.7153663+08:00",
+      "durationSeconds": 7.32,
+      "passed": true,
+      "log": "logs/A12.txt",
+      "company": "QA Android A mvp3whs7",
+      "device": "Android 36 x86_64 headless emulator",
+      "leaveDate": "2027-10-08",
+      "id": "A12",
+      "junitSeconds": 6.189,
+      "screenshots": [
+        "screenshots/A12-smoke-home.png",
+        "screenshots/A12-smoke-profile.png",
+        "screenshots/A12-smoke-signed-out.png",
+        "screenshots/A12-smoke-time.png"
+      ],
+      "phase": "Retested on final startup fix"
+    }
+  ],
+  "earlierAttempts": [
+    {
+      "scenario": "LiveRolesQaTest",
+      "startedAt": "2026-10-26T18:25:55.4775719+08:00",
+      "passed": false,
+      "log": "LiveRolesQaTest-182555.txt",
+      "classification": "Harness: ADB remote argument quoting and explicit locale user"
+    },
+    {
+      "scenario": "LiveRolesQaTest",
+      "startedAt": "2026-10-26T18:26:27.8893633+08:00",
+      "passed": false,
+      "log": "LiveRolesQaTest-182627.txt",
+      "classification": "Expected authentication rate limit: rapid multi-role sign-in"
+    }
+  ]
+}

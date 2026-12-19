@@ -1,0 +1,147 @@
+{
+  "candidate": "candidate1",
+  "base": "http://127.0.0.1:3208",
+  "productionInputManifest": "fd3f6605fabdcec6e77c09dcfed3f29d74fb62266e321bb2eeb60fcb4038ac0f",
+  "scope": "Web implementation, component/client tests and independent real HTTP service acceptance",
+  "focusedTests": {
+    "command": "pnpm exec tsx --test tests/hr-payroll-adjustments-web.test.ts tests/hr-payroll-settlement-web.test.ts tests/hr-payroll-windows-web.test.ts",
+    "passed": 34,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "typecheck": {
+    "command": "pnpm exec tsc --noEmit --pretty false",
+    "exitCode": 0,
+    "emptyLogMeansNoDiagnostics": true
+  },
+  "http": {
+    "groupsPassed": 8,
+    "syntheticOriginals": 2,
+    "adjustmentCases": 7,
+    "immutableReturnEvents": 3,
+    "socketLoss": "Upstream acknowledgement committed successfully before the temporary local proxy destroyed its downstream response.",
+    "initialAttempt": "A malformed changed-content fingerprint was correctly rejected with HTTP 400 before idempotency conflict. The test wrongly expected 409 and stopped. Its failure remains archived. A new publication recovery cycle used a valid different 64-character hash and passed with 409; no runtime code changed."
+  },
+  "sourceBytes": {
+    "beforeAndAfterCombinedSha256": "1758d37363815e4d78727db3f5ef7993c13213f07762b90f6366a08034968680",
+    "files": 39
+  },
+  "nativeWeb": {
+    "verified": false,
+    "reason": "Browser use disabled in Work settings; native Chrome selection was then stopped by Computer Use because it could not reliably determine the current URL. No workaround automation used.",
+    "evidence": "web-computer-use-limitation.json"
+  },
+  "limitations": [
+    "This does not claim native browser interaction or visual acceptance.",
+    "No production database, real employee record or external bank transfer is part of this evidence.",
+    "C1 evidence remains C1 even if later runtime candidates reuse the same synthetic database."
+  ],
+  "secretScan": {
+    "exactPrivatePasswordCookiesAndEmailsChecked": true,
+    "privateFilesExcluded": true
+  },
+  "files": [
+    {
+      "file": "seed-candidate1.txt",
+      "source": "work/m3b2/web-fixture/seed-candidate1.txt",
+      "size": 165,
+      "sha256": "102a82c56652794314310da92db5c2aaf4ba913d44295f92dd67feedbbce0eac"
+    },
+    {
+      "file": "accept-candidate1.txt",
+      "source": "work/m3b2/web-fixture/accept-candidate1.txt",
+      "size": 990,
+      "sha256": "a7222b10196a6a8652579902a2ca5c83745d923126f506a86ee4d896b5fd83d5"
+    },
+    {
+      "file": "accept-candidate1-attempt2.txt",
+      "source": "work/m3b2/web-fixture/accept-candidate1-attempt2.txt",
+      "size": 75,
+      "sha256": "b9f6da147e9a13ea9f39ea73f72acdad40392587e6bc1e8196073f788dab3dfc"
+    },
+    {
+      "file": "acceptance-proof.ndjson",
+      "source": "work/m3b2/web-fixture/acceptance-proof.ndjson",
+      "size": 6467,
+      "sha256": "c221a4190ea92910d9058227e96aff34e72b65155622d0e8cfb18d2908f04a1f"
+    },
+    {
+      "file": "http-proof.ndjson",
+      "source": "work/m3b2/web-fixture/http-proof.ndjson",
+      "size": 49605,
+      "sha256": "110015d5a83e69ec1cab75dba98d0ae71141d73d42e58f6a3e1a9e780e444725"
+    },
+    {
+      "file": "http-results.json",
+      "source": "work/m3b2/web-fixture/http-results.json",
+      "size": 1940,
+      "sha256": "88abfb066d00921b84bc316ae9a95eb1387bf6a331d0bf3d1330ebbe8a4d1947"
+    },
+    {
+      "file": "cases.json",
+      "source": "work/m3b2/web-fixture/cases.json",
+      "size": 9626,
+      "sha256": "bf9a36b952551f5d8e1ccbc796bc34882e6b626fd2c9f7e67d91483a67257750"
+    },
+    {
+      "file": "final-readback.json",
+      "source": "work/m3b2/web-fixture/final-readback.json",
+      "size": 12482,
+      "sha256": "5527d357590e06e8fe5c9b4d932437ba081242d35ca25d4d421d550e75b128c3"
+    },
+    {
+      "file": "lib.mjs.txt",
+      "source": "work/m3b2/web-fixture/lib.mjs",
+      "size": 6624,
+      "sha256": "346d48998db3868755705c1f2b8856d6ee1bc31f4a7413c3c06e6ec9baf5ad71"
+    },
+    {
+      "file": "seed.mjs.txt",
+      "source": "work/m3b2/web-fixture/seed.mjs",
+      "size": 6787,
+      "sha256": "ce66edfa8e439013a7a31d8c92d136d911d070dc9d92773c62ed5df1e9d9af8c"
+    },
+    {
+      "file": "readback.mjs.txt",
+      "source": "work/m3b2/web-fixture/readback.mjs",
+      "size": 1825,
+      "sha256": "1b52fffdfc68cea4d9b12ea2e1dbed319346d624807bcfa79ff1f7db9922a87d"
+    },
+    {
+      "file": "http-acceptance-attempt2.mjs.txt",
+      "source": "work/m3b2/web-fixture/http-acceptance-candidate1-attempt2.mjs.txt",
+      "size": 20514,
+      "sha256": "230cf8356c88acbb731bc58b24b91cb45d68c969b1ab2c993f09b101373b0f47"
+    },
+    {
+      "file": "web-tests-candidate1.txt",
+      "source": "work/m3b2/web-tests-candidate1.txt",
+      "size": 3937,
+      "sha256": "0624ce8d31d91c7ba61057b124686acc477424ec1204dd6fa5d4203c6118c176"
+    },
+    {
+      "file": "web-tsc-candidate1.txt",
+      "source": "work/m3b2/web-tsc-candidate1.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "web-computer-use-limitation.json",
+      "source": "work/m3b2/web-computer-use-limitation.json",
+      "size": 1201,
+      "sha256": "d8ef4a99795f475f6d318b6dc72d8ffd2542d35f79ed3a7e3e22a48f717ec3c4"
+    },
+    {
+      "file": "web-candidate1-before-http-source-manifest.json",
+      "source": "work/m3b2/web-candidate1-before-http-source-manifest.json",
+      "size": 4864,
+      "sha256": "f6558f33610cd85755ca724037937cd9ef3f74d7f01003d4f3c05edc0e2071c1"
+    },
+    {
+      "file": "web-candidate1-after-http-source-manifest.json",
+      "source": "work/m3b2/web-candidate1-after-http-source-manifest.json",
+      "size": 4863,
+      "sha256": "a3b4af76abee7b41a7729b4ff2d7c71dd370214c23c7395f452ac40823809a96"
+    }
+  ]
+}

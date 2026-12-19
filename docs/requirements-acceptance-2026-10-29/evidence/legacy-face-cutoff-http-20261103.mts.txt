@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {randomUUID,createHmac} from 'node:crypto';
+import {readFile,writeFile} from 'node:fs/promises';
+const dir='work/business-journey-20261029/strict-face-live-20261103';const f=JSON.parse(await readFile(`${dir}/private-fixture.json`,'utf8'));Object.assign(process.env,f.environment);
+const {db}=await import('../../../src/core/db');const {session}=await import('../../../src/config/db/schema');const {getAuth}=await import('../../../src/core/auth');
+const auth=(await (await getAuth()).$context).authCookies.sessionToken.name;const token=randomUUID();await db().insert(session).values({id:token,token,userId:'journey-worker',expiresAt:new Date(Date.now()+3600000)});
+const signed=`${token}.${createHmac('sha256',f.environment.AUTH_SECRET).update(token).digest('base64')}`;const cookie=`${auth}=${encodeURIComponent(signed)}`;
+const url='http://127.0.0.1:4691/api/hr/face';const response=await fetch(url,{method:'POST',headers:{origin:'http://127.0.0.1:4691','content-type':'application/json','x-hr-locale':'zh',cookie},body:JSON.stringify({companyId:f.companyId,action:'session',purpose:'clock_in',siteId:f.siteId})});
+const payload=await response.json();assert.equal(response.status,409);assert.equal(payload.message,'请更新应用后再进行人脸上班打卡。');
+await db().delete(session).where((await import('drizzle-orm')).eq(session.id,token));await db().$client.close();
+await writeFile(`${dir}/legacy-http.json`,JSON.stringify({synthetic:true,legacySessionStatus:response.status,chineseUpgradeGuidance:true,realBiometrics:false},null,2)+'\n');console.log('Synthetic HTTP legacy clock-in rejected with Chinese upgrade guidance');

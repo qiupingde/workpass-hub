@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { randomUUID, createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+const state = JSON.parse(readFileSync('work/m3b2/web-fixture/private.json', 'utf8'));
+const base = 'http://127.0.0.1:3208';
+assert.equal(state.base, base);
+const companyId = state.companies.web.companyId;
+assert.ok(companyId);
+const output = 'work/m3b2/root-http-boundaries-candidate1.json';
+assert.ok(!existsSync(output), 'Preserve original execution evidence');
+const results = [];
+const query = data => '/api/hr/payroll-adjustments?' + new URLSearchParams({ companyId, ...data });
+const boundaryBody = JSON.stringify({ companyId, action: 'cashReturn.create', data: { idempotencyKey: randomUUID() } });
+const cases = [
+  { name: 'anonymous configuration', url: query({ view: 'configuration' }), expected: 401 },
+  { name: 'anonymous POST', method: 'POST', body: boundaryBody, expected: 401 },
+  { name: 'foreign Origin', role: 'employee', method: 'POST', body: boundaryBody, headers: { Origin: 'https://synthetic-denied.invalid' }, expected: 403 },
+  { name: 'cross-site fetch', role: 'employee', method: 'POST', body: boundaryBody, headers: { 'Sec-Fetch-Site': 'cross-site' }, expected: 403 },
+  { name: 'employee configuration permissions', role: 'employee', url: query({ view: 'configuration' }), expected: 200, inspect: x => { assert.equal(x.data.canCreate, false); assert.equal(x.data.canReadManagement, false); assert.equal(x.data.canRecordReturn, false); } },
+  { name: 'HR cannot read finance originals', role: 'hr', url: query({ view: 'originals' }), expected: 403 },
+  { name: 'foreman cannot read management cases', role: 'reviewer', url: query({ view: 'cases', scope: 'management' }), expected: 403 },
+  { name: 'employee cannot read original management valuation', role: 'employee', url: query({ view: 'original', id: state.companies.web.originals['2026-09'].id }), expected: 403 },
+  { name: 'unowned company denied', role: 'employee', url: query({ view: 'configuration', companyId: randomUUID() }), expected: 403 },
+  { name: 'missing acknowledgement receipt', role: 'employee', url: query({ view: 'receipt', idempotencyKey: randomUUID() }), expected: 404 },
+  { name: 'non-JSON content type', role: 'employee', method: 'POST', body: boundaryBody, headers: { 'Content-Type': 'text/plain' }, expected: 400 },
+  { name: 'request beyond 1 MiB', role: 'employee', method: 'POST', body: ' '.repeat(1024 * 1024 + 1), expected: 413 },
+  { name: 'malformed JSON', role: 'employee', method: 'POST', body: '{', expected: 400 },
+  { name: 'unknown action', role: 'employee', method: 'POST', body: JSON.stringify({ companyId, action: 'synthetic.unsupported', data: {} }), expected: 400 },
+  { name: 'oversized page rejected', role: 'employee', url: query({ view: 'cases', scope: 'mine', pageSize: '999' }), expected: 400 },
+  { name: 'missing own case', role: 'employee', url: query({ view: 'case', scope: 'mine', id: randomUUID() }), expected: 404 },
+];
+try {
+  for (const c of cases) {
+    const r = await fetch(base + (c.url ?? '/api/hr/payroll-adjustments'), { method: c.method ?? 'GET', headers: { Origin: base, 'Content-Type': 'application/json', ...(c.role ? { Cookie: state.accounts[c.role].cookie } : {}), ...c.headers }, body: c.body, signal: AbortSignal.timeout(30000) });
+    const body = await r.text();
+    results.push({ name: c.name, expectedStatus: c.expected, actualStatus: r.status, cacheControl: r.headers.get('cache-control'), bodySha256: createHash('sha256').update(body).digest('hex'), passed: false });
+    assert.equal(r.status, c.expected, c.name);
+    assert.equal(r.headers.get('cache-control'), 'private, no-store', c.name);
+    const parsed = JSON.parse(body);
+    assert.equal(parsed.code, r.ok ? 0 : -1);
+    c.inspect?.(parsed);
+    results.at(-1).passed = true;
+    if (c.method === 'POST') await new Promise(done => setTimeout(done, 1700));
+  }
+} finally {
+  writeFileSync(output, JSON.stringify({ candidate: 'candidate1', base, scope: 'Real HTTP authorization/transport boundary probes; no browser or successful business writes', results, passed: results.length === cases.length && results.every(r => r.passed), capturedAt: new Date().toISOString() }, null, 2), { flag: 'wx' });
+}
+console.log(JSON.stringify({ passed: true, cases: results.length, output }));

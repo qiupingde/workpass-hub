@@ -1,0 +1,79 @@
+✔ bound correction attachments follow the real parent scope and freeze once bound (720.6002ms)
+✔ competing correction submissions can bind an attachment to only one parent (345.6289ms)
+✔ review/cancel race commits exactly one decision and never a partial effective event view (305.7708ms)
+✔ replace_event cannot import a site from a different company even when HR reviews (582.3971ms)
+✔ a new correction can explicitly supersede an approved one while preserving original evidence (421.0664ms)
+✔ later evidence invalidates an old pending correction instead of being overwritten (418.677ms)
+✔ manual capture cannot claim a verified face source or a different employee (287.8833ms)
+✔ a correction with unchanged start/end invalidates the old draft and can create a new source version (1152.8708ms)
+✔ submitted attendance sources cannot be changed underneath the timesheet approval flow (874.9757ms)
+✔ published shifts and existing assignments freeze their exact revision; copies never overwrite history (441.1292ms)
+✔ concurrent overlapping schedules and concurrent replacements have one winner and preserve reasoned history (490.5079ms)
+✔ company, bound identity and current supervisor date ranges constrain every schedule read and write (497.3863ms)
+✔ overnight previews and month details require supervisor coverage of both actual calendar dates (626.0561ms)
+✔ empty or absent data is explicitly blocked, invalid definitions reject, and inactive employees cannot receive new schedules or snapshots (340.3826ms)
+✔ saved simulation snapshots are idempotent immutable and never create attendance or expose management audit to finance (318.7362ms)
+✔ M1 approved leave supplies only minimal intervals and blocks conflicting observed time without silently deleting work (346.8368ms)
+✖ atomic snapshot source claims reject calendar, assignment, employee and newly approved leave changes after planning (331.2411ms)
+✔ server pagination preserves scoped person and shift discovery rather than silently truncating candidates (701.7125ms)
+✔ authenticated scheduling route refuses anonymous, cross-company and employee maintenance; preview remains a simulation (8659.4074ms)
+✔ a real managed hourly leave uses its frozen segment rather than blocking the whole scheduled date (536.4692ms)
+✔ 26-person all-matching capture spans pages and remains fixed when site membership grows (320.6428ms)
+✔ the maximum accepted idempotency key remains usable for receipt lookup and exact recovery (172.5788ms)
+✔ 106-person preview resumes from persisted 50-row pages; blank input never creates zero-hour time (672.6484ms)
+✔ a conflict in unit two preserves unit one and retry receipts; cancellation leaves generated time intact (620.5616ms)
+✔ an excluded slot is frozen once its unit generates time, avoiding an unrecoverable saved/input mixture (448.7639ms)
+✔ approved leave warns during batch input and permits submission but prevents final time approval (386.9471ms)
+✔ a real conflict inserted after preflight aborts the tenth item and rolls back all ten generated rows and audits (397.3322ms)
+✔ approved payroll freezes both manual and bulk time transitions until payroll is explicitly voided (460.4442ms)
+✔ assignment revocation redacts persisted inputs and prevents an old successful receipt leaking target IDs (328.6277ms)
+✔ 1000-person capture, 20-page preview, ten-person save/submit and 25-batch list respect measured D1 binding budgets (11603.3573ms)
+✔ server input draft and per-person overrides persist; saved time input survives later common template changes (444.0726ms)
+✔ selection rejects duplicates and cross-company employees and treats percent search literally (299.3235ms)
+✔ concurrent same-key creation captures one durable batch and different payload is rejected (154.8551ms)
+✔ concurrent unit replay and receipt recovery return the same targets and exactly one audit per saved row (328.1943ms)
+✔ template update invalidates an old unit manifest without creating any targets (213.9447ms)
+✔ incomplete input yields a durable blocked receipt; corrected complete overrides recover without fake zero time (338.7383ms)
+✔ external time edits require explicit refresh; refresh preserves current numbers and submission does not restore old values (356.1334ms)
+✔ membership revocation and dated assignment loss block execution; unavailable row can only be excluded (332.9112ms)
+✔ cancel versus save has one CAS winner and cancellation never deletes committed time (243.8378ms)
+✔ prepared manual write cannot bypass payroll approved after preflight; approve and reject also freeze (253.3387ms)
+✔ invalid minutes and wrong-day intervals are blocked while explicit zero and 24:00 boundary retain exact intent (473.7539ms)
+✔ database constraints reject accidental target rebinding and input-stage fake success (282.2594ms)
+✔ approved payroll blocks explicit attendance draft derivation without deleting its original evidence or saved calculation (1323.7316ms)
+✔ blocked receipts recheck every issue employee after assignment revocation on both GET and same-key POST (278.4439ms)
+✔ list and detail agree for revoked errors and all-excluded editable input drafts (231.2819ms)
+✔ refresh keeps current payroll blockers and only re-enables submit after the payroll is actually released (373.2041ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 45
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51083.2205
+
+✖ failing tests:
+
+test at tests\hr-scheduling.test.ts:1:13882
+✖ atomic snapshot source claims reject calendar, assignment, employee and newly approved leave changes after planning (331.2411ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /Schedule changed/. Input:
+  
+  'Error: Personal calendar changed. Preview again before continuing.'
+  
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-scheduling.test.ts:571:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Personal calendar changed. Preview again before continuing.
+        at atomic (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\core\db\atomic.ts:125:23)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-scheduling.test.ts:571:5)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:788:7),
+    expected: /Schedule changed/,
+    operator: 'rejects',
+    diff: 'simple'
+  }

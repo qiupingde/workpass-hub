@@ -1,0 +1,439 @@
+{
+  "at": "2026-10-28T05:01:11.121Z",
+  "candidate": "candidate1",
+  "kind": "real HTTP readback of isolated synthetic records; not native UI",
+  "cases": [
+    {
+      "name": "increase",
+      "id": "9453f196-8ce3-4ecb-9ad0-75ea27b7022e",
+      "status": "approved",
+      "version": 2,
+      "coverage": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "timezone": "Asia/Singapore",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "effect": {
+        "direction": "payable",
+        "amountCents": 20000,
+        "currency": "SGD"
+      },
+      "currentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163670952,
+        "earnedCents": 110000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 110000,
+        "paidCents": 110000,
+        "returnedCents": 10000,
+        "netCashCents": 100000,
+        "payableCents": 10000,
+        "bankReservedCents": 0,
+        "availableToPayCents": 10000,
+        "recoverableCents": 0,
+        "version": 10,
+        "canRecordReturn": false
+      },
+      "payablePayroll": {
+        "id": "78a6fa51-2f29-4216-8c43-94b429ea1bc4",
+        "version": 2,
+        "availableToPayCents": 0,
+        "bankReservedCents": 0
+      },
+      "calculationId": "8267fce4-8ba1-46e8-80d3-d9d5faa91ec0",
+      "calculationRevision": 1,
+      "publication": {
+        "id": "c599961e-51be-456e-9af0-8e3f3002dc04",
+        "status": "published",
+        "revision": 1,
+        "acknowledgement": null
+      }
+    },
+    {
+      "name": "decrease_unpaid",
+      "id": "85836e7a-9c3b-4948-93bc-606351450aef",
+      "status": "approved",
+      "version": 2,
+      "coverage": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "timezone": "Asia/Singapore",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "effect": {
+        "direction": "recoverable",
+        "amountCents": 10000,
+        "currency": "SGD"
+      },
+      "currentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163670969,
+        "earnedCents": 110000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 110000,
+        "paidCents": 110000,
+        "returnedCents": 10000,
+        "netCashCents": 100000,
+        "payableCents": 10000,
+        "bankReservedCents": 0,
+        "availableToPayCents": 10000,
+        "recoverableCents": 0,
+        "version": 10,
+        "canRecordReturn": false
+      },
+      "payablePayroll": null,
+      "calculationId": "a7f7b68d-8da7-4bc5-9a27-45f7cf71b2aa",
+      "calculationRevision": 1,
+      "publication": {
+        "id": "db2befa1-2924-4bab-863d-c144366561a0",
+        "status": "published",
+        "revision": 1,
+        "acknowledgement": null
+      }
+    },
+    {
+      "name": "recover",
+      "id": "5eecabb1-6ef1-4b42-bf77-f39c3663f501",
+      "status": "approved",
+      "version": 2,
+      "coverage": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "timezone": "Asia/Singapore",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "effect": {
+        "direction": "recoverable",
+        "amountCents": 20000,
+        "currency": "SGD"
+      },
+      "currentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163670983,
+        "earnedCents": 110000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 110000,
+        "paidCents": 110000,
+        "returnedCents": 10000,
+        "netCashCents": 100000,
+        "payableCents": 10000,
+        "bankReservedCents": 0,
+        "availableToPayCents": 10000,
+        "recoverableCents": 0,
+        "version": 10,
+        "canRecordReturn": false
+      },
+      "payablePayroll": null,
+      "calculationId": "683d9cf0-83dd-4a6c-92ac-fe6388ec30b4",
+      "calculationRevision": 1,
+      "publication": {
+        "id": "d69f7746-0073-4abc-ad0e-e47d7aaf26d3",
+        "status": "published",
+        "revision": 1,
+        "acknowledgement": null
+      }
+    },
+    {
+      "name": "release_recovery",
+      "id": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6",
+      "status": "approved",
+      "version": 2,
+      "coverage": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "timezone": "Asia/Singapore",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "effect": {
+        "direction": "payable",
+        "amountCents": 10000,
+        "currency": "SGD"
+      },
+      "currentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163670994,
+        "earnedCents": 110000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 110000,
+        "paidCents": 110000,
+        "returnedCents": 10000,
+        "netCashCents": 100000,
+        "payableCents": 10000,
+        "bankReservedCents": 0,
+        "availableToPayCents": 10000,
+        "recoverableCents": 0,
+        "version": 10,
+        "canRecordReturn": false
+      },
+      "payablePayroll": null,
+      "calculationId": "0e2a0ea2-7544-443a-ab62-55e0a1947964",
+      "calculationRevision": 1,
+      "publication": {
+        "id": "c1045de7-3c6c-4c15-be72-de37be152fe7",
+        "status": "published",
+        "revision": 1,
+        "acknowledgement": null
+      }
+    },
+    {
+      "name": "after_return",
+      "id": "16fb3644-2b47-4b63-89d6-716eb97dac30",
+      "status": "approved",
+      "version": 2,
+      "coverage": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "timezone": "Asia/Singapore",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "effect": {
+        "direction": "payable",
+        "amountCents": 10000,
+        "currency": "SGD"
+      },
+      "currentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163671005,
+        "earnedCents": 110000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 110000,
+        "paidCents": 110000,
+        "returnedCents": 10000,
+        "netCashCents": 100000,
+        "payableCents": 10000,
+        "bankReservedCents": 0,
+        "availableToPayCents": 10000,
+        "recoverableCents": 0,
+        "version": 10,
+        "canRecordReturn": false
+      },
+      "payablePayroll": {
+        "id": "ab50543b-bef9-4022-8d0f-1ac56852fad5",
+        "version": 1,
+        "availableToPayCents": 10000,
+        "bankReservedCents": 0
+      },
+      "calculationId": "a1d3336d-c28f-42ff-97e7-2ad782682f91",
+      "calculationRevision": 1,
+      "publication": {
+        "id": "1a32768d-0ee2-47dc-a187-93a9983ca797",
+        "status": "published",
+        "revision": 3,
+        "acknowledgement": {
+          "id": "376840f9-f307-4345-b48d-b9b86b19f1c2",
+          "acknowledgedAt": 1793163628713,
+          "meaning": "read_only"
+        }
+      }
+    },
+    {
+      "name": "zero",
+      "id": "f0a3a650-012c-42c5-a890-96a35ed80c0a",
+      "status": "approved",
+      "version": 2,
+      "coverage": [
+        "2026-09-01",
+        "2026-09-30"
+      ],
+      "timezone": "Asia/Singapore",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "effect": {
+        "direction": "none",
+        "amountCents": 0,
+        "currency": "SGD"
+      },
+      "currentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163671017,
+        "earnedCents": 110000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 110000,
+        "paidCents": 110000,
+        "returnedCents": 10000,
+        "netCashCents": 100000,
+        "payableCents": 10000,
+        "bankReservedCents": 0,
+        "availableToPayCents": 10000,
+        "recoverableCents": 0,
+        "version": 10,
+        "canRecordReturn": false
+      },
+      "payablePayroll": null,
+      "calculationId": "a2b771d1-5700-4be9-a347-6c0ae531b927",
+      "calculationRevision": 1,
+      "publication": {
+        "id": "d82e9190-0218-4f22-9572-942774bd96b7",
+        "status": "published",
+        "revision": 1,
+        "acknowledgement": null
+      }
+    },
+    {
+      "name": "mixed",
+      "id": "7991fa99-ba7a-417a-9250-b7f9ac57c7dc",
+      "status": "draft",
+      "version": 2,
+      "coverage": [
+        "2026-08-01",
+        "2026-08-31"
+      ],
+      "timezone": "Asia/Singapore",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "effect": {
+        "direction": "payable",
+        "amountCents": 10322,
+        "currency": "SGD"
+      },
+      "currentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163671035,
+        "earnedCents": 100000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 100000,
+        "paidCents": 100000,
+        "returnedCents": 0,
+        "netCashCents": 100000,
+        "payableCents": 0,
+        "bankReservedCents": 0,
+        "availableToPayCents": 0,
+        "recoverableCents": 0,
+        "version": 0,
+        "canRecordReturn": false
+      },
+      "payablePayroll": null,
+      "calculationId": "06d86034-b635-4d53-8070-71361c145576",
+      "calculationRevision": 2,
+      "publication": null
+    }
+  ],
+  "originals": [
+    {
+      "month": "2026-09",
+      "id": "9e32172f-1e7d-4dd8-b1ed-e4d4a8b54ebf",
+      "period": {
+        "kind": "regular_window",
+        "windowId": "8ba745d3-713a-4f9b-80ef-b64b09dda66a",
+        "startOn": "2026-09-01",
+        "endOn": "2026-09-30",
+        "postingMonth": "2026-10",
+        "scheduledPayOn": "2026-10-20",
+        "fixedAllowancePosting": "month_end",
+        "naturalMonths": [
+          "2026-09"
+        ],
+        "timezone": "Asia/Singapore"
+      },
+      "frozenTotals": {
+        "currency": "SGD",
+        "grossCents": 100000,
+        "otherDeductionsCents": 0,
+        "allocatedCents": 0,
+        "netCents": 100000
+      },
+      "currentPayment": {
+        "observedAt": 1793163671061,
+        "paidCents": 100000,
+        "bankReservedCents": 0,
+        "outstandingCents": 0,
+        "availableToPayCents": 0,
+        "status": "paid",
+        "canRecordPayment": false,
+        "canOpenPaymentRecords": true
+      },
+      "adjustmentSettlement": {
+        "availability": "available",
+        "observedAt": 1793163671072,
+        "earnedCents": 110000,
+        "settledAdvanceCents": 0,
+        "targetNetCents": 110000,
+        "paidCents": 110000,
+        "returnedCents": 10000,
+        "netCashCents": 100000,
+        "payableCents": 10000,
+        "bankReservedCents": 0,
+        "availableToPayCents": 10000,
+        "recoverableCents": 0,
+        "version": 10,
+        "canRecordReturn": false
+      }
+    },
+    {
+      "month": "2026-08",
+      "id": "0e703d9f-1d97-4d83-ab51-20e546b12b2b",
+      "period": {
+        "kind": "regular_window",
+        "windowId": "c33c58ee-dd7b-4de1-8481-787ea130e1c0",
+        "startOn": "2026-08-01",
+        "endOn": "2026-08-31",
+        "postingMonth": "2026-10",
+        "scheduledPayOn": "2026-10-20",
+        "fixedAllowancePosting": "month_end",
+        "naturalMonths": [
+          "2026-08"
+        ],
+        "timezone": "Asia/Singapore"
+      },
+      "frozenTotals": {
+        "currency": "SGD",
+        "grossCents": 100000,
+        "otherDeductionsCents": 0,
+        "allocatedCents": 0,
+        "netCents": 100000
+      },
+      "currentPayment": {
+        "observedAt": 1793163671091,
+        "paidCents": 100000,
+        "bankReservedCents": 0,
+        "outstandingCents": 0,
+        "availableToPayCents": 0,
+        "status": "paid",
+        "canRecordPayment": false,
+        "canOpenPaymentRecords": true
+      },
+      "adjustmentSettlement": null
+    }
+  ],
+  "cashReturns": [
+    {
+      "id": "5d1f08f1-f6d2-4779-9b4e-71cc406877dd",
+      "version": 1,
+      "caseId": "9a8f35c0-4c92-4fe9-ae30-a37c81c00dd6",
+      "kind": "cash_return",
+      "amountCents": 10000,
+      "occurredOn": "2026-10-28",
+      "status": "posted",
+      "reversesId": null,
+      "canReverse": true
+    },
+    {
+      "id": "09e4b241-97d6-4343-8a8b-7f7525daf048",
+      "version": 1,
+      "caseId": "5eecabb1-6ef1-4b42-bf77-f39c3663f501",
+      "kind": "cash_return_reversal",
+      "amountCents": 10000,
+      "occurredOn": "2026-10-28",
+      "status": "posted",
+      "reversesId": "38afaddf-9d60-4970-914c-bad18eb4756f",
+      "canReverse": false
+    },
+    {
+      "id": "38afaddf-9d60-4970-914c-bad18eb4756f",
+      "version": 2,
+      "caseId": "5eecabb1-6ef1-4b42-bf77-f39c3663f501",
+      "kind": "cash_return",
+      "amountCents": 10000,
+      "occurredOn": "2026-10-28",
+      "status": "reversed",
+      "reversesId": null,
+      "canReverse": false
+    }
+  ]
+}

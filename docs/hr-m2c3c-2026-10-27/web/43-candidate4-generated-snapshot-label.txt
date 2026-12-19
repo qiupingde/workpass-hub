@@ -1,0 +1,291 @@
+Browser tab: 1196073707, Title: "WorkPass Hub", URL: "http://127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1&runId=7742ad8d-ee8b-434d-bb2d-ebb701003195".
+1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1&runId=7742ad8d-ee8b-434d-bb2d-ebb701003195
+	2 container
+		3 link Description: 返回 HR 工作台, Value: 127.0.0.1:3108/zh/hr
+		4 button English
+		5 heading 自动排班与计划工时, Value: 1
+			6 text 自动排班与计划工时
+		7 text 按技能、工地、人数和明确约束补齐空缺；保留现有人工安排。
+		10 text 公司
+		11 pop up button (collapsed, settable) 公司, Value: M2C3C web mvquay15, Secondary Actions: Expand
+			12 menu
+				13 (disabled) M1 android mvq45xet
+				14 (disabled) M1 web mvq45xet
+				15 (disabled) M1 conflict web mvq5p61t
+				16 (disabled) M1 conflict android mvq5p61t
+				17 (disabled) M2A web mvq7blvu
+				18 (disabled) M2A android mvq7blvu
+				19 (disabled) M2B web mvq9hjn4
+				20 (disabled) M2B android mvq9hjn4
+				21 (disabled) M2C1 web mvqdsouc
+				22 (disabled) M2C1 android mvqdsouc
+				23 (disabled) M2C1 http mvqdsouc
+				24 (disabled) M2C2 web mvqg0qtv
+				25 (disabled) M2C2 android mvqg0qtv
+				26 (disabled) M2C2 http mvqg0qtv
+				27 (disabled) M2C3A web mvqlcths
+				28 (disabled) M2C3A android mvqlcths
+				29 (disabled) M2C3A androidSave mvqlcths
+				30 (disabled) M2C3A http mvqlcths
+				31 (disabled) M2C3B web mvqq9a9i
+				32 (disabled) M2C3B android mvqq9a9i
+				33 (disabled) M2C3B http mvqq9a9i
+				34 (disabled) M2C3C web mvquay15
+				35 (disabled) M2C3C android mvquay15
+				36 (disabled) M2C3C http mvquay15
+				37 (disabled) M2C3C http mvqvspk9
+		38 text 先维护技能资格和规则，再保存需求、生成建议、复核并发布。生成与复核不会创建实际考勤或工资。
+		39 container 自动排班导航
+			40 button 排班任务
+			41 button 约束规则
+			42 button 技能字典
+			43 button 人员技能资格
+			44 button 预测与已发布记录
+			45 link Description: 维护班次, Value: 127.0.0.1:3108/zh/hr-scheduling?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1
+		46 heading QA 26人跨页排班, Value: 2
+			47 text QA 26人跨页排班
+		48 definition list
+			49 container 期间
+				50 text 期间
+			51 text 2026-11-02 – 2026-11-08
+			52 container 状态
+				53 text 状态
+			54 text 已发布
+			55 container 求解结果
+				56 text 求解结果
+			57 text 完整可行建议
+			58 container 固定人数
+				59 text 固定人数
+			60 text 26
+			61 container 需求条数
+				62 text 需求条数
+			63 text 4
+			64 container 需求总名额
+				65 text 需求总名额
+			66 text 76
+			67 container 现有安排满足名额
+				68 text 现有安排满足名额
+			69 text 0
+			70 container 建议新增名额
+				71 text 建议新增名额
+			72 text 76
+			73 container 未满足名额
+				74 text 未满足名额
+			75 text 0
+			76 container 固定规则版本
+				77 text 固定规则版本
+			78 text QA 周排班规则 · v1
+		79 container
+			80 heading 固定规则版本: QA 周排班规则 · v1, Value: 3
+				81 text 固定规则版本 :  QA 周排班规则  · v 1
+			82 definition list
+				83 container 最小班间休息（分钟，0表示不设间隔）
+					84 text 最小班间休息（分钟，0表示不设间隔）
+				85 text 480
+				86 container 每周起始日
+					87 text 每周起始日
+				88 text 星期一
+				89 container 最多连续工作日
+					90 text 最多连续工作日
+				91 text 6
+				92 container 每日计划净分钟上限
+					93 text 每日计划净分钟上限
+				94 text 600
+				95 container 每周计划净分钟上限
+					96 text 每周计划净分钟上限
+				97 text 3000
+				98 container 每月计划净分钟上限
+					99 text 每月计划净分钟上限
+				100 text 12000
+			101 text 按公司当地时钟计算完整班次外层时段的间隔；班内休息不算班间休息。
+		102 text 任务已发布；这里展示发布时保存的建议。后续更正或撤下需到对应排班计划处理，并继续核验受保护记录。
+		103 text 来源已变化；保存结果仅供查看，需重新生成才能复核或发布。
+		104 container
+			105 text 原因 :  合成QA：保持人工班、明确未安排与锁，仅补空日
+		106 container
+			107 text 复核说明 :  QA 最终构建：重新读取完整76项；来源仍有效，明确复核后发布。
+		108 text 现有安排、明确未安排日和锁定日全部保留。只有无来源的空日可新增；现有安排必须确证工地、班次与技能才计入需求。
+		109 link Description: 打开已发布排班计划, Value: 127.0.0.1:3108/zh/hr-roster?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1&planId=5a6d2d6d-37b9-4871-af71-73913699fa35
+		110 button (collapsed) 查看保存的需求, Secondary Actions: Expand
+			111 text 查看保存的需求
+		112 container
+			113 heading 固定安排与建议, Value: 3
+				114 text 固定安排与建议
+			115 text 这是生成时保存的建议。当前来源状态与精确安排请在按人的已发布记录中核对。
+			116 container
+				117 text Planning web primary  ·  2026-11-06
+			118 text 建议新增安排
+			119 container
+				120 text Planning web site A  ·  Planning web day  · v 1
+			121 container
+				122 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			123 container
+				124 text Planning web candidate22  ·  2026-11-03
+			125 text 建议新增安排
+			126 container
+				127 text Planning web site A  ·  Planning web day  · v 1
+			128 container
+				129 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			130 container
+				131 text Planning web candidate05  ·  2026-11-03
+			132 text 建议新增安排
+			133 container
+				134 text Planning web site A  ·  Planning web day  · v 1
+			135 container
+				136 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			137 container
+				138 text Planning web candidate02  ·  2026-11-03
+			139 text 建议新增安排
+			140 container
+				141 text Planning web site A  ·  Planning web day  · v 1
+			142 container
+				143 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			144 container
+				145 text Planning web candidate13  ·  2026-11-03
+			146 text 建议新增安排
+			147 container
+				148 text Planning web site A  ·  Planning web day  · v 1
+			149 container
+				150 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			151 container
+				152 text Planning web candidate18  ·  2026-11-03
+			153 text 建议新增安排
+			154 container
+				155 text Planning web site A  ·  Planning web day  · v 1
+			156 container
+				157 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			158 container
+				159 text Planning web unassigned  ·  2026-11-03
+			160 text 建议新增安排
+			161 container
+				162 text Planning web site A  ·  Planning web day  · v 1
+			163 container
+				164 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			165 container
+				166 text Planning web candidate14  ·  2026-11-03
+			167 text 建议新增安排
+			168 container
+				169 text Planning web site A  ·  Planning web day  · v 1
+			170 container
+				171 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			172 container
+				173 text Planning web candidate23  ·  2026-11-03
+			174 text 建议新增安排
+			175 container
+				176 text Planning web site A  ·  Planning web day  · v 1
+			177 container
+				178 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			179 container
+				180 text Planning web candidate06  ·  2026-11-03
+			181 text 建议新增安排
+			182 container
+				183 text Planning web site A  ·  Planning web day  · v 1
+			184 container
+				185 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			186 container
+				187 text Planning web candidate12  ·  2026-11-03
+			188 text 建议新增安排
+			189 container
+				190 text Planning web site A  ·  Planning web day  · v 1
+			191 container
+				192 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			193 container
+				194 text Planning web candidate08  ·  2026-11-03
+			195 text 建议新增安排
+			196 container
+				197 text Planning web site A  ·  Planning web day  · v 1
+			198 container
+				199 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			200 container
+				201 text Planning web candidate20  ·  2026-11-03
+			202 text 建议新增安排
+			203 container
+				204 text Planning web site A  ·  Planning web day  · v 1
+			205 container
+				206 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			207 container
+				208 text Planning web candidate16  ·  2026-11-03
+			209 text 建议新增安排
+			210 container
+				211 text Planning web site A  ·  Planning web day  · v 1
+			212 container
+				213 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			214 container
+				215 text Planning web candidate09  ·  2026-11-03
+			216 text 建议新增安排
+			217 container
+				218 text Planning web site A  ·  Planning web day  · v 1
+			219 container
+				220 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			221 container
+				222 text Planning web candidate19  ·  2026-11-03
+			223 text 建议新增安排
+			224 container
+				225 text Planning web site A  ·  Planning web day  · v 1
+			226 container
+				227 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			228 container
+				229 text Planning web primary  ·  2026-11-03
+			230 text 建议新增安排
+			231 container
+				232 text Planning web site A  ·  Planning web day  · v 1
+			233 container
+				234 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			235 container
+				236 text Planning web candidate10  ·  2026-11-03
+			237 text 建议新增安排
+			238 container
+				239 text Planning web site A  ·  Planning web day  · v 1
+			240 container
+				241 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			242 container
+				243 text Planning web candidate11  ·  2026-11-03
+			244 text 建议新增安排
+			245 container
+				246 text Planning web site A  ·  Planning web day  · v 1
+			247 container
+				248 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			249 container
+				250 text Planning web candidate21  ·  2026-11-03
+			251 text 建议新增安排
+			252 container
+				253 text Planning web site A  ·  Planning web day  · v 1
+			254 container
+				255 text 09:00 – 18:00 ·  固定休息 : 12:00 – 13:00
+			256 text 总计 :  76  ·  1 / 4
+			257 button (disabled) 上一页
+			258 button 下一页
+		259 container
+			260 text 查看此人的方案预测
+			261 pop up button (collapsed, settable) 查看此人的方案预测, Value: 请选择, Secondary Actions: Expand
+				262 menu
+					263 (selected) 请选择
+					264 Planning web candidate22 · C3C-candidate22
+					265 Planning web candidate05 · C3C-candidate05
+					266 Planning web candidate02 · C3C-candidate02
+					267 Planning web candidate13 · C3C-candidate13
+					268 Planning web candidate18 · C3C-candidate18
+					269 Planning web unassigned · C3C-unassigned
+					270 Planning web candidate14 · C3C-candidate14
+					271 Planning web candidate23 · C3C-candidate23
+					272 Planning web candidate06 · C3C-candidate06
+					273 Planning web candidate12 · C3C-candidate12
+					274 Planning web candidate08 · C3C-candidate08
+					275 Planning web candidate20 · C3C-candidate20
+					276 Planning web candidate16 · C3C-candidate16
+					277 Planning web candidate09 · C3C-candidate09
+					278 Planning web candidate19 · C3C-candidate19
+					279 Planning web primary · C3C-primary
+					280 Planning web candidate10 · C3C-candidate10
+					281 Planning web candidate11 · C3C-candidate11
+					282 Planning web candidate21 · C3C-candidate21
+					283 Planning web locked · C3C-locked
+					284 Planning web candidate17 · C3C-candidate17
+					285 Planning web candidate07 · C3C-candidate07
+					286 Planning web candidate15 · C3C-candidate15
+					287 Planning web manual · C3C-manual
+					288 Planning web candidate04 · C3C-candidate04
+					289 Planning web candidate03 · C3C-candidate03
+	9 container Notifications alt+T
+
+The focused UI element is 1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1&runId=7742ad8d-ee8b-434d-bb2d-ebb701003195

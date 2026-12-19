@@ -1,0 +1,107 @@
+- main:
+  - link "Back":
+    - /url: /hr
+    - text: Back
+  - button "中文"
+  - heading "Payroll settlement" [level=1]:
+    - text: Payroll settlement
+  - paragraph: Review verified work, allowances and leave; approve and release a frozen payslip.
+  - generic: Company
+  - combobox "Company":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - navigation "Payroll settlement":
+    - button "Payroll records"
+    - button "Prepare source payroll"
+    - button "Pay policies"
+    - button "Refresh"
+    - link "Open payroll adjustments":
+      - /url: /hr-payroll-adjustments?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&scope=management
+  - paragraph: When both filters are set, payrolls must match both the posting month and the covered month.
+  - generic: Payroll posting month
+  - textbox "Payroll posting month"
+  - generic: Month covered
+  - textbox "Month covered"
+  - generic: Status
+  - combobox "Status":
+    - option "All" [selected]
+    - option "Draft"
+    - option "Approved"
+    - option "Voided"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 100.00
+    - paragraph: 2026-09-01 – 2026-09-30 · Adjustment payable
+    - paragraph: "Payroll posting month: 2026-10 · Planned payment date: 2026-10-28"
+    - paragraph: Adjustment payable · Approved · Not released
+    - button "View details"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 100.00
+    - paragraph: 2026-09-01 – 2026-09-30 · Adjustment payable
+    - paragraph: "Payroll posting month: 2026-10 · Planned payment date: 2026-10-28"
+    - paragraph: Adjustment payable · Approved · Not released
+    - button "View details"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 200.00
+    - paragraph: 2026-09-01 – 2026-09-30 · Adjustment payable
+    - paragraph: "Payroll posting month: 2026-10 · Planned payment date: 2026-10-28"
+    - paragraph: Adjustment payable · Approved · Not released
+    - button "View details"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 1,000.00
+    - paragraph: 2026-08-01 – 2026-08-31 · Regular date window
+    - paragraph: "Payroll posting month: 2026-10 · Planned payment date: 2026-10-20"
+    - paragraph: Source-based payroll · Approved · Published
+    - paragraph: "Published at: 2026/10/28 12:57:57"
+    - button "View details"
+  - article:
+    - strong: M3B2 Web employee
+    - generic: SGD 1,000.00
+    - paragraph: 2026-09-01 – 2026-09-30 · Regular date window
+    - paragraph: "Payroll posting month: 2026-10 · Planned payment date: 2026-10-20"
+    - paragraph: Source-based payroll · Approved · Published
+    - paragraph: "Published at: 2026/10/28 12:57:48"
+    - button "View details"
+  - generic: "Total: 5 · 1/1"
+  - button "Previous" [disabled]
+  - button "Next" [disabled]
+- region "Notifications alt+T"

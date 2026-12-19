@@ -1,0 +1,41 @@
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (1187.9045ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (270.5273ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (441.7791ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (337.3948ms)
+✔ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (483.4258ms)
+✔ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (501.2135ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (389.294ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (617.0931ms)
+✔ BE09 confirming bound self is forbidden even when a different HR created the statement (400.9848ms)
+✖ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (860.7812ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (950.6918ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (1048.2902ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12943.9027
+
+✖ failing tests:
+
+test at tests\hr-work-quantities.test.ts:1:10705
+✖ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (860.7812ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  [
+    '45dfdf98-ec63-4a91-a646-ba454b04520c'
+  ]
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-work-quantities.test.ts:30:1194)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

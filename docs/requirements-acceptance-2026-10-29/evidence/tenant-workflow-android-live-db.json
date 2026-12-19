@@ -1,0 +1,25 @@
+{
+  "database": "isolated SQLite copy with dev schema sync",
+  "cases": [
+    {
+      "route": "Named employee route",
+      "status": "approved",
+      "stages": 2,
+      "minutes": 480,
+      "expectedReviewersApproved": true,
+      "reservationAndUseRecorded": true
+    },
+    {
+      "route": "Other employee fallback",
+      "status": "approved",
+      "stages": 1,
+      "minutes": 480,
+      "expectedReviewersApproved": true,
+      "reservationAndUseRecorded": true
+    }
+  ],
+  "sourceHead": "ca8f2166bc945b643fab843f7f7b3e890435ad2f",
+  "mainApkSha256": "91c1e95963516771291a65f6d68d1dd864f5cdcd9e5fd4e43c49750ef66bfd8f",
+  "testApkSha256": "f91753fe5943d9104739e95c6dedde92c8c5fb3fc5f082dde3f8692f9be81dd8",
+  "serverEntrySha256": "15ec40e561e52924628c9ee56eb1418e515c0047ecee3c72148e7c8b8a72102a"
+}

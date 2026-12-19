@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "environment": "Android 8 API 26 emulator, isolated SQLite and localhost proxy",
+  "before": "success response dropped, client automatically retried and received 409",
+  "after": "success response dropped, no automatic retry, client showed uncertain outcome and refreshed exact request",
+  "finalTest": {
+    "tests": 1,
+    "failures": 0,
+    "skipped": 0
+  },
+  "unitTests": {
+    "tests": 2,
+    "failures": 0,
+    "skipped": 0
+  },
+  "bothDatabaseResults": {
+    "requestStatus": "cancelled",
+    "version": 2,
+    "ledger": [
+      {
+        "kind": "reserve",
+        "minutes": 480
+      },
+      {
+        "kind": "release",
+        "minutes": 480
+      }
+    ]
+  },
+  "appSha256": "39bd749d658eece6b6f85772bf26406194fe895a3a0200acd6b978d92b75a2b8",
+  "testApkSha256": "c150c780944203298fdbd228f7c62924e017eca148bf3c9c7541c46d6ec30154",
+  "limitations": [
+    "test-only dropped success response",
+    "single synthetic tenant and request per run",
+    "no real device",
+    "refresh failure and app restart not tested"
+  ],
+  "normalPathFinal": {
+    "tests": 1,
+    "failures": 0,
+    "skipped": 0,
+    "status": "cancelled",
+    "ledger": ["reserve 480", "release 480"],
+    "appSha256": "44a1bd102b20c80c982cf62d8807357123eebebad745ea0c0a958bfac972b7eb",
+    "testApkSha256": "2f96959f561fdd84a893f9bbb0e934410ce7efd689a6c18722fd49cab2fe3a8a"
+  }
+}

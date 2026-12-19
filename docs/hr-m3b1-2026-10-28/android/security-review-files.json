@@ -1,0 +1,131 @@
+{
+  "capturedAt": "2026-10-28T00:44:35.446192+00:00",
+  "scope": "Final06 changed production, JVM, instrumentation, public QA and independent synthetic workflow test manual review; actual native/transport evidence is separately indexed.",
+  "findings": [],
+  "remainingVerification": [
+    "Root-owned final staged scan",
+    "Production signing/store distribution and physical-device matrix are not accepted",
+    "M6 broader navigation/visual density remains outside this narrow disclosure change"
+  ],
+  "files": [
+    {
+      "path": "mobile/android/app/build.gradle.kts",
+      "sha256": "8f0fe90406cf7736892e3ea38a74cf55c7c32310c25c9986723f2ae718632b3e",
+      "review": "Version 0.13.0/code14 only; no new dependency, permission, signing credential or backup policy."
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollWindowsQaTest.kt",
+      "sha256": "898b0f3e3de1a14326718525aa6cf3085aacedcd2800ffe51979833f177a3f8f",
+      "review": "Reviewed opt-in local instrument arguments, independent fixture IDs, no shipped credentials, observed service/UI state assertions, and bounded transport/revocation coordination. Native execution evidence is indexed in ui-cases.json; no fixture credentials are packaged."
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/PayrollLegacyCompatibilityQaTest.kt",
+      "sha256": "4153a2c3365c922326dafeff394498d6e8552e77ee279742e4d7eab20cfa0ff7",
+      "review": "Reviewed opt-in local instrument arguments, independent fixture IDs, no shipped credentials, observed service/UI state assertions, and bounded transport/revocation coordination. Native execution evidence is indexed in ui-cases.json; no fixture credentials are packaged."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/payroll/PayrollSettlement.kt",
+      "sha256": "fda17af11c9aeb04c80458ccbd070df1f93003838dca7ec7d8323a406d814083",
+      "review": "Reviewed explicit V2 period conversion, transient internal fields, integer/fraction/date bounds, current-only disclosure, fixed endpoint requests; original encrypted acknowledgement schema/AAD unchanged."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/payroll/PayrollWindows.kt",
+      "sha256": "c1c6e19f296bb893ff598a27bc5bb836ca35c23d333ba6557cc6edf970bf081a",
+      "review": "Reviewed explicit V2 period conversion, transient internal fields, integer/fraction/date bounds, current-only disclosure, fixed endpoint requests; original encrypted acknowledgement schema/AAD unchanged."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollComponents.kt",
+      "sha256": "d21679f9f94318f85ef9893e1cdfc541e11d6a3278c4c579b4b08615e43d2ee2",
+      "review": "Reviewed all-identity generation/cancellation, clearing financial sections before reads and on failures, exact-ID source authorization recheck, default disclosure reset, literal localized text and read-only financial controls."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollDetails.kt",
+      "sha256": "c13c028c7864ab1e521ee28c134adc90fd19899826156deda214fda15688d00a",
+      "review": "Reviewed all-identity generation/cancellation, clearing financial sections before reads and on failures, exact-ID source authorization recheck, default disclosure reset, literal localized text and read-only financial controls. Final06 only reuses the existing quantity status translator; 105 other runtime files and all instrumentation inputs remain identical to05b."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollDisclosure.kt",
+      "sha256": "4f3b5d49d690a98ae9324b8343f2399ff8b297c9410d95769c0c20c667ee2f41",
+      "review": "Reviewed all-identity generation/cancellation, clearing financial sections before reads and on failures, exact-ID source authorization recheck, default disclosure reset, literal localized text and read-only financial controls."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollScreen.kt",
+      "sha256": "b59a0105949b5fd95b02a873339b94c9aeb1aaa47c4d04cb7f7fb21bf964e535",
+      "review": "Reviewed all-identity generation/cancellation, clearing financial sections before reads and on failures, exact-ID source authorization recheck, default disclosure reset, literal localized text and read-only financial controls."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollSettlementController.kt",
+      "sha256": "9df49d136d52b0ec434f71dcba11fe62886194b55548ae0c51cb93e5cf64cf4a",
+      "review": "Reviewed all-identity generation/cancellation, clearing financial sections before reads and on failures, exact-ID source authorization recheck, default disclosure reset, literal localized text and read-only financial controls."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollWindowCards.kt",
+      "sha256": "b0925f47ed9410d43b881f20ae4354ce1182b9f7c375669b3f023a7a0b9956ca",
+      "review": "Reviewed all-identity generation/cancellation, clearing financial sections before reads and on failures, exact-ID source authorization recheck, default disclosure reset, literal localized text and read-only financial controls."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollDisclosureTest.kt",
+      "sha256": "282fed383f61ca6f6e5b074d32aa298c36aa5ff92ec24399f7feb96fd26879d2",
+      "review": "Reviewed synthetic fixture scope and negative/race assertions. Existing V1 semantic fixtures explicitly project to the V2 wire format; validation is not bypassed."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementFixtures.kt",
+      "sha256": "11b256ab14d81b2c3b576c93b089ba7da951584167763bb3fdc58ff322232a96",
+      "review": "Reviewed synthetic fixture scope and negative/race assertions. Existing V1 semantic fixtures explicitly project to the V2 wire format; validation is not bypassed."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollSettlementTest.kt",
+      "sha256": "0d6763253ce4420ee6867a524c6ceca3d9cfc544bbf303887beb5b9aa715c2be",
+      "review": "Reviewed synthetic fixture scope and negative/race assertions. Existing V1 semantic fixtures explicitly project to the V2 wire format; validation is not bypassed."
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/PayrollWindowsTest.kt",
+      "sha256": "212b056a879f8d027c19f9115b46dd2559ef9cb627587325ce8f2bad5183369d",
+      "review": "Reviewed synthetic fixture scope and negative/race assertions. Existing V1 semantic fixtures explicitly project to the V2 wire format; validation is not bypassed."
+    },
+    {
+      "path": "mobile/android/qa/m3b1-drop-response-proxy.cjs",
+      "sha256": "d5426595b4f4f6f355529092cd17c9e650bed4e6d31c62e352b835f31fbb210c",
+      "review": "Reviewed fixed 127.0.0.1:3188 upstream, loopback listener, bounded payload/decompression, one exact synthetic acknowledgement fault only, no body/Cookie logs, hash-only evidence and own sockets/process cleanup."
+    },
+    {
+      "path": "mobile/android/qa/m3b1-read-network-proxy.cjs",
+      "sha256": "ea978e18880b5bf6dc09a7108a0dcc8330f1b03526e0e94a7bd3e38454a4d314",
+      "review": "Reviewed fixed 127.0.0.1:3188 upstream, loopback listener, bounded payload/decompression, one exact synthetic acknowledgement fault only, no body/Cookie logs, hash-only evidence and own sockets/process cleanup."
+    },
+    {
+      "path": "mobile/android/qa/run-m3b1-local.ps1",
+      "sha256": "c7ae95e28a4e6e747fc521d3987e8b320c5a87eb4d06b9483298f2b8c2651f46",
+      "review": "Reviewed explicit emulator and synthetic company checks, no printed private command arguments, actual installed APK hashing, immutable case snapshot, only owned helper process stop, finally reverse/font/display restoration. No external service target."
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/workquantity/WorkQuantities.kt",
+      "review": "Optional read-only mode leaves legacy field absent; unknown modes and allowance-only with adjustment authority are rejected. No write endpoint or amount recomputation.",
+      "sha256": "37e2b8ece78b6794343e4ff4e2669f6020b6954443836e1760b709274a094163"
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/workquantity/WorkQuantityScreen.kt",
+      "review": "Literal bilingual allowance-only explanation, no role expansion or new controls; current source permissions unchanged.",
+      "sha256": "ba17332e02db56a55c6186f8c6f498c061be13bd00ab09aec979693e968726ef"
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/WorkQuantityContractTest.kt",
+      "review": "Synthetic JSON backward compatibility and contradictory-mode rejection; no credentials or external transport.",
+      "sha256": "d648e9c4d8196a14e6a8923ef26846c62b34cbfe79d8f45ffe7b03347c8bb458"
+    },
+    {
+      "path": "tests/hr-payroll-window-workflows.test.ts",
+      "review": "Independent temporary SQLite/D1 synthetic actors and current real service commands. Race seam uses real approval and real SQL atomic rollback; does not read or mutate production DB. No external credentials.",
+      "sha256": "f8836f6adbd008b26cdc4b35ca303d13a6b03889d5c87279391f0ba528b12fdf"
+    },
+    {
+      "path": "mobile/android/README.md",
+      "sha256": "68c80b656981ca696d742bf3c11d9bcbdbe45f45a3325413dce32bf9056f3784",
+      "review": "Documentation only; preserves older version results and explicitly separates B1 window read scope, partial M6 and non-production signing."
+    }
+  ],
+  "scanner": {
+    "path": "work/m3b1/android/security-scan-candidate06.txt",
+    "status": "clean, 174 changed files at this scan; final staged scan separately owned by root"
+  }
+}

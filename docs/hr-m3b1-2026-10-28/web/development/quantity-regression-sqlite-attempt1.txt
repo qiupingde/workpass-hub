@@ -1,0 +1,43 @@
+✔ quantity segments preserve canonical input, consume targets in order and retain unapplied minutes (10.2799ms)
+✔ quantity independent enumerating oracle covers threshold and segment boundaries (1.2514ms)
+✔ quantity PH offset is explicit actual credit and does not move or remove PH facts (0.1682ms)
+✔ quantity raw trigger and counted targets remain distinct (0.7575ms)
+✔ quantity policy validation forbids ambiguous duplicated credits and implicit offset ratios (4.1824ms)
+✔ quantity gaps and rich-source ambiguities block interpretation but never manufacture zeros (1.8344ms)
+✔ quantity sixty-four fragments count as one verified real occurrence (1.0742ms)
+✔ quantity per-site versus whole-date occurrence and exact hour/day fractions are explicit (1.439ms)
+✔ quantity full monthly allowance splits effective rates without issuing two periods (1.1165ms)
+✔ quantity monthly cap is allocated proportionally and qualified dates are counted once (1.3117ms)
+✔ quantity incomplete months, missing rate coverage and overlapping rates are blocked (0.6386ms)
+✔ quantity future versions and deactivation dates do not erase an earlier effective rate (0.2842ms)
+✔ quantity cross-code stacking requires every same-source policy to opt in (0.5384ms)
+✔ quantity publication examples compare explicit expected values and reject incorrect arithmetic (2.2995ms)
+✔ quantity integer arithmetic and supported final date do not overflow or loop into year 10000 (0.3575ms)
+✔ quantity same-key revisions supersede from their effective date without expiry fallback (0.8141ms)
+✔ quantity policy test returns explicit actual and expected values without mutating definition (0.4379ms)
+✔ quantity adjusted eligibility uses remaining minutes and requires verified adjustment evidence (0.503ms)
+✔ quantity output bound rejects the whole result before an excessive allowance collection escapes (12.2698ms)
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (1318.9379ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (326.1828ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (494.016ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (472.0047ms)
+✔ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (634.715ms)
+✔ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (516.8548ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (377.8201ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (604.4045ms)
+✔ BE09 confirming bound self is forbidden even when a different HR created the statement (398.5541ms)
+✔ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (1374.2058ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (844.5927ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (1047.2009ms)
+✔ BE13 a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit (448.9935ms)
+✔ BE14 confirmation and cancellation race has one CAS winner and claims follow the committed state (399.6845ms)
+✔ BE15 next-actual-month approved payroll freezes confirm/replacement/cancel without deleting historical claims (1378.4839ms)
+✔ BE16 work-quantity reasons remain in manager audit only, not finance time-read/audit-read workspace (431.1379ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19114.1072

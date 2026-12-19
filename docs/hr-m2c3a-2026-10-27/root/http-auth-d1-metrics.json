@@ -1,0 +1,42 @@
+{
+  "provider": "local-workerd-d1",
+  "measurements": [
+    {
+      "label": "cold-auth-initialization",
+      "calls": 0,
+      "batches": 0,
+      "statements": 0,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 0,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 0
+    },
+    {
+      "label": "authenticated-write-request-and-current-company",
+      "calls": 4,
+      "batches": 0,
+      "statements": 4,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 235,
+      "maxBindingsPerStatement": 3,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 207,
+      "failedCalls": 0
+    },
+    {
+      "label": "authenticated-configuration-route",
+      "calls": 7,
+      "batches": 0,
+      "statements": 7,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 279,
+      "maxBindingsPerStatement": 3,
+      "maxBoundValueBytes": 36,
+      "totalBoundBytes": 364,
+      "failedCalls": 0
+    }
+  ],
+  "scope": "Actual auth initialization, request authentication, company context and read route; service capacity is measured separately. No production CPU/quota simulation."
+}

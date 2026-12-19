@@ -1,0 +1,7 @@
+{
+  "environment": "Android 8.0 API 26 emulator, isolated debug application ID and local SQLite service, synthetic tenant and accounts",
+  "preparation": "Service fixture created and paid one synthetic September 2030 payroll, published an unpaid leave policy and approval workflow, and enabled employee-number login. Data and money were synthetic.",
+  "test": "Employee searched for the company and signed in with an employee number. The instrumented test set dates through the Android ViewModel, requested real service previews, and checked both the returned protection flag and rendered English warning. An overlapping September date showed the warning; an October date outside the payroll did not.",
+  "result": "1 instrumented test passed; the read-only database check found zero leave requests, one approved payroll with 100000 paid cents and one payment.",
+  "limitations": "No leave application or correction was submitted in this test. The policy, workflow and payroll were prepared by service fixtures; dates were set programmatically rather than through date picker UI. English, one tenant, one employee, one emulator and local SQLite only; not real money, a real bank, other translations, physical devices or production."
+}

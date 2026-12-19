@@ -1,0 +1,39 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "workpass-hub-preview",
+  "account_id": "6d858ec997f8d5a9083da67f763d1cd9",
+  "compatibility_date": "2026-10-20",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "DATABASE_PROVIDER": "d1",
+    "VITE_APP_URL": "https://workpass-hub-preview.kify.workers.dev",
+    "VITE_APP_NAME": "WorkPass Hub",
+    "VITE_DEFAULT_LOCALE": "zh",
+    "AUTH_URL": "https://workpass-hub-preview.kify.workers.dev",
+    "NOTIFY_SEND_MODE": "disabled",
+    "NOTIFY_PUBLIC_BASE_URL": "https://workpass-hub-preview.kify.workers.dev",
+    "HR_AGENT_PROVIDER": "deepseek",
+    "HR_AGENT_ENABLED": "true"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "workpass-hub-preview-db",
+      "database_id": "859c9146-dc41-488c-a123-0a7c084cce69",
+      "migrations_dir": "migrations/d1"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "HR_FILES",
+      "bucket_name": "workpass-hub-preview-files"
+    }
+  ]
+}

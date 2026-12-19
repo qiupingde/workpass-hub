@@ -1,0 +1,31 @@
+✔ face review policy isolates companies, rejects legacy bypass, and holds modern attendance (898.9587ms)
+✔ selected multiple sites are allowed while an explicit empty selection denies new face sessions (237.3836ms)
+✔ revocation during recognition invalidates a pending legacy clock-in without weakening payroll safety (211.0186ms)
+✔ default company sites accept legacy raw attendance without assignment and never derive unauthorized payroll drafts (297.0036ms)
+✔ bound foreman without self-assignment closes their legacy face shift after site revocation and deactivation (388.641ms)
+✔ bound foreman without self-assignment closes their evidence face shift after site revocation and deactivation (373.8782ms)
+✔ evidence path accepts unassigned default site and keeps GPS and identity results separate (252.6275ms)
+✔ face sessions reject foreign or invented sites and inactive sites before inference (256.8098ms)
+✔ required location is checked at session creation for missing, denied, stale, low accuracy and outside fixes (251.2357ms)
+✔ session location evidence captured for a different employee is rejected before a session exists (273.3584ms)
+✔ omitting final location evidence cannot bypass a configured fence after a valid session (245.277ms)
+✔ site deactivation during provider inference prevents a legacy clock-in commit (192.6973ms)
+✔ session atomic guard detects site deactivation after preparation but before insertion (120.1024ms)
+✔ stopped original site still closes a long cross-midnight unassigned shift; switching sites is denied (453.5187ms)
+✔ final GPS evidence is re-evaluated and held separately even after an initially valid session (205.5684ms)
+✔ revocation during face recognition retains raw evidence for review without starting a clock or payroll input (197.6619ms)
+✔ held face clock-in requires independent correction before the same shift can close (355.2987ms)
+✔ a GPS fix that expires after session creation cannot use a backdated capture time at final verification (200.2664ms)
+✔ final legacy atomic guard rejects revocation after preparation without partial writes (183.4357ms)
+✔ final evidence atomic guard rejects revocation after preparation without partial writes (195.161ms)
+✔ face policy changes after legacy preparation abort without a partial clock (179.7771ms)
+✔ face policy changes after evidence preparation abort without a partial clock (177.4708ms)
+✔ policy changed from review to automatic during preparation does not silently apply the old decision (230.8144ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20475.0659

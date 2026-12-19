@@ -1,0 +1,42 @@
+{
+  "scope": "isolated SQLite, synthetic two tenants, Chinese browser, finance HR employee and admins",
+  "journey": {
+    "retryRequests": 2,
+    "sameRequest": true,
+    "fixedCents": 300000,
+    "unallocatedCents": 130000,
+    "allocatedCents": [120000, 50000],
+    "revision": 1,
+    "rejectedNavigation": true,
+    "newTabReceiptConfirmed": true
+  },
+  "observations": {
+    "admin": {
+      "readStatus": 200,
+      "receiptStatus": 200,
+      "writeStatus": null
+    },
+    "hr": {
+      "readStatus": 403,
+      "receiptStatus": 403,
+      "writeStatus": 403
+    },
+    "worker": {
+      "readStatus": 403,
+      "receiptStatus": 403,
+      "writeStatus": 403
+    },
+    "foreign": {
+      "readStatus": 403,
+      "receiptStatus": 403,
+      "writeStatus": 403
+    }
+  },
+  "limitations": [
+    "no production data",
+    "simulated gateway error",
+    "no real network loss",
+    "no Android",
+    "no other languages or actual role reconfiguration"
+  ]
+}

@@ -1,0 +1,202 @@
+.hr-shell,
+.hr-dialog {
+  color: var(--foreground);
+  font-family: var(--font-app-sans);
+}
+.hr-shell {
+  min-height: 100vh;
+  background: var(--background);
+}
+.hr-sidebar {
+  background: #213942;
+  color: #b7cbd2;
+}
+.hr-select {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--input);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--foreground);
+  padding: 0 10px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  min-width: 0;
+}
+.hr-select:focus {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.hr-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+.hr-section-title {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.hr-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 5px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hr-pill-good {
+  background: #e5f4ee;
+  color: #157457;
+}
+.hr-pill-warn {
+  background: #fff1d9;
+  color: #9a6e21;
+}
+.hr-pill-bad {
+  background: #fbe8e8;
+  color: #af4444;
+}
+.dark .hr-pill-good {
+  background: #17493c;
+  color: #a4e8cf;
+}
+.dark .hr-pill-warn {
+  background: #4a3a1e;
+  color: #f4d393;
+}
+.dark .hr-pill-bad {
+  background: #512d36;
+  color: #ffb6bd;
+}
+.hr-action {
+  color: var(--primary);
+  font-weight: 550;
+  cursor: pointer;
+  text-align: left;
+  outline-offset: 4px;
+}
+.hr-action:hover {
+  text-decoration: underline;
+}
+.hr-metric {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 550;
+}
+.hr-timeline:before {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 28px;
+  bottom: 28px;
+  width: 1px;
+  background: var(--border);
+}
+.hr-shell th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--muted-foreground);
+}
+.hr-shell td {
+  font-size: 13px;
+  padding-top: 13px;
+  padding-bottom: 13px;
+}
+.hr-shell table {
+  min-width: 580px;
+}
+.hr-shell h1 {
+  letter-spacing: -0.035em;
+}
+@media (max-width: 767px) {
+  .hr-panel {
+    padding: 16px;
+  }
+  .hr-shell table {
+    min-width: 520px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hr-shell * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.hr-action:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+/* Let nested cards and form tracks shrink to their actual available width.
+   Tables retain their own horizontal scroll containers. */
+.hr-panel,
+.hr-shell :where(.grid, .flex) > *,
+.hr-dialog :where(.grid, .flex) > *,
+.hr-assistant :where(.grid, .flex) > * {
+  min-width: 0;
+}
+.hr-shell,
+.hr-dialog,
+.hr-assistant {
+  overflow-wrap: anywhere;
+}
+.hr-shell :where(input, textarea, select),
+.hr-dialog :where(input, textarea, select),
+.hr-assistant :where(input, textarea, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+.hr-shell [data-slot='table-container'],
+.hr-dialog [data-slot='table-container'] {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+.hr-record-grid > div > div:last-child {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 639px) {
+  .hr-shell [data-slot='button'],
+  .hr-dialog [data-slot='button'],
+  .hr-assistant [data-slot='button'] {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .hr-dialog [data-slot='dialog-title'] {
+    padding-right: 24px;
+  }
+  .hr-dialog input[type='file'] {
+    width: 100%;
+  }
+}
+
+/* The modal Sheet locks the document; only this ScrollArea handles menu scroll. */
+.hr-mobile-nav[data-slot='sheet-content'] {
+  width: min(280px, calc(100vw - 32px));
+  height: 100dvh;
+  max-width: none;
+  border-color: #35565e;
+}
+.hr-mobile-nav [data-slot='scroll-area-viewport'] {
+  overscroll-behavior: contain;
+}
+.hr-mobile-nav [data-slot='sheet-close'] {
+  color: #b7cbd2;
+}
+.hr-mobile-nav [data-slot='scroll-area-scrollbar'] {
+  width: 6px;
+}
+.hr-mobile-nav [data-slot='scroll-area-thumb'] {
+  background: #72939d;
+}

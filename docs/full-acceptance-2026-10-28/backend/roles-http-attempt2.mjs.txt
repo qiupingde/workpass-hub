@@ -1,0 +1,196 @@
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
+
+const base = 'http://127.0.0.1:3228';
+const dir = 'work/full-acceptance/backend';
+const pub = 'docs/full-acceptance-2026-10-28/backend';
+mkdirSync(dir, { recursive: true }); mkdirSync(pub, { recursive: true });
+const accounts = JSON.parse(readFileSync('work/qa-2026-10-26/android-private-state.json', 'utf8')).accounts;
+const path = `${dir}/roles-private.json`;
+const state = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : { runId: randomUUID(), steps: {}, checks: [] };
+const save = () => writeFileSync(path, JSON.stringify(state, null, 2));
+const hash = x => createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex');
+const proof = x => appendFileSync(`${pub}/roles-http-proof.ndjson`, JSON.stringify({ at: new Date().toISOString(), candidate: 'C3', ...x }) + '\n');
+const roles = ['admin', 'hr', 'caseworker', 'finance', 'foreman', 'employee'];
+let currentCheck = '';
+const report = () => writeFileSync(`${pub}/roles-http-results.json`, JSON.stringify({
+  baseCommit: '535b65fbfa83ae889a7c6e087ceb1014551af150', candidate: 'C3', base,
+  artifactManifest: '4bb42519252fbe5982ada6ddabb8bd148cf68ca283d4fc3ad36367adf1e6ab45',
+  runIdHash: hash(state.runId), scope: 'Real HTTP, isolated synthetic companies; no browser UI or external bank payment',
+  passed: state.complete === true, checks: state.checks, failedCheck: state.failedCheck ?? null,
+  completedAt: state.completedAt ?? null,
+}, null, 2) + '\n');
+async function call(role, endpoint, query = {}, data) {
+  const url = `${base}/api/hr/${endpoint}${data ? '' : '?' + new URLSearchParams(query)}`;
+  const body = data ? JSON.stringify(data) : undefined;
+  const res = await fetch(url, { method: data ? 'POST' : 'GET', headers: {
+    Cookie: accounts[role].cookie, Origin: base, 'Content-Type': 'application/json', 'X-HR-Locale': 'en',
+  }, body, signal: AbortSignal.timeout(30000) });
+  const text = await res.text();
+  proof({ check: currentCheck, role, endpoint, method: data ? 'POST' : 'GET', status: res.status, requestHash: hash(body ?? query), responseHash: hash(text) });
+  let payload; try { payload = JSON.parse(text); } catch { throw new Error('Malformed JSON response; see sanitized HTTP proof'); }
+  return { status: res.status, payload };
+}
+async function read(role, endpoint, query, expected = 200) {
+  const r = await call(role, endpoint, query); assert.equal(r.status, expected, `${role} ${endpoint} read status`);
+  if (expected === 200) { assert.equal(r.payload.code, 0); return r.payload.data; }
+  return r;
+}
+async function step(name, role, endpoint, action, data, companyId = state.A, expected = 200) {
+  let s = state.steps[name];
+  if (!s) { s = state.steps[name] = { role, endpoint, body: { ...(companyId ? { companyId } : {}), action, data: action === 'preview' ? { ...data } : { ...data, idempotencyKey: data.idempotencyKey ?? randomUUID() } } }; save(); }
+  if (!s.response) {
+    assert.equal(s.attempted, undefined, 'Unknown result preserved; exact readback required before retry');
+    s.attempted = new Date().toISOString(); save();
+    s.response = await call(s.role, s.endpoint, {}, s.body); save();
+  }
+  assert.equal(s.response.status, expected, `${name} status`);
+  if (expected === 200) { assert.equal(s.response.payload.code, 0, `${name} business result`); return s.response.payload.data; }
+  return s.response;
+}
+async function check(name, run) {
+  if (state.checks.some(x => x.name === name && x.passed)) return;
+  currentCheck = name; await run();
+  state.checks.push({ name, passed: true, at: new Date().toISOString() }); save(); report(); console.log(`PASS ${name}`);
+}
+const workspace = role => read(role, 'workspace', { companyId: state.A, section: 'base', payrollRepresentation: 'windows_v2', settlementRepresentation: 'adjustments_v3' });
+const member = async role => (await workspace('admin')).members.find(x => x.userId === accounts[role].userId);
+const payroll = (role, id, scope = 'management') => read(role, 'payroll-windows', { companyId: state.A, view: 'payroll', id, scope, settlementRepresentation: 'adjustments_v3' });
+const detail = (role, id, scope = 'management', expected = 200) => read(role, 'payroll-adjustments', { companyId: state.A, view: 'case', id, scope }, expected);
+async function bind(name, role, changes) {
+  const m = await member(role);
+  return step(name, 'admin', 'command', 'member.save', { id: m.id, version: m.version, email: accounts[role].email, role: m.role, personId: m.personId, active: m.active, ...changes });
+}
+async function makeAdjustment(name, target, role = 'finance') {
+  if (state[name]) return state[name];
+  const lines = await read(role, 'payroll-adjustments', { companyId: state.A, view: 'originalLines', id: state.original, page: '1', pageSize: '50' });
+  const l = lines.items.find(x => x.category === 'monthly_salary'); assert.ok(l?.rate);
+  const intent = { kind: 'revaluation', originalPayrollId: state.original, postingMonth: '2026-10', scheduledPayOn: '2026-10-28', rateChanges: [{ originalLineId: l.originalLineId, effectiveFrom: '2026-09-01', effectiveUntil: '2026-09-30', rate: { minorUnits: target, per: l.rate.per, rounding: l.rate.rounding }, employeeExplanation: 'Synthetic six-role acceptance rate' }], employeeNote: 'Synthetic local acceptance', managementReason: 'Isolated role boundary verification' };
+  const p = await step(`${name}-preview`, role, 'payroll-adjustments', 'preview', { intent }); assert.equal(p.status, 'ready');
+  const c = await step(`${name}-create`, role, 'payroll-adjustments', 'draft.create', { intent, expectedSourceFingerprint: p.sourceFingerprint, expectedIntentFingerprint: p.intentFingerprint });
+  state[name] = c.id; save(); return c.id;
+}
+async function approvalData(id) {
+  const d = await detail('finance', id);
+  return { id, version: d.version, calculationId: d.calculationId, expectedSourceFingerprint: d.sourceFingerprint, reason: 'Synthetic independent review' };
+}
+try {
+  await check('RH01 create isolated companies and configure all six real memberships', async () => {
+    state.A ??= (await step('company-A', 'admin', 'command', 'company.create', { name: `FullAcceptance six-role A ${state.runId}` }, null)).id; save();
+    state.B ??= (await step('company-B', 'admin', 'command', 'company.create', { name: `FullAcceptance six-role B ${state.runId}` }, null)).id; save();
+    state.p1 ??= (await step('person-1', 'admin', 'command', 'person.save', { fullName: 'Synthetic role employee one', personnelCode: `QA-${state.runId.slice(0, 8)}-1`, status: 'active' })).id; save();
+    state.p2 ??= (await step('person-2', 'admin', 'command', 'person.save', { fullName: 'Synthetic role employee two', personnelCode: `QA-${state.runId.slice(0, 8)}-2`, status: 'active' })).id; save();
+    state.pb ??= (await step('person-B', 'admin', 'command', 'person.save', { fullName: 'Synthetic foreign company employee', status: 'active' }, state.B)).id; save();
+    for (const role of roles.filter(x => x !== 'admin')) await step(`member-${role}`, 'admin', 'command', 'member.save', { email: accounts[role].email, role, personId: role === 'employee' ? state.p1 : null, active: true });
+    for (const role of roles) {
+      const b = await read(role, 'mobile', { companyId: state.A }); assert.equal(b.membership.role, role);
+      assert.equal(b.permissions.includes('member.write'), role === 'admin');
+      assert.equal(b.permissions.includes('finance.read'), ['admin', 'finance'].includes(role));
+    }
+  });
+  await check('RH02 non-admin roles cannot elevate membership and the last administrator is protected', async () => {
+    for (const role of roles.filter(x => x !== 'admin')) await step(`reject-elevate-${role}`, role, 'command', 'member.save', { email: accounts[role].email, role: 'admin' }, state.A, 403);
+    const m = await member('admin'); await step('reject-last-admin', 'admin', 'command', 'member.save', { id: m.id, email: accounts.admin.email, role: 'hr', version: m.version }, state.A, 409);
+    assert.deepEqual((await workspace('admin')).members.map(x => x.role).sort(), [...roles].sort());
+  });
+  await check('RH03 active employee requires unique personnel binding and unsupported HR custom role is rejected', async () => {
+    const m = await member('employee');
+    await step('reject-unlinked-employee', 'admin', 'command', 'member.save', { id: m.id, email: accounts.employee.email, role: 'employee', personId: null, active: true, version: m.version }, state.A, 400);
+    const h = await member('hr');
+    await step('reject-duplicate-binding', 'admin', 'command', 'member.save', { id: h.id, email: accounts.hr.email, role: 'hr', personId: state.p1, active: true, version: h.version }, state.A, 409);
+    await step('reject-custom-role', 'admin', 'command', 'member.save', { email: accounts.caseworker.email, role: 'custom_hr_auditor' }, state.A, 400);
+  });
+  await check('RH04 cross-company context and foreign record identifiers cannot bypass tenant scope', async () => {
+    await read('employee', 'mobile', { companyId: state.B }, 403);
+    await read('finance', 'payroll-adjustments', { companyId: state.B, view: 'configuration' }, 403);
+    await read('admin', 'workspace', { companyId: state.A, personId: state.pb, section: 'base' }, 404);
+  });
+  await check('RH05 person write matrix allows admin HR caseworker and rejects finance foreman employee', async () => {
+    for (const role of roles) await step(`person-write-${role}`, role, 'command', 'person.save', { fullName: `Synthetic ${role} write boundary`, status: 'active' }, state.A, ['admin', 'hr', 'caseworker'].includes(role) ? 200 : 403);
+    await step('caseworker-application', 'caseworker', 'command', 'application.save', { personId: state.p1, type: 'new', origin: 'passport', employerName: 'Synthetic acceptance employer' });
+  });
+  await check('RH06 foreman sees assigned people only and cannot enter unassigned or out-of-date work', async () => {
+    state.site ??= (await step('site', 'admin', 'command', 'site.save', { name: 'Synthetic role site', foremanUserId: accounts.foreman.userId, status: 'active' })).id; save();
+    await step('assignment', 'admin', 'command', 'assignment.save', { personId: state.p1, siteId: state.site, foremanUserId: accounts.foreman.userId, startOn: '2026-10-01', endOn: '2026-10-28' });
+    assert.deepEqual((await workspace('foreman')).people.map(x => x.id), [state.p1]);
+    const time = { personId: state.p1, siteId: state.site, date: '2026-10-27', normalMinutes: 60, otMinutes: 0, remark: 'Synthetic scope validation' };
+    await step('foreman-valid-time', 'foreman', 'command', 'time.save', time);
+    await step('foreman-foreign-person', 'foreman', 'command', 'time.save', { ...time, personId: state.p2 }, state.A, 403);
+    await step('foreman-outside-date', 'foreman', 'command', 'time.save', { ...time, date: '2026-10-29' }, state.A, 403);
+  });
+  await check('RH07 source payroll requires independent approval and supports real employee publication', async () => {
+    await step('employment', 'admin', 'command', 'employment.save', { personId: state.p1, employerName: 'Synthetic acceptance employer', jobTitle: 'Acceptance', startOn: '2026-01-01', status: 'active', endOn: null });
+    await step('calendar', 'admin', 'leave-management', 'calendar.save', { version: 0, definition: { timezone: 'Asia/Singapore', holidays: [], workingDates: [] } });
+    const definition = { name: 'Synthetic six-role monthly salary', effectiveFrom: '2026-01-01', effectiveUntil: null, applicabilityNote: 'Explicit synthetic policy; no statutory defaults.', currency: 'SGD', timeBasis: 'canonical', actualDateAllocation: 'earliest_first', base: { kind: 'monthly_salary', amountCents: 100000, proration: 'calendar_days', eligibleDays: 'confirmed_employment', rounding: 'half_up' }, premiumRates: [], deductions: { kind: 'explicit_coverage', unpaidLeave: { enabled: false, rate: null }, absence: { enabled: false, rate: null }, normalAdjustment: { kind: 'ignore_for_monthly_salary' }, unit: 'minute', overlapPriority: 'unpaid_leave_first' }, allowances: { basis: 'confirmed_statements', rounding: 'half_up' } };
+    const policy = await step('policy', 'admin', 'payroll-settlement', 'policy.save', { personId: state.p1, definition });
+    await step('policy-publish', 'admin', 'payroll-settlement', 'policy.publish', { id: policy.id, version: policy.version, expectedLatestPublishedId: null, confirmedApplicable: true });
+    const intent = { personId: state.p1, window: { kind: 'regular', startOn: '2026-09-01', endOn: '2026-09-30', postingMonth: '2026-10', scheduledPayOn: '2026-10-28', fixedAllowancePosting: 'month_end' }, timeSelection: 'all_approved_in_period', quantityStatementIds: [], absenceDays: [], manualLines: [], employeeNote: 'Synthetic role payroll', managementNote: 'Synthetic private note' };
+    const p = await step('payroll-preview-v2', 'finance', 'payroll-windows', 'preview', { intent }); assert.equal(p.status, 'ready');
+    state.original ??= (await step('payroll-draft', 'finance', 'payroll-windows', 'draft.create', { intent, expectedSourceFingerprint: p.sourceFingerprint, expectedIntentFingerprint: p.intentFingerprint })).id; save();
+    const d = await payroll('finance', state.original);
+    const body = { id: d.id, version: d.version, calculationId: d.calculationId, expectedSourceFingerprint: d.sourceFingerprint, reason: 'Synthetic independent review' };
+    await step('payroll-self-approval', 'finance', 'payroll-windows', 'approve', body, state.A, 403);
+    await step('payroll-independent-approval', 'admin', 'payroll-windows', 'approve', body);
+    const approved = await payroll('admin', state.original);
+    await step('payroll-publish', 'admin', 'payroll-windows', 'publication.publish', { id: approved.id, version: approved.version, calculationId: approved.calculationId, expectedLatestPublicationId: null, confirmedRelease: true });
+    assert.equal((await payroll('employee', state.original, 'mine')).totals.netCents, 100000);
+  });
+  await check('RH08 six-role adjustment management matrix and creator self-approval rejection', async () => {
+    const id = await makeAdjustment('adjustment', 110000);
+    for (const role of roles) await detail(role, id, 'management', ['admin', 'finance'].includes(role) ? 200 : 403);
+    await detail('employee', id, 'mine', 404);
+    const b = await approvalData(id);
+    await step('adjustment-self-approval', 'finance', 'payroll-adjustments', 'approve', b, state.A, 403);
+    await step('adjustment-independent-approval', 'admin', 'payroll-adjustments', 'approve', b);
+    await detail('employee', id, 'mine', 404);
+    const d = await detail('finance', id);
+    await step('adjustment-publish', 'finance', 'payroll-adjustments', 'publication.publish', { id, version: d.version, calculationId: d.calculationId, expectedLatestPublicationId: null, confirmedRelease: true });
+    assert.equal((await detail('employee', id, 'mine')).effect.amountCents, 10000);
+  });
+  await check('RH09 acknowledgement binds original envelope and employee identity, including revocation recovery', async () => {
+    const d = await detail('employee', state.adjustment, 'mine');
+    const body = { id: d.publication.id, version: d.publication.version, caseId: d.id, contentVersion: d.publication.contentVersion, idempotencyKey: randomUUID() };
+    const ack = await step('ack', 'employee', 'payroll-adjustments', 'acknowledge', body);
+    const originalBody = state.steps.ack.body.data;
+    const replay = await step('ack-exact-replay', 'employee', 'payroll-adjustments', 'acknowledge', originalBody); assert.deepEqual(replay, ack);
+    await step('ack-changed-body', 'employee', 'payroll-adjustments', 'acknowledge', { ...originalBody, version: originalBody.version + 1 }, state.A, 409);
+    await bind('disable-employee', 'employee', { active: false });
+    await read('employee', 'mobile', { companyId: state.A }, 403);
+    await read('employee', 'payroll-adjustments', { companyId: state.A, view: 'receipt', idempotencyKey: originalBody.idempotencyKey }, 403);
+    await bind('restore-employee', 'employee', { active: true });
+    assert.deepEqual(await read('employee', 'payroll-adjustments', { companyId: state.A, view: 'receipt', idempotencyKey: originalBody.idempotencyKey }), ack);
+  });
+  await check('RH10 employee rebinding immediately hides prior person records and cannot recover their receipt', async () => {
+    await bind('rebind-employee', 'employee', { personId: state.p2 });
+    await detail('employee', state.adjustment, 'mine', 404);
+    await read('employee', 'payroll-adjustments', { companyId: state.A, view: 'receipt', idempotencyKey: state.steps.ack.body.data.idempotencyKey }, 403);
+    await bind('restore-binding', 'employee', { personId: state.p1 });
+    assert.equal((await detail('employee', state.adjustment, 'mine')).id, state.adjustment);
+  });
+  await check('RH11 promotion does not permit beneficiary self-approval and restoring role removes management access', async () => {
+    const id = await makeAdjustment('beneficiaryAdjustment', 120000, 'admin');
+    await bind('promote-bound-employee', 'employee', { role: 'finance' });
+    const b = await approvalData(id);
+    await step('reject-beneficiary-approval', 'employee', 'payroll-adjustments', 'approve', b, state.A, 403);
+    await bind('restore-employee-role', 'employee', { role: 'employee' });
+    await detail('employee', id, 'management', 403);
+    await step('beneficiary-independent-approval', 'finance', 'payroll-adjustments', 'approve', b);
+    const hidden = await detail('employee', state.adjustment, 'mine');
+    assert.equal(hidden.currentSettlement.availability, 'unavailable'); assert.equal(hidden.currentSettlement.payableCents, null);
+  });
+  await check('RH12 revoked finance cannot recover original write receipt or perform management writes', async () => {
+    const old = state.steps['adjustment-create'].body.data;
+    await bind('disable-finance', 'finance', { active: false });
+    await read('finance', 'payroll-adjustments', { companyId: state.A, view: 'receipt', idempotencyKey: old.idempotencyKey }, 403);
+    await step('revoked-finance-replay', 'finance', 'payroll-adjustments', 'draft.create', old, state.A, 403);
+    await bind('restore-finance', 'finance', { active: true });
+    assert.equal((await read('finance', 'payroll-adjustments', { companyId: state.A, view: 'receipt', idempotencyKey: old.idempotencyKey })).id, state.adjustment);
+  });
+  state.complete = true; state.failedCheck = null; state.completedAt = new Date().toISOString(); save(); report();
+  console.log(`COMPLETE ${state.checks.length} scenario groups; no external transfers`);
+} catch (error) {
+  state.failedCheck = currentCheck; state.complete = false; save(); report();
+  writeFileSync(`${dir}/failure-private.json`, JSON.stringify({ name: error.name, message: error.message, stack: error.stack }, null, 2));
+  console.error(`FAIL ${currentCheck}; sanitized proof and private diagnostic retained`); process.exitCode = 1;
+}

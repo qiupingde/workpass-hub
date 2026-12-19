@@ -1,0 +1,125 @@
+{
+  "scope": "One isolated synthetic Web company and one exact planning run; local candidate3 service only",
+  "transportAssertions": {
+    "generateSuccessResponsesTruncated": 2,
+    "initialSocketCloseTransparentBrowserRetryObserved": true,
+    "receiptBodyReadFailureObservedByWebAgent": true,
+    "realServerReceipt403Observed": true,
+    "publishOriginalPostReplaySameKeyBodyAndResult": true
+  },
+  "databaseProof": {
+    "verifiedAt": "2026-10-27T16:19:58.708114+00:00",
+    "scope": "Exact synthetic Web company/run; SQLite URI mode=ro and query_only",
+    "companyHash": "543f6209ece2fb4e39be532732e8a13244e608877f68718d732b3b651c7c3ca9",
+    "runHash": "92a533a10e79f4a3ad1dcab121d9ce066e3178def0f7f937ff3387229a42c74c",
+    "interceptedCommands": [
+      {
+        "action": "planning.run.generate",
+        "requestKeyHash": "7464ea7f90ecc6ff4fcbd7df913b92beaf902c68c315ef0db1ec860945fb4e76",
+        "resultHash": "59c5ad77931021eaae209c01ae8b4157ef35bbd324f513bbe605373532318710",
+        "receiptCount": 1,
+        "auditCountAtResultVersion": 1,
+        "resultVersion": 4,
+        "createdAt": 1793117522321
+      },
+      {
+        "action": "planning.run.generate",
+        "requestKeyHash": "e0ccad62d8a167e9977849c6b3712c6c62a593130edc09c665bd81a9e9c91bf2",
+        "resultHash": "921a196f7a930a3e7d19acd6d03f35a99cb506e44d28f49886a351b9171e8fc2",
+        "receiptCount": 1,
+        "auditCountAtResultVersion": 1,
+        "resultVersion": 5,
+        "createdAt": 1793117762194
+      },
+      {
+        "action": "planning.run.publish",
+        "requestKeyHash": "14233d580f754ea7a5196459cec61c18577ff8cf0133c9691b495de6c76475f6",
+        "resultHash": "09f0b06ceec836162745a180723b1b875a1c56808b5ebb80fd46c93b7341c365",
+        "receiptCount": 1,
+        "auditCountAtResultVersion": 1,
+        "resultVersion": 7,
+        "createdAt": 1793117946933
+      }
+    ],
+    "run": {
+      "status": "published",
+      "version": 7,
+      "publishedAt": 1793117946932,
+      "originPlanCount": 3,
+      "publishedPlanCount": 1,
+      "cancelledPriorGenerationPlanCount": 2,
+      "itemCount": 76,
+      "materializedAssignmentCount": 76
+    },
+    "proxyLogSha256": "b3a3fabd60f5e8bf2cf5f332463e124a98ea287b2e6b846d5b4c743f37751ef9",
+    "membershipOperations": [
+      {
+        "mode": "pause",
+        "operationHash": "6fd4a34d8ea2f11fb8dd9919408c8ae46dcb295caad1e7c58a211b398ffd1456",
+        "auditCount": 1,
+        "beforeVersion": 1,
+        "afterVersion": 2
+      },
+      {
+        "mode": "restore",
+        "operationHash": "6cca3479315e1cd6dac3cb4bfc9df3316dba9cb10673561e20d8875654dce02c",
+        "auditCount": 1,
+        "beforeVersion": 2,
+        "afterVersion": 3
+      }
+    ],
+    "membershipRestored": {
+      "active": true,
+      "roleAndPersonRestored": true,
+      "version": 3
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/proxy-original.cjs.txt",
+      "sha256": "68d42048495c3ea64af7cef0d8ced0881e2705df6a0a49b3ac0c74006c70c217",
+      "bytes": 5910
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/proxy-executed-v2.cjs.txt",
+      "sha256": "414c0542d35d46fb2bd2daf0b8c6063906e5855b58bf1d247d6ff5b47ef04f20",
+      "bytes": 7198
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/proxy-executed-v3.cjs.txt",
+      "sha256": "2388e9166079bc09636bb7b9497cf4d05eb9e0630c0b2e8f21dd465d9f9e99b8",
+      "bytes": 7453
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/member-control.mjs.txt",
+      "sha256": "dfbeeee83985405ef8dfcecb6eb46230078f9d108be2ed715c0801c0d32f3941",
+      "bytes": 5814
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/verify-web-recovery.py.txt",
+      "sha256": "45e1d30025d0e25c2ad6ba0487469e51032b7495db2656a8ade0e9bcd5d7c3f8",
+      "bytes": 5047
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/proxy-events.ndjson",
+      "sha256": "b3a3fabd60f5e8bf2cf5f332463e124a98ea287b2e6b846d5b4c743f37751ef9",
+      "bytes": 4612
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/member-control-events.ndjson",
+      "sha256": "53cbd6f834e3e6edf032cca003c7418015980871d70bf6f2185695c401e3b6ad",
+      "bytes": 1413
+    },
+    {
+      "path": "docs/hr-m2c3c-2026-10-27/web-recovery/database-proof.json",
+      "sha256": "8055bc893f68b7e9b508bd2d00b2c2befefa430f19c22540f0f2ab676bb0feb3",
+      "bytes": 2278
+    }
+  ],
+  "limits": [
+    "QA transport faults are not production network resilience or load certification.",
+    "UI screenshots and observed clearing/recovery are separately owned by the Web acceptance report.",
+    "Original socket-only receipt interruption was transparently retried by the browser; it is not counted as a visible failure state.",
+    "Private account fixtures, cookies, passwords, original request keys and private mutation journals are not archived."
+  ]
+}

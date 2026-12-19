@@ -1,0 +1,13 @@
+PASS H01 unauthenticated reads and foreign-origin mutations are rejected
+PASS H02 role and exact person/account boundaries precede list totals and management data
+PASS H03 paginated lots and ledger preserve totals and manager-only reasons remain private
+PASS H04 read-only due accrual and typed day/minute balances are not silently posted
+PASS H05 half-day preview separates 270 coverage minutes from one half-day tick
+PASS H06 pending reservation and exact original submit receipt recover without duplicate funding
+PASS H07 approval uses frozen allocation; approved leave cannot use the pending-cancel path
+PASS H08 revocation request preserves approved leave and only another authorized reviewer refunds it
+PASS H09 employee explicit annual accrual posts one period and exact replay never grants again
+PASS H10 grant and full unused reversal are auditable; replay and source reuse do not restore credit
+PASS H11 unready settlement and bilingual nested funding blockers cannot be submitted
+PASS H12 invalid bounds and unknown mutation fields reject without exposing internals
+{"candidate":"candidate3","passed":12,"failed":0}

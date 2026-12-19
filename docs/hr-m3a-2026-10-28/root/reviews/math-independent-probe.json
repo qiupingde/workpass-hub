@@ -1,0 +1,18 @@
+{
+  "scope": "independent pure probes only; no business DB/service/UI",
+  "moneyCases": 7500,
+  "coverageCases": 10000,
+  "attributionCases": 100,
+  "allOracleAssertionsPassed": true,
+  "precisionObservation": {
+    "sameExactQuantity": 15,
+    "interleaved": {
+      "status": "accepted",
+      "amountCents": 15
+    },
+    "grouped": {
+      "status": "rejected",
+      "code": "payroll_fraction_capacity"
+    }
+  }
+}

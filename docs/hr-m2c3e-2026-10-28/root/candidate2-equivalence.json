@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "productionInputCount": 877,
+  "changed": [
+    {
+      "path": "messages/zh.json",
+      "before": "6dde75e817f9c2c04e1e824f2d27309b8b8764f4706506d2fa45f7a01ce30e5d",
+      "after": "681d859838b18b377c1c4a0e76c3beca253231fbcaf78735fdd8f82a6334f232"
+    }
+  ],
+  "literals": [
+    {
+      "key": "hr.holidays.issue.holiday_source_changed",
+      "before": "Personal holiday sources changed. Preview again before continuing.",
+      "after": "个人公假来源已变化，请重新预览后再继续。"
+    },
+    {
+      "key": "hr.holidays.oldHistoryMissing",
+      "before": "This record did not save personal calendar sources. Today’s calendar is not substituted.",
+      "after": "此记录未保存个人日型来源；不会用今天的日历补填历史。"
+    }
+  ],
+  "originalBytes": {
+    "path": "work/m2c3e/messages-zh-candidate1.json.txt",
+    "sha256": "6dde75e817f9c2c04e1e824f2d27309b8b8764f4706506d2fa45f7a01ce30e5d",
+    "provenance": "Reconstructed by reversing exactly two known literal replacements after candidate1; byte count and SHA256 match the original pre-build candidate1 manifest. Not presented as an independently captured before-file."
+  },
+  "manifests": [
+    {
+      "path": "work/m2c3e/build-candidate1-inputs-before.json",
+      "sha256": "92ac75ca6c615d6ff907ab0e7d693d50e7f804eb53b63377822de5f22332615d"
+    },
+    {
+      "path": "work/m2c3e/build-candidate2-inputs-before.json",
+      "sha256": "4c96e9c8067765a9d7012a9031fb43760981a4477b1fd840b460ab08e5409420"
+    }
+  ],
+  "boundary": "Full HR 843/843 and main Web business actions ran against candidate1. Candidate2 received its own build, tsc, focused Web tests and actual localized UI verification. No backend, DTO, migration or business logic changed between these two candidates."
+}

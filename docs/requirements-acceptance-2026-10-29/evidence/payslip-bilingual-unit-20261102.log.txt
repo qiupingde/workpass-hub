@@ -1,0 +1,17 @@
+✔ payslip translation selects nationality automatically but accepts an employee-specific override (0.7772ms)
+✔ approved print uses frozen identities, lines and amounts while payments remain live (24.6806ms)
+✔ void preserves original approved recovery and net with zero current payable (1.6601ms)
+✔ draft amounts are estimates, never payable, and user content is escaped (0.7639ms)
+✔ invalid or mismatched approved snapshots fail instead of printing current data as history (0.5246ms)
+✔ payslip headings follow all eight locales without changing frozen data or payment amounts (8.2221ms)
+✔ the printable payslip carries the leave balance frozen at approval, matching the in-app snapshot (11.7766ms)
+✔ employee payslip language is offered only when the service supports it (2.4772ms)
+✔ work history form asks for relevant information and preserves saved metadata (1.4688ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21769.5923

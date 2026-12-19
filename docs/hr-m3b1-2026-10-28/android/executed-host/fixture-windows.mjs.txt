@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import { writeFileSync } from 'node:fs';
+import {api,base,directory,get,payroll,save,state,step} from './fixture-lib.mjs';
+const f=state.companies.android;
+assert.ok(f?.sourcesReady);
+const policyDefinition = {
+  name: 'M3B1 synthetic explicit monthly salary',
+  effectiveFrom: '2026-01-01',
+  effectiveUntil: null,
+  applicabilityNote:
+    'Synthetic company policy for local QA; not a statutory salary or premium',
+  currency: 'SGD',
+  timeBasis: 'rich_counted',
+  actualDateAllocation: 'earliest_first',
+  base: {
+    kind: 'monthly_salary',
+    amountCents: 1,
+    proration: 'calendar_days',
+    eligibleDays: 'confirmed_employment',
+    rounding: 'half_up',
+  },
+  premiumRates: [],
+  deductions: {
+    kind: 'explicit_coverage',
+    unpaidLeave: { enabled: false, rate: null },
+    absence: { enabled: false, rate: null },
+    normalAdjustment: { kind: 'ignore_for_monthly_salary' },
+    unit: 'minute',
+    overlapPriority: 'unpaid_leave_first',
+  },
+  allowances: { basis: 'confirmed_statements', rounding: 'half_up' },
+};
+
+for (const key of ['primary','other']) {
+ const p=await step(f,`pay-policy-${key}`,'payroll-settlement','policy.save',{personId:f.people[key].id,definition:policyDefinition});
+ await step(f,`pay-policy-${key}-publish`,'payroll-settlement','policy.publish',{id:p.id,version:p.version,expectedLatestPublishedId:null,confirmedApplicable:true});
+}
+const common=(personId=f.people.primary.id)=>({personId,timeSelection:'all_approved_in_period',quantityStatementIds:[],absenceDays:[],manualLines:[],employeeNote:'Explicit synthetic regular-window payroll for local acceptance',managementNote:'PRIVATE synthetic finance source review'});
+const intent=(startOn,endOn,postingMonth,rich=false,personId=f.people.primary.id)=>({...common(personId),window:{kind:'regular',startOn,endOn,postingMonth,scheduledPayOn:postingMonth+'-28',fixedAllowancePosting:'month_end'},quantityStatementIds:rich?[f.sources.quantityStatementId]:[]});
+async function create(key,input,endpoint='payroll-windows') {
+ if(f.steps[key+'-draft']) return step(f,key+'-draft',endpoint,'draft.create',{});
+ const p=await api(endpoint,f.companyId,'preview',{intent:input});
+ if(p.status!=='ready'){f.lastBlockedPreview={key,preview:p};save();throw Error('Blocked synthetic preview; private evidence retained: '+key)}
+ return step(f,key+'-draft',endpoint,'draft.create',{intent:input,expectedSourceFingerprint:p.sourceFingerprint,expectedIntentFingerprint:p.intentFingerprint});
+}
+async function approve(key,id) {
+ if(f.steps[key+'-approve']) return step(f,key+'-approve','payroll-windows','approve',{},'finance');
+ const d=await payroll(f,id);assert.equal(d.status,'draft');
+ return step(f,key+'-approve','payroll-windows','approve',{id,version:d.version,calculationId:d.calculationId,expectedSourceFingerprint:d.sourceFingerprint,reason:'Independent synthetic finance review'},'finance');
+}
+async function publish(key,id) {
+ if(f.steps[key+'-publish']) return step(f,key+'-publish','payroll-windows','publication.publish',{});
+ const d=await payroll(f,id);assert.equal(d.status,'approved');
+ return step(f,key+'-publish','payroll-windows','publication.publish',{id,version:d.version,calculationId:d.calculationId,expectedLatestPublicationId:d.publication?.id??null,confirmedRelease:true});
+}
+async function window(key,from,to,posting,{rich=false,published=true,personId=f.people.primary.id}={}) {
+ const r=await create(key,intent(from,to,posting,rich,personId));await approve(key,r.id);if(published) await publish(key,r.id);
+ f.payrolls[key]={id:r.id,period:posting,startOn:from,endOn:to};save();return r;
+}
+// Monthly half_up: 1 cent * 15/30 -> 1 first; remaining 15/30 -> 0 allocated, -1 standalone difference.
+const first=await window('first-half','2026-09-01','2026-09-15','2026-10',{rich:true});
+const main=await window('month-end','2026-09-16','2026-09-30','2026-10',{rich:true});
+const hiddenFirst=await window('hidden-first','2026-06-01','2026-06-15','2026-10',{published:false});
+const visibleAfterHidden=await window('after-hidden','2026-06-16','2026-06-30','2026-10');
+const cross=await window('three-months','2026-01-31','2026-03-02','2026-03');
+// These API-created records exist specifically to exercise the employee's real page boundary.
+for(let n=1;n<=22;n++) {const day='2026-07-'+String(n).padStart(2,'0');await window('page-'+n,day,day,'2026-07');}
+const legacy=await step(f,'legacy-create','command','payroll.create',{personId:f.people.primary.id,period:'2026-04',lines:[{type:'earning',label:'Synthetic original manual salary',amountCents:12345}],notes:'PRIVATE original manual evidence'});
+if(!f.steps['legacy-approve']) {const d=await payroll(f,legacy.id);await step(f,'legacy-approve','command','payroll.approve',{id:legacy.id,version:d.version,ruleReviewNote:'Synthetic original manual review'},'finance');}
+f.payrolls.legacy={id:legacy.id,period:'2026-04'};save();
+const old=await create('old-month',{...common(),period:'2026-05'},'payroll-settlement');await approve('old-month',old.id);await publish('old-month',old.id);
+f.payrolls.oldMonth={id:old.id,period:'2026-05'};save();
+const voided=await window('void','2026-12-01','2026-12-01','2026-12');
+if(!f.steps['void-action']) {const d=await payroll(f,voided.id);await step(f,'void-action','payroll-windows','void',{id:d.id,version:d.version,reason:'Synthetic unpaid history; no successor allocation'},'finance');}
+const draft=await create('draft-hidden',intent('2026-12-02','2026-12-02','2026-12'));
+const withheld=await window('withdrawn','2026-11-01','2026-11-01','2026-11');
+if(!f.steps['withdrawn-action']) {const d=await payroll(f,withheld.id);await step(f,'withdrawn-action','payroll-windows','publication.withdraw',{publicationId:d.publication.id,version:d.publication.version,reason:'Synthetic privacy gate'});}
+const other=await window('foreign-person','2026-09-16','2026-09-30','2026-10',{personId:f.people.other.id});
+for(const [key,date] of [['ack-zh','2026-12-10'],['ack-en','2026-12-11'],['recovery-zh','2026-12-12'],['recovery-en','2026-12-13']]) await window(key,date,date,'2026-12');
+const exact=async(key)=>{const d=await payroll(f,f.payrolls[key].id,'employee');return {payrollId:d.id,period:d.period.postingMonth,startOn:d.period.startOn,endOn:d.period.endOn,naturalMonths:d.period.naturalMonths,netCents:d.totals.netCents,publicationId:d.publication?.id??null,contentVersion:d.publication?.contentVersion??null};};
+const firstInfo=await exact('first-half'),mainInfo=await exact('month-end');
+assert.equal(firstInfo.netCents,949);assert.equal(mainInfo.netCents,5000);
+const lineRows=await get('payroll-windows',f,{view:'lines',scope:'mine',id:main.id,page:1,pageSize:50},'employee');
+const salary=lineRows.items.find(x=>x.category==='monthly_salary');assert.ok(salary?.windowRounding);assert.equal(salary.windowRounding.current.allocatedCents,0);assert.equal(salary.windowRounding.current.roundingAdjustmentCents,-1);assert.equal(salary.windowRounding.prior,null);assert.equal(salary.windowRounding.cumulative,null);
+const deferred=await get('payroll-windows',f,{view:'deferredAllowances',scope:'mine',id:first.id,page:1,pageSize:50},'employee');assert.ok(deferred.items.some(x=>x.statementId===f.sources.quantityStatementId&&x.canOpenRecord));
+const prov=await get('payroll-windows',f,{view:'timeProvenances',scope:'mine',id:first.id,page:1,pageSize:50},'employee');const night=prov.items.find(x=>x.businessDate==='2026-08-31');assert.ok(night);
+const pages=await get('payroll-windows',f,{view:'payrolls',scope:'mine',postingMonth:'2026-07',page:1,pageSize:20},'employee');assert.equal(pages.total,22);assert.equal(pages.items.length,20);
+const second=await get('payroll-windows',f,{view:'payrolls',scope:'mine',postingMonth:'2026-07',page:2,pageSize:20},'employee');assert.equal(second.items.length,2);
+const hiddenIds=[hiddenFirst.id,draft.id,withheld.id,other.id];
+for(const id of hiddenIds) await api(`payroll-windows?${new URLSearchParams({companyId:f.companyId,view:'payroll',scope:'mine',id})}`,f.companyId,undefined,undefined,'employee',404);
+const after=await get('payroll-windows',f,{view:'lines',scope:'mine',id:visibleAfterHidden.id,page:1,pageSize:50},'employee');assert.ok(after.items.every(x=>x.windowRounding?.prior===null&&x.windowRounding?.cumulative===null));
+const cases={status:'seeded-by-real-http',serverCandidate:state.serverCandidate,hostPort:3188,companyId:f.companyId,personId:f.people.primary.id,nativeUiExecuted:false,
+ main:{...mainInfo,roundingLineId:salary.id,allocatedCents:0,roundingAdjustmentCents:-1},firstHalf:{...firstInfo,deferredStatementId:f.sources.quantityStatementId,provenanceId:night.id},cross:await exact('three-months'),paging:{period:'2026-07',minimumRows:22},legacy:await exact('legacy'),oldMonth:await exact('oldMonth'),void:await exact('void'),hiddenIds,
+ ack:{zh:await exact('ack-zh'),en:await exact('ack-en')},recovery:{zh:{...await exact('recovery-zh'),expectedVisibleAfterRecovery:true},en:{...await exact('recovery-en'),expectedVisibleAfterRecovery:false}},
+ legacyCompatibility:{postingMonth:'2026-10',forbiddenDisplayedAmount:'SGD 50.00'},upgradeRecovery:{...await exact('oldMonth'),expectedVisibleAfterRecovery:true}};
+f.seedReady=true;save();writeFileSync(`${directory}/cases.json`,JSON.stringify(cases,null,2)+'\n','utf8');
+writeFileSync(`${directory}/private-args.json`,JSON.stringify({server:'http://127.0.0.1:3108',payrollWindows:'true',employeeEmail:state.accounts.employee.email,financeEmail:state.accounts.finance.email,password:state.password,companyId:f.companyId,companyName:f.name},null,2)+'\n','utf8');
+writeFileSync(`${directory}/fixture-employee-readback.json`,JSON.stringify({scope:'Independent synthetic Android company; HTTP setup only, not native UI acceptance',server:base,serverCandidate:state.serverCandidate,main:await payroll(f,main.id,'employee'),first:await payroll(f,first.id,'employee'),lineRows,deferred,provenances:prov,pagingFirst:pages,pagingSecond:second,visibleAfterHidden:after},null,2)+'\n','utf8');
+console.log(JSON.stringify({status:'payroll-windows-seeded-by-real-http',companyId:f.companyId,employeePaging:pages.total,nativeUiExecuted:false}));

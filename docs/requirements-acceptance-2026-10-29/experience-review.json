@@ -1,0 +1,115 @@
+{
+  "INT-010": {
+    "status": "部分验证",
+    "note": "隔离服务测试覆盖外部发送关闭时站内收件箱可用；API 26 合成模拟器验证员工请假、主管站内通知已读并审批、员工从结果通知直达申请。此模拟器仅覆盖英文旧政策单阶段，并未验证推送、真实邮件/WhatsApp、多级通知或真机。 财务人员可从现代未付工资消息按服务提供的结算月打开对应工资详情；API 26 合成账号验证一个财务角色及另一个员工消息隔离，旧工资直达、其他语言及直接越权详情请求未在此动线验证。 工时待审批消息可按记录 ID 打开并审批；API 26 最终版与隔离的 17:47 生产构建副本完成独立管理员审批；开发服务正确搜索请求超时，原因未知，构建与全部并行源码变更的对应关系未核实。API 26 英文隔离测试在记录仍待审批时验证同公司其他员工精确读取为空、其他租户读取 403，注入一次 503 后旧记录清除；真实撤权、全部角色、真机及生产规模未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/notifications-tests-20261029.tap",
+      "tests/hr-notifications.test.ts:251",
+      "work/business-journey-20261029/android-notification-journey/evidence.md",
+      "work/business-journey-20261029/android-payroll-theme-live/inbox-payroll-evidence.md",
+      "work/business-journey-20261029/android-payroll-theme-live/inbox-time-evidence.md",
+      "work/business-journey-20261029/inbox-time-isolation/evidence.md"
+    ]
+  },
+  "INT-011": {
+    "status": "部分验证",
+    "note": "测试覆盖模拟 WhatsApp 双阶段绑定、发送方验证、状态及失败场景；客户从零正式开通、模板审批与真实送达未验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/notifications-tests-20261029.tap",
+      "tests/hr-notifications.test.ts:428",
+      "tests/hr-notifications.test.ts:567"
+    ]
+  },
+  "UX-001": {
+    "status": "部分验证",
+    "note": "服务测试覆盖排班候选真实分页与固定选择边界；所有旧工作台和银行选择器的500人体验尚未逐页验证。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-scheduling.test.ts:612",
+      "tests/hr-roster.test.ts:862"
+    ]
+  },
+  "UX-002": {
+    "status": "待验证",
+    "note": "未在本轮运行全产品5000人员与10万工时规模压力验收；排班单项分页测试不能替代全系统SLA。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-roster.test.ts:862"
+    ]
+  },
+  "UX-003": {
+    "status": "部分验证",
+    "note": "代码有分开的财务、工资、排班和工地入口；全部关键操作的用户可用性和业务报表完整性仍需实际测试。",
+    "evidence": [
+      "src/blocks/hr/workspace/navigation.tsx",
+      "src/blocks/hr/payroll-settlement-workspace.tsx",
+      "src/blocks/hr/scheduling-workspace.tsx"
+    ]
+  },
+  "UX-004": {
+    "status": "待验证",
+    "note": "本轮没有逐页面执行320–430像素宽度、字体、抽屉及表格横向溢出测试。",
+    "evidence": ["src/blocks/hr/workspace.tsx"]
+  },
+  "UX-005": {
+    "status": "待验证",
+    "note": "日期输入与控件已有页面代码；全后台在手机下可输入替代和触控区尺寸未逐项验。",
+    "evidence": [
+      "src/blocks/hr/leave-workspace/calendar.tsx:22",
+      "src/blocks/hr/workspace/PersonnelForms.tsx"
+    ]
+  },
+  "UX-006": {
+    "status": "部分验证",
+    "note": "Android资源支持多语言、页面使用日期格式化；本轮未全覆盖所有中英菜单、错误/空状态、AI和不同工资格式。 安卓已识别报销工资行系统标记；Kotlin 5 项、八语言网页资源一致性及 API 26 中文隔离服务界面测试通过，未标记旧数据保留原文，其他语言视觉和母语验收未完成。 安卓请假列表、审批确认、日期按钮和冲突详情改用本地化日期；单元测试覆盖八语言和日期边界，API 26 隔离服务验证中文员工及 HR 单日显示，其他语言视觉、多日页面及真机未验。 API 26 既有测试包的错误组件三项通过，含语言切换和长内容滚动；使用模拟服务，非请假页面端到端测试，本机无法重新构建测试包。 调整 Java Unix 域套接字临时目录后 Android 测试包构建成功；API 26 新增请假 review 模拟 409 的中英文提示组件测试通过，未联调真实服务或完整页面。",
+    "evidence": [
+      "mobile/android/README.md",
+      "mobile/android/app/src/main/java/com/workpasshub/android/ui/payroll/PayrollComponents.kt:17",
+      "src/blocks/hr/payroll-settlement/common.tsx:157",
+      "docs/requirements-acceptance-2026-10-29/claim-fx-review.md",
+      "docs/requirements-acceptance-2026-10-29/leave-date-display.md",
+      "docs/requirements-acceptance-2026-10-29/android-error-language-20261103.md"
+    ]
+  },
+  "UX-007": {
+    "status": "部分验证",
+    "note": "隔离服务测试覆盖考勤事件与工资申请重复请求；所有页面筛选/分页恢复、部分结果和加载状态仍需逐页用户验收。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/attendance-scheduling-tests-20261029.tap",
+      "tests/hr-attendance.test.ts:338",
+      "tests/hr-roster.test.ts:429"
+    ]
+  },
+  "UX-008": {
+    "status": "部分验证",
+    "note": "隔离服务测试覆盖所有角色的允许实体、跨公司ID与现有动作来源链接；真实多公司网页跳转和所有不存在性防泄漏组合未全验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/evidence/agent-tests-20261029.tap",
+      "tests/hr-agent-matrix.test.ts:416"
+    ]
+  },
+  "OPS-001": {
+    "status": "待外部验收",
+    "note": "本轮未获得客户公司/工地/工时/余额迁移模板、试导抽样或签收；既有恢复演练不能代替客户迁移验收。",
+    "evidence": ["docs/full-acceptance-2026-10-28/backend/restore/README.md"]
+  },
+  "OPS-002": {
+    "status": "待外部验收",
+    "note": "本轮未执行客户HR、财务、工头、员工分角色培训或异常场景签收；自动化测试不等于培训完成。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/screenshots-review.md"
+    ]
+  },
+  "OPS-003": {
+    "status": "待外部验收",
+    "note": "历史隔离恢复演练有记录；生产D1/R2、权限、监控、责任和客户交接未在本轮验收。",
+    "evidence": ["docs/full-acceptance-2026-10-28/backend/restore/README.md"]
+  },
+  "OPS-004": {
+    "status": "待验证",
+    "note": "截图S32是历史商业补助说明，不是功能完成或当前资格证明；本轮未开展现行政策和客户资格核验。",
+    "evidence": [
+      "docs/requirements-acceptance-2026-10-29/screenshots-review.md"
+    ]
+  }
+}

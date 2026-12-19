@@ -1,0 +1,32 @@
+{
+  "synthetic": true,
+  "productCodeBase": "68189ef4",
+  "database": "isolated copy of synthetic SQLite; prior data retained",
+  "client": "in-app browser, Chinese desktop",
+  "setup": "two employees, employment, policies and previous periods pre-seeded",
+  "observedUi": [
+    "opened company payroll precheck",
+    "selected two employees and completed read-only previews",
+    "created two-item batch",
+    "reloaded own batch and reviewed first employee sources and amount",
+    "confirmed and created first draft",
+    "cancelled batch with reason and acknowledgment",
+    "first item remained draft, second item displayed cancelled"
+  ],
+  "databaseChecks": {
+    "batchCancelled": true,
+    "batchItemCount": 2,
+    "newPeriodPayrollCount": 1,
+    "newPayrollBelongsToFirstItem": true,
+    "status": "draft",
+    "grossCents": 150000,
+    "paidCents": 0,
+    "paymentCount": 0
+  },
+  "limitations": [
+    "one synthetic company, no concurrent source change",
+    "not an approval, salary payment, bank export or all-employee batch",
+    "no Android management interface, actual data, other languages or real network failure",
+    "fixture began with two earlier synthetic payroll drafts"
+  ]
+}

@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+const dir='work/m2c3e/android';
+const state=JSON.parse(readFileSync(`${dir}/fixture-private.json`,'utf8'));
+const cases=JSON.parse(readFileSync(`${dir}/cases.json`,'utf8'));
+const company=state.companies.android;
+assert.equal(state.base,'http://127.0.0.1:3158');
+assert.equal(company.companyId,cases.companyId); assert.equal(company.seedReady,true);
+const hash=value=>createHash('sha256').update(value).digest('hex');
+async function get(path){
+ const response=await fetch(`${state.base}/api/hr/${path}`,{headers:{Origin:state.base,Cookie:state.accounts.employee.cookie,'X-HR-Locale':'en'},signal:AbortSignal.timeout(30000)});
+ const json=await response.json();assert.ok(response.ok&&json.code===0,`Readback HTTP ${response.status}`);return json.data;
+}
+const page=await get(`mobile/leave?companyId=${company.companyId}&scope=mine&page=1&pageSize=50`);
+assert.equal(page.total,4); assert.equal(page.items.length,4);
+const records=[];
+for(const locale of ['zh','en'])for(const phase of ['leave','recovery']){
+ const input=cases.applications[locale][phase];
+ const matches=page.items.filter(row=>row.startOn===input.startOn&&row.endOn===input.endOn);
+ assert.equal(matches.length,1,'Exactly one business request per actual native scenario');
+ const row=matches[0];assert.equal(row.status,phase==='leave'?'cancelled':'pending');
+ assert.equal(row.durationMinutes,540);assert.ok(row.funding==null);assert.equal(row.dayExplanations.length,2);
+ records.push({locale,phase,idHash:hash(row.id),startOn:row.startOn,endOn:row.endOn,status:row.status,durationMinutes:row.durationMinutes,funding:null,dayExplanationCount:2});
+}
+const balances=await get(`leave-management?companyId=${company.companyId}&view=balances&year=2026`);
+const balance=balances.items.find(item=>item.policyId===cases.managedPolicyId);
+assert.ok(balance);assert.equal(balance.adjustedMinutes,10800);assert.equal(balance.reservedMinutes,1080);assert.equal(balance.usedMinutes,0);assert.equal(balance.availableMinutes,9720);
+const proof={status:'passed',serverCandidate:state.serverCandidate,hostPort:3158,scope:'Independent employee-authenticated GET after actual native actions; no mutation',totalRequests:page.total,records,balance:{adjustedMinutes:balance.adjustedMinutes,reservedMinutes:balance.reservedMinutes,usedMinutes:balance.usedMinutes,availableMinutes:balance.availableMinutes}};
+writeFileSync(`${dir}/final-api-readback.json`,JSON.stringify(proof,null,2)+'\n','utf8');
+console.log(JSON.stringify({status:proof.status,totalRequests:page.total,cancelled:2,pending:2,reservedMinutes:1080,duplicateRequests:0}));

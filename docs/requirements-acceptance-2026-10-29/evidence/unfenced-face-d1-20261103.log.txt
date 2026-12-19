@@ -1,0 +1,46 @@
+✔ pending face clock discovery is tenant scoped, unambiguous and guarded against stale evidence (1824.8952ms)
+✔ multiple unresolved face clock-ins are never guessed as one provisional shift (1766.9045ms)
+✔ unapproved face clock-in can capture clock-out without creating payable time until independent review (2999.8056ms)
+✔ held face punches can be independently approved in sequence without duplicating a shift (5651.3291ms)
+✔ a concurrent approval during pending clock-out aborts the stale write without partial evidence (2316.514ms)
+✔ pending face clock-out retains evidence at its original site after access is revoked (1830.4272ms)
+✔ new company defaults to face review while older unconfigured companies retain automatic behavior (2356.7252ms)
+✔ concurrent quick-start company creation records one default face policy (215.9061ms)
+✔ company creation rolls back when default face policy cannot be written (113.6103ms)
+✔ switching face attendance to automatic requires explicit risk confirmation and audited reason (763.6936ms)
+✔ automatic face policy HTTP enforces login, role, origin and localized risk confirmation (7192.202ms)
+✔ revoking the administrator during automatic policy save leaves policy and audit unchanged (527.3382ms)
+✔ historical automatic face policy receipt remains replayable without new risk fields (351.6694ms)
+✔ face review policy isolates companies, rejects legacy bypass, and holds modern attendance (4809.5538ms)
+✔ selected multiple sites are allowed while an explicit empty selection denies new face sessions (1331.7974ms)
+✔ revocation during recognition invalidates a pending legacy clock-in without weakening payroll safety (1052.2837ms)
+✔ modern unfenced face clock-ins are held under automatic and review policies without preventing clock-out evidence (5366.7398ms)
+✔ default company sites accept legacy raw attendance without assignment and never derive unauthorized payroll drafts (1407.2852ms)
+✔ bound foreman without self-assignment closes their legacy face shift after site revocation and deactivation (1704.0275ms)
+✔ bound foreman without self-assignment closes their evidence face shift after site revocation and deactivation (1975.6848ms)
+✔ evidence path accepts unassigned default site and keeps GPS and identity results separate (1094.5249ms)
+✔ face sessions reject foreign or invented sites and inactive sites before inference (895.567ms)
+✔ required location is checked at session creation for missing, denied, stale, low accuracy and outside fixes (1359.587ms)
+✔ session location evidence captured for a different employee is rejected before a session exists (1034.386ms)
+✔ an evidence-bearing unfenced session cannot downgrade to legacy verification (971.3608ms)
+✔ omitting final location evidence cannot bypass a configured fence after a valid session (681.1588ms)
+✔ site deactivation during provider inference prevents a legacy clock-in commit (646.7483ms)
+✔ session atomic guard detects site deactivation after preparation but before insertion (376.9376ms)
+✔ stopped original site still closes a long cross-midnight unassigned shift; switching sites is denied (1540.6036ms)
+✔ final GPS evidence is re-evaluated and held separately even after an initially valid session (1325.2867ms)
+✔ revocation during face recognition retains raw evidence for review without starting a clock or payroll input (1114.8318ms)
+✔ held face clock-in requires independent correction before the same shift can close (2632.5601ms)
+✔ a GPS fix that expires after session creation cannot use a backdated capture time at final verification (1033.0731ms)
+✔ final legacy atomic guard rejects revocation after preparation without partial writes (1050.8275ms)
+✔ final evidence atomic guard rejects revocation after preparation without partial writes (1247.9677ms)
+✔ face policy changes after legacy preparation abort without a partial clock (772.9812ms)
+✔ face policy changes after evidence preparation abort without a partial clock (1148.8798ms)
+✔ policy changed from review to automatic during preparation does not silently apply the old decision (1165.3703ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 83317.2765

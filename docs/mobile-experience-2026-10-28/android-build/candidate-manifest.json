@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "scope": "Non-final and reused evidence, never substituted for the final r6 build",
+  "stages": [
+    {
+      "name": "r1",
+      "status": "failed",
+      "reason": "Local Java loopback environment failure"
+    },
+    {
+      "name": "r2",
+      "status": "failed",
+      "reason": "Payroll Int/String compile mismatch"
+    },
+    {
+      "name": "r3",
+      "status": "failed",
+      "reason": "4 of 349 JVM tests failed: mock HTTP host localhost outside debug HTTP allowlist"
+    },
+    {
+      "name": "r4",
+      "status": "superseded",
+      "reuse": "Only ThemeMode/ThemePreferences process force-stop persistence; native wrapper not present yet"
+    },
+    {
+      "name": "r5",
+      "status": "not final despite completed tasks",
+      "reason": "5 source input files changed between captured before/after manifests"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "app-debug-androidTest-r4.apk",
+      "source": "work/mobile-native-v15/app-debug-androidTest-r4.apk",
+      "bytes": 1878158,
+      "sha256": "8fd7c82209eed962c1adfcd83e899136f343473c27e1aefded8dd5cfaa026f3b",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-debug-androidTest-r5.apk",
+      "source": "work/mobile-native-v15/app-debug-androidTest-r5.apk",
+      "bytes": 1878158,
+      "sha256": "8fd7c82209eed962c1adfcd83e899136f343473c27e1aefded8dd5cfaa026f3b",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-debug-r4.apk",
+      "source": "work/mobile-native-v15/app-debug-r4.apk",
+      "bytes": 19533858,
+      "sha256": "7f0fc29121b0c8b250968daed1cadb4691373df83b3dd74eb36e9855ba74628b",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-debug-r5.apk",
+      "source": "work/mobile-native-v15/app-debug-r5.apk",
+      "bytes": 20300164,
+      "sha256": "93ba47e235f9d7c83c6d4c70740df9f62b21fee9449f6244676dbbb1fe2b4d5d",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    },
+    {
+      "name": "app-release-unsigned-r5.apk",
+      "source": "work/mobile-native-v15/app-release-unsigned-r5.apk",
+      "bytes": 5464142,
+      "sha256": "411404243adbddae8f9f57f787955c0ab3b8e7beb7c365f9747b6fa2b315116e",
+      "archivePolicy": "not copied; local binary retained outside public evidence"
+    }
+  ],
+  "files": [
+    {
+      "path": "candidates/failures/android-debug-build.txt",
+      "category": "candidate-failed",
+      "source": "work/mobile-native-v15/android-debug-build.log",
+      "bytes": 556,
+      "sha256": "1f91081da6597308b5acbf5732feb42618adcb6c1885b50d4811599cb575765d",
+      "sourceSha256": "1f91081da6597308b5acbf5732feb42618adcb6c1885b50d4811599cb575765d",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "candidates/failures/android-debug-build-r2.txt",
+      "category": "candidate-failed",
+      "source": "work/mobile-native-v15/android-debug-build-r2.log",
+      "bytes": 4488,
+      "sha256": "140a01c76e68f8b39be98f29bf2b0d4fd396cb542af1f17146b369c5c628c51d",
+      "sourceSha256": "140a01c76e68f8b39be98f29bf2b0d4fd396cb542af1f17146b369c5c628c51d",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "candidates/failures/android-debug-build-r3.txt",
+      "category": "candidate-failed",
+      "source": "work/mobile-native-v15/android-debug-build-r3.log",
+      "bytes": 8039,
+      "sha256": "c9426f29025c1013e3a2d996a3446128da6614e53cf92ab21912ae875e1513b6",
+      "sourceSha256": "c9426f29025c1013e3a2d996a3446128da6614e53cf92ab21912ae875e1513b6",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "candidates/failures/r3-EmployeeLoginContractTest.xml",
+      "category": "candidate-failed",
+      "source": "work/mobile-native-v15/r3-junit/TEST-com.workpasshub.android.EmployeeLoginContractTest.xml",
+      "bytes": 20472,
+      "sha256": "2b50cb367bbf6554a458d9f4da24655e21b438cfb5a1b6cb832e074cdc3bf7c6",
+      "sourceSha256": "2b50cb367bbf6554a458d9f4da24655e21b438cfb5a1b6cb832e074cdc3bf7c6",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/android-debug-build-r4.txt",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/android-debug-build-r4.log",
+      "bytes": 5418,
+      "sha256": "59e8441912fe3e4839f6569eddd180f3e5de24b3c927f197e7bfe84b4b40cb02",
+      "sourceSha256": "59e8441912fe3e4839f6569eddd180f3e5de24b3c927f197e7bfe84b4b40cb02",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "reused-r4/debug-result-r4.json",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/debug-result-r4.json",
+      "bytes": 141,
+      "sha256": "e38f71e4df08a72f08451cb3445ac8d4ebdd113190571bdf35802da7af4bc901",
+      "sourceSha256": "e38f71e4df08a72f08451cb3445ac8d4ebdd113190571bdf35802da7af4bc901",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/build-inputs-before-r4.json",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/build-inputs-before-r4.json",
+      "bytes": 55469,
+      "sha256": "e707e4674320c3b38ef94f3e33fca2460b571b7610bc43cc96b862ccc0391baa",
+      "sourceSha256": "e707e4674320c3b38ef94f3e33fca2460b571b7610bc43cc96b862ccc0391baa",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/build-inputs-after-r4.json",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/build-inputs-after-r4.json",
+      "bytes": 55469,
+      "sha256": "e707e4674320c3b38ef94f3e33fca2460b571b7610bc43cc96b862ccc0391baa",
+      "sourceSha256": "e707e4674320c3b38ef94f3e33fca2460b571b7610bc43cc96b862ccc0391baa",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/process-restart-proof.json",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/theme-api26/process-restart-proof.json",
+      "bytes": 676,
+      "sha256": "45424d98d729f93054f76d9cbfcbf93feb8351be9cf8864996c6548558cc97bd",
+      "sourceSha256": "45424d98d729f93054f76d9cbfcbf93feb8351be9cf8864996c6548558cc97bd",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/persistence-before.xml",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/theme-api26/persistence-before.xml",
+      "bytes": 8726,
+      "sha256": "fa0e6e7d853160ab272e6eebaa1f84a3b296a5651d72d07aa67827eb8cbd25c7",
+      "sourceSha256": "fa0e6e7d853160ab272e6eebaa1f84a3b296a5651d72d07aa67827eb8cbd25c7",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/persistence-options.xml",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/theme-api26/persistence-options.xml",
+      "bytes": 7958,
+      "sha256": "eb157b6536539cda011c205f1130645a12eb505d015168865a4294e8889efba3",
+      "sourceSha256": "eb157b6536539cda011c205f1130645a12eb505d015168865a4294e8889efba3",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/persistence-restarted.xml",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/theme-api26/persistence-restarted.xml",
+      "bytes": 8713,
+      "sha256": "4bd80c0a2f3d1a0a2d0533f90519cb3836a6079c1922c2bd6283541cb2f2ae42",
+      "sourceSha256": "4bd80c0a2f3d1a0a2d0533f90519cb3836a6079c1922c2bd6283541cb2f2ae42",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/persistence-restore-options.xml",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/theme-api26/persistence-restore-options.xml",
+      "bytes": 7958,
+      "sha256": "893c810825cc017ba9c067747d681dcc7c112266cf3db5a50b580a5047482e65",
+      "sourceSha256": "893c810825cc017ba9c067747d681dcc7c112266cf3db5a50b580a5047482e65",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/persistence-restored.xml",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/theme-api26/persistence-restored.xml",
+      "bytes": 8727,
+      "sha256": "24e86744e490497687c016c97be58843b53667f88e79f86611b9875f688539e3",
+      "sourceSha256": "24e86744e490497687c016c97be58843b53667f88e79f86611b9875f688539e3",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "reused-r4/persistence-restarted-keyboard-closed.png",
+      "category": "candidate-r4-reused-persistence",
+      "source": "work/mobile-native-v15/theme-api26/persistence-restarted-keyboard-closed.png",
+      "bytes": 249383,
+      "sha256": "5c2dec21bcc8248056171196f5fa6200eb1c28df51516be9ad31385a8d4ab955",
+      "sourceSha256": "5c2dec21bcc8248056171196f5fa6200eb1c28df51516be9ad31385a8d4ab955",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "candidates/r5/android-all-build-r5.txt",
+      "category": "candidate-r5-input-changed",
+      "source": "work/mobile-native-v15/android-all-build-r5.log",
+      "bytes": 10244,
+      "sha256": "650cf95fdd1a271853b08f3516e90218381a2a1b1582fc66824b0bd9fe1db2f1",
+      "sourceSha256": "650cf95fdd1a271853b08f3516e90218381a2a1b1582fc66824b0bd9fe1db2f1",
+      "transformation": "Archive filename extension only: .log to .txt for public test transcript documents; bytes unchanged; source .log retained."
+    },
+    {
+      "path": "candidates/r5/build-inputs-before-r5.json",
+      "category": "candidate-r5-input-changed",
+      "source": "work/mobile-native-v15/build-inputs-before-r5.json",
+      "bytes": 55469,
+      "sha256": "369699b59a94304edbc7304532a062747a7669eed95153a09e74a246478725a4",
+      "sourceSha256": "369699b59a94304edbc7304532a062747a7669eed95153a09e74a246478725a4",
+      "transformation": "none; byte-identical copy"
+    },
+    {
+      "path": "candidates/r5/build-inputs-after-r5.json",
+      "category": "candidate-r5-input-changed",
+      "source": "work/mobile-native-v15/build-inputs-after-r5.json",
+      "bytes": 55469,
+      "sha256": "53bac253268088f4ae203d60d2d8f523ee71795f7a2419e8b45083ab6af061cb",
+      "sourceSha256": "53bac253268088f4ae203d60d2d8f523ee71795f7a2419e8b45083ab6af061cb",
+      "transformation": "none; byte-identical copy"
+    }
+  ]
+}

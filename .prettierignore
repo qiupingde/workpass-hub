@@ -1,0 +1,93 @@
+# Dependencies
+node_modules
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Build outputs
+.output
+out
+dist
+build
+.vercel
+.turbo
+.vinxi
+.nitro
+
+# Cache
+.cache
+*.log
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Database
+data
+*.db
+*.sqlite
+*.sqlite3
+drizzle
+
+# Generated files
+*.d.ts
+!src/**/*.d.ts
+src/routeTree.gen.ts
+src/paraglide
+
+# Public assets
+public
+
+# Config files that shouldn't be formatted
+.prettierrc
+.prettierrc.*
+prettier.config.*
+
+# Other
+coverage
+.DS_Store
+
+# Agent/skill files
+.claude
+.agents
+.codex
+.cursor
+
+# shadcn/ui components (auto-generated)
+src/components/ui
+# Preserve exact bytes of captured Android build-input evidence.
+docs/hr-m2c3c-2026-10-27/android/compiled-inputs.json
+docs/hr-m2c3c-2026-10-27/android/instrumentation-inputs.json
+# Preserve exact captured results and input-manifest hashes for this batch.
+docs/hr-m2c3d-2026-10-28/**/*.json
+# Preserve the exact C3E execution/result manifests rather than reformatting evidence.
+docs/hr-m2c3e-2026-10-28/**/*.json
+docs/hr-m2c3e-2026-10-28/root/**
+# Keep M3A captured execution manifests and historical root evidence byte-exact.
+docs/hr-m3a-2026-10-28/**/*.json
+docs/hr-m3a-2026-10-28/root/**
+docs/hr-m3a-2026-10-28/android/candidates/candidate01/README.md
+docs/hr-m3a-2026-10-28/web/development/security-review-v1.md
+docs/hr-m3a-2026-10-28/web-recovery/README.md
+# Preserve exact captured M3B1 logs, manifests, scripts and native evidence.
+docs/hr-m3b1-2026-10-28/**/*.json
+docs/hr-m3b1-2026-10-28/root/**
+docs/hr-m3b1-2026-10-28/backend/**
+docs/hr-m3b1-2026-10-28/web/**
+docs/hr-m3b1-2026-10-28/web-recovery/**
+docs/hr-m3b1-2026-10-28/android/**
+# Preserve exact M3B2 execution evidence, input manifests and native screenshots.
+docs/hr-m3b2-2026-10-28/**/*.json
+docs/hr-m3b2-2026-10-28/root/**
+docs/hr-m3b2-2026-10-28/backend/**
+docs/hr-m3b2-2026-10-28/web/**
+docs/hr-m3b2-2026-10-28/android/**
+# These QA proxies are byte-pinned inputs of the archived fault-injection runs.
+mobile/android/qa/m3b2-drop-response-proxy.cjs
+mobile/android/qa/m3b2-read-network-proxy.cjs
+# Preserve original execution evidence and manifests for the full acceptance batch.
+docs/full-acceptance-2026-10-28/**
+docs/ui-polish-2026-10-28/**
+docs/mobile-experience-2026-10-28/**
+docs/i18n-visual-2026-10-28/**

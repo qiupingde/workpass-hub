@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createClient } from '@libsql/client';
+
+const apply = process.argv.includes('--apply');
+assert.ok(apply || process.argv.includes('--probe'), 'Choose --probe or --apply explicitly');
+assert.equal(process.env.DATABASE_PROVIDER, 'sqlite');
+assert.ok(process.env.DATABASE_URL?.startsWith('file:'));
+const migration = await readFile('migrations/d1/0009_work_quantities.sql', 'utf8');
+const statements = migration.split('--> statement-breakpoint').map((s) => s.replace(/^--.*$/gm, '').trim()).filter(Boolean);
+const expected = ['hr_work_adjustment_policy', 'hr_work_allowance_policy', 'hr_work_quantity_claim', 'hr_work_quantity_line', 'hr_work_quantity_statement'];
+assert.equal(statements.length, 13);
+assert.ok(statements.every((s) => /^CREATE (?:UNIQUE )?(?:TABLE|INDEX) `hr_work_(?:adjustment|allowance|quantity)_[a-z_]+`/.test(s)), 'Only reviewed additive C3B DDL is permitted');
+assert.equal(statements.filter((s) => /^CREATE TABLE/.test(s)).length, 5);
+const digest = (value) => createHash('sha256').update(value).digest('hex');
+const quote = (value) => '"' + value.replaceAll('"', '""') + '"';
+const stable = (value) => JSON.stringify(value, (_, item) => typeof item === 'bigint' ? item.toString() : item instanceof ArrayBuffer ? Buffer.from(item).toString('hex') : item);
+await mkdir('work/m2c3b/backups', { recursive: true });
+const original = createClient({ url: process.env.DATABASE_URL });
+const copyPath = resolve('work/m2c3b/backups', `${apply ? 'pre-0009' : 'probe-0009'}-${Date.now()}.db`);
+await original.execute({ sql: 'VACUUM INTO ?', args: [copyPath] });
+const client = apply ? original : createClient({ url: `file:${copyPath.replaceAll('\\', '/')}` });
+try {
+  const tables = (await client.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")).rows.map((r) => String(r.name));
+  assert.ok(expected.every((table) => !tables.includes(table)), 'C3B tables already exist; refusing to reapply');
+  assert.ok(tables.includes('hr_work_limit_policy') && tables.includes('hr_work_limit_day_revision'));
+  assert.equal((await client.execute('PRAGMA foreign_key_check')).rows.length, 0);
+  async function snapshot() {
+    const result = {};
+    for (const table of tables) {
+      const rows = (await client.execute(`SELECT * FROM ${quote(table)}`)).rows.map((row) => stable(Object.fromEntries(Object.entries(row)))).sort();
+      result[table] = { count: rows.length, sha256: digest(rows.join('\n')) };
+    }
+    return result;
+  }
+  const before = await snapshot();
+  await client.batch(statements, 'write');
+  assert.deepEqual(await snapshot(), before, 'Every preexisting column value must be unchanged');
+  assert.equal((await client.execute('PRAGMA foreign_key_check')).rows.length, 0);
+  for (const table of expected) assert.equal(Number((await client.execute(`SELECT count(*) n FROM ${quote(table)}`)).rows[0].n), 0);
+  const report = { status: 'passed', mode: apply ? 'local-applied' : 'isolated-copy-probe', migrationSha256: digest(migration),
+    statements: statements.length, existingTableCount: tables.length, newTables: expected,
+    newTablesEmpty: true, foreignKeyViolations: 0, backupCreated: true, productionDeployment: false, preserved: before };
+  await writeFile(`work/m2c3b/${apply ? 'local-migration' : 'migration-probe'}.json`, JSON.stringify(report, null, 2));
+  const { preserved, ...safe } = report;
+  console.log(JSON.stringify(safe));
+} finally {
+  client.close();
+  if (!apply) original.close();
+}

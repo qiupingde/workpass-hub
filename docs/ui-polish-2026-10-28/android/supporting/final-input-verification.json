@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-10-28T08:55:57.360267+00:00",
+  "results": [
+    {
+      "stage": "main04",
+      "manifest": "compiled-inputs.json",
+      "files": 113,
+      "unchanged": true
+    },
+    {
+      "stage": "main04",
+      "manifest": "jvm-inputs.json",
+      "files": 27,
+      "unchanged": true
+    },
+    {
+      "stage": "native12",
+      "manifest": "compiled-inputs.json",
+      "files": 113,
+      "unchanged": true
+    },
+    {
+      "stage": "native12",
+      "manifest": "jvm-inputs.json",
+      "files": 27,
+      "unchanged": true
+    },
+    {
+      "stage": "native12",
+      "manifest": "instrumentation-inputs.json",
+      "files": 37,
+      "unchanged": true
+    }
+  ],
+  "note": "main04 bundled instrumentation was intermediate; final test-only native12 inputs are tracked separately. No runtime source change after main04."
+}

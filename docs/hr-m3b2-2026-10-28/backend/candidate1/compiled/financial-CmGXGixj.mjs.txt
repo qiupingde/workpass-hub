@@ -1,0 +1,393 @@
+import { r as __exportAll } from "../_runtime.mjs";
+import { n as __exportAll$1 } from "./chunk-B-1-B7_t.mjs";
+import { Ir as array, Jr as number, Yr as object, ei as string } from "../_libs/modelcontextprotocol__core+zod.mjs";
+import { F as sql, b as and, x as eq } from "../_libs/drizzle-orm+[...].mjs";
+import { Dt as hrPayrollObligationEvent, Et as hrPayrollObligation, St as hrPayrollCashReturn, g as hrAllocation, kt as hrPayrollPaymentItem, l as db, mt as hrPayroll, pt as hrPayment, wt as hrPayrollLineage } from "./schema-CP3E4UeH.mjs";
+import { l as getUuid } from "./service-BNKXv3Am.mjs";
+import { K as payrollGuard, M as boundedJson, R as hash, Z as setCondition, _ as normalizeObligations, et as HrError, n as CHANGED_ADJUSTMENT, r as INVALID, t as BANK_BLOCKED } from "./math-UcerGfH7.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/read-batch-GgTl5IrD.js
+/** Independent flat SELECT builders with distinct SQL output column names only.
+* D1 batch object results cannot preserve duplicate column names from joined
+* nested projections; those must use the ordinary query path instead.
+* SQLite/D1 execute one read batch; this
+* never substitutes for atomic() and its guards when any state is written. */
+async function readBatch(queries) {
+	const q = db();
+	return typeof q.batch === "function" ? await q.batch(queries) : await Promise.all(queries);
+}
+//#endregion
+//#region node_modules/.nitro/vite/services/ssr/assets/financial-CmGXGixj.js
+var financial_CmGXGixj_exports = /* @__PURE__ */ __exportAll({
+	a: () => financial_exports,
+	c: () => net,
+	d: () => unavailableSettlement,
+	i: () => currentObligation,
+	l: () => prepareCashTransition,
+	n: () => assertUnadopted,
+	o: () => findLineage,
+	r: () => captureSettlement,
+	s: () => immutableOriginalGuard,
+	t: () => applySettlementTransition,
+	u: () => settlementDto
+});
+var financial_exports = /* @__PURE__ */ __exportAll$1({
+	applySettlementTransition: () => applySettlementTransition,
+	assertUnadopted: () => assertUnadopted,
+	captureSettlement: () => captureSettlement,
+	currentObligation: () => currentObligation,
+	findLineage: () => findLineage,
+	immutableMessage: () => immutableMessage,
+	immutableOriginalGuard: () => immutableOriginalGuard,
+	net: () => net,
+	obligationFields: () => obligationFields,
+	prepareCashTransition: () => prepareCashTransition,
+	prepareLegacyAdjustmentWrite: () => prepareLegacyAdjustmentWrite,
+	settlementDto: () => settlementDto,
+	unadoptedCondition: () => unadoptedCondition,
+	unavailableSettlement: () => unavailableSettlement
+});
+var obligationFields = [
+	"id",
+	"lineageId",
+	"payrollId",
+	"caseId",
+	"sequence",
+	"balanceCents",
+	"releasedCents",
+	"version"
+];
+var payrollFields = [
+	"id",
+	"personId",
+	"status",
+	"version",
+	"grossCents",
+	"otherDeductionsCents",
+	"allocatedCents",
+	"paidCents",
+	"bankReservedCents",
+	"adjustmentCaseId"
+];
+var immutableMessage = "This payroll is adopted by an approved adjustment and cannot be changed or voided.";
+var net = (p) => p.grossCents - p.otherDeductionsCents - p.allocatedCents;
+function unadoptedCondition(ctx, payrollId) {
+	return sql`not exists(select 1 from ${hrPayrollLineage} where ${hrPayrollLineage.companyId}=${ctx.companyId} and ${hrPayrollLineage.originalPayrollId}=${payrollId}) and not exists(select 1 from ${hrPayroll} where ${hrPayroll.id}=${payrollId} and ${hrPayroll.companyId}=${ctx.companyId} and ${hrPayroll.adjustmentCaseId} is not null)`;
+}
+function immutableOriginalGuard(ctx, payrollId) {
+	return payrollGuard(ctx, unadoptedCondition(ctx, payrollId), immutableMessage);
+}
+async function assertUnadopted(ctx, payrollId) {
+	const [r] = await db().select({ id: hrPayroll.id }).from(hrPayroll).where(and(eq(hrPayroll.companyId, ctx.companyId), eq(hrPayroll.id, payrollId), unadoptedCondition(ctx, payrollId)));
+	if (!r) throw new HrError(immutableMessage, 409);
+}
+async function findLineage(ctx, payrollId) {
+	const [l] = await db().select().from(hrPayrollLineage).where(sql`${hrPayrollLineage.companyId}=${ctx.companyId} and (${hrPayrollLineage.originalPayrollId}=${payrollId} or ${hrPayrollLineage.id} in(select ${hrPayrollObligation.lineageId} from ${hrPayrollObligation} where ${hrPayrollObligation.companyId}=${ctx.companyId} and ${hrPayrollObligation.payrollId}=${payrollId}))`);
+	return l;
+}
+async function captureSettlement(ctx, lineage) {
+	const ow = and(eq(hrPayrollObligation.companyId, ctx.companyId), eq(hrPayrollObligation.lineageId, lineage.id));
+	const pw = sql`${hrPayroll.companyId}=${ctx.companyId} and ${hrPayroll.id} in(select ${hrPayrollObligation.payrollId} from ${hrPayrollObligation} where ${ow})`;
+	const cw = sql`${hrPayment.companyId}=${ctx.companyId} and ${hrPayment.payrollId} in(select ${hrPayrollObligation.payrollId} from ${hrPayrollObligation} where ${ow})`;
+	const rw = and(eq(hrPayrollCashReturn.companyId, ctx.companyId), eq(hrPayrollCashReturn.lineageId, lineage.id));
+	const ew = and(eq(hrPayrollObligationEvent.companyId, ctx.companyId), eq(hrPayrollObligationEvent.lineageId, lineage.id));
+	const bw = sql`${hrPayrollPaymentItem.companyId}=${ctx.companyId} and ${hrPayrollPaymentItem.payrollId} in(select ${hrPayrollObligation.payrollId} from ${hrPayrollObligation} where ${ow})`;
+	const [obligations, payrolls, payments, returns, events, bankItems] = await readBatch([
+		db().select().from(hrPayrollObligation).where(ow).orderBy(hrPayrollObligation.sequence),
+		db().select().from(hrPayroll).where(pw).orderBy(hrPayroll.id),
+		db().select().from(hrPayment).where(cw).orderBy(hrPayment.id),
+		db().select().from(hrPayrollCashReturn).where(rw).orderBy(hrPayrollCashReturn.id),
+		db().select().from(hrPayrollObligationEvent).where(ew).orderBy(hrPayrollObligationEvent.lineageVersion),
+		db().select().from(hrPayrollPaymentItem).where(bw).orderBy(hrPayrollPaymentItem.id)
+	]);
+	if (!obligations.length || obligations.length > 250 || payrolls.length !== obligations.length || !obligations.some((o) => o.payrollId === lineage.originalPayrollId && o.sequence === 0) || obligations.some((o) => o.personId !== lineage.personId) || payments.some((p) => p.personId !== lineage.personId || p.currency !== "SGD") || returns.some((r) => r.personId !== lineage.personId) || bankItems.some((b) => b.personId !== lineage.personId) || payrolls.some((p) => p.personId !== lineage.personId || p.status !== "approved" || p.currency !== "SGD")) throw new HrError(INVALID, 409);
+	for (const p of payrolls) {
+		const o = obligations.find((o) => o.payrollId === p.id);
+		const paid = payments.filter((x) => x.payrollId === p.id && x.kind === "payroll_payment" && x.status === "posted").reduce((n, x) => n + x.amountCents, 0);
+		if (paid !== p.paidCents || bankItems.filter((b) => b.payrollId === p.id && b.status === "reserved").reduce((n, b) => n + b.amountCents, 0) !== p.bankReservedCents || o.balanceCents < 0 || o.balanceCents > net(p) - paid || p.bankReservedCents > o.balanceCents || (p.id === lineage.originalPayrollId ? p.allocatedCents !== lineage.settledAdvanceCents : p.allocatedCents !== 0 || p.adjustmentCaseId !== o.caseId)) throw new HrError(INVALID, 409);
+	}
+	const returned = returns.filter((r) => r.kind === "cash_return" && r.status === "posted").reduce((n, r) => n + r.amountCents, 0);
+	const paid = payrolls.reduce((n, p) => n + p.paidCents, 0), bankReserved = payrolls.reduce((n, p) => n + p.bankReservedCents, 0), payable = obligations.reduce((n, o) => n + o.balanceCents, 0), target = lineage.earnedCents - lineage.settledAdvanceCents, netCash = paid - returned;
+	if (returned !== lineage.returnedCents || target !== netCash + payable - lineage.recoverableCents || payable > 0 && lineage.recoverableCents > 0 || bankReserved > payable) throw new HrError(INVALID, 409);
+	const point = {
+		earnedCents: lineage.earnedCents,
+		settledAdvanceCents: lineage.settledAdvanceCents,
+		targetNetCents: target,
+		paidCents: paid,
+		returnedCents: returned,
+		netCashCents: netCash,
+		payableCents: payable,
+		bankReservedCents: bankReserved,
+		recoverableCents: lineage.recoverableCents,
+		obligations: obligations.map((o) => ({
+			id: o.id,
+			payrollId: o.payrollId,
+			balanceCents: o.balanceCents,
+			releasedCents: o.releasedCents
+		}))
+	};
+	const whole = number().int().min(0).max(31e8), money = number().int().min(-31e8).max(31e8);
+	const pointSchema = object({
+		earnedCents: whole,
+		settledAdvanceCents: whole,
+		targetNetCents: money,
+		paidCents: whole,
+		returnedCents: whole,
+		netCashCents: money,
+		payableCents: whole,
+		bankReservedCents: whole,
+		recoverableCents: whole,
+		obligations: array(object({
+			id: string(),
+			payrollId: string(),
+			balanceCents: whole,
+			releasedCents: whole
+		}).strict()).min(1).max(250)
+	}).strict();
+	let previousAfter;
+	try {
+		if (events.length !== lineage.version) throw Error();
+		for (let i = 0; i < events.length; i++) {
+			const event = events[i], before = pointSchema.parse(JSON.parse(event.beforeJson)), after = pointSchema.parse(JSON.parse(event.afterJson));
+			if (event.personId !== lineage.personId || event.lineageVersion !== i + 1 || i === 0 && event.kind !== "revaluation" || i > 0 && hash(before) !== hash(previousAfter)) throw Error();
+			for (const p of [before, after]) if (p.earnedCents - p.settledAdvanceCents !== p.targetNetCents || p.paidCents - p.returnedCents !== p.netCashCents || p.targetNetCents !== p.netCashCents + p.payableCents - p.recoverableCents || p.payableCents > 0 && p.recoverableCents > 0 || p.bankReservedCents > p.payableCents || p.settledAdvanceCents !== lineage.settledAdvanceCents || p.obligations.reduce((n, o) => n + o.balanceCents, 0) !== p.payableCents || new Set(p.obligations.map((o) => o.id)).size !== p.obligations.length) throw Error();
+			previousAfter = after;
+		}
+		if (hash(previousAfter) !== hash(point)) throw Error();
+	} catch {
+		throw new HrError(INVALID, 409);
+	}
+	return {
+		lineage,
+		obligations,
+		payrolls,
+		payments,
+		returns,
+		point,
+		guards: () => [
+			payrollGuard(ctx, setCondition(hrPayrollObligationEvent, ew, events, [
+				"id",
+				"personId",
+				"lineageVersion",
+				"kind",
+				"referenceId",
+				"beforeJson",
+				"afterJson"
+			]), CHANGED_ADJUSTMENT),
+			payrollGuard(ctx, setCondition(hrPayrollPaymentItem, bw, bankItems, [
+				"id",
+				"personId",
+				"version",
+				"status",
+				"amountCents",
+				"paymentId"
+			]), CHANGED_ADJUSTMENT),
+			payrollGuard(ctx, sql`exists(select 1 from ${hrPayrollLineage} where ${hrPayrollLineage.id}=${lineage.id} and ${hrPayrollLineage.companyId}=${ctx.companyId} and ${hrPayrollLineage.version}=${lineage.version})`, CHANGED_ADJUSTMENT),
+			payrollGuard(ctx, setCondition(hrPayrollObligation, ow, obligations, obligationFields), CHANGED_ADJUSTMENT),
+			payrollGuard(ctx, setCondition(hrPayroll, pw, payrolls, payrollFields), CHANGED_ADJUSTMENT),
+			payrollGuard(ctx, setCondition(hrPayment, cw, payments, [
+				"id",
+				"version",
+				"kind",
+				"status",
+				"amountCents",
+				"payrollId",
+				"reversesPaymentId"
+			]), CHANGED_ADJUSTMENT),
+			payrollGuard(ctx, setCondition(hrPayrollCashReturn, rw, returns, [
+				"id",
+				"version",
+				"status",
+				"kind",
+				"amountCents",
+				"reversesId"
+			]), CHANGED_ADJUSTMENT)
+		]
+	};
+}
+function settlementDto(s, ctx) {
+	return {
+		availability: "available",
+		observedAt: Date.now(),
+		earnedCents: s.point.earnedCents,
+		settledAdvanceCents: s.point.settledAdvanceCents,
+		targetNetCents: s.point.targetNetCents,
+		paidCents: s.point.paidCents,
+		returnedCents: s.point.returnedCents,
+		netCashCents: s.point.netCashCents,
+		payableCents: s.point.payableCents,
+		bankReservedCents: s.point.bankReservedCents,
+		availableToPayCents: s.point.payableCents - s.point.bankReservedCents,
+		recoverableCents: s.point.recoverableCents,
+		version: s.lineage.version,
+		canRecordReturn: ctx.permissions.includes("payment.write") && s.point.recoverableCents > 0
+	};
+}
+function unavailableSettlement() {
+	return {
+		availability: "unavailable",
+		observedAt: Date.now(),
+		earnedCents: null,
+		settledAdvanceCents: null,
+		targetNetCents: null,
+		paidCents: null,
+		returnedCents: null,
+		netCashCents: null,
+		payableCents: null,
+		bankReservedCents: null,
+		availableToPayCents: null,
+		recoverableCents: null,
+		version: null,
+		canRecordReturn: false
+	};
+}
+/** Called before legacy cash/bank writes; every absence and full lineage set is guarded atomically. */
+async function prepareCashTransition(ctx, changes, kind, referenceId) {
+	const groups = /* @__PURE__ */ new Map();
+	const absence = [];
+	for (const change of changes) {
+		const l = await findLineage(ctx, change.payrollId);
+		if (!l) {
+			absence.push(payrollGuard(ctx, sql`not exists(select 1 from ${hrPayrollLineage} where ${hrPayrollLineage.companyId}=${ctx.companyId} and ${hrPayrollLineage.originalPayrollId}=${change.payrollId}) and not exists(select 1 from ${hrPayrollObligation} where ${hrPayrollObligation.companyId}=${ctx.companyId} and ${hrPayrollObligation.payrollId}=${change.payrollId})`, CHANGED_ADJUSTMENT));
+			continue;
+		}
+		const g = groups.get(l.id) ?? {
+			lineage: l,
+			changes: []
+		};
+		g.changes.push(change);
+		groups.set(l.id, g);
+	}
+	const plans = [];
+	for (const g of groups.values()) {
+		const s = await captureSettlement(ctx, g.lineage);
+		if (g.changes.some((c) => c.paidDelta < 0) && s.point.bankReservedCents > 0) throw new HrError(BANK_BLOCKED, 409);
+		const nextPayrolls = s.payrolls.map((p) => {
+			const c = g.changes.filter((c) => c.payrollId === p.id).reduce((v, c) => ({
+				paidDelta: v.paidDelta + c.paidDelta,
+				reservedDelta: v.reservedDelta + c.reservedDelta
+			}), {
+				paidDelta: 0,
+				reservedDelta: 0
+			});
+			return {
+				...p,
+				paidCents: p.paidCents + c.paidDelta,
+				bankReservedCents: p.bankReservedCents + c.reservedDelta,
+				paidDelta: c.paidDelta
+			};
+		});
+		const input = s.obligations.map((o) => {
+			const p = nextPayrolls.find((p) => p.id === o.payrollId);
+			if (p.paidCents < 0 || p.bankReservedCents < 0) throw new HrError(CHANGED_ADJUSTMENT, 409);
+			const balance = o.balanceCents - Math.max(0, p.paidDelta);
+			if (balance < 0 || p.paidDelta >= 0 && p.bankReservedCents > balance) throw new HrError("Payment exceeds the current unpaid obligation.", 409);
+			return {
+				id: o.id,
+				sequence: o.sequence,
+				balanceCents: balance,
+				capacityCents: net(p) - p.paidCents
+			};
+		});
+		const paid = nextPayrolls.reduce((n, p) => n + p.paidCents, 0), bank = nextPayrolls.reduce((n, p) => n + p.bankReservedCents, 0), balanced = normalizeObligations(s.point.targetNetCents, paid - s.point.returnedCents, input, bank);
+		if (balanced.unallocatedCents || nextPayrolls.some((p) => p.bankReservedCents > balanced.balances.find((b) => b.id === s.obligations.find((o) => o.payrollId === p.id).id).balanceCents)) throw new HrError("Original bank instruction exceeds the current payable obligation.", 409);
+		plans.push({
+			s,
+			balances: balanced,
+			point: {
+				...s.point,
+				paidCents: paid,
+				netCashCents: paid - s.point.returnedCents,
+				bankReservedCents: bank,
+				payableCents: balanced.payable,
+				recoverableCents: balanced.recoverable,
+				obligations: s.obligations.map((o) => ({
+					...s.point.obligations.find((x) => x.id === o.id),
+					balanceCents: balanced.balances.find((b) => b.id === o.id).balanceCents
+				}))
+			}
+		});
+	}
+	return {
+		before: () => [...absence, ...plans.flatMap((p) => p.s.guards())],
+		after: (q) => plans.flatMap((p) => applySettlementTransition(q, ctx, p.s, p.balances, p.point, kind, referenceId))
+	};
+}
+function applySettlementTransition(q, ctx, s, balanced, point, kind, referenceId) {
+	return [
+		...s.obligations.map((o) => {
+			const b = balanced.balances.find((b) => b.id === o.id);
+			return q.update(hrPayrollObligation).set({
+				balanceCents: b.balanceCents,
+				version: o.version + 1,
+				updatedAt: Date.now()
+			}).where(eq(hrPayrollObligation.id, o.id));
+		}),
+		q.update(hrPayrollLineage).set({
+			returnedCents: point.returnedCents,
+			recoverableCents: balanced.recoverable,
+			version: s.lineage.version + 1,
+			updatedAt: Date.now()
+		}).where(eq(hrPayrollLineage.id, s.lineage.id)),
+		q.insert(hrPayrollObligationEvent).values({
+			id: getUuid(),
+			companyId: ctx.companyId,
+			personId: s.lineage.personId,
+			lineageId: s.lineage.id,
+			lineageVersion: s.lineage.version + 1,
+			kind,
+			referenceId,
+			beforeJson: boundedJson(s.point),
+			afterJson: boundedJson(point),
+			createdAt: Date.now(),
+			createdBy: ctx.userId
+		})
+	];
+}
+async function currentObligation(ctx, p) {
+	const l = await findLineage(ctx, p.id);
+	if (!l && p.adjustmentCaseId) throw new HrError(INVALID, 409);
+	if (!l) return {
+		lineage: null,
+		settlement: null,
+		balanceCents: p.status === "approved" ? net(p) - p.paidCents : 0
+	};
+	const settlement = await captureSettlement(ctx, l), o = settlement.obligations.find((o) => o.payrollId === p.id);
+	if (!o) throw new HrError(INVALID, 409);
+	return {
+		lineage: l,
+		settlement,
+		balanceCents: o.balanceCents
+	};
+}
+/** Legacy mutation integration: preserve old receipt recovery before entering this function. */
+async function prepareLegacyAdjustmentWrite(ctx, action, data, resultId) {
+	if (!action.startsWith("payment.") && !action.startsWith("payroll.")) return null;
+	let payrollId = String(data.payrollId ?? data.id ?? "");
+	if (action === "payroll.create") return null;
+	if (action === "payroll.unallocate") {
+		const [a] = await db().select().from(hrAllocation).where(and(eq(hrAllocation.companyId, ctx.companyId), eq(hrAllocation.id, String(data.id))));
+		if (!a) throw new HrError("Allocation not found.", 404);
+		payrollId = a.payrollId;
+	}
+	if (action === "payment.reverse") {
+		const [p] = await db().select().from(hrPayment).where(and(eq(hrPayment.companyId, ctx.companyId), eq(hrPayment.id, String(data.id))));
+		if (!p?.payrollId) return null;
+		return prepareCashTransition(ctx, [{
+			payrollId: p.payrollId,
+			paidDelta: -p.amountCents,
+			reservedDelta: 0
+		}], action, resultId);
+	}
+	if (action === "payment.create") return prepareCashTransition(ctx, [{
+		payrollId,
+		paidDelta: Number(data.amountCents),
+		reservedDelta: 0
+	}], action, resultId);
+	await assertUnadopted(ctx, payrollId);
+	return {
+		before: () => [immutableOriginalGuard(ctx, payrollId)],
+		after: () => []
+	};
+}
+//#endregion
+export { financial_CmGXGixj_exports as a, net as c, unavailableSettlement as d, readBatch as f, currentObligation as i, prepareCashTransition as l, assertUnadopted as n, findLineage as o, captureSettlement as r, immutableOriginalGuard as s, applySettlementTransition as t, settlementDto as u };

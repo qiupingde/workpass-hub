@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "pathBase": "repository root",
+  "baseline": "7728b4f",
+  "candidate": "candidate4",
+  "runtime": [
+    {
+      "path": "messages/en.json",
+      "sha256": "a3c62c2684b05c5d3f5f23c5f0c0aa6f360ace2b139a884b2ee0a8d8a476fa1f"
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "ea40b02299084c03b802d7f3634492715a8ee9c5dfc69fe04cba1e8f2f66f383"
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "4044884c2e298637f5a692472229790337207828395af01e125d3bafad263907"
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "sha256": "e06e8cac4cdabbc7cc6a000e9e14d81058c9667071a2aa4fc37dfe7c471a6f45"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/common.tsx",
+      "sha256": "f271ad648050af1e0d29ba66decb0d7f19c48a45edfe84dec6f96f1370fc0e38"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/company.tsx",
+      "sha256": "bde264363cd7908e15afa23a1d84991d36e1fba03fb27e66f33c464f5be6403b"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/forecast.tsx",
+      "sha256": "6d7964b535975454a0bdb519f0b250e7e90bae31a30f84c8083e25eead86a640"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/pickers.tsx",
+      "sha256": "7408ba5c7fec1f7c382a22348d04e200882d8e6b9ceb56238595802e5a9d083b"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/profiles.tsx",
+      "sha256": "e5130ca88ce9f9775ae30543bc514dda67bd02e5ac01e2c4835bbc18be49a721"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/recovery-cleanup.tsx",
+      "sha256": "9d4129191f7efc6ca8c5e36c40822d76b7c485b61263a4a18cc16a402cb49d75"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/recovery.ts",
+      "sha256": "d10c58ad7dfa2f8c01632f5ce40518a1f676ba6843ba98940f47caf763468a61"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/request-editor.tsx",
+      "sha256": "f6042f8d4167a1967dadf41a708634f0d0e1efdd64b472ad374e11ec33eb87fd"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/runs.tsx",
+      "sha256": "8bfd2de3eab0723cbf3af4755f99bd40063c4f30614aa5bbd17b1945fd9feb6b"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/skills.tsx",
+      "sha256": "34c53d585963855789b506b390767a5c46acfa4623c3ceedcdaeda0ba00189fd"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/solution.tsx",
+      "sha256": "2d7867c82abeb00f20f9e034c0e2819d7d38c484f59ab34de7ff972704e11ea1"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/use-planning.tsx",
+      "sha256": "2bec1a1d5e921847a54470a14722aa37aba1ef68f60e073877b50a1c61cd1099"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning/validation.ts",
+      "sha256": "a47ea9234e8121f4418a7ac05ea9d7d536894de0183a8d743293b627f23da424"
+    },
+    {
+      "path": "src/blocks/hr/roster-planning-workspace.tsx",
+      "sha256": "05ccb30c8e0621852955a80a43e328ca7caaa0531062341ab02e80493d2595c5"
+    },
+    {
+      "path": "src/blocks/hr/scheduling-workspace.tsx",
+      "sha256": "130b7a10d410b59c050e7a410dbf0013a6ee00baeaa3ecc99ac1d49262e37b8b"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "646310b64143b74e2ba57a1490899420083af108983ba7702a5c321a182af90e"
+    },
+    {
+      "path": "src/lib/hr-roster-planning-client.ts",
+      "sha256": "3a7b20a6ad71760c0c41ca7ef267d34b394ce67c5c059ceeebdc050d8ae787bb"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "dbc6ff6481ecbb84f122c39f978559435bea360b484d2c41bd48ba490fe45d41"
+    },
+    {
+      "path": "src/routes/hr-roster-planning.tsx",
+      "sha256": "91fddfac1ffaf03f0fe4dccd0b397cb0e6fd710a44c33aa4ca2020d2e4f337f5"
+    }
+  ],
+  "testSources": [
+    {
+      "path": "tests/hr-roster-planning-web.test.ts",
+      "sha256": "c122b082c87a8d82745a6684dc94d979f6e431b21ecfb8f938bfd544db23a7df"
+    }
+  ],
+  "testExecution": {
+    "cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "log": "root/web-client-tests-candidate4.txt"
+  },
+  "note": "Frozen source hashes are assertions, never refreshed by the artifact metadata script. Seven tests are seven node:test cases in one file; actual browser cases are reported separately."
+}

@@ -1,0 +1,67 @@
+{
+  "verifiedAt": "2026-10-27T16:19:58.708114+00:00",
+  "scope": "Exact synthetic Web company/run; SQLite URI mode=ro and query_only",
+  "companyHash": "543f6209ece2fb4e39be532732e8a13244e608877f68718d732b3b651c7c3ca9",
+  "runHash": "92a533a10e79f4a3ad1dcab121d9ce066e3178def0f7f937ff3387229a42c74c",
+  "interceptedCommands": [
+    {
+      "action": "planning.run.generate",
+      "requestKeyHash": "7464ea7f90ecc6ff4fcbd7df913b92beaf902c68c315ef0db1ec860945fb4e76",
+      "resultHash": "59c5ad77931021eaae209c01ae8b4157ef35bbd324f513bbe605373532318710",
+      "receiptCount": 1,
+      "auditCountAtResultVersion": 1,
+      "resultVersion": 4,
+      "createdAt": 1793117522321
+    },
+    {
+      "action": "planning.run.generate",
+      "requestKeyHash": "e0ccad62d8a167e9977849c6b3712c6c62a593130edc09c665bd81a9e9c91bf2",
+      "resultHash": "921a196f7a930a3e7d19acd6d03f35a99cb506e44d28f49886a351b9171e8fc2",
+      "receiptCount": 1,
+      "auditCountAtResultVersion": 1,
+      "resultVersion": 5,
+      "createdAt": 1793117762194
+    },
+    {
+      "action": "planning.run.publish",
+      "requestKeyHash": "14233d580f754ea7a5196459cec61c18577ff8cf0133c9691b495de6c76475f6",
+      "resultHash": "09f0b06ceec836162745a180723b1b875a1c56808b5ebb80fd46c93b7341c365",
+      "receiptCount": 1,
+      "auditCountAtResultVersion": 1,
+      "resultVersion": 7,
+      "createdAt": 1793117946933
+    }
+  ],
+  "run": {
+    "status": "published",
+    "version": 7,
+    "publishedAt": 1793117946932,
+    "originPlanCount": 3,
+    "publishedPlanCount": 1,
+    "cancelledPriorGenerationPlanCount": 2,
+    "itemCount": 76,
+    "materializedAssignmentCount": 76
+  },
+  "proxyLogSha256": "b3a3fabd60f5e8bf2cf5f332463e124a98ea287b2e6b846d5b4c743f37751ef9",
+  "membershipOperations": [
+    {
+      "mode": "pause",
+      "operationHash": "6fd4a34d8ea2f11fb8dd9919408c8ae46dcb295caad1e7c58a211b398ffd1456",
+      "auditCount": 1,
+      "beforeVersion": 1,
+      "afterVersion": 2
+    },
+    {
+      "mode": "restore",
+      "operationHash": "6cca3479315e1cd6dac3cb4bfc9df3316dba9cb10673561e20d8875654dce02c",
+      "auditCount": 1,
+      "beforeVersion": 2,
+      "afterVersion": 3
+    }
+  ],
+  "membershipRestored": {
+    "active": true,
+    "roleAndPersonRestored": true,
+    "version": 3
+  }
+}

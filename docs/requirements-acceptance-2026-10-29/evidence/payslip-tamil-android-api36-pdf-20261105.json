@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-05",
+  "scope": "Synthetic published English/Tamil payslip; isolated Android 16 API 36 emulator, Android System WebView 133.0.6943.137, OS Save as PDF",
+  "pdf_sha256": "588b6a8983d827a56c52de43216f2367a379c5f2d6ef7d2200b7d8c54a6cd7c7",
+  "pdf_bytes": 113032,
+  "pages": 1,
+  "pypdf": {
+    "english_title": true,
+    "amount_1500": true,
+    "tamil_heading": true,
+    "null_characters": 0
+  },
+  "pdfplumber": {
+    "english_title": true,
+    "amount_1500": true,
+    "tamil_heading": true,
+    "null_characters": 0
+  },
+  "render": "Single page visible, including English and Tamil. Poppler reports Type 3 glyph bounding-box warnings; pdfplumber reports FontBBox warnings. No native-language review.",
+  "outcome": "Sample heading extraction passed; not a full text extraction audit",
+  "limitations": [
+    "Only one synthetic sample, emulator, WebView version and Tamil heading; not proof for every field or language, device or operating system",
+    "Instrumentation asserts preview only, saving performed by ADB",
+    "First run print preview failed before successful retry; cause unconfirmed",
+    "Old Android 8 and Android 10 WebViews still fail; no fix implemented"
+  ]
+}

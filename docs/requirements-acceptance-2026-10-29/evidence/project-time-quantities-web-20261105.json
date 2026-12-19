@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "locale": "zh",
+  "role": "admin",
+  "environment": "isolated SQLite copies and local production build",
+  "serverEntrySha256": "4494ab15be8fe1b01c94da9aa8d74c34ebf171a76bc068507c9c9268cfa4559b",
+  "serverEntryHashScope": "server entry only; does not cover the complete build",
+  "sharedGroupExample": {
+    "approvedTimesheets": 1,
+    "projectNormalMinutes": [180, 120],
+    "allocatedNormalMinutes": 300,
+    "allocatedOvertimeMinutes": 0,
+    "unallocatedNormalMinutes": 0,
+    "staleSources": 0,
+    "observedLevelsInOrder": [
+      "project",
+      "group",
+      "job",
+      "project",
+      "group",
+      "job"
+    ]
+  },
+  "separateUnallocatedExample": { "unallocatedNormalMinutes": 300 },
+  "staleInjection": "Incremented the approved source version directly in the isolated copy; refresh excluded one stale source and showed the employee, date and details link.",
+  "limitations": "Only a synthetic administrator, one company per copy and Chinese browser were exercised. Source and allocations were preconfigured; the direct stale injection is not an end-to-end timesheet correction. Browser date fill did not synchronize React; keyboard input was used. No production, real employees, Android, other language visuals, wage amounts, overtime rate bands, exports or large-company load testing."
+}

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+const fixture=JSON.parse(readFileSync('work/fixtures/payroll-asof-0037-20261029/credentials.json','utf8'));
+const target=resolve('work/business-journey-20261029/profile-review-web/synthetic.db').replaceAll('\\','/');
+if(!target.endsWith('/profile-review-web/synthetic.db')) throw Error('Wrong fixture');
+Object.assign(process.env,{DATABASE_PROVIDER:'sqlite',DATABASE_URL:`file:${target}`,NODE_ENV:'test',AUTH_SECRET:fixture.authSecret,CONFIG_ENCRYPTION_KEY:fixture.configEncryptionKey});
+const {db}=await import('../../../src/core/db');
+const {getContext}=await import('../../../src/modules/hr/core');
+const {ownContactProfile,submitProfileChange}=await import('../../../src/modules/hr/profile-change/service');
+const employee=await getContext(fixture.worker.userId,fixture.companyId);
+const before=await ownContactProfile(employee);
+const pending=await submitProfileChange(employee,{personVersion:before.personVersion,changes:{phone:'61234567',emergencyContactName:'Synthetic emergency contact'},reason:'Synthetic contact update',idempotencyKey:randomUUID()});
+const after=await ownContactProfile(employee); assert.equal(after.phone,before.phone);assert.equal(after.personVersion,before.personVersion);
+writeFileSync('work/business-journey-20261029/profile-review-web/result.json',JSON.stringify({requestId:pending.id,originalVersion:before.personVersion,priorPhoneEmpty:!before.phone},null,2));
+console.log('Synthetic employee submitted; current profile unchanged.');await db().$client.close();

@@ -1,0 +1,37 @@
+{
+  "candidate": "candidate2",
+  "kind": "actual local HTTP, synthetic fixtures",
+  "startedAt": "2026-10-27T11:44:51.964Z",
+  "checks": [
+    {
+      "name": "Anonymous configuration rejected",
+      "passed": true,
+      "http": 401
+    },
+    {
+      "name": "Unconfigured is explicit",
+      "passed": true
+    },
+    {
+      "name": "Employee cannot manage policies",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "name": "Finance cannot manage policies",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "name": "Cross-origin write rejected",
+      "passed": true,
+      "http": 403
+    },
+    {
+      "name": "Oversized work-limit request rejected",
+      "passed": true,
+      "http": 413
+    }
+  ],
+  "failure": "TypeError: fetch failed"
+}

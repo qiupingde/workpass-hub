@@ -1,0 +1,478 @@
+TAP version 13
+# Subtest: inactive personnel retain history and pending withdrawal but cannot submit new leave
+ok 1 - inactive personnel retain history and pending withdrawal but cannot submit new leave
+  ---
+  duration_ms: 251.5828
+  type: 'test'
+  ...
+# Subtest: documented gap: ending employment alone does not deactivate the employee membership or profile
+ok 2 - documented gap: ending employment alone does not deactivate the employee membership or profile
+  ---
+  duration_ms: 234.0398
+  type: 'test'
+  ...
+# Subtest: documented gap: approved whole-day leave and approved attendance may coexist without automatic payroll deductions
+ok 3 - documented gap: approved whole-day leave and approved attendance may coexist without automatic payroll deductions
+  ---
+  duration_ms: 348.2682
+  type: 'test'
+  ...
+# Subtest: documented gap: a payroll approval freezes that record but does not close the month or prevent another settlement
+ok 4 - documented gap: a payroll approval freezes that record but does not close the month or prevent another settlement
+  ---
+  duration_ms: 285.3199
+  type: 'test'
+  ...
+# Subtest: the same account and passport across companies have separate bindings, leave and approved payroll views
+ok 5 - the same account and passport across companies have separate bindings, leave and approved payroll views
+  ---
+  duration_ms: 377.5184
+  type: 'test'
+  ...
+# Subtest: explicit company membership; a company administrator cannot access another tenant
+ok 6 - explicit company membership; a company administrator cannot access another tenant
+  ---
+  duration_ms: 14.7424
+  type: 'test'
+  ...
+# Subtest: foreman reads only assigned minimal personnel and cannot grant roles or read payroll
+ok 7 - foreman reads only assigned minimal personnel and cannot grant roles or read payroll
+  ---
+  duration_ms: 64.6637
+  type: 'test'
+  ...
+# Subtest: last active administrator is protected, including concurrent demotions
+ok 8 - last active administrator is protected, including concurrent demotions
+  ---
+  duration_ms: 90.2648
+  type: 'test'
+  ...
+# Subtest: submitted application preserves a snapshot and status cannot be edited through generic save
+ok 9 - submitted application preserves a snapshot and status cannot be edited through generic save
+  ---
+  duration_ms: 135.6732
+  type: 'test'
+  ...
+# Subtest: optimistic concurrent edits commit once and timeline is in the same atomic batch
+ok 10 - optimistic concurrent edits commit once and timeline is in the same atomic batch
+  ---
+  duration_ms: 38.8583
+  type: 'test'
+  ...
+# Subtest: documents and medical histories are role-filtered; storage keys never enter workspace DTOs
+ok 11 - documents and medical histories are role-filtered; storage keys never enter workspace DTOs
+  ---
+  duration_ms: 90.263
+  type: 'test'
+  ...
+# Subtest: IPA extensions and permit renewal issuance produce distinct dated events
+ok 12 - IPA extensions and permit renewal issuance produce distinct dated events
+  ---
+  duration_ms: 90.8186
+  type: 'test'
+  ...
+# Subtest: closing an assignment preserves recorded responsibilities, including a concurrent time entry
+ok 13 - closing an assignment preserves recorded responsibilities, including a concurrent time entry
+  ---
+  duration_ms: 202.0264
+  type: 'test'
+  ...
+# Subtest: dedicated audit rows reconstruct edits, identify actors and respect sensitive scopes
+ok 14 - dedicated audit rows reconstruct edits, identify actors and respect sensitive scopes
+  ---
+  duration_ms: 93.3191
+  type: 'test'
+  ...
+# Subtest: HR and caseworkers can maintain application salary terms without payroll privileges
+ok 15 - HR and caseworkers can maintain application salary terms without payroll privileges
+  ---
+  duration_ms: 68.9044
+  type: 'test'
+  ...
+# Subtest: company-defined categories allow many per worker and retain archived assignment history
+ok 16 - company-defined categories allow many per worker and retain archived assignment history
+  ---
+  duration_ms: 260.6604
+  type: 'test'
+  ...
+# Subtest: category mutations enforce company, role and optimistic concurrency boundaries
+ok 17 - category mutations enforce company, role and optimistic concurrency boundaries
+  ---
+  duration_ms: 127.4985
+  type: 'test'
+  ...
+# Subtest: inactive personnel cannot start new enrollment or attendance, but may finish an existing clock
+ok 18 - inactive personnel cannot start new enrollment or attendance, but may finish an existing clock
+  ---
+  duration_ms: 456.1738
+  type: 'test'
+  ...
+# Subtest: site deactivation blocks new attendance but preserves clock-out for a shift already open
+ok 19 - site deactivation blocks new attendance but preserves clock-out for a shift already open
+  ---
+  duration_ms: 379.5816
+  type: 'test'
+  ...
+# Subtest: person deactivation while recognition is running prevents a new clock-in from committing
+ok 20 - person deactivation while recognition is running prevents a new clock-in from committing
+  ---
+  duration_ms: 275.953
+  type: 'test'
+  ...
+# Subtest: ending assignment after clock-in preserves raw clock-out but does not create unauthorized work drafts
+ok 21 - ending assignment after clock-in preserves raw clock-out but does not create unauthorized work drafts
+  ---
+  duration_ms: 368.726
+  type: 'test'
+  ...
+# Subtest: consent precedes provider calls; templates and review images are encrypted and absent from self/audit payloads
+ok 22 - consent precedes provider calls; templates and review images are encrypted and absent from self/audit payloads
+  ---
+  duration_ms: 162.9652
+  type: 'test'
+  ...
+# Subtest: HR must confirm identity; employees cannot review and HR cannot approve their own face
+ok 23 - HR must confirm identity; employees cannot review and HR cannot approve their own face
+  ---
+  duration_ms: 224.6669
+  type: 'test'
+  ...
+# Subtest: sessions and reviews are bound to company, account and employee identity
+ok 24 - sessions and reviews are bound to company, account and employee identity
+  ---
+  duration_ms: 302.1331
+  type: 'test'
+  ...
+# Subtest: disabled or unavailable liveness fails before capture sessions are created
+ok 25 - disabled or unavailable liveness fails before capture sessions are created
+  ---
+  duration_ms: 71.3849
+  type: 'test'
+  ...
+# Subtest: failed identity or PAD never creates a punch, even if the provider accepted flag is inconsistent
+ok 26 - failed identity or PAD never creates a punch, even if the provider accepted flag is inconsistent
+  ---
+  duration_ms: 302.2163
+  type: 'test'
+  ...
+# Subtest: same-session concurrent verification commits once and completed replay returns the original result
+ok 27 - same-session concurrent verification commits once and completed replay returns the original result
+  ---
+  duration_ms: 225.6107
+  type: 'test'
+  ...
+# Subtest: competing independent clock-in sessions create only one open clock and one punch
+ok 28 - competing independent clock-in sessions create only one open clock and one punch
+  ---
+  duration_ms: 249.4737
+  type: 'test'
+  ...
+# Subtest: revocation during inference invalidates the prepared result and erases stored face material
+ok 29 - revocation during inference invalidates the prepared result and erases stored face material
+  ---
+  duration_ms: 176.7503
+  type: 'test'
+  ...
+# Subtest: expired sessions and changed employee bindings cannot write attendance
+ok 30 - expired sessions and changed employee bindings cannot write attendance
+  ---
+  duration_ms: 159.8288
+  type: 'test'
+  ...
+# Subtest: cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts
+ok 31 - cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts
+  ---
+  duration_ms: 241.0655
+  type: 'test'
+  ...
+# Subtest: cross-midnight day without assignment keeps the clock-out but creates no draft for that day
+ok 32 - cross-midnight day without assignment keeps the clock-out but creates no draft for that day
+  ---
+  duration_ms: 208.8254
+  type: 'test'
+  ...
+# Subtest: clock-out never overwrites or duplicates existing manually entered time
+ok 33 - clock-out never overwrites or duplicates existing manually entered time
+  ---
+  duration_ms: 170.1777
+  type: 'test'
+  ...
+# Subtest: clock splitting rejects inverted/long intervals and face errors retain specific Chinese messages
+ok 34 - clock splitting rejects inverted/long intervals and face errors retain specific Chinese messages
+  ---
+  duration_ms: 0.4435
+  type: 'test'
+  ...
+# Subtest: admin pages reach old pending registrations and open clocks beyond 100 records without leaking templates or foreign records
+ok 35 - admin pages reach old pending registrations and open clocks beyond 100 records without leaking templates or foreign records
+  ---
+  duration_ms: 9486.2999
+  type: 'test'
+  ...
+# Subtest: submit binds the caller, paginates and handles concurrent retries with one audit
+ok 36 - submit binds the caller, paginates and handles concurrent retries with one audit
+  ---
+  duration_ms: 42.8147
+  type: 'test'
+  ...
+# Subtest: overlap races, inclusive endpoints, invalid dates and date-range limit are enforced
+ok 37 - overlap races, inclusive endpoints, invalid dates and date-range limit are enforced
+  ---
+  duration_ms: 59.4586
+  type: 'test'
+  ...
+# Subtest: withdrawal and rejection release dates; approval is final and creates no payroll or time
+ok 38 - withdrawal and rejection release dates; approval is final and creates no payroll or time
+  ---
+  duration_ms: 158.1152
+  type: 'test'
+  ...
+# Subtest: review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval
+ok 39 - review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval
+  ---
+  duration_ms: 148.192
+  type: 'test'
+  ...
+# Subtest: competing review and withdrawal commit one final state and transition audit
+ok 40 - competing review and withdrawal commit one final state and transition audit
+  ---
+  duration_ms: 56.7592
+  type: 'test'
+  ...
+# Subtest: revoked membership and changed employee binding cannot commit a request or receipt
+ok 41 - revoked membership and changed employee binding cannot commit a request or receipt
+  ---
+  duration_ms: 69.1534
+  type: 'test'
+  ...
+# Subtest: HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict
+ok 42 - HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict
+  ---
+  duration_ms: 3674.9248
+  type: 'test'
+  ...
+# Subtest: adjacent assignments cover every leave date, and withdrawing coverage removes review authority
+ok 43 - adjacent assignments cover every leave date, and withdrawing coverage removes review authority
+  ---
+  duration_ms: 138.284
+  type: 'test'
+  ...
+# Subtest: two reviewers cannot approve and reject the same version or repeat a terminal transition
+ok 44 - two reviewers cannot approve and reject the same version or repeat a terminal transition
+  ---
+  duration_ms: 39.5154
+  type: 'test'
+  ...
+# Subtest: revoked reviewer role blocks a stale context without a transition or audit
+ok 45 - revoked reviewer role blocks a stale context without a transition or audit
+  ---
+  duration_ms: 41.7541
+  type: 'test'
+  ...
+# Subtest: rebinding and promoting an applicant does not allow self approval or idempotency key reuse
+ok 46 - rebinding and promoting an applicant does not allow self approval or idempotency key reuse
+  ---
+  duration_ms: 62.0304
+  type: 'test'
+  ...
+# Subtest: HTTP refreshes company access and employee binding on an existing authenticated session
+ok 47 - HTTP refreshes company access and employee binding on an existing authenticated session
+  ---
+  duration_ms: 92.8429
+  type: 'test'
+  ...
+# Subtest: inbox exposes a bounded safe projection, stable pagination and current unread count without dispatch
+ok 48 - inbox exposes a bounded safe projection, stable pagination and current unread count without dispatch
+  ---
+  duration_ms: 696.582
+  type: 'test'
+  ...
+# Subtest: mark-read persists only the caller notice, clears its unread count and never approves a timesheet
+ok 49 - mark-read persists only the caller notice, clears its unread count and never approves a timesheet
+  ---
+  duration_ms: 258.2047
+  type: 'test'
+  ...
+# Subtest: another user or company cannot mark someone else notice read
+ok 50 - another user or company cannot mark someone else notice read
+  ---
+  duration_ms: 379.3642
+  type: 'test'
+  ...
+# Subtest: changed membership/source invalidates old notice access even with a stale caller context
+ok 51 - changed membership/source invalidates old notice access even with a stale caller context
+  ---
+  duration_ms: 222.5972
+  type: 'test'
+  ...
+# Subtest: foreman inbox obeys assignment scope and removes read notices after reassignment
+ok 52 - foreman inbox obeys assignment scope and removes read notices after reassignment
+  ---
+  duration_ms: 210.5372
+  type: 'test'
+  ...
+# Subtest: employee sees an honest empty inbox when no current source is authorized, and malformed queries are rejected
+ok 53 - employee sees an honest empty inbox when no current source is authorized, and malformed queries are rejected
+  ---
+  duration_ms: 131.4578
+  type: 'test'
+  ...
+# Subtest: real leave submission produces reviewer inbox work and approved results for only the employee; reading is never approval
+ok 54 - real leave submission produces reviewer inbox work and approved results for only the employee; reading is never approval
+  ---
+  duration_ms: 329.6723
+  type: 'test'
+  ...
+# Subtest: leave result window is 30 days and old result/changed employee bindings cannot be marked read
+ok 55 - leave result window is 30 days and old result/changed employee bindings cannot be marked read
+  ---
+  duration_ms: 215.7512
+  type: 'test'
+  ...
+# Subtest: leave reviewer notifications reuse complete dated assignment scope and exclude self review
+ok 56 - leave reviewer notifications reuse complete dated assignment scope and exclude self review
+  ---
+  duration_ms: 199.8272
+  type: 'test'
+  ...
+# Subtest: cancelling leave removes reviewer work and produces only an employee result without an external delivery
+ok 57 - cancelling leave removes reviewer work and produces only an employee result without an external delivery
+  ---
+  duration_ms: 187.148
+  type: 'test'
+  ...
+# Subtest: employee binding is explicit, tenant scoped, unique, and unavailable to employees
+ok 58 - employee binding is explicit, tenant scoped, unique, and unavailable to employees
+  ---
+  duration_ms: 7.3011
+  type: 'test'
+  ...
+# Subtest: employee cannot use legacy workspace or person APIs to read coworkers or financial admin data
+ok 59 - employee cannot use legacy workspace or person APIs to read coworkers or financial admin data
+  ---
+  duration_ms: 3.2111
+  type: 'test'
+  ...
+# Subtest: mobile roster is minimal and obeys dated foreman assignments, with bounded stable pages
+ok 60 - mobile roster is minimal and obeys dated foreman assignments, with bounded stable pages
+  ---
+  duration_ms: 7.3693
+  type: 'test'
+  ...
+# Subtest: mobile time command retries are idempotent and approval preserves role and version checks
+ok 61 - mobile time command retries are idempotent and approval preserves role and version checks
+  ---
+  duration_ms: 191.1069
+  type: 'test'
+  ...
+# Subtest: employees receive only their approved payroll amounts, not drafts or snapshots
+ok 62 - employees receive only their approved payroll amounts, not drafts or snapshots
+  ---
+  duration_ms: 20.2122
+  type: 'test'
+  ...
+# Subtest: competing account bindings cannot attach one person twice
+ok 63 - competing account bindings cannot attach one person twice
+  ---
+  duration_ms: 33.2221
+  type: 'test'
+  ...
+# Subtest: binding changes invalidate stale write context and bootstrap reports scoped identity
+ok 64 - binding changes invalidate stale write context and bootstrap reports scoped identity
+  ---
+  duration_ms: 83.0698
+  type: 'test'
+  ...
+# Subtest: many advances across many payrolls retain reversals and actual partial payments
+ok 65 - many advances across many payrolls retain reversals and actual partial payments
+  ---
+  duration_ms: 636.244
+  type: 'test'
+  ...
+# Subtest: concurrent allocation, payment retries and reversals cannot overspend
+ok 66 - concurrent allocation, payment retries and reversals cannot overspend
+  ---
+  duration_ms: 460.2039
+  type: 'test'
+  ...
+# Subtest: competing payments with different request keys cannot overpay a settlement
+ok 67 - competing payments with different request keys cannot overpay a settlement
+  ---
+  duration_ms: 275.1439
+  type: 'test'
+  ...
+# Subtest: advance drafts can be corrected and disbursement reversal blocks settled money
+ok 68 - advance drafts can be corrected and disbursement reversal blocks settled money
+  ---
+  duration_ms: 361.3213
+  type: 'test'
+  ...
+# Subtest: refund, release and void restore balances without deleting history
+ok 69 - refund, release and void restore balances without deleting history
+  ---
+  duration_ms: 379.3063
+  type: 'test'
+  ...
+# Subtest: company, person, role and revoked membership boundaries are enforced
+ok 70 - company, person, role and revoked membership boundaries are enforced
+  ---
+  duration_ms: 395.6031
+  type: 'test'
+  ...
+# Subtest: foreman date/site scope, audit history, HR review and daily cap are enforced
+ok 71 - foreman date/site scope, audit history, HR review and daily cap are enforced
+  ---
+  duration_ms: 295.7571
+  type: 'test'
+  ...
+# Subtest: concurrent cross-site time entries cannot exceed one day
+ok 72 - concurrent cross-site time entries cannot exceed one day
+  ---
+  duration_ms: 134.727
+  type: 'test'
+  ...
+# Subtest: one worker can move between sites and return the same day; overlapping slots are rejected
+ok 73 - one worker can move between sites and return the same day; overlapping slots are rejected
+  ---
+  duration_ms: 192.2531
+  type: 'test'
+  ...
+# Subtest: manual mobile forms may leave both clock times empty, but cannot save a half-filled interval
+ok 74 - manual mobile forms may leave both clock times empty, but cannot save a half-filled interval
+  ---
+  duration_ms: 146.2707
+  type: 'test'
+  ...
+# Subtest: concurrent overlapping slots at different sites cannot both commit
+ok 75 - concurrent overlapping slots at different sites cannot both commit
+  ---
+  duration_ms: 126.7468
+  type: 'test'
+  ...
+# Subtest: only reviewers can void submitted or approved time, and corrections retain audit
+ok 76 - only reviewers can void submitted or approved time, and corrections retain audit
+  ---
+  duration_ms: 174.7317
+  type: 'test'
+  ...
+# Subtest: salary lines derive totals, edits are draft-only and approval snapshots remain immutable
+ok 77 - salary lines derive totals, edits are draft-only and approval snapshots remain immutable
+  ---
+  duration_ms: 185.5666
+  type: 'test'
+  ...
+# Subtest: advance disbursement rejects a partial amount instead of silently posting the whole advance
+ok 78 - advance disbursement rejects a partial amount instead of silently posting the whole advance
+  ---
+  duration_ms: 136.4031
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22116.3327

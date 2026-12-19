@@ -1,0 +1,211 @@
+{
+  "date": "2026-10-27",
+  "baselineCommit": "30947b1c4cb10d9e226e489278b5c65b8ea64c06",
+  "commitState": "pending-root-commit",
+  "executor": "root via CUA on local real app and backend",
+  "compiler": "product_audit from root operation records, original screenshots, and final server evidence",
+  "fixture": "isolated synthetic QA company and workers",
+  "counts": {
+    "businessObservationGroups": 7,
+    "screenshots": 8,
+    "finalStateAssertions": 6,
+    "httpPassed": 16,
+    "httpCancellationObservations": 1,
+    "hrRegressionPassed": 522,
+    "webStorageHelperTests": 4
+  },
+  "buildPhases": [
+    {
+      "id": "candidate-1",
+      "screenshots": "01–05",
+      "scope": "creation, partial failure, recovery, save and separate submit"
+    },
+    {
+      "id": "final",
+      "screenshots": "06–08",
+      "scope": "same-batch restore, exact detail and refresh; not re-execution of every creation step"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "WEB-C1-01",
+      "title": "Company/site/date and fixed 26-person selection across 20-person pages",
+      "status": "passed",
+      "level": "root-real-browser",
+      "buildPhase": "candidate-1",
+      "screenshots": ["web/01-full-selection-second-page.jpg"],
+      "checkpoints": ["ATT-011"],
+      "assertion": "Root browser steps plus final HTTP 20+6/no-duplicate candidate assertion; screenshot alone does not show the second-page control"
+    },
+    {
+      "id": "WEB-C1-02",
+      "title": "Blank input draft persists and reopens without zero-valued timesheets",
+      "status": "passed",
+      "level": "root-real-browser",
+      "buildPhase": "candidate-1",
+      "screenshots": ["web/02-empty-input-restored.jpg"],
+      "checkpoints": ["ATT-011"],
+      "assertion": "Server batch list and reopened state; generated=0 submitted=0"
+    },
+    {
+      "id": "WEB-C1-03",
+      "title": "Template, overrides, exclusion, whole preview and a real unit-2 conflict",
+      "status": "passed",
+      "level": "root-real-browser",
+      "buildPhase": "candidate-1",
+      "screenshots": [
+        "web/03-unit-two-blocked.jpg",
+        "web/04-person-conflict.jpg"
+      ],
+      "checkpoints": ["ATT-011", "ATT-012"],
+      "assertion": "First unit retains 10 generated records; blocked unit zero writes corroborated by root state/integration evidence"
+    },
+    {
+      "id": "WEB-C1-04",
+      "title": "Retry after resolving synthetic conflict; save then submit 25 targets",
+      "status": "passed",
+      "level": "root-real-browser",
+      "buildPhase": "candidate-1",
+      "screenshots": ["web/05-all-25-submitted-zh.jpg"],
+      "checkpoints": ["ATT-011", "ATT-012"],
+      "assertion": "26 selected, 1 excluded, 25 generated, 25 submitted; not approved"
+    },
+    {
+      "id": "WEB-C1-05",
+      "title": "Final build restores the same completed batch in English",
+      "status": "passed",
+      "level": "root-real-browser",
+      "buildPhase": "final",
+      "screenshots": ["web/06-final-restored-en.jpg"],
+      "checkpoints": ["ATT-011", "ACC-012"],
+      "assertion": "Same server batch, not reconstruction of completion state"
+    },
+    {
+      "id": "WEB-C1-06",
+      "title": "Open exact original target retaining 420-minute individual input",
+      "status": "passed",
+      "level": "root-real-browser",
+      "buildPhase": "final",
+      "screenshots": ["web/07-exact-420-minute-record-en.jpg"],
+      "checkpoints": ["ATT-001", "ATT-013", "ACC-012"],
+      "assertion": "Submitted target 09:00–17:00/normal420/break60/OT0; no approval performed"
+    },
+    {
+      "id": "WEB-C1-07",
+      "title": "Refresh existing work hours in English then switch to Chinese",
+      "status": "passed",
+      "level": "root-real-browser",
+      "buildPhase": "final",
+      "screenshots": ["web/08-final-refreshed-zh.jpg"],
+      "checkpoints": ["ATT-012", "ATT-013", "ACC-012"],
+      "assertion": "Same 26/1/25/25, errors0; no overwrite with prior common template"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "web/01-full-selection-second-page.jpg",
+      "buildPhase": "candidate-1",
+      "observation": "26 selected; second-page control outside this crop",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "bfb28b5cad8835494cba557aeb4ae80876a721505857c31b1089e2f9e87c3075"
+    },
+    {
+      "path": "web/02-empty-input-restored.jpg",
+      "buildPhase": "candidate-1",
+      "observation": "server input draft: 26 selected, 0 generated, 0 submitted",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "0f637b2025e984fa3dd9fecd469c90f7b0e90a531a77b04a19ce8b34155f8deb"
+    },
+    {
+      "path": "web/03-unit-two-blocked.jpg",
+      "buildPhase": "candidate-1",
+      "observation": "unit 2 blocked; prior 10 generated records remain",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "8d8e3f41308c5e5a2be39c4bfa619ec1b3d5227f404af53dd5cd0c0ad84989aa"
+    },
+    {
+      "path": "web/04-person-conflict.jpg",
+      "buildPhase": "candidate-1",
+      "observation": "specific conflicting person row and overlap reason",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "8bffd3d351318d84e545ba5f3bef90f0f997ee10548e8998f8afb6b222fd0859"
+    },
+    {
+      "path": "web/05-all-25-submitted-zh.jpg",
+      "buildPhase": "candidate-1",
+      "observation": "26 selected, 1 excluded, 25 generated and submitted; 0 errors",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "b39ac8d899efe50fd3f64734eb44ad91286bff01cc44c9f21129d18e7a02aca8"
+    },
+    {
+      "path": "web/06-final-restored-en.jpg",
+      "buildPhase": "final",
+      "observation": "same persisted batch restored in English",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "8ab5a10fd0c8b9a049ce1b5db15ee53096f84d22b706f2e3e67e777e8d541dac"
+    },
+    {
+      "path": "web/07-exact-420-minute-record-en.jpg",
+      "buildPhase": "final",
+      "observation": "exact submitted target: 09:00–17:00, normal 420, break 60, OT 0",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "1e606f7c027467ede4eb8f315a49a9d6a08f02affefec5e4f76631673f2a10ee"
+    },
+    {
+      "path": "web/08-final-refreshed-zh.jpg",
+      "buildPhase": "final",
+      "observation": "after explicit English refresh then Chinese: same 26/1/25/25 and 0 errors",
+      "visuallyReviewedBy": "root and product_audit",
+      "sha256": "39e90788f28c47503d0bef616b2f5734249892c50f03322786a2a62bca8a307d"
+    }
+  ],
+  "supportingEvidence": [
+    {
+      "path": "root/web-final-state.json",
+      "level": "final-production HTTP state read",
+      "passed": 6
+    },
+    {
+      "path": "root/http-results.json",
+      "level": "actual final-production HTTP, not browser fault injection",
+      "passed": 16,
+      "cancellationObservation": 1,
+      "note": "Business cancelled status overwrote helper status in last record. Preserve source; do not claim 17/17."
+    },
+    {
+      "path": "root/all-hr-tests.txt",
+      "level": "full HR automated regression",
+      "passed": 522,
+      "note": "Includes backend16 and root10; do not add them again."
+    },
+    {
+      "path": "root/root-integration-sqlite.txt",
+      "level": "independent SQLite integration"
+    },
+    {
+      "path": "root/root-integration-d1.txt",
+      "level": "independent real local workerd D1 integration"
+    },
+    {
+      "path": "web/recovery-tests.txt",
+      "level": "Node in-memory browser-storage substitute",
+      "passed": 4
+    },
+    {
+      "path": "backend-results.md",
+      "level": "16 distinct backend cases executed separately on SQLite and local D1"
+    },
+    {
+      "path": "web-security-review.md",
+      "level": "manual static owned-Web audit"
+    }
+  ],
+  "boundaries": [
+    "7 business observation groups are not 7 independent automated tests; screenshot count is not test count.",
+    "No actual Web TCP-response truncation injected. Android response interruption and force-stop recovery have separate evidence.",
+    "Web authorization changes, late identity responses and malformed recovery envelopes are static/helper-test coverage, not all actual browser scenarios.",
+    "26-person UI does not prove 1000-person write throughput.",
+    "Targets remain submitted, not automatically approved or paid.",
+    "Full M2-C scheduling/allowances/limits and M1 extensions/M3–M6 remain active."
+  ]
+}

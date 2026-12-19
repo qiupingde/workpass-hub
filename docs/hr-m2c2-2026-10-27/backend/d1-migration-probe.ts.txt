@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createClient } from '@libsql/client';
+import { useLocalD1 } from '../../tests/helpers/local-d1';
+import { cleanupHrTest } from '../../tests/helpers/hr-test-cleanup';
+
+const directory=await mkdtemp(join(tmpdir(),'workpass-c2-migration-')),url=`file:${directory}/baseline.db`,client=createClient({url});
+let dispose:(()=>Promise<void>)|undefined;
+try {
+  for(const file of ['0000_lazy_sentinel.sql','0001_mobile_face.sql','0002_bank_payroll_exports.sql','0003_leave_management.sql','0004_scheduling.sql','0005_attendance.sql','0006_time_batches.sql'])await client.executeMultiple(await readFile(`migrations/d1/${file}`,'utf8'));
+  const seedSql=`INSERT INTO hr_company(id,name,created_at,updated_at) VALUES ('c','Synthetic existing company',1,1);
+    INSERT INTO hr_person(id,company_id,full_name,created_by,created_at,updated_at) VALUES ('p','c','Synthetic existing employee','actor',1,1);
+    INSERT INTO hr_schedule_shift(id,company_id,key,code,revision,status,is_current,definition_json,created_by,created_at,updated_at) VALUES ('s','c','key','OLD',1,'published',1,'{}','actor',1,1);
+    INSERT INTO hr_schedule_assignment(id,company_id,person_id,shift_id,start_on,end_on,created_by,created_at,updated_at) VALUES ('a','c','p','s','2035-01-01','2035-01-31','actor',1,1);
+    INSERT INTO hr_schedule_snapshot(id,company_id,person_id,business_date,last_date,assignment_id,shift_id,fingerprint,preview_json,created_by,created_at) VALUES ('snapshot','c','p','2035-01-02','2035-01-02','a','s','legacy-fingerprint','{"legacy":"unchanged"}','actor',2);`;
+  dispose=await useLocalD1(directory,url);
+  const binding=(globalThis as any).__CF_ENV__.DB;
+  await binding.batch(seedSql.split(';').map(s=>s.trim()).filter(Boolean).map(s=>binding.prepare(s)));
+  const tables: string[]=(await binding.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name").all()).results.map((r:{name:string})=>r.name);
+  const columns:Record<string,string[]>={};for(const table of tables){assert.match(table,/^[a-zA-Z_][a-zA-Z0-9_]*$/);columns[table]=(await binding.prepare(`PRAGMA table_info("${table}")`).all()).results.map((r:{name:string})=>r.name);}
+  async function hashes(){const values:Record<string,string>={};for(const table of tables){const result=(await binding.prepare(`SELECT ${columns[table]!.map(c=>`"${c}"`).join(',')} FROM "${table}" ORDER BY rowid`).all()).results;values[table]=createHash('sha256').update(JSON.stringify(result)).digest('hex');}return values;}
+  const before=await hashes(),migration=await readFile('migrations/d1/0007_roster.sql','utf8'),statements=migration.split('--> statement-breakpoint').map(s=>s.trim()).filter(Boolean);
+  assert.equal(statements.length,17);assert.ok(!/\b(DROP|DELETE|UPDATE)\s+(TABLE|FROM|hr_)/i.test(migration));
+  await binding.batch(statements.map(s=>binding.prepare(s)));
+  const after=await hashes();assert.deepEqual(after,before);
+  assert.deepEqual((await binding.prepare('PRAGMA foreign_key_check').all()).results,[]);
+  assert.equal((await binding.prepare('SELECT origin_plan_item_id FROM hr_schedule_assignment WHERE id=?').bind('a').first()).origin_plan_item_id,null);
+  for(const table of ['hr_schedule_team','hr_schedule_team_member','hr_schedule_plan','hr_schedule_plan_item','hr_schedule_day_control'])assert.equal((await binding.prepare(`SELECT count(*) n FROM ${table}`).first()).n,0);
+  await binding.prepare("INSERT INTO hr_schedule_day_control(id,company_id,person_id,business_date,updated_by,updated_at) VALUES ('control','c','p','2035-01-01','actor',3)").run();
+  await assert.rejects(binding.prepare("UPDATE hr_schedule_day_control SET locked=2 WHERE id='control'").run(),/CHECK/);
+  await assert.rejects(binding.prepare("INSERT INTO hr_schedule_day_control(id,company_id,person_id,business_date,updated_by,updated_at) VALUES ('duplicate','c','p','2035-01-01','actor',3)").run(),/UNIQUE/);
+  await assert.rejects(binding.prepare("UPDATE hr_schedule_assignment SET origin_plan_item_id='fake' WHERE id='a'").run(),/FOREIGN KEY/);
+  const report={provider:'isolated-local-workerd-d1',migration:'migrations/d1/0007_roster.sql',statements:statements.length,oldTables:tables.length,before,after,unchanged:true,newTablesEmpty:true,legacyOriginNull:true,foreignKeyViolations:0,constraints:['day lock boolean','unique person/day control','real nullable origin FK'],sourceSha256:createHash('sha256').update(await readFile('work/m2c2/d1-migration-probe.ts')).digest('hex'),migrationSha256:createHash('sha256').update(migration).digest('hex'),passed:true};
+  await writeFile('work/m2c2/d1-migration.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+}finally{await dispose?.();client.close();await cleanupHrTest(directory);}

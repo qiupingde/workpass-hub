@@ -1,0 +1,36 @@
+✔ policy, encrypted receipt, tenant access, quota and independent approval (4222.4816ms)
+✔ removed attachments never reappear as recoverable uploads (86.9621ms)
+✔ discarding unlinked uploads is auditable, preserves storage and avoids the ten-attachment deadlock (198.4696ms)
+✔ adding and discarding one upload concurrently can produce only one attachment reference (63.7576ms)
+✔ discarding unlinked uploads fails atomically when upload metadata changes after authorization (83.07ms)
+✔ discarding unlinked uploads through HTTP checks session and tenant (187.1031ms)
+✔ removed receipt attachment does not create a false duplicate after another claim is submitted (545.1109ms)
+✔ payroll claim source snapshots are tenant scoped and become stale on version change (84.3097ms)
+✔ payroll candidate search requires feature and finance authority and returns only eligible minimal fields (932.2543ms)
+✔ unconnected payment sources fail closed without allocations or ledger mutations (14.2184ms)
+✔ real expense ledger records only attested external payments and corrects false entries atomically (75.7859ms)
+✔ payment route and balance guards hold under parallel attempts using a test-only source (102.7933ms)
+✔ HTTP route enforces real session, tenant and reviewer authorization (402.9399ms)
+✔ possible duplicate is tenant-scoped and requires an explicit explanation before submission (73.0993ms)
+✔ changed receipt evidence invalidates the earlier duplicate explanation (124.302ms)
+✔ employee allowance distinguishes unlimited, zero and unset with tenant privacy (29.1136ms)
+✔ allowance preview rejects concurrent policy or quota changes and succeeds on retry (118.0458ms)
+✔ quota corruption blocks a submitted claim decision without altering audit or other quotas (133.4516ms)
+✔ quota snapshot corruption fails closed and unlimited withdrawal releases its two reservations (261.2815ms)
+✔ quota ledger corruption blocks approval reversal and restored evidence permits one atomic reversal (144.4035ms)
+✔ concurrent claims cannot exceed configured monthly quota (95.7168ms)
+✔ quota missing reserve ledger blocks review and withdrawal until evidence is restored (156.3038ms)
+✔ quota changed after approval authorization fails atomically (103.9761ms)
+✔ quota terminal ledger contradicting submitted state blocks decision (126.9749ms)
+✔ mileage uses frozen server rates and refuses inconsistent drafts before reserving quota (285.8136ms)
+✔ foreign receipt retains the confirmed minor-unit conversion for independent review (649.2662ms)
+✔ multiple receipts retain their own attachments through independent approval (215.7891ms)
+✔ proxy draft submission rejects a changed employee account and a concurrent rebind (342.9717ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27108.6132

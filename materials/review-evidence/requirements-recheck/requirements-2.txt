@@ -1,0 +1,214 @@
+录入资料需求
+0. 公司资料（每家公司设置一次）
+系统可供多家公司使用，以下字段用来区分公司。
+字段
+信息来源
+Employer 雇主名称
+公司ACRA
+CPF Submission No. 公司 CPF 编号
+公司自己提交的号码，ipa上也有
+
+1. 申请前能收集到的工人基本资料
+字段
+信息来源
+Employee ID 员工编号
+手动录NDH公司名字缩写+PRC华人 / NTS黑人+编号例如华人员工NDHPRC0001 黑人员工NDHNTS0002
+Full Name 姓名
+手动录入申请前信息来源于护照
+Chinese Name 中文名
+手动录入 护照
+Passport No. 护照号
+手动录入（IPA 批准后按 Passport No. 核对）
+Passport Expiry 护照有效期
+手动录入
+Date of Birth / Gender 出生日期、性别
+手动录入（IPA 批准后按工人版第2页核对）
+Nationality 国籍
+手动录入（IPA 批准后按工人版第2页核对）
+Race 种族
+手动录入
+Marital Status 婚姻状况
+手动录入
+Home Country Address 母国地址
+手动录入
+Mobile No. 手机号
+手动录入
+Emergency Contact 紧急联系人
+手动录入
+Previous Employer 原雇主（转工时）
+手动录入
+
+孟加拉护照会要求父母的名字，也在护照上有写
+
+2. 递交 WP 申请时
+状态：已申请。递交申请即产生 WP 号码；工种在申请时确定。
+字段
+信息来源
+Work Permit No. 准证号
+手动录入（申请回执）；IPA（Work Permit No.）
+Date of Application 申请日期
+手动录入（申请回执）；IPA（Date of Application）
+Occupation 工种
+手动录入（申请时选定）；IPA 工人版第2页（Occupation）
+Main Contractor 主承包商
+手动录入
+
+3. IPA 批准后
+状态：IPA 已批。拿到 IPA 雇主版和工人版，以下资料全部从 IPA 带入。
+字段
+信息来源
+FIN No.
+IPA 工人版第2页（Work Permit number / FIN）
+IPA Expiry Date　IPA 到期日 / 签发截止日
+IPA 正文，MOM 实时为准，有时候会有变动
+Industry 行业 Sector
+IPA 工人版第2页
+Monthly Levy Rate 月征费
+IPA 雇主版
+SB Transmission Ref No. 保证金传送编号
+IPA（SB Transmission Ref No）
+Housing Provided 是否提供住宿
+IPA 工人版第2页
+Basic Salary 基本工资
+IPA 工人版第2页
+Fixed Monthly Allowances 固定津贴
+IPA 工人版第2页
+Monthly Salary 月薪合计
+IPA 工人版第2页
+Accommodation Deduction 宿舍扣款
+IPA 工人版第2页
+Other Deductions 其他扣款
+IPA 工人版第2页
+Normal Working Hours 每周工时
+IPA 工人版第2页
+Working Days per Week 每周工作天数
+IPA 工人版第2页
+OT Rate 加班单价
+IPA 工人版第2页
+Daily Rate 日工资
+IPA 工人版第2页
+Hourly Rate 每小时工资
+系统计算 根据IPA薪水计算
+CPF Applicable 是否缴 CPF
+系统计算 本地人才有
+SDL 技能发展税
+系统计算 本地人才有
+
+4. 签发前准备
+状态：签发前准备。IPA 批准后、注册 WP 卡之前要完成的事项。
+字段
+信息来源
+Security Bond 保证金金额
+默认 S$5,000（个别需手动调整）
+Security Bond 保单号 / 保险公司 / 起止日 / 保费
+手动录入
+Medical Insurance 医疗保险 保单号 / 起止日
+手动录入
+PCP 初级保健计划
+手动录入
+Medical Examination 体检日期与结果
+手动录入
+Onboard 预订编号 / 日期
+手动录入
+Date of Arrival 入境日期（境外招聘）
+手动录入
+CSOC 证书 编号 / 发证日 / 到期日
+手动录入
+Dormitory 宿舍名称 / 地址 / 房号床位
+手动录入
+本地手机号
+手动录入
+
+5. 注册 WP 卡（签发）
+状态：已签发。
+字段
+信息来源
+WP Issue Date 签发日
+手动录入
+WP Expiry Date 到期日
+手动录入
+Date of Employment 入职日期
+手动录入
+Contract Start / End 合同起止
+手动录入
+Employment Type 雇佣类型
+手动录入
+Work Location / Project 工地／项目
+手动录入
+Reporting Supervisor 直属主管
+手动录入
+Bank Name / Account 银行与账号
+手动录入
+
+6. 收到实体卡
+状态：已收实体卡。签发后 MOM 寄送实体工卡。
+字段
+信息来源
+Physical Card Received 是否收到实体工卡
+手动录入（是 / 否）
+Card Received Date 收卡日期
+手动录入
+
+7. 入职后补充资料
+状态：在职。
+字段
+信息来源
+Shoe Size 鞋码
+手动录入
+Confirmation Date 转正日
+手动录入
+SEC(K) / 操作证 / Work at Height 等其他证书
+手动录入
+
+8. 在职期间需要持续记录的
+考勤、假期、工资，想由系统计算。
+字段
+信息来源
+Clock In / Out 上下班打卡
+工人手机 GPS 打卡
+Shift / Break Time 班次与休息时间
+手动录入
+Normal Hours / OT Hours 正常工时与加班
+系统计算
+Sunday / Public Holiday 休息日与公共假期
+系统计算 + 公共假期表
+Late / Early / Absent 迟到早退缺勤
+系统计算
+Annual / Sick / Hospitalisation / Other Leave 各类假期
+手动录入
+MC 病假单
+手动录入
+Leave Balance 假期余额
+系统计算
+Salary Advance 工资预支
+手动录入
+Salary History 薪资调整记录
+手动录入
+Payslip 工资条
+系统生成
+Dormitory Check-in / Check-out 宿舍入住与退宿
+手动录入
+6ME 半年体检（女工）
+手动录入
+
+9. 附件
+各阶段拿到的文件随时上传。
+字段
+信息来源
+IPA（雇主版 / 工人版）
+手动上传
+Passport 护照
+手动上传
+Work Permit 工卡正反面
+手动上传
+Employment Contract 雇佣合同
+手动上传
+Insurance / Security Bond / 证书
+手动上传
+MC / Warning Letter / Resignation 等
+手动上传
+
+系统功能需求
+1. 证件到期前自动提醒：准证、IPA、护照、保险、Security Bond、PCP、证书、合同。
+2. 工人用手机 GPS 打卡上下班，系统自动算工时和加班。
+3. 系统自动计算工资，生成工资条。

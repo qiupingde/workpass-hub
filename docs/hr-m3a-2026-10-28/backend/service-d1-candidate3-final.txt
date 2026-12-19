@@ -1,0 +1,30 @@
+✔ PA01 real policy/monthly source draft/independent approval/publication/acknowledgement and immutable posted snapshot (4303.9136ms)
+✔ PA02 stale same-month source/intent fingerprints reject without partial calculation or receipt (1919.2224ms)
+✔ PA03 one person-month first insert race and old legacy command cannot create or approve parallel source salary (1972.8802ms)
+✔ PA04 withdrawn publication hides content, old acknowledgement receipt survives, republish needs fresh acknowledgement (2664.4444ms)
+✔ PA05 published void remains readonly original amount, cannot acknowledge/new publish; reopen is separate draft (3324.1133ms)
+✔ PA06 policy rate revisions and confirmed employment days prorate once; deduction outside employment is blocked (1492.9172ms)
+✔ PA07 ended employment with unknown end date is not treated as continuous monthly salary coverage (1158.5646ms)
+✔ PA08 advance reservation requires refresh, approval adopts once, payments remain current and prevent void until reversal (3624.4072ms)
+✔ PA09 confirmed fixed-month allowance rename and equivalent rate fractions still aggregate once (4789.4041ms)
+✔ PA10 real cross-month unpaid leave charges only the frozen segment month and union removes absence overlap (3919.8427ms)
+✔ PA11 complete rich business day is paid across two months once, with external-month adopted-date protection (9185.0709ms)
+✔ PA12 actual final-batch source insertion rolls back payroll, claims and receipt after successful preflight (2018.0703ms)
+✔ PA13 exact acknowledgement rejects foreign employee and a publication withdrawn at the atomic boundary (1981.6512ms)
+✔ PA14 new source snapshots fail closed for missing, malformed, mismatched identity and inconsistent amounts (3307.2251ms)
+✔ PA15 original legacy finance receipts recover before changed person preconditions, but never after actor revocation (1362.2434ms)
+✔ PA16 final unpaid leave approval is blocked by adopted payroll, while rejection remains possible (3123.0335ms)
+✔ PA17 a rich external-business-day claim blocks approved leave revocation outside the payroll month (8970.6627ms)
+✔ PA18 confirmed adjustment consumes the whole rich day once before cross-month allocation, and an unchanged no-adjustment statement remains valid (22227.0961ms)
+PAYROLL_UNION_METRIC {"label":"PA19_union_preview","calls":14,"batches":4,"statements":37,"maxStatementsPerBatch":10,"maxSqlBytes":3231,"maxBindingsPerStatement":32,"maxBoundValueBytes":1157,"totalBoundBytes":14150,"failedCalls":0}
+PAYROLL_UNION_METRIC {"label":"PA19_union_approve","calls":21,"batches":6,"statements":100,"maxStatementsPerBatch":48,"maxSqlBytes":3231,"maxBindingsPerStatement":32,"maxBoundValueBytes":21449,"totalBoundBytes":61235,"failedCalls":0}
+✔ PA19 union loading preserves each saved statement window and ignores policy versions outside that window (7804.6214ms)
+✔ PA20 complete rich source dates freeze a next-month dependency without a work slice; precise day claims and released claims do not overlock (21370.427ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125146.1263

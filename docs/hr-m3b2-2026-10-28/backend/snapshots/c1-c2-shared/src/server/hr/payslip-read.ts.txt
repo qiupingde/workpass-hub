@@ -1,0 +1,44 @@
+import { and, eq } from 'drizzle-orm';
+
+import { db } from '@/core/db';
+import { hrCompany } from '@/config/db/hr-core-schema';
+import { hrAllocation, hrPayment } from '@/config/db/hr-operations-schema';
+import type { HrContext } from '@/config/hr/types';
+import { requirePerson } from '@/modules/hr/core';
+import { requirePayrollRead } from '@/modules/hr/payroll-settlement/access';
+import { current, HrError } from '@/modules/hr/payroll-settlement/shared';
+import { requireV3Payroll } from '@/modules/hr/payroll-adjustments/compatibility';
+import { requireV1Payroll } from '@/modules/hr/payroll-windows/compatibility';
+
+/** Existing financial HTML contains management references/notes. Its scope stays
+ * management-only; employee delivery uses the safe published settlement DTO. */
+export async function readPayrollStatementInput(ctx: HrContext, id: unknown) {
+  const { payroll } = await requirePayrollRead(ctx, id, 'management');
+  requireV1Payroll(payroll);
+  await requireV3Payroll(ctx,payroll,undefined);
+  const person = await requirePerson(ctx, payroll.personId);
+  const [[company], allocations, payments] = await Promise.all([
+    db().select().from(hrCompany).where(eq(hrCompany.id, ctx.companyId)),
+    db()
+      .select()
+      .from(hrAllocation)
+      .where(
+        and(
+          eq(hrAllocation.companyId, ctx.companyId),
+          eq(hrAllocation.payrollId, payroll.id)
+        )
+      ),
+    db()
+      .select()
+      .from(hrPayment)
+      .where(
+        and(
+          eq(hrPayment.companyId, ctx.companyId),
+          eq(hrPayment.payrollId, payroll.id)
+        )
+      ),
+  ]);
+  if (!company) throw new HrError('Company not found.', 404);
+  await current(ctx);
+  return { payroll, person, company, allocations, payments };
+}

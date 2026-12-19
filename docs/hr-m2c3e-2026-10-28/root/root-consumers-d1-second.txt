@@ -1,0 +1,16 @@
+✔ C3E scheduling month and preview share personal dates while preserving work minutes and other people (2739.5507ms)
+✔ C3E prepared snapshot rejects missing-day revision 0 to 1 even after semantics return unchanged (1558.8158ms)
+✔ C3E a daytime preview does not label an unused next-day personal holiday as ordinary (1379.7746ms)
+✔ C3E frozen scheduling history stays byte-identical and is not filled from today after a personal date change (1662.946ms)
+✔ C3E outside-scope month dates never expose personal source references (1368.1396ms)
+✔ C3E manual time submission guards the personal date but never rewrites canonical minutes (1708.0879ms)
+✔ C3E overnight derived drafts recheck both frozen dates before submission, including a changed prior date (2271.428ms)
+✔ C3E successful time submission receipts remain replayable after a later personal revision (1461.2432ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29341.3717

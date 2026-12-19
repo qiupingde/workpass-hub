@@ -1,0 +1,67 @@
+"""Verify frozen C3C Web runtime/test inputs; optionally refresh artifact metadata only."""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from urllib.parse import unquote
+
+repo = Path(__file__).resolve().parents[2]
+out = repo / 'docs/hr-m2c3c-2026-10-27'
+parser = argparse.ArgumentParser()
+parser.add_argument('--refresh-artifacts', action='store_true')
+args = parser.parse_args()
+errors = []
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+source = json.loads((out/'web-source-manifest.json').read_text('utf-8'))
+for group in ('runtime','testSources'):
+    for item in source[group]:
+        path = repo/item['path']
+        if not path.is_file() or digest(path) != item['sha256']:
+            errors.append('Frozen '+group+' mismatch: '+item['path'])
+assert len(source['runtime'])==23 and len(source['testSources'])==1
+log=out/source['testExecution']['log']
+if not log.is_file() or 'tests 7' not in log.read_text('utf-8') or 'pass 7' not in log.read_text('utf-8'):
+    errors.append('Expected final seven-case execution log')
+# Root's captured test input is independently retained, never regenerated here.
+root_test=json.loads((out/'root/web-test-final-source.json').read_text('utf-8'))
+if root_test!=source['testSources']:
+    errors.append('Root final test source differs from frozen Web test input')
+
+docs=['web-results.md','web-results.json','requirements-scope.md','web-security-review.md','web-source-manifest.json']
+paths=[out/name for name in docs]+sorted((out/'web').iterdir())+[log,out/'root/web-test-final-source.json']
+paths=sorted(set(p for p in paths if p.is_file()))
+for path in paths:
+    if path.suffix=='.jpg':
+        if not path.read_bytes().startswith(b'\xff\xd8\xff'):
+            errors.append('Not original JPEG: '+str(path.relative_to(out)))
+    if path.suffix=='.md':
+        for target in re.findall(r'\]\(([^)]+)\)',path.read_text('utf-8')):
+            target=unquote(target.strip('<>').split('#')[0])
+            if not target or '://' in target or target.startswith('mailto:'):continue
+            if not (path.parent/target).resolve().exists():
+                errors.append('Broken link '+str(path.relative_to(out))+': '+target)
+ui=json.loads((out/'web-results.json').read_text('utf-8'))
+for case in ui['cases']+ui['observations']:
+    for ref in case['evidence']:
+        if not (out/ref).is_file(): errors.append('Missing UI evidence: '+ref)
+if errors:
+    print(json.dumps({'ok':False,'errors':errors},ensure_ascii=False,indent=2))
+    raise SystemExit(1)
+metadata=[{'path':p.relative_to(out).as_posix(),'sha256':digest(p),'bytes':p.stat().st_size} for p in paths]
+manifest=out/'web-evidence-manifest.json'
+if args.refresh_artifacts:
+    # Source manifest content is deliberately not modified, nor are any original logs.
+    manifest.write_text(json.dumps({'schemaVersion':1,'status':'final Web evidence; root submission pending','artifactPathBase':'docs/hr-m2c3c-2026-10-27','sourceManifest':'web-source-manifest.json','sourcePathBase':'repository root','runtimeFilesVerified':23,'testFilesVerified':1,'testCasesPassed':7,'files':metadata},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+else:
+    saved=json.loads(manifest.read_text('utf-8'))
+    if saved['files']!=metadata:
+        old={x['path']:x for x in saved['files']}
+        now={x['path']:x for x in metadata}
+        changed=[k for k in sorted(set(old)|set(now)) if old.get(k)!=now.get(k)]
+        print(json.dumps({'ok':False,'artifactMetadataChanged':changed},ensure_ascii=False,indent=2))
+        raise SystemExit(1)
+print(json.dumps({'ok':True,'frozenRuntime':23,'frozenTestFiles':1,'testCases':7,'artifacts':len(metadata),'links':'valid','mode':'refresh-artifacts-only' if args.refresh_artifacts else 'verify-only'},ensure_ascii=False))

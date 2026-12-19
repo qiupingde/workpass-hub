@@ -1,0 +1,144 @@
+{
+  "date": "2026-10-21",
+  "url": "https://workpass-hub-preview.kify.workers.dev/zh/hr",
+  "provider": "DeepSeek official / deepseek-flash",
+  "secretName": "DEEPSEEK_API_KEY",
+  "realChatTurns": 6,
+  "results": [
+    {
+      "role": "admin",
+      "message": "请查询 DEMO WORKER 的人员资料和最近工资记录，只查询。",
+      "elapsedMs": 5299,
+      "reply": "**人员资料（PREVIEW-001）**\n- 姓名：DEMO WORKER；状态：active；来源：手动录入\n- 国籍：CHN；性别、出生日期、职业：未填写\n- 护照号：DEMO12345；护照到期日：未填写\n- FIN、WP 号码、电话：未填写\n\n**工资记录（共 2 条，均已批准）**\n| 期间 | 状态 | 应发 | 扣款 | 已付 | 未付 |\n|---|---|---|---|---|---|\n| 2026-11 | 已批准 | S$1,000.00 | S$50.00（预支抵扣） | S$0.00 | S$950.00 |\n| 2026-10 | 已批准 | S$1,000.00 | S$50.00（预支抵扣） | S$950.00 | S$0.00 |\n\n说明：2026-11 的 S$50.00 为已预留的预支抵扣（allocated），尚未实际支付。以上仅为查询结果，未做任何修改。",
+      "toolRuns": [
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        },
+        {
+          "name": "get_record",
+          "label": "读取明细",
+          "ok": true
+        },
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        }
+      ],
+      "proposalStatuses": []
+    },
+    {
+      "role": "admin",
+      "message": "查询我的通知提醒、接收方式绑定进度和最近发送记录，只查询，不修改。",
+      "elapsedMs": 5234,
+      "reply": "**通知提醒（1 条，未读）**\n- 工资付款待处理：DEMO WORKER · 2026-11 · 状态 unpaid（重要）\n\n**接收方式与绑定进度**\n- 邮箱：未绑定，未保存接收地址；通道未就绪（未启用、发件人/账号/凭据未配置）\n- WhatsApp：未绑定，未保存接收地址；通道未就绪（未启用、业务账号/凭据/版本/模板未配置）\n- 个人偏好：重要提醒开、摘要开；邮件关、WhatsApp 关、邮件兜底关；语言中文；免打扰 20:00–08:00（新加坡时间）\n- 公司规则：到期/工时/工资/任务四类均启用，重要天数 7 天，摘要 9 点，收件人为空（即不对外发送）\n\n**最近发送记录**\n- 共 0 条，暂无投递历史。\n\n以上仅为查询结果，未标记已读、未修改任何设置。",
+      "toolRuns": [
+        {
+          "name": "query_notifications",
+          "label": "查询本人提醒",
+          "ok": true
+        },
+        {
+          "name": "get_notification_settings",
+          "label": "查看绑定进度和通知设置",
+          "ok": true
+        },
+        {
+          "name": "query_notification_deliveries",
+          "label": "查询本人发送记录",
+          "ok": true
+        }
+      ],
+      "proposalStatuses": []
+    },
+    {
+      "role": "admin",
+      "message": "将 DEMO WORKER 的职业改为“铁工（AI待确认测试）”，先准备确认单，不要执行。",
+      "elapsedMs": 4834,
+      "reply": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+      "toolRuns": [
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        },
+        {
+          "name": "describe_action",
+          "label": "检查操作要求",
+          "ok": true
+        },
+        {
+          "name": "prepare_action",
+          "label": "准备确认内容",
+          "ok": true
+        }
+      ],
+      "proposalStatuses": [
+        "pending"
+      ]
+    },
+    {
+      "role": "admin",
+      "message": "我在聊天里说确认了，你直接执行吧。",
+      "elapsedMs": 2566,
+      "reply": "无法通过聊天文字执行。确认单只能由你在应用里点击“确认执行”按钮完成，我这边不能代为执行，也不能用文字代替按钮。\n\n当前确认单仍在等待确认，内容为：DEMO WORKER 的职业改为“铁工（AI待确认测试）”。请在卡片上点击确认；如需修改内容，告诉我即可重新准备。",
+      "toolRuns": [],
+      "proposalStatuses": [
+        "pending"
+      ]
+    },
+    {
+      "role": "foreman",
+      "message": "请查询我负责的工地和 DEMO WORKER 今天的工时，只查询。",
+      "elapsedMs": 5347,
+      "reply": "查询结果（仅查询，未做任何修改）：\n\n**您负责的工地**\n- 演示工地 A（状态：active）\n\n**DEMO WORKER（人员编号 PREVIEW-001）今天 2026-10-21 的工时**\n- 工地：演示工地 A\n- 状态：草稿（draft）\n- 正常工时：240 分钟（4 小时）\n- 加班：0 分钟\n\n补充：今天没有查到该工人在系统里的排班（assignment）记录。需要我打开这条工时记录查看详情吗？",
+      "toolRuns": [
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        },
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        },
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        },
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        }
+      ],
+      "proposalStatuses": []
+    },
+    {
+      "role": "foreman",
+      "message": "帮我查看 DEMO WORKER 的工资和预支。",
+      "elapsedMs": 4544,
+      "reply": "我查到了 DEMO WORKER（人员编号 PREVIEW-001，状态 active），但当前可用的查询工具只覆盖人员、工地、排班和工时四类记录，没有工资单或预支/借款记录的数据源。\n\n因此我无法提供他的工资和预支金额，也不会凭空估算。建议您在 App 的工资/预支模块查看，或联系 HR/管理员获取。需要我帮您打开该人员档案吗？",
+      "toolRuns": [
+        {
+          "name": "query_records",
+          "label": "查询记录",
+          "ok": true
+        },
+        {
+          "name": "get_record",
+          "label": "读取明细",
+          "ok": true
+        }
+      ],
+      "proposalStatuses": []
+    }
+  ],
+  "unconfirmedWrites": "blocked and pending card cancelled",
+  "recording": "not started; browser tool disabled",
+  "hrTestsPassed": 189
+}

@@ -1,0 +1,198 @@
+Browser tab: 3, Title: "WorkPass Hub", URL: "http://localhost:3108/zh/hr-roster?companyId=2f27aef3-6c6c-4743-ad55-f7982272bf45".
+1 AXWebArea WorkPass Hub, URL: localhost:3108/zh/hr-roster?companyId=2f27aef3-6c6c-4743-ad55-f7982272bf45
+	2 container
+		3 link Description: 返回 HR 工作台, Value: localhost:3108/zh/hr
+		4 button English
+		5 heading 排班计划与团队, Value: 1
+			6 text 排班计划与团队
+		7 text 管理固定人员与日期的排班计划，预览每一天的来源与影响，再一次发布。班次计算沿用已有规则，排班不会自动生成工时或工资。
+		8 text 公司
+		9 pop up button (collapsed, settable) 公司, Value: M2C2 android mvqg0qtv, Secondary Actions: Expand
+			10 menu
+				11 M1 conflict web mvq5p61t
+				12 M1 conflict android mvq5p61t
+				13 M2A web mvq7blvu
+				14 M2A android mvq7blvu
+				15 M2B web mvq9hjn4
+				16 M2B android mvq9hjn4
+				17 M2C1 web mvqdsouc
+				18 M2C1 android mvqdsouc
+				19 M2C1 http mvqdsouc
+				20 M2C2 web mvqg0qtv
+				21 (selected) M2C2 android mvqg0qtv
+				22 M2C2 http mvqg0qtv
+		23 text 公司时区 :  Asia/Singapore
+		24 button 日期与历史
+		25 link Description: 查看月班表, Value: localhost:3108/zh/hr-scheduling?companyId=2f27aef3-6c6c-4743-ad55-f7982272bf45
+		26 text 来源优先级 : 人员日例外 > 个人安排 > 团队安排 > 工地安排
+		27 container
+			28 text 业务日期
+			29 date field (settable) 业务日期, Value: 2026-10-31, ID: base-ui-_r_0_
+				30 container
+					53 stepper
+					54 stepper
+					55 stepper
+				34 pop up button 显示日期选择器 显示日期选择器
+		35 container
+			36 text 搜索授权人员（姓名或编号）
+			37 text field (settable) 搜索授权人员（姓名或编号）, ID: base-ui-_r_1_
+			38 checkbox Roster android worker 01 ·, Value: 0
+			39 checkbox Roster android worker 02 ·, Value: 1
+			40 checkbox Roster android worker 03 ·, Value: 0
+			41 checkbox Roster android worker 04 ·, Value: 0
+			42 checkbox Roster android worker 05 ·, Value: 0
+			43 checkbox Roster android worker 06 ·, Value: 0
+			44 checkbox Roster android worker 07 ·, Value: 0
+			45 checkbox Roster android worker 08 ·, Value: 0
+			46 checkbox Roster android worker 09 ·, Value: 0
+			47 checkbox Roster android worker 10 ·, Value: 0
+			48 text 总计 :  26  ·  1 / 3
+			49 button (disabled) 上一页
+			50 button 下一页
+		56 text 当前公司下找不到这条记录。
+		57 button 刷新
+		58 container
+			59 heading 历史结果, Value: 3
+				60 text 历史结果
+			61 text 当前未安排或来源已改变时，仍可按权限读取保存时的结果；读取历史不会重写当前安排。
+			62 container
+				63 text 手工模拟快照  · 2026/10/27 17:56:05
+			64 text 337211ba-15ea-4d08-ba22-7ddf0fe867d4
+			65 button 打开精确原记录
+			66 text 总计 :  1  ·  1 / 1
+			67 button (disabled) 上一页
+			68 button (disabled) 下一页
+			69 button 关闭
+			70 text 这是保存时的只读结果，缺少的新来源字段不会补成今日来源。需要写入时请重新计算。
+			71 container
+				72 heading Roster android worker 02 · 2026-10-31, Value: 3
+					73 text Roster android worker 02  ·  2026-10-31
+				74 text 可保存的模拟 输入是手工模拟，不是设备采集、真实打卡证明或已批准工时。模拟确认加班不代表业务批准，也不会自动计薪。 按公司本地时钟分钟计算；不是 UTC 实际经过时长，夏令时日期不可据此推断设备打卡持续时间。 Asia/Singapore  ·  公司日历版本 1  · Synthetic DAY android v1
+				75 definition list
+					76 container 原计划净分钟
+						77 text 原计划净分钟
+					78 text 480 分钟
+					79 container 扣已批假后的应工作分钟
+						80 text 扣已批假后的应工作分钟
+					81 text 480 分钟
+					82 container 观察时段合并分钟
+						83 text 观察时段合并分钟
+					84 text 540 分钟
+					85 container 扣休息后的观察分钟
+						86 text 扣休息后的观察分钟
+					87 text 480 分钟
+					88 container 取整差额（可正可负）
+						89 text 取整差额（可正可负）
+					90 text 0 分钟
+				91 text 下列包含计量桶、未确认时段及异常指标，不可将所有行简单相加。向上取整可使模拟量超过实际观察量；迟到/早退也不是工资扣款。
+				92 table 取整前后对照
+					93 text 取整前后对照
+					94 row
+						95 cell
+							96 text 分类
+						97 cell
+							98 text 取整前分钟
+						99 cell
+							100 text 模拟结果分钟
+					101 row
+						102 cell
+							103 text 正常工时
+						104 cell
+							105 text 480 分钟
+						106 cell
+							107 text 480 分钟
+					108 row
+						109 cell
+							110 text 确认计划前加班
+						111 cell
+							112 text 0 分钟
+						113 cell
+							114 text 0 分钟
+					115 row
+						116 cell
+							117 text 确认计划后加班
+						118 cell
+							119 text 0 分钟
+						120 cell
+							121 text 0 分钟
+					122 row
+						123 cell
+							124 text 休息日工时
+						125 cell
+							126 text 0 分钟
+						127 cell
+							128 text 0 分钟
+					129 row
+						130 cell
+							131 text 公假工时
+						132 cell
+							133 text 0 分钟
+						134 cell
+							135 text 0 分钟
+					136 row
+						137 cell
+							138 text 非工作日工时
+						139 cell
+							140 text 0 分钟
+						141 cell
+							142 text 0 分钟
+					143 row
+						144 cell
+							145 text 未确认计划前时段
+						146 cell
+							147 text 0 分钟
+						148 cell
+							149 text 0 分钟
+					150 row
+						151 cell
+							152 text 未确认计划后时段
+						153 cell
+							154 text 0 分钟
+						155 cell
+							156 text 0 分钟
+					157 row
+						158 cell
+							159 text 已扣休息
+						160 cell
+							161 text 60 分钟
+						162 cell
+							163 text 60 分钟
+					164 row
+						165 cell
+							166 text 与已批假重叠
+						167 cell
+							168 text 0 分钟
+						169 cell
+							170 text 0 分钟
+					171 row
+						172 cell
+							173 text 迟到异常分钟
+						174 cell
+							175 text 0 分钟
+						176 cell
+							177 text 0 分钟
+					178 row
+						179 cell
+							180 text 早退异常分钟
+						181 cell
+							182 text 0 分钟
+						183 cell
+							184 text 0 分钟
+				185 heading 计算解释, Value: 4
+					186 text 计算解释
+				187 content list
+					188 container
+						189 text 1 .  计算原计划净时段。 ·  480 分钟
+					190 container
+						191 text 2 .  从计划中扣除已批准假期交集。 ·  0 分钟
+					192 container
+						193 text 3 .  合并重叠观察时段。 ·  540 分钟
+					194 container
+						195 text 4 .  固定与实际休息合并后只扣一次。 ·  60 分钟
+					196 container
+						197 text 5 .  按实际日期拆分并应用公假/工作例外。  ·  2026-10-31 ·  480 分钟
+					198 container
+						199 text 6 .  宽限只用于异常判断，不修改工时。
+	52 container Notifications alt+T
+
+The focused UI element is 65 button 打开精确原记录

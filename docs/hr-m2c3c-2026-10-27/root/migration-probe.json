@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "mode": "isolated-copy-probe",
+  "migrationSha256": "dea4c3168970c87b12089515c54b5c29c9d072282fd5135e75728a50cc3b8ddf",
+  "statements": 13,
+  "newTables": [
+    "hr_planning_profile",
+    "hr_planning_qualification",
+    "hr_planning_run",
+    "hr_planning_skill"
+  ],
+  "nullableExtensions": {
+    "hr_schedule_plan": ["origin_planning_run_id"],
+    "hr_schedule_plan_item": ["planned_site_id", "planning_provenance_json"]
+  },
+  "existingTables": 103,
+  "originalColumnValuesUnchanged": true,
+  "newColumnsAllNull": true,
+  "newTablesEmpty": true,
+  "backupCreated": true,
+  "foreignKeyViolations": 0,
+  "integrityCheck": "ok",
+  "productionDeployment": false,
+  "privacyNote": "Per-table private row counts and data digests omitted; aggregate preservation assertions retained."
+}

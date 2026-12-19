@@ -1,0 +1,115 @@
+- main:
+  - link "Back to HR workspace":
+    - /url: /hr
+    - text: Back to HR workspace
+  - heading "Payroll bank exports" [level=1]:
+    - text: Payroll bank exports
+  - paragraph: Prepare payroll files, retain their history and record bank results. Bank authorisation and the movement of funds take place through your bank.
+  - button "Refresh":
+    - text: Refresh
+  - paragraph: Exporting or recording an upload does not pay employees. The software does not submit files to a bank or authorise transfers. Record actual payments only after checking the bank completion evidence for each item.
+  - generic: Company
+  - combobox "Company":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - paragraph:
+    - strong: 1 · Payroll approved
+    - generic: Salary amounts reviewed
+  - paragraph:
+    - strong: 2 · File exported
+    - generic: Instruction file created
+  - paragraph:
+    - strong: 3 · Bank submission recorded
+    - generic: Bank approval and processing remain separate
+  - paragraph:
+    - strong: 4 · Actual payment recorded
+    - generic: Only with bank completion evidence
+  - 'generic "Seven banks: specification and configuration status"'
+  - tablist "Payroll bank exports":
+    - tab "Create payment batch"
+    - tab "Batch history and bank results"
+    - tab "Accounts and specifications" [selected]
+  - tabpanel "Accounts and specifications":
+    - heading "Payment accounts and specifications" [level=2]
+    - paragraph: A bank portal supporting payroll does not mean a ready-to-upload format is configured. Keep each account, subscribed product and specification version distinct. Saving an edit creates a new immutable revision.
+    - text: Select a payment profile
+    - combobox "Select a payment profile":
+      - option "New payment configuration" [selected]
+    - text: Payment bank
+    - combobox "Payment bank":
+      - option "DBS / POSB IDEAL" [selected]
+      - option "OCBC Velocity"
+      - option "UOB Infinity"
+      - option "Standard Chartered Straight2Bank"
+      - option "HSBC HSBCnet"
+      - option "Maybank Singapore APS+"
+      - option "CIMB BizChannel"
+    - generic: Configuration name
+    - textbox "Configuration name"
+    - generic: Payment account name
+    - textbox "Payment account name"
+    - generic: Payment bank BIC
+    - textbox "Payment bank BIC"
+    - generic: Payment account number
+    - textbox "Payment account number":
+      - /placeholder: ""
+    - generic: Bank organisation or originator ID (if required)
+    - textbox "Bank organisation or originator ID (if required)"
+    - paragraph: Existing account numbers are masked. Leave the replacement field blank to retain the encrypted account. Full numbers are never filled back into this form.
+    - text: File format mode
+    - combobox "File format mode":
+      - option "Company bank specification JSON" [selected]
+    - text: Company-approved bank specification JSON
+    - textbox "Company-approved bank specification JSON":
+      - /placeholder: Paste the current, bank-confirmed company specification. No assumed bank layout is supplied.
+    - generic "Specification configuration guide"
+    - generic: Company confirmation record reference (required)
+    - textbox "Company confirmation record reference (required)"
+    - checkbox "I confirm that our company has checked this account, subscribed service, current bank specification, code tables, dates and test acceptance evidence. This is a company declaration, not bank certification by this software."
+    - generic: I confirm that our company has checked this account, subscribed service, current bank specification, code tables, dates and test acceptance evidence. This is a company declaration, not bank certification by this software.
+    - checkbox "Enable this company-confirmed configuration for export"
+    - generic: Enable this company-confirmed configuration for export
+    - button "Save payment configuration"
+    - heading "Employee receiving accounts" [level=2]
+    - paragraph: Existing account numbers are masked. Leave the replacement field blank to retain the encrypted account. Full numbers are never filled back into this form.
+    - text: Employee
+    - combobox "Employee":
+      - option "Select an employee" [selected]
+      - option "M3B2 Web employee · M3B2W-primary"
+- region "Notifications alt+T"

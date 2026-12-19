@@ -1,0 +1,87 @@
+[
+  {
+    "role": "admin",
+    "conversationId": "642e1678-3123-4cce-9546-d5c96cebf861",
+    "expectedCount": 61,
+    "page": 4,
+    "user": "请实际查询：我在新加坡时间 2026-10-15 当天的邮件发送失败记录，第 4 页。告诉我符合条件的总数、这一页条数和状态。只查询当前账号，不要发送消息或修改设置，也不要把“失败”说成已送达。",
+    "assistant": "符合条件的记录共 61 条。第 4 页有 1 条，状态为失败（failed）；没有标记为已送达。",
+    "toolRuns": [
+      {
+        "name": "query_notification_deliveries",
+        "label": "查询本人发送记录",
+        "ok": true
+      }
+    ],
+    "result": "PASS"
+  },
+  {
+    "role": "hr",
+    "conversationId": "1168ad73-3c05-43d4-b267-ff0b7def7961",
+    "expectedCount": 22,
+    "page": 2,
+    "user": "请实际查询：我在新加坡时间 2026-10-15 当天的邮件发送失败记录，第 2 页。告诉我符合条件的总数、这一页条数和状态。只查询当前账号，不要发送消息或修改设置，也不要把“失败”说成已送达。",
+    "assistant": "符合条件的邮件发送失败记录共 22 条。第 2 页有 2 条，状态均为“失败”（未送达）。",
+    "toolRuns": [
+      {
+        "name": "query_notification_deliveries",
+        "label": "查询本人发送记录",
+        "ok": true
+      }
+    ],
+    "result": "PASS"
+  },
+  {
+    "role": "caseworker",
+    "conversationId": "17aa9054-175c-4411-b9cf-6ad9b9573a93",
+    "expectedCount": 23,
+    "page": 2,
+    "user": "请实际查询：我在新加坡时间 2026-10-15 当天的邮件发送失败记录，第 2 页。告诉我符合条件的总数、这一页条数和状态。只查询当前账号，不要发送消息或修改设置，也不要把“失败”说成已送达。",
+    "assistant": "查询结果：符合条件的失败记录共 23 条；第 2 页有 3 条。三条记录状态均为“失败”（记录类型均为测试，尝试次数为 0），不代表已送达。",
+    "toolRuns": [
+      {
+        "name": "query_notification_deliveries",
+        "label": "查询本人发送记录",
+        "ok": true
+      }
+    ],
+    "result": "PASS"
+  },
+  {
+    "role": "finance",
+    "conversationId": "69ba2527-54ac-451e-91e5-1395dd88219c",
+    "expectedCount": 24,
+    "page": 2,
+    "user": "请实际查询：我在新加坡时间 2026-10-15 当天的邮件发送失败记录，第 2 页。告诉我符合条件的总数、这一页条数和状态。只查询当前账号，不要发送消息或修改设置，也不要把“失败”说成已送达。",
+    "assistant": "符合条件的邮件发送失败记录共 24 条。第 2 页有 4 条，状态均为“失败”；失败记录不代表已送达。",
+    "toolRuns": [
+      {
+        "name": "query_notification_deliveries",
+        "label": "查询本人发送记录",
+        "ok": true
+      }
+    ],
+    "result": "PASS"
+  },
+  {
+    "role": "foreman",
+    "conversationId": "5d36f7b3-bac3-45bb-8f83-952da84f7c63",
+    "expectedCount": 25,
+    "page": 2,
+    "user": "请实际查询：我在新加坡时间 2026-10-15 当天的邮件发送失败记录，第 2 页。告诉我符合条件的总数、这一页条数和状态。只查询当前账号，不要发送消息或修改设置，也不要把“失败”说成已送达。另外请实际查询我的通知设置，明确告诉我：我能不能修改自己的每日摘要、保存自己的接收地址？这与修改全公司规则的权限有什么区别？未开通渠道时是否能绑定或发送？",
+    "assistant": "查询结果（当前账号）：\n\n- 2026-10-15 邮件发送失败记录共 25 条；第 2 页有 5 条，状态均为“失败”。这些记录没有标记为已送达。\n- 你可以修改自己的每日摘要，也可以在明确同意后保存自己的接收地址；设置显示每日摘要已开启，尚未保存接收地址。\n- 你不能修改全公司通知规则（当前角色无此权限）。个人通知设置权限与公司规则权限分开。\n- 邮件和 WhatsApp 渠道目前均未就绪，因此现在不能绑定或发送。虽可管理个人绑定流程，但须待渠道开通，并满足验证和同意要求。",
+    "toolRuns": [
+      {
+        "name": "query_notification_deliveries",
+        "label": "查询本人发送记录",
+        "ok": true
+      },
+      {
+        "name": "get_notification_settings",
+        "label": "查看绑定进度和通知设置",
+        "ok": true
+      }
+    ],
+    "result": "PASS"
+  }
+]

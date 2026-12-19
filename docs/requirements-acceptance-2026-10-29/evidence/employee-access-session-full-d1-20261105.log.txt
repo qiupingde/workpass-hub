@@ -1,0 +1,35 @@
+✔ employee access directory respects per-tenant HR permission and stale contexts (2389.4026ms)
+✔ issued employee login cannot be rebound while unrelated company access remains independent (1878.0304ms)
+✔ concurrent issued-login creation blocks an already prepared membership rebind (485.6633ms)
+✔ company directory is explicitly opted in, bounded and exposes only public labels (160.071ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (497.4115ms)
+✔ bounded employee access views preserve person, role and tenant boundaries (1646.5834ms)
+✔ bounded employee access read rejects permission revocation during the query (352.1674ms)
+✔ employee access people search is bounded, tenant scoped and permission checked (1885.1881ms)
+✔ unbound payslip policy HTTP is tenant scoped and ready before issuance (1709.9459ms)
+✔ payslip switch HTTP requires company administrator and does not disable employee sign-in (2148.4276ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (2447.7401ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (516.3486ms)
+✔ issuing an existing linked account retains its password and personnel code (687.9224ms)
+✔ HR can reset a lost password on a company-issued login; own accounts are never reset (1214.1953ms)
+✔ a company cannot reset a shared employee account linked to another tenant (436.8784ms)
+✔ reset rechecks another tenant membership atomically after the initial read (744.752ms)
+✔ same employee number in another company maps only to its own identity and password (939.9395ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (560.553ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (270.247ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (483.0339ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (219.4191ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (455.5914ms)
+✔ password change during a paused sign-in cannot leave a new session authenticated with the old password (1082.5866ms)
+✔ password change cannot commit after its authenticated session is revoked, expires or changes owner (3581.7703ms)
+✔ employment ending is tenant scoped, inclusive of the final day, and rechecked after session creation (1614.506ms)
+✔ employee-access HTTP rejects a revoked session before issuing credentials (428.1164ms)
+✔ employee-access HTTP rolls back every sensitive write and existing-account read when the session is revoked (3038.4547ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60167.3503

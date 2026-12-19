@@ -1,0 +1,26 @@
+✔ BE01 unconfigured is explicit; policy.test is manager-only and never persists empty or matching examples (2290.2382ms)
+✔ BE02 publication enforces formula/applicability, immutable chain/code and monotonic effective dates (383.7145ms)
+✔ allowance editor must explicitly preserve or clear translations (335.4591ms)
+✔ BE03 competing chain publications require exact latest ID; same-day newest expires without reviving old rate (569.7593ms)
+✔ BE04 concurrent confirmation claims once; loser has no status/receipt/audit partial effects (604.3494ms)
+✔ BE05 overlapping periods cannot reclaim same source after policy unit/per-site changes; stacking checks existing statements (659.0123ms)
+✔ BE06 exact statement and paginated list enforce whole current site scope; rates and reasons are private (639.4185ms)
+✔ BE07 never-confirmed cancelled draft stays private even to target; confirmedOnly filters SQL total for managers (400.4003ms)
+✔ BE08 cross-company IDs, exact receipt actor/scope and payload mismatch are rejected after binding or role changes (594.008ms)
+✔ BE09 confirming bound self is forbidden even when a different HR created the statement (388.444ms)
+✔ BE10 complete real correction→calculation→approved linked time yields rich late/OT once and one real session (1419.9157ms)
+✔ quantity sources detect overflow leave and recheck exact managed intervals atomically (971.3504ms)
+✔ BE11 modified linked minutes cannot borrow old detailed buckets, but explicit canonical-only allowances remain usable (876.5655ms)
+✔ BE12 overnight rich group requires both linked actual dates and full supervisor site/date scope (1127.8155ms)
+✔ BE13 a real source mutation at the write batch boundary rolls back confirmation, claims, receipt and audit (436.0922ms)
+✔ BE14 confirmation and cancellation race has one CAS winner and claims follow the committed state (488.8336ms)
+✔ BE15 next-actual-month approved payroll freezes confirm/replacement/cancel without deleting historical claims (1588.1381ms)
+✔ BE16 work-quantity reasons remain in manager audit only, not finance time-read/audit-read workspace (464.7549ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27078.2295

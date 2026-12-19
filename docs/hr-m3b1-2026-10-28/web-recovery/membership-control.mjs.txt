@@ -1,0 +1,102 @@
+// Dedicated live QA control. A session waits for local pause/restore markers and restores in finally.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fileURLToPath} from 'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url));
+const base='http://127.0.0.1:3188';
+const companyId='a8dbbe6b-52bf-465b-8b8f-aa41eea60b69';
+const mode=process.argv[2]??'status';
+const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
+const ensure=(condition,message)=>{if(!condition)throw new Error(message);};
+const proofPath=path.join(dir,'membership.ndjson');
+const privatePath=path.join(dir,'membership-private.json');
+const proof=value=>{const line=JSON.stringify({...value,at:new Date().toISOString()});fs.appendFileSync(proofPath,line+'\n');console.log(line);};
+const fixture=JSON.parse(fs.readFileSync(path.join(dir,'../web-fixture/private.json'),'utf8'));
+const admin=fixture.accounts.admin,hr=fixture.accounts.finance,expected=fixture.companies.web.memberships.finance;
+ensure(['status','session','restore-only'].includes(mode),'Unsupported control mode');
+ensure(fixture.base===base && fixture.companies.web.companyId===companyId,'Private fixture company/base mismatch');
+ensure(expected?.companyId===companyId && expected.userId===hr?.userId && expected.role==='finance','Only the fixed unbound finance member is authorized');
+ensure(admin?.cookie && admin.userId!==hr.userId && hr.cookie && hr.email,'Missing or invalid private actor configuration');
+const store=fs.existsSync(privatePath)?JSON.parse(fs.readFileSync(privatePath,'utf8')):{companyId,targetUserId:hr.userId,memberId:expected.id,operations:[]};
+ensure(store.companyId===companyId && store.targetUserId===hr.userId && store.memberId===expected.id,'Private journal identity mismatch');
+function save(){const temp=privatePath+'.tmp';fs.writeFileSync(temp,JSON.stringify(store,null,2)+'\n',{mode:0o600});fs.renameSync(temp,privatePath);}
+async function api(route,body){
+  const response=await fetch(base+route,{method:body?'POST':'GET',redirect:'error',headers:{Cookie:admin.cookie,Origin:base,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(20000)});
+  let value;try{value=await response.json();}catch{throw new Error('API response incomplete; retain exact journal');}
+  ensure(response.ok && value.code===0,`Control API returned HTTP ${response.status}`);return value.data;
+}
+async function current(){
+  const workspace=await api('/api/hr/workspace?companyId='+companyId+'&section=overview');
+  ensure(workspace.company?.id===companyId && workspace.membership?.userId===admin.userId && workspace.membership?.role==='admin' && workspace.membership.active===true,'Current admin scope mismatch');
+  const matches=workspace.members.filter(member=>member.companyId===companyId && member.userId===hr.userId);
+  ensure(matches.length===1,'Exact finance membership is not unique');
+  const member=matches[0];
+  ensure(member.id===expected.id && member.role==='finance' && member.personId===expected.personId && member.email.toLowerCase()===hr.email.toLowerCase(),'finance identity/binding changed; refusing mutation');
+  ensure(Number.isInteger(member.version) && member.version>0,'Invalid current member version');return member;
+}
+function safeMember(member){return{memberHash:hash(member.id),userHash:hash(member.userId),role:member.role,personBindingPreserved:member.personId===expected.personId,active:member.active,version:member.version};}
+async function change(member,active,kind){
+  const requestKey=crypto.randomUUID();
+  const request={companyId,action:'member.save',data:{id:member.id,email:hr.email,role:'finance',personId:expected.personId,active,version:member.version,idempotencyKey:requestKey,changeReason:`M3B1 isolated Web recovery QA ${kind}`}};
+  const entry={kind,request,beforeVersion:member.version,beforeActive:member.active,status:'pending',createdAt:new Date().toISOString()};
+  store.operations.push(entry);save(); // No fresh request is constructed after an unknown write.
+  await api('/api/hr/command',request);
+  const after=await current();
+  ensure(after.active===active && after.version===member.version+1,'Post-write membership differs from exact intended CAS');
+  entry.status='verified';entry.afterVersion=after.version;save();
+  proof({event:'membership_change_verified',kind,companyHash:hash(companyId),requestKeyHash:hash(requestKey),payloadHash:hash(JSON.stringify(request)),beforeVersion:member.version,afterVersion:after.version,...safeMember(after)});return after;
+}
+async function restore(){
+  ensure(store.original?.active===true,'No verified initially active QA membership to restore');
+  const pause=store.operations.findLast(entry=>entry.kind==='pause');
+  ensure(pause,'No QA pause request exists');
+  const member=await current();
+  if(member.active){
+    const attemptedRestore=store.operations.findLast(entry=>entry.kind==='restore');
+    const allowed=member.version===pause.beforeVersion || (attemptedRestore && member.version===attemptedRestore.beforeVersion+1);
+    ensure(allowed,'Active membership version changed outside this QA session');
+    if(attemptedRestore?.status==='pending'){attemptedRestore.status='recovered_by_current_state';attemptedRestore.afterVersion=member.version;save();}
+    proof({event:'restore_already_active',...safeMember(member)});return member;
+  }
+  ensure(member.version===pause.beforeVersion+1,'Inactive membership version changed outside the exact QA pause');
+  if(pause.status==='pending'){pause.status='recovered_by_current_state';pause.afterVersion=member.version;save();}
+  const pendingRestore=store.operations.findLast(entry=>entry.kind==='restore');
+  ensure(!pendingRestore,'Previous restore response is unresolved; no blind replacement request');
+  return change(member,true,'restore');
+}
+let stopRequested=false;
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>{stopRequested=true;});
+const marker=name=>path.join(dir,`membership-${name}.arm`);
+const sleep=milliseconds=>new Promise(resolve=>setTimeout(resolve,milliseconds));
+async function waitMarker(name,deadline){
+  while(!stopRequested && Date.now()<deadline){
+    if(fs.existsSync(marker(name))){const arm=JSON.parse(fs.readFileSync(marker(name),'utf8'));ensure(arm.companyId===companyId && Date.now()-Date.parse(arm.armedAt)<=60000 && Date.parse(arm.armedAt)<=Date.now()+1000,'Membership arm invalid or expired');fs.unlinkSync(marker(name));return;}
+    await sleep(250);
+  }
+  throw new Error(`QA ${name} stage stopped or timed out`);
+}
+let initialActiveVerified=false,attemptedPause=false,restored=false;
+try{
+  if(mode==='restore-only'){await restore();restored=true;}
+  else{
+    const initial=await current();
+    proof({event:'status',companyHash:hash(companyId),...safeMember(initial),scriptSha256:hash(fs.readFileSync(fileURLToPath(import.meta.url)))});
+    if(mode==='session'){
+      ensure(initial.active===true,'QA session requires initially active finance');
+      ensure(store.operations.length===0,'Use a fresh controlled session or restore the existing journal first');
+      ensure(!fs.existsSync(marker('pause')) && !fs.existsSync(marker('restore')),'Membership session must start unarmed');
+      initialActiveVerified=true;store.original={id:initial.id,userId:initial.userId,role:initial.role,personId:expected.personId,active:true,version:initial.version};save();
+      proof({event:'membership_session_ready',pid:process.pid,initiallyArmed:false,maxWaitBeforePauseSeconds:600,maxPausedSeconds:300});
+      await waitMarker('pause',Date.now()+600000);
+      const before=await current();ensure(before.active && before.version===initial.version,'Membership changed while waiting for UI');
+      attemptedPause=true;await change(before,false,'pause');
+      await waitMarker('restore',Date.now()+300000);
+      await restore();restored=true;
+    }
+  }
+}catch(error){proof({event:'membership_control_failed',message:error instanceof Error?error.message:'Unknown error'});process.exitCode=1;}
+finally{
+  if(initialActiveVerified && attemptedPause && !restored)try{await restore();restored=true;}catch(error){proof({event:'membership_restore_requires_attention',message:error instanceof Error?error.message:'Unknown error'});process.exitCode=1;}
+  if(initialActiveVerified && attemptedPause && restored){const final=await current();ensure(final.active===true,'Final active assertion failed');proof({event:'membership_session_complete',...safeMember(final)});}
+}

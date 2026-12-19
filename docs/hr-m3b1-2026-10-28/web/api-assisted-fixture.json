@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "kind": "API-assisted independent synthetic dependencies; native actions are separate",
+  "base": "http://127.0.0.1:3188",
+  "serverCandidate": "candidate1",
+  "companyId": "a8dbbe6b-52bf-465b-8b8f-aa41eea60b69",
+  "companyName": "M3B1 Web mvrcwuh4",
+  "people": {
+    "primary": {
+      "id": "5df6a854-4825-4e9d-b498-d3cf060e5c4b"
+    },
+    "cross": {
+      "id": "d20bbd9d-77f9-4ac1-b4e3-2015b0085110"
+    }
+  },
+  "siteId": "b54bfdd9-2f8d-4d6a-b06f-9727fd69c484",
+  "firstHalf": {
+    "startOn": "2026-09-01",
+    "endOn": "2026-09-15",
+    "postingMonth": "2026-10",
+    "scheduledPayOn": "2026-10-05"
+  },
+  "secondHalf": {
+    "startOn": "2026-09-16",
+    "endOn": "2026-09-30",
+    "postingMonth": "2026-10",
+    "scheduledPayOn": "2026-10-20"
+  },
+  "crossWindow": {
+    "startOn": "2027-01-31",
+    "endOn": "2027-03-02",
+    "postingMonth": "2027-04",
+    "scheduledPayOn": "2027-04-15",
+    "fullDays": 31,
+    "calendarMonths": 3,
+    "suggestedMonthlyCents": 31,
+    "expectedSalaryCents": 34
+  },
+  "suggestedPrimaryPolicy": {
+    "effectiveFrom": "2026-09-01",
+    "timeBasis": "rich_counted",
+    "monthlyCents": 300001,
+    "premium": {
+      "bucket": "late_ot",
+      "unit": "hour",
+      "minorUnits": 6000,
+      "per": {
+        "numerator": 1,
+        "denominator": 1
+      }
+    },
+    "normalAdjustment": "ignore_for_monthly_salary"
+  },
+  "expected": {
+    "firstSalaryCents": 150001,
+    "firstOvertimeCents": 3000,
+    "firstGrossCents": 153001,
+    "secondSalaryCents": 150000,
+    "secondOvertimeCents": 3000,
+    "monthEndAllowanceCents": 101,
+    "secondGrossCents": 153101
+  },
+  "fixedAllowancePolicyId": "bdb8b316-ed40-4215-8554-0dbe93f6401f",
+  "adjustmentPolicyId": "d99015de-602d-4137-80ae-f78c24cb3128",
+  "firstAdjustmentStatementId": "a0cd837e-1dc9-476a-b7cc-db52cb605f93",
+  "advanceId": "02117144-e920-4869-8907-c16f563060ac",
+  "legacyPayrollId": "434bcf6b-c26a-4471-a843-6c9f389339c2",
+  "rich": {
+    "2026-09-05": {
+      "calculationId": "cd29b648-524e-4129-b0d2-a8152a0334ec",
+      "timesheetIds": [
+        "0d07498c-1a59-4f92-8aad-d7b8bab66341"
+      ],
+      "finishedAt": "2026-10-28T00:09:35.488Z"
+    },
+    "2026-09-20": {
+      "calculationId": "395d6e37-8159-4ad7-8096-b40950130bea",
+      "timesheetIds": [
+        "c6182479-81f9-4425-8105-3ca19ad6dde7"
+      ],
+      "finishedAt": "2026-10-28T00:19:47.127Z"
+    }
+  },
+  "initialReady": true,
+  "secondHalfReady": true,
+  "nativeFirstApprovalReadback": {
+    "id": "65062f65-01cd-45cb-8241-56984028cc26",
+    "version": 2,
+    "status": "approved",
+    "period": {
+      "kind": "regular_window",
+      "windowId": "5f51115b-349f-495a-843f-f8bec93f9a75",
+      "startOn": "2026-09-01",
+      "endOn": "2026-09-15",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-05",
+      "fixedAllowancePosting": "month_end",
+      "naturalMonths": [
+        "2026-09"
+      ],
+      "timezone": "Asia/Singapore"
+    },
+    "at": "2026-10-28T00:19:30.143Z"
+  },
+  "nativeResponsibilities": [
+    "create and publish payroll policies",
+    "allowance-only preview/create/confirm",
+    "salary preview/create/independent approve/publication",
+    "after approved first half, run second-half seed",
+    "replace unadopted allowance-only monthly statement then month-end adoption",
+    "employee publication/rounding privacy and exact period reads"
+  ]
+}

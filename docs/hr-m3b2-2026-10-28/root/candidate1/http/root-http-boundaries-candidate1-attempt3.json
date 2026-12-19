@@ -1,0 +1,42 @@
+{
+  "candidate": "candidate1",
+  "base": "http://127.0.0.1:3208",
+  "scope": "Real HTTP authorization/transport boundary probes; no browser or successful business writes",
+  "subset": "--after-body-limit",
+  "results": [
+    {
+      "name": "malformed JSON",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "cacheControl": "private, no-store",
+      "bodySha256": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "passed": true
+    },
+    {
+      "name": "unknown action",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "cacheControl": "private, no-store",
+      "bodySha256": "84bbbd66051e93c03ba87dd4458270f32eb01c542c436ba986fcafbdda6fb14f",
+      "passed": true
+    },
+    {
+      "name": "oversized page rejected",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "cacheControl": "private, no-store",
+      "bodySha256": "ec5b67438ec4142ac9894a582c42bca96eea7f0ee6582b0ef5897e515ab3a6fb",
+      "passed": true
+    },
+    {
+      "name": "missing own case",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "cacheControl": "private, no-store",
+      "bodySha256": "18d40304ad8aa09eabbea87111ede06c2fbe2136089cfd28556907c73284dffd",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "capturedAt": "2026-10-28T05:02:33.505Z"
+}

@@ -1,0 +1,20 @@
+✔ authorized own source reuses approval predicate and returns exact conflict links without private fields (354.7514ms)
+✔ an explicit employee or caseworker leave approver only receives a narrow unreadable time target (394.8637ms)
+✔ finance cannot infer a medical category or the rest of a long leave period from a readable time source (365.412ms)
+✔ a finance member explicitly assigned to this leave retains existing time rights without gaining unrelated leave rights (481.6081ms)
+✔ source authorization rejects other companies, unassigned leave, stale memberships and changed employee bindings (625.9495ms)
+✔ foreman source and target visibility obey full dated leave scope and exact site/date time scope (298.6446ms)
+✔ half-open segments exclude adjacent time and include overlapping or unknown positive work in both directions (520.5008ms)
+✔ zero-minute entries do not conflict and legacy leave uses the full calendar date (351.1884ms)
+✔ pagination reaches every related record and exact-id endpoints bypass implicit month or first-page scans (1355.8659ms)
+✔ time action flags mirror existing command permission, state and assignment checks; void then refresh removes conflict (352.0848ms)
+✔ target approval and source revision changes are visible on a fresh query, without cached conflict rows (352.5697ms)
+✔ HTTP conflict and exact-id reads require real sessions and preserve private responses (6205.6121ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17464.2812

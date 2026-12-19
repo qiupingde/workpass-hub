@@ -1,0 +1,56 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveVisualAcceptanceQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LiveVisualAcceptanceQaTest:
+INSTRUMENTATION_STATUS: test=liveRoleModuleNavigationAndVisualStates
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LiveVisualAcceptanceQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Inbox · 0 unread' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.QaUi.inbox(QaUi.kt:67)
+	at com.workpasshub.android.LiveVisualAcceptanceQaTest.liveRoleModuleNavigationAndVisualStates(LiveVisualAcceptanceQaTest.kt:103)
+
+INSTRUMENTATION_STATUS: stream=
+Error in liveRoleModuleNavigationAndVisualStates(com.workpasshub.android.LiveVisualAcceptanceQaTest):
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Inbox · 0 unread' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.QaUi.inbox(QaUi.kt:67)
+	at com.workpasshub.android.LiveVisualAcceptanceQaTest.liveRoleModuleNavigationAndVisualStates(LiveVisualAcceptanceQaTest.kt:103)
+
+INSTRUMENTATION_STATUS: test=liveRoleModuleNavigationAndVisualStates
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 35.902
+There was 1 failure:
+1) liveRoleModuleNavigationAndVisualStates(com.workpasshub.android.LiveVisualAcceptanceQaTest)
+java.lang.AssertionError: Action performScrollTo() failed.
+Reason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains 'Inbox · 0 unread' (ignoreCase: false))
+
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow(SemanticsNodeInteraction.kt:178)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchOneOrThrow$default(SemanticsNodeInteraction.kt:150)
+	at androidx.compose.ui.test.SemanticsNodeInteraction.fetchSemanticsNode(SemanticsNodeInteraction.kt:84)
+	at androidx.compose.ui.test.ActionsKt.performScrollTo(Actions.kt:81)
+	at com.workpasshub.android.QaUi.inbox(QaUi.kt:67)
+	at com.workpasshub.android.LiveVisualAcceptanceQaTest.liveRoleModuleNavigationAndVisualStates(LiveVisualAcceptanceQaTest.kt:103)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

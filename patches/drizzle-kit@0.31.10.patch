@@ -1,0 +1,588 @@
+diff --git a/api.js b/api.js
+index f4ecb91959f62fc938416a0585458c0a710af161..0040ce26dfb9b2dc07098b85d09b376cb173bdf2 100644
+--- a/api.js
++++ b/api.js
+@@ -15461,7 +15461,7 @@ var init_sqlitePushUtils = __esm({
+     init_sqliteSchema();
+     init_sqlgenerator();
+     init_utils();
+-    _moveDataStatements = (tableName, json, dataLoss = false) => {
++    _moveDataStatements = (tableName, json, dataLoss = false, addedColumns = []) => {
+       const statements = [];
+       const newTableName = `__new_${tableName}`;
+       const tableColumns = Object.values(json.tables[tableName].columns);
+@@ -15488,10 +15488,14 @@ var init_sqlitePushUtils = __esm({
+         const columns = Object.keys(json.tables[tableName].columns).map(
+           (c5) => `"${c5}"`
+         );
++        // New columns do not exist in the old table: copy their SQL default (or NULL).
++        const selectedColumns = Object.entries(json.tables[tableName].columns).map(
++          ([name, column]) => addedColumns.includes(name) ? column.default ?? "NULL" : `"${name}"`
++        );
+         statements.push(
+           `INSERT INTO \`${newTableName}\`(${columns.join(
+             ", "
+-          )}) SELECT ${columns.join(", ")} FROM \`${tableName}\`;`
++          )}) SELECT ${selectedColumns.join(", ")} FROM \`${tableName}\`;`
+         );
+       }
+       statements.push(
+@@ -15548,7 +15552,11 @@ var init_sqlitePushUtils = __esm({
+       const columnsToRemove = [];
+       const schemasToRemove = [];
+       const tablesToTruncate = [];
++      const recreatedTables = new Set(statements.filter((statement) => statement.type === "recreate_table").map((statement) => statement.tableName));
+       for (const statement of statements) {
++        // _moveDataStatements already recreates every target index for this table.
++        // The diff also emits create_index records; executing both fails after data has moved.
++        if (statement.type === "create_index" && recreatedTables.has(statement.tableName)) continue;
+         if (statement.type === "drop_table") {
+           const res = await connection.query(
+             `select count(*) as count from \`${statement.tableName}\``
+@@ -15587,7 +15595,7 @@ var init_sqlitePushUtils = __esm({
+           statementsToExecute.push(
+             ...Array.isArray(fromJsonStatement) ? fromJsonStatement : [fromJsonStatement]
+           );
+-        } else if (statement.type === "sqlite_alter_table_add_column" && (statement.column.notNull && !statement.column.default)) {
++        } else if (statement.type === "sqlite_alter_table_add_column" && (statement.column.notNull && statement.column.default == null)) {
+           const tableName = statement.tableName;
+           const columnName = statement.column.name;
+           const res = await connection.query(
+@@ -15642,7 +15650,7 @@ var init_sqlitePushUtils = __esm({
+               );
+               const columnConf = json2.tables[tableName].columns[addedColumn];
+               const count = Number(res.count);
+-              if (count > 0 && columnConf.notNull && !columnConf.default) {
++              if (count > 0 && columnConf.notNull && columnConf.default == null) {
+                 dataLoss = true;
+                 infoToPrint.push(
+                   `\xB7 You're about to add not-null ${source_default.underline(
+@@ -15661,14 +15669,14 @@ var init_sqlitePushUtils = __esm({
+             tablesReferencingCurrent.push(...tablesRefs);
+           }
+           if (!tablesReferencingCurrent.length) {
+-            statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss));
++            statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss, addedColumns));
+             continue;
+           }
+           const [{ foreign_keys: pragmaState }] = await connection.query(`PRAGMA foreign_keys;`);
+           if (pragmaState) {
+             statementsToExecute.push(`PRAGMA foreign_keys=OFF;`);
+           }
+-          statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss));
++          statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss, addedColumns));
+           if (pragmaState) {
+             statementsToExecute.push(`PRAGMA foreign_keys=ON;`);
+           }
+@@ -24461,12 +24469,47 @@ ${withStyle.errorWarning(
+       if (progressCallback) {
+         progressCallback("fks", foreignKeysCount, "done");
+       }
++      // Preserve partial-index predicates during SQLite introspection. WHERE in
++      // quoted names, nested expressions or comments is not the index predicate.
++      const readIndexWhere = (source) => {
++        if (!source) return void 0;
++        let depth = 0, quote = null;
++        for (let i = 0; i < source.length; i++) {
++          const char = source[i];
++          if (quote) {
++            if (char === quote) {
++              if (source[i + 1] === quote) i++;
++              else quote = null;
++            }
++          } else if (char === "'" || char === '"' || char === "\x60") {
++            quote = char;
++          } else if (char === "[") {
++            quote = "]";
++          } else if (char === "-" && source[i + 1] === "-") {
++            const end = source.indexOf("\n", i + 2);
++            if (end < 0) break;
++            i = end;
++          } else if (char === "/" && source[i + 1] === "*") {
++            const end = source.indexOf("*/", i + 2);
++            if (end < 0) break;
++            i = end + 1;
++          } else if (char === "(") {
++            depth++;
++          } else if (char === ")") {
++            depth--;
++          } else if (depth === 0 && /\s/.test(source[i - 1] || "") && /^WHERE\b/i.test(source.slice(i))) {
++            return source.slice(i + 5).trim().replace(/;$/, "");
++          }
++        }
++        return void 0;
++      };
+       const idxs = await db.query(`SELECT 
+     	  m.tbl_name as tableName,
+     	  il.name as indexName,
+     	  ii.name as columnName,
+     	  il.[unique] as isUnique,
+-    	  il.seq as seq
++    	  il.seq as seq,
++          (SELECT sql FROM sqlite_master WHERE type = 'index' AND name = il.name) as indexSql
+ 		FROM 
+ 		  sqlite_master AS m,
+     	  pragma_index_list(m.name) AS il,
+@@ -24492,7 +24535,8 @@ ${withStyle.errorWarning(
+           tableInResult.indexes[constraintName] = {
+             name: constraintName,
+             columns: columnName ? [columnName] : [],
+-            isUnique
++            isUnique,
++            where: readIndexWhere(idxRow.indexSql)
+           };
+         }
+       }
+@@ -24529,10 +24573,33 @@ ${withStyle.errorWarning(
+       if (progressCallback) {
+         progressCallback("views", viewsCount, "done");
+       }
+-      const namedCheckPattern = /CONSTRAINT\s*["']?(\w+)["']?\s*CHECK\s*\((.*?)\)/gi;
+-      const unnamedCheckPattern = /CHECK\s*\((.*?)\)/gi;
++      // SQLite CHECK expressions can contain nested parentheses and quoted SQL.
++      // A non-greedy regexp truncates them, causing destructive no-op pushes.
++      const readCheckExpression = (sql, start) => {
++        let depth = 1;
++        let quote = null;
++        for (let i = start; i < sql.length; i++) {
++          const char = sql[i];
++          if (quote) {
++            if (char === quote) {
++              if (sql[i + 1] === quote) i++;
++              else quote = null;
++            }
++          } else if (char === "'" || char === '"' || char === "`") {
++            quote = char;
++          } else if (char === "[") {
++            quote = "]";
++          } else if (char === "(") {
++            depth++;
++          } else if (char === ")" && --depth === 0) {
++            return sql.slice(start, i).trim();
++          }
++        }
++        throw new Error("Could not parse SQLite CHECK constraint");
++      };
++      const namedCheckPattern = /CONSTRAINT\s*["'\x60]?(\w+)["'\x60]?\s*CHECK\s*\(/gi;
++      const unnamedCheckPattern = /CHECK\s*\(/gi;
+       let checkCounter = 0;
+-      const checkConstraints = {};
+       const checks = await db.query(`SELECT
+ 		  name as "tableName",
+ 		  sql as "sql"
+@@ -24542,9 +24609,12 @@ ${withStyle.errorWarning(
+       for (const check of checks) {
+         if (!tablesFilter(check.tableName)) continue;
+         const { tableName, sql } = check;
++        const checkConstraints = {};
+         let namedChecks = [...sql.matchAll(namedCheckPattern)];
+         if (namedChecks.length > 0) {
+-          namedChecks.forEach(([_3, checkName, checkValue]) => {
++          namedChecks.forEach((match) => {
++            const checkName = match[1];
++            const checkValue = readCheckExpression(sql, match.index + match[0].length);
+             checkConstraints[checkName] = {
+               name: checkName,
+               value: checkValue.trim()
+@@ -24552,7 +24622,8 @@ ${withStyle.errorWarning(
+           });
+         } else {
+           let unnamedChecks = [...sql.matchAll(unnamedCheckPattern)];
+-          unnamedChecks.forEach(([_3, checkValue]) => {
++          unnamedChecks.forEach((match) => {
++            const checkValue = readCheckExpression(sql, match.index + match[0].length);
+             let checkName = `${tableName}_check_${++checkCounter}`;
+             checkConstraints[checkName] = {
+               name: checkName,
+diff --git a/api.mjs b/api.mjs
+index a940272dfb05accf57a472c46c52652ec9ad0080..6c45476e6d837c9b75eff57e923f65757ac05feb 100644
+--- a/api.mjs
++++ b/api.mjs
+@@ -15466,7 +15466,7 @@ var init_sqlitePushUtils = __esm({
+     init_sqliteSchema();
+     init_sqlgenerator();
+     init_utils();
+-    _moveDataStatements = (tableName, json, dataLoss = false) => {
++    _moveDataStatements = (tableName, json, dataLoss = false, addedColumns = []) => {
+       const statements = [];
+       const newTableName = `__new_${tableName}`;
+       const tableColumns = Object.values(json.tables[tableName].columns);
+@@ -15493,10 +15493,14 @@ var init_sqlitePushUtils = __esm({
+         const columns = Object.keys(json.tables[tableName].columns).map(
+           (c5) => `"${c5}"`
+         );
++        // New columns do not exist in the old table: copy their SQL default (or NULL).
++        const selectedColumns = Object.entries(json.tables[tableName].columns).map(
++          ([name, column]) => addedColumns.includes(name) ? column.default ?? "NULL" : `"${name}"`
++        );
+         statements.push(
+           `INSERT INTO \`${newTableName}\`(${columns.join(
+             ", "
+-          )}) SELECT ${columns.join(", ")} FROM \`${tableName}\`;`
++          )}) SELECT ${selectedColumns.join(", ")} FROM \`${tableName}\`;`
+         );
+       }
+       statements.push(
+@@ -15553,7 +15557,11 @@ var init_sqlitePushUtils = __esm({
+       const columnsToRemove = [];
+       const schemasToRemove = [];
+       const tablesToTruncate = [];
++      const recreatedTables = new Set(statements.filter((statement) => statement.type === "recreate_table").map((statement) => statement.tableName));
+       for (const statement of statements) {
++        // _moveDataStatements already recreates every target index for this table.
++        // The diff also emits create_index records; executing both fails after data has moved.
++        if (statement.type === "create_index" && recreatedTables.has(statement.tableName)) continue;
+         if (statement.type === "drop_table") {
+           const res = await connection.query(
+             `select count(*) as count from \`${statement.tableName}\``
+@@ -15592,7 +15600,7 @@ var init_sqlitePushUtils = __esm({
+           statementsToExecute.push(
+             ...Array.isArray(fromJsonStatement) ? fromJsonStatement : [fromJsonStatement]
+           );
+-        } else if (statement.type === "sqlite_alter_table_add_column" && (statement.column.notNull && !statement.column.default)) {
++        } else if (statement.type === "sqlite_alter_table_add_column" && (statement.column.notNull && statement.column.default == null)) {
+           const tableName = statement.tableName;
+           const columnName = statement.column.name;
+           const res = await connection.query(
+@@ -15647,7 +15655,7 @@ var init_sqlitePushUtils = __esm({
+               );
+               const columnConf = json2.tables[tableName].columns[addedColumn];
+               const count = Number(res.count);
+-              if (count > 0 && columnConf.notNull && !columnConf.default) {
++              if (count > 0 && columnConf.notNull && columnConf.default == null) {
+                 dataLoss = true;
+                 infoToPrint.push(
+                   `\xB7 You're about to add not-null ${source_default.underline(
+@@ -15666,14 +15674,14 @@ var init_sqlitePushUtils = __esm({
+             tablesReferencingCurrent.push(...tablesRefs);
+           }
+           if (!tablesReferencingCurrent.length) {
+-            statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss));
++            statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss, addedColumns));
+             continue;
+           }
+           const [{ foreign_keys: pragmaState }] = await connection.query(`PRAGMA foreign_keys;`);
+           if (pragmaState) {
+             statementsToExecute.push(`PRAGMA foreign_keys=OFF;`);
+           }
+-          statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss));
++          statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss, addedColumns));
+           if (pragmaState) {
+             statementsToExecute.push(`PRAGMA foreign_keys=ON;`);
+           }
+@@ -24484,12 +24492,47 @@ ${withStyle.errorWarning(
+       if (progressCallback) {
+         progressCallback("fks", foreignKeysCount, "done");
+       }
++      // Preserve partial-index predicates during SQLite introspection. WHERE in
++      // quoted names, nested expressions or comments is not the index predicate.
++      const readIndexWhere = (source) => {
++        if (!source) return void 0;
++        let depth = 0, quote = null;
++        for (let i = 0; i < source.length; i++) {
++          const char = source[i];
++          if (quote) {
++            if (char === quote) {
++              if (source[i + 1] === quote) i++;
++              else quote = null;
++            }
++          } else if (char === "'" || char === '"' || char === "\x60") {
++            quote = char;
++          } else if (char === "[") {
++            quote = "]";
++          } else if (char === "-" && source[i + 1] === "-") {
++            const end = source.indexOf("\n", i + 2);
++            if (end < 0) break;
++            i = end;
++          } else if (char === "/" && source[i + 1] === "*") {
++            const end = source.indexOf("*/", i + 2);
++            if (end < 0) break;
++            i = end + 1;
++          } else if (char === "(") {
++            depth++;
++          } else if (char === ")") {
++            depth--;
++          } else if (depth === 0 && /\s/.test(source[i - 1] || "") && /^WHERE\b/i.test(source.slice(i))) {
++            return source.slice(i + 5).trim().replace(/;$/, "");
++          }
++        }
++        return void 0;
++      };
+       const idxs = await db.query(`SELECT 
+     	  m.tbl_name as tableName,
+     	  il.name as indexName,
+     	  ii.name as columnName,
+     	  il.[unique] as isUnique,
+-    	  il.seq as seq
++    	  il.seq as seq,
++          (SELECT sql FROM sqlite_master WHERE type = 'index' AND name = il.name) as indexSql
+ 		FROM 
+ 		  sqlite_master AS m,
+     	  pragma_index_list(m.name) AS il,
+@@ -24515,7 +24558,8 @@ ${withStyle.errorWarning(
+           tableInResult.indexes[constraintName] = {
+             name: constraintName,
+             columns: columnName ? [columnName] : [],
+-            isUnique
++            isUnique,
++            where: readIndexWhere(idxRow.indexSql)
+           };
+         }
+       }
+@@ -24552,10 +24596,33 @@ ${withStyle.errorWarning(
+       if (progressCallback) {
+         progressCallback("views", viewsCount, "done");
+       }
+-      const namedCheckPattern = /CONSTRAINT\s*["']?(\w+)["']?\s*CHECK\s*\((.*?)\)/gi;
+-      const unnamedCheckPattern = /CHECK\s*\((.*?)\)/gi;
++      // SQLite CHECK expressions can contain nested parentheses and quoted SQL.
++      // A non-greedy regexp truncates them, causing destructive no-op pushes.
++      const readCheckExpression = (sql, start) => {
++        let depth = 1;
++        let quote = null;
++        for (let i = start; i < sql.length; i++) {
++          const char = sql[i];
++          if (quote) {
++            if (char === quote) {
++              if (sql[i + 1] === quote) i++;
++              else quote = null;
++            }
++          } else if (char === "'" || char === '"' || char === "`") {
++            quote = char;
++          } else if (char === "[") {
++            quote = "]";
++          } else if (char === "(") {
++            depth++;
++          } else if (char === ")" && --depth === 0) {
++            return sql.slice(start, i).trim();
++          }
++        }
++        throw new Error("Could not parse SQLite CHECK constraint");
++      };
++      const namedCheckPattern = /CONSTRAINT\s*["'\x60]?(\w+)["'\x60]?\s*CHECK\s*\(/gi;
++      const unnamedCheckPattern = /CHECK\s*\(/gi;
+       let checkCounter = 0;
+-      const checkConstraints = {};
+       const checks = await db.query(`SELECT
+ 		  name as "tableName",
+ 		  sql as "sql"
+@@ -24565,9 +24632,12 @@ ${withStyle.errorWarning(
+       for (const check of checks) {
+         if (!tablesFilter(check.tableName)) continue;
+         const { tableName, sql } = check;
++        const checkConstraints = {};
+         let namedChecks = [...sql.matchAll(namedCheckPattern)];
+         if (namedChecks.length > 0) {
+-          namedChecks.forEach(([_3, checkName, checkValue]) => {
++          namedChecks.forEach((match) => {
++            const checkName = match[1];
++            const checkValue = readCheckExpression(sql, match.index + match[0].length);
+             checkConstraints[checkName] = {
+               name: checkName,
+               value: checkValue.trim()
+@@ -24575,7 +24645,8 @@ ${withStyle.errorWarning(
+           });
+         } else {
+           let unnamedChecks = [...sql.matchAll(unnamedCheckPattern)];
+-          unnamedChecks.forEach(([_3, checkValue]) => {
++          unnamedChecks.forEach((match) => {
++            const checkValue = readCheckExpression(sql, match.index + match[0].length);
+             let checkName = `${tableName}_check_${++checkCounter}`;
+             checkConstraints[checkName] = {
+               name: checkName,
+diff --git a/bin.cjs b/bin.cjs
+index 07274ea6f53fd54a129b3d338892feda6e995cff..093772025e73a77be4850112d728aeabcee2047c 100644
+--- a/bin.cjs
++++ b/bin.cjs
+@@ -19035,12 +19035,47 @@ ${withStyle.errorWarning(
+       if (progressCallback) {
+         progressCallback("fks", foreignKeysCount, "done");
+       }
++      // Preserve partial-index predicates during SQLite introspection. WHERE in
++      // quoted names, nested expressions or comments is not the index predicate.
++      const readIndexWhere = (source) => {
++        if (!source) return void 0;
++        let depth = 0, quote = null;
++        for (let i = 0; i < source.length; i++) {
++          const char = source[i];
++          if (quote) {
++            if (char === quote) {
++              if (source[i + 1] === quote) i++;
++              else quote = null;
++            }
++          } else if (char === "'" || char === '"' || char === "\x60") {
++            quote = char;
++          } else if (char === "[") {
++            quote = "]";
++          } else if (char === "-" && source[i + 1] === "-") {
++            const end = source.indexOf("\n", i + 2);
++            if (end < 0) break;
++            i = end;
++          } else if (char === "/" && source[i + 1] === "*") {
++            const end = source.indexOf("*/", i + 2);
++            if (end < 0) break;
++            i = end + 1;
++          } else if (char === "(") {
++            depth++;
++          } else if (char === ")") {
++            depth--;
++          } else if (depth === 0 && /\s/.test(source[i - 1] || "") && /^WHERE\b/i.test(source.slice(i))) {
++            return source.slice(i + 5).trim().replace(/;$/, "");
++          }
++        }
++        return void 0;
++      };
+       const idxs = await db.query(`SELECT 
+     	  m.tbl_name as tableName,
+     	  il.name as indexName,
+     	  ii.name as columnName,
+     	  il.[unique] as isUnique,
+-    	  il.seq as seq
++    	  il.seq as seq,
++          (SELECT sql FROM sqlite_master WHERE type = 'index' AND name = il.name) as indexSql
+ 		FROM 
+ 		  sqlite_master AS m,
+     	  pragma_index_list(m.name) AS il,
+@@ -19066,7 +19101,8 @@ ${withStyle.errorWarning(
+           tableInResult.indexes[constraintName] = {
+             name: constraintName,
+             columns: columnName ? [columnName] : [],
+-            isUnique
++            isUnique,
++            where: readIndexWhere(idxRow.indexSql)
+           };
+         }
+       }
+@@ -19103,10 +19139,33 @@ ${withStyle.errorWarning(
+       if (progressCallback) {
+         progressCallback("views", viewsCount, "done");
+       }
+-      const namedCheckPattern = /CONSTRAINT\s*["']?(\w+)["']?\s*CHECK\s*\((.*?)\)/gi;
+-      const unnamedCheckPattern = /CHECK\s*\((.*?)\)/gi;
++      // SQLite CHECK expressions can contain nested parentheses and quoted SQL.
++      // A non-greedy regexp truncates them, causing destructive no-op pushes.
++      const readCheckExpression = (sql, start) => {
++        let depth = 1;
++        let quote = null;
++        for (let i = start; i < sql.length; i++) {
++          const char = sql[i];
++          if (quote) {
++            if (char === quote) {
++              if (sql[i + 1] === quote) i++;
++              else quote = null;
++            }
++          } else if (char === "'" || char === '"' || char === "`") {
++            quote = char;
++          } else if (char === "[") {
++            quote = "]";
++          } else if (char === "(") {
++            depth++;
++          } else if (char === ")" && --depth === 0) {
++            return sql.slice(start, i).trim();
++          }
++        }
++        throw new Error("Could not parse SQLite CHECK constraint");
++      };
++      const namedCheckPattern = /CONSTRAINT\s*["'\x60]?(\w+)["'\x60]?\s*CHECK\s*\(/gi;
++      const unnamedCheckPattern = /CHECK\s*\(/gi;
+       let checkCounter = 0;
+-      const checkConstraints = {};
+       const checks = await db.query(`SELECT
+ 		  name as "tableName",
+ 		  sql as "sql"
+@@ -19116,9 +19175,12 @@ ${withStyle.errorWarning(
+       for (const check2 of checks) {
+         if (!tablesFilter(check2.tableName)) continue;
+         const { tableName, sql } = check2;
++        const checkConstraints = {};
+         let namedChecks = [...sql.matchAll(namedCheckPattern)];
+         if (namedChecks.length > 0) {
+-          namedChecks.forEach(([_3, checkName, checkValue]) => {
++          namedChecks.forEach((match) => {
++            const checkName = match[1];
++            const checkValue = readCheckExpression(sql, match.index + match[0].length);
+             checkConstraints[checkName] = {
+               name: checkName,
+               value: checkValue.trim()
+@@ -19126,7 +19188,8 @@ ${withStyle.errorWarning(
+           });
+         } else {
+           let unnamedChecks = [...sql.matchAll(unnamedCheckPattern)];
+-          unnamedChecks.forEach(([_3, checkValue]) => {
++          unnamedChecks.forEach((match) => {
++            const checkValue = readCheckExpression(sql, match.index + match[0].length);
+             let checkName = `${tableName}_check_${++checkCounter}`;
+             checkConstraints[checkName] = {
+               name: checkName,
+@@ -25482,7 +25545,7 @@ var init_sqlitePushUtils = __esm({
+     init_sqliteSchema();
+     init_sqlgenerator();
+     init_utils2();
+-    _moveDataStatements = (tableName, json, dataLoss = false) => {
++    _moveDataStatements = (tableName, json, dataLoss = false, addedColumns = []) => {
+       const statements = [];
+       const newTableName = `__new_${tableName}`;
+       const tableColumns = Object.values(json.tables[tableName].columns);
+@@ -25509,10 +25572,14 @@ var init_sqlitePushUtils = __esm({
+         const columns = Object.keys(json.tables[tableName].columns).map(
+           (c3) => `"${c3}"`
+         );
++        // New columns do not exist in the old table: copy their SQL default (or NULL).
++        const selectedColumns = Object.entries(json.tables[tableName].columns).map(
++          ([name, column]) => addedColumns.includes(name) ? column.default ?? "NULL" : `"${name}"`
++        );
+         statements.push(
+           `INSERT INTO \`${newTableName}\`(${columns.join(
+             ", "
+-          )}) SELECT ${columns.join(", ")} FROM \`${tableName}\`;`
++          )}) SELECT ${selectedColumns.join(", ")} FROM \`${tableName}\`;`
+         );
+       }
+       statements.push(
+@@ -25569,7 +25636,11 @@ var init_sqlitePushUtils = __esm({
+       const columnsToRemove = [];
+       const schemasToRemove = [];
+       const tablesToTruncate = [];
++      const recreatedTables = new Set(statements.filter((statement) => statement.type === "recreate_table").map((statement) => statement.tableName));
+       for (const statement of statements) {
++        // _moveDataStatements already recreates every target index for this table.
++        // The diff also emits create_index records; executing both fails after data has moved.
++        if (statement.type === "create_index" && recreatedTables.has(statement.tableName)) continue;
+         if (statement.type === "drop_table") {
+           const res = await connection.query(
+             `select count(*) as count from \`${statement.tableName}\``
+@@ -25608,7 +25679,7 @@ var init_sqlitePushUtils = __esm({
+           statementsToExecute.push(
+             ...Array.isArray(fromJsonStatement) ? fromJsonStatement : [fromJsonStatement]
+           );
+-        } else if (statement.type === "sqlite_alter_table_add_column" && (statement.column.notNull && !statement.column.default)) {
++        } else if (statement.type === "sqlite_alter_table_add_column" && (statement.column.notNull && statement.column.default == null)) {
+           const tableName = statement.tableName;
+           const columnName = statement.column.name;
+           const res = await connection.query(
+@@ -25663,7 +25734,7 @@ var init_sqlitePushUtils = __esm({
+               );
+               const columnConf = json2.tables[tableName].columns[addedColumn];
+               const count = Number(res.count);
+-              if (count > 0 && columnConf.notNull && !columnConf.default) {
++              if (count > 0 && columnConf.notNull && columnConf.default == null) {
+                 dataLoss = true;
+                 infoToPrint.push(
+                   `\xB7 You're about to add not-null ${source_default.underline(
+@@ -25682,14 +25753,14 @@ var init_sqlitePushUtils = __esm({
+             tablesReferencingCurrent.push(...tablesRefs);
+           }
+           if (!tablesReferencingCurrent.length) {
+-            statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss));
++            statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss, addedColumns));
+             continue;
+           }
+           const [{ foreign_keys: pragmaState }] = await connection.query(`PRAGMA foreign_keys;`);
+           if (pragmaState) {
+             statementsToExecute.push(`PRAGMA foreign_keys=OFF;`);
+           }
+-          statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss));
++          statementsToExecute.push(..._moveDataStatements(tableName, json2, dataLoss, addedColumns));
+           if (pragmaState) {
+             statementsToExecute.push(`PRAGMA foreign_keys=ON;`);
+           }

@@ -1,0 +1,132 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createClient } from '@libsql/client';
+import { useLocalD1 } from '../../../tests/helpers/local-d1';
+import { measureD1, type D1Metrics } from '../../../tests/helpers/d1-metrics';
+
+// Only isolated schema-only SQLite and fresh local workerd. No app configuration,
+// auth credentials, business modules, main DB or remote Cloudflare account loaded.
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+assert.equal(resolve(process.cwd()), root);
+const output = join(root, 'work/m3a/migration-d1/run-01');
+const baselineUrl = `file:${join(output, 'schema-only.db').replaceAll('\\', '/')}`;
+const hash = (value: string | Uint8Array) => createHash('sha256').update(value).digest('hex');
+const migrationPath = 'migrations/d1/0013_payroll_settlement.sql';
+const migration = await readFile(join(root, migrationPath));
+const expectedSha = 'f369c81933fdc8fb9fbdc3605d9ee22960a74f3248daa2b9a657c16703e28ec8';
+assert.equal(hash(migration), expectedSha);
+const statements = migration.toString('utf8').split('--> statement-breakpoint').map(s => s.replace(/^--.*$/gm, '').trim()).filter(Boolean);
+assert.equal(statements.length, 26);
+const provenance = JSON.parse(await readFile(join(output, 'schema-provenance.json'), 'utf8'));
+assert.equal(hash(await readFile(join(output, 'schema-only.db'))), provenance.schemaOnlySha256);
+const quote = (id: string) => { assert.match(id, /^[a-zA-Z_][a-zA-Z0-9_]*$/); return `"${id}"`; };
+type Row = Record<string, unknown>;
+type Statement = { sql: string; args: Array<string | number | null> };
+const insert = (table: string, data: Record<string, string | number | null>): Statement => ({ sql: `INSERT INTO ${quote(table)} (${Object.keys(data).map(quote).join(',')}) VALUES (${Object.keys(data).map(() => '?').join(',')})`, args: Object.values(data) });
+const json = {
+  lines: ' [ { "name": "Synthetic allowance 原字节", "amountCents": 12345, "metadata": [null, " x "] } ] ',
+  approval: ' { "grossCents": 100000, "otherDeductionsCents":1000, "allocatedCents":10000, "netCents":89000, "history":["原批准", 1], "opaque":true } ',
+  receipt: ' { "id" : "payroll-approved-one", "snapshot": {"legacy":true,"label":"旧回执 → 保留"} } ',
+};
+const audit = { created_at: 1, updated_at: 2, created_by: 'synthetic-actor' };
+const seed: Statement[] = [
+  insert('hr_company', { id:'company', name:'Synthetic D1 migration company', created_at:1, updated_at:2 }),
+  insert('hr_person', { id:'person', company_id:'company', full_name:'Synthetic Person', status:'active', ...audit }),
+  insert('hr_payroll', { id:'payroll-approved-one', company_id:'company', person_id:'person', period:'2026-10', gross_cents:100000, other_deductions_cents:1000, allocated_cents:10000, paid_cents:20000, bank_reserved_cents:5000, status:'approved', lines_json:json.lines, snapshot_json:json.approval, reviewed_by:'synthetic-reviewer', reviewed_at:3, rule_review_note:'Synthetic original review', version:7, ...audit }),
+  // Existing duplicate same-person/same-month is intentionally preserved by migration.
+  insert('hr_payroll', { id:'payroll-approved-two', company_id:'company', person_id:'person', period:'2026-10', gross_cents:80000, status:'approved', snapshot_json:' {"netCents":80000,"legacyDuplicate":true} ', reviewed_by:'synthetic-reviewer', reviewed_at:3, ...audit }),
+  insert('hr_payroll', { id:'payroll-draft', company_id:'company', person_id:'person', period:'2026-10', gross_cents:30000, status:'draft', lines_json:'[]', ...audit }),
+  insert('hr_payroll', { id:'payroll-void', company_id:'company', person_id:'person', period:'2026-09', gross_cents:40000, status:'void', snapshot_json:' { "historical": "voided approval" } ', void_reason:'Synthetic old void', ...audit }),
+  insert('hr_advance', { id:'advance', company_id:'company', person_id:'person', amount_cents:15000, allocated_cents:10000, refunded_cents:2000, occurred_on:'2026-10-01', disbursed_on:'2026-10-01', reason:'Synthetic advance', status:'disbursed', ...audit }),
+  insert('hr_allocation', { id:'allocation', company_id:'company', person_id:'person', advance_id:'advance', payroll_id:'payroll-approved-one', amount_cents:10000, status:'applied', version:4, ...audit }),
+  insert('hr_payment', { id:'payroll-payment', company_id:'company', person_id:'person', payroll_id:'payroll-approved-one', kind:'payroll', amount_cents:25000, paid_on:'2026-10-27', method:'cash', reference:'Synthetic reference', reason:'Synthetic payment', ...audit }),
+  insert('hr_payment', { id:'payroll-reversal', company_id:'company', person_id:'person', payroll_id:'payroll-approved-one', kind:'reversal', amount_cents:5000, paid_on:'2026-10-28', method:'cash', reverses_payment_id:'payroll-payment', reason:'Synthetic reversal', ...audit }),
+  insert('hr_payment', { id:'advance-payment', company_id:'company', person_id:'person', advance_id:'advance', kind:'advance', amount_cents:15000, paid_on:'2026-10-01', method:'cash', ...audit }),
+  insert('hr_payment', { id:'advance-refund', company_id:'company', person_id:'person', advance_id:'advance', kind:'advance_refund', amount_cents:2000, paid_on:'2026-10-20', method:'cash', ...audit }),
+  insert('hr_operation_receipt', { id:'receipt', company_id:'company', actor_id:'synthetic-actor', request_key:'synthetic-original-key', action:'payroll.approve', fingerprint:'original-fingerprint', result_json:json.receipt, created_at:3 }),
+];
+const newTables = ['hr_payroll_acknowledgement','hr_payroll_calculation','hr_payroll_calculation_line','hr_payroll_period','hr_payroll_policy','hr_payroll_publication','hr_payroll_source_claim'].sort();
+const tableSql = "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name";
+const schemaSql = "SELECT type,name,tbl_name,sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY type,name";
+const startedAt = new Date().toISOString();
+const sqlite = createClient({ url: baselineUrl });
+let dispose: (() => Promise<void>) | undefined;
+const metrics: Array<D1Metrics & { elapsedMs: number }> = [];
+try {
+  const oldTables = (await sqlite.execute(tableSql)).rows.map(r=>String(r.name));
+  assert.equal(oldTables.length,117);
+  const columns: Record<string,string[]> = {};
+  for (const t of oldTables) columns[t] = (await sqlite.execute(`PRAGMA table_info(${quote(t)})`)).rows.map(r=>String(r.name));
+  const snapshot = async (getRows:(s:string)=>Promise<Row[]>) => {
+    const result: Record<string,{rows:number;sha256:string}> = {};
+    for (const t of oldTables) {
+      const values = (await getRows(`SELECT ${columns[t].map(quote).join(',')} FROM ${quote(t)}`)).map(r=>JSON.stringify(columns[t].map(c=>r[c]),(_,v)=>typeof v==='bigint'?v.toString():v)).sort();
+      result[t] = { rows:values.length, sha256:hash(values.join('\n')) };
+    }
+    return result;
+  };
+  const empty = await snapshot(async s => (await sqlite.execute(s)).rows as Row[]);
+  assert.ok(Object.values(empty).every(x=>x.rows===0));
+  dispose = await useLocalD1(output, baselineUrl);
+  const raw = (globalThis as {__CF_ENV__?:{DB:unknown}}).__CF_ENV__?.DB;
+  assert.ok(raw);
+  const meter = measureD1(raw), binding=meter.binding;
+  const rows = async (sql:string):Promise<Row[]> => (await binding.prepare(sql).all()).results;
+  const batch = async (sqls:string[]) => binding.batch(sqls.map(sql=>binding.prepare(sql)));
+  const measured = async<T>(label:string,task:()=>Promise<T>):Promise<T> => { const start=performance.now(); return (await meter.run(label,task,m=>metrics.push({...m,elapsedMs:performance.now()-start}))).result; };
+  assert.deepEqual(await snapshot(rows), empty);
+  await sqlite.execute('PRAGMA foreign_keys=ON');
+  await sqlite.batch(seed,'write');
+  await measured('synthetic-seed',()=>binding.batch(seed.map(s=>binding.prepare(s.sql).bind(...s.args))));
+  const before = await snapshot(rows);
+  assert.deepEqual(before,await snapshot(async s=>(await sqlite.execute(s)).rows as Row[]));
+  assert.deepEqual(await rows('PRAGMA foreign_key_check'),[]);
+  const schemaBefore = await rows(schemaSql);
+  await measured('failed-tail-ddl-atomic-rollback',()=>assert.rejects(batch([...statements,"UPDATE hr_payroll SET gross_cents=-1 WHERE id='payroll-approved-one'"]),/CHECK/i));
+  assert.deepEqual(await rows(schemaSql),schemaBefore);
+  assert.deepEqual(await snapshot(rows),before);
+  assert.deepEqual((await rows(tableSql)).map(r=>String(r.name)),oldTables);
+  console.log('PASS failed-tail: all 26 DDL operations rolled back; exact schema and 117-table original-column hashes unchanged');
+  await measured('successful-26-statement-migration',()=>batch(statements));
+  const after = await snapshot(rows);
+  assert.deepEqual(after,before);
+  assert.deepEqual((await rows(tableSql)).map(r=>String(r.name)).filter(n=>!oldTables.includes(n)),newTables);
+  for (const t of newTables) assert.equal(Number((await rows(`SELECT COUNT(*) AS n FROM ${quote(t)}`))[0].n),0);
+  const legacyRows=await rows('SELECT id,mode,current_calculation_id,period_control_id,replaces_payroll_id FROM hr_payroll ORDER BY id');
+  assert.equal(legacyRows.length,4);
+  for(const r of legacyRows) assert.deepEqual([r.mode,r.current_calculation_id,r.period_control_id,r.replaces_payroll_id],['legacy_manual',null,null,null]);
+  assert.equal(Number((await rows("SELECT COUNT(*) AS n FROM hr_payroll WHERE person_id='person' AND period='2026-10'"))[0].n),3);
+  const jsonChecks=[['lines_json','hr_payroll','payroll-approved-one',json.lines],['snapshot_json','hr_payroll','payroll-approved-one',json.approval],['result_json','hr_operation_receipt','receipt',json.receipt]];
+  for(const [column,table,id,value] of jsonChecks) assert.equal((await binding.prepare(`SELECT ${quote(column)} AS value FROM ${quote(table)} WHERE id=?`).bind(id).first()).value,value);
+  const refs=await rows('SELECT a.id,a.advance_id,a.payroll_id,p.id AS payroll_exists,v.id AS advance_exists FROM hr_allocation a JOIN hr_payroll p ON p.id=a.payroll_id JOIN hr_advance v ON v.id=a.advance_id');
+  assert.equal(refs.length,1);
+  const payments=await rows('SELECT id,advance_id,payroll_id,reverses_payment_id FROM hr_payment ORDER BY id');
+  assert.equal(payments.length,4);
+  assert.equal(payments.find(r=>r.id==='payroll-reversal')?.reverses_payment_id,'payroll-payment');
+  const checks = [
+    ['old-payment-fk',"UPDATE hr_payment SET payroll_id='missing' WHERE id='payroll-payment'",/FOREIGN KEY/i],
+    ['old-allocation-fk',"UPDATE hr_allocation SET advance_id='missing' WHERE id='allocation'",/FOREIGN KEY/i],
+    ['new-calculation-ref-fk',"UPDATE hr_payroll SET current_calculation_id='missing' WHERE id='payroll-approved-one'",/FOREIGN KEY/i],
+    ['new-period-ref-fk',"UPDATE hr_payroll SET period_control_id='missing' WHERE id='payroll-approved-one'",/FOREIGN KEY/i],
+    ['new-mode-check',"UPDATE hr_payroll SET mode='invalid' WHERE id='payroll-approved-one'",/CHECK/i],
+  ] as const;
+  for(const [name,sql,error] of checks) await measured(name,()=>assert.rejects(binding.prepare(sql).run(),error));
+  const schemaAfter=await rows(schemaSql);
+  await measured('repeat-migration-rejected-unchanged',()=>assert.rejects(batch(statements),/already exists/i));
+  assert.deepEqual(await rows(schemaSql),schemaAfter);
+  assert.deepEqual(await snapshot(rows),before);
+  assert.deepEqual(await rows('SELECT id,mode,current_calculation_id,period_control_id,replaces_payroll_id FROM hr_payroll ORDER BY id'),legacyRows);
+  for(const t of newTables) assert.equal(Number((await rows(`SELECT COUNT(*) AS n FROM ${quote(t)}`))[0].n),0);
+  assert.deepEqual(await rows('PRAGMA foreign_key_check'),[]);
+  let integrity:unknown;
+  try { const result=await rows('PRAGMA integrity_check'); assert.deepEqual(result,[{integrity_check:'ok'}]); integrity={status:'ok',result}; }
+  catch(e) { assert.match(String(e),/D1_ERROR: not authorized: SQLITE_AUTH/); integrity={status:'unsupported_by_local_d1_api',error:String(e),companion:'After disposing workerd, verify-storage.py checks the isolated persisted SQLite file read-only.'}; }
+  assert.ok(metrics.every(m=>m.maxBindingsPerStatement<=100));
+  assert.equal(hash(await readFile(join(root,migrationPath))),expectedSha);
+  const report={passed:true,provider:'isolated-local-workerd-d1',startedAt,completedAt:new Date().toISOString(),migration:migrationPath,migrationSha256:expectedSha,statementCount:26,scriptSha256:hash(await readFile(fileURLToPath(import.meta.url))),sourceSchema:provenance,seed:{kind:'synthetic direct structural fixture, not business-service/API acceptance',statements:seed.length,rows:Object.values(before).reduce((n,r)=>n+r.rows,0),realApplicationRowsCopied:0},oldTableCount:117,oldColumns:columns,oldColumnsBefore:before,oldColumnsAfter:after,originalColumnValuesUnchanged:true,failedTailRestoredExactSchemaAndData:true,repeatRejectedSchemaAndDataUnchanged:true,oldDuplicatePersonPeriodRowsPreserved:3,legacyDefaultRows:legacyRows,newTables,newTablesAllEmpty:true,jsonByteChecks:jsonChecks.map(([column,table,id,value])=>({column,table,id,sha256:hash(value),bytes:Buffer.byteLength(value,'utf8')})),paymentAndAllocationForeignKeysPreserved:true,constraintChecks:checks.map(([name])=>({name,passed:true})),foreignKeyViolations:0,integrity,maxBindingsPerStatement:Math.max(...metrics.map(m=>m.maxBindingsPerStatement)),metrics,counting:'One standalone D1 migration probe; not an additional test in the frozen whole-HR suite.'};
+  await writeFile(join(output,'result.json'),JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify({passed:true,oldTables:117,newTables:7,statements:26,syntheticRows:report.seed.rows,rollback:true,repeatRejected:true,foreignKeyViolations:0,maxBindingsPerStatement:report.maxBindingsPerStatement,integrity,migrationSha256:expectedSha}));
+} finally { await dispose?.(); sqlite.close(); }

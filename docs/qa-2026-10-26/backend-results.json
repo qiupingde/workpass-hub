@@ -1,0 +1,3325 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-26",
+  "timezone": "Asia/Singapore",
+  "baselineCommit": "3c964a0",
+  "executedAgainst": "baseline plus uncommitted QA fixes (no commit/push)",
+  "environment": {
+    "os": "Windows",
+    "node": "v24.13.0",
+    "pnpm": "10.20.0",
+    "testFiles": 34,
+    "hrTestFiles": 24,
+    "databases": "isolated temporary SQLite plus synthetic local workerd D1",
+    "productionDatabaseUsed": false,
+    "externalNotificationsSent": false,
+    "realPaymentProvidersCalled": false
+  },
+  "runs": [
+    {
+      "name": "all-backend-local-sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-reporter=tap --test-reporter-destination=work/qa-2026-10-26/backend-final.tap --test-reporter=./work/qa-2026-10-26/reporter.mjs --test-reporter-destination=work/qa-2026-10-26/backend-cases.jsonl tests/*.test.ts",
+      "exitCode": 0,
+      "counts": {
+        "tests": 295,
+        "failed": 0,
+        "passed": 293,
+        "cancelled": 0,
+        "skipped": 2,
+        "todo": 0,
+        "topLevel": 262,
+        "suites": 0
+      },
+      "durationMs": 52214.4076,
+      "log": "work/qa-2026-10-26/backend-final.tap",
+      "cases": [
+        {
+          "name": "all registered operations have matching handlers, unique method/path and JSON schemas",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 266.9539,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 222
+        },
+        {
+          "name": "agent permissions are exactly its RBAC roles, and roles can never exceed the operator",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 388.3802,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 245
+        },
+        {
+          "name": "RBAC writes cannot exceed the caller: no self-escalation to super_admin",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 670.2948,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 318
+        },
+        {
+          "name": "admin keys are hash-only, expire, revoke immediately, and never cross with product keys",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 386.9628,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 454
+        },
+        {
+          "name": "analytics_report computes period metrics and the previous-period comparison",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 293.8874,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 543
+        },
+        {
+          "name": "machine writes require idempotency, replay once, reject changed input, and survive concurrent retries",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 224.7087,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 670
+        },
+        {
+          "name": "input failures do not mutate data; dispatcher cannot bypass scopes",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 82.0631,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 709
+        },
+        {
+          "name": "post create/read/update/delete works through the common REST boundary",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 298.212,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 754
+        },
+        {
+          "name": "configuration secrets are masked and audit never exposes payloads or raw credentials",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 134.8676,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 789
+        },
+        {
+          "name": "remote MCP lists scoped tools, executes a tool, and rejects missing token / foreign origin",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 252.6674,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 830
+        },
+        {
+          "name": "stdio MCP and standalone skill client use the published API contract",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 860.0838,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 878
+        },
+        {
+          "name": "credential file has POSIX owner-only permissions",
+          "nesting": 1,
+          "status": "skipped",
+          "skip": "POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test",
+          "durationMs": 0.1687,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 939
+        },
+        {
+          "name": "skill client manages several projects in a private store and never prints keys",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 978.8722,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 919
+        },
+        {
+          "name": "credential file has POSIX owner-only permissions",
+          "nesting": 1,
+          "status": "skipped",
+          "skip": "POSIX mode bits are not supported on Windows; Windows ACL is not certified by this test",
+          "durationMs": 0.1202,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 939
+        },
+        {
+          "name": "credential CLI creates agents, writes a private key file and never prints the key",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 6801.7943,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 1009
+        },
+        {
+          "name": "browser sessions still read and write, while foreign origins and bad bearer headers are rejected",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 442.0327,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 1045
+        },
+        {
+          "name": "legacy MCP clients can initialize and list tools on the stateless HTTP endpoint",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 49.2568,
+          "file": "tests/admin-agent.test.ts",
+          "sourceLine": 1092
+        },
+        {
+          "name": "setting a password replaces the hash and signs the user out",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 263.3747,
+          "file": "tests/admin-password.test.ts",
+          "sourceLine": 106
+        },
+        {
+          "name": "an OAuth-only user gets an email/password login",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 246.8786,
+          "file": "tests/admin-password.test.ts",
+          "sourceLine": 117
+        },
+        {
+          "name": "a user whose roles exceed the caller's permissions is refused",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 8.165,
+          "file": "tests/admin-password.test.ts",
+          "sourceLine": 124
+        },
+        {
+          "name": "agent API keys and short passwords are refused",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.932,
+          "file": "tests/admin-password.test.ts",
+          "sourceLine": 130
+        },
+        {
+          "name": "[batch] a failing statement rolls back every earlier one",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 950.6881,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 153
+        },
+        {
+          "name": "[batch] a failing guard aborts with AtomicGuardError and writes nothing",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 36.0228,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 200
+        },
+        {
+          "name": "[batch] concurrent settlements of one order grant exactly once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 86.2327,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 227
+        },
+        {
+          "name": "[batch] an order marked paid by other means is not granted again",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 75.2057,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 245
+        },
+        {
+          "name": "[batch] a paid order moved back to pending is never granted again",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 229.3841,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 257
+        },
+        {
+          "name": "[batch] concurrent consumes never overdraw and never half-charge",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 222.9894,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 288
+        },
+        {
+          "name": "[batch] one charge can span more grants than D1's 100-parameter limit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 3228.0582,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 315
+        },
+        {
+          "name": "[batch] revoking twice restores once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 66.1572,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 323
+        },
+        {
+          "name": "[batch] an AI task without enough credits leaves no task behind",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 39.8353,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 336
+        },
+        {
+          "name": "[batch] concurrent renewals of one period create one order",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 41.5099,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 369
+        },
+        {
+          "name": "[batch] an invite code can't be redeemed past maxUses",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 69.2889,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 417
+        },
+        {
+          "name": "consuming more than the balance changes nothing",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 39.0321,
+          "file": "tests/credits-guards.test.ts",
+          "sourceLine": 56
+        },
+        {
+          "name": "a consume spanning several grants deducts exactly once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 25.9994,
+          "file": "tests/credits-guards.test.ts",
+          "sourceLine": 66
+        },
+        {
+          "name": "revoking the same consumption twice restores it once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 21.1338,
+          "file": "tests/credits-guards.test.ts",
+          "sourceLine": 73
+        },
+        {
+          "name": "consume rejects non-positive or fractional amounts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 2.1663,
+          "file": "tests/credits-guards.test.ts",
+          "sourceLine": 80
+        },
+        {
+          "name": "CLI command arguments require a bounded JSON string array",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 9.6373,
+          "file": "tests/hr-agent-codex-bounds.test.ts",
+          "sourceLine": 27
+        },
+        {
+          "name": "CLI output beyond 512 KiB is rejected before a reply can be accepted",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 213.6744,
+          "file": "tests/hr-agent-codex-bounds.test.ts",
+          "sourceLine": 46
+        },
+        {
+          "name": "CLI native file_change event is rejected",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 191.4085,
+          "file": "tests/hr-agent-codex-bounds.test.ts",
+          "sourceLine": null
+        },
+        {
+          "name": "CLI native mcp_tool_call event is rejected",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 212.0073,
+          "file": "tests/hr-agent-codex-bounds.test.ts",
+          "sourceLine": null
+        },
+        {
+          "name": "CLI native web_search event is rejected",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 189.9242,
+          "file": "tests/hr-agent-codex-bounds.test.ts",
+          "sourceLine": null
+        },
+        {
+          "name": "CLI in-flight cancellation releases the active slot so a subsequent request can run",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 642.8027,
+          "file": "tests/hr-agent-codex-bounds.test.ts",
+          "sourceLine": 60
+        },
+        {
+          "name": "all HR roles: every action allowlist, every entity read, foreign ids and actor fields",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 630.2366,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 416
+        },
+        {
+          "name": "person.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 965.0714,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 81
+        },
+        {
+          "name": "site.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 616.394,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 515
+        },
+        {
+          "name": "assignment.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 676.9992,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 522
+        },
+        {
+          "name": "application.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 642.9102,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 535
+        },
+        {
+          "name": "application.transition",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 826.1459,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 546
+        },
+        {
+          "name": "application.extendIpa",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 774.8628,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 553
+        },
+        {
+          "name": "task.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 634.8714,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 565
+        },
+        {
+          "name": "employment.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 614.7689,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 577
+        },
+        {
+          "name": "record.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 628.619,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 589
+        },
+        {
+          "name": "tag.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 504.1988,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 596
+        },
+        {
+          "name": "person.tags.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 720.2269,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 208
+        },
+        {
+          "name": "member.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 494.9137,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 76
+        },
+        {
+          "name": "time.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 541.0903,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 617
+        },
+        {
+          "name": "time.submit",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 596.1484,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 632
+        },
+        {
+          "name": "time.reject",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 601.8738,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 635
+        },
+        {
+          "name": "time.approve",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 583.3298,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 656
+        },
+        {
+          "name": "time.void",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 672.103,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 659
+        },
+        {
+          "name": "advance.create",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 499.5393,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 662
+        },
+        {
+          "name": "advance.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 570.1659,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 669
+        },
+        {
+          "name": "advance.disburse",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 552.8883,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 676
+        },
+        {
+          "name": "advance.refund",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 462.0364,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 688
+        },
+        {
+          "name": "payroll.create",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 357.0159,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 701
+        },
+        {
+          "name": "payroll.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 470.457,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 712
+        },
+        {
+          "name": "payroll.allocate",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 509.6726,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 210
+        },
+        {
+          "name": "payroll.unallocate",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 465.8336,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 732
+        },
+        {
+          "name": "payroll.approve",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 470.7488,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 739
+        },
+        {
+          "name": "payment.create",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 491.9352,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 210
+        },
+        {
+          "name": "payment.reverse",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 475.5015,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 759
+        },
+        {
+          "name": "payroll.void",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 499.3782,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 766
+        },
+        {
+          "name": "advance.void",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 475.425,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 774
+        },
+        {
+          "name": "onboarding.save",
+          "nesting": 1,
+          "status": "passed",
+          "durationMs": 421.4535,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 781
+        },
+        {
+          "name": "all catalog actions execute through immutable confirmation cards with resolving source links",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 19598.9115,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 495
+        },
+        {
+          "name": "Agent business prerequisites fail atomically, with a locked failed card and no source link",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 2437.0929,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 832
+        },
+        {
+          "name": "different Agent proposals compete for real payroll and advance balances",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 419.934,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1001
+        },
+        {
+          "name": "confirmation binds fresh role and active membership, including stale contexts and role change during model completion",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 300.192,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1063
+        },
+        {
+          "name": "real SQLite failures roll back business batches and lock committed outcomes needing review",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 232.0139,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1174
+        },
+        {
+          "name": "read dispatch executes query/get/open/deadlines/describe with real scoped data and source references",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 80.7214,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1252
+        },
+        {
+          "name": "PDF originals are byte preserved; actor/company/role/expiry isolation and manual review injection hold",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 392.9044,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1333
+        },
+        {
+          "name": "missing retained PDF after business draft commits requires review and cannot create another draft",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 104.7136,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1442
+        },
+        {
+          "name": "authorized finance, HR, caseworker and assigned foreman confirmations execute real services",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 520.3858,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1490
+        },
+        {
+          "name": "Codex CLI adapter rejects native tool events and invalid JSON using isolated executable fixtures",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 290.9514,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1571
+        },
+        {
+          "name": "clearing category selection has an explicit empty tagIds confirmation field",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 89.2407,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1659
+        },
+        {
+          "name": "PDF page boundary accepts 30, rejects 31 and textless sources without attachment rows",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 36.8514,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1708
+        },
+        {
+          "name": "turn concurrency and interruption use server versions; model tool limit is bounded",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 168.9976,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1739
+        },
+        {
+          "name": "actual API handlers use authenticated sessions for every role, reject CSRF, impersonation and foreign confirmations",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 908.6497,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1824
+        },
+        {
+          "name": "same action and data repeated by a model produces one immutable card, while distinct data remains distinct",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 62.1395,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 1969
+        },
+        {
+          "name": "onboarding Agent schema rejects aliases that the business service would silently drop and advertises retained fields",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 85.8674,
+          "file": "tests/hr-agent-matrix.test.ts",
+          "sourceLine": 2034
+        },
+        {
+          "name": "Agent PDF text limit accepts exactly 250000 extracted characters",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 339.0339,
+          "file": "tests/hr-agent-pdf-boundaries.test.ts",
+          "sourceLine": 30
+        },
+        {
+          "name": "Agent PDF text limit rejects one character beyond its extraction bound",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 200.8736,
+          "file": "tests/hr-agent-pdf-boundaries.test.ts",
+          "sourceLine": 33
+        },
+        {
+          "name": "Agent PDF extraction rejects a genuinely password-encrypted synthetic PDF",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 15.9815,
+          "file": "tests/hr-agent-pdf-boundaries.test.ts",
+          "sourceLine": 36
+        },
+        {
+          "name": "DeepSeek adapter fixes endpoint, rejects redirects, disables thinking and preserves tool calls",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 11.4863,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 94
+        },
+        {
+          "name": "settings are company-admin only, encrypt keys and never expose them in status or history",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 53.7505,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 165
+        },
+        {
+          "name": "read tools are automatic, scoped and paginated; foreman cannot query finance or another worker",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 44.8454,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 195
+        },
+        {
+          "name": "preparing never changes business records; one concurrent confirmation executes and replay is harmless",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 209.1886,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 217
+        },
+        {
+          "name": "unknown tools, foreign IDs and model-controlled versions cannot create a write proposal",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 50.1978,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 243
+        },
+        {
+          "name": "cancelled, expired and stale business proposals do not write; changed role loses the conversation",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 273.1032,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 271
+        },
+        {
+          "name": "tool loop can query and prepare; a model claiming saved is overridden until human confirmation",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 131.7524,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 345
+        },
+        {
+          "name": "PDF attachments are conversation/actor scoped and are preserved only in an approved onboarding draft",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 388.9697,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 399
+        },
+        {
+          "name": "lazy workspace reads preserve summaries and company/role scope",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 29.8804,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 470
+        },
+        {
+          "name": "local subscription trial is explicit, user allowlisted and disabled in production; CLI output is schema validated",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 4.4077,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 481
+        },
+        {
+          "name": "model cannot confirm by inventing a tool, even when the user text says approved",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 75.2702,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 536
+        },
+        {
+          "name": "invalid PDF uploads and wrong actor fail before creating sources or dossiers",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 31.1847,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 577
+        },
+        {
+          "name": "platform provider never falls back to another vendor key or accepts a customer model selection",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 3.948,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 612
+        },
+        {
+          "name": "contact text is redacted before persistence and before reaching the model, including replies",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 77.5404,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 639
+        },
+        {
+          "name": "local CLI double-encoded tool envelopes are normalized once with the same strict schema",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 2.4448,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 681
+        },
+        {
+          "name": "describing an action then promising a future card triggers one bounded preparation follow-up",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 105.1489,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 717
+        },
+        {
+          "name": "contact redaction covers common SG, China and India numeric forms without changing ISO dates or SGD formatting",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.7812,
+          "file": "tests/hr-agent.test.ts",
+          "sourceLine": 767
+        },
+        {
+          "name": "explicit company membership; a company administrator cannot access another tenant",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 36.6441,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 83
+        },
+        {
+          "name": "foreman reads only assigned minimal personnel and cannot grant roles or read payroll",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 81.3187,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 99
+        },
+        {
+          "name": "last active administrator is protected, including concurrent demotions",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 148.1727,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 139
+        },
+        {
+          "name": "submitted application preserves a snapshot and status cannot be edited through generic save",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 195.1447,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 196
+        },
+        {
+          "name": "optimistic concurrent edits commit once and timeline is in the same atomic batch",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 60.1503,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 259
+        },
+        {
+          "name": "documents and medical histories are role-filtered; storage keys never enter workspace DTOs",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 126.1129,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 287
+        },
+        {
+          "name": "IPA extensions and permit renewal issuance produce distinct dated events",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 145.5673,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 325
+        },
+        {
+          "name": "closing an assignment preserves recorded responsibilities, including a concurrent time entry",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 445.7255,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 373
+        },
+        {
+          "name": "dedicated audit rows reconstruct edits, identify actors and respect sensitive scopes",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 185.8694,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 437
+        },
+        {
+          "name": "HR and caseworkers can maintain application salary terms without payroll privileges",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 118.1383,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 501
+        },
+        {
+          "name": "company-defined categories allow many per worker and retain archived assignment history",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 384.9145,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 541
+        },
+        {
+          "name": "category mutations enforce company, role and optimistic concurrency boundaries",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 180.8165,
+          "file": "tests/hr-core.test.ts",
+          "sourceLine": 637
+        },
+        {
+          "name": "mobile/face incremental migration preserves existing data and enforces identity and open-clock uniqueness",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 4121.8785,
+          "file": "tests/hr-db-push.test.ts",
+          "sourceLine": 14
+        },
+        {
+          "name": "repeated SQLite push preserves the complete HR schema, CHECKs and existing records",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 10716.8353,
+          "file": "tests/hr-db-push.test.ts",
+          "sourceLine": 118
+        },
+        {
+          "name": "SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 10247.5644,
+          "file": "tests/hr-db-push.test.ts",
+          "sourceLine": 172
+        },
+        {
+          "name": "issued and administratively closed permits suppress IPA reminders; newer issuance replaces old permit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 24.3255,
+          "file": "tests/hr-deadlines.test.ts",
+          "sourceLine": 28
+        },
+        {
+          "name": "same-day deadline is upcoming; grouping preserves distinct materials and source links",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 2.7115,
+          "file": "tests/hr-deadlines.test.ts",
+          "sourceLine": 54
+        },
+        {
+          "name": "rejected, withdrawn and unissued closed applications are excluded; missing newer permit expiry never resurrects old IPA",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.4633,
+          "file": "tests/hr-deadlines.test.ts",
+          "sourceLine": 75
+        },
+        {
+          "name": "private documents enforce tenant and role checks; client responses never contain storage keys",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 66.1427,
+          "file": "tests/hr-documents.test.ts",
+          "sourceLine": 100
+        },
+        {
+          "name": "finance can attach receipts only, and source links must match both person and company",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 67.994,
+          "file": "tests/hr-documents.test.ts",
+          "sourceLine": 114
+        },
+        {
+          "name": "medical attachments and cross-person versions stay private",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 52.7761,
+          "file": "tests/hr-documents.test.ts",
+          "sourceLine": 175
+        },
+        {
+          "name": "document replacement is a linear atomic chain even for concurrent uploads",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 114.4669,
+          "file": "tests/hr-documents.test.ts",
+          "sourceLine": 197
+        },
+        {
+          "name": "multipart inputs reject wrong signatures, oversized bodies and multiple attachments",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 10.2622,
+          "file": "tests/hr-documents.test.ts",
+          "sourceLine": 245
+        },
+        {
+          "name": "consent precedes provider calls; templates and review images are encrypted and absent from self/audit payloads",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 366.5316,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 269
+        },
+        {
+          "name": "HR must confirm identity; employees cannot review and HR cannot approve their own face",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 436.9244,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 304
+        },
+        {
+          "name": "sessions and reviews are bound to company, account and employee identity",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 519.9548,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 340
+        },
+        {
+          "name": "disabled or unavailable liveness fails before capture sessions are created",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 120.2964,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 372
+        },
+        {
+          "name": "failed identity or PAD never creates a punch, even if the provider accepted flag is inconsistent",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 456.5362,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 385
+        },
+        {
+          "name": "same-session concurrent verification commits once and completed replay returns the original result",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 371.8551,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 403
+        },
+        {
+          "name": "competing independent clock-in sessions create only one open clock and one punch",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 468.4723,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 422
+        },
+        {
+          "name": "revocation during inference invalidates the prepared result and erases stored face material",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 351.9391,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 447
+        },
+        {
+          "name": "expired sessions and changed employee bindings cannot write attendance",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 285.5357,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 480
+        },
+        {
+          "name": "cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 478.6979,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 502
+        },
+        {
+          "name": "cross-midnight day without assignment keeps the clock-out but creates no draft for that day",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 360.3406,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 542
+        },
+        {
+          "name": "clock-out never overwrites or duplicates existing manually entered time",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 333.9885,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 566
+        },
+        {
+          "name": "clock splitting rejects inverted/long intervals and face errors retain specific Chinese messages",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.919,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 602
+        },
+        {
+          "name": "admin pages reach old pending registrations and open clocks beyond 100 records without leaking templates or foreign records",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 17078.4474,
+          "file": "tests/hr-face.test.ts",
+          "sourceLine": 628
+        },
+        {
+          "name": "worker IPA returns proposed identity and distinct base and net monthly salary",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 7.9002,
+          "file": "tests/hr-ipa.test.ts",
+          "sourceLine": 33
+        },
+        {
+          "name": "employer body mentioning employee copy does not misclassify document or invent salary",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 2.8187,
+          "file": "tests/hr-ipa.test.ts",
+          "sourceLine": 50
+        },
+        {
+          "name": "unrecognised files and impossible dates require correction",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 2.612,
+          "file": "tests/hr-ipa.test.ts",
+          "sourceLine": 59
+        },
+        {
+          "name": "copy detection accepts typographic apostrophes from PDF font extraction",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 10.659,
+          "file": "tests/hr-ipa.test.ts",
+          "sourceLine": 68
+        },
+        {
+          "name": "submit binds the caller, paginates and handles concurrent retries with one audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 68.0092,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 149
+        },
+        {
+          "name": "overlap races, inclusive endpoints, invalid dates and date-range limit are enforced",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 103.8723,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 203
+        },
+        {
+          "name": "withdrawal and rejection release dates; approval is final and creates no payroll or time",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 302.1021,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 232
+        },
+        {
+          "name": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 223.0632,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 295
+        },
+        {
+          "name": "competing review and withdrawal commit one final state and transition audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 75.6243,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 342
+        },
+        {
+          "name": "revoked membership and changed employee binding cannot commit a request or receipt",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 87.5851,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 375
+        },
+        {
+          "name": "HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 9527.7661,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 408
+        },
+        {
+          "name": "adjacent assignments cover every leave date, and withdrawing coverage removes review authority",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 256.1687,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 473
+        },
+        {
+          "name": "two reviewers cannot approve and reject the same version or repeat a terminal transition",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 64.4429,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 526
+        },
+        {
+          "name": "revoked reviewer role blocks a stale context without a transition or audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 73.5742,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 583
+        },
+        {
+          "name": "rebinding and promoting an applicant does not allow self approval or idempotency key reuse",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 129.9068,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 624
+        },
+        {
+          "name": "HTTP refreshes company access and employee binding on an existing authenticated session",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 152.7095,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 660
+        },
+        {
+          "name": "API locale is restricted to supported values and follows the active page independently per request",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 10.8597,
+          "file": "tests/hr-localization.test.ts",
+          "sourceLine": 22
+        },
+        {
+          "name": "business conflicts retain actionable details in each language and preserve HTTP status/envelope",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 10.4466,
+          "file": "tests/hr-localization.test.ts",
+          "sourceLine": 57
+        },
+        {
+          "name": "permissions, reassignment, PDF validation and finance errors are language-consistent",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.8403,
+          "file": "tests/hr-localization.test.ts",
+          "sourceLine": 89
+        },
+        {
+          "name": "Zod errors use human field labels and localized guidance instead of paths or default diagnostics",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 5.2087,
+          "file": "tests/hr-localization.test.ts",
+          "sourceLine": 117
+        },
+        {
+          "name": "readiness carries stable codes and localizes success payloads without changing profile data",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.3451,
+          "file": "tests/hr-localization.test.ts",
+          "sourceLine": 138
+        },
+        {
+          "name": "unknown errors never expose runtime messages, paths, database values or arbitrary translations",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.2095,
+          "file": "tests/hr-localization.test.ts",
+          "sourceLine": 195
+        },
+        {
+          "name": "HR API client sends the active page locale and localizes network/non-JSON failures only for HR",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 32.6329,
+          "file": "tests/hr-localization.test.ts",
+          "sourceLine": 225
+        },
+        {
+          "name": "HR catalogs have matching locales and no generated module collisions",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 14.7652,
+          "file": "tests/hr-message-catalog.test.ts",
+          "sourceLine": 49
+        },
+        {
+          "name": "fresh Paraglide generation exports and renders every HR key in both languages",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 19694.2267,
+          "file": "tests/hr-message-catalog.test.ts",
+          "sourceLine": 68
+        },
+        {
+          "name": "inbox exposes a bounded safe projection, stable pagination and current unread count without dispatch",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1119.0516,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 142
+        },
+        {
+          "name": "mark-read persists only the caller notice, clears its unread count and never approves a timesheet",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 393.3128,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 211
+        },
+        {
+          "name": "another user or company cannot mark someone else notice read",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 489.5032,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 250
+        },
+        {
+          "name": "changed membership/source invalidates old notice access even with a stale caller context",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 313.536,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 274
+        },
+        {
+          "name": "foreman inbox obeys assignment scope and removes read notices after reassignment",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 272.574,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 298
+        },
+        {
+          "name": "employee sees an honest empty inbox when no current source is authorized, and malformed queries are rejected",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 165.9476,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 324
+        },
+        {
+          "name": "real leave submission produces reviewer inbox work and approved results for only the employee; reading is never approval",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 588.4789,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 338
+        },
+        {
+          "name": "leave result window is 30 days and old result/changed employee bindings cannot be marked read",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 345.8674,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 420
+        },
+        {
+          "name": "leave reviewer notifications reuse complete dated assignment scope and exclude self review",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 340.4961,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 464
+        },
+        {
+          "name": "cancelling leave removes reviewer work and produces only an employee result without an external delivery",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 329.8002,
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 524
+        },
+        {
+          "name": "employee binding is explicit, tenant scoped, unique, and unavailable to employees",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 15.1966,
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 130
+        },
+        {
+          "name": "employee cannot use legacy workspace or person APIs to read coworkers or financial admin data",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 8.7456,
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 165
+        },
+        {
+          "name": "mobile roster is minimal and obeys dated foreman assignments, with bounded stable pages",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 16.172,
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 199
+        },
+        {
+          "name": "mobile time command retries are idempotent and approval preserves role and version checks",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 323.8569,
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 232
+        },
+        {
+          "name": "employees receive only their approved payroll amounts, not drafts or snapshots",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 28.8588,
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 311
+        },
+        {
+          "name": "competing account bindings cannot attach one person twice",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 45.7764,
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 350
+        },
+        {
+          "name": "binding changes invalidate stale write context and bootstrap reports scoped identity",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 124.6921,
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 376
+        },
+        {
+          "name": "disabled / placeholders make no external request while inbox and progress work",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 8347.1874,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 251
+        },
+        {
+          "name": "refresh deduplicates, paginates, filters and acknowledge preserves source task",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 893.8433,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 276
+        },
+        {
+          "name": "own account, role, company, and current site assignment scope are rechecked",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 546.3878,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 299
+        },
+        {
+          "name": "permit issued suppresses original IPA expiry while permit expiry remains",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 265.515,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 338
+        },
+        {
+          "name": "consent, encryption and verified ownership are required; secrets never returned",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 253.7887,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 360
+        },
+        {
+          "name": "email binding requires signed-in owner, exact token, TTL and cannot replay",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 462.4047,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 401
+        },
+        {
+          "name": "WhatsApp binding is two-phase, exact sender only; signed receipts cannot regress",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 352.5871,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 428
+        },
+        {
+          "name": "one WhatsApp number cannot be verified by a different account",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 585.5576,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 467
+        },
+        {
+          "name": "test mode whitelist blocks all HTTP for unlisted recipient",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 173.4212,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 485
+        },
+        {
+          "name": "preferences version conflict prevents stale overwrite",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 218.7842,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 496
+        },
+        {
+          "name": "daily aggregation and concurrent dispatch issue one provider request",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 425.4826,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 508
+        },
+        {
+          "name": "pause and resolved business state cancel queued delivery before HTTP",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 650.236,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 527
+        },
+        {
+          "name": "revoked membership version invalidates previously queued events even after restore",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 334.6863,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 549
+        },
+        {
+          "name": "network timeout remains unknown and is never automatically resent",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 293.9866,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 567
+        },
+        {
+          "name": "definitive WhatsApp failure queues consented email fallback exactly once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 512.9728,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 578
+        },
+        {
+          "name": "Cloudflare provider preserves recipient arrays and does not invent email as message ID",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.0011,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 597
+        },
+        {
+          "name": "signed webhook enforces WABA / phone identity, verifies handshake and ignores forged bodies",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 682.7264,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 631
+        },
+        {
+          "name": "authenticated API blocks anonymous, cross-site and forged-account mutations",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 539.2934,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 698
+        },
+        {
+          "name": "quiet hours defer normal delivery, 429 retries are capped, rule withdrawal cancels",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 846.5305,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 774
+        },
+        {
+          "name": "asynchronous WhatsApp failure queues one email fallback; repeated receipt is harmless",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 386.3789,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 821
+        },
+        {
+          "name": "agent notification queries are fresh, paginated, strictly read-only and never disclose credentials or binding tokens",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 584.3716,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 885
+        },
+        {
+          "name": "all five roles: every notification action requires immutable confirmation, own scope, and executes only once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 10730.21,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 937
+        },
+        {
+          "name": "cancelled, expired, stale and tampered notification cards cannot change settings or rebind",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 503.2675,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1109
+        },
+        {
+          "name": "agent sends exactly its approved test, not existing unrelated queued notifications",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 314.7295,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1169
+        },
+        {
+          "name": "unconfigured channel and unverified or unconsented addresses cannot prepare an agent send",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 245.5898,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1200
+        },
+        {
+          "name": "model tool loop queries notifications without a confirmation and cannot execute a mutation or obtain binding nonce",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 474.5869,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1235
+        },
+        {
+          "name": "changed receiver and revoked membership reject approved send cards before any provider request",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 345.6014,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1347
+        },
+        {
+          "name": "approved binding nonce reaches only the human UI and disappears after confirmation, never a later model turn",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 248.9335,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1376
+        },
+        {
+          "name": "concurrent confirmation of one notification test card makes only one provider request",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 302.4012,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1435
+        },
+        {
+          "name": "agent delivery history pages beyond 50 rows, filters SGT dates and drops records after membership change",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 703.4697,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1462
+        },
+        {
+          "name": "exact reminder lookup finds read items beyond the first page without writes or cross-account access",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 679.1373,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1516
+        },
+        {
+          "name": "fresh never-stored reminders prepare without writes and materialize only after confirmation",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 429.1571,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1552
+        },
+        {
+          "name": "membership version refresh and confirmed fresh action use consistent read state",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 324.5289,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1583
+        },
+        {
+          "name": "failed or uncertain re-verification preserves existing verified consented receivers",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 183.5365,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1611
+        },
+        {
+          "name": "preparing from a direct receiver form never stores contacts in a transcript or plaintext proposal",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 170.7705,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1625
+        },
+        {
+          "name": "reminder link categories use the chat locale independently of delivery language",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 98.1679,
+          "file": "tests/hr-notifications.test.ts",
+          "sourceLine": 1656
+        },
+        {
+          "name": "saved draft keeps private original across resume; replacement resets review and conflicts clean up",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 109.309,
+          "file": "tests/hr-onboarding-files.test.ts",
+          "sourceLine": 71
+        },
+        {
+          "name": "unclassified IPA stays unclassified and remains available for manual review",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 49.9659,
+          "file": "tests/hr-onboarding-files.test.ts",
+          "sourceLine": 116
+        },
+        {
+          "name": "reclassification uses retained PDF content, guards versions and preserves originals",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 387.8221,
+          "file": "tests/hr-onboarding-files.test.ts",
+          "sourceLine": 137
+        },
+        {
+          "name": "incomplete onboarding persists without a person and resumes across requests with authoritative readiness",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 57.3841,
+          "file": "tests/hr-onboarding.test.ts",
+          "sourceLine": 119
+        },
+        {
+          "name": "draft save enforces company and role isolation, field whitelist and optimistic concurrency",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 96.6716,
+          "file": "tests/hr-onboarding.test.ts",
+          "sourceLine": 141
+        },
+        {
+          "name": "explicit deferred fields produce follow-up tasks; missing or pending checklist cannot bypass commit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 160.4926,
+          "file": "tests/hr-onboarding.test.ts",
+          "sourceLine": 183
+        },
+        {
+          "name": "atomic commit and concurrent repeat create exactly one complete passport-first record set",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 103.5463,
+          "file": "tests/hr-onboarding.test.ts",
+          "sourceLine": 222
+        },
+        {
+          "name": "IPA commit archives staged original and frozen salary snapshot without inventing a reference",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 171.9226,
+          "file": "tests/hr-onboarding.test.ts",
+          "sourceLine": 266
+        },
+        {
+          "name": "duplicate imports race safely and failed commits leave their draft intact without partial application data",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 156.1661,
+          "file": "tests/hr-onboarding.test.ts",
+          "sourceLine": 344
+        },
+        {
+          "name": "source integrity, assignee scope and revoked roles are validated before committing",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 145.5832,
+          "file": "tests/hr-onboarding.test.ts",
+          "sourceLine": 378
+        },
+        {
+          "name": "many advances across many payrolls retain reversals and actual partial payments",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 965.0374,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 175
+        },
+        {
+          "name": "concurrent allocation, payment retries and reversals cannot overspend",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 700.82,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 289
+        },
+        {
+          "name": "competing payments with different request keys cannot overpay a settlement",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 360.7673,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 388
+        },
+        {
+          "name": "advance drafts can be corrected and disbursement reversal blocks settled money",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 490.4908,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 431
+        },
+        {
+          "name": "refund, release and void restore balances without deleting history",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 556.1813,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 488
+        },
+        {
+          "name": "company, person, role and revoked membership boundaries are enforced",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 577.1891,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 561
+        },
+        {
+          "name": "foreman date/site scope, audit history, HR review and daily cap are enforced",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 525.7561,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 635
+        },
+        {
+          "name": "concurrent cross-site time entries cannot exceed one day",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 264.1203,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 720
+        },
+        {
+          "name": "one worker can move between sites and return the same day; overlapping slots are rejected",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 341.7242,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 737
+        },
+        {
+          "name": "manual mobile forms may leave both clock times empty, but cannot save a half-filled interval",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 215.6807,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 801
+        },
+        {
+          "name": "concurrent overlapping slots at different sites cannot both commit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 175.5893,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 852
+        },
+        {
+          "name": "only reviewers can void submitted or approved time, and corrections retain audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 222.1176,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 871
+        },
+        {
+          "name": "salary lines derive totals, edits are draft-only and approval snapshots remain immutable",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 272.9808,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 908
+        },
+        {
+          "name": "advance disbursement rejects a partial amount instead of silently posting the whole advance",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 224.1167,
+          "file": "tests/hr-operations.test.ts",
+          "sourceLine": 965
+        },
+        {
+          "name": "published ICAO sample has valid individual/composite checks and no guessed dates",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 4.5428,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 26
+        },
+        {
+          "name": "synthetic China and India passports parse codes/padded numbers and explicit full dates",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.0389,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 47
+        },
+        {
+          "name": "unused optional-data checksum accepts both zero and filler",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.5136,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 69
+        },
+        {
+          "name": "corrupted passport and composite checks identify exact failures without repairs",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.4536,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 78
+        },
+        {
+          "name": "OCR zero-letter confusion is exposed and not silently normalized",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.6125,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 91
+        },
+        {
+          "name": "calendar dates, leap years, unknown birth dates and explicit centuries are validated",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.6843,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 104
+        },
+        {
+          "name": "whitespace/case changes are recorded, OCR page noise is ignored and multiple passports rejected",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.5001,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 125
+        },
+        {
+          "name": "incomplete, oversized, unsupported and trailing data are never padded or truncated",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.5417,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 143
+        },
+        {
+          "name": "local OCR rejects unsupported, empty, oversized and spoofed image uploads",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 9.7483,
+          "file": "tests/hr-passport.test.ts",
+          "sourceLine": 164
+        },
+        {
+          "name": "approved print uses frozen identities, lines and amounts while payments remain live",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 54.6039,
+          "file": "tests/hr-payslip.test.ts",
+          "sourceLine": 105
+        },
+        {
+          "name": "void preserves original approved recovery and net with zero current payable",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 3.3077,
+          "file": "tests/hr-payslip.test.ts",
+          "sourceLine": 126
+        },
+        {
+          "name": "draft amounts are estimates, never payable, and user content is escaped",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.7954,
+          "file": "tests/hr-payslip.test.ts",
+          "sourceLine": 160
+        },
+        {
+          "name": "invalid or mismatched approved snapshots fail instead of printing current data as history",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.3285,
+          "file": "tests/hr-payslip.test.ts",
+          "sourceLine": 176
+        },
+        {
+          "name": "private R2 bytes round-trip and deletion do not use local disk",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 5.1309,
+          "file": "tests/hr-private-files.test.ts",
+          "sourceLine": 35
+        },
+        {
+          "name": "private R2 rejects key collisions without overwriting an original",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.8721,
+          "file": "tests/hr-private-files.test.ts",
+          "sourceLine": 43
+        },
+        {
+          "name": "all private storage operations reject traversal before contacting R2",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.8578,
+          "file": "tests/hr-private-files.test.ts",
+          "sourceLine": 50
+        },
+        {
+          "name": "multi-step imports may burst; limit expires and is independent per user",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.5258,
+          "file": "tests/hr-rate-limit.test.ts",
+          "sourceLine": 6
+        },
+        {
+          "name": "company administrators can correct employer name, UEN and CPF number with audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 49.0788,
+          "file": "tests/hr-verification-fixes.test.ts",
+          "sourceLine": 54
+        },
+        {
+          "name": "onboarding keeps every reviewed IPA term, with housing and other deductions separate",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 98.0811,
+          "file": "tests/hr-verification-fixes.test.ts",
+          "sourceLine": 102
+        },
+        {
+          "name": "IPA parser keeps a single deduction instead of dropping it",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 3.6183,
+          "file": "tests/hr-verification-fixes.test.ts",
+          "sourceLine": 176
+        },
+        {
+          "name": "an issued WP supersedes an older IPA reminder but not a later application",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 2.1982,
+          "file": "tests/hr-verification-fixes.test.ts",
+          "sourceLine": 185
+        },
+        {
+          "name": "an admin role set as the signup default is never granted",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 39.2971,
+          "file": "tests/initial-role.test.ts",
+          "sourceLine": 71
+        },
+        {
+          "name": "a non-admin signup role is still granted",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 30.8241,
+          "file": "tests/initial-role.test.ts",
+          "sourceLine": 76
+        },
+        {
+          "name": "a CNY notification whose amount differs from the order is refused and grants nothing",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 43.3338,
+          "file": "tests/payment-guards.test.ts",
+          "sourceLine": 77
+        },
+        {
+          "name": "a matching CNY notification settles the order",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 78.7607,
+          "file": "tests/payment-guards.test.ts",
+          "sourceLine": 95
+        },
+        {
+          "name": "re-pointing an endpoint requires re-entering its saved secret",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.1043,
+          "file": "tests/payment-guards.test.ts",
+          "sourceLine": 105
+        },
+        {
+          "name": "rate limiting ignores cookies and keys authenticated callers by user",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 5.0909,
+          "file": "tests/payment-guards.test.ts",
+          "sourceLine": 172
+        },
+        {
+          "name": "the admin order edit can only close unpaid orders",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 195.9048,
+          "file": "tests/payment-guards.test.ts",
+          "sourceLine": 212
+        },
+        {
+          "name": "the Plausible script must come from plausible.io or a deployment-listed host",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 4.4318,
+          "file": "tests/payment-guards.test.ts",
+          "sourceLine": 261
+        },
+        {
+          "name": "webhook and callback racing on one order grant credits and create the subscription once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 95.6784,
+          "file": "tests/payment-idempotency.test.ts",
+          "sourceLine": 100
+        },
+        {
+          "name": "a late failure event from a stale read never downgrades a paid order",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 5.3972,
+          "file": "tests/payment-idempotency.test.ts",
+          "sourceLine": 126
+        },
+        {
+          "name": "duplicate renewal deliveries for one period create one renewal order and one grant",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 104.7493,
+          "file": "tests/payment-idempotency.test.ts",
+          "sourceLine": 136
+        },
+        {
+          "name": "refund deducts the order grant first, marks the order refunded and cannot run twice",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 198.6269,
+          "file": "tests/refund.test.ts",
+          "sourceLine": 102
+        },
+        {
+          "name": "partly spent credits: deducts from other grants, never below zero",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 190.8384,
+          "file": "tests/refund.test.ts",
+          "sourceLine": 145
+        },
+        {
+          "name": "deductCredits override, including 0",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 121.399,
+          "file": "tests/refund.test.ts",
+          "sourceLine": 158
+        },
+        {
+          "name": "paid order on an unconfigured provider is rejected without changing state",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 29.4336,
+          "file": "tests/refund.test.ts",
+          "sourceLine": 170
+        },
+        {
+          "name": "an in-flight refund blocks a second one",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 59.8938,
+          "file": "tests/refund.test.ts",
+          "sourceLine": 185
+        },
+        {
+          "name": "detail must be flat, small and well-keyed",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1.8293,
+          "file": "tests/user-events.test.ts",
+          "sourceLine": 50
+        },
+        {
+          "name": "the browser may only report kinds registered with client: true",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 0.3092,
+          "file": "tests/user-events.test.ts",
+          "sourceLine": 66
+        },
+        {
+          "name": "recordEvent writes registered kinds and refuses others without throwing",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 30.6291,
+          "file": "tests/user-events.test.ts",
+          "sourceLine": 80
+        },
+        {
+          "name": "POST /api/events refuses cross-origin and signed-out callers",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 204.6001,
+          "file": "tests/user-events.test.ts",
+          "sourceLine": 106
+        },
+        {
+          "name": "the timeline shows product events and custom sources",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 14.9833,
+          "file": "tests/user-events.test.ts",
+          "sourceLine": 137
+        },
+        {
+          "name": "a payment never shows before its order was created",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 28.1625,
+          "file": "tests/user-timeline.test.ts",
+          "sourceLine": 116
+        },
+        {
+          "name": "events from every source merge newest first",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 14.06,
+          "file": "tests/user-timeline.test.ts",
+          "sourceLine": 146
+        },
+        {
+          "name": "paging (desc) returns every event exactly once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 77.2936,
+          "file": "tests/user-timeline.test.ts",
+          "sourceLine": null
+        },
+        {
+          "name": "paging (asc) returns every event exactly once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 94.2438,
+          "file": "tests/user-timeline.test.ts",
+          "sourceLine": null
+        }
+      ],
+      "files": [
+        {
+          "file": "tests/admin-agent.test.ts",
+          "tests": 17,
+          "failed": 0,
+          "passed": 15,
+          "cancelled": 0,
+          "skipped": 2,
+          "todo": 0,
+          "topLevel": 15,
+          "suites": 0,
+          "durationMs": 12191.6023
+        },
+        {
+          "file": "tests/admin-password.test.ts",
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0,
+          "durationMs": 742.1529
+        },
+        {
+          "file": "tests/atomic.test.ts",
+          "tests": 11,
+          "failed": 0,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0,
+          "durationMs": 5120.4588
+        },
+        {
+          "file": "tests/credits-guards.test.ts",
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0,
+          "durationMs": 156.7754
+        },
+        {
+          "file": "tests/hr-agent-codex-bounds.test.ts",
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0,
+          "durationMs": 1482.7962
+        },
+        {
+          "file": "tests/hr-agent-matrix.test.ts",
+          "tests": 48,
+          "failed": 0,
+          "passed": 48,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 17,
+          "suites": 0,
+          "durationMs": 26529.9166
+        },
+        {
+          "file": "tests/hr-agent-pdf-boundaries.test.ts",
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0,
+          "durationMs": 563.5994
+        },
+        {
+          "file": "tests/hr-agent.test.ts",
+          "tests": 17,
+          "failed": 0,
+          "passed": 17,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 17,
+          "suites": 0,
+          "durationMs": 1527.0609
+        },
+        {
+          "file": "tests/hr-core.test.ts",
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0,
+          "durationMs": 2148.5573
+        },
+        {
+          "file": "tests/hr-db-push.test.ts",
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0,
+          "durationMs": 25094.4251
+        },
+        {
+          "file": "tests/hr-deadlines.test.ts",
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0,
+          "durationMs": 52.0545
+        },
+        {
+          "file": "tests/hr-documents.test.ts",
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0,
+          "durationMs": 348.5152
+        },
+        {
+          "file": "tests/hr-face.test.ts",
+          "tests": 14,
+          "failed": 0,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0,
+          "durationMs": 21663.3046
+        },
+        {
+          "file": "tests/hr-ipa.test.ts",
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0,
+          "durationMs": 41.6774
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0,
+          "durationMs": 11090.9624
+        },
+        {
+          "file": "tests/hr-localization.test.ts",
+          "tests": 7,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 7,
+          "suites": 0,
+          "durationMs": 83.1515
+        },
+        {
+          "file": "tests/hr-message-catalog.test.ts",
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0,
+          "durationMs": 19715.8188
+        },
+        {
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "tests": 10,
+          "failed": 0,
+          "passed": 10,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 10,
+          "suites": 0,
+          "durationMs": 4410.191
+        },
+        {
+          "file": "tests/hr-mobile.test.ts",
+          "tests": 7,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 7,
+          "suites": 0,
+          "durationMs": 596.2373
+        },
+        {
+          "file": "tests/hr-notifications.test.ts",
+          "tests": 36,
+          "failed": 0,
+          "passed": 36,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 36,
+          "suites": 0,
+          "durationMs": 33147.571
+        },
+        {
+          "file": "tests/hr-onboarding-files.test.ts",
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0,
+          "durationMs": 600.0893
+        },
+        {
+          "file": "tests/hr-onboarding.test.ts",
+          "tests": 7,
+          "failed": 0,
+          "passed": 7,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 7,
+          "suites": 0,
+          "durationMs": 925.0886
+        },
+        {
+          "file": "tests/hr-operations.test.ts",
+          "tests": 14,
+          "failed": 0,
+          "passed": 14,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 14,
+          "suites": 0,
+          "durationMs": 5934.7176
+        },
+        {
+          "file": "tests/hr-passport.test.ts",
+          "tests": 9,
+          "failed": 0,
+          "passed": 9,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 9,
+          "suites": 0,
+          "durationMs": 42.4326
+        },
+        {
+          "file": "tests/hr-payslip.test.ts",
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0,
+          "durationMs": 79.2404
+        },
+        {
+          "file": "tests/hr-private-files.test.ts",
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0,
+          "durationMs": 46.4626
+        },
+        {
+          "file": "tests/hr-rate-limit.test.ts",
+          "tests": 1,
+          "failed": 0,
+          "passed": 1,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 1,
+          "suites": 0,
+          "durationMs": 16.6648
+        },
+        {
+          "file": "tests/hr-verification-fixes.test.ts",
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0,
+          "durationMs": 186.5557
+        },
+        {
+          "file": "tests/initial-role.test.ts",
+          "tests": 2,
+          "failed": 0,
+          "passed": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 2,
+          "suites": 0,
+          "durationMs": 260.3415
+        },
+        {
+          "file": "tests/payment-guards.test.ts",
+          "tests": 6,
+          "failed": 0,
+          "passed": 6,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 6,
+          "suites": 0,
+          "durationMs": 403.2711
+        },
+        {
+          "file": "tests/payment-idempotency.test.ts",
+          "tests": 3,
+          "failed": 0,
+          "passed": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 3,
+          "suites": 0,
+          "durationMs": 276.3916
+        },
+        {
+          "file": "tests/refund.test.ts",
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0,
+          "durationMs": 679.9132
+        },
+        {
+          "file": "tests/user-events.test.ts",
+          "tests": 5,
+          "failed": 0,
+          "passed": 5,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 5,
+          "suites": 0,
+          "durationMs": 323.9742
+        },
+        {
+          "file": "tests/user-timeline.test.ts",
+          "tests": 4,
+          "failed": 0,
+          "passed": 4,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 4,
+          "suites": 0,
+          "durationMs": 405.2309
+        }
+      ]
+    },
+    {
+      "name": "atomic-and-leave-local-d1",
+      "command": "$env:ATOMIC_D1='1'; $env:HR_LEAVE_D1='1'; $env:WRANGLER_SEND_METRICS='false'; npx --yes pnpm@10.20.0 exec tsx --test --test-reporter=tap --test-reporter-destination=work/qa-2026-10-26/d1-final.tap --test-reporter=./work/qa-2026-10-26/reporter.mjs --test-reporter-destination=work/qa-2026-10-26/d1-cases.jsonl tests/atomic.test.ts tests/hr-leave.test.ts",
+      "exitCode": 0,
+      "counts": {
+        "tests": 23,
+        "failed": 0,
+        "passed": 23,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "topLevel": 23,
+        "suites": 0
+      },
+      "durationMs": 16109.2318,
+      "log": "work/qa-2026-10-26/d1-final.tap",
+      "cases": [
+        {
+          "name": "[batch] a failing statement rolls back every earlier one",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 503.1184,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 153
+        },
+        {
+          "name": "[batch] a failing guard aborts with AtomicGuardError and writes nothing",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 55.445,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 200
+        },
+        {
+          "name": "[batch] concurrent settlements of one order grant exactly once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 120.0212,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 227
+        },
+        {
+          "name": "[batch] an order marked paid by other means is not granted again",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 43.5724,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 245
+        },
+        {
+          "name": "[batch] a paid order moved back to pending is never granted again",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 165.147,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 257
+        },
+        {
+          "name": "[batch] concurrent consumes never overdraw and never half-charge",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 578.0726,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 288
+        },
+        {
+          "name": "[batch] one charge can span more grants than D1's 100-parameter limit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 1939.8009,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 315
+        },
+        {
+          "name": "[batch] revoking twice restores once",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 111.9985,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 323
+        },
+        {
+          "name": "[batch] an AI task without enough credits leaves no task behind",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 71.6345,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 336
+        },
+        {
+          "name": "[batch] concurrent renewals of one period create one order",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 113.7425,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 369
+        },
+        {
+          "name": "[batch] an invite code can't be redeemed past maxUses",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 196.9914,
+          "file": "tests/atomic.test.ts",
+          "sourceLine": 417
+        },
+        {
+          "name": "submit binds the caller, paginates and handles concurrent retries with one audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 209.375,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 149
+        },
+        {
+          "name": "overlap races, inclusive endpoints, invalid dates and date-range limit are enforced",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 148.6768,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 203
+        },
+        {
+          "name": "withdrawal and rejection release dates; approval is final and creates no payroll or time",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 335.4953,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 232
+        },
+        {
+          "name": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 259.0524,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 295
+        },
+        {
+          "name": "competing review and withdrawal commit one final state and transition audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 171.2802,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 342
+        },
+        {
+          "name": "revoked membership and changed employee binding cannot commit a request or receipt",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 161.5874,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 375
+        },
+        {
+          "name": "HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 3711.1786,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 408
+        },
+        {
+          "name": "adjacent assignments cover every leave date, and withdrawing coverage removes review authority",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 370.8498,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 473
+        },
+        {
+          "name": "two reviewers cannot approve and reject the same version or repeat a terminal transition",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 144.1778,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 526
+        },
+        {
+          "name": "revoked reviewer role blocks a stale context without a transition or audit",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 111.9946,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 583
+        },
+        {
+          "name": "rebinding and promoting an applicant does not allow self approval or idempotency key reuse",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 328.8646,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 624
+        },
+        {
+          "name": "HTTP refreshes company access and employee binding on an existing authenticated session",
+          "nesting": 0,
+          "status": "passed",
+          "durationMs": 428.2043,
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 660
+        }
+      ],
+      "files": [
+        {
+          "file": "tests/atomic.test.ts",
+          "tests": 11,
+          "failed": 0,
+          "passed": 11,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 11,
+          "suites": 0,
+          "durationMs": 3977.7242
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "tests": 12,
+          "failed": 0,
+          "passed": 12,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0,
+          "topLevel": 12,
+          "suites": 0,
+          "durationMs": 6481.6914
+        }
+      ]
+    }
+  ],
+  "typecheck": {
+    "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+    "exitCode": 0,
+    "log": "work/qa-2026-10-26/backend-typecheck-final.log"
+  },
+  "baselineFailures": {
+    "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-reporter=tap tests/*.test.ts",
+    "counts": {
+      "tests": 297,
+      "passed": 285,
+      "failed": 12,
+      "skipped": 0
+    },
+    "log": "work/qa-2026-10-26/backend-baseline.tap",
+    "causes": [
+      "10 SQLite teardown hooks failed with EBUSY on Windows",
+      "2 POSIX 0600 mode assertions are not applicable to Windows"
+    ],
+    "countNote": "Baseline includes 10 synthetic hook-failure test nodes. Final removes those nodes and adds 6 regression cases plus 2 explicit skipped POSIX subtests."
+  },
+  "fixes": [
+    {
+      "file": "tests/helpers/hr-test-cleanup.ts",
+      "change": "Apply existing close/finalize/bounded-retry cleanup to 10 generic backend suites; retain failing cleanup errors."
+    },
+    {
+      "file": ".claude/skills/shipany-admin/scripts/admin-client.mjs",
+      "change": "Read keys and JSON bodies from process.stdin instead of Unix-only /dev/stdin; tested no key output, scoped request and multi-project behavior."
+    },
+    {
+      "file": "tests/admin-agent.test.ts",
+      "change": "Keep functional checks and report Unix 0600 checks as explicit skipped child tests on Windows; Windows ACL remains unverified."
+    },
+    {
+      "file": "tests/helpers/local-d1.ts",
+      "change": "Synthetic local-only D1 binding independent of deleted root deployment config; reused by atomic and leave tests."
+    }
+  ],
+  "coverage": [
+    {
+      "id": "LEAVE-01",
+      "requirement": "跨公司与本人范围",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 295,
+          "name": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 660,
+          "name": "HTTP refreshes company access and employee binding on an existing authenticated session",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "LEAVE-02",
+      "requirement": "身份绑定变更/原申请人自审",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 375,
+          "name": "revoked membership and changed employee binding cannot commit a request or receipt",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 624,
+          "name": "rebinding and promoting an applicant does not allow self approval or idempotency key reuse",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "LEAVE-03",
+      "requirement": "每一个申请日期的派工范围",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 295,
+          "name": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 473,
+          "name": "adjacent assignments cover every leave date, and withdrawing coverage removes review authority",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "LEAVE-04",
+      "requirement": "无权限和撤销审批角色",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 295,
+          "name": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 583,
+          "name": "revoked reviewer role blocks a stale context without a transition or audit",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "LEAVE-05",
+      "requirement": "审批/撤回及审批/审批竞争",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 342,
+          "name": "competing review and withdrawal commit one final state and transition audit",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 526,
+          "name": "two reviewers cannot approve and reject the same version or repeat a terminal transition",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "LEAVE-06",
+      "requirement": "幂等请求/重叠/日期与理由输入",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 149,
+          "name": "submit binds the caller, paginates and handles concurrent retries with one audit",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 203,
+          "name": "overlap races, inclusive endpoints, invalid dates and date-range limit are enforced",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "LEAVE-07",
+      "requirement": "审批审计、拒绝/撤回释放日期、不自动改薪资工时",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-leave.test.ts",
+          "sourceLine": 232,
+          "name": "withdrawal and rejection release dates; approval is final and creates no payroll or time",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "LEAVE-08",
+      "requirement": "收件箱随审批或撤回同步，无外发",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 338,
+          "name": "real leave submission produces reviewer inbox work and approved results for only the employee; reading is never approval",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 420,
+          "name": "leave result window is 30 days and old result/changed employee bindings cannot be marked read",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 464,
+          "name": "leave reviewer notifications reuse complete dated assignment scope and exclude self review",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-mobile-inbox.test.ts",
+          "sourceLine": 524,
+          "name": "cancelling leave removes reviewer work and produces only an employee result without an external delivery",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "IDENTITY-01",
+      "requirement": "账户绑定唯一、跨租户、旧身份与工时写入",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 130,
+          "name": "employee binding is explicit, tenant scoped, unique, and unavailable to employees",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 232,
+          "name": "mobile time command retries are idempotent and approval preserves role and version checks",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 350,
+          "name": "competing account bindings cannot attach one person twice",
+          "status": "passed"
+        },
+        {
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 376,
+          "name": "binding changes invalidate stale write context and bootstrap reports scoped identity",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "id": "PAYROLL-01",
+      "requirement": "员工仅能查看本人已批准工资安全投影",
+      "status": "passed",
+      "evidence": [
+        {
+          "file": "tests/hr-mobile.test.ts",
+          "sourceLine": 311,
+          "name": "employees receive only their approved payroll amounts, not drafts or snapshots",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "leaveWorkflow": {
+    "status": "fixed-single-stage",
+    "evidence": [
+      "src/modules/hr/leave.ts:46",
+      "src/modules/hr/leave.ts:76",
+      "src/config/db/hr-leave-schema.ts:12"
+    ],
+    "rules": "admin/hr may review company requests; foreman requires every calendar date assigned; applicant/current bound person cannot self-review; first successful approved/rejected/cancelled transition closes pending version.",
+    "configurableWorkflow": false,
+    "processDefinitionOrInstanceEntity": false,
+    "notImplemented": [
+      "Configurable approval nodes, multistage/conditional routes, delegation/proxy, workflow editor",
+      "Leave balances/accruals, half-day/hour requests, medical attachments",
+      "Automatic payroll/time deductions or statutory entitlement calculations"
+    ],
+    "requirementsInterpretation": "Configurable workflow is an enhancement asked about this round, not falsely represented as a requirement in the two original Word documents or 181 checkpoints."
+  },
+  "unverified": [
+    {
+      "area": "PostgreSQL atomic transaction backend",
+      "reason": "No ATOMIC_PG_URL provided; psql absent; Docker daemon unavailable. Existing tests/tsconfig.pg.json and ATOMIC_PG_URL harness require a disposable local PG server plus psql."
+    },
+    {
+      "area": "MySQL transaction backend",
+      "reason": "mysql absent, Docker daemon unavailable; no MySQL-specific test harness/schema mapping under tests. Current HR tables are SQLite/D1 schema only."
+    },
+    {
+      "area": "Windows credential-file ACL",
+      "reason": "POSIX mode bits are inapplicable; two explicit skipped subtests. No ACL certification from these tests."
+    },
+    {
+      "area": "Actual payment/refund gateways, deployed cloud services, external WhatsApp/email delivery",
+      "reason": "Deliberately not called; results cover isolated business state and simulated/local boundaries."
+    },
+    {
+      "area": "Face recognition model accuracy/liveness and camera performance",
+      "reason": "hr-face.test.ts uses a local HTTP provider stub for backend authorization/concurrency. Real models and UI are assigned to root; not certified by this report."
+    },
+    {
+      "area": "All HR suites on D1, PostgreSQL or MySQL",
+      "reason": "D1 run includes atomic and leave only (23 cases); full 34-file run is local SQLite. Do not extrapolate across backends."
+    }
+  ]
+}

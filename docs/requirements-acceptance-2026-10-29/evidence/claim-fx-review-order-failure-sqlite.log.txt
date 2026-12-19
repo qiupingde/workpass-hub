@@ -1,0 +1,125 @@
+✔ policy, encrypted receipt, tenant access, quota and independent approval (216.8117ms)
+✔ foreign receipt retains the confirmed minor-unit conversion for independent review (78.2732ms)
+✔ removed attachments never reappear as recoverable uploads (65.5954ms)
+✔ discarding unlinked uploads is auditable, preserves storage and avoids the ten-attachment deadlock (157.4592ms)
+✔ adding and discarding one upload concurrently can produce only one attachment reference (59.2891ms)
+✔ discarding unlinked uploads fails atomically when upload metadata changes after authorization (69.2248ms)
+✔ discarding unlinked uploads through HTTP checks session and tenant (770.9753ms)
+✔ removed receipt attachment does not create a false duplicate after another claim is submitted (437.6906ms)
+✔ payroll claim source snapshots are tenant scoped and become stale on version change (68.2366ms)
+✖ payroll candidate search requires feature and finance authority and returns only eligible minimal fields (717.7744ms)
+✔ unconnected payment sources fail closed without allocations or ledger mutations (11.9418ms)
+✖ real expense ledger records only attested external payments and corrects false entries atomically (45.7073ms)
+✖ payment route and balance guards hold under parallel attempts using a test-only source (5.9853ms)
+✖ HTTP route enforces real session, tenant and reviewer authorization (94.3819ms)
+✖ possible duplicate is tenant-scoped and requires an explicit explanation before submission (4.6764ms)
+✖ changed receipt evidence invalidates the earlier duplicate explanation (4.3214ms)
+✔ employee allowance distinguishes unlimited, zero and unset with tenant privacy (25.8741ms)
+✔ quota corruption blocks a submitted claim decision without altering audit or other quotas (105.9689ms)
+✔ quota snapshot corruption fails closed and unlimited withdrawal releases its two reservations (190.0191ms)
+✔ quota ledger corruption blocks approval reversal and restored evidence permits one atomic reversal (117.9024ms)
+✔ concurrent claims cannot exceed configured monthly quota (73.4929ms)
+✔ quota missing reserve ledger blocks review and withdrawal until evidence is restored (104.7924ms)
+✔ quota changed after approval authorization fails atomically (68.357ms)
+✔ quota terminal ledger contradicting submitted state blocks decision (94.091ms)
+✔ mileage uses frozen server rates and refuses inconsistent drafts before reserving quota (225.0208ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 19
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19935.787
+
+✖ failing tests:
+
+test at tests\hr-claims-live.test.ts:1:26111
+✖ payroll candidate search requires feature and finance authority and returns only eligible minimal fields (717.7744ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-claims-live.test.ts:1000:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-claims-live.test.ts:1:29544
+✖ real expense ledger records only attested external payments and corrects false entries atomically (45.7073ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-claims-live.test.ts:1191:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-claims-live.test.ts:1:34324
+✖ payment route and balance guards hold under parallel attempts using a test-only source (5.9853ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-claims-live.test.ts:1281:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-claims-live.test.ts:1:37899
+✖ HTTP route enforces real session, tenant and reviewer authorization (94.3819ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  409 !== 200
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-claims-live.test.ts:1447:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 409,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-claims-live.test.ts:1:45428
+✖ possible duplicate is tenant-scoped and requires an explicit explanation before submission (4.6764ms)
+  Error: CATEGORY_NOT_FOUND
+      at ClaimService.create (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\claims\service.ts:462:26)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-claims-live.test.ts:1687:24)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    code: 'CATEGORY_NOT_FOUND',
+    status: 404
+  }
+
+test at tests\hr-claims-live.test.ts:1:46739
+✖ changed receipt evidence invalidates the earlier duplicate explanation (4.3214ms)
+  Error: CATEGORY_NOT_FOUND
+      at ClaimService.create (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\claims\service.ts:462:26)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-claims-live.test.ts:1744:24)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    code: 'CATEGORY_NOT_FOUND',
+    status: 404
+  }

@@ -1,0 +1,76 @@
+import base64, datetime, hashlib, json, pathlib, sqlite3, struct, urllib.error, urllib.parse, urllib.request
+
+root = pathlib.Path.cwd().resolve()
+private = root / 'work/full-acceptance-2026-10-28/restore-01'
+public = root / 'docs/full-acceptance-2026-10-28/backend/restore'
+meta = json.loads((private / 'restore-private.json').read_text(encoding='utf-8'))
+snapshot = json.loads((public / 'snapshot-results.json').read_text(encoding='utf-8'))
+role_state = json.loads((root / 'work/full-acceptance/backend/roles-private.json').read_text(encoding='utf-8'))
+role_accounts = json.loads((root / 'work/qa-2026-10-26/android-private-state.json').read_text(encoding='utf-8'))['accounts']
+all_accounts = []
+for file in ['work/qa-2026-10-26/android-private-state.json', 'work/m3b2/android/fixture-private.json', 'work/m3b2/web-fixture/private.json']:
+    for role, account in json.loads((root / file).read_text(encoding='utf-8'))['accounts'].items(): all_accounts.append((role, account))
+base = 'http://127.0.0.1:3238'
+sha = lambda b: hashlib.sha256(b).hexdigest()
+checks = []
+
+def get(name, path, query, account=None, expected=200, content_type='application/json'):
+    req = urllib.request.Request(base + path + ('?' + urllib.parse.urlencode(query) if query else ''), headers={'Accept': content_type, **({'Cookie': account['cookie']} if account else {})})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            status, body, headers = r.status, r.read(), r.headers
+    except urllib.error.HTTPError as e:
+        status, body, headers = e.code, e.read(), e.headers
+    checks.append({'name': name, 'method': 'GET', 'endpoint': path, 'status': status, 'expectedStatus': expected, 'bytes': len(body), 'sha256': sha(body), 'cacheControl': headers.get('Cache-Control'), 'contentType': headers.get('Content-Type'), 'passed': status == expected})
+    assert status == expected, name + ': unexpected HTTP status'
+    if content_type == 'application/json' and expected == 200:
+        data = json.loads(body); assert data['code'] == 0; return data['data']
+    return body
+
+try:
+    get('restore login HTML', '/zh/sign-in', {}, content_type='text/html')
+    get('anonymous HR access remains denied', '/api/hr/payroll-adjustments', {'view': 'configuration'}, expected=401)
+    a = role_state['A']
+    original = get('restored source payroll frozen totals', '/api/hr/payroll-windows', {'companyId': a, 'view': 'payroll', 'scope': 'management', 'id': role_state['original'], 'settlementRepresentation': 'adjustments_v3'}, role_accounts['finance'])
+    assert original['totals']['netCents'] == 100000
+    finance = get('restored current adjustment liability', '/api/hr/payroll-adjustments', {'companyId': a, 'view': 'case', 'scope': 'management', 'id': role_state['adjustment']}, role_accounts['finance'])
+    assert finance['effect']['amountCents'] == 10000
+    assert finance['currentSettlement']['payableCents'] == 120000 and finance['currentSettlement']['paidCents'] == 0
+    employee = get('restored employee hidden financial projection', '/api/hr/payroll-adjustments', {'companyId': a, 'view': 'case', 'scope': 'mine', 'id': role_state['adjustment']}, role_accounts['employee'])
+    assert employee['currentSettlement']['availability'] == 'unavailable' and employee['currentSettlement']['payableCents'] is None
+    receipt = get('restored exact acknowledgement receipt', '/api/hr/payroll-adjustments', {'companyId': a, 'view': 'receipt', 'idempotencyKey': role_state['steps']['ack']['body']['data']['idempotencyKey']}, role_accounts['employee'])
+    assert receipt == role_state['steps']['ack']['response']['payload']['data']
+    file_checks = []
+    for ref in meta['references']:
+        row = ref['row']; item = {'table': ref['table'], 'referenceHash': sha((ref['table'] + ':' + row['id']).encode())}
+        if ref['table'] != 'hr_attendance_attachment':
+            item.update(httpVerified=False, reason='No existing authorized QA session located for this document company; byte restoration already verified, no identity was forged or granted')
+            file_checks.append(item); continue
+        owner = next((a for _, a in all_accounts if a['userId'] == row['uploaded_by']), None)
+        assert owner is not None
+        body = get('restored attendance private file ' + item['referenceHash'][:12], '/api/hr/attendance-files', {'companyId': row['company_id'], 'id': row['id']}, owner, content_type='application/octet-stream')
+        assert sha(body) == row['sha256'] and len(body) == row['size']
+        item.update(httpVerified=True, bytes=len(body), sha256=sha(body), matchesFrozenMetadata=True, matchesRestoredFile=body == (pathlib.Path(meta['runtime']) / 'data/hr-files' / row['storage_key']).read_bytes())
+        file_checks.append(item)
+
+    def cell(v):
+        if v is None: return ['null']
+        if isinstance(v, bytes): return ['blob', base64.b64encode(v).decode()]
+        if isinstance(v, int): return ['integer', str(v)]
+        if isinstance(v, float): return ['real', struct.pack('>d', v).hex()]
+        return ['text', v]
+    con = sqlite3.connect(pathlib.Path(meta['restored']).as_uri() + '?mode=ro', uri=True); con.execute('PRAGMA query_only=ON'); con.execute('BEGIN')
+    changed = []
+    for table in snapshot['database']['tables']:
+        encoded = sorted(json.dumps([cell(v) for v in row], ensure_ascii=False, separators=(',', ':')) for row in con.execute('SELECT * FROM "' + table['name'].replace('"', '""') + '"'))
+        actual = sha(''.join(x + '\n' for x in encoded).encode())
+        if actual != table['sha256'] or len(encoded) != table['rows']: changed.append(table['name'])
+    integrity = con.execute('PRAGMA integrity_check').fetchone()[0]; fk = len(list(con.execute('PRAGMA foreign_key_check')))
+    con.rollback(); con.close()
+    assert not changed and integrity == 'ok' and fk == 0
+    report = {'completedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'passed': True, 'base': base, 'candidate': 'C3 immutable build', 'onlyHttpGets': True, 'sourceDatabaseOpenedForHttp': False, 'checks': checks, 'fileChecks': file_checks, 'payrollFrozenNetCents': 100000, 'currentPayableCents': 120000, 'actualPaidCents': 0, 'originalAcknowledgementReceiptExact': True, 'allRestoredTableCanonicalHashesUnchangedAfterHttp': True, 'integrity': integrity, 'foreignKeyViolationCount': fk, 'limitations': ['One restored hr_document file has no located existing authorized QA session for its company, so its bytes/hash are verified but its authenticated download endpoint was not exercised.', 'No onboarding or agent attachment rows existed in the backup; those endpoint restore paths were not exercised.', 'Local SQLite and local file adapter only; not a production D1/R2 disaster recovery certification.']}
+    (public / 'http-readback.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({'passed': True, 'getChecks': len(checks), 'fileDownloads': sum(x['httpVerified'] for x in file_checks), 'allTableHashesUnchanged': True}))
+except Exception as e:
+    (public / 'http-readback-failure.json').write_text(json.dumps({'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'passed': False, 'errorType': type(e).__name__, 'checks': checks}, indent=2) + '\n', encoding='utf-8')
+    print('Restore readback failed; sanitized request outcomes retained.'); raise

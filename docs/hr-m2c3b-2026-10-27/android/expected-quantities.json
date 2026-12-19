@@ -1,0 +1,143 @@
+{
+  "companyId": "fc9eeb05-5321-41d7-bd7d-37114b38d6a1",
+  "status": "seeded-by-real-http",
+  "statementId": "e8857baa-e490-401a-ae56-3815c019eb54",
+  "oldStatementId": "25076c55-b4e1-4aa0-b050-58d22e01edcd",
+  "unknownStatementId": "32dd683e-c7dd-46c8-8f88-63040f34731a",
+  "sourceTimesheetId": "1b0dd4f1-c218-4d49-acbf-e32bb23ca15e",
+  "sourceCalculationId": "7e09e521-3e0f-4d14-a0df-33f4a3786449",
+  "expectedUnits": ["occurrence", "day", "hour", "fixed_period"],
+  "expectedAllowanceLines": [
+    {
+      "code": "OCC",
+      "date": "2026-10-15",
+      "numerator": 1,
+      "denominator": 1,
+      "rateMinorUnits": 500,
+      "currency": "SGD"
+    },
+    {
+      "code": "OCC",
+      "date": "2026-10-25",
+      "numerator": 1,
+      "denominator": 1,
+      "rateMinorUnits": 500,
+      "currency": "SGD"
+    },
+    {
+      "code": "OCC",
+      "date": "2026-10-26",
+      "numerator": 1,
+      "denominator": 1,
+      "rateMinorUnits": 500,
+      "currency": "SGD"
+    },
+    {
+      "code": "DAY",
+      "date": "2026-10-15",
+      "numerator": 19,
+      "denominator": 96,
+      "rateMinorUnits": 1500,
+      "currency": "SGD"
+    },
+    {
+      "code": "DAY",
+      "date": "2026-10-25",
+      "numerator": 91,
+      "denominator": 96,
+      "rateMinorUnits": 1500,
+      "currency": "SGD"
+    },
+    {
+      "code": "DAY",
+      "date": "2026-10-26",
+      "numerator": 91,
+      "denominator": 96,
+      "rateMinorUnits": 1500,
+      "currency": "SGD"
+    },
+    {
+      "code": "HOUR",
+      "date": "2026-10-15",
+      "numerator": 19,
+      "denominator": 12,
+      "rateMinorUnits": 125,
+      "currency": "SGD"
+    },
+    {
+      "code": "HOUR",
+      "date": "2026-10-26",
+      "numerator": 91,
+      "denominator": 12,
+      "rateMinorUnits": 300,
+      "currency": "SGD"
+    },
+    {
+      "code": "HOUR",
+      "date": "2026-10-25",
+      "numerator": 91,
+      "denominator": 12,
+      "rateMinorUnits": 250,
+      "currency": "SGD"
+    },
+    {
+      "code": "FIXED",
+      "date": "2026-10-01",
+      "numerator": 15,
+      "denominator": 31,
+      "rateMinorUnits": 10000,
+      "currency": "SGD"
+    },
+    {
+      "code": "FIXED",
+      "date": "2026-10-16",
+      "numerator": 16,
+      "denominator": 31,
+      "rateMinorUnits": 20000,
+      "currency": "SGD"
+    }
+  ],
+  "expectedAdjustments": [
+    {
+      "businessDate": "2026-10-26",
+      "before": {
+        "normal": 395,
+        "early_ot": 0,
+        "late_ot": 60,
+        "rest_day": 0,
+        "public_holiday": 0
+      },
+      "remaining": {
+        "normal": 395,
+        "early_ot": 0,
+        "late_ot": 30,
+        "rest_day": 0,
+        "public_holiday": 0
+      },
+      "deductedMinutes": 30,
+      "unappliedMinutes": 0
+    },
+    {
+      "businessDate": "2026-10-25",
+      "before": {
+        "normal": 395,
+        "early_ot": 0,
+        "late_ot": 60,
+        "rest_day": 0,
+        "public_holiday": 0
+      },
+      "remaining": {
+        "normal": 395,
+        "early_ot": 0,
+        "late_ot": 30,
+        "rest_day": 0,
+        "public_holiday": 0
+      },
+      "deductedMinutes": 30,
+      "unappliedMinutes": 0
+    }
+  ],
+  "minVisibleStatements": 23,
+  "unknownSourceKind": "canonical_only_no_detailed_calculation; actual approved manual replacement after all old derived links were voided, so old calculation excluded",
+  "createdVia": "real HTTP operations, not UI acceptance"
+}

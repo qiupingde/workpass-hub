@@ -1,0 +1,17 @@
+AR provider sqlite
+AR01 observed [{"path":"operations","rejected":true},{"path":"bank","rejected":true}]
+AR03 observed {"rejected":true,"businessFactsChanged":false}
+AR02 observed {"withdrawn":true,"currentPayment":"unavailable","settlement":"unavailable","recoverableCents":null}
+AR04 observed {"withdrawn":true,"currentPayment":"unavailable","outstandingCents":null}
+✔ AR01 original payroll with missing obligation cannot resurrect frozen-net money in operations or bank candidates (1800.7223ms)
+✔ AR03 cash-return reversal rejects a same-person cross-lineage case link without changing either chain (1699.1018ms)
+✔ AR02 original V3 payroll rechecks employee settlement disclosure after a concurrent adjustment withdrawal (1336.0643ms)
+✔ AR04 original settlement read does not retain money after withdrawal at its final authorization read (1298.8993ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21932.2774

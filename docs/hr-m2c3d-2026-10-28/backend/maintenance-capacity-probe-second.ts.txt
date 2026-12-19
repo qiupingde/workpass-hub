@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { performance } from 'node:perf_hooks';
+import test from 'node:test';
+import { eq, sql } from 'drizzle-orm';
+import type { EntitlementGrantPreview, EntitlementMaintenancePreview, EntitlementMutationResult } from '../../src/config/hr/leave-entitlements';
+import type { LeavePolicyDefinition } from '../../src/config/hr/leave-management';
+
+// The fixture sets and asserts the isolated URL/provider before business imports.
+const { fixture, db, d1, measured } = await import('../../tests/helpers/hr-roster-fixture');
+const { leaveManagementCommand: manage } = await import('../../src/modules/hr/leave-management');
+const { leaveEntitlementCommand: command } = await import('../../src/modules/hr/leave-entitlements');
+const { hrLeaveEntitlementLot: lots, hrLeaveEntitlementEvent: events, hrLeaveEntitlementCycle: cycles, hrLeaveEntitlementAccount: accounts } = await import('../../src/config/db/hr-leave-entitlement-schema');
+
+test('EDCAP02 isolated 250-lot whole-year maintenance floors once, applies cap, expires late carry and replays without writes', { timeout: 180000 }, async t => {
+  const f = await fixture(1);
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2027-01-15T04:00:00Z') });
+  const timings: Record<string, number> = {};
+  const reportPath = process.env.HR_MAINTENANCE_REPORT;
+  if (!reportPath || !reportPath.startsWith('work/m2c3d/')) throw new Error('A scoped report path is required.');
+  const report: Record<string, unknown> = {
+    provider: d1 ? 'isolated-local-workerd-d1' : 'isolated-libsql-sqlite',
+    scope: 'One independent work/ probe, not an addition to the frozen HR Node suite. One real manual grant plus 249 legal SQL fixture lots and corresponding grant events; maintenance preview/apply/replay are actual service calls. No production throughput/HTTP claim.',
+    scriptSha256: createHash('sha256').update(readFileSync('work/m2c3d/maintenance-capacity-probe.ts')).digest('hex'),
+    fixedToday: '2027-01-15', parentLots: 250, parentTicks: 750,
+    ratioBasisPoints: 3333, floorOnce: Math.floor(750 * 3333 / 10000), capTicks: 200,
+    perLotFloorWouldBe: 250 * Math.floor(3 * 3333 / 10000), timingsMs: timings,
+  };
+  const timed = async <T>(label: string, fn: () => Promise<T>) => {
+    const start = performance.now();
+    try { return await measured(`EDCAP02-${label}`, fn); }
+    finally { timings[label] = Math.round((performance.now() - start) * 100) / 100; }
+  };
+  try {
+    const definition: LeavePolicyDefinition = {
+      code: 'MAINT250', name: 'Synthetic 250-lot whole-year capacity', leaveType: 'other',
+      dailyMinutes: 480, dayStartTime: '09:00', workWeek: [1,2,3,4,5,6,7],
+      entitlementMode: 'manual', annualGrantMinutes: 0, monthlyAccrualMinutes: 0,
+      allowNegative: false, allowedUnits: ['day'],
+      funding: { kind: 'entitlement_lots', unit: 'minute', grantTicks: 0,
+        grantStartOn: '2025-01-01', automaticExpiry: { kind: 'none' },
+        carry: { enabled: true, ratioBasisPoints: 3333, capTicks: 200, validMonths: 6, maxGenerations: 1 },
+        manualSourceKind: 'manual_confirmation', electionGroup: 'synthetic-maintenance-capacity',
+        applicabilityNote: 'Synthetic fixed arithmetic configuration; no statutory default.' },
+    };
+    const policy = await manage(f.admin, 'policy.save', { definition, idempotencyKey: randomUUID() });
+    await manage(f.admin, 'policy.publish', { id: policy.id, version: 1, idempotencyKey: randomUUID() });
+    const grantInput = { personId: f.people[0].id, policyId: policy.id, ticks: 3,
+      validFrom: '2025-01-01', expiresOn: '2025-12-31',
+      source: { kind: 'manual_confirmation', reference: randomUUID() },
+      applicabilityBasis: 'Explicit synthetic test setup', reason: 'Synthetic parent seed template' };
+    const grantPreview = await command(f.admin, 'grant.preview', grantInput) as EntitlementGrantPreview;
+    assert.equal(grantPreview.canConfirm, true);
+    const granted = await command(f.admin, 'grant.confirm', { ...grantInput, fingerprint: grantPreview.fingerprint, idempotencyKey: randomUUID() }) as EntitlementMutationResult;
+    const [template] = await db().select().from(lots).where(eq(lots.id, granted.id));
+    const newIds = Array.from({ length: 249 }, () => randomUUID());
+    // Explicit synthetic fixture expansion, never treated as service grant evidence.
+    await db().run(sql`insert into hr_leave_entitlement_lot(id,company_id,account_id,person_id,version,valid_from,expires_on,granted_ticks,cycle_id,policy_id,policy_revision,source_kind,source_claim_key,source_json,policy_snapshot_json,applicability_basis,reason,created_by,created_at,updated_at)
+      select j.value,l.company_id,l.account_id,l.person_id,1,l.valid_from,l.expires_on,3,l.cycle_id,l.policy_id,l.policy_revision,l.source_kind,'fixture-maint250:'||j.value,'{}',l.policy_snapshot_json,'Synthetic capacity fixture','Synthetic SQL seed',l.created_by,l.created_at,l.updated_at
+      from hr_leave_entitlement_lot l,json_each(${JSON.stringify(newIds)}) j where l.id=${template.id}`);
+    await db().run(sql`insert into hr_leave_entitlement_event(id,company_id,account_id,lot_id,event_key,kind,granted_delta,description,reason,snapshot_json,actor_id,created_at)
+      select 'seed-event:'||j.value,l.company_id,l.account_id,j.value,'grant:'||j.value,'manual_confirmation',3,'manual_confirmation','Synthetic SQL seed','{}',l.created_by,l.created_at
+      from hr_leave_entitlement_lot l,json_each(${JSON.stringify(newIds)}) j where l.id=${template.id}`);
+    const snapshot = async () => ({
+      lots: await db().select().from(lots).where(eq(lots.accountId, template.accountId)).orderBy(lots.id),
+      events: await db().select().from(events).where(eq(events.accountId, template.accountId)).orderBy(events.id),
+      cycles: await db().select().from(cycles).where(eq(cycles.accountId, template.accountId)).orderBy(cycles.id),
+      accounts: await db().select().from(accounts).where(eq(accounts.id, template.accountId)),
+    });
+    const before = await snapshot();
+    assert.equal(before.lots.length, 250); assert.equal(before.events.length, 250);
+    assert.equal(before.cycles.length, 1);
+    const input = { accountId: template.accountId, settleYear: 2025 };
+    const preview = await timed('preview', () => command(f.admin, 'maintenance.preview', input)) as EntitlementMaintenancePreview;
+    assert.equal(preview.canApply, true, JSON.stringify(preview.blockers));
+    assert.equal(preview.items.length, 250); assert.equal(preview.carryTicks, 200);
+    assert.equal(preview.expiryTicks, 550); assert.equal(preview.carriedImmediatelyExpiredTicks, 200);
+    assert.equal(preview.carryValidFrom, '2026-01-01'); assert.equal(preview.carryExpiresOn, '2026-06-30');
+    const data = { ...input, fingerprint: preview.fingerprint, reason: 'Late whole-year settlement capacity', idempotencyKey: randomUUID() };
+    const result = await timed('apply', () => command(f.admin, 'maintenance.apply', data));
+    const after = await snapshot();
+    type Lot = typeof lots.$inferSelect; type Event = typeof events.$inferSelect;
+    const parents: Lot[] = after.lots.filter((l: Lot) => l.parentLotId === null);
+    const children: Lot[] = after.lots.filter((l: Lot) => l.parentLotId !== null);
+    assert.equal(parents.length, 250); assert.equal(children.length, 67);
+    assert.equal(children.reduce((s,l) => s+l.grantedTicks, 0), 200);
+    assert.ok(children.every(l => l.validFrom==='2026-01-01' && l.expiresOn==='2026-06-30' && l.expiredTicks===l.grantedTicks && l.carryGeneration===1));
+    assert.ok(parents.every(l => l.version===2 && l.transferredOutTicks+l.expiredTicks===3));
+    const totals = after.lots.reduce((s: { granted: number; expired: number; transferred: number }, l: Lot) => ({ granted:s.granted+l.grantedTicks, expired:s.expired+l.expiredTicks, transferred:s.transferred+l.transferredOutTicks }), { granted:0, expired:0, transferred:0 });
+    assert.deepEqual(totals, { granted:950, expired:750, transferred:200 });
+    assert.equal(totals.granted-totals.expired-totals.transferred, 0);
+    for (const l of after.lots as Lot[]) {
+      const entries: Event[] = after.events.filter((e: Event) => e.lotId===l.id);
+      for (const [counter,delta] of [['grantedTicks','grantedDelta'],['expiredTicks','expiredDelta'],['transferredOutTicks','transferredOutDelta']] as const)
+        assert.equal(entries.reduce((s,e)=>s+e[delta],0),l[counter],`event conservation: ${counter}`);
+    }
+    const settled = after.cycles[0];
+    assert.equal(settled.status, 'settled'); assert.equal(settled.version, before.cycles[0].version+1);
+    assert.equal(settled.eligibleTicks, 750); assert.equal(settled.carriedTicks, 200); assert.equal(settled.expiredTicks, 550);
+    assert.equal(after.events.length, 568); assert.equal(after.events.filter((e: Event)=>e.kind==='cycle_settled').length,1);
+    assert.deepEqual(await timed('replay',()=>command(f.admin,'maintenance.apply',data)),result);
+    assert.deepEqual(await snapshot(),after,'replay preserves lots, events, cycle and account exactly');
+    const again = await timed('preview-settled',()=>command(f.admin,'maintenance.preview',input)) as EntitlementMaintenancePreview;
+    assert.equal(again.canApply,false);
+    Object.assign(report,{passed:true,children:children.length,eventCount:after.events.length,totals,cycle:{eligibleTicks:750,carriedTicks:200,expiredTicks:550,versionBefore:before.cycles[0].version,versionAfter:settled.version},replayNoExtraWrites:true});
+  } catch(error) {
+    Object.assign(report,{passed:false,error:error instanceof Error?error.message:String(error)}); throw error;
+  } finally {
+    writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');
+    console.log(JSON.stringify(report)); t.mock.timers.reset();
+  }
+});

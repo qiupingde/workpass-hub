@@ -1,0 +1,1890 @@
+{
+  "createdAtUtc": "2026-10-27T06:19:49.895406+00:00",
+  "baseline": "66afe34c3dddb3991a90b8ac49a9d55e6b4dded0",
+  "scope": "M2-B backend; Web/Android actual HTTP acceptance is maintained by root, not inferred here",
+  "runtimeFrozen": true,
+  "executions": [
+    {
+      "id": "main-sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts",
+      "environment": "isolated SQLite",
+      "status": "retained pre-fix pass; final focused rerun follows",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "offline continuation retains one captured clock version across separately uploaded breaks and out",
+          "status": "passed"
+        },
+        {
+          "title": "competing manual clock-ins retain both evidence receipts with only one canonical open session",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "passed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "passed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "event attachment scope covers a missing middle day and atomically detects later source collection changes",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/attendance-tests-sqlite-final-2.txt",
+      "sha256": "35b6a6d225c51495f5bd5c904ad7f86740d27303597be8eec4b7670be58b2523",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "main-d1",
+      "command": "$env:HR_ATTENDANCE_D1='1'; npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts",
+      "environment": "real local workerd D1",
+      "status": "retained pre-fix pass; final focused rerun follows",
+      "counts": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "offline continuation retains one captured clock version across separately uploaded breaks and out",
+          "status": "passed"
+        },
+        {
+          "title": "competing manual clock-ins retain both evidence receipts with only one canonical open session",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "passed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "passed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "event attachment scope covers a missing middle day and atomically detects later source collection changes",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/attendance-tests-d1-final.txt",
+      "sha256": "5bbec05c0726c6c83e2920dabb37a8e228b900aff1810b457484fcbdd026711d",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "migration-sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-db-push.test.ts",
+      "environment": "isolated SQLite",
+      "status": "final schema",
+      "counts": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints",
+          "status": "passed"
+        },
+        {
+          "title": "repeated SQLite push preserves the complete HR schema, CHECKs and existing records",
+          "status": "passed"
+        },
+        {
+          "title": "SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/migration-tests-sqlite.txt",
+      "sha256": "0433dd447225783cdea0e2a3ebf3ac70950f960a4296462b4665b245fc001b98",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "migration-d1",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance-migration.test.ts",
+      "environment": "real local workerd D1",
+      "status": "final schema",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "real local D1 applies attendance increment atomically, preserves old clock/punch rows and enforces new evidence constraints",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/migration-tests-d1.txt",
+      "sha256": "a64f4d25dc9c3a62cc94e91871d4bbf1f2086828b6638f9955becd0edf8a243f",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "face-compatibility",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-name-pattern=\"configured fence cannot\" tests/hr-face.test.ts",
+      "environment": "SQLite + local HTTP model stub",
+      "status": "focused compatibility",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "configured fence cannot be bypassed by omitting face attendance evidence; missing GPS retains a separate held receipt",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/face-attendance-compatibility.txt",
+      "sha256": "d7d9d1b477785e0e41cb9262e88492f749181b178f50b4d5db3703850b434090",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "face-d1-critical",
+      "command": "$env:HR_FACE_D1='1'; npx --yes pnpm@10.20.0 exec tsx --test --test-name-pattern=\"configured fence cannot|same-session concurrent|competing independent|cross-midnight clock-out\" tests/hr-face.test.ts",
+      "environment": "real local workerd D1 + local HTTP model stub",
+      "status": "focused compatibility/concurrency",
+      "counts": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "configured fence cannot be bypassed by omitting face attendance evidence; missing GPS retains a separate held receipt",
+          "status": "passed"
+        },
+        {
+          "title": "same-session concurrent verification commits once and completed replay returns the original result",
+          "status": "passed"
+        },
+        {
+          "title": "competing independent clock-in sessions create only one open clock and one punch",
+          "status": "passed"
+        },
+        {
+          "title": "cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/face-tests-d1-critical.txt",
+      "sha256": "701b1d998086887f96c0ede0cf29aa0e91d9b881c744c68b2ce2a75ad7cd97ae",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "face-earlier-regression",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts tests/hr-face.test.ts",
+      "environment": "isolated SQLite + local HTTP model stub",
+      "status": "earlier 14 main + 18 existing face tests; not added to unique totals",
+      "counts": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "passed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "passed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "inactive personnel cannot start new enrollment or attendance, but may finish an existing clock",
+          "status": "passed"
+        },
+        {
+          "title": "site deactivation blocks new attendance but preserves clock-out for a shift already open",
+          "status": "passed"
+        },
+        {
+          "title": "person deactivation while recognition is running prevents a new clock-in from committing",
+          "status": "passed"
+        },
+        {
+          "title": "ending assignment after clock-in preserves raw clock-out but does not create unauthorized work drafts",
+          "status": "passed"
+        },
+        {
+          "title": "consent precedes provider calls; templates and review images are encrypted and absent from self/audit payloads",
+          "status": "passed"
+        },
+        {
+          "title": "HR must confirm identity; employees cannot review and HR cannot approve their own face",
+          "status": "passed"
+        },
+        {
+          "title": "sessions and reviews are bound to company, account and employee identity",
+          "status": "passed"
+        },
+        {
+          "title": "disabled or unavailable liveness fails before capture sessions are created",
+          "status": "passed"
+        },
+        {
+          "title": "failed identity or PAD never creates a punch, even if the provider accepted flag is inconsistent",
+          "status": "passed"
+        },
+        {
+          "title": "same-session concurrent verification commits once and completed replay returns the original result",
+          "status": "passed"
+        },
+        {
+          "title": "competing independent clock-in sessions create only one open clock and one punch",
+          "status": "passed"
+        },
+        {
+          "title": "revocation during inference invalidates the prepared result and erases stored face material",
+          "status": "passed"
+        },
+        {
+          "title": "expired sessions and changed employee bindings cannot write attendance",
+          "status": "passed"
+        },
+        {
+          "title": "cross-midnight clock-out preserves raw times and creates separate unapproved daily drafts",
+          "status": "passed"
+        },
+        {
+          "title": "cross-midnight day without assignment keeps the clock-out but creates no draft for that day",
+          "status": "passed"
+        },
+        {
+          "title": "clock-out never overwrites or duplicates existing manually entered time",
+          "status": "passed"
+        },
+        {
+          "title": "clock splitting rejects inverted/long intervals and face errors retain specific Chinese messages",
+          "status": "passed"
+        },
+        {
+          "title": "admin pages reach old pending registrations and open clocks beyond 100 records without leaking templates or foreign records",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/attendance-face-tests-sqlite-2.txt",
+      "sha256": "3578f493f619ced588b00a1db3e54ec15fa9969f1cba2e80ba1bb6621b7b4f3f",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "main-first-fixture-failure",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts",
+      "environment": "isolated SQLite",
+      "status": "retained initial failure: unsupported workWeek fixture field, corrected",
+      "counts": {
+        "tests": 14,
+        "pass": 12,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "failed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "failed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "failed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "failed"
+        }
+      ],
+      "log": "backend/attendance-tests-sqlite-1.txt",
+      "sha256": "674ffc593b8d87d8cc73e42a5c57e19f2c5f6d7edeb1f61805c5668175fa2c5b",
+      "sourceStage": "before day-scoped fingerprint/sourceCurrent fix"
+    },
+    {
+      "id": "day-fingerprint-before",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test --test-name-pattern='next-day attendance' tests/hr-attendance.test.ts",
+      "environment": "isolated SQLite",
+      "status": "retained pre-fix reproducer; expected fingerprint stability failed",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict",
+          "status": "failed"
+        }
+      ],
+      "log": "backend/day-fingerprint-before.txt",
+      "sha256": "e7646a942ec4263b6dda04dda0896948076df82b5950ce9c91c334cf85f5b0dd"
+    },
+    {
+      "id": "day-fingerprint-sqlite",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts tests/hr-attendance-reads.test.ts",
+      "environment": "isolated SQLite",
+      "status": "retained first fix run; 2 new fixture failures missing required operation.businessDate",
+      "counts": {
+        "tests": 34,
+        "pass": 32,
+        "fail": 2,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "event pagination counts only rows readable at both original and corrected scopes",
+          "status": "passed"
+        },
+        {
+          "title": "cross-date raw session rows are expanded as a whole and never paired from a visible fragment",
+          "status": "passed"
+        },
+        {
+          "title": "32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination",
+          "status": "passed"
+        },
+        {
+          "title": "a caller session-key collision across two people cannot merge exact session details",
+          "status": "passed"
+        },
+        {
+          "title": "month marks a mixed unauthorized source day outside scope without failing other days",
+          "status": "passed"
+        },
+        {
+          "title": "live month metrics and anomaly filtering work before any calculation is saved",
+          "status": "passed"
+        },
+        {
+          "title": "a mid-shift actual break remains short work despite equal total minutes and no late or early boundary",
+          "status": "passed"
+        },
+        {
+          "title": "absence candidates require past planned work; rest, full approved leave and future days do not become absence",
+          "status": "passed"
+        },
+        {
+          "title": "held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics",
+          "status": "passed"
+        },
+        {
+          "title": "correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots",
+          "status": "passed"
+        },
+        {
+          "title": "revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access",
+          "status": "passed"
+        },
+        {
+          "title": "a previous-business-date overnight shift is not an absence candidate before its scheduled end",
+          "status": "passed"
+        },
+        {
+          "title": "day-source collection read rejects a concurrent stream revision change",
+          "status": "passed"
+        },
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "offline continuation retains one captured clock version across separately uploaded breaks and out",
+          "status": "passed"
+        },
+        {
+          "title": "competing manual clock-ins retain both evidence receipts with only one canonical open session",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "passed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "passed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "event attachment scope covers a missing middle day and atomically detects later source collection changes",
+          "status": "passed"
+        },
+        {
+          "title": "next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict",
+          "status": "passed"
+        },
+        {
+          "title": "same-day new evidence still invalidates pending correction and preserves immutable calculation history",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder creation and withdrawal change only their own day business fingerprint",
+          "status": "failed"
+        },
+        {
+          "title": "pre-upgrade pending correction hashes tolerate another day but not a later same-day state change",
+          "status": "failed"
+        }
+      ],
+      "log": "backend/day-fingerprint-sqlite.txt",
+      "sha256": "4d0c831085cbcf663bac84170cd6aefa5a3ebb8c521cdccd764ecae116ee517a"
+    },
+    {
+      "id": "day-fingerprint-sqlite-final",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts tests/hr-attendance-reads.test.ts",
+      "environment": "isolated SQLite",
+      "status": "intermediate pass before sourceCurrent and legacy calculation assertion",
+      "counts": {
+        "tests": 35,
+        "pass": 35,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "event pagination counts only rows readable at both original and corrected scopes",
+          "status": "passed"
+        },
+        {
+          "title": "cross-date raw session rows are expanded as a whole and never paired from a visible fragment",
+          "status": "passed"
+        },
+        {
+          "title": "32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination",
+          "status": "passed"
+        },
+        {
+          "title": "a caller session-key collision across two people cannot merge exact session details",
+          "status": "passed"
+        },
+        {
+          "title": "month marks a mixed unauthorized source day outside scope without failing other days",
+          "status": "passed"
+        },
+        {
+          "title": "live month metrics and anomaly filtering work before any calculation is saved",
+          "status": "passed"
+        },
+        {
+          "title": "a mid-shift actual break remains short work despite equal total minutes and no late or early boundary",
+          "status": "passed"
+        },
+        {
+          "title": "absence candidates require past planned work; rest, full approved leave and future days do not become absence",
+          "status": "passed"
+        },
+        {
+          "title": "held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics",
+          "status": "passed"
+        },
+        {
+          "title": "correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots",
+          "status": "passed"
+        },
+        {
+          "title": "revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access",
+          "status": "passed"
+        },
+        {
+          "title": "a previous-business-date overnight shift is not an absence candidate before its scheduled end",
+          "status": "passed"
+        },
+        {
+          "title": "day-source collection read rejects a concurrent stream revision change",
+          "status": "passed"
+        },
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "offline continuation retains one captured clock version across separately uploaded breaks and out",
+          "status": "passed"
+        },
+        {
+          "title": "competing manual clock-ins retain both evidence receipts with only one canonical open session",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "passed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "passed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "event attachment scope covers a missing middle day and atomically detects later source collection changes",
+          "status": "passed"
+        },
+        {
+          "title": "next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict",
+          "status": "passed"
+        },
+        {
+          "title": "same-day new evidence still invalidates pending correction and preserves immutable calculation history",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder creation and withdrawal change only their own day business fingerprint",
+          "status": "passed"
+        },
+        {
+          "title": "pre-upgrade pending correction hashes tolerate another day but not a later same-day state change",
+          "status": "passed"
+        },
+        {
+          "title": "calculation timesheet dependencies cover actual dates only, including the next date for overnight work",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/day-fingerprint-sqlite-final.txt",
+      "sha256": "9fa3f8fc2c23373ee36c09a0d1c4c5c4ec4f3f170f63000529fdd814ba454722"
+    },
+    {
+      "id": "day-fingerprint-sqlite-final-2",
+      "command": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts tests/hr-attendance-reads.test.ts",
+      "environment": "isolated SQLite",
+      "status": "final",
+      "counts": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "event pagination counts only rows readable at both original and corrected scopes",
+          "status": "passed"
+        },
+        {
+          "title": "cross-date raw session rows are expanded as a whole and never paired from a visible fragment",
+          "status": "passed"
+        },
+        {
+          "title": "32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination",
+          "status": "passed"
+        },
+        {
+          "title": "a caller session-key collision across two people cannot merge exact session details",
+          "status": "passed"
+        },
+        {
+          "title": "month marks a mixed unauthorized source day outside scope without failing other days",
+          "status": "passed"
+        },
+        {
+          "title": "live month metrics and anomaly filtering work before any calculation is saved",
+          "status": "passed"
+        },
+        {
+          "title": "a mid-shift actual break remains short work despite equal total minutes and no late or early boundary",
+          "status": "passed"
+        },
+        {
+          "title": "absence candidates require past planned work; rest, full approved leave and future days do not become absence",
+          "status": "passed"
+        },
+        {
+          "title": "held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics",
+          "status": "passed"
+        },
+        {
+          "title": "correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots",
+          "status": "passed"
+        },
+        {
+          "title": "revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access",
+          "status": "passed"
+        },
+        {
+          "title": "a previous-business-date overnight shift is not an absence candidate before its scheduled end",
+          "status": "passed"
+        },
+        {
+          "title": "day-source collection read rejects a concurrent stream revision change",
+          "status": "passed"
+        },
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "offline continuation retains one captured clock version across separately uploaded breaks and out",
+          "status": "passed"
+        },
+        {
+          "title": "competing manual clock-ins retain both evidence receipts with only one canonical open session",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "passed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "passed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "event attachment scope covers a missing middle day and atomically detects later source collection changes",
+          "status": "passed"
+        },
+        {
+          "title": "next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict",
+          "status": "passed"
+        },
+        {
+          "title": "same-day new evidence still invalidates pending correction and preserves immutable calculation history",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder creation and withdrawal change only their own day business fingerprint",
+          "status": "passed"
+        },
+        {
+          "title": "pre-upgrade pending correction hashes tolerate another day but not a later same-day state change",
+          "status": "passed"
+        },
+        {
+          "title": "calculation timesheet dependencies cover actual dates only, including the next date for overnight work",
+          "status": "passed"
+        },
+        {
+          "title": "pre-upgrade calculation remains readable with its original hashes and requires a new calculation before draft creation",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/day-fingerprint-sqlite-final-2.txt",
+      "sha256": "0006c482f2ae85d38df3f7c35f3b7a5edfa91adea33d5d12fbb344285ac7d140"
+    },
+    {
+      "id": "day-fingerprint-d1-final",
+      "command": "$env:HR_ATTENDANCE_D1=\"1\"; $env:HR_ATTENDANCE_READS_D1=\"1\"; npx --yes pnpm@10.20.0 exec tsx --test tests/hr-attendance.test.ts tests/hr-attendance-reads.test.ts",
+      "environment": "real local workerd/D1",
+      "status": "final",
+      "counts": {
+        "tests": 36,
+        "pass": 36,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "cases": [
+        {
+          "title": "event pagination counts only rows readable at both original and corrected scopes",
+          "status": "passed"
+        },
+        {
+          "title": "cross-date raw session rows are expanded as a whole and never paired from a visible fragment",
+          "status": "passed"
+        },
+        {
+          "title": "32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination",
+          "status": "passed"
+        },
+        {
+          "title": "a caller session-key collision across two people cannot merge exact session details",
+          "status": "passed"
+        },
+        {
+          "title": "month marks a mixed unauthorized source day outside scope without failing other days",
+          "status": "passed"
+        },
+        {
+          "title": "live month metrics and anomaly filtering work before any calculation is saved",
+          "status": "passed"
+        },
+        {
+          "title": "a mid-shift actual break remains short work despite equal total minutes and no late or early boundary",
+          "status": "passed"
+        },
+        {
+          "title": "absence candidates require past planned work; rest, full approved leave and future days do not become absence",
+          "status": "passed"
+        },
+        {
+          "title": "held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics",
+          "status": "passed"
+        },
+        {
+          "title": "correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots",
+          "status": "passed"
+        },
+        {
+          "title": "revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access",
+          "status": "passed"
+        },
+        {
+          "title": "a previous-business-date overnight shift is not an absence candidate before its scheduled end",
+          "status": "passed"
+        },
+        {
+          "title": "day-source collection read rejects a concurrent stream revision change",
+          "status": "passed"
+        },
+        {
+          "title": "offline four-event shift preserves both times, true breaks and closed shared clock",
+          "status": "passed"
+        },
+        {
+          "title": "duplicate and mixed replay plus new offline events keep stable IDs and reject different payload",
+          "status": "passed"
+        },
+        {
+          "title": "concurrent identical online event returns one durable event and the same receipt",
+          "status": "passed"
+        },
+        {
+          "title": "late live capture remains review evidence and never opens a clock at upload time",
+          "status": "passed"
+        },
+        {
+          "title": "offline continuation retains one captured clock version across separately uploaded breaks and out",
+          "status": "passed"
+        },
+        {
+          "title": "competing manual clock-ins retain both evidence receipts with only one canonical open session",
+          "status": "passed"
+        },
+        {
+          "title": "separate offline session keys cannot overlap or bypass the canonical open clock",
+          "status": "passed"
+        },
+        {
+          "title": "online break state prevents out during break and permits inactive employee to finish",
+          "status": "passed"
+        },
+        {
+          "title": "rebinding invalidates captured person and old context without reassigning queued evidence",
+          "status": "passed"
+        },
+        {
+          "title": "required missing GPS is review evidence; non-self approval preserves location flags and raw values",
+          "status": "passed"
+        },
+        {
+          "title": "real calculation save and explicit draft creation preserve minutes and reject employee writes",
+          "status": "passed"
+        },
+        {
+          "title": "correction invalidates derived draft and same interval can generate a new version with changed breaks",
+          "status": "passed"
+        },
+        {
+          "title": "submitted downstream time blocks correction approval and leaves immutable raw evidence",
+          "status": "passed"
+        },
+        {
+          "title": "source CAS rejects a prepared write after an independent raw event committed",
+          "status": "passed"
+        },
+        {
+          "title": "historical face projection preserves 22 punches, cross-midnight grouping and idempotent import",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder cancellation preserves original state once raw evidence exists",
+          "status": "passed"
+        },
+        {
+          "title": "event attachment scope covers a missing middle day and atomically detects later source collection changes",
+          "status": "passed"
+        },
+        {
+          "title": "next-day attendance preserves a prior-day calculation and pending correction while current stream CAS stays strict",
+          "status": "passed"
+        },
+        {
+          "title": "same-day new evidence still invalidates pending correction and preserves immutable calculation history",
+          "status": "passed"
+        },
+        {
+          "title": "placeholder creation and withdrawal change only their own day business fingerprint",
+          "status": "passed"
+        },
+        {
+          "title": "pre-upgrade pending correction hashes tolerate another day but not a later same-day state change",
+          "status": "passed"
+        },
+        {
+          "title": "calculation timesheet dependencies cover actual dates only, including the next date for overnight work",
+          "status": "passed"
+        },
+        {
+          "title": "pre-upgrade calculation remains readable with its original hashes and requires a new calculation before draft creation",
+          "status": "passed"
+        }
+      ],
+      "log": "backend/day-fingerprint-d1-final.txt",
+      "sha256": "b5c3d8947331604f0ac76f76770940efc4c85ebb2d60ee1c11427ffc446bf2a8"
+    }
+  ],
+  "typecheck": {
+    "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+    "exitCode": 0,
+    "log": "backend/day-fingerprint-tsc-final.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sourceHashes": [
+    {
+      "path": "src/config/hr/attendance.ts",
+      "sha256": "1b8bef0867c2099b74f0a1a4a5a7e0da7cdddf5390ecc1e35c23315a54880372"
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "sha256": "a2d0ad08c0533c7d13cfc2af39c5309df33a2e6d7a7d467889ef04f010c89994"
+    },
+    {
+      "path": "src/config/db/hr-attendance-schema.ts",
+      "sha256": "ae6b0bf0cae2df141d7536cda0ea206cfa2022539b3360f6fcd7733ad2131fb9"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "f64a15e5895150103cfdf456f8f879137bb4f87869f91bb762061d5fbb0adad7"
+    },
+    {
+      "path": "migrations/d1/0005_attendance.sql",
+      "sha256": "03de5f8e7f68cc033023677823a1cb717bee19070b67e387baa15ddc250ddb71"
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "sha256": "a4bee03dc0266be5ffcdcd46189a16cbb5ab784fb06fa1de767d6df8df83123b"
+    },
+    {
+      "path": "src/modules/hr/face/service.ts",
+      "sha256": "5be601b0c87ccb82ab782c921003405e268502899679cd733400f6bd787e652b"
+    },
+    {
+      "path": "src/modules/hr/face/clock.ts",
+      "sha256": "c531cbd36653ed3d914a6b4abfb230a12f6693b238c75abf70253f141a9308b8"
+    },
+    {
+      "path": "src/routes/api/hr/attendance.ts",
+      "sha256": "75b25a26796fbd9047a567e2fa5e1220776df048d234b9eeb32ac8985fd5d951"
+    },
+    {
+      "path": "src/routes/api/hr/attendance-files.ts",
+      "sha256": "8a393d1bff8aeef74e7cedd0311fae085fa17e54b940193fa79f467f095401df"
+    },
+    {
+      "path": "src/server/hr/attendance-errors.ts",
+      "sha256": "4f9269f50e4bdd2e97378192e8fa8d16c5ee38e0b32d81fbe209776d553b92e0"
+    },
+    {
+      "path": "src/server/hr/attendance-files.ts",
+      "sha256": "1da31030fe143f5d7c3a0a778602beab282ba3f15ef3ab2d5215950242f0644c"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "6a0b040220371a46716aa3d530d1453ed383d5ba846034520a3fa66718dacb9e"
+    },
+    {
+      "path": "src/modules/hr/attendance/access.ts",
+      "sha256": "b2d6024c24b1a68bf35f0d4c5e2c35e6a105f01e105a5eac1ba7cbf3eaa35da6"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculations.ts",
+      "sha256": "0cfefd95ae09d1e0d879c2ff0978036b8392336a201b721562abc44d368bae85"
+    },
+    {
+      "path": "src/modules/hr/attendance/corrections.ts",
+      "sha256": "4b4ff59800ce07a4a3c55cdc43b32b5651a6208f49db509fd4a3b9e630cb8640"
+    },
+    {
+      "path": "src/modules/hr/attendance/events.ts",
+      "sha256": "59817ddc5610e1c2023c78ca2e3aa6242b86c62ea1ae9fe4899ce493fe19f1e6"
+    },
+    {
+      "path": "src/modules/hr/attendance/face.ts",
+      "sha256": "5ca1754b7625ebf318246f8453fd277157c02a5eb2b808eb456a34929167317c"
+    },
+    {
+      "path": "src/modules/hr/attendance/fences.ts",
+      "sha256": "e9730cd59d814e43b32e05a764e5c597ab4740790de072330c3e4a7c6bcc0984"
+    },
+    {
+      "path": "src/modules/hr/attendance/geolocation.ts",
+      "sha256": "1dbc88295a70a5a0d8166e8bfab556606c4ec0118bff52059407ebf357049b72"
+    },
+    {
+      "path": "src/modules/hr/attendance/index.ts",
+      "sha256": "b367be0fb65fa0c16b11271cb996ebcd16d153016234be390839fd461afa47e2"
+    },
+    {
+      "path": "src/modules/hr/attendance/pairing.ts",
+      "sha256": "171c0e90ea0daa42980a2b740b5821f54ec8664e7c5ce4f75aff0f5e38cb1395"
+    },
+    {
+      "path": "src/modules/hr/attendance/reads.ts",
+      "sha256": "4d3caa86319fe05a49c8ad1790120eb9b79df96ebbed75c018d2bd5feeb95cc3"
+    },
+    {
+      "path": "src/modules/hr/attendance/shared.ts",
+      "sha256": "8cf2fd4785e83224cdfd195e534239d98d9ee9f2ba09b84a27467e4df84d95f3"
+    },
+    {
+      "path": "src/modules/hr/attendance/time-bridge.ts",
+      "sha256": "c67f21493fa15d32fa1cad286b680e60c14026e276fbb8b1c7ec5b4ec3afe924"
+    },
+    {
+      "path": "tests/hr-attendance-fences.test.ts",
+      "sha256": "878f534fef738da34c2b7a02fee60c3a30aa0b1d8a4c2551f3e3f91dd7150c16"
+    },
+    {
+      "path": "tests/hr-attendance-files.test.ts",
+      "sha256": "24c8f77ac627b321540632792f99c03732a9564bd70672d419b200403ba708f1"
+    },
+    {
+      "path": "tests/hr-attendance-geolocation.test.ts",
+      "sha256": "3664a8bb7790d2c1acef3dd2767f02139179d88ef18d390236ce1d4c9de04ebe"
+    },
+    {
+      "path": "tests/hr-attendance-integration.test.ts",
+      "sha256": "7a178901113acd5a3b7274ac7a1a69c3aef325bb08df4179b760ab179f4743f6"
+    },
+    {
+      "path": "tests/hr-attendance-migration.test.ts",
+      "sha256": "bd779421ee4543928e7742ea1496f379578927a9670737f8bc489ba25341a2eb"
+    },
+    {
+      "path": "tests/hr-attendance-pairing.test.ts",
+      "sha256": "71f8fda489440d977043a5fe7eb09be5b7779c76e2ddefc4866afaa2be19dcf8"
+    },
+    {
+      "path": "tests/hr-attendance-reads.test.ts",
+      "sha256": "48af64917b9f54006b0d2aba9c9da0f6414e1a57372b0114dc09193f4fd01bcd"
+    },
+    {
+      "path": "tests/hr-attendance-time-bridge.test.ts",
+      "sha256": "e0bf0ba0221be7a9b4242ec654c746fd563961f2d1bffeb98e9d97e9205029d6"
+    },
+    {
+      "path": "tests/hr-attendance-web-time.test.ts",
+      "sha256": "673e7eba5f8545a02f66d5afb3d0b248e44d2e4c08f0adac4653719dea3c016e"
+    },
+    {
+      "path": "tests/hr-attendance.test.ts",
+      "sha256": "d41317b60b0f6ff2bf9c0590f94ae21235da721624f97ca727f17c83c8344553"
+    },
+    {
+      "path": "tests/hr-face.test.ts",
+      "sha256": "5d43939a81d2f40ac5f766d4cd633da3a0569949f117b13207469fc7676a15ed"
+    },
+    {
+      "path": "tests/hr-db-push.test.ts",
+      "sha256": "1f89bd8093a23a0013928b1793121845733bb185c3f24a1e5a103d9a32aec7da"
+    }
+  ],
+  "notes": [
+    "Execution counts are not unique requirement counts; SQLite and D1 repeat the same behavioral cases.",
+    "The final main test titled source collection changes actually demonstrates complete middle-day scope plus assignment-revocation atomic guard; source collection CAS is covered by separate source-plan and reads stream tests.",
+    "Face tests use a local HTTP stub and do not evaluate recognition/PAD accuracy.",
+    "Source hashes capture frozen source at report time; earlier regression/initial failure logs are explicitly labelled and are not claimed to have run against all final edits.",
+    "Initial 12/14 fixture failure retained: calendar schema rejects unsupported workWeek, removed in corrected fixture.",
+    "Day-scoped fingerprint fix: global stream revision remains a read/write CAS, not a dependency of all employee dates. Day id/version/status/timezone and raw/event-outcome versions determine business freshness.",
+    "Legacy pending requests may be conservatively stale when day.updatedAt is the same millisecond as or after createdAt; original recorded fingerprint is never rewritten. Legacy calculations remain readable but require recalculation before draft generation.",
+    "Saved calculation history is reachable even when stale; sourceCurrent is separate from canCreateDrafts. Timesheet collection and SQL guard share actual covered dates, including overnight next dates, excluding unrelated next dates."
+  ],
+  "unverified": [
+    "Production databases or remote Cloudflare deployment",
+    "New Web/Android UI end-to-end acceptance (root owns separate evidence)",
+    "GPS spoofing/root/device integrity resistance",
+    "Biometric model accuracy or PAD attack resistance",
+    "Capacity/retention/long-duration offline durability under OS/device failures",
+    "PostgreSQL/MySQL HR migrations"
+  ],
+  "httpVerification": {
+    "command": "node work/m2b/http-verify.mjs",
+    "exitCode": 0,
+    "environment": "local production build at http://127.0.0.1:3108",
+    "mode": "read/rejected mutations/identical event replay only",
+    "counts": {
+      "passed": 22,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "Employee can read four original synthetic events; values match captured fixture",
+        "status": "passed",
+        "httpStatus": 200,
+        "eventCount": 4,
+        "rawEvidenceSha256": "20845169450118be95fd26fff07eb155b1a6275a940f74fe49c2824795bdafbc"
+      },
+      {
+        "name": "Anonymous attendance read requires a session",
+        "status": "passed",
+        "httpStatus": 401,
+        "businessCode": -1
+      },
+      {
+        "name": "Unbound finance configuration grants no attendance or recording capability",
+        "status": "passed",
+        "httpStatus": 200,
+        "personBound": false,
+        "canRead": false,
+        "canRecordOwn": false
+      },
+      {
+        "name": "Finance time permission does not grant raw event details",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Employee cannot query a different employee month",
+        "status": "passed",
+        "httpStatus": 404,
+        "businessCode": -1
+      },
+      {
+        "name": "A source ID from another company is not readable under this company",
+        "status": "passed",
+        "httpStatus": 404,
+        "businessCode": -1
+      },
+      {
+        "name": "Unknown company membership cannot be selected",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Cross-origin cookie mutation fails CSRF before identical replay",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Employee cannot approve attendance corrections including their own employee record",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "HR requester cannot self-approve the real UI correction",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Employee cannot save a real-source calculation",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Identical offline payload returns original event IDs without appending evidence",
+        "status": "passed",
+        "httpStatus": 200,
+        "eventCount": 4,
+        "allReplayed": true,
+        "eventIdsSha256": "a577925251929109e0b094db46d510616f46820f847921802bc1e0283a49b9fe"
+      },
+      {
+        "name": "Same event key with a different timestamp is not received even when HTTP is 200",
+        "status": "passed",
+        "httpStatus": 200,
+        "disposition": "not_received",
+        "retryable": false,
+        "reasonCodes": ["event_key_or_version_conflict"]
+      },
+      {
+        "name": "Bound synthetic JPEG is readable by its employee through the authorized private route",
+        "status": "passed",
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store",
+        "size": 71969,
+        "contentSha256": "bdcef686ee499e96df24ba4757b3aa772efa08ef413a00ce375443276d91c4ee"
+      },
+      {
+        "name": "Anonymous cannot download an existing bound attendance attachment",
+        "status": "passed",
+        "httpStatus": 401,
+        "businessCode": -1
+      },
+      {
+        "name": "Unbound finance cannot download the real bound synthetic JPEG",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Even an admin cannot resolve the same attachment ID under another company",
+        "status": "passed",
+        "httpStatus": 404,
+        "businessCode": -1
+      },
+      {
+        "name": "Original captured timestamps, location/device evidence and reception values are unchanged after probes",
+        "status": "passed",
+        "httpStatus": 200,
+        "eventCount": 4,
+        "rawEvidenceSha256": "20845169450118be95fd26fff07eb155b1a6275a940f74fe49c2824795bdafbc",
+        "matchesBefore": true
+      },
+      {
+        "name": "The exact synthetic date still contains the same four raw event IDs",
+        "status": "passed",
+        "httpStatus": 200,
+        "total": 4
+      },
+      {
+        "name": "Actual Web approval preserved the original derived draft as void",
+        "status": "passed",
+        "httpStatus": 200,
+        "recordStatus": "void"
+      },
+      {
+        "name": "Actual Web replacement draft has 420 normal minutes and 60 break minutes, and remains in the submitted or approved workflow",
+        "status": "passed",
+        "httpStatus": 200,
+        "recordStatus": "approved",
+        "normalMinutes": 420,
+        "breakMinutes": 60,
+        "otMinutes": 0
+      },
+      {
+        "name": "Actual approved Web correction changes effective out to 17:00 while immutable captured out remains 18:00",
+        "status": "passed",
+        "httpStatus": 200,
+        "originalCapturedLocalTime": "2026-10-26 18:00 Asia/Singapore",
+        "effectiveLocalTime": "2026-10-26 17:00 Asia/Singapore",
+        "hasApprovedCorrection": true
+      }
+    ],
+    "log": "backend/http-final.json",
+    "sha256": "3a479843704bf67f513e35eb9fbe043ef52635b5db4a12521f546e915a0e66a0",
+    "script": "backend/http-verify.mjs",
+    "scriptSha256": "a8c8ee80a9ab74e8808fcda886e17dc346cba20735d87a6bfc2e6cdeddbb3815",
+    "privacyCheck": "fixture password and session cookie values absent from report",
+    "commands": [
+      "node work/m2b/http-verify.mjs",
+      "node work/m2b/http-verify-state.mjs"
+    ],
+    "stateReadScript": "backend/http-verify-state.mjs",
+    "stateReadScriptSha256": "041899b6466c2c4142f7f658f31d49ca20aaa189c40c7341e95ff62d7b634dcf",
+    "stateReadExitCode": 0,
+    "sourceStage": "before day-scoped fingerprint/sourceCurrent fix; 22 assertions retained, final-build HTTP/UI verification is maintained by root",
+    "preFinalFormattingHashes": {
+      "sha256": "3b4123d70080cafa3dfe8ddcb5264ca64449f4f9c23cb8fe754afb50bcfafec0",
+      "scriptSha256": "1a923d6042fe25f3f486f22cf49df881bbb5c109987fb8917486b2831f8f0caa",
+      "stateReadScriptSha256": "b5393fea1a5ec3b3556918f5499f31e41f8ffa11a94c4fb6037f2d86efcff615"
+    }
+  },
+  "preDayFingerprintFixSourceHashes": [
+    {
+      "path": "src/config/hr/attendance.ts",
+      "sha256": "fdc20d4c7776634d064531ffdb29bfd5c0c04b3b8d9234b575033e34b93d2d57"
+    },
+    {
+      "path": "src/config/hr/permissions.ts",
+      "sha256": "a2d0ad08c0533c7d13cfc2af39c5309df33a2e6d7a7d467889ef04f010c89994"
+    },
+    {
+      "path": "src/config/db/hr-attendance-schema.ts",
+      "sha256": "ae6b0bf0cae2df141d7536cda0ea206cfa2022539b3360f6fcd7733ad2131fb9"
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "f64a15e5895150103cfdf456f8f879137bb4f87869f91bb762061d5fbb0adad7"
+    },
+    {
+      "path": "migrations/d1/0005_attendance.sql",
+      "sha256": "03de5f8e7f68cc033023677823a1cb717bee19070b67e387baa15ddc250ddb71"
+    },
+    {
+      "path": "src/modules/hr/core/workspace.ts",
+      "sha256": "a4bee03dc0266be5ffcdcd46189a16cbb5ab784fb06fa1de767d6df8df83123b"
+    },
+    {
+      "path": "src/modules/hr/face/service.ts",
+      "sha256": "5be601b0c87ccb82ab782c921003405e268502899679cd733400f6bd787e652b"
+    },
+    {
+      "path": "src/modules/hr/face/clock.ts",
+      "sha256": "c531cbd36653ed3d914a6b4abfb230a12f6693b238c75abf70253f141a9308b8"
+    },
+    {
+      "path": "src/routes/api/hr/attendance.ts",
+      "sha256": "75b25a26796fbd9047a567e2fa5e1220776df048d234b9eeb32ac8985fd5d951"
+    },
+    {
+      "path": "src/routes/api/hr/attendance-files.ts",
+      "sha256": "8a393d1bff8aeef74e7cedd0311fae085fa17e54b940193fa79f467f095401df"
+    },
+    {
+      "path": "src/server/hr/attendance-errors.ts",
+      "sha256": "4f9269f50e4bdd2e97378192e8fa8d16c5ee38e0b32d81fbe209776d553b92e0"
+    },
+    {
+      "path": "src/server/hr/attendance-files.ts",
+      "sha256": "1da31030fe143f5d7c3a0a778602beab282ba3f15ef3ab2d5215950242f0644c"
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "6a0b040220371a46716aa3d530d1453ed383d5ba846034520a3fa66718dacb9e"
+    },
+    {
+      "path": "src/modules/hr/attendance/access.ts",
+      "sha256": "b2d6024c24b1a68bf35f0d4c5e2c35e6a105f01e105a5eac1ba7cbf3eaa35da6"
+    },
+    {
+      "path": "src/modules/hr/attendance/calculations.ts",
+      "sha256": "5cc8e9d85e96da83f375c3791637e60821dde440bca82fb705908f624ae9b7b5"
+    },
+    {
+      "path": "src/modules/hr/attendance/corrections.ts",
+      "sha256": "978c3fdc28aed3a7e8e201bb983e154c76d822f8a6f2445a22d6c4d22173d99f"
+    },
+    {
+      "path": "src/modules/hr/attendance/events.ts",
+      "sha256": "59817ddc5610e1c2023c78ca2e3aa6242b86c62ea1ae9fe4899ce493fe19f1e6"
+    },
+    {
+      "path": "src/modules/hr/attendance/face.ts",
+      "sha256": "5ca1754b7625ebf318246f8453fd277157c02a5eb2b808eb456a34929167317c"
+    },
+    {
+      "path": "src/modules/hr/attendance/fences.ts",
+      "sha256": "d51692a0ff6654a987e02368105cb3ebc797c7cb2cceb32e10fdf28fea86a4b1"
+    },
+    {
+      "path": "src/modules/hr/attendance/geolocation.ts",
+      "sha256": "1dbc88295a70a5a0d8166e8bfab556606c4ec0118bff52059407ebf357049b72"
+    },
+    {
+      "path": "src/modules/hr/attendance/index.ts",
+      "sha256": "b367be0fb65fa0c16b11271cb996ebcd16d153016234be390839fd461afa47e2"
+    },
+    {
+      "path": "src/modules/hr/attendance/pairing.ts",
+      "sha256": "171c0e90ea0daa42980a2b740b5821f54ec8664e7c5ce4f75aff0f5e38cb1395"
+    },
+    {
+      "path": "src/modules/hr/attendance/reads.ts",
+      "sha256": "033d827a9c05dfff5b35b83e5838190c06a124ea192580f77ac1854f95c8bf55"
+    },
+    {
+      "path": "src/modules/hr/attendance/shared.ts",
+      "sha256": "2a664515cd17bcc48c0edbd056776027c85a1261d35a77a7a33560289678e3fc"
+    },
+    {
+      "path": "src/modules/hr/attendance/time-bridge.ts",
+      "sha256": "c67f21493fa15d32fa1cad286b680e60c14026e276fbb8b1c7ec5b4ec3afe924"
+    },
+    {
+      "path": "tests/hr-attendance-fences.test.ts",
+      "sha256": "878f534fef738da34c2b7a02fee60c3a30aa0b1d8a4c2551f3e3f91dd7150c16"
+    },
+    {
+      "path": "tests/hr-attendance-files.test.ts",
+      "sha256": "24c8f77ac627b321540632792f99c03732a9564bd70672d419b200403ba708f1"
+    },
+    {
+      "path": "tests/hr-attendance-geolocation.test.ts",
+      "sha256": "3664a8bb7790d2c1acef3dd2767f02139179d88ef18d390236ce1d4c9de04ebe"
+    },
+    {
+      "path": "tests/hr-attendance-integration.test.ts",
+      "sha256": "7a178901113acd5a3b7274ac7a1a69c3aef325bb08df4179b760ab179f4743f6"
+    },
+    {
+      "path": "tests/hr-attendance-migration.test.ts",
+      "sha256": "bd779421ee4543928e7742ea1496f379578927a9670737f8bc489ba25341a2eb"
+    },
+    {
+      "path": "tests/hr-attendance-pairing.test.ts",
+      "sha256": "71f8fda489440d977043a5fe7eb09be5b7779c76e2ddefc4866afaa2be19dcf8"
+    },
+    {
+      "path": "tests/hr-attendance-reads.test.ts",
+      "sha256": "48af64917b9f54006b0d2aba9c9da0f6414e1a57372b0114dc09193f4fd01bcd"
+    },
+    {
+      "path": "tests/hr-attendance-time-bridge.test.ts",
+      "sha256": "e0bf0ba0221be7a9b4242ec654c746fd563961f2d1bffeb98e9d97e9205029d6"
+    },
+    {
+      "path": "tests/hr-attendance-web-time.test.ts",
+      "sha256": "673e7eba5f8545a02f66d5afb3d0b248e44d2e4c08f0adac4653719dea3c016e"
+    },
+    {
+      "path": "tests/hr-attendance.test.ts",
+      "sha256": "a05103fdc3f532d9e90bf27d9f9ff13360617ad8e61f60249d4e2ffea670c549"
+    },
+    {
+      "path": "tests/hr-face.test.ts",
+      "sha256": "5d43939a81d2f40ac5f766d4cd633da3a0569949f117b13207469fc7676a15ed"
+    },
+    {
+      "path": "tests/hr-db-push.test.ts",
+      "sha256": "1f89bd8093a23a0013928b1793121845733bb185c3f24a1e5a103d9a32aec7da"
+    }
+  ],
+  "preDayFingerprintFixTypecheck": {
+    "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit --pretty false",
+    "exitCode": 0,
+    "log": "backend/backend-tsc-final.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "finalFocusedVerification": {
+    "uniqueCases": 36,
+    "suites": {
+      "tests/hr-attendance.test.ts": 23,
+      "tests/hr-attendance-reads.test.ts": 13
+    },
+    "sqlite": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    "localD1": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0
+    },
+    "newRegressionCases": 6,
+    "runtimeFiles": [
+      "src/config/hr/attendance.ts",
+      "src/modules/hr/attendance/shared.ts",
+      "src/modules/hr/attendance/reads.ts",
+      "src/modules/hr/attendance/corrections.ts",
+      "src/modules/hr/attendance/calculations.ts"
+    ]
+  },
+  "updatedAtUtc": "2026-10-27T06:59:48.322Z",
+  "httpFinalBuildVerification": {
+    "command": "node work/m2b/http-verify.mjs",
+    "exitCode": 0,
+    "environment": "local production build at http://127.0.0.1:3108",
+    "mode": "read/rejected mutations/identical event replay only",
+    "counts": {
+      "passed": 22,
+      "failed": 0
+    },
+    "assertions": [
+      {
+        "name": "Employee can read four original synthetic events; values match captured fixture",
+        "status": "passed",
+        "httpStatus": 200,
+        "eventCount": 4,
+        "rawEvidenceSha256": "20845169450118be95fd26fff07eb155b1a6275a940f74fe49c2824795bdafbc"
+      },
+      {
+        "name": "Anonymous attendance read requires a session",
+        "status": "passed",
+        "httpStatus": 401,
+        "businessCode": -1
+      },
+      {
+        "name": "Unbound finance configuration grants no attendance or recording capability",
+        "status": "passed",
+        "httpStatus": 200,
+        "personBound": false,
+        "canRead": false,
+        "canRecordOwn": false
+      },
+      {
+        "name": "Finance time permission does not grant raw event details",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Employee cannot query a different employee month",
+        "status": "passed",
+        "httpStatus": 404,
+        "businessCode": -1
+      },
+      {
+        "name": "A source ID from another company is not readable under this company",
+        "status": "passed",
+        "httpStatus": 404,
+        "businessCode": -1
+      },
+      {
+        "name": "Unknown company membership cannot be selected",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Cross-origin cookie mutation fails CSRF before identical replay",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Employee cannot approve attendance corrections including their own employee record",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "HR requester cannot self-approve the real UI correction",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Employee cannot save a real-source calculation",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Identical offline payload returns original event IDs without appending evidence",
+        "status": "passed",
+        "httpStatus": 200,
+        "eventCount": 4,
+        "allReplayed": true,
+        "eventIdsSha256": "a577925251929109e0b094db46d510616f46820f847921802bc1e0283a49b9fe"
+      },
+      {
+        "name": "Same event key with a different timestamp is not received even when HTTP is 200",
+        "status": "passed",
+        "httpStatus": 200,
+        "disposition": "not_received",
+        "retryable": false,
+        "reasonCodes": ["event_key_or_version_conflict"]
+      },
+      {
+        "name": "Bound synthetic JPEG is readable by its employee through the authorized private route",
+        "status": "passed",
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store",
+        "size": 71969,
+        "contentSha256": "bdcef686ee499e96df24ba4757b3aa772efa08ef413a00ce375443276d91c4ee"
+      },
+      {
+        "name": "Anonymous cannot download an existing bound attendance attachment",
+        "status": "passed",
+        "httpStatus": 401,
+        "businessCode": -1
+      },
+      {
+        "name": "Unbound finance cannot download the real bound synthetic JPEG",
+        "status": "passed",
+        "httpStatus": 403,
+        "businessCode": -1
+      },
+      {
+        "name": "Even an admin cannot resolve the same attachment ID under another company",
+        "status": "passed",
+        "httpStatus": 404,
+        "businessCode": -1
+      },
+      {
+        "name": "Original captured timestamps, location/device evidence and reception values are unchanged after probes",
+        "status": "passed",
+        "httpStatus": 200,
+        "eventCount": 4,
+        "rawEvidenceSha256": "20845169450118be95fd26fff07eb155b1a6275a940f74fe49c2824795bdafbc",
+        "matchesBefore": true
+      },
+      {
+        "name": "The exact synthetic date still contains the same four raw event IDs",
+        "status": "passed",
+        "httpStatus": 200,
+        "total": 4
+      },
+      {
+        "name": "Actual Web approval preserved the original derived draft as void",
+        "status": "passed",
+        "httpStatus": 200,
+        "recordStatus": "void"
+      },
+      {
+        "name": "Actual Web replacement draft has 420 normal minutes and 60 break minutes, and remains in the submitted or approved workflow",
+        "status": "passed",
+        "httpStatus": 200,
+        "recordStatus": "approved",
+        "normalMinutes": 420,
+        "breakMinutes": 60,
+        "otMinutes": 0
+      },
+      {
+        "name": "Actual approved Web correction changes effective out to 17:00 while immutable captured out remains 18:00",
+        "status": "passed",
+        "httpStatus": 200,
+        "originalCapturedLocalTime": "2026-10-26 18:00 Asia/Singapore",
+        "effectiveLocalTime": "2026-10-26 17:00 Asia/Singapore",
+        "hasApprovedCorrection": true
+      }
+    ],
+    "log": "backend/http-final-build.json",
+    "sha256": "c61dfe5caf327dff8f413e697a6d034f93e342330c195d44092e75f86bf4bb7c",
+    "script": "backend/http-verify.mjs",
+    "scriptSha256": "a8c8ee80a9ab74e8808fcda886e17dc346cba20735d87a6bfc2e6cdeddbb3815",
+    "privacyCheck": "fixture password and session cookie values absent from report",
+    "commands": [
+      "node work/m2b/http-verify.mjs",
+      "node work/m2b/http-verify-state.mjs"
+    ],
+    "stateReadScript": "backend/http-verify-state.mjs",
+    "stateReadScriptSha256": "041899b6466c2c4142f7f658f31d49ca20aaa189c40c7341e95ff62d7b634dcf",
+    "stateReadExitCode": 0,
+    "sourceStage": "final build-acceptance after day-scoped fingerprint/sourceCurrent fix; server build selected by root",
+    "startedAt": "2026-10-27T06:58:44.810Z",
+    "followUpStateReadAt": "2026-10-27T06:58:45.180Z",
+    "preFinalFormattingHashes": {
+      "sha256": "8ad340afee22e5eef132323369f6e2e3b3011fd76033df8b9cdf31c2b0efecfa",
+      "scriptSha256": "1a923d6042fe25f3f486f22cf49df881bbb5c109987fb8917486b2831f8f0caa",
+      "stateReadScriptSha256": "b5393fea1a5ec3b3556918f5499f31e41f8ffa11a94c4fb6037f2d86efcff615"
+    }
+  },
+  "finalManifestRefresh": {
+    "atUtc": "2026-10-27T07:13:59.949Z",
+    "changedEntries": 6,
+    "note": "Hash refresh only. Changes retain preFinalFormattingHashes. No tests rerun or behavior claims added; preDayFingerprintFixSourceHashes deliberately unchanged."
+  }
+}

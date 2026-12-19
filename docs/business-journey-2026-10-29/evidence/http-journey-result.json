@@ -1,0 +1,502 @@
+{
+  "baseline": "6cf5318",
+  "synthetic": true,
+  "transport": "actual localhost HTTP",
+  "companyId": "484ba72f-52b7-4008-8032-aa76c2fe7261",
+  "steps": [
+    {
+      "name": "01 四个独立账号通过真实登录接口建立会话",
+      "status": "passed",
+      "result": {
+        "actors": [
+          {
+            "id": "journey-admin",
+            "role": "admin"
+          },
+          {
+            "id": "journey-supervisor",
+            "role": "foreman"
+          },
+          {
+            "id": "journey-hr",
+            "role": "hr"
+          },
+          {
+            "id": "journey-worker",
+            "role": "employee"
+          }
+        ]
+      }
+    },
+    {
+      "name": "02 新公司在配置前无已发布政策",
+      "status": "passed",
+      "result": {
+        "managed": false,
+        "policies": 0,
+        "workflows": 0
+      }
+    },
+    {
+      "name": "03 HR定义并发布短假一审/长假两审流程",
+      "status": "passed",
+      "result": {
+        "workflowId": "e52bf77a-76dd-4f86-be2a-8bf12c5294bd",
+        "routes": 2,
+        "maximumStages": 2
+      }
+    },
+    {
+      "name": "04 发布年假政策并设置公司非工作日",
+      "status": "passed",
+      "result": {
+        "policyId": "faa8ad25-df69-41af-8464-51449a69785e",
+        "holidays": ["2026-11-03"],
+        "minutesPerDay": 480
+      }
+    },
+    {
+      "name": "05 员工可见已发布规则，假额不足时提交被阻止",
+      "status": "passed",
+      "result": {
+        "blockers": ["Insufficient leave balance."],
+        "requestedMinutes": 1440
+      }
+    },
+    {
+      "name": "06 HR授予10天年假后员工余额可用",
+      "status": "passed",
+      "result": {
+        "personId": "fc7bd16d-62ce-4305-a83f-b2f3b122e342",
+        "personName": "演练员工陈明",
+        "policyId": "faa8ad25-df69-41af-8464-51449a69785e",
+        "policyKey": "f610f33c-59ce-4530-8804-235a69ac020a",
+        "policyName": "演练年假",
+        "policyCode": "ANNUAL",
+        "year": 2026,
+        "dailyMinutes": 480,
+        "grantedMinutes": 0,
+        "accruedMinutes": 0,
+        "adjustedMinutes": 4800,
+        "reservedMinutes": 0,
+        "usedMinutes": 0,
+        "accrualDueMinutes": 0,
+        "availableMinutes": 4800,
+        "version": 2,
+        "closedToAccountId": null,
+        "ledger": [
+          {
+            "id": "d8fb5729-30ed-4c37-a733-b61cd66d7824",
+            "kind": "adjust",
+            "minutes": 4800,
+            "reason": "Synthetic opening entitlement",
+            "requestId": null,
+            "createdAt": 1793258812993
+          }
+        ]
+      }
+    },
+    {
+      "name": "07 预览排除公司假日并准确选择两级审批",
+      "status": "passed",
+      "result": {
+        "durationMinutes": 1440,
+        "stages": [
+          {
+            "index": 1,
+            "name": "直属主管审批",
+            "mode": "any",
+            "status": "current",
+            "approvers": [
+              {
+                "userId": "journey-supervisor",
+                "name": "演练主管王工",
+                "decision": "pending"
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "name": "人事复核",
+            "mode": "all",
+            "status": "waiting",
+            "approvers": [
+              {
+                "userId": "journey-hr",
+                "name": "演练人事李经理",
+                "decision": "pending"
+              }
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "date": "2026-11-02",
+            "startMinute": 540,
+            "endMinute": 1020,
+            "chargeMinutes": 480
+          },
+          {
+            "date": "2026-11-04",
+            "startMinute": 540,
+            "endMinute": 1020,
+            "chargeMinutes": 480
+          },
+          {
+            "date": "2026-11-05",
+            "startMinute": 540,
+            "endMinute": 1020,
+            "chargeMinutes": 480
+          }
+        ]
+      }
+    },
+    {
+      "name": "08 员工申请并重放同请求，余额只占用一次",
+      "status": "passed",
+      "result": {
+        "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+        "balance": {
+          "personId": "fc7bd16d-62ce-4305-a83f-b2f3b122e342",
+          "personName": "演练员工陈明",
+          "policyId": "faa8ad25-df69-41af-8464-51449a69785e",
+          "policyKey": "f610f33c-59ce-4530-8804-235a69ac020a",
+          "policyName": "演练年假",
+          "policyCode": "ANNUAL",
+          "year": 2026,
+          "dailyMinutes": 480,
+          "grantedMinutes": 0,
+          "accruedMinutes": 0,
+          "adjustedMinutes": 4800,
+          "reservedMinutes": 1440,
+          "usedMinutes": 0,
+          "accrualDueMinutes": 0,
+          "availableMinutes": 3360,
+          "version": 3,
+          "closedToAccountId": null,
+          "ledger": [
+            {
+              "id": "24db01f2-c90a-4cd6-aed4-0fab1a88e7bc",
+              "kind": "reserve",
+              "minutes": 1440,
+              "reason": "Leave submitted",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813070
+            },
+            {
+              "id": "d8fb5729-30ed-4c37-a733-b61cd66d7824",
+              "kind": "adjust",
+              "minutes": 4800,
+              "reason": "Synthetic opening entitlement",
+              "requestId": null,
+              "createdAt": 1793258812993
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "09 后级审批人不能跳过主管先批",
+      "status": "passed",
+      "result": {
+        "status": 403,
+        "code": -1,
+        "message": "Leave is outside your assigned dates or review scope."
+      }
+    },
+    {
+      "name": "10 主管批准后仍待人事，假额保持占用",
+      "status": "passed",
+      "result": {
+        "status": "pending",
+        "currentStep": 2,
+        "balance": {
+          "personId": "fc7bd16d-62ce-4305-a83f-b2f3b122e342",
+          "personName": "演练员工陈明",
+          "policyId": "faa8ad25-df69-41af-8464-51449a69785e",
+          "policyKey": "f610f33c-59ce-4530-8804-235a69ac020a",
+          "policyName": "演练年假",
+          "policyCode": "ANNUAL",
+          "year": 2026,
+          "dailyMinutes": 480,
+          "grantedMinutes": 0,
+          "accruedMinutes": 0,
+          "adjustedMinutes": 4800,
+          "reservedMinutes": 1440,
+          "usedMinutes": 0,
+          "accrualDueMinutes": 0,
+          "availableMinutes": 3360,
+          "version": 3,
+          "closedToAccountId": null,
+          "ledger": [
+            {
+              "id": "24db01f2-c90a-4cd6-aed4-0fab1a88e7bc",
+              "kind": "reserve",
+              "minutes": 1440,
+              "reason": "Leave submitted",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813070
+            },
+            {
+              "id": "d8fb5729-30ed-4c37-a733-b61cd66d7824",
+              "kind": "adjust",
+              "minutes": 4800,
+              "reason": "Synthetic opening entitlement",
+              "requestId": null,
+              "createdAt": 1793258812993
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 人事终审后占用转使用，员工能看完整轨迹",
+      "status": "passed",
+      "result": {
+        "status": "approved",
+        "canCancel": false,
+        "stages": [
+          {
+            "index": 1,
+            "name": "直属主管审批",
+            "mode": "any",
+            "status": "completed",
+            "approvers": [
+              {
+                "userId": "journey-supervisor",
+                "name": "演练主管王工",
+                "decision": "approved",
+                "reason": "Staffing checked",
+                "decidedAt": 1793258813181
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "name": "人事复核",
+            "mode": "all",
+            "status": "completed",
+            "approvers": [
+              {
+                "userId": "journey-hr",
+                "name": "演练人事李经理",
+                "decision": "approved",
+                "reason": "Entitlement checked",
+                "decidedAt": 1793258813257
+              }
+            ]
+          }
+        ],
+        "balance": {
+          "personId": "fc7bd16d-62ce-4305-a83f-b2f3b122e342",
+          "personName": "演练员工陈明",
+          "policyId": "faa8ad25-df69-41af-8464-51449a69785e",
+          "policyKey": "f610f33c-59ce-4530-8804-235a69ac020a",
+          "policyName": "演练年假",
+          "policyCode": "ANNUAL",
+          "year": 2026,
+          "dailyMinutes": 480,
+          "grantedMinutes": 0,
+          "accruedMinutes": 0,
+          "adjustedMinutes": 4800,
+          "reservedMinutes": 0,
+          "usedMinutes": 1440,
+          "accrualDueMinutes": 0,
+          "availableMinutes": 3360,
+          "version": 4,
+          "closedToAccountId": null,
+          "ledger": [
+            {
+              "id": "84cd59c1-88ee-49d7-a925-d53f50c151fb",
+              "kind": "use",
+              "minutes": 1440,
+              "reason": "Entitlement checked",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813257
+            },
+            {
+              "id": "24db01f2-c90a-4cd6-aed4-0fab1a88e7bc",
+              "kind": "reserve",
+              "minutes": 1440,
+              "reason": "Leave submitted",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813070
+            },
+            {
+              "id": "d8fb5729-30ed-4c37-a733-b61cd66d7824",
+              "kind": "adjust",
+              "minutes": 4800,
+              "reason": "Synthetic opening entitlement",
+              "requestId": null,
+              "createdAt": 1793258812993
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "12 短假走单级审批且员工撤回后完整释放余额",
+      "status": "passed",
+      "result": {
+        "requestId": "8bd390c3-df3f-4a88-930d-46435908ae30",
+        "status": "cancelled",
+        "balance": {
+          "personId": "fc7bd16d-62ce-4305-a83f-b2f3b122e342",
+          "personName": "演练员工陈明",
+          "policyId": "faa8ad25-df69-41af-8464-51449a69785e",
+          "policyKey": "f610f33c-59ce-4530-8804-235a69ac020a",
+          "policyName": "演练年假",
+          "policyCode": "ANNUAL",
+          "year": 2026,
+          "dailyMinutes": 480,
+          "grantedMinutes": 0,
+          "accruedMinutes": 0,
+          "adjustedMinutes": 4800,
+          "reservedMinutes": 0,
+          "usedMinutes": 1440,
+          "accrualDueMinutes": 0,
+          "availableMinutes": 3360,
+          "version": 6,
+          "closedToAccountId": null,
+          "ledger": [
+            {
+              "id": "450f5df1-d3d7-49ab-ba9c-8f96aeb858f2",
+              "kind": "release",
+              "minutes": 480,
+              "reason": "Applicant withdrew pending leave",
+              "requestId": "8bd390c3-df3f-4a88-930d-46435908ae30",
+              "createdAt": 1793258813376
+            },
+            {
+              "id": "5f3bde48-d1c6-478a-a910-12e9b9d3ba44",
+              "kind": "reserve",
+              "minutes": 480,
+              "reason": "Leave submitted",
+              "requestId": "8bd390c3-df3f-4a88-930d-46435908ae30",
+              "createdAt": 1793258813339
+            },
+            {
+              "id": "84cd59c1-88ee-49d7-a925-d53f50c151fb",
+              "kind": "use",
+              "minutes": 1440,
+              "reason": "Entitlement checked",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813257
+            },
+            {
+              "id": "24db01f2-c90a-4cd6-aed4-0fab1a88e7bc",
+              "kind": "reserve",
+              "minutes": 1440,
+              "reason": "Leave submitted",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813070
+            },
+            {
+              "id": "d8fb5729-30ed-4c37-a733-b61cd66d7824",
+              "kind": "adjust",
+              "minutes": 4800,
+              "reason": "Synthetic opening entitlement",
+              "requestId": null,
+              "createdAt": 1793258812993
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "13 主管驳回后归还占用并保留驳回原因",
+      "status": "passed",
+      "result": {
+        "status": "rejected",
+        "reviewReason": "Please coordinate coverage",
+        "balance": {
+          "personId": "fc7bd16d-62ce-4305-a83f-b2f3b122e342",
+          "personName": "演练员工陈明",
+          "policyId": "faa8ad25-df69-41af-8464-51449a69785e",
+          "policyKey": "f610f33c-59ce-4530-8804-235a69ac020a",
+          "policyName": "演练年假",
+          "policyCode": "ANNUAL",
+          "year": 2026,
+          "dailyMinutes": 480,
+          "grantedMinutes": 0,
+          "accruedMinutes": 0,
+          "adjustedMinutes": 4800,
+          "reservedMinutes": 0,
+          "usedMinutes": 1440,
+          "accrualDueMinutes": 0,
+          "availableMinutes": 3360,
+          "version": 8,
+          "closedToAccountId": null,
+          "ledger": [
+            {
+              "id": "03ee073b-fc2c-4a32-8f78-da912a87988e",
+              "kind": "release",
+              "minutes": 480,
+              "reason": "Please coordinate coverage",
+              "requestId": "de23dba6-29f9-40c3-ab53-e325ccfcd26b",
+              "createdAt": 1793258813484
+            },
+            {
+              "id": "c374797a-5966-4358-9d87-066b17014fb2",
+              "kind": "reserve",
+              "minutes": 480,
+              "reason": "Leave submitted",
+              "requestId": "de23dba6-29f9-40c3-ab53-e325ccfcd26b",
+              "createdAt": 1793258813446
+            },
+            {
+              "id": "450f5df1-d3d7-49ab-ba9c-8f96aeb858f2",
+              "kind": "release",
+              "minutes": 480,
+              "reason": "Applicant withdrew pending leave",
+              "requestId": "8bd390c3-df3f-4a88-930d-46435908ae30",
+              "createdAt": 1793258813376
+            },
+            {
+              "id": "5f3bde48-d1c6-478a-a910-12e9b9d3ba44",
+              "kind": "reserve",
+              "minutes": 480,
+              "reason": "Leave submitted",
+              "requestId": "8bd390c3-df3f-4a88-930d-46435908ae30",
+              "createdAt": 1793258813339
+            },
+            {
+              "id": "84cd59c1-88ee-49d7-a925-d53f50c151fb",
+              "kind": "use",
+              "minutes": 1440,
+              "reason": "Entitlement checked",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813257
+            },
+            {
+              "id": "24db01f2-c90a-4cd6-aed4-0fab1a88e7bc",
+              "kind": "reserve",
+              "minutes": 1440,
+              "reason": "Leave submitted",
+              "requestId": "f48218c7-a2f3-47fc-955d-3f3d707e42fa",
+              "createdAt": 1793258813070
+            },
+            {
+              "id": "d8fb5729-30ed-4c37-a733-b61cd66d7824",
+              "kind": "adjust",
+              "minutes": 4800,
+              "reason": "Synthetic opening entitlement",
+              "requestId": null,
+              "createdAt": 1793258812993
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "14 员工尝试修改公司政策被拒绝",
+      "status": "passed",
+      "result": {
+        "status": 403,
+        "code": -1,
+        "message": "You do not have permission for this action. Contact your company administrator."
+      }
+    }
+  ],
+  "observations": []
+}

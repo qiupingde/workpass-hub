@@ -1,0 +1,43 @@
+✔ inactive personnel retain history and pending withdrawal but cannot submit new leave (249.5796ms)
+✔ a bound active foreman can request personal leave without a supervisory assignment to himself (160.7278ms)
+✔ documented gap: ending employment alone does not deactivate the employee membership or profile (157.9639ms)
+✔ approved whole-day leave blocks conflicting attendance; payroll remains explicit manual calculation (223.0799ms)
+✔ approved payroll freezes monthly time changes and rejects a second regular settlement for the same person-month (172.6599ms)
+✔ the same account and passport across companies have separate bindings, leave and approved payroll views (257.6879ms)
+✔ incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints (4422.6063ms)
+✔ repeated SQLite push preserves the complete HR schema, CHECKs and existing records (6062.8066ms)
+✔ SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0 (5150.519ms)
+✔ 26-person all-matching capture spans pages and remains fixed when site membership grows (274.5164ms)
+✔ the maximum accepted idempotency key remains usable for receipt lookup and exact recovery (174.6312ms)
+✔ 106-person preview resumes from persisted 50-row pages; blank input never creates zero-hour time (463.4337ms)
+✔ a conflict in unit two preserves unit one and retry receipts; cancellation leaves generated time intact (500.4745ms)
+✔ an excluded slot is frozen once its unit generates time, avoiding an unrecoverable saved/input mixture (317.5166ms)
+✔ approved leave warns during batch input and permits submission but prevents final time approval (341.1272ms)
+✔ a real conflict inserted after preflight aborts the tenth item and rolls back all ten generated rows and audits (319.6192ms)
+✔ approved payroll freezes both manual and bulk time transitions until payroll is explicitly voided (380.0935ms)
+✔ assignment revocation redacts persisted inputs and prevents an old successful receipt leaking target IDs (257.832ms)
+✔ 1000-person capture, 20-page preview, ten-person save/submit and 25-batch list respect measured D1 binding budgets (7791.3146ms)
+✔ server input draft and per-person overrides persist; saved time input survives later common template changes (349.425ms)
+✔ selection rejects duplicates and cross-company employees and treats percent search literally (238.1927ms)
+✔ concurrent same-key creation captures one durable batch and different payload is rejected (136.8439ms)
+✔ concurrent unit replay and receipt recovery return the same targets and exactly one audit per saved row (214.2125ms)
+✔ template update invalidates an old unit manifest without creating any targets (169.1448ms)
+✔ incomplete input yields a durable blocked receipt; corrected complete overrides recover without fake zero time (237.7899ms)
+✔ external time edits require explicit refresh; refresh preserves current numbers and submission does not restore old values (321.4719ms)
+✔ membership revocation and dated assignment loss block execution; unavailable row can only be excluded (236.9676ms)
+✔ cancel versus save has one CAS winner and cancellation never deletes committed time (151.4941ms)
+✔ prepared manual write cannot bypass payroll approved after preflight; approve and reject also freeze (183.1935ms)
+✔ invalid minutes and wrong-day intervals are blocked while explicit zero and 24:00 boundary retain exact intent (279.0195ms)
+✔ database constraints reject accidental target rebinding and input-stage fake success (169.6646ms)
+✔ approved payroll blocks explicit attendance draft derivation without deleting its original evidence or saved calculation (975.973ms)
+✔ blocked receipts recheck every issue employee after assignment revocation on both GET and same-key POST (222.1938ms)
+✔ list and detail agree for revoked errors and all-excluded editable input drafts (153.5807ms)
+✔ refresh keeps current payroll blockers and only re-enables submit after the payroll is actually released (286.5798ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29134.9969

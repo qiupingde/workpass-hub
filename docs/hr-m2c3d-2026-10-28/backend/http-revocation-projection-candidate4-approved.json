@@ -1,0 +1,69 @@
+{
+  "candidate": "candidate4",
+  "phase": "approved",
+  "base": "http://127.0.0.1:3138",
+  "startedAt": "2026-10-27T18:24:51.048Z",
+  "transport": "Real authenticated HTTP GET only against existing synthetic UI records; no fixture mutation, direct DB access or mocked route.",
+  "artifactManifest": "c5cf286664144a3343ae149f46a4cc359767e58b8b70cf80e2e77e4ba701b26b",
+  "scriptSha256": "47ac6251d935852ab67ab00c267cf404c11d85160b2678f75826e65be6c24d26",
+  "results": [
+    {
+      "name": "P01 actual Android exact M1 row exposes the current revocation entry",
+      "passed": true
+    },
+    {
+      "name": "P02 actual paginated exact query preserves the same flags and minimal summary",
+      "passed": true
+    },
+    {
+      "name": "P03 HTTP company boundary does not disclose the foreign leave or its revocation",
+      "passed": true
+    },
+    {
+      "name": "P04 unauthenticated and unbound finance reads are rejected",
+      "passed": true
+    },
+    {
+      "name": "P05 prior HTTP-revoked original retains a readable minimal history link and no request entry",
+      "passed": true
+    }
+  ],
+  "reads": [
+    {
+      "path": "mobile/leave",
+      "view": "mine",
+      "status": 200,
+      "responseSha256": "643eebee153adffec5a5ca1047fc2a3e3ee1ebf9985a77cf5f702dc5a705e64c"
+    },
+    {
+      "path": "mobile/leave",
+      "view": "mine",
+      "status": 200,
+      "responseSha256": "0b80ad664dad21a01f421c278941e0b7249294bc1b8041f6fc8aeffbf5ec23f8"
+    },
+    {
+      "path": "mobile/leave",
+      "view": "mine",
+      "status": 200,
+      "responseSha256": "b6bc73255e9cc511f552ec5a422e2071c3136fa7799d00a7f6a248a3892459b8"
+    },
+    {
+      "path": "mobile/leave",
+      "view": "mine",
+      "status": 401,
+      "responseSha256": "eaa2c9a6e7cc812f35afb4c68be0305118e2e7b5a0b385be9d645c87058f49d2"
+    },
+    {
+      "path": "mobile/leave",
+      "view": "mine",
+      "status": 403,
+      "responseSha256": "f0860d793c8e8a11ce670958e35867b52a1843505bc6a320a9a6ab8c64108e70"
+    },
+    {
+      "path": "mobile/leave",
+      "view": "mine",
+      "status": 200,
+      "responseSha256": "2a113815448be3274cdaecd68798e5f3baa0cd0dbb87bd26f3c096e4f28b8cfd"
+    }
+  ]
+}

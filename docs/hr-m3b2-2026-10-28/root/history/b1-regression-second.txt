@@ -1,0 +1,34 @@
+✔ one cent split into two halves is allocated once, with the second rounding effect visible (1.6209ms)
+✔ a 300000-cent October salary divided after day 15 totals exactly the original monthly amount (0.2016ms)
+✔ later dates may be approved first without producing negative allocation or extra cents (0.1553ms)
+✔ configured down and up allocate three thirds without rounding each into a new entitlement (0.2439ms)
+✔ equivalent fractions produce the same normalized saved arithmetic (0.1571ms)
+✔ the monthly cumulative limit exceeds 32-bit cents while the current payroll retains its original limit (0.1501ms)
+✔ a forged previous rounded balance cannot manufacture a current allocation (0.4887ms)
+✔ per-payroll and cumulative excesses are rejected independently before any result is returned (0.1711ms)
+✔ malformed exact values and unsafe numeric balances cannot enter the ledger (0.3066ms)
+✔ combined exact precision is bounded even when both fractions individually fit (0.1924ms)
+✔ zero current quantity does not reallocate the previous fraction (0.1127ms)
+✔ rounding must be explicit and supported; it does not fall back to a default (0.0821ms)
+✔ WB01 explicit window draft/approval/publication/employee safe rounding and original acknowledgement receipt (615.7379ms)
+✔ WB02 two halves share one monthly component; stale draft rejects, refresh allocates remainder and inverse order is mandatory (608.0269ms)
+✔ WB03 actual coverage blocks cross-mode overlaps but same posting month and adjacent windows remain independent (355.0844ms)
+✔ WB04 immutable coverage and real three-month salary denominators; 32 days or hidden defaults rejected (286.8251ms)
+✔ WB05 V1 upgrade gate only follows visibility and never leaks unposted or another employee window (372.7655ms)
+✔ WB06 competing overlapping drafts and same-head approvals cannot pass a read-before-write race (350.3265ms)
+✔ WB07 approved missing allocation history fails closed without release or receipt; clean draft can void (419.1751ms)
+✔ WB08 old financial actions keep separate same-posting-window obligations; paid window cannot void until reversal (617.9797ms)
+✔ WB09 final atomic head mutation rejects all approval side effects and keeps external competing change (377.6108ms)
+✔ WB10 V1 workspace upgrade does not block internal notifications or agent exact-range records (633.3607ms)
+✔ WB11 corrupted saved rounding cannot be read as employee or manager and cannot release a head (586.0639ms)
+✔ WB12 original approval receipt survives V1 upgrade routing and changed sources, but never revoked actor permissions (366.2913ms)
+✔ WB13 two approved windows for one posting month export separate immutable bank instructions without recording payment or allowing bypasses (706.8147ms)
+✔ WB14 employee receipt and publication reads reject changed person binding without changing original acknowledgement (384.8873ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13789.7652

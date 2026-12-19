@@ -1,0 +1,28 @@
+✔ ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly (655.2991ms)
+✔ ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available (391.8987ms)
+✔ ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts (309.8119ms)
+✔ ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable (280.1025ms)
+✔ ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period (280.5298ms)
+✔ ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired (373.9223ms)
+✔ ED10 more than 250 fully settled historical lots do not block a small current grant or leave request (244.0603ms)
+✔ ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle (327.9311ms)
+✔ ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday (1143.4932ms)
+✔ ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance (322.0576ms)
+✔ ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice (284.969ms)
+✔ ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate (422.0081ms)
+✔ ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once (332.1589ms)
+✔ ED05 annual carry freezes one account-year cap across policy revisions and settles only once (272.2395ms)
+✔ ED06 configured annual period posts once and a funded submit posts due and reserves atomically (244.1634ms)
+✔ ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance (423.0584ms)
+✔ ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status (501.2681ms)
+✔ ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement (316.2228ms)
+✔ ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version (296.2543ms)
+✔ ED20 exact and paginated M1 rows expose authorized revocation entry and minimal history for funded and legacy leave (680.8769ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14478.6189

@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {existsSync,readFileSync,writeFileSync} from 'node:fs';
+const filename=process.env.M2C3C_FIXTURE_PATH ?? 'work/m2c3c/private-fixture.json';
+assert.ok(/^work\/m2c3c\/[a-z0-9-]+\.json$/.test(filename));
+const old=JSON.parse(readFileSync('work/m2c3b/private-fixture.json','utf8'));
+export const state=existsSync(filename)?JSON.parse(readFileSync(filename,'utf8')):{runId:Date.now().toString(36),base:old.base,password:old.password,accounts:old.accounts,companies:{}};
+assert.ok(['localhost','127.0.0.1'].includes(new URL(state.base).hostname));
+assert.equal(new URL(state.base).port,'3108');
+export const save=()=>writeFileSync(filename,JSON.stringify(state,null,2));
+export async function api(path,companyId,action,data,role='admin',attempt=0){
+  if(action) await new Promise(r=>setTimeout(r,1050));
+  const response=await fetch(state.base+'/api/hr/'+path,{method:action?'POST':'GET',headers:{Origin:state.base,'Content-Type':'application/json',Cookie:state.accounts[role].cookie},body:action?JSON.stringify({companyId,action,data}):undefined});
+  const json=await response.json();
+  if(response.status===429&&attempt<4){console.log('Respecting local per-account write rate limit; same saved operation will retry.');await new Promise(r=>setTimeout(r,45000));return api(path,companyId,action,data,role,attempt+1);}
+  if(!response.ok||json.code!==0)throw Error(`${path.split('?')[0]}/${action??'read'}: ${response.status} ${json.message}`);
+  return json.data;
+}
+export async function step(f,key,path,action,data,role='admin'){
+  const p=f.steps[key]??={path,action,data:{...data,idempotencyKey:randomUUID()},role}; save();
+  if(!p.result){p.result=await api(p.path,f.companyId,p.action,p.data,p.role);save();} return p.result;
+}
+export async function publishPlan(f,key,body){
+  const made=await step(f,key+'-create','roster','plan.create',body);
+  let plan=await api(`roster?companyId=${f.companyId}&view=plan&id=${made.id}`,f.companyId);
+  for(let i=0;!plan.previewComplete;i++){
+    assert.ok(i<10);
+    await step(f,`${key}-preview-${i}`,'roster','plan.preview',{id:plan.id,version:plan.version});
+    plan=await api(`roster?companyId=${f.companyId}&view=plan&id=${made.id}`,f.companyId);
+  }
+  assert.equal(plan.counts.errors,0);
+  return step(f,key+'-publish','roster','plan.publish',{id:plan.id,version:plan.version,manifestHash:plan.manifestHash});
+}

@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+
+const candidate = process.env.M3A_SERVER_CANDIDATE;
+assert.match(candidate ?? '', /^candidate[0-9]+$/);
+const base = 'http://127.0.0.1:3178'; assert.equal(process.env.M3A_BASE, base);
+const label = process.argv[2]; assert.match(label ?? '', /^[a-z0-9-]+$/);
+const output = `work/m3a/http-${label}.json`; assert.ok(!existsSync(output), 'Never replace previous evidence');
+const state = JSON.parse(readFileSync('work/m3a/android/fixture-private.json', 'utf8'));
+const cases = JSON.parse(readFileSync('work/m3a/android/cases.json', 'utf8'));
+assert.equal(state.base, base); assert.ok(state.companies.android.seedReady);
+const server = JSON.parse(readFileSync(`work/m3a/server-${candidate}-process.json`, 'utf8').replace(/^\uFEFF/, ''));
+assert.equal(server.candidate, candidate); assert.equal(server.port, 3178);
+assert.ok([candidate, 'candidate2'].includes(state.serverCandidate), 'Fixture origin must be this candidate or the preserved C2 database copy');
+if (state.serverCandidate !== candidate) {
+  const copy = JSON.parse(readFileSync(`work/m3a/database-${candidate}-copy.json`, 'utf8'));
+  assert.equal(copy.status, 'passed'); assert.equal(copy.sourceBytesUnchanged, true);
+  assert.equal(copy.source, 'work/m3a/database-candidate2.db');
+}
+const hash = s => createHash('sha256').update(s).digest('hex');
+const checks = [];
+const report = () => writeFileSync(output, JSON.stringify({ candidate, artifactManifest: server.artifactManifest, fixtureOriginCandidate: state.serverCandidate, scriptSha256: hash(readFileSync(import.meta.filename)), purpose: 'Authenticated real local HTTP acceptance; synthetic fixture only; not native UI evidence', fixtureCasesSha256: hash(readFileSync('work/m3a/android/cases.json')), checks, passed: checks.every(c => c.passed), complete: false }, null, 2) + '\n');
+async function check(name, run) {
+  try { const evidence = await run(); checks.push({ name, passed: true, ...evidence }); report(); }
+  catch (error) { checks.push({ name, passed: false, error: error.message }); report(); throw error; }
+}
+async function request(path, query = {}, role = 'employee', options = {}) {
+  const response = await fetch(`${base}/api/hr/${path}?${new URLSearchParams({companyId: cases.companyId, ...query})}`, {
+    headers: { Origin: base, 'X-HR-Locale': options.locale ?? 'en', ...(role ? { Cookie: state.accounts[role].cookie } : {}), ...options.headers },
+    signal: AbortSignal.timeout(45000), ...(options.body ? { method: 'POST', body: options.body } : {}),
+  });
+  const text = await response.text();
+  const result = { status: response.status, bodyHash: hash(text), cache: response.headers.get('cache-control'), language: response.headers.get('content-language') };
+  assert.match(result.cache ?? '', /no-store/);
+  const data = /json/.test(response.headers.get('content-type') ?? '') ? JSON.parse(text) : text;
+  return { result, data };
+}
+await check('Unauthenticated salary read requires sign in', async () => {
+  const r = await request('payroll-settlement', { view: 'payroll', id: cases.main.payrollId, scope: 'mine' }, null);
+  assert.equal(r.result.status, 401); assert.equal(r.data.code, -1); return r.result;
+});
+for (const role of ['employee', 'hr', 'reviewer']) await check(`${role} cannot read management amounts`, async () => {
+  const r = await request('payroll-settlement', { view: 'payroll', id: cases.main.payrollId, scope: 'management' }, role);
+  assert.equal(r.result.status, 403); return r.result;
+});
+for (const role of ['employee', 'finance']) await check(`${role} own-authorized exact summary`, async () => {
+  const r = await request('payroll-settlement', { view: 'payroll', id: cases.main.payrollId, scope: role === 'employee' ? 'mine' : 'management' }, role);
+  assert.equal(r.result.status, 200); assert.equal(r.data.code, 0); const d = r.data.data;
+  assert.equal(d.totals.netCents, cases.main.netCents); assert.equal(d.mode, 'source');
+  if (role === 'employee') { assert.equal(d.managementNote, null); assert.equal(d.intent, null); assert.equal(d.sourceFingerprint, null); }
+  return r.result;
+});
+await check('Old mobile exact read matches frozen authorized amount', async () => {
+  const r = await request('mobile/payrolls', { id: cases.main.payrollId });
+  assert.equal(r.result.status, 200); assert.equal(r.data.data.total, 1); assert.equal(r.data.data.items[0].netCents, cases.main.netCents);
+  assert.equal('snapshotJson' in r.data.data.items[0], false); return r.result;
+});
+for (const [index, id] of cases.hiddenIds.entries()) {
+  for (const view of ['payroll', 'lines', 'sources', 'timeProvenances', 'timeSlices', 'payments', 'allocations']) await check(`Hidden fixture ${index + 1}: ${view} denies employee`, async () => {
+    const r = await request('payroll-settlement', { view, id, scope: 'mine' }); assert.equal(r.result.status, 404); assert.equal(r.data.code, -1); return r.result;
+  });
+  await check(`Hidden fixture ${index + 1}: old mobile count and items stay empty`, async () => {
+    const r = await request('mobile/payrolls', { id }); assert.equal(r.result.status, 200); assert.equal(r.data.data.total, 0); assert.deepEqual(r.data.data.items, []); return r.result;
+  });
+}
+await check('Published void preserves frozen amount and explicitly has no payable amount', async () => {
+  const r = await request('payroll-settlement', { view: 'payroll', id: cases.void.payrollId, scope: 'mine' });
+  assert.equal(r.result.status, 200); const d = r.data.data;
+  assert.equal(d.status, 'void'); assert.equal(d.totals.netCents, cases.void.netCents); assert.equal(d.currentPayment.status, 'not_payable'); assert.equal(d.currentPayment.outstandingCents, 0); assert.equal(d.publication.canAcknowledge, false); return r.result;
+});
+await check('Legacy source fields remain absent instead of invented', async () => {
+  const r = await request('payroll-settlement', { view: 'payroll', id: cases.legacy.payrollId, scope: 'mine' });
+  assert.equal(r.result.status, 200); const d = r.data.data;
+  assert.equal(d.mode, 'legacy_manual'); assert.equal(d.totals.netCents, cases.legacy.netCents); assert.equal(d.calculationId, null); assert.equal(d.publication, null); assert.equal(d.leaveSnapshot, null); return r.result;
+});
+await check('All employee lines are paginated once and omit private management reasons', async () => {
+  const ids = []; let total;
+  for (let page = 1; total === undefined || ids.length < total; page++) {
+    assert.ok(page < 20); const r = await request('payroll-settlement', { view: 'lines', id: cases.main.payrollId, scope: 'mine', page: String(page), pageSize: '20' }); assert.equal(r.result.status, 200);
+    total ??= r.data.data.total; assert.equal(r.data.data.total, total);
+    for (const line of r.data.data.items) { assert.equal(line.managementReason, null); ids.push(line.id); }
+  }
+  assert.ok(total >= cases.main.minimumLineRows); assert.equal(new Set(ids).size, total); return { total, pages: Math.ceil(total / 20) };
+});
+for (const role of ['employee', 'finance']) await check(`Finance print scope for ${role}`, async () => {
+  const r = await request('payslip', { id: cases.main.payrollId }, role);
+  assert.equal(r.result.status, role === 'finance' ? 200 : 403);
+  if (role === 'finance') assert.match(r.data, /<html/); return r.result;
+});
+for (const locale of ['zh', 'en']) await check(`Actionable unauthorized-publication message in ${locale}`, async () => {
+  const r = await request('payroll-settlement', { view: 'publication', id: 'synthetic-nonexistent-publication', scope: 'mine' }, 'employee', { locale });
+  assert.equal(r.result.status, 404); assert.equal(r.result.language, locale);
+  assert.equal(r.data.message, locale === 'zh' ? '找不到当前账户可读取的工资发布记录。' : 'Payroll publication not found.'); return r.result;
+});
+await check('Cross-origin mutation rejected before any policy write', async () => {
+  const r = await request('payroll-settlement', {}, 'finance', { headers: { Origin: 'https://untrusted.invalid', 'Content-Type': 'application/json' }, body: JSON.stringify({ companyId: cases.companyId, action: 'policy.save', data: {} }) });
+  assert.equal(r.result.status, 403); return r.result;
+});
+const final = JSON.parse(readFileSync(output, 'utf8')); final.complete = true; writeFileSync(output, JSON.stringify(final, null, 2) + '\n');
+console.log(JSON.stringify({ passed: final.passed, checks: checks.length, evidence: output }));

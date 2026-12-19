@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.workpasshub.android.RosterContractTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-10-28T08:27:06.195Z" hostname="DREAMEGA" time="0.75">
+  <properties/>
+  <testcase name="savedEffectiveRulePreservesCrossNightDayPatternOverride" classname="com.workpasshub.android.RosterContractTest" time="0.015"/>
+  <testcase name="unknownRecordTypesNeverBecomeLinksAndUnknownCodesStayGeneric" classname="com.workpasshub.android.RosterContractTest" time="0.002"/>
+  <testcase name="networkFailureClearsChildAndRetryUsesExactOriginalTarget" classname="com.workpasshub.android.RosterContractTest" time="0.024"/>
+  <testcase name="evidenceKindAndRosterOriginAreIndependentAndHistoricalValuesSurvive" classname="com.workpasshub.android.RosterContractTest" time="0.001"/>
+  <testcase name="sameCompanyMembershipChangeDiscardsDelayedDataAndClearsParent" classname="com.workpasshub.android.RosterContractTest" time="0.267"/>
+  <testcase name="missingHistoricalSnapshotClearsSavedDataAndDoesNotFallbackToCurrentMonth" classname="com.workpasshub.android.RosterContractTest" time="0.015"/>
+  <testcase name="exactSnapshotHasNoCurrentMonthAndRejectsAnotherPersonsRecord" classname="com.workpasshub.android.RosterContractTest" time="0.006"/>
+  <testcase name="explicitUnassignedAndConflictingSourcesDoNotProduceARule" classname="com.workpasshub.android.RosterContractTest" time="0.0"/>
+  <testcase name="wrongSavedCalculationIdPersonOrDateCannotBeDisplayed" classname="com.workpasshub.android.RosterContractTest" time="0.01"/>
+  <testcase name="unknownServerReasonCodeIsNeverDisplayedRaw" classname="com.workpasshub.android.RosterContractTest" time="0.008"/>
+  <testcase name="restrictedSourceCannotRequestDetailsOrAnyMutation" classname="com.workpasshub.android.RosterContractTest" time="0.008"/>
+  <testcase name="unauthorizedResponseClearsSessionInsteadOfLeavingHistoricalCapabilities" classname="com.workpasshub.android.RosterContractTest" time="0.007"/>
+  <testcase name="unlistedOrRestrictedHistoricalRecordsCannotMakeARequest" classname="com.workpasshub.android.RosterContractTest" time="0.038"/>
+  <testcase name="outsideScopeBlocksCurrentSourcesButHistoryRechecksIndependentAuthority" classname="com.workpasshub.android.RosterContractTest" time="0.015"/>
+  <testcase name="revokedExactSourceClearsParentAndChildDetails" classname="com.workpasshub.android.RosterContractTest" time="0.02"/>
+  <testcase name="rosterQueriesCarryExactPersonDateCompanyAndServerPagination" classname="com.workpasshub.android.RosterContractTest" time="0.005"/>
+  <testcase name="wrongPersonDayAndHistoryPayloadAreRejectedWithoutDisplayingThem" classname="com.workpasshub.android.RosterContractTest" time="0.02"/>
+  <testcase name="legacyOptionalFieldsStayUnknownWithoutInventingCurrentSource" classname="com.workpasshub.android.RosterContractTest" time="0.003"/>
+  <testcase name="companyOrUserSwitchDiscardsDelayedResponse" classname="com.workpasshub.android.RosterContractTest" time="0.225"/>
+  <testcase name="deniedCurrentDayDoesNotHideIndependentAuthorizedOldHistory" classname="com.workpasshub.android.RosterContractTest" time="0.019"/>
+  <testcase name="actualExactHistoryPreservesFreshnessAndCapabilitiesAndUsesNoMonth" classname="com.workpasshub.android.RosterContractTest" time="0.004"/>
+  <testcase name="historyRemainsReachableForExplicitUnassignedDayAndReturnsToSamePage" classname="com.workpasshub.android.RosterContractTest" time="0.02"/>
+  <testcase name="shrinkingHistoryCorrectsOutOfRangePageOnce" classname="com.workpasshub.android.RosterContractTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

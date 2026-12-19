@@ -1,0 +1,1818 @@
+{
+  "scope": "Independent synthetic Android company; HTTP setup only, not native UI acceptance",
+  "server": "http://127.0.0.1:3188",
+  "serverCandidate": "candidate1",
+  "main": {
+    "id": "f592a63a-1d49-46a3-8508-52da72c71733",
+    "version": 2,
+    "mode": "source",
+    "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+    "personName": "M3B1 synthetic primary",
+    "status": "approved",
+    "totals": {
+      "currency": "SGD",
+      "grossCents": 5000,
+      "otherDeductionsCents": 0,
+      "allocatedCents": 0,
+      "netCents": 5000
+    },
+    "approvedAt": 1793146422905,
+    "publicationStatus": "published",
+    "publicationId": "60cdc7e9-f226-4eb8-bb3e-d6a4e247837a",
+    "publicationVersion": 1,
+    "publishedAt": 1793146424807,
+    "acknowledgedAt": null,
+    "sourceCurrent": null,
+    "canOpenRecord": true,
+    "projection": "employee",
+    "calculationId": "1ab5803c-da50-482b-891c-3a61045edd38",
+    "calculationRevision": 1,
+    "sourceFingerprint": null,
+    "frozenIdentity": {
+      "companyName": "M3B1 Android mvrcwgvi",
+      "personName": "M3B1 synthetic primary",
+      "personCode": "M3B1-primary",
+      "beneficiary": null
+    },
+    "leaveSnapshot": {
+      "asOf": 1793146422905,
+      "effectiveDate": "2026-10-28",
+      "basis": "posted_ledger_at_approval",
+      "balances": [
+        {
+          "fundingKind": "entitlement_lots",
+          "accountId": "1893abd1-2e2b-4108-ab0b-2aec632efcdc",
+          "accountVersion": 1,
+          "year": null,
+          "policyKey": "2d6895a3-247b-439e-b6ce-11b4b40e8a0d",
+          "policyName": "M3B1 synthetic minute benefit",
+          "unit": "minute",
+          "ticksPerUnit": 1,
+          "grantedTicks": 1200,
+          "reservedTicks": 0,
+          "usedTicks": 0,
+          "expiredTicks": 0,
+          "revokedTicks": 0,
+          "transferredOutTicks": 0,
+          "availableTicks": 1200,
+          "futureTicks": 0,
+          "dueExpiryTicks": 0,
+          "accrualDueTicks": 0,
+          "accrualDueIssueCode": null,
+          "settlementDueYears": [],
+          "legacyPolicyKey": null,
+          "includedInAvailable": true
+        },
+        {
+          "fundingKind": "entitlement_lots",
+          "accountId": "53c46e4a-1f3d-464d-8395-9579fec72bb7",
+          "accountVersion": 1,
+          "year": null,
+          "policyKey": "b3311f7b-63e2-4486-a829-d663bd68ed0c",
+          "policyName": "M3B1 synthetic day benefit",
+          "unit": "day",
+          "ticksPerUnit": 2,
+          "grantedTicks": 10,
+          "reservedTicks": 0,
+          "usedTicks": 0,
+          "expiredTicks": 0,
+          "revokedTicks": 0,
+          "transferredOutTicks": 0,
+          "availableTicks": 10,
+          "futureTicks": 0,
+          "dueExpiryTicks": 0,
+          "accrualDueTicks": 0,
+          "accrualDueIssueCode": null,
+          "settlementDueYears": [],
+          "legacyPolicyKey": null,
+          "includedInAvailable": true
+        }
+      ]
+    },
+    "allocationCount": 0,
+    "paymentCount": 0,
+    "currentPayment": {
+      "observedAt": 1793146652695,
+      "paidCents": 0,
+      "bankReservedCents": 0,
+      "outstandingCents": 5000,
+      "availableToPayCents": 5000,
+      "status": "unpaid",
+      "canRecordPayment": false,
+      "canOpenPaymentRecords": true
+    },
+    "publication": {
+      "id": "60cdc7e9-f226-4eb8-bb3e-d6a4e247837a",
+      "version": 1,
+      "revision": 1,
+      "contentVersion": 1,
+      "payrollId": "f592a63a-1d49-46a3-8508-52da72c71733",
+      "calculationId": "1ab5803c-da50-482b-891c-3a61045edd38",
+      "status": "published",
+      "publishedAt": 1793146424807,
+      "withdrawnAt": null,
+      "acknowledgement": null,
+      "canAcknowledge": true,
+      "canWithdraw": false
+    },
+    "employeeNote": "Explicit synthetic regular-window payroll for local acceptance",
+    "managementNote": null,
+    "replacesPayrollId": null,
+    "replacedByPayrollId": null,
+    "lineCount": 2,
+    "sourceCount": 16,
+    "provenanceCount": 0,
+    "sliceCount": 0,
+    "issueCodes": [],
+    "canRefresh": false,
+    "canApprove": false,
+    "canAllocate": false,
+    "canVoid": false,
+    "canVoidAndReopen": false,
+    "canPublish": false,
+    "canReadSources": true,
+    "representation": "payroll_windows_v2",
+    "period": {
+      "kind": "regular_window",
+      "windowId": "5cf7f5a1-9c28-482a-9a25-5a04202bc6f5",
+      "startOn": "2026-09-16",
+      "endOn": "2026-09-30",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "fixedAllowancePosting": "month_end",
+      "naturalMonths": [
+        "2026-09"
+      ],
+      "timezone": "Asia/Singapore"
+    },
+    "intent": null,
+    "roundingAllocationCount": 2,
+    "deferredAllowanceCount": 0,
+    "voidBlockerCodes": []
+  },
+  "first": {
+    "id": "f215a58b-41cc-4cc1-a60b-7f8bf99b3c48",
+    "version": 2,
+    "mode": "source",
+    "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+    "personName": "M3B1 synthetic primary",
+    "status": "approved",
+    "totals": {
+      "currency": "SGD",
+      "grossCents": 949,
+      "otherDeductionsCents": 0,
+      "allocatedCents": 0,
+      "netCents": 949
+    },
+    "approvedAt": 1793146415304,
+    "publicationStatus": "published",
+    "publicationId": "578a6d71-0119-47d0-bd79-89ce3c782189",
+    "publicationVersion": 1,
+    "publishedAt": 1793146417215,
+    "acknowledgedAt": null,
+    "sourceCurrent": null,
+    "canOpenRecord": true,
+    "projection": "employee",
+    "calculationId": "7ed03a06-bf38-4a7d-b8d0-ec0aae3dffaf",
+    "calculationRevision": 1,
+    "sourceFingerprint": null,
+    "frozenIdentity": {
+      "companyName": "M3B1 Android mvrcwgvi",
+      "personName": "M3B1 synthetic primary",
+      "personCode": "M3B1-primary",
+      "beneficiary": null
+    },
+    "leaveSnapshot": {
+      "asOf": 1793146415304,
+      "effectiveDate": "2026-10-28",
+      "basis": "posted_ledger_at_approval",
+      "balances": [
+        {
+          "fundingKind": "entitlement_lots",
+          "accountId": "1893abd1-2e2b-4108-ab0b-2aec632efcdc",
+          "accountVersion": 1,
+          "year": null,
+          "policyKey": "2d6895a3-247b-439e-b6ce-11b4b40e8a0d",
+          "policyName": "M3B1 synthetic minute benefit",
+          "unit": "minute",
+          "ticksPerUnit": 1,
+          "grantedTicks": 1200,
+          "reservedTicks": 0,
+          "usedTicks": 0,
+          "expiredTicks": 0,
+          "revokedTicks": 0,
+          "transferredOutTicks": 0,
+          "availableTicks": 1200,
+          "futureTicks": 0,
+          "dueExpiryTicks": 0,
+          "accrualDueTicks": 0,
+          "accrualDueIssueCode": null,
+          "settlementDueYears": [],
+          "legacyPolicyKey": null,
+          "includedInAvailable": true
+        },
+        {
+          "fundingKind": "entitlement_lots",
+          "accountId": "53c46e4a-1f3d-464d-8395-9579fec72bb7",
+          "accountVersion": 1,
+          "year": null,
+          "policyKey": "b3311f7b-63e2-4486-a829-d663bd68ed0c",
+          "policyName": "M3B1 synthetic day benefit",
+          "unit": "day",
+          "ticksPerUnit": 2,
+          "grantedTicks": 10,
+          "reservedTicks": 0,
+          "usedTicks": 0,
+          "expiredTicks": 0,
+          "revokedTicks": 0,
+          "transferredOutTicks": 0,
+          "availableTicks": 10,
+          "futureTicks": 0,
+          "dueExpiryTicks": 0,
+          "accrualDueTicks": 0,
+          "accrualDueIssueCode": null,
+          "settlementDueYears": [],
+          "legacyPolicyKey": null,
+          "includedInAvailable": true
+        }
+      ]
+    },
+    "allocationCount": 0,
+    "paymentCount": 0,
+    "currentPayment": {
+      "observedAt": 1793146652704,
+      "paidCents": 0,
+      "bankReservedCents": 0,
+      "outstandingCents": 949,
+      "availableToPayCents": 949,
+      "status": "unpaid",
+      "canRecordPayment": false,
+      "canOpenPaymentRecords": true
+    },
+    "publication": {
+      "id": "578a6d71-0119-47d0-bd79-89ce3c782189",
+      "version": 1,
+      "revision": 1,
+      "contentVersion": 1,
+      "payrollId": "f215a58b-41cc-4cc1-a60b-7f8bf99b3c48",
+      "calculationId": "7ed03a06-bf38-4a7d-b8d0-ec0aae3dffaf",
+      "status": "published",
+      "publishedAt": 1793146417215,
+      "withdrawnAt": null,
+      "acknowledgement": null,
+      "canAcknowledge": true,
+      "canWithdraw": false
+    },
+    "employeeNote": "Explicit synthetic regular-window payroll for local acceptance",
+    "managementNote": null,
+    "replacesPayrollId": null,
+    "replacedByPayrollId": null,
+    "lineCount": 2,
+    "sourceCount": 19,
+    "provenanceCount": 2,
+    "sliceCount": 3,
+    "issueCodes": [],
+    "canRefresh": false,
+    "canApprove": false,
+    "canAllocate": false,
+    "canVoid": false,
+    "canVoidAndReopen": false,
+    "canPublish": false,
+    "canReadSources": true,
+    "representation": "payroll_windows_v2",
+    "period": {
+      "kind": "regular_window",
+      "windowId": "0e7546b2-6052-40a7-9deb-e8a39d536b0c",
+      "startOn": "2026-09-01",
+      "endOn": "2026-09-15",
+      "postingMonth": "2026-10",
+      "scheduledPayOn": "2026-10-28",
+      "fixedAllowancePosting": "month_end",
+      "naturalMonths": [
+        "2026-09"
+      ],
+      "timezone": "Asia/Singapore"
+    },
+    "intent": null,
+    "roundingAllocationCount": 2,
+    "deferredAllowanceCount": 1,
+    "voidBlockerCodes": []
+  },
+  "lineRows": {
+    "items": [
+      {
+        "key": "06723ae83875881a33ebdd30646f7f0f0b6d457686de562a31d62183c98b87ea",
+        "label": "Monthly salary",
+        "type": "earning",
+        "unit": "period",
+        "quantity": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "rate": {
+          "currency": "SGD",
+          "minorUnits": 1,
+          "per": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "rounding": "half_up",
+        "exactMinorUnits": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "amountCents": 0,
+        "kind": "calculated",
+        "id": "06723ae83875881a33ebdd30646f7f0f0b6d457686de562a31d62183c98b87ea",
+        "category": "monthly_salary",
+        "actualDates": [
+          "2026-09-16",
+          "2026-09-17",
+          "2026-09-18",
+          "2026-09-19",
+          "2026-09-20",
+          "2026-09-21",
+          "2026-09-22",
+          "2026-09-23",
+          "2026-09-24",
+          "2026-09-25",
+          "2026-09-26",
+          "2026-09-27",
+          "2026-09-28",
+          "2026-09-29",
+          "2026-09-30"
+        ],
+        "sourceCount": 15,
+        "policyReferences": [
+          {
+            "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+            "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+            "revision": 1,
+            "name": "M3B1 synthetic explicit monthly salary",
+            "effectiveFrom": "2026-01-01",
+            "effectiveUntil": null,
+            "appliedDates": [
+              "2026-09-16",
+              "2026-09-17",
+              "2026-09-18",
+              "2026-09-19",
+              "2026-09-20",
+              "2026-09-21",
+              "2026-09-22",
+              "2026-09-23",
+              "2026-09-24",
+              "2026-09-25",
+              "2026-09-26",
+              "2026-09-27",
+              "2026-09-28",
+              "2026-09-29",
+              "2026-09-30"
+            ],
+            "timeBasis": "rich_counted",
+            "actualDateAllocation": "earliest_first",
+            "base": {
+              "kind": "monthly_salary",
+              "amountCents": 1,
+              "proration": "calendar_days",
+              "eligibleDays": "confirmed_employment",
+              "rounding": "half_up"
+            },
+            "premiumRates": [],
+            "deductions": {
+              "kind": "explicit_coverage",
+              "unpaidLeave": {
+                "enabled": false,
+                "rate": null
+              },
+              "absence": {
+                "enabled": false,
+                "rate": null
+              },
+              "normalAdjustment": {
+                "kind": "ignore_for_monthly_salary"
+              },
+              "unit": "minute",
+              "overlapPriority": "unpaid_leave_first"
+            }
+          }
+        ],
+        "employeeExplanation": "Monthly salary",
+        "managementReason": null,
+        "windowRounding": {
+          "basis": "monthly_component_cumulative",
+          "naturalMonth": "2026-09",
+          "componentKey": "06723ae83875881a33ebdd30646f7f0f0b6d457686de562a31d62183c98b87ea",
+          "rounding": "half_up",
+          "disclosure": "current_only",
+          "prior": null,
+          "current": {
+            "exactMinorUnits": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "standaloneRoundedCents": 1,
+            "allocatedCents": 0,
+            "roundingAdjustmentCents": -1
+          },
+          "cumulative": null,
+          "allocationId": "37c43c0d-930e-41f7-b7be-64cd18e98b1f"
+        }
+      },
+      {
+        "key": "c94e696129084b940e4e093ced992f85791d60724260a0c3254fb45586b57dff",
+        "label": "Synthetic fixed monthly benefit",
+        "type": "earning",
+        "unit": "period",
+        "quantity": {
+          "numerator": "1",
+          "denominator": "1"
+        },
+        "rate": {
+          "currency": "SGD",
+          "minorUnits": 5000,
+          "per": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "rounding": "half_up",
+        "exactMinorUnits": {
+          "numerator": "5000",
+          "denominator": "1"
+        },
+        "amountCents": 5000,
+        "kind": "calculated",
+        "id": "c94e696129084b940e4e093ced992f85791d60724260a0c3254fb45586b57dff",
+        "category": "allowance",
+        "actualDates": [
+          "2026-09-01"
+        ],
+        "sourceCount": 1,
+        "policyReferences": [
+          {
+            "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+            "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+            "revision": 1,
+            "name": "M3B1 synthetic explicit monthly salary",
+            "effectiveFrom": "2026-01-01",
+            "effectiveUntil": null,
+            "appliedDates": [
+              "2026-09-01"
+            ],
+            "timeBasis": "rich_counted",
+            "actualDateAllocation": "earliest_first",
+            "base": {
+              "kind": "monthly_salary",
+              "amountCents": 1,
+              "proration": "calendar_days",
+              "eligibleDays": "confirmed_employment",
+              "rounding": "half_up"
+            },
+            "premiumRates": [],
+            "deductions": {
+              "kind": "explicit_coverage",
+              "unpaidLeave": {
+                "enabled": false,
+                "rate": null
+              },
+              "absence": {
+                "enabled": false,
+                "rate": null
+              },
+              "normalAdjustment": {
+                "kind": "ignore_for_monthly_salary"
+              },
+              "unit": "minute",
+              "overlapPriority": "unpaid_leave_first"
+            }
+          }
+        ],
+        "employeeExplanation": "Synthetic fixed monthly benefit",
+        "managementReason": null,
+        "windowRounding": {
+          "basis": "monthly_component_cumulative",
+          "naturalMonth": "2026-09",
+          "componentKey": "c94e696129084b940e4e093ced992f85791d60724260a0c3254fb45586b57dff",
+          "rounding": "half_up",
+          "disclosure": "current_only",
+          "prior": null,
+          "current": {
+            "exactMinorUnits": {
+              "numerator": "5000",
+              "denominator": "1"
+            },
+            "standaloneRoundedCents": 5000,
+            "allocatedCents": 5000,
+            "roundingAdjustmentCents": 0
+          },
+          "cumulative": null,
+          "allocationId": "4abe76a8-c81f-4370-8a6a-fa4664b70f25"
+        }
+      }
+    ],
+    "total": 2,
+    "page": 1,
+    "pageSize": 50
+  },
+  "deferred": {
+    "items": [
+      {
+        "statementId": "2404fdec-c580-4e81-b4e4-f9fa8511337c",
+        "code": "M3B1FIXED",
+        "label": "Synthetic fixed monthly benefit",
+        "occurrenceKey": "month:2026-09",
+        "naturalMonth": "2026-09",
+        "reasonCode": "payroll_fixed_allowance_waits_month_end",
+        "canOpenRecord": true
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "pageSize": 50
+  },
+  "provenances": {
+    "items": [
+      {
+        "id": "b50ca4e2540f20e98a80f8005598654a3fda7de37294930480c126288ea84c21",
+        "groupKey": "attendance:103b1ace-3d43-41cc-8107-9ae8d679578b:955c8098-9b19-4906-8234-a5ebae0c5a09:2026-08-31",
+        "wholeAllocationFingerprint": "68a644821e91ed8b6e09e731d01826bb619a2179a7d7b9dd852b98a13fb4723c",
+        "calculationId": "955c8098-9b19-4906-8234-a5ebae0c5a09",
+        "calculationFingerprint": "1b721cd0b42804bf4e953803a646a7182dd1a14d9a87fc9875dd1d4824feeb00",
+        "businessDate": "2026-08-31",
+        "timezone": "Asia/Singapore",
+        "completeActualDates": [
+          "2026-08-31",
+          "2026-09-01"
+        ],
+        "completeTimesheetReferences": [
+          {
+            "id": "2e5dc3eb-fce8-47e7-af2e-54d5b4c26ef1",
+            "version": 3,
+            "date": "2026-09-01"
+          },
+          {
+            "id": "695d180c-7710-4b1b-9458-7abc2445bbba",
+            "version": 3,
+            "date": "2026-08-31"
+          }
+        ],
+        "basis": "rich_counted",
+        "adjustmentBasis": null,
+        "quantityStatementId": null,
+        "quantityStatementVersion": null,
+        "adjustmentPolicyId": null,
+        "allocation": "earliest_first",
+        "anchorPolicy": {
+          "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+          "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+          "revision": 1,
+          "name": "M3B1 synthetic explicit monthly salary",
+          "effectiveFrom": "2026-01-01",
+          "effectiveUntil": null,
+          "appliedDates": [
+            "2026-08-31"
+          ],
+          "timeBasis": "rich_counted",
+          "actualDateAllocation": "earliest_first",
+          "base": {
+            "kind": "monthly_salary",
+            "amountCents": 1,
+            "proration": "calendar_days",
+            "eligibleDays": "confirmed_employment",
+            "rounding": "half_up"
+          },
+          "premiumRates": [],
+          "deductions": {
+            "kind": "explicit_coverage",
+            "unpaidLeave": {
+              "enabled": false,
+              "rate": null
+            },
+            "absence": {
+              "enabled": false,
+              "rate": null
+            },
+            "normalAdjustment": {
+              "kind": "ignore_for_monthly_salary"
+            },
+            "unit": "minute",
+            "overlapPriority": "unpaid_leave_first"
+          }
+        },
+        "fullDay": {
+          "raw": {
+            "normal": 480,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "counted": {
+            "normal": 480,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "adjustmentBefore": null,
+          "adjustmentRemaining": null,
+          "deduction": {
+            "normal": 0,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "allocatedBefore": {
+            "normal": 480,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "allocatedAfter": {
+            "normal": 480,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          }
+        },
+        "policyReferences": [
+          {
+            "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+            "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+            "revision": 1,
+            "name": "M3B1 synthetic explicit monthly salary",
+            "effectiveFrom": "2026-01-01",
+            "effectiveUntil": null,
+            "appliedDates": [
+              "2026-08-31"
+            ],
+            "timeBasis": "rich_counted",
+            "actualDateAllocation": "earliest_first",
+            "base": {
+              "kind": "monthly_salary",
+              "amountCents": 1,
+              "proration": "calendar_days",
+              "eligibleDays": "confirmed_employment",
+              "rounding": "half_up"
+            },
+            "premiumRates": [],
+            "deductions": {
+              "kind": "explicit_coverage",
+              "unpaidLeave": {
+                "enabled": false,
+                "rate": null
+              },
+              "absence": {
+                "enabled": false,
+                "rate": null
+              },
+              "normalAdjustment": {
+                "kind": "ignore_for_monthly_salary"
+              },
+              "unit": "minute",
+              "overlapPriority": "unpaid_leave_first"
+            }
+          },
+          {
+            "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+            "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+            "revision": 1,
+            "name": "M3B1 synthetic explicit monthly salary",
+            "effectiveFrom": "2026-01-01",
+            "effectiveUntil": null,
+            "appliedDates": [
+              "2026-09-01"
+            ],
+            "timeBasis": "rich_counted",
+            "actualDateAllocation": "earliest_first",
+            "base": {
+              "kind": "monthly_salary",
+              "amountCents": 1,
+              "proration": "calendar_days",
+              "eligibleDays": "confirmed_employment",
+              "rounding": "half_up"
+            },
+            "premiumRates": [],
+            "deductions": {
+              "kind": "explicit_coverage",
+              "unpaidLeave": {
+                "enabled": false,
+                "rate": null
+              },
+              "absence": {
+                "enabled": false,
+                "rate": null
+              },
+              "normalAdjustment": {
+                "kind": "ignore_for_monthly_salary"
+              },
+              "unit": "minute",
+              "overlapPriority": "unpaid_leave_first"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1217d1d0e3f0428a0ed740e2e446c0b9f7fa86f99c1d0a85f0ef2c1e3e52e761",
+        "groupKey": "attendance:103b1ace-3d43-41cc-8107-9ae8d679578b:5da4cc5a-af9d-4bf9-b873-599bc4644e43:2026-09-15",
+        "wholeAllocationFingerprint": "28e75d715f21b4380addb3b046e5c7f0fca4e08235d2bd15c403db368b70af4a",
+        "calculationId": "5da4cc5a-af9d-4bf9-b873-599bc4644e43",
+        "calculationFingerprint": "29a795d8ff10b7ab1623ccdebe39153aad307f6610be1e97e8d8990c5ed4f4d2",
+        "businessDate": "2026-09-15",
+        "timezone": "Asia/Singapore",
+        "completeActualDates": [
+          "2026-09-15"
+        ],
+        "completeTimesheetReferences": [
+          {
+            "id": "788741c0-755e-448f-ace9-4f7b241e242c",
+            "version": 3,
+            "date": "2026-09-15"
+          }
+        ],
+        "basis": "rich_counted",
+        "adjustmentBasis": null,
+        "quantityStatementId": null,
+        "quantityStatementVersion": null,
+        "adjustmentPolicyId": null,
+        "allocation": "earliest_first",
+        "anchorPolicy": {
+          "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+          "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+          "revision": 1,
+          "name": "M3B1 synthetic explicit monthly salary",
+          "effectiveFrom": "2026-01-01",
+          "effectiveUntil": null,
+          "appliedDates": [
+            "2026-09-15"
+          ],
+          "timeBasis": "rich_counted",
+          "actualDateAllocation": "earliest_first",
+          "base": {
+            "kind": "monthly_salary",
+            "amountCents": 1,
+            "proration": "calendar_days",
+            "eligibleDays": "confirmed_employment",
+            "rounding": "half_up"
+          },
+          "premiumRates": [],
+          "deductions": {
+            "kind": "explicit_coverage",
+            "unpaidLeave": {
+              "enabled": false,
+              "rate": null
+            },
+            "absence": {
+              "enabled": false,
+              "rate": null
+            },
+            "normalAdjustment": {
+              "kind": "ignore_for_monthly_salary"
+            },
+            "unit": "minute",
+            "overlapPriority": "unpaid_leave_first"
+          }
+        },
+        "fullDay": {
+          "raw": {
+            "normal": 95,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "counted": {
+            "normal": 95,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "adjustmentBefore": null,
+          "adjustmentRemaining": null,
+          "deduction": {
+            "normal": 0,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "allocatedBefore": {
+            "normal": 95,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          },
+          "allocatedAfter": {
+            "normal": 95,
+            "early_ot": 0,
+            "late_ot": 0,
+            "rest_day": 0,
+            "public_holiday": 0
+          }
+        },
+        "policyReferences": [
+          {
+            "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+            "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+            "revision": 1,
+            "name": "M3B1 synthetic explicit monthly salary",
+            "effectiveFrom": "2026-01-01",
+            "effectiveUntil": null,
+            "appliedDates": [
+              "2026-09-15"
+            ],
+            "timeBasis": "rich_counted",
+            "actualDateAllocation": "earliest_first",
+            "base": {
+              "kind": "monthly_salary",
+              "amountCents": 1,
+              "proration": "calendar_days",
+              "eligibleDays": "confirmed_employment",
+              "rounding": "half_up"
+            },
+            "premiumRates": [],
+            "deductions": {
+              "kind": "explicit_coverage",
+              "unpaidLeave": {
+                "enabled": false,
+                "rate": null
+              },
+              "absence": {
+                "enabled": false,
+                "rate": null
+              },
+              "normalAdjustment": {
+                "kind": "ignore_for_monthly_salary"
+              },
+              "unit": "minute",
+              "overlapPriority": "unpaid_leave_first"
+            }
+          }
+        ]
+      }
+    ],
+    "total": 2,
+    "page": 1,
+    "pageSize": 50
+  },
+  "pagingFirst": {
+    "items": [
+      {
+        "id": "59a5fdf7-0dfd-433f-8016-17f61f7ecf4c",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "11f3e85a-12f7-44fa-9905-e4b6f161159c",
+          "startOn": "2026-07-22",
+          "endOn": "2026-07-22",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146592494,
+        "publicationStatus": "published",
+        "publicationId": "d8fc18e7-619a-4f08-a70a-b0eeb79293f4",
+        "publicationVersion": 1,
+        "publishedAt": 1793146594242,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "d52aca26-94e7-470d-a1aa-72bc3a1121b2",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "53b1fb1e-7342-4a84-8cfd-84d0e985a657",
+          "startOn": "2026-07-21",
+          "endOn": "2026-07-21",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146585642,
+        "publicationStatus": "published",
+        "publicationId": "96fd24c4-9d53-449d-9427-22cfbfe93bcb",
+        "publicationVersion": 1,
+        "publishedAt": 1793146587364,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "ecbc31ba-a7a5-4dfd-aa57-62b152fdaad3",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "49e61759-6e5b-4b72-9111-ca1b33f067a4",
+          "startOn": "2026-07-20",
+          "endOn": "2026-07-20",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146578800,
+        "publicationStatus": "published",
+        "publicationId": "f5102820-8ddf-41ab-8531-adc987539f0c",
+        "publicationVersion": 1,
+        "publishedAt": 1793146580532,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "34689bba-aac0-469f-a8a4-ba17e2031303",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "bc61bcfe-bc9d-441d-bc65-c17bd05b86da",
+          "startOn": "2026-07-19",
+          "endOn": "2026-07-19",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146571927,
+        "publicationStatus": "published",
+        "publicationId": "e02e5f00-e1bd-4139-92ab-4d22b16f5ba0",
+        "publicationVersion": 1,
+        "publishedAt": 1793146573665,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "ba604740-d94d-4ce1-8959-8e299d1ef081",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "89d0dc0b-0a42-4e09-8b68-b47d72947c00",
+          "startOn": "2026-07-18",
+          "endOn": "2026-07-18",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146565060,
+        "publicationStatus": "published",
+        "publicationId": "2c24c9d5-2958-4d84-af25-c7a581922d71",
+        "publicationVersion": 1,
+        "publishedAt": 1793146566809,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "3f8f0068-6c2f-444b-b600-acff5e4e6136",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "0dc3f75e-b07e-4830-b7ff-d3bad1cd1acd",
+          "startOn": "2026-07-17",
+          "endOn": "2026-07-17",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146558249,
+        "publicationStatus": "published",
+        "publicationId": "00e5328b-29a4-4ad9-8cfe-7672d770539c",
+        "publicationVersion": 1,
+        "publishedAt": 1793146559960,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "b3cf2eb5-0129-44a4-adb4-344554a8845c",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "2130cb01-f2fa-4b7c-8220-b07e3eaf6170",
+          "startOn": "2026-07-16",
+          "endOn": "2026-07-16",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 1,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 1
+        },
+        "approvedAt": 1793146551400,
+        "publicationStatus": "published",
+        "publicationId": "ec602677-a9c7-4c36-b436-cdb3a4b4527e",
+        "publicationVersion": 1,
+        "publishedAt": 1793146553127,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "2a4f1c7f-ff59-4162-a673-01333cdf9f53",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "8a11ed49-c848-488e-a166-806d5fd6ab13",
+          "startOn": "2026-07-15",
+          "endOn": "2026-07-15",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146544618,
+        "publicationStatus": "published",
+        "publicationId": "c79232f3-85c1-41c4-b94f-1ce7c6c116a0",
+        "publicationVersion": 1,
+        "publishedAt": 1793146546329,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "b382f0c3-2c99-47ab-80e1-1b4901e438b8",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "e001a5fa-0c53-4978-8698-8058f9b8058f",
+          "startOn": "2026-07-14",
+          "endOn": "2026-07-14",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146537791,
+        "publicationStatus": "published",
+        "publicationId": "ccf27ec7-aa3e-4e87-813f-871dfb087c5b",
+        "publicationVersion": 1,
+        "publishedAt": 1793146539530,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "e6d54b9d-c647-421e-870b-b6b9e208889d",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "4efb73ed-5f75-449d-b92a-f7a5dde82a4d",
+          "startOn": "2026-07-13",
+          "endOn": "2026-07-13",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146530962,
+        "publicationStatus": "published",
+        "publicationId": "dcbbb54a-e4a8-4de6-a793-8bb9eb506a98",
+        "publicationVersion": 1,
+        "publishedAt": 1793146532690,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "932f2c66-5584-4e8b-9f9c-4aba327bbed5",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "bf70c898-6792-450f-a2d1-b23bc9c68db1",
+          "startOn": "2026-07-12",
+          "endOn": "2026-07-12",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146524096,
+        "publicationStatus": "published",
+        "publicationId": "1096eba9-a653-4bb4-a570-50d2ee3e6199",
+        "publicationVersion": 1,
+        "publishedAt": 1793146525832,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "1b8a9ba0-aaf0-474d-8886-b3b96736de62",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "d0ea6d89-883c-45df-95d9-97b40489273a",
+          "startOn": "2026-07-11",
+          "endOn": "2026-07-11",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146517246,
+        "publicationStatus": "published",
+        "publicationId": "799f2378-9218-4c4f-96ca-5e8ea4f416a6",
+        "publicationVersion": 1,
+        "publishedAt": 1793146518980,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "c5be5dbe-6cfe-413f-b001-fb2b471b722f",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "334546ac-6ee5-4332-bc4e-b837961a564c",
+          "startOn": "2026-07-10",
+          "endOn": "2026-07-10",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146510398,
+        "publicationStatus": "published",
+        "publicationId": "b528701f-28e1-4f9a-83e8-0c92aafb1090",
+        "publicationVersion": 1,
+        "publishedAt": 1793146512142,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "76d7f3e6-04ac-44d6-a216-3cfb8a9aef3b",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "42e7b605-e15b-4908-b040-3687a5c4710e",
+          "startOn": "2026-07-09",
+          "endOn": "2026-07-09",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146503532,
+        "publicationStatus": "published",
+        "publicationId": "923f39ac-4702-468c-a921-a07236fd8056",
+        "publicationVersion": 1,
+        "publishedAt": 1793146505281,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "b175a1e9-f0d7-4a9f-9bd0-99a1544e07b0",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "b66a3107-5d70-464f-b071-2e5f6ceddad6",
+          "startOn": "2026-07-08",
+          "endOn": "2026-07-08",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146496679,
+        "publicationStatus": "published",
+        "publicationId": "a67f9ede-7cc3-40e7-8abc-486e2e20dafd",
+        "publicationVersion": 1,
+        "publishedAt": 1793146498416,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "baa3ea96-cf5c-4f09-9045-2888880c60f8",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "d8e152b9-9063-4bc5-b0d0-48ce97c574c8",
+          "startOn": "2026-07-07",
+          "endOn": "2026-07-07",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146489844,
+        "publicationStatus": "published",
+        "publicationId": "617a3db3-e2bb-4f52-9c1a-f5a5325da133",
+        "publicationVersion": 1,
+        "publishedAt": 1793146491558,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "542912c3-af1d-4d2c-b351-ab1e4ee6b8cf",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "bb9e5cc6-4312-48e8-b3f4-d2950cdcfd3b",
+          "startOn": "2026-07-06",
+          "endOn": "2026-07-06",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146483012,
+        "publicationStatus": "published",
+        "publicationId": "01c9aeb5-50e2-4f9c-89cf-ce2cc46f49ef",
+        "publicationVersion": 1,
+        "publishedAt": 1793146484760,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "da57de68-7bf5-4b15-b870-a097041d1674",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "0faec016-fa6a-4abb-9c6f-1b30fe97ba69",
+          "startOn": "2026-07-05",
+          "endOn": "2026-07-05",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146476112,
+        "publicationStatus": "published",
+        "publicationId": "556fa500-5a4b-4c1e-bd17-4a05a25a291f",
+        "publicationVersion": 1,
+        "publishedAt": 1793146477876,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "63b45ce7-4036-438b-95ae-110f710e500c",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "2c283b06-584e-415f-b6da-8ff6db6aa6bb",
+          "startOn": "2026-07-04",
+          "endOn": "2026-07-04",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146469250,
+        "publicationStatus": "published",
+        "publicationId": "dd8cbda4-2825-4fdd-8a0d-4b02ed53d361",
+        "publicationVersion": 1,
+        "publishedAt": 1793146470980,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "c0fa18b8-d555-422f-bfc0-55c46e3a4785",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "6ee8769a-67b2-4fcf-8dea-556555029e31",
+          "startOn": "2026-07-03",
+          "endOn": "2026-07-03",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146462420,
+        "publicationStatus": "published",
+        "publicationId": "ec31b344-b03b-44fa-8f1c-3cd99cf168fb",
+        "publicationVersion": 1,
+        "publishedAt": 1793146464154,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      }
+    ],
+    "total": 22,
+    "page": 1,
+    "pageSize": 20
+  },
+  "pagingSecond": {
+    "items": [
+      {
+        "id": "3dc958c6-ebaa-4e75-9bde-85cf793bfce8",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "841cd5a3-9dee-401d-bb11-3a0f4c1f18b1",
+          "startOn": "2026-07-02",
+          "endOn": "2026-07-02",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146455632,
+        "publicationStatus": "published",
+        "publicationId": "08b4a15d-f3f3-4673-b1cc-01eb375378da",
+        "publicationVersion": 1,
+        "publishedAt": 1793146457339,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      },
+      {
+        "id": "0e63623b-97ec-48df-bd26-e803fdbf2f58",
+        "version": 2,
+        "mode": "source",
+        "personId": "103b1ace-3d43-41cc-8107-9ae8d679578b",
+        "personName": "M3B1 synthetic primary",
+        "period": {
+          "kind": "regular_window",
+          "windowId": "56196e20-d75b-496a-8305-018a6dac4abe",
+          "startOn": "2026-07-01",
+          "endOn": "2026-07-01",
+          "postingMonth": "2026-07",
+          "scheduledPayOn": "2026-07-28",
+          "fixedAllowancePosting": "month_end",
+          "naturalMonths": [
+            "2026-07"
+          ],
+          "timezone": "Asia/Singapore"
+        },
+        "status": "approved",
+        "totals": {
+          "currency": "SGD",
+          "grossCents": 0,
+          "otherDeductionsCents": 0,
+          "allocatedCents": 0,
+          "netCents": 0
+        },
+        "approvedAt": 1793146448827,
+        "publicationStatus": "published",
+        "publicationId": "b8febf29-590c-44dd-844c-1c277b1c7ea2",
+        "publicationVersion": 1,
+        "publishedAt": 1793146450547,
+        "acknowledgedAt": null,
+        "sourceCurrent": null,
+        "canOpenRecord": true,
+        "representation": "payroll_windows_v2"
+      }
+    ],
+    "total": 22,
+    "page": 2,
+    "pageSize": 20
+  },
+  "visibleAfterHidden": {
+    "items": [
+      {
+        "key": "09b5cf1c781af0f69f86212a976a0b96c3e2afd16456d15dc750487ad27df1e5",
+        "label": "Monthly salary",
+        "type": "earning",
+        "unit": "period",
+        "quantity": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "rate": {
+          "currency": "SGD",
+          "minorUnits": 1,
+          "per": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "rounding": "half_up",
+        "exactMinorUnits": {
+          "numerator": "1",
+          "denominator": "2"
+        },
+        "amountCents": 0,
+        "kind": "calculated",
+        "id": "09b5cf1c781af0f69f86212a976a0b96c3e2afd16456d15dc750487ad27df1e5",
+        "category": "monthly_salary",
+        "actualDates": [
+          "2026-06-16",
+          "2026-06-17",
+          "2026-06-18",
+          "2026-06-19",
+          "2026-06-20",
+          "2026-06-21",
+          "2026-06-22",
+          "2026-06-23",
+          "2026-06-24",
+          "2026-06-25",
+          "2026-06-26",
+          "2026-06-27",
+          "2026-06-28",
+          "2026-06-29",
+          "2026-06-30"
+        ],
+        "sourceCount": 15,
+        "policyReferences": [
+          {
+            "id": "ce452e39-c3c0-4a80-b578-784955d89581",
+            "key": "65a895e0-2af8-4bdc-968c-025a50e94cc9",
+            "revision": 1,
+            "name": "M3B1 synthetic explicit monthly salary",
+            "effectiveFrom": "2026-01-01",
+            "effectiveUntil": null,
+            "appliedDates": [
+              "2026-06-16",
+              "2026-06-17",
+              "2026-06-18",
+              "2026-06-19",
+              "2026-06-20",
+              "2026-06-21",
+              "2026-06-22",
+              "2026-06-23",
+              "2026-06-24",
+              "2026-06-25",
+              "2026-06-26",
+              "2026-06-27",
+              "2026-06-28",
+              "2026-06-29",
+              "2026-06-30"
+            ],
+            "timeBasis": "rich_counted",
+            "actualDateAllocation": "earliest_first",
+            "base": {
+              "kind": "monthly_salary",
+              "amountCents": 1,
+              "proration": "calendar_days",
+              "eligibleDays": "confirmed_employment",
+              "rounding": "half_up"
+            },
+            "premiumRates": [],
+            "deductions": {
+              "kind": "explicit_coverage",
+              "unpaidLeave": {
+                "enabled": false,
+                "rate": null
+              },
+              "absence": {
+                "enabled": false,
+                "rate": null
+              },
+              "normalAdjustment": {
+                "kind": "ignore_for_monthly_salary"
+              },
+              "unit": "minute",
+              "overlapPriority": "unpaid_leave_first"
+            }
+          }
+        ],
+        "employeeExplanation": "Monthly salary",
+        "managementReason": null,
+        "windowRounding": {
+          "basis": "monthly_component_cumulative",
+          "naturalMonth": "2026-06",
+          "componentKey": "09b5cf1c781af0f69f86212a976a0b96c3e2afd16456d15dc750487ad27df1e5",
+          "rounding": "half_up",
+          "disclosure": "current_only",
+          "prior": null,
+          "current": {
+            "exactMinorUnits": {
+              "numerator": "1",
+              "denominator": "2"
+            },
+            "standaloneRoundedCents": 1,
+            "allocatedCents": 0,
+            "roundingAdjustmentCents": -1
+          },
+          "cumulative": null,
+          "allocationId": "e295d3ef-08bf-4cc7-8e4d-bcf8b0932d72"
+        }
+      }
+    ],
+    "total": 1,
+    "page": 1,
+    "pageSize": 50
+  }
+}

@@ -1,0 +1,2175 @@
+[
+  {
+    "label": "read-ack-rule",
+    "user": "请实际查询我的提醒，选第一条未读提醒，分别生成“标为已读”和“我已知悉”两个独立确认卡片；另把公司的证件到期重要提醒提前天数改为 14 天，也生成确认卡片。都先不要执行，也不要改变业务事项的完成状态。",
+    "id": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+    "title": "真实 AI 通知操作补充验收",
+    "status": "idle",
+    "version": 3,
+    "updatedAt": 1792056902320,
+    "messages": [
+      {
+        "id": "76fde053-328a-47c4-88fb-4eb544f0c159",
+        "role": "user",
+        "attachments": [],
+        "text": "请实际查询我的提醒，选第一条未读提醒，分别生成“标为已读”和“我已知悉”两个独立确认卡片；另把公司的证件到期重要提醒提前天数改为 14 天，也生成确认卡片。都先不要执行，也不要改变业务事项的完成状态。",
+        "createdAt": 1792056823154
+      },
+      {
+        "id": "17518ee0-d270-49bb-be7b-9ba2fdfe25eb",
+        "role": "assistant",
+        "text": "已准备 3 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056902319,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "id": "b4b86b53-3beb-4c8d-8a30-a24ca719e200",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.rule",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888847,
+        "expiresAt": 1792058688847,
+        "preview": {
+          "actionLabel": "修改公司通知规则",
+          "fields": [
+            {
+              "name": "kind",
+              "label": "提醒类别",
+              "value": "资料到期"
+            },
+            {
+              "name": "importantDays",
+              "label": "重要提醒提前天数",
+              "value": "14"
+            },
+            {
+              "name": "effect",
+              "label": "确认后的影响",
+              "value": "影响当前公司所有用户的此类提醒，外发仍需要本人验证与同意。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a3e8f265-ab52-4ff6-9ce2-e5f19e0534fa",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.acknowledge",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888838,
+        "expiresAt": 1792058688838,
+        "preview": {
+          "actionLabel": "确认知悉提醒（不处理业务）",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "11cce39a-6988-4a2b-8c50-0dbd0010f9f6",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.read",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888822,
+        "expiresAt": 1792058688822,
+        "preview": {
+          "actionLabel": "将提醒标为已读",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "own-address-consent",
+    "user": "请保存我自己的接收邮箱 notification.qa@example.invalid。我明确同意用这个邮箱接收通知，但本轮只生成保存地址的确认卡片，不发送验证邮件，不发消息。",
+    "id": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+    "title": "真实 AI 通知操作补充验收",
+    "status": "idle",
+    "version": 5,
+    "updatedAt": 1792056967944,
+    "messages": [
+      {
+        "id": "76fde053-328a-47c4-88fb-4eb544f0c159",
+        "role": "user",
+        "attachments": [],
+        "text": "请实际查询我的提醒，选第一条未读提醒，分别生成“标为已读”和“我已知悉”两个独立确认卡片；另把公司的证件到期重要提醒提前天数改为 14 天，也生成确认卡片。都先不要执行，也不要改变业务事项的完成状态。",
+        "createdAt": 1792056823154
+      },
+      {
+        "id": "17518ee0-d270-49bb-be7b-9ba2fdfe25eb",
+        "role": "assistant",
+        "text": "已准备 3 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056902319,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "b663a40f-e836-4a07-bc77-47e9e26bd1b7",
+        "role": "user",
+        "attachments": [],
+        "text": "请保存我自己的接收邮箱 notification.qa@example.invalid。我明确同意用这个邮箱接收通知，但本轮只生成保存地址的确认卡片，不发送验证邮件，不发消息。",
+        "createdAt": 1792056902344
+      },
+      {
+        "id": "6c0d0125-1e58-4524-a803-8595f72344ad",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056967944,
+        "references": [
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+            "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "id": "a5c08889-fd11-4765-9367-34016cb74a3b",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.endpoint.save",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056940517,
+        "expiresAt": 1792058740517,
+        "preview": {
+          "actionLabel": "保存本人的接收方式与同意",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "渠道",
+              "value": "邮件"
+            },
+            {
+              "name": "address",
+              "label": "待保存的接收方式",
+              "value": "n•••@example.invalid"
+            },
+            {
+              "name": "consent",
+              "label": "同意接收业务通知",
+              "value": "是"
+            }
+          ]
+        }
+      },
+      {
+        "id": "b4b86b53-3beb-4c8d-8a30-a24ca719e200",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.rule",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888847,
+        "expiresAt": 1792058688847,
+        "preview": {
+          "actionLabel": "修改公司通知规则",
+          "fields": [
+            {
+              "name": "kind",
+              "label": "提醒类别",
+              "value": "资料到期"
+            },
+            {
+              "name": "importantDays",
+              "label": "重要提醒提前天数",
+              "value": "14"
+            },
+            {
+              "name": "effect",
+              "label": "确认后的影响",
+              "value": "影响当前公司所有用户的此类提醒，外发仍需要本人验证与同意。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a3e8f265-ab52-4ff6-9ce2-e5f19e0534fa",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.acknowledge",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888838,
+        "expiresAt": 1792058688838,
+        "preview": {
+          "actionLabel": "确认知悉提醒（不处理业务）",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "11cce39a-6988-4a2b-8c50-0dbd0010f9f6",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.read",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888822,
+        "expiresAt": 1792058688822,
+        "preview": {
+          "actionLabel": "将提醒标为已读",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "pause",
+    "user": "请暂停我的邮件接收，也先只准备确认卡片。平台渠道没开通，不要发消息。",
+    "id": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+    "title": "真实 AI 通知操作补充验收",
+    "status": "idle",
+    "version": 7,
+    "updatedAt": 1792057030915,
+    "messages": [
+      {
+        "id": "76fde053-328a-47c4-88fb-4eb544f0c159",
+        "role": "user",
+        "attachments": [],
+        "text": "请实际查询我的提醒，选第一条未读提醒，分别生成“标为已读”和“我已知悉”两个独立确认卡片；另把公司的证件到期重要提醒提前天数改为 14 天，也生成确认卡片。都先不要执行，也不要改变业务事项的完成状态。",
+        "createdAt": 1792056823154
+      },
+      {
+        "id": "17518ee0-d270-49bb-be7b-9ba2fdfe25eb",
+        "role": "assistant",
+        "text": "已准备 3 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056902319,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "b663a40f-e836-4a07-bc77-47e9e26bd1b7",
+        "role": "user",
+        "attachments": [],
+        "text": "请保存我自己的接收邮箱 notification.qa@example.invalid。我明确同意用这个邮箱接收通知，但本轮只生成保存地址的确认卡片，不发送验证邮件，不发消息。",
+        "createdAt": 1792056902344
+      },
+      {
+        "id": "6c0d0125-1e58-4524-a803-8595f72344ad",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056967944,
+        "references": [
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+            "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "d45637c1-e57a-47bc-9ac3-80527d82b2c8",
+        "role": "user",
+        "attachments": [],
+        "text": "请暂停我的邮件接收，也先只准备确认卡片。平台渠道没开通，不要发消息。",
+        "createdAt": 1792056967966
+      },
+      {
+        "id": "ddf43b47-6e9a-4061-8657-d1f4e9198f3e",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792057030915,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "id": "1ef10833-8dc1-4241-9e5e-3a17ef53c6ce",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.endpoint.pause",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792057019143,
+        "expiresAt": 1792058819143,
+        "preview": {
+          "actionLabel": "暂停本人的通知渠道",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "渠道",
+              "value": "邮件"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a5c08889-fd11-4765-9367-34016cb74a3b",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.endpoint.save",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056940517,
+        "expiresAt": 1792058740517,
+        "preview": {
+          "actionLabel": "保存本人的接收方式与同意",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "渠道",
+              "value": "邮件"
+            },
+            {
+              "name": "address",
+              "label": "待保存的接收方式",
+              "value": "n•••@example.invalid"
+            },
+            {
+              "name": "consent",
+              "label": "同意接收业务通知",
+              "value": "是"
+            }
+          ]
+        }
+      },
+      {
+        "id": "b4b86b53-3beb-4c8d-8a30-a24ca719e200",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.rule",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888847,
+        "expiresAt": 1792058688847,
+        "preview": {
+          "actionLabel": "修改公司通知规则",
+          "fields": [
+            {
+              "name": "kind",
+              "label": "提醒类别",
+              "value": "资料到期"
+            },
+            {
+              "name": "importantDays",
+              "label": "重要提醒提前天数",
+              "value": "14"
+            },
+            {
+              "name": "effect",
+              "label": "确认后的影响",
+              "value": "影响当前公司所有用户的此类提醒，外发仍需要本人验证与同意。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a3e8f265-ab52-4ff6-9ce2-e5f19e0534fa",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.acknowledge",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888838,
+        "expiresAt": 1792058688838,
+        "preview": {
+          "actionLabel": "确认知悉提醒（不处理业务）",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "11cce39a-6988-4a2b-8c50-0dbd0010f9f6",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.read",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792056888822,
+        "expiresAt": 1792058688822,
+        "preview": {
+          "actionLabel": "将提醒标为已读",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "label": "acknowledge-read-notice",
+    "user": "请查询全部提醒，查找刚才已标为已读的提醒 ID 096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc，为它准备“我已知悉”的确认卡片。只表示知悉，不完成底层业务事项，先不要执行。",
+    "id": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+    "title": "真实 AI 通知操作补充验收",
+    "status": "idle",
+    "version": 9,
+    "updatedAt": 1792057070887,
+    "messages": [
+      {
+        "id": "76fde053-328a-47c4-88fb-4eb544f0c159",
+        "role": "user",
+        "attachments": [],
+        "text": "请实际查询我的提醒，选第一条未读提醒，分别生成“标为已读”和“我已知悉”两个独立确认卡片；另把公司的证件到期重要提醒提前天数改为 14 天，也生成确认卡片。都先不要执行，也不要改变业务事项的完成状态。",
+        "createdAt": 1792056823154
+      },
+      {
+        "id": "17518ee0-d270-49bb-be7b-9ba2fdfe25eb",
+        "role": "assistant",
+        "text": "已准备 3 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056902319,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "b663a40f-e836-4a07-bc77-47e9e26bd1b7",
+        "role": "user",
+        "attachments": [],
+        "text": "请保存我自己的接收邮箱 notification.qa@example.invalid。我明确同意用这个邮箱接收通知，但本轮只生成保存地址的确认卡片，不发送验证邮件，不发消息。",
+        "createdAt": 1792056902344
+      },
+      {
+        "id": "6c0d0125-1e58-4524-a803-8595f72344ad",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056967944,
+        "references": [
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+            "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "d45637c1-e57a-47bc-9ac3-80527d82b2c8",
+        "role": "user",
+        "attachments": [],
+        "text": "请暂停我的邮件接收，也先只准备确认卡片。平台渠道没开通，不要发消息。",
+        "createdAt": 1792056967966
+      },
+      {
+        "id": "ddf43b47-6e9a-4061-8657-d1f4e9198f3e",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792057030915,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "db44d6f2-16df-4aef-a80a-cc374951a209",
+        "role": "user",
+        "attachments": [],
+        "text": "请查询全部提醒，查找刚才已标为已读的提醒 ID 096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc，为它准备“我已知悉”的确认卡片。只表示知悉，不完成底层业务事项，先不要执行。",
+        "createdAt": 1792057031017
+      },
+      {
+        "id": "9c79df2f-1683-44ba-af9b-7f20d44abdc6",
+        "role": "assistant",
+        "text": "刚才那条 ID 未出现在当前提醒结果中。请先从当前未读提醒中选一条（例如第一条：工资付款待处理 · QA WORKER admin payment.create 336dc7dd · 2026-10），我再为它准备“我已知悉”确认卡片。",
+        "createdAt": 1792057070886,
+        "references": [
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+            "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "timesheet",
+            "id": "c31495a9-fcd4-4cbb-977d-f3d67b4fbc03",
+            "label": "QA WORKER hr time.submit 336dc7dd · 2026-10-14 · time"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "id": "1ef10833-8dc1-4241-9e5e-3a17ef53c6ce",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.endpoint.pause",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792057019143,
+        "expiresAt": 1792058819143,
+        "preview": {
+          "actionLabel": "暂停本人的通知渠道",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "渠道",
+              "value": "邮件"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a5c08889-fd11-4765-9367-34016cb74a3b",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.endpoint.save",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792056940517,
+        "expiresAt": 1792058740517,
+        "preview": {
+          "actionLabel": "保存本人的接收方式与同意",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "渠道",
+              "value": "邮件"
+            },
+            {
+              "name": "address",
+              "label": "待保存的接收方式",
+              "value": "n•••@example.invalid"
+            },
+            {
+              "name": "consent",
+              "label": "同意接收业务通知",
+              "value": "是"
+            }
+          ]
+        }
+      },
+      {
+        "id": "b4b86b53-3beb-4c8d-8a30-a24ca719e200",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.rule",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792056888847,
+        "expiresAt": 1792058688847,
+        "preview": {
+          "actionLabel": "修改公司通知规则",
+          "fields": [
+            {
+              "name": "kind",
+              "label": "提醒类别",
+              "value": "资料到期"
+            },
+            {
+              "name": "importantDays",
+              "label": "重要提醒提前天数",
+              "value": "14"
+            },
+            {
+              "name": "effect",
+              "label": "确认后的影响",
+              "value": "影响当前公司所有用户的此类提醒，外发仍需要本人验证与同意。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a3e8f265-ab52-4ff6-9ce2-e5f19e0534fa",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.acknowledge",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792056888838,
+        "expiresAt": 1792058688838,
+        "preview": {
+          "actionLabel": "确认知悉提醒（不处理业务）",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "11cce39a-6988-4a2b-8c50-0dbd0010f9f6",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.read",
+        "status": "completed",
+        "version": 3,
+        "createdAt": 1792056888822,
+        "expiresAt": 1792058688822,
+        "preview": {
+          "actionLabel": "将提醒标为已读",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        },
+        "result": {
+          "id": "096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc",
+          "reference": {
+            "type": "notifications",
+            "id": "inbox",
+            "label": "Notification centre"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "label": "acknowledge-read-notice-exact-lookup",
+    "user": "请按提醒 ID 精确查询 096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc。它已经标为已读，不要再只查询未读列表；请为这同一条提醒生成“我已知悉”确认卡片，先不要执行，也不要完成底层业务事项。",
+    "id": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+    "title": "真实 AI 通知操作补充验收",
+    "status": "idle",
+    "version": 11,
+    "updatedAt": 1792057406259,
+    "messages": [
+      {
+        "id": "76fde053-328a-47c4-88fb-4eb544f0c159",
+        "role": "user",
+        "attachments": [],
+        "text": "请实际查询我的提醒，选第一条未读提醒，分别生成“标为已读”和“我已知悉”两个独立确认卡片；另把公司的证件到期重要提醒提前天数改为 14 天，也生成确认卡片。都先不要执行，也不要改变业务事项的完成状态。",
+        "createdAt": 1792056823154
+      },
+      {
+        "id": "17518ee0-d270-49bb-be7b-9ba2fdfe25eb",
+        "role": "assistant",
+        "text": "已准备 3 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056902319,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "b663a40f-e836-4a07-bc77-47e9e26bd1b7",
+        "role": "user",
+        "attachments": [],
+        "text": "请保存我自己的接收邮箱 notification.qa@example.invalid。我明确同意用这个邮箱接收通知，但本轮只生成保存地址的确认卡片，不发送验证邮件，不发消息。",
+        "createdAt": 1792056902344
+      },
+      {
+        "id": "6c0d0125-1e58-4524-a803-8595f72344ad",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792056967944,
+        "references": [
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+            "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "d45637c1-e57a-47bc-9ac3-80527d82b2c8",
+        "role": "user",
+        "attachments": [],
+        "text": "请暂停我的邮件接收，也先只准备确认卡片。平台渠道没开通，不要发消息。",
+        "createdAt": 1792056967966
+      },
+      {
+        "id": "ddf43b47-6e9a-4061-8657-d1f4e9198f3e",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792057030915,
+        "references": [
+          {
+            "type": "notifications",
+            "id": "channels",
+            "label": "通知中心"
+          },
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": false
+          },
+          {
+            "name": "get_notification_settings",
+            "label": "查看绑定进度和通知设置",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "db44d6f2-16df-4aef-a80a-cc374951a209",
+        "role": "user",
+        "attachments": [],
+        "text": "请查询全部提醒，查找刚才已标为已读的提醒 ID 096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc，为它准备“我已知悉”的确认卡片。只表示知悉，不完成底层业务事项，先不要执行。",
+        "createdAt": 1792057031017
+      },
+      {
+        "id": "9c79df2f-1683-44ba-af9b-7f20d44abdc6",
+        "role": "assistant",
+        "text": "刚才那条 ID 未出现在当前提醒结果中。请先从当前未读提醒中选一条（例如第一条：工资付款待处理 · QA WORKER admin payment.create 336dc7dd · 2026-10），我再为它准备“我已知悉”确认卡片。",
+        "createdAt": 1792057070886,
+        "references": [
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+            "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "timesheet",
+            "id": "c31495a9-fcd4-4cbb-977d-f3d67b4fbc03",
+            "label": "QA WORKER hr time.submit 336dc7dd · 2026-10-14 · time"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "add1e871-2c4f-4e07-8136-2b082347fad5",
+        "role": "user",
+        "attachments": [],
+        "text": "请按提醒 ID 精确查询 096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc。它已经标为已读，不要再只查询未读列表；请为这同一条提醒生成“我已知悉”确认卡片，先不要执行，也不要完成底层业务事项。",
+        "createdAt": 1792057281626
+      },
+      {
+        "id": "50116126-2f9e-414c-8961-fefef971d3b8",
+        "role": "assistant",
+        "text": "已准备 1 项操作，请在下方核对后点击“确认执行”。",
+        "createdAt": 1792057406259,
+        "references": [
+          {
+            "type": "payroll",
+            "id": "4f2b786f-31e6-42ad-80c0-237010c9e0a2",
+            "label": "QA WORKER admin payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "20c41bdb-92ba-4572-b0c1-b6e633e6e129",
+            "label": "QA WORKER admin payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "efd6a395-b9d1-4930-8a8a-0204b6d5f3c9",
+            "label": "QA WORKER finance payroll.approve 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "f23fe15d-09d4-415f-a19d-33d558acd067",
+            "label": "QA WORKER finance payment.create 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7b85337a-0fc9-449e-aa06-6a3ef789f95e",
+            "label": "QA WORKER admin payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "payroll",
+            "id": "7a47f868-22a0-40ae-b0da-ba92a5a0abbf",
+            "label": "QA WORKER finance payment.reverse 336dc7dd · 2026-10 · payroll"
+          },
+          {
+            "type": "timesheet",
+            "id": "0b95b342-8689-4fc2-8ec7-3c75be0144a3",
+            "label": "QA WORKER admin time.submit 336dc7dd · 2026-10-14 · time"
+          },
+          {
+            "type": "application",
+            "id": "628c0b93-c9b1-40e0-be55-e0ffb01792e2",
+            "label": "QA WORKER admin application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "6be48e60-f072-4967-99d9-56e8b3cac148",
+            "label": "QA WORKER hr application.transition 336dc7dd · 2026-11-01 · expiry"
+          },
+          {
+            "type": "application",
+            "id": "36504b7a-f1bf-424c-96f4-4455fcbe8ac9",
+            "label": "QA WORKER caseworker application.transition 336dc7dd · 2026-11-01 · expiry"
+          }
+        ],
+        "toolRuns": [
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          },
+          {
+            "name": "describe_action",
+            "label": "检查操作要求",
+            "ok": true
+          },
+          {
+            "name": "prepare_action",
+            "label": "准备确认内容",
+            "ok": true
+          },
+          {
+            "name": "query_notifications",
+            "label": "查询本人提醒",
+            "ok": true
+          }
+        ]
+      }
+    ],
+    "proposals": [
+      {
+        "id": "6a530dac-cc31-4d33-9914-f7e28f8c4430",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.acknowledge",
+        "status": "pending",
+        "version": 1,
+        "createdAt": 1792057392945,
+        "expiresAt": 1792059192945,
+        "preview": {
+          "actionLabel": "确认知悉提醒（不处理业务）",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "1ef10833-8dc1-4241-9e5e-3a17ef53c6ce",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.endpoint.pause",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792057019143,
+        "expiresAt": 1792058819143,
+        "preview": {
+          "actionLabel": "暂停本人的通知渠道",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "渠道",
+              "value": "邮件"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a5c08889-fd11-4765-9367-34016cb74a3b",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.endpoint.save",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792056940517,
+        "expiresAt": 1792058740517,
+        "preview": {
+          "actionLabel": "保存本人的接收方式与同意",
+          "fields": [
+            {
+              "name": "channel",
+              "label": "渠道",
+              "value": "邮件"
+            },
+            {
+              "name": "address",
+              "label": "待保存的接收方式",
+              "value": "n•••@example.invalid"
+            },
+            {
+              "name": "consent",
+              "label": "同意接收业务通知",
+              "value": "是"
+            }
+          ]
+        }
+      },
+      {
+        "id": "b4b86b53-3beb-4c8d-8a30-a24ca719e200",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.rule",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792056888847,
+        "expiresAt": 1792058688847,
+        "preview": {
+          "actionLabel": "修改公司通知规则",
+          "fields": [
+            {
+              "name": "kind",
+              "label": "提醒类别",
+              "value": "资料到期"
+            },
+            {
+              "name": "importantDays",
+              "label": "重要提醒提前天数",
+              "value": "14"
+            },
+            {
+              "name": "effect",
+              "label": "确认后的影响",
+              "value": "影响当前公司所有用户的此类提醒，外发仍需要本人验证与同意。"
+            }
+          ]
+        }
+      },
+      {
+        "id": "a3e8f265-ab52-4ff6-9ce2-e5f19e0534fa",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.acknowledge",
+        "status": "cancelled",
+        "version": 2,
+        "createdAt": 1792056888838,
+        "expiresAt": 1792058688838,
+        "preview": {
+          "actionLabel": "确认知悉提醒（不处理业务）",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        }
+      },
+      {
+        "id": "11cce39a-6988-4a2b-8c50-0dbd0010f9f6",
+        "conversationId": "0a861d5a-9de3-4b4a-a0d5-44a16a19ec0a",
+        "action": "notification.read",
+        "status": "completed",
+        "version": 3,
+        "createdAt": 1792056888822,
+        "expiresAt": 1792058688822,
+        "preview": {
+          "actionLabel": "将提醒标为已读",
+          "fields": [
+            {
+              "name": "reminder",
+              "label": "目标提醒",
+              "value": "工资付款待处理 · QA WORKER admin payroll.approve 336dc7dd · 2026-10"
+            }
+          ]
+        },
+        "result": {
+          "id": "096ce48b333a8821ea1a8a87d1f909d49225bc1338a372bce72f5ce1a96777bc",
+          "reference": {
+            "type": "notifications",
+            "id": "inbox",
+            "label": "Notification centre"
+          }
+        }
+      }
+    ]
+  }
+]

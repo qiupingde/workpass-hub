@@ -1,0 +1,47 @@
+{
+  "status": "read_only_before_C2_fullHR_ends",
+  "affected": [
+    {
+      "file": "tests/hr-bank-export.test.ts",
+      "tests": 16,
+      "existingDatabase": "isolated SQLite batch",
+      "existingD1Environment": null,
+      "helperLine": 145,
+      "problem": "helper period fixed2026-10; additional sameperson payroll fixtures now correctly rejected beforebank assertions",
+      "minimalChange": "append optional fourth period argument default2026-10; draft/second explicit2026-09; UOB third2026-08; preserve all bank assertions"
+    },
+    {
+      "file": "tests/hr-operations.test.ts",
+      "tests": 14,
+      "existingDatabase": "isolated SQLite batch",
+      "existingD1Environment": null,
+      "problem": "concurrent allocation fixture creates two sameperson2026-10 regular payrolls",
+      "minimalChange": "existing helper fourth argument p2=2026-09; preserve one advance and all allocation/payment/reversal assertions"
+    }
+  ],
+  "adjacentPure": [
+    {
+      "file": "tests/hr-bank-formats.test.ts",
+      "tests": 16
+    },
+    {
+      "file": "tests/hr-bank-export-errors.test.ts",
+      "tests": 3
+    }
+  ],
+  "commands": {
+    "sqlite": "npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-bank-export.test.ts tests/hr-operations.test.ts",
+    "withPure": "append tests/hr-bank-formats.test.ts tests/hr-bank-export-errors.test.ts"
+  },
+  "d1Note": "Neither current fixture supports D1. A realD1 run needs explicituseLocalD1 afterisolated schema setup and beforeapplicationimports; no false claim fromenvironment alone.",
+  "sourceHashes": [
+    {
+      "path": "tests/hr-bank-export.test.ts",
+      "sha256": "38d2b267277f050a1147aa1f1c027a1fd8184b893b7fec14d71696feeb69bb8d"
+    },
+    {
+      "path": "tests/hr-operations.test.ts",
+      "sha256": "d6fb912f551d503e37379eee8a0546f87e2cbbbf99e54bea404fcdddc8bc9b02"
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "date": "2026-10-27",
+  "generatedAt": "2026-10-27T05:00:25.421Z",
+  "baseline": "b3046c6f756f64c6116ffcb420a6af6454f004c3",
+  "scope": "M2-A scheduling backend, shared DTO, schema/migration, identity and immutable simulation snapshots",
+  "status": "passed_with_explicit_scope_limits",
+  "environment": {
+    "os": "Windows",
+    "node": "v24.13.0",
+    "packageManager": "pnpm@10.20.0",
+    "isolatedDatabases": true,
+    "realLocalD1": true,
+    "externalServicesUsed": false,
+    "productionDatabaseTouched": false,
+    "restarted3108": false
+  },
+  "counts": {
+    "distinctSchedulingTests": 11,
+    "distinctMigrationTests": 3,
+    "finalSchedulingExecutions": {
+      "sqlite": 11,
+      "d1": 11,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    "migrationExecutions": {
+      "sqlite": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "allTestAttempts": {
+      "executions": 35,
+      "passed": 34,
+      "failed": 1,
+      "skipped": 0
+    },
+    "d1IncrementalProbeChecks": 5
+  },
+  "initialFailure": {
+    "test": "company, bound identity and current supervisor date ranges constrain every schedule read and write",
+    "cause": "Case-sensitive expectation /permission/ did not match correct Permission denied: schedule.manage.",
+    "fix": "Changed assertion to /Permission denied/. No authorization logic relaxed.",
+    "resolvedBy": ["sqlite-corrected", "d1-initial"]
+  },
+  "runs": [
+    {
+      "id": "sqlite-initial",
+      "engine": "sqlite/libsql",
+      "command": "node --import tsx --test tests/hr-scheduling.test.ts tests/hr-db-push.test.ts",
+      "log": "backend/backend-sqlite-initial.txt",
+      "tests": 13,
+      "passed": 12,
+      "failed": 1,
+      "skipped": 0,
+      "exitCode": null,
+      "exitCodeNote": "Original terminal exit was not retained; log records one failing assertion.",
+      "durationMs": 15964.6893
+    },
+    {
+      "id": "sqlite-corrected",
+      "engine": "sqlite/libsql",
+      "command": "node --import tsx --test tests/hr-scheduling.test.ts",
+      "log": "backend/backend-sqlite.txt",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 17090.5017
+    },
+    {
+      "id": "d1-initial",
+      "engine": "local workerd/D1",
+      "command": "$env:HR_SCHEDULING_D1='1'; node --import tsx --test tests/hr-scheduling.test.ts",
+      "log": "backend/backend-d1-initial.txt",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 33929.8851
+    },
+    {
+      "id": "sqlite-managed-hour",
+      "engine": "sqlite/libsql",
+      "command": "node --import tsx --test --test-name-pattern='a real managed hourly leave' tests/hr-scheduling.test.ts",
+      "log": "backend/backend-managed-hour-sqlite.txt",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 6371.1035
+    },
+    {
+      "id": "d1-managed-hour",
+      "engine": "local workerd/D1",
+      "command": "$env:HR_SCHEDULING_D1='1'; node --import tsx --test --test-name-pattern='a real managed hourly leave' tests/hr-scheduling.test.ts",
+      "log": "backend/backend-managed-hour-d1.txt",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 13011.2148
+    }
+  ],
+  "cases": [
+    {
+      "id": "M2A-BE-01",
+      "title": "published shifts and existing assignments freeze their exact revision; copies never overwrite history",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "发布后再复制发布，旧 definitionJson 和既有安排引用、月视图 revision 不变；重复 code 拒绝；员工看不到 draft。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-02",
+      "title": "concurrent overlapping schedules and concurrent replacements have one winner and preserve reasoned history",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "并发重叠创建、同版本并发替换各恰有一个成功；保留 replacesId/完整范围/理由，员工理由为空；空理由拒绝、取消后未安排、相邻日期可并存。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-03",
+      "title": "company, bound identity and current supervisor date ranges constrain every schedule read and write",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "外公司 person/shift ID 拒绝，其他员工和未绑定财务不能读本人以外月份；员工不能维护；工头月中范围逐日投影；调用前解绑/停用使旧 ctx 失效。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-04",
+      "title": "overnight previews and month details require supervisor coverage of both actual calendar dates",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "计划跨夜和观察跨夜均需工头覆盖两日；范围末日的下一日缺授权时不返回细节；员工可读取本人跨夜净时长。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-05",
+      "title": "empty or absent data is explicitly blocked, invalid definitions reject, and inactive employees cannot receive new schedules or snapshots",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "无安排和空观察明确 blocker/null；无效规则/倒置观察拒绝；停用人员不能新增安排/快照，但可读既有本人历史。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-06",
+      "title": "saved simulation snapshots are idempotent immutable and never create attendance or expose management audit to finance",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "同键重试同快照 ID，异 payload 冲突；日历变更令旧 fingerprint 失效且旧 JSON 不重算；历史 capability=false；财务工作区无 scheduling 审计；不新增工时。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-07",
+      "title": "M1 approved leave supplies only minimal intervals and blocks conflicting observed time without silently deleting work",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "真实旧单请假提交并批准后，工头预览只获最小 ID/version/date/分钟区间；无原因或病假类别；expected=0 仍保留 actual=420 并阻止快照。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-08",
+      "title": "atomic snapshot source claims reject calendar, assignment, employee and newly approved leave changes after planning",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "确定性先 prepare 再变更日历、取消安排、停用人员、新批准请假，直接执行正式 source guard 的 atomic 均失败且无快照。四个变体属一个测试，不冒充四个用例或 HTTP 竞态注入。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-09",
+      "title": "server pagination preserves scoped person and shift discovery rather than silently truncating candidates",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "25 名公司人员分页为 20+5，不丢不重；本人范围 1；pageSize=51 拒绝。本例标题含 shift discovery，但未断言班次跨多页数量，不能据此宣称该子项已动态覆盖。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-10",
+      "title": "authenticated scheduling route refuses anonymous, cross-company and employee maintenance; preview remains a simulation",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "真实 Better Auth 签名会话和实际 GET/POST handler：匿名401、本人200且 private/no-store、员工维护403、外公司403。直接 handler 测试，不是 TCP/浏览器验证。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": ["backend/backend-sqlite.txt", "backend/backend-d1-initial.txt"]
+    },
+    {
+      "id": "M2A-BE-11",
+      "title": "a real managed hourly leave uses its frozen segment rather than blocking the whole scheduled date",
+      "source": "tests/hr-scheduling.test.ts",
+      "coverage": "真实已发布单级 HR 流程与小时政策，员工09:00–10:00申请→HR批准→冻结60分钟segment；10:00–17:00观察 expected/net=360 且无迟到；09:00起观察保留60分钟假勤重叠 blocker。",
+      "sqlite": "passed",
+      "d1": "passed",
+      "logs": [
+        "backend/backend-managed-hour-sqlite.txt",
+        "backend/backend-managed-hour-d1.txt"
+      ]
+    }
+  ],
+  "migrationCases": [
+    {
+      "id": "M2A-MIG-1",
+      "title": "incremental HR migrations preserve existing data and enforce identity, open-clock and leave-ledger constraints",
+      "source": "tests/hr-db-push.test.ts",
+      "status": "passed",
+      "engine": "sqlite/libsql",
+      "log": "backend/backend-sqlite-initial.txt"
+    },
+    {
+      "id": "M2A-MIG-2",
+      "title": "repeated SQLite push preserves the complete HR schema, CHECKs and existing records",
+      "source": "tests/hr-db-push.test.ts",
+      "status": "passed",
+      "engine": "sqlite/libsql",
+      "log": "backend/backend-sqlite-initial.txt"
+    },
+    {
+      "id": "M2A-MIG-3",
+      "title": "SQLite push preserves records when adding columns and rebuilding CHECKs with DEFAULT 0",
+      "source": "tests/hr-db-push.test.ts",
+      "status": "passed",
+      "engine": "sqlite/libsql",
+      "log": "backend/backend-sqlite-initial.txt"
+    }
+  ],
+  "d1IncrementalProbe": {
+    "status": "passed",
+    "exitCode": 0,
+    "command": "node --import tsx work/m2a/d1-migration-probe.ts",
+    "script": "backend/d1-migration-probe.ts",
+    "log": "backend/backend-d1-migration-probe.json",
+    "note": "Standalone probe with five assertion groups, not counted as five node:test test cases.",
+    "archiveCommand": "node --import tsx docs/hr-m2a-2026-10-27/backend/d1-migration-probe.ts",
+    "archiveNote": "Two helper import paths corrected for the archived directory (../../../tests/helpers); original work script and observed execution log unchanged."
+  },
+  "checks": [
+    {
+      "id": "typescript",
+      "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+      "status": "passed",
+      "exitCode": 0,
+      "log": "backend/backend-tsc-final.txt",
+      "note": "Initial routeTree had not yet been generated; initial log retained. Final no output and exit0."
+    },
+    {
+      "id": "formatting",
+      "command": "npx --yes pnpm@10.20.0 exec prettier --check [16 backend/test/docs files]",
+      "status": "passed",
+      "exitCode": 0,
+      "log": "backend/backend-format-final.txt",
+      "note": "Initial three style warnings fixed only through Prettier; final source hash differs in whitespace from the already passing business runs."
+    }
+  ],
+  "review": {
+    "blockingFindings": [],
+    "method": "Manual source review of API auth/CSRF/no-store, current membership/binding, date scopes, source projection, CAS/atomic receipt/audit and versioned snapshot guards.",
+    "sensitiveProjection": "Approved leave contains only id/version/date/startMinute/endMinute; no medical type, policy, balance or reason. Scheduling audits require schedule.manage. Nonmanager assignment reason empty; historical preview.canSaveSnapshot false.",
+    "sourceQueries": "Parameter-bound Drizzle SQL; bounded pages and intervals; leave IN chunks80; JSON bound collection guard. No new external service calls."
+  },
+  "limitations": [
+    "M2-A 仅手动区间模拟与 preview 快照，不读取设备事件、不自动批准工时、不计薪；M2-B/C 不在本批。",
+    "local_clock_minutes 是民用时钟分钟，不是 DST/UTC elapsed；缺数据为 null/blocker，没有独立 absence/short 桶或法定工资结论。",
+    "只有人员级安排；不含团队/工地层级默认、部分范围拆段、自动排班优化或批量安排。替换只能完整原范围并留理由。",
+    "成员/绑定在读取前后重验；预览另在末尾重验两日派工。人员/月/安排/快照列表的多次查询不在统一读快照中，未证明请求进行中撤销派工时绝不返回此前已读片段。撤权发生在新调用之前的场景已测。",
+    "atomic source guard 测试使用正式 helper 做确定性交错，未把它宣称为真实网络并发。安排创建/替换使用 Promise.allSettled 并发两次，未做大规模压力测试。",
+    "D1 为真实本地 workerd binding，未部署 Cloudflare 远端。原子迁移 probe 从0000..0003 canonical schema建旧D1库再应用0004，不宣称在远端重放整条历史迁移。",
+    "SQLite/D1 是本轮 HR 支持和验收范围；未验 PostgreSQL/MySQL HR schema、生产迁移、设备采集、PAD或生物识别攻击防御。",
+    "本报告不包含 root 的纯计算、浏览器、Android、生产构建和全套回归结果；这些由相应独立报告提供。"
+  ],
+  "sourceSha256": {
+    "src/config/db/hr-scheduling-schema.ts": "c081bc4f70879344c04e29cbafd0794d51df608d2a28aa37f24cd67b199c273f",
+    "src/config/db/schema.sqlite.ts": "7b7f46e20c8297c80efd41a95f0ae3de3af349b01028ff387c66c74d0a4630e8",
+    "src/config/hr/scheduling.ts": "46e908af13961733f5759f0c48f6a90935705e594b7f58cdf3b1973fbf802914",
+    "src/config/hr/permissions.ts": "ff7534945e6487a26b14bd0e9f612203e489e63ee8125ec37d66716eb6c7f842",
+    "src/modules/hr/core/workspace.ts": "76377f5d206cd12dc08f5935316945becea4b043afcf60a365ad2c8e615744aa",
+    "src/modules/hr/scheduling/index.ts": "7a634cb99b251b7093da3200bc00ccbea9d9fd90992a45ee5e5980083c60b420",
+    "src/modules/hr/scheduling/shared.ts": "6caff07d55f875f793c476e743e4696bb0d70ec25041f01bc8bfe72409bec46d",
+    "src/modules/hr/scheduling/commands.ts": "ee3d90e58cbad4af76a89e79e37c9883edd8e5c0580af55f10324fc74ad8d7b2",
+    "src/modules/hr/scheduling/reads.ts": "2e3d236fa5895a3f8a2c0e80d677ce4b884206fb40e2c46dfba7fe5dbfcb1b1e",
+    "src/modules/hr/scheduling/preview.ts": "df88665ab232b9d9233a4d69ae884c710a7c6b95fba170ef40c51a5a8ff6cbb9",
+    "src/modules/hr/scheduling/calculation.ts": "35097f2b90859550be5bdf0b9b5d465eeeecad6951fdcf8d93ac47d48f5c327d",
+    "src/routes/api/hr/scheduling.ts": "793339c2aef40e76247079cdae1bd6fffbe8accda776cc83657dc55f581de767",
+    "src/server/hr/error-localization.ts": "4dda20e5644bdf39d6f795b1c65623a68a32aa03a000417d75ae43bbd745a74b",
+    "migrations/d1/0004_scheduling.sql": "2750433dcc3356979184c7362a6728df13795dcb7724f3b9dce7d02b94b8393e",
+    "tests/hr-scheduling.test.ts": "1aedb39e2a94e9acf7f11499303c64e44d01a55db6c63534daf830555117c71b",
+    "tests/hr-db-push.test.ts": "e3a653058f9c16e961830043b9d8e10d8dbae2b5775f76e28d1113d31490289e",
+    "tests/hr-scheduling-calculation.test.ts": "b222ba870fc6277ae8d54fab0bd4fda854997ca3169394d1510963fc519b2966",
+    "docs/HR-M2A-CONTRACT.md": "e7843038b2b8bd4b8bf8b2f67f79e11ab7528d06f6be8b63efe3379e9a4c9d7b",
+    "UPGRADING.md": "fd00c2f352fd78df01d968a4ba753427022c21d56722e92ffe009c248543a03b"
+  },
+  "evidenceSha256": {
+    "backend/backend-sqlite-initial.txt": "84257fe1834ceae7d6ed3540c690afa8c19e85dc2a4c272ae4c8f76ee17b2b14",
+    "backend/backend-sqlite.txt": "aa511e7b449f10e68551874643fcbea7147c5fc2b8e787af49aab281c67c7a9b",
+    "backend/backend-d1-initial.txt": "2ecdbd656fa4e6940403befca4b19222ad1778d057c0c0cbde37e1f2a9fa617f",
+    "backend/backend-managed-hour-sqlite.txt": "d6261fc6b9ba0baeecd86333cfbc24f403cf762f228bdf86399229d014c390f4",
+    "backend/backend-managed-hour-d1.txt": "df5374ce02e304886c8a13c7bbf5fd01aa4070baf0eb598e98fd636846da9138",
+    "backend/backend-tsc-initial.txt": "9aa6a54e3d9d49325c64e57d541a124da478592fd733990e000cfbaaed0e98d2",
+    "backend/backend-tsc-final.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend/backend-format.txt": "1b42c3f82bc61829e38ce6787e9a1c2e31d04de8ad3b85909795164620c1f86a",
+    "backend/backend-format-fix.txt": "72febcd8d7701a93768a3ed74fa55cfba61ee275a51a350555d980994d255d7b",
+    "backend/backend-format-final.txt": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283",
+    "backend/backend-d1-migration-probe.json": "f565c7ea3b0ff7d1b742f7dc3c5d857ec1a7d2154256bd219c2b77bcb8f90525",
+    "backend/d1-migration-probe.ts": "314b2ebcc9cf425c1e7bcc55a7c802281a2abd1868f6e8d4f09cfdceb7d96840"
+  }
+}

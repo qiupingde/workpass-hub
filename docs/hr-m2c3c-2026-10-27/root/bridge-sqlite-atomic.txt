@@ -1,0 +1,36 @@
+✖ PB01 planning site and full overnight span are enforced through old month, assignment, snapshot and saved attendance calculation readers (864.0237ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7259.1538
+
+✖ failing tests:
+
+test at tests\hr-roster-planning-read-bridges.test.ts:1:1172
+✖ PB01 planning site and full overnight span are enforced through old month, assignment, snapshot and saved attendance calculation readers (864.0237ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /source|guard|scope/i. Input:
+  
+  'Error: Attendance changed. Refresh and try again.'
+  
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-planning-read-bridges.test.ts:386:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Attendance changed. Refresh and try again.
+        at atomic (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\core\db\atomic.ts:125:23)
+        at async persist (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\attendance\shared.ts:216:5)
+        at async createDrafts (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\attendance\calculations.ts:734:18)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-roster-planning-read-bridges.test.ts:386:5)
+        at async Test.run (node:internal/test_runner/test:1113:7)
+        at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3),
+    expected: /source|guard|scope/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

@@ -1,0 +1,78 @@
+- main:
+  - link "Back to HR workspace":
+    - /url: /hr
+    - text: Back to HR workspace
+  - heading "Face attendance" [level=1]:
+    - text: Face attendance
+  - paragraph: Review employee registrations and check original clock records. Employees register and clock in using the Android app.
+  - button "Refresh":
+    - text: Refresh
+  - text: Company
+  - combobox "Company":
+    - option "M1 android mvq45xet"
+    - option "M1 web mvq45xet"
+    - option "M1 conflict web mvq5p61t"
+    - option "M1 conflict android mvq5p61t"
+    - option "M2A web mvq7blvu"
+    - option "M2A android mvq7blvu"
+    - option "M2B web mvq9hjn4"
+    - option "M2B android mvq9hjn4"
+    - option "M2C1 web mvqdsouc"
+    - option "M2C1 android mvqdsouc"
+    - option "M2C1 http mvqdsouc"
+    - option "M2C2 web mvqg0qtv"
+    - option "M2C2 android mvqg0qtv"
+    - option "M2C2 http mvqg0qtv"
+    - option "M2C3A web mvqlcths"
+    - option "M2C3A android mvqlcths"
+    - option "M2C3A androidSave mvqlcths"
+    - option "M2C3A http mvqlcths"
+    - option "M2C3B web mvqq9a9i"
+    - option "M2C3B android mvqq9a9i"
+    - option "M2C3B http mvqq9a9i"
+    - option "M2C3C web mvquay15"
+    - option "M2C3C android mvquay15"
+    - option "M2C3C http mvquay15"
+    - option "M2C3C http mvqvspk9"
+    - option "M2C3D android mvqzncjd"
+    - option "M2C3D web mvqzqcc1"
+    - option "M2C3D http mvqzv7zu"
+    - option "C3E Android mvr4a0jb"
+    - option "M2C3E Web synthetic fd6eb0b4"
+    - option "C3E HTTP mvr4cdd7"
+    - option "M3A Web mvr8h5tq"
+    - option "M3A Android mvr8ho0d"
+    - option "M3B1 Android mvrcwgvi"
+    - option "M3B1 Web mvrcwuh4"
+    - option "M3B2 Android mvrn7ov7"
+    - option "M3B2 Web mvrn7tiz" [selected]
+    - option "QA Face HTTP 2026-10-28T08:24:36.855Z"
+  - 'heading "Recognition service: Ready" [level=2]'
+  - paragraph: Liveness checking is required and available.
+  - paragraph: A single-frame liveness check can miss photos or screen replays. Treat attendance exceptions as reviewable evidence; do not rely on this alone for payroll or identity decisions.
+  - heading "Face registrations" [level=2]
+  - paragraph: Verify the photo against the employee in person or an existing trusted identity record. Approval deletes the review photo and retains the encrypted face template. A reviewer cannot approve their own registration.
+  - text: Registration status
+  - combobox "Registration status":
+    - option "Pending review" [selected]
+    - option "Approved"
+    - option "Rejected"
+    - option "Revoked"
+    - option "All statuses"
+  - generic: Total 0 · Page 1 / 1
+  - button "Previous page" [disabled]
+  - button "Next page" [disabled]
+  - paragraph: No records match this status.
+  - heading "Original clock records" [level=2]
+  - paragraph: Clock-out creates draft time only where no non-void time record already exists for that day. HR must reconcile breaks, overtime and existing entries before submission and approval. Closing an abandoned session retains the clock-in and creates no paid time.
+  - text: Clock record status
+  - combobox "Clock record status":
+    - option "Awaiting clock-out" [selected]
+    - option "Clocked out"
+    - option "Closed by HR"
+    - option "All statuses"
+  - generic: Total 0 · Page 1 / 1
+  - button "Previous page" [disabled]
+  - button "Next page" [disabled]
+  - paragraph: No records match this status.
+- region "Notifications alt+T"

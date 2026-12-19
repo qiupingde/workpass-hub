@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {api,directory,ensureAuth,payroll,save,state,step} from './fixture-lib.mjs';
+import {caseRead,f,revalue} from './fixture-business.mjs';
+const mode=process.argv[2];assert.ok(['assert-active','withdraw-recovery-en','pause-member','restore-member','prepare-old-ack','adopt-after-old-ack'].includes(mode));
+await ensureAuth('admin');await ensureAuth('finance');
+if(mode==='assert-active'){const w=await api(`workspace?companyId=${f.companyId}`,f.companyId);const m=w.members.find(x=>x.userId===state.accounts.employee.userId);assert.ok(m?.active);assert.equal(m.personId,f.people.primary.id);}
+if(mode==='withdraw-recovery-en'){const id=f.adjustments['recovery-en'].id;const d=await caseRead(id);await step(f,'withdraw-recovery-en','payroll-adjustments','publication.withdraw',{id:d.publication.id,version:d.publication.version,reason:'Synthetic successful-ack recovery after publication withdrawal'});}
+if(mode==='pause-member'||mode==='restore-member'){const w=await api(`workspace?companyId=${f.companyId}`,f.companyId);const m=w.members.find(x=>x.userId===state.accounts.employee.userId);assert.ok(m);await step(f,`${mode}-${m.version}`,'command','member.save',{id:m.id,version:m.version,email:state.accounts.employee.email,role:m.role,personId:m.personId,active:mode==='restore-member'});}
+if(mode==='prepare-old-ack'){const c=JSON.parse(readFileSync(`${directory}/cases.json`));const legacy=c.legacyAck;writeFileSync(`${directory}/old013-cases.json`,JSON.stringify({status:'seeded-by-real-http',companyId:f.companyId,recovery:{zh:{...legacy,expectedVisibleAfterRecovery:true}}},null,2)+'\n');writeFileSync(`${directory}/old013-private-args.json`,JSON.stringify({...JSON.parse(readFileSync(`${directory}/private-args.json`)),payrollWindows:'true'},null,2)+'\n');}
+if(mode==='adopt-after-old-ack'){const id=f.payrolls['legacy-ack'].id;const d=await payroll(f,id,'employee');assert.ok(d.publication.acknowledgement);await revalue('legacy-after-ack',id,110000);}
+console.log(JSON.stringify({mode,status:'real-http-helper-complete',nativeUiExecuted:false}));

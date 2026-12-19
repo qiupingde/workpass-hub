@@ -1,0 +1,51 @@
+✖ AS01 minute canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (1677.0806ms)
+✖ AS01 hour canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (1110.8603ms)
+✔ AS02 source_month monthly salary, approved unpaid leave and explicit absence all preserve frozen coverage (1660.2255ms)
+✔ AS03 confirmed rich adjustment monthly deduction and late premium reconstruct actual source minutes (3197.8553ms)
+✔ AS04 ordinary same-month approval and tail void share revalued B1 head without duplicate rounding (992.4247ms)
+✔ AS05 stale calculation paging and tampered saved financial projection fail closed (754.1319ms)
+✔ AS06 corrupt immutable financial journal prevents further cash or disclosure (901.7935ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21105.4158
+
+✖ failing tests:
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:6192
+✖ AS01 minute canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (1677.0806ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  410 !== 360
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:274:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 410,
+    expected: 360,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests\hr-payroll-adjustment-sources.test.ts:1:6192
+✖ AS01 hour canonical normal/premium, quantity allowance and manual component source_month are verifiable and revalue independently (1110.8603ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  410 !== 360
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-sources.test.ts:274:12)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 410,
+    expected: 360,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

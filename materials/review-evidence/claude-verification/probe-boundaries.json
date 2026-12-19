@@ -1,0 +1,163 @@
+[
+  {
+    "name": "signin:admin",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "name": "signin:finance",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "name": "signin:foreman",
+    "ok": true,
+    "status": 200
+  },
+  {
+    "name": "workspace:admin",
+    "ok": true,
+    "status": 200,
+    "role": "admin",
+    "company": "QA DEMO • Fictional employer",
+    "people": 3,
+    "peopleWithPassport": 3,
+    "peopleWithDetails": 1,
+    "applications": 2,
+    "records": 4,
+    "documents": 2,
+    "timesheets": 2,
+    "advances": 2,
+    "payrolls": 2,
+    "payments": 2,
+    "auditLogs": 45,
+    "timeline": 25,
+    "members": 3,
+    "sites": 1,
+    "assignments": 1
+  },
+  {
+    "name": "workspace:finance",
+    "ok": true,
+    "status": 200,
+    "role": "finance",
+    "company": "QA DEMO • Fictional employer",
+    "people": 3,
+    "peopleWithPassport": 0,
+    "peopleWithDetails": 0,
+    "applications": 0,
+    "records": 0,
+    "documents": 1,
+    "timesheets": 2,
+    "advances": 2,
+    "payrolls": 2,
+    "payments": 2,
+    "auditLogs": 4,
+    "timeline": 16,
+    "members": 0,
+    "sites": 0,
+    "assignments": 0
+  },
+  {
+    "name": "workspace:foreman",
+    "ok": true,
+    "status": 200,
+    "role": "foreman",
+    "company": "QA DEMO • Fictional employer",
+    "people": 1,
+    "peopleWithPassport": 0,
+    "peopleWithDetails": 0,
+    "applications": 0,
+    "records": 0,
+    "documents": 0,
+    "timesheets": 2,
+    "advances": 0,
+    "payrolls": 0,
+    "payments": 0,
+    "auditLogs": 0,
+    "timeline": 0,
+    "members": 0,
+    "sites": 1,
+    "assignments": 1
+  },
+  {
+    "name": "foreman:section=finance",
+    "ok": true,
+    "status": 200,
+    "advances": 0,
+    "payrolls": 0,
+    "payments": 0
+  },
+  {
+    "name": "foreman:unassigned person dossier",
+    "ok": true,
+    "status": 403
+  },
+  {
+    "name": "cross-company workspace:admin",
+    "ok": false,
+    "status": 200
+  },
+  {
+    "name": "cross-company workspace:finance",
+    "ok": true,
+    "status": 403
+  },
+  {
+    "name": "cross-company workspace:foreman",
+    "ok": true,
+    "status": 403
+  },
+  {
+    "name": "foreman:payroll.create rejected",
+    "ok": null,
+    "status": 403,
+    "message": "You do not have permission for this action. Contact your company administrator."
+  },
+  {
+    "name": "foreman:person.save rejected",
+    "ok": null,
+    "status": 403,
+    "message": "You do not have permission for this action. Contact your company administrator."
+  },
+  {
+    "name": "finance:person.save rejected",
+    "ok": null,
+    "status": 403,
+    "message": "You do not have permission for this action. Contact your company administrator."
+  },
+  {
+    "name": "foreman:cross-company time.save",
+    "ok": null,
+    "status": 403
+  },
+  {
+    "name": "download payment_receipt as foreman",
+    "ok": true,
+    "status": 403
+  },
+  {
+    "name": "download payment_receipt as finance",
+    "ok": false,
+    "status": 200
+  },
+  {
+    "name": "agent status keys",
+    "ok": null,
+    "status": 403,
+    "keys": [
+      "code",
+      "message"
+    ]
+  },
+  {
+    "name": "foreman mobile UI",
+    "ok": true,
+    "scrollW": 390,
+    "inputTypes": [
+      "date",
+      "text"
+    ],
+    "textSample": "WorkPass Hub 工头工作台 · QA foreman EN 今天的工时 选工地、找工人，登记工时后提交审核。 今天 我的全部工地 DEMO • Jurong project 1 人员安排 1 尚未登记 0 待审核工时 全部 未登记 待提交 / 退回 待审核 已审核 RA RAHMAN DEMO DEMO-001 · DEMO • Jurong project 记工时 这位工人今天还没有工时记录。 新加坡时间 SGT · 新加坡元 SGD · 仅显示你负责的工地及人员 AI 助手"
+  }
+]

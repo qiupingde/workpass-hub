@@ -1,0 +1,8 @@
+{
+  "environment": "isolated local SQLite and HTTP service, synthetic company and users",
+  "preparation": "An unpaid leave request and a one-step any-approver workflow assigning both a synthetic foreman and finance reviewer were prepared through services. The payroll and request are synthetic.",
+  "foremanWeb": "The foreman saw the pending request and request ID, with no payroll correction link. Direct navigation to payroll adjustments displayed access denied.",
+  "financeWeb": "The finance reviewer saw the same request and correction link, followed it to the correct company and request, and previewed the synthetic -SGD 60 change.",
+  "serviceChecks": "SQLite and local workerd D1 tests verify admin/finance versus foreman/employee capability, payroll-write revocation, stale context rejection, independent tenant settings and denial of direct preview without permission.",
+  "limitations": "No production records or payments were used. Browser flow covers Chinese only and does not test all roles, real payroll data, Android, or an upgrade against a real older server. The UI capability does not replace server-side authorization."
+}

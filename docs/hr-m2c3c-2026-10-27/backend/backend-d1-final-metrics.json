@@ -1,0 +1,66 @@
+{
+  "provider": "local-workerd-d1",
+  "scope": "Actual service calls; excludes HTTP authentication and production latency/CPU guarantees.",
+  "measurements": [
+    {
+      "label": "planning-publish",
+      "calls": 24,
+      "batches": 2,
+      "statements": 56,
+      "maxStatementsPerBatch": 25,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 17,
+      "maxBoundValueBytes": 4651,
+      "totalBoundBytes": 15558,
+      "failedCalls": 0
+    },
+    {
+      "label": "preview-46ada679-e936-4e9e-aa54-395c2029f9f5-0",
+      "calls": 16,
+      "batches": 1,
+      "statements": 22,
+      "maxStatementsPerBatch": 7,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 12,
+      "maxBoundValueBytes": 1242,
+      "totalBoundBytes": 4116,
+      "failedCalls": 0
+    },
+    {
+      "label": "publish-46ada679-e936-4e9e-aa54-395c2029f9f5",
+      "calls": 16,
+      "batches": 1,
+      "statements": 27,
+      "maxStatementsPerBatch": 12,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 12,
+      "maxBoundValueBytes": 226,
+      "totalBoundBytes": 3908,
+      "failedCalls": 0
+    },
+    {
+      "label": "preview-f8890ce5-2fd9-4587-9ed7-9c0bff5d5a1d-0",
+      "calls": 16,
+      "batches": 1,
+      "statements": 22,
+      "maxStatementsPerBatch": 7,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 12,
+      "maxBoundValueBytes": 1350,
+      "totalBoundBytes": 4340,
+      "failedCalls": 0
+    },
+    {
+      "label": "publish-f8890ce5-2fd9-4587-9ed7-9c0bff5d5a1d",
+      "calls": 16,
+      "batches": 1,
+      "statements": 26,
+      "maxStatementsPerBatch": 11,
+      "maxSqlBytes": 3231,
+      "maxBindingsPerStatement": 12,
+      "maxBoundValueBytes": 342,
+      "totalBoundBytes": 4005,
+      "failedCalls": 0
+    }
+  ]
+}

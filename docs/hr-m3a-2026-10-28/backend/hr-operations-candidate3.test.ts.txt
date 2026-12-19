@@ -1,0 +1,1021 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { and, eq } from 'drizzle-orm';
+
+import type { HrContext } from '../src/config/hr/types';
+import { cleanupHrTest } from './helpers/hr-test-cleanup';
+
+const directory = await mkdtemp(join(tmpdir(), 'workpass-operations-'));
+const isolatedDatabaseUrl = `file:${directory}/test.db`;
+Object.assign(process.env, {
+  DATABASE_PROVIDER: 'sqlite',
+  DATABASE_URL: isolatedDatabaseUrl,
+  AUTH_SECRET: 'isolated-operations-test-secret',
+  NODE_ENV: 'test',
+  VITE_APP_URL: 'http://localhost:3000',
+});
+execFileSync(
+  process.execPath,
+  [
+    'node_modules/drizzle-kit/bin.cjs',
+    'push',
+    '--dialect=sqlite',
+    '--schema=./src/config/db/schema.sqlite.ts',
+    `--url=${process.env.DATABASE_URL}`,
+    '--force',
+  ],
+  { stdio: 'pipe', env: process.env }
+);
+const useD1 = process.env.HR_OPERATIONS_D1 === '1';
+const disposeD1 = useD1
+  ? await (
+      await import('./helpers/local-d1')
+    ).useLocalD1(directory, isolatedDatabaseUrl)
+  : undefined;
+const { envConfigs } = await import('../src/config');
+assert.equal(envConfigs.database_url, isolatedDatabaseUrl);
+assert.equal(envConfigs.database_provider, useD1 ? 'd1' : 'sqlite');
+const { db } = await import('../src/core/db');
+const { setAtomicModeForTests } = await import('../src/core/db/atomic');
+const { getContext } = await import('../src/modules/hr/core');
+const { operationsCommand: command, getOperations } =
+  await import('../src/modules/hr/operations');
+const {
+  hrCompany,
+  hrMembership,
+  hrPerson,
+  hrSite,
+  hrAssignment,
+  hrTimeline,
+  hrAuditLog,
+} = await import('../src/config/db/hr-core-schema');
+const { hrAdvance, hrPayroll, hrPayment, hrTimesheet, hrAllocation } =
+  await import('../src/config/db/hr-operations-schema');
+setAtomicModeForTests('batch');
+let seq = 0;
+const id = (prefix = 'x') => `${prefix}-${++seq}`;
+const key = () => id('request-key');
+const now = () => ({ createdAt: Date.now(), updatedAt: Date.now() });
+
+async function fixture() {
+  const companyId = id('company'),
+    userId = id('admin'),
+    foremanId = id('foreman'),
+    otherForemanId = id('other-foreman');
+  await db()
+    .insert(hrCompany)
+    .values({ id: companyId, name: 'Fictional test employer', ...now() });
+  for (const [uid, role] of [
+    [userId, 'admin'],
+    [foremanId, 'foreman'],
+    [otherForemanId, 'foreman'],
+  ])
+    await db()
+      .insert(hrMembership)
+      .values({ id: id('member'), companyId, userId: uid, role, ...now() });
+  const personId = id('person'),
+    otherPersonId = id('person'),
+    siteId = id('site'),
+    otherSiteId = id('site');
+  for (const pid of [personId, otherPersonId])
+    await db()
+      .insert(hrPerson)
+      .values({
+        id: pid,
+        companyId,
+        fullName: 'Fictional Worker',
+        createdBy: userId,
+        ...now(),
+      });
+  for (const sid of [siteId, otherSiteId])
+    await db()
+      .insert(hrSite)
+      .values({
+        id: sid,
+        companyId,
+        name: 'Test site',
+        foremanUserId: foremanId,
+        ...now(),
+      });
+  for (const sid of [siteId, otherSiteId])
+    await db()
+      .insert(hrAssignment)
+      .values({
+        id: id('assignment'),
+        companyId,
+        personId,
+        siteId: sid,
+        foremanUserId: foremanId,
+        startOn: '2026-10-01',
+        endOn: '2026-10-31',
+        ...now(),
+      });
+  return {
+    ctx: await getContext(userId, companyId),
+    foreman: await getContext(foremanId, companyId),
+    otherForeman: await getContext(otherForemanId, companyId),
+    personId,
+    otherPersonId,
+    siteId,
+    otherSiteId,
+  };
+}
+async function get(table: any, target: string) {
+  const [value] = await db().select().from(table).where(eq(table.id, target));
+  return value;
+}
+async function advance(ctx: HrContext, personId: string, amountCents: number) {
+  const result = await command(ctx, 'advance.create', {
+    personId,
+    amountCents,
+    occurredOn: '2026-10-01',
+    reason: 'Travel advance',
+    idempotencyKey: key(),
+  });
+  await command(ctx, 'advance.disburse', {
+    id: result.id,
+    version: 1,
+    occurredOn: '2026-10-02',
+    method: 'bank',
+    reference: 'TEST',
+    idempotencyKey: key(),
+  });
+  return get(hrAdvance, result.id);
+}
+async function payroll(
+  ctx: HrContext,
+  personId: string,
+  grossCents = 100000,
+  period = '2026-10'
+) {
+  const result = await command(ctx, 'payroll.create', {
+    personId,
+    period,
+    grossCents,
+    otherDeductionsCents: 0,
+    notes: 'Manually calculated test payroll',
+    idempotencyKey: key(),
+  });
+  return get(hrPayroll, result.id);
+}
+async function allocate(
+  ctx: HrContext,
+  payrollId: string,
+  advanceId: string,
+  amountCents: number
+) {
+  const [p, a] = await Promise.all([
+    get(hrPayroll, payrollId),
+    get(hrAdvance, advanceId),
+  ]);
+  return command(ctx, 'payroll.allocate', {
+    payrollId,
+    advanceId,
+    amountCents,
+    version: p.version,
+    advanceVersion: a.version,
+    idempotencyKey: key(),
+  });
+}
+
+test('many advances across many payrolls retain reversals and actual partial payments', async () => {
+  const { ctx, personId } = await fixture();
+  const a = await advance(ctx, personId, 60000),
+    b = await advance(ctx, personId, 10000);
+  const p = await payroll(ctx, personId),
+    p2 = await payroll(ctx, personId, 100000, '2026-11');
+  await allocate(ctx, p.id, a.id, 20000);
+  await allocate(ctx, p.id, b.id, 5000);
+  await allocate(ctx, p2.id, a.id, 15000);
+  const pBefore = await get(hrPayroll, p.id);
+  await assert.rejects(
+    command(ctx, 'payment.create', {
+      payrollId: p.id,
+      version: pBefore.version,
+      amountCents: 1,
+      paidOn: '2026-10-31',
+      method: 'cash',
+      idempotencyKey: key(),
+    })
+  );
+  await command(ctx, 'payroll.approve', {
+    id: p.id,
+    version: pBefore.version,
+    ruleReviewNote: 'Reviewed all monthly deductions and supporting consent',
+  });
+  const approved = await get(hrPayroll, p.id);
+  const pay1 = await command(ctx, 'payment.create', {
+    payrollId: p.id,
+    version: approved.version,
+    amountCents: 30000,
+    paidOn: '2026-10-31',
+    method: 'bank',
+    reference: 'SALARY-1',
+    idempotencyKey: key(),
+  });
+  const afterFirst = await get(hrPayroll, p.id);
+  await command(ctx, 'payment.create', {
+    payrollId: p.id,
+    version: afterFirst.version,
+    amountCents: 45000,
+    paidOn: '2026-11-01',
+    method: 'bank',
+    reference: 'SALARY-2',
+    idempotencyKey: key(),
+  });
+  const paid = await get(hrPayroll, p.id);
+  assert.equal(paid.paidCents, 75000);
+  await assert.rejects(
+    command(ctx, 'payment.create', {
+      payrollId: p.id,
+      version: paid.version,
+      amountCents: 1,
+      paidOn: '2026-11-01',
+      method: 'cash',
+      idempotencyKey: key(),
+    })
+  );
+  await assert.rejects(
+    command(ctx, 'payroll.void', {
+      id: p.id,
+      version: paid.version,
+      reason: 'Must reverse payments first',
+    })
+  );
+  await command(ctx, 'payment.reverse', {
+    id: pay1.id,
+    version: 1,
+    occurredOn: '2026-11-02',
+    reason: 'Returned transfer',
+    idempotencyKey: key(),
+  });
+  assert.equal((await get(hrPayroll, p.id)).paidCents, 45000);
+  assert.equal((await get(hrPayment, pay1.id)).status, 'reversed');
+  assert.equal((await get(hrAdvance, a.id)).allocatedCents, 35000);
+  const workspace = await getOperations(ctx);
+  assert.equal(
+    workspace.payrolls.find((x: any) => x.id === p.id).unpaidCents,
+    30000
+  );
+  assert.equal(
+    workspace.advances.find((x: any) => x.id === a.id).remainingCents,
+    25000
+  );
+  assert.equal(
+    workspace.advances.find((x: any) => x.id === a.id).outstandingCents,
+    40000
+  );
+  assert.equal(
+    workspace.advances.find((x: any) => x.id === a.id).reservedCents,
+    15000
+  );
+  assert.equal(
+    workspace.advances.find((x: any) => x.id === a.id).settledCents,
+    20000
+  );
+  assert.equal(
+    workspace.allocations.filter(
+      (x: any) => x.payrollId === p.id && x.status === 'settled'
+    ).length,
+    2
+  );
+  const timeline = await db()
+    .select()
+    .from(hrTimeline)
+    .where(eq(hrTimeline.personId, personId));
+  assert(
+    timeline.some(
+      (e: any) =>
+        e.eventType === 'payment.create' && e.occurredOn === '2026-11-01'
+    )
+  );
+  assert(timeline.every((e: any) => e.sensitivity === 'finance' && e.sourceId));
+});
+
+test('concurrent allocation, payment retries and reversals cannot overspend', async () => {
+  const { ctx, personId } = await fixture();
+  const a = await advance(ctx, personId, 5000),
+    p = await payroll(ctx, personId, 10000),
+    p2 = await payroll(ctx, personId, 10000, '2026-09');
+  const attempts = await Promise.allSettled(
+    [p, p2].map((pay) =>
+      command(ctx, 'payroll.allocate', {
+        payrollId: pay.id,
+        advanceId: a.id,
+        amountCents: 4000,
+        version: pay.version,
+        advanceVersion: a.version,
+        idempotencyKey: key(),
+      })
+    )
+  );
+  assert.equal(attempts.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal((await get(hrAdvance, a.id)).allocatedCents, 4000);
+  const allocationRows = await db()
+    .select()
+    .from(hrAllocation)
+    .where(eq(hrAllocation.advanceId, a.id));
+  assert.equal(allocationRows.length, 1);
+  const target = await get(hrPayroll, allocationRows[0].payrollId);
+  await command(ctx, 'payroll.approve', {
+    id: target.id,
+    version: target.version,
+    ruleReviewNote: 'Manual review complete',
+  });
+  const approved = await get(hrPayroll, target.id);
+  const request = {
+    payrollId: target.id,
+    version: approved.version,
+    amountCents: 6000,
+    paidOn: '2026-10-31',
+    method: 'bank',
+    idempotencyKey: key(),
+  };
+  const results = await Promise.all([
+    command(ctx, 'payment.create', request),
+    command(ctx, 'payment.create', request),
+  ]);
+  assert.equal(results[0].id, results[1].id);
+  assert.equal((await get(hrPayroll, target.id)).paidCents, 6000);
+  const paymentAudit = await db()
+    .select()
+    .from(hrAuditLog)
+    .where(
+      and(
+        eq(hrAuditLog.companyId, ctx.companyId),
+        eq(hrAuditLog.action, 'payment.create')
+      )
+    );
+  assert.equal(paymentAudit.length, 1);
+  assert.equal(paymentAudit[0].personId, personId);
+  assert.equal(paymentAudit[0].actorUserId, ctx.userId);
+  assert.equal(JSON.parse(paymentAudit[0].beforeJson).payrolls[0].paidCents, 0);
+  assert.equal(
+    JSON.parse(paymentAudit[0].afterJson).payrolls[0].paidCents,
+    6000
+  );
+  assert.equal(JSON.parse(paymentAudit[0].beforeJson).payments.length, 0);
+  assert.equal(JSON.parse(paymentAudit[0].afterJson).payments.length, 1);
+  await assert.rejects(
+    command(ctx, 'payment.create', { ...request, amountCents: 1 }),
+    /Idempotency key/
+  );
+  const reverse = {
+    id: results[0].id,
+    version: 1,
+    occurredOn: '2026-11-01',
+    reason: 'Cash returned',
+    idempotencyKey: key(),
+  };
+  const reversals = await Promise.all([
+    command(ctx, 'payment.reverse', reverse),
+    command(ctx, 'payment.reverse', reverse),
+  ]);
+  assert.equal(reversals[0].id, reversals[1].id);
+  assert.equal((await get(hrPayroll, target.id)).paidCents, 0);
+  const reversalAudit = await db()
+    .select()
+    .from(hrAuditLog)
+    .where(
+      and(
+        eq(hrAuditLog.companyId, ctx.companyId),
+        eq(hrAuditLog.action, 'payment.reverse')
+      )
+    );
+  assert.equal(reversalAudit.length, 1);
+  assert.equal(reversalAudit[0].reason, 'Cash returned');
+  assert.equal(
+    JSON.parse(reversalAudit[0].beforeJson).payrolls[0].paidCents,
+    6000
+  );
+  assert.equal(JSON.parse(reversalAudit[0].afterJson).payrolls[0].paidCents, 0);
+});
+
+test('competing payments with different request keys cannot overpay a settlement', async () => {
+  const { ctx, personId } = await fixture();
+  const p = await payroll(ctx, personId, 10000);
+  await command(ctx, 'payroll.approve', {
+    id: p.id,
+    version: 1,
+    ruleReviewNote: 'Reviewed manually',
+  });
+  const results = await Promise.allSettled(
+    [1, 2].map(() =>
+      command(ctx, 'payment.create', {
+        payrollId: p.id,
+        version: 2,
+        amountCents: 7000,
+        paidOn: '2026-10-31',
+        method: 'cash',
+        idempotencyKey: key(),
+      })
+    )
+  );
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal((await get(hrPayroll, p.id)).paidCents, 7000);
+  assert.equal(
+    (await db().select().from(hrPayment).where(eq(hrPayment.payrollId, p.id)))
+      .length,
+    1
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrTimeline)
+        .where(
+          and(
+            eq(hrTimeline.personId, personId),
+            eq(hrTimeline.eventType, 'payment.create')
+          )
+        )
+    ).length,
+    1
+  );
+});
+
+test('advance drafts can be corrected and disbursement reversal blocks settled money', async () => {
+  const { ctx, personId } = await fixture();
+  const result = await command(ctx, 'advance.create', {
+    personId,
+    amountCents: 10000,
+    occurredOn: '2026-10-01',
+    reason: 'Draft',
+    idempotencyKey: key(),
+  });
+  await command(ctx, 'advance.save', {
+    id: result.id,
+    version: 1,
+    amountCents: 12000,
+    reason: 'Corrected request',
+  });
+  const paid = await command(ctx, 'advance.disburse', {
+    id: result.id,
+    version: 2,
+    occurredOn: '2026-10-02',
+    method: 'bank',
+    idempotencyKey: key(),
+  });
+  const p = await payroll(ctx, personId);
+  const allocation = await allocate(ctx, p.id, result.id, 500);
+  await assert.rejects(
+    command(ctx, 'payment.reverse', {
+      id: paid.id,
+      version: 1,
+      occurredOn: '2026-10-03',
+      reason: 'Incorrect bank transfer entry',
+      idempotencyKey: key(),
+    })
+  );
+  await command(ctx, 'payroll.unallocate', {
+    id: allocation.id,
+    version: 1,
+    reason: 'Release allocation',
+  });
+  await command(ctx, 'payment.reverse', {
+    id: paid.id,
+    version: 1,
+    occurredOn: '2026-10-03',
+    reason: 'Incorrect bank transfer entry',
+    idempotencyKey: key(),
+  });
+  const draft = await get(hrAdvance, result.id);
+  assert.equal(draft.status, 'draft');
+  assert.equal(draft.disbursedOn, null);
+  await command(ctx, 'advance.void', {
+    id: draft.id,
+    version: draft.version,
+    reason: 'Cancelled request',
+  });
+  assert.equal((await get(hrAdvance, result.id)).status, 'void');
+  assert.equal((await get(hrPayment, paid.id)).status, 'reversed');
+});
+
+test('refund, release and void restore balances without deleting history', async () => {
+  const { ctx, personId } = await fixture();
+  const a = await advance(ctx, personId, 60000),
+    p = await payroll(ctx, personId);
+  const allocation = await allocate(ctx, p.id, a.id, 50000);
+  const allocated = await get(hrAdvance, a.id);
+  await assert.rejects(
+    command(ctx, 'advance.refund', {
+      id: a.id,
+      version: allocated.version,
+      amountCents: 10001,
+      occurredOn: '2026-10-03',
+      method: 'cash',
+      reason: 'Return',
+      idempotencyKey: key(),
+    })
+  );
+  const refund = await command(ctx, 'advance.refund', {
+    id: a.id,
+    version: allocated.version,
+    amountCents: 10000,
+    occurredOn: '2026-10-03',
+    method: 'cash',
+    reason: 'Unused money returned',
+    idempotencyKey: key(),
+  });
+  await command(ctx, 'payroll.unallocate', {
+    id: allocation.id,
+    version: 1,
+    reason: 'Move to next month',
+  });
+  assert.equal((await get(hrAdvance, a.id)).allocatedCents, 0);
+  assert.equal((await get(hrAllocation, allocation.id)).status, 'reversed');
+  await command(ctx, 'payment.reverse', {
+    id: refund.id,
+    version: 1,
+    occurredOn: '2026-10-04',
+    reason: 'Refund was entered in error',
+    idempotencyKey: key(),
+  });
+  assert.equal((await get(hrAdvance, a.id)).refundedCents, 0);
+  await allocate(ctx, p.id, a.id, 20000);
+  const draft = await get(hrPayroll, p.id);
+  await command(ctx, 'payroll.approve', {
+    id: p.id,
+    version: draft.version,
+    ruleReviewNote: 'Checked deductions',
+  });
+  const approved = await get(hrPayroll, p.id);
+  await command(ctx, 'payroll.void', {
+    id: p.id,
+    version: approved.version,
+    reason: 'Superseded payroll',
+  });
+  assert.equal((await get(hrAdvance, a.id)).allocatedCents, 0);
+  assert.equal((await get(hrPayroll, p.id)).status, 'void');
+  const voidedPayroll = (await getOperations(ctx)).payrolls.find(
+    (value: any) => value.id === p.id
+  );
+  assert.equal(voidedPayroll.netCents, 80000);
+  assert.equal(voidedPayroll.unpaidCents, 0);
+  assert.equal(voidedPayroll.historicalAllocatedCents, 20000);
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrAllocation)
+        .where(eq(hrAllocation.payrollId, p.id))
+    ).length,
+    2
+  );
+});
+
+test('company, person, role and revoked membership boundaries are enforced', async () => {
+  const a = await fixture(),
+    b = await fixture();
+  const advanceA = await advance(a.ctx, a.personId, 1000),
+    payrollOther = await payroll(a.ctx, a.otherPersonId);
+  await assert.rejects(
+    allocate(a.ctx, payrollOther.id, advanceA.id, 100),
+    /same person/
+  );
+  await assert.rejects(
+    command(b.ctx, 'advance.disburse', {
+      id: advanceA.id,
+      version: 1,
+      occurredOn: '2026-10-01',
+      method: 'cash',
+      idempotencyKey: key(),
+    }),
+    /company/
+  );
+  await assert.rejects(
+    command(a.foreman, 'advance.create', {
+      personId: a.personId,
+      amountCents: 1000,
+      occurredOn: '2026-10-01',
+      reason: 'No permission',
+      idempotencyKey: key(),
+    }),
+    /Permission denied/
+  );
+  const hidden = await getOperations(a.foreman);
+  assert.deepEqual(
+    [hidden.advances, hidden.payrolls, hidden.allocations, hidden.payments],
+    [[], [], [], []]
+  );
+  const financeId = id('finance');
+  await db()
+    .insert(hrMembership)
+    .values({
+      id: id('membership'),
+      companyId: a.ctx.companyId,
+      userId: financeId,
+      role: 'finance',
+      ...now(),
+    });
+  const finance = await getContext(financeId, a.ctx.companyId);
+  assert.equal((await getOperations(finance)).payrolls.length, 1);
+  assert(
+    JSON.parse((await getOperations(finance)).payrolls[0].linesJson).length > 0
+  );
+  await db()
+    .update(hrMembership)
+    .set({ active: false })
+    .where(eq(hrMembership.id, a.ctx.membershipId));
+  await assert.rejects(
+    command(a.ctx, 'advance.create', {
+      personId: a.personId,
+      amountCents: 1000,
+      occurredOn: '2026-10-01',
+      reason: 'Stale context',
+      idempotencyKey: key(),
+    }),
+    /Membership changed/
+  );
+  assert.equal(
+    (
+      await db()
+        .select()
+        .from(hrAdvance)
+        .where(eq(hrAdvance.companyId, a.ctx.companyId))
+    ).length,
+    1
+  );
+});
+
+test('foreman date/site scope, audit history, HR review and daily cap are enforced', async () => {
+  const f = await fixture();
+  const data = {
+    personId: f.personId,
+    siteId: f.siteId,
+    date: '2026-10-10',
+    normalMinutes: 480,
+    otMinutes: 120,
+    remark: 'Normal shift',
+  };
+  await assert.rejects(command(f.otherForeman, 'time.save', data));
+  await assert.rejects(
+    command(f.foreman, 'time.save', { ...data, date: '2026-11-01' })
+  );
+  await assert.rejects(
+    command(f.foreman, 'time.save', { ...data, normalMinutes: 0.5 })
+  );
+  const result = await command(f.foreman, 'time.save', data);
+  await assert.rejects(command(f.foreman, 'time.save', data));
+  await command(f.foreman, 'time.submit', { id: result.id, version: 1 });
+  await assert.rejects(
+    command(f.foreman, 'time.approve', { id: result.id, version: 2 }),
+    /Permission denied/
+  );
+  await command(f.ctx, 'time.reject', {
+    id: result.id,
+    version: 2,
+    reason: 'Check overtime',
+  });
+  await command(f.foreman, 'time.save', {
+    ...data,
+    id: result.id,
+    version: 3,
+    otMinutes: 60,
+    changeReason: 'Supervisor confirmed only one hour overtime',
+  });
+  await command(f.foreman, 'time.submit', { id: result.id, version: 4 });
+  await command(f.ctx, 'time.approve', { id: result.id, version: 5 });
+  await assert.rejects(
+    command(f.foreman, 'time.save', { ...data, id: result.id, version: 6 })
+  );
+  await assert.rejects(
+    command(f.foreman, 'time.save', {
+      ...data,
+      siteId: f.otherSiteId,
+      normalMinutes: 1000,
+      otMinutes: 0,
+    }),
+    /Combined work time/
+  );
+  assert.equal((await get(hrTimesheet, result.id)).status, 'approved');
+  const scoped = await getOperations(f.otherForeman);
+  assert.equal(scoped.timesheets.length, 0);
+  const events = await db()
+    .select()
+    .from(hrTimeline)
+    .where(
+      and(eq(hrTimeline.personId, f.personId), eq(hrTimeline.category, 'time'))
+    );
+  assert.equal(events.length, 6);
+  assert(
+    events.some(
+      (e: any) =>
+        e.eventType === 'time.save' &&
+        JSON.parse(e.detailsJson).before?.otMinutes === 120
+    )
+  );
+  const edits = await db()
+    .select()
+    .from(hrAuditLog)
+    .where(
+      and(
+        eq(hrAuditLog.entityId, result.id),
+        eq(hrAuditLog.action, 'time.save')
+      )
+    );
+  assert.equal(edits.length, 2);
+  const edit = edits.find(
+    (e: any) => e.reason === 'Supervisor confirmed only one hour overtime'
+  );
+  assert(edit);
+  assert.equal(JSON.parse(edit.beforeJson).timesheets[0].otMinutes, 120);
+  assert.equal(JSON.parse(edit.afterJson).timesheets[0].otMinutes, 60);
+});
+
+test('concurrent cross-site time entries cannot exceed one day', async () => {
+  const f = await fixture();
+  const results = await Promise.allSettled(
+    [f.siteId, f.otherSiteId].map((siteId) =>
+      command(f.foreman, 'time.save', {
+        personId: f.personId,
+        siteId,
+        date: '2026-10-12',
+        normalMinutes: 800,
+        otMinutes: 0,
+      })
+    )
+  );
+  assert.equal(results.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal((await getOperations(f.foreman)).timesheets.length, 1);
+});
+
+test('one worker can move between sites and return the same day; overlapping slots are rejected', async () => {
+  const f = await fixture();
+  const data = {
+    personId: f.personId,
+    siteId: f.siteId,
+    date: '2026-10-14',
+    normalMinutes: 240,
+    otMinutes: 0,
+    startTime: '08:00',
+    endTime: '12:00',
+    breakMinutes: 0,
+  };
+  const morning = await command(f.foreman, 'time.save', data);
+  await command(f.foreman, 'time.save', {
+    ...data,
+    siteId: f.otherSiteId,
+    startTime: '13:00',
+    endTime: '17:30',
+    breakMinutes: 30,
+  });
+  await command(f.foreman, 'time.save', {
+    ...data,
+    startTime: '18:00',
+    endTime: '20:00',
+    normalMinutes: 0,
+    otMinutes: 120,
+  });
+  await assert.rejects(
+    command(f.foreman, 'time.save', {
+      ...data,
+      siteId: f.otherSiteId,
+      startTime: '11:00',
+      endTime: '15:00',
+    }),
+    /overlapping/
+  );
+  await assert.rejects(
+    command(f.foreman, 'time.save', {
+      ...data,
+      startTime: null,
+      endTime: null,
+    }),
+    /duplicate/
+  );
+  await assert.rejects(
+    command(f.foreman, 'time.save', {
+      ...data,
+      startTime: '20:00',
+      endTime: '22:00',
+      normalMinutes: 240,
+    }),
+    /equal the time interval/
+  );
+  await command(f.foreman, 'time.void', {
+    id: morning.id,
+    version: 1,
+    reason: 'Recorded against wrong project',
+  });
+  await command(f.foreman, 'time.save', { ...data, siteId: f.otherSiteId });
+  const entries = (await getOperations(f.foreman)).timesheets;
+  assert.equal(entries.filter((r: any) => r.status !== 'void').length, 3);
+  assert.equal(entries.find((r: any) => r.id === morning.id)?.status, 'void');
+});
+
+test('manual mobile forms may leave both clock times empty, but cannot save a half-filled interval', async () => {
+  const f = await fixture();
+  const data = {
+    personId: f.personId,
+    siteId: f.siteId,
+    date: '2026-10-15',
+    startTime: '',
+    endTime: '',
+    normalMinutes: 480,
+    otMinutes: 0,
+  };
+  const result = await command(f.foreman, 'time.save', data);
+  const saved = await get(hrTimesheet, result.id);
+  assert.equal(saved.startTime, null);
+  assert.equal(saved.endTime, null);
+  assert.equal(saved.source, 'manual');
+  assert.equal(saved.normalMinutes, 480);
+  await command(f.foreman, 'time.submit', { id: result.id, version: 1 });
+  await command(f.ctx, 'time.approve', { id: result.id, version: 2 });
+  assert.equal((await get(hrTimesheet, result.id)).status, 'approved');
+  for (const interval of [
+    { startTime: '08:00', endTime: '' },
+    { startTime: '', endTime: '17:00' },
+  ])
+    await assert.rejects(
+      command(f.foreman, 'time.save', {
+        ...data,
+        date: '2026-10-16',
+        ...interval,
+      }),
+      /Fill both/
+    );
+  await assert.rejects(
+    command(f.foreman, 'time.save', {
+      ...data,
+      date: '2026-10-16',
+      startTime: 'bad',
+    })
+  );
+  assert.equal((await getOperations(f.foreman)).timesheets.length, 1);
+  const events = await db()
+    .select()
+    .from(hrTimeline)
+    .where(eq(hrTimeline.personId, f.personId));
+  assert.equal(
+    events.length,
+    3,
+    'Rejected intervals must not write timeline events'
+  );
+});
+
+test('concurrent overlapping slots at different sites cannot both commit', async () => {
+  const f = await fixture();
+  const attempts = await Promise.allSettled(
+    [f.siteId, f.otherSiteId].map((siteId) =>
+      command(f.foreman, 'time.save', {
+        personId: f.personId,
+        siteId,
+        date: '2026-10-15',
+        startTime: '08:00',
+        endTime: '12:00',
+        normalMinutes: 240,
+        otMinutes: 0,
+      })
+    )
+  );
+  assert.equal(attempts.filter((r) => r.status === 'fulfilled').length, 1);
+  assert.equal((await getOperations(f.foreman)).timesheets.length, 1);
+});
+
+test('only reviewers can void submitted or approved time, and corrections retain audit', async () => {
+  const f = await fixture();
+  const time = await command(f.foreman, 'time.save', {
+    personId: f.personId,
+    siteId: f.siteId,
+    date: '2026-10-16',
+    normalMinutes: 480,
+    otMinutes: 0,
+  });
+  await command(f.foreman, 'time.submit', { id: time.id, version: 1 });
+  await assert.rejects(
+    command(f.foreman, 'time.void', {
+      id: time.id,
+      version: 2,
+      reason: 'Correction',
+    }),
+    /Permission denied/
+  );
+  await command(f.ctx, 'time.void', {
+    id: time.id,
+    version: 2,
+    reason: 'HR confirmed duplicate report',
+  });
+  const logs = await db()
+    .select()
+    .from(hrAuditLog)
+    .where(
+      and(eq(hrAuditLog.entityId, time.id), eq(hrAuditLog.action, 'time.void'))
+    );
+  assert.equal(logs.length, 1);
+  assert.equal(
+    JSON.parse(logs[0].beforeJson!).timesheets[0].status,
+    'submitted'
+  );
+  assert.equal(JSON.parse(logs[0].afterJson!).timesheets[0].status, 'void');
+});
+
+test('salary lines derive totals, edits are draft-only and approval snapshots remain immutable', async () => {
+  const { ctx, personId } = await fixture();
+  const lines = [
+    { type: 'earning', label: 'Basic salary', amountCents: 150000 },
+    { type: 'earning', label: 'Overtime', amountCents: 10000 },
+    { type: 'deduction', label: 'Authorized deduction', amountCents: 2000 },
+  ];
+  const result = await command(ctx, 'payroll.create', {
+    personId,
+    period: '2026-10',
+    grossCents: 1,
+    otherDeductionsCents: 1,
+    lines,
+    idempotencyKey: key(),
+  });
+  const draft = await get(hrPayroll, result.id);
+  assert.equal(draft.grossCents, 160000);
+  assert.equal(draft.otherDeductionsCents, 2000);
+  assert.deepEqual(JSON.parse(draft.linesJson), lines);
+  await command(ctx, 'payroll.save', {
+    id: result.id,
+    version: 1,
+    lines: [
+      ...lines,
+      { type: 'earning', label: 'Allowance', amountCents: 5000 },
+    ],
+  });
+  await command(ctx, 'payroll.approve', {
+    id: result.id,
+    version: 2,
+    ruleReviewNote: 'Checked salary, all deductions in period and evidence',
+  });
+  const approved = await get(hrPayroll, result.id);
+  const snapshot = JSON.parse(approved.snapshotJson);
+  assert.equal(snapshot.netCents, 163000);
+  assert.equal(snapshot.person.fullName, 'Fictional Worker');
+  await db()
+    .update(hrPerson)
+    .set({ fullName: 'New profile name', version: 2 })
+    .where(eq(hrPerson.id, personId));
+  await db()
+    .update(hrCompany)
+    .set({ name: 'New company name', version: 2 })
+    .where(eq(hrCompany.id, ctx.companyId));
+  await assert.rejects(
+    command(ctx, 'payroll.save', {
+      id: result.id,
+      version: approved.version,
+      lines,
+    })
+  );
+  assert.equal(
+    (await get(hrPayroll, result.id)).snapshotJson,
+    approved.snapshotJson
+  );
+});
+
+test('advance disbursement rejects a partial amount instead of silently posting the whole advance', async () => {
+  const { ctx, personId } = await fixture();
+  const result = await command(ctx, 'advance.create', {
+    personId,
+    amountCents: 60000,
+    occurredOn: '2026-10-01',
+    reason: 'Test full disbursement',
+    idempotencyKey: key(),
+  });
+  for (const amountCents of [20000, 70000]) {
+    await assert.rejects(
+      command(ctx, 'advance.disburse', {
+        id: result.id,
+        version: 1,
+        amountCents,
+        occurredOn: '2026-10-02',
+        method: 'cash',
+        idempotencyKey: key(),
+      }),
+      /Enter the full advance amount/
+    );
+  }
+  assert.equal((await get(hrAdvance, result.id)).status, 'draft');
+  const prior = await db()
+    .select()
+    .from(hrPayment)
+    .where(eq(hrPayment.advanceId, result.id));
+  assert.equal(prior.length, 0);
+  const disbursed = await command(ctx, 'advance.disburse', {
+    id: result.id,
+    version: 1,
+    amountCents: 60000,
+    occurredOn: '2026-10-02',
+    method: 'cash',
+    idempotencyKey: key(),
+  });
+  assert.equal((await get(hrPayment, disbursed.id)).amountCents, 60000);
+});
+
+after(async () => {
+  setAtomicModeForTests(undefined);
+  try {
+    await disposeD1?.();
+  } finally {
+    await cleanupHrTest(directory, useD1 ? undefined : db());
+  }
+});

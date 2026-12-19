@@ -1,0 +1,21 @@
+✔ HTTP allocation rejects a session revoked before read, write or receipt guards (3194.5479ms)
+✔ shared group keeps approved time attributed to each project separately (1330.857ms)
+✔ approved timesheet allocations retain explicit unassigned minutes and revision history (1718.1222ms)
+✔ archived parent and non-approved source cannot produce project assignments (577.8606ms)
+✔ concurrent revisions and source or hierarchy changes cannot commit stale classification (860.4602ms)
+✔ fifty explicit work allocations fit the D1 parameter budget (1049.8535ms)
+✔ revoking membership during a save prevents the allocation from committing (430.0007ms)
+✔ read rejects an allocation created or revised while it is being loaded (794.8495ms)
+✔ approved quantity report separates allocated, unallocated and stale sources by tenant (1016.6934ms)
+✔ quantity report refuses an employee name or code changed during reading (1095.8754ms)
+✔ quantity report refuses a concurrently created allocation or a new approved source (904.3444ms)
+✔ quantity report rejects an oversized result instead of returning partial totals (1805.3949ms)
+✔ allocation receipt confirms only the original actor and never treats missing as failed (1271.9223ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35304.1181

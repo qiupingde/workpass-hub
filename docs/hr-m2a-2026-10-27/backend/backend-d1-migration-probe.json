@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "engine": "real local workerd/D1",
+  "baseline": "0000..0003 schema; synthetic legacy rows",
+  "migration": "0004_scheduling.sql",
+  "checks": [
+    {
+      "check": "0004 applies as a real local D1 batch and preserves four populated legacy tables",
+      "status": "passed"
+    },
+    {
+      "check": "three new tables start empty and foreign_key_check is empty",
+      "status": "passed"
+    },
+    {
+      "check": "revision and current-code unique indexes reject duplicates",
+      "status": "passed"
+    },
+    {
+      "check": "JSON and effective-date CHECKs reject invalid values",
+      "status": "passed"
+    },
+    {
+      "check": "failed D1 batch rolls back its preceding successful insert",
+      "status": "passed"
+    }
+  ],
+  "remoteServicesUsed": false
+}

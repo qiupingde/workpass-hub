@@ -1,0 +1,28 @@
+✔ published conditional routes freeze revisions and explicit employee approvers can review only their stage (2281.1405ms)
+✔ any concurrent reviewers advance exactly once; all approvals require both decisions and do not use balance early (1994.4339ms)
+✔ server day, half-day and hours previews match charged segments and exclude holidays (2272.9537ms)
+✔ concurrent distinct applications cannot spend the same balance and retry cannot reserve twice (1764.0453ms)
+✔ approval versus withdrawal and repeated rejection release or consume one reservation only (1759.7846ms)
+✔ self approval, cross-company access, changed binding and revoked stage member are rejected (2095.5259ms)
+✔ foreman nodes require every requested calendar date again at decision, including non-working gaps (1389.8239ms)
+✔ configuration and calendar obey private projections; inbox follows the current workflow stage (1487.9493ms)
+✔ monthly accrual needs confirmed employment and excludes partial, ended and interrupted months (1288.6579ms)
+✔ annual zero grant is recorded once and policy publication cannot retroactively regrant (1209.7453ms)
+✔ pending request survives later policy publication and applies its frozen duration and unit (1497.2373ms)
+✔ negative-balance policy is explicit; ordinary adjustment cannot consume reserved leave (2470.5239ms)
+✔ explicit any/all approver lists cannot silently shrink after revocation or include the applicant (3508.1614ms)
+✔ old companies accept explicit day units and old requests stay legacy after policy publication (1385.6765ms)
+✔ 24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits (1666.8306ms)
+✔ completed reviewer history stays readable and the same reviewer receives a fresh next-stage inbox item (2140.1711ms)
+✔ management HTTP enforces session/CSRF/company boundaries and localizes preview blockers (6430.6608ms)
+✔ finance cannot bypass private leave balances or reasons through workspace audit and timeline (1683.1659ms)
+✔ an employment change between monthly planning and atomic application cannot over-accrue (1136.0085ms)
+✔ annual accrual follows the company year at the UTC year boundary (1172.4626ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53412.3909

@@ -1,0 +1,44 @@
+✔ WP01 approved first window protects actual covered dates while allowing later dates and its different posting month (1248.8095ms)
+✔ WP02 an unadopted earlier draft cannot be submitted after its coverage is approved (549.6196ms)
+✔ WP03 ordinary leave approval uses actual window coverage and preserves the blocked pending request (659.6158ms)
+✔ WP04 legacy schedule assignments use the same new window boundary (995.0067ms)
+✔ WP05 roster preview sees covered dates and publishing rechecks a new intervening payroll window (1564.7114ms)
+✖ WP06 adopted overnight evidence protects its next-day dependency outside the window (546.8064ms)
+✔ WP07 existing M3A source-month approval retains whole-month protection (705.3977ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18953.7782
+
+✖ failing tests:
+
+test at tests\hr-payroll-window-protection.test.ts:1:10383
+✖ WP06 adopted overnight evidence protects its next-day dependency outside the window (546.8064ms)
+  ZodError: [
+    {
+      "code": "invalid_value",
+      "values": [
+        "canonical_overtime",
+        "early_ot",
+        "late_ot",
+        "rest_day",
+        "public_holiday"
+      ],
+      "path": [
+        "premiumRates",
+        0,
+        "bucket"
+      ],
+      "message": "Invalid option: expected one of \"canonical_overtime\"|\"early_ot\"|\"late_ot\"|\"rest_day\"|\"public_holiday\""
+    }
+  ]
+      at parsePayrollPolicy (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policy-validation.ts:141:34)
+      at policyCommand (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\src\modules\hr\payroll-settlement\policies.ts:225:39)
+      at async fixture (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-window-protection.test.ts:90:19)
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-window-protection.test.ts:395:13)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7)

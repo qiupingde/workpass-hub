@@ -1,0 +1,21 @@
+✔ event pagination counts only rows readable at both original and corrected scopes (345.7877ms)
+✔ cross-date raw session rows are expanded as a whole and never paired from a visible fragment (226.8805ms)
+✔ 32-hour sessions require the intermediate calendar day, and hidden groups do not affect pagination (326.0846ms)
+✔ a caller session-key collision across two people cannot merge exact session details (248.5004ms)
+✔ month marks a mixed unauthorized source day outside scope without failing other days (318.8003ms)
+✔ live month metrics and anomaly filtering work before any calculation is saved (1087.7395ms)
+✔ a mid-shift actual break remains short work despite equal total minutes and no late or early boundary (736.2122ms)
+✔ absence candidates require past planned work; rest, full approved leave and future days do not become absence (1083.5539ms)
+✔ held evidence, open sessions, unscheduled dates and confirmed non-work preserve unknown metrics (558.2057ms)
+✔ correction fingerprints remain distinct from combined calculation fingerprints and reads do not save snapshots (549.6356ms)
+✔ revoking dated assignment or membership immediately removes list/detail access, and finance has no attendance access (332.6499ms)
+✔ a previous-business-date overnight shift is not an absence candidate before its scheduled end (630.7098ms)
+✔ day-source collection read rejects a concurrent stream revision change (159.8167ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12297.6912

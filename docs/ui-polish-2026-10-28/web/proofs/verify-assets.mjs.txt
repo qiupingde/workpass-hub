@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+const checks=[];
+for(const name of ['workday-hero.png','workspace-empty.png']) {
+  const path='/illustrations/hr/'+name;
+  const response=await fetch('http://127.0.0.1:3258'+path);
+  const bytes=Buffer.from(await response.arrayBuffer());
+  const sha=b=>createHash('sha256').update(b).digest('hex');
+  assert.equal(response.status,200);assert.equal(sha(bytes),sha(readFileSync('public'+path)));
+  assert.equal(bytes.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
+  checks.push({path,status:response.status,contentType:response.headers.get('content-type'),bytes:bytes.length,sha256:sha(bytes),matchesSource:true,width:bytes.readUInt32BE(16),height:bytes.readUInt32BE(20)});
+}
+writeFileSync('docs/ui-polish-2026-10-28/web/candidate3/asset-http-verification.json',JSON.stringify({candidate:'ui-candidate3',base:'http://127.0.0.1:3258',verifiedAt:new Date().toISOString(),checks},null,2)+'\n');console.log(JSON.stringify(checks));

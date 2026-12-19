@@ -1,0 +1,13 @@
+✔ staged payroll batch preserves per-person idempotency and tenant authorization (4043.4218ms)
+✔ payroll batch HTTP supports recovery and enforces session, origin and tenant boundaries (25965.3638ms)
+✔ staged batch requires acknowledgement of pending time and detects it changing during capture (3244.135ms)
+✔ staged batch item refuses changed pending time and cancellation at the transaction boundary (3619.8622ms)
+✔ multi-person staged batch preserves a saved draft when another item changes and the batch is cancelled (3380.3806ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54372.1998

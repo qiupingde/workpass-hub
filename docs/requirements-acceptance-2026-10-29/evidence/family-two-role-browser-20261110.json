@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "environment": "isolated SQLite and Vite, test gates enabled",
+  "employee_and_hr": "distinct synthetic identities with injected sessions",
+  "stale_flow": "employee opened draft, HR updated source in HR browser, employee received conflict and reloaded",
+  "approval_flow": "employee submitted fresh request; HR reviewed before/after and approved; employee read approved result and HR note",
+  "source_version": 4,
+  "approved_member_version": 5,
+  "correction_count_before": 5,
+  "correction_count_after": 6,
+  "exactly_one_new_request": true,
+  "applicant_and_reviewer_distinct": true,
+  "all_payloads_encrypted": true,
+  "limitations": [
+    "Only one tenant, Chinese interface, injected temporary sessions and test-only endpoint",
+    "No real login, D1 browser, native translation review, Android or production",
+    "Sessions were switched through a local synthetic helper; shared-browser session switching is not a multi-device test",
+    "The HR panel was initially sought under the wrong tab; no data was changed until the correct tab was opened"
+  ]
+}

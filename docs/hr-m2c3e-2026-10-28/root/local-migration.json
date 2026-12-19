@@ -1,0 +1,477 @@
+{
+  "status": "passed",
+  "mode": "local-applied",
+  "migrationSha256": "f2304730a161f660058fea328ebf40e948c935670263ed5ffedd7d4dbbc5ee57",
+  "scriptSha256": "88265fefe6830213d71b9aeb119494a533fb4b2fa3359397097eddea225cfa2c",
+  "statements": 9,
+  "newTables": [
+    "hr_holiday_component_election",
+    "hr_holiday_occurrence",
+    "hr_personal_calendar_day_revision",
+    "hr_personal_holiday_observance"
+  ],
+  "existingTables": 113,
+  "originalColumnValuesUnchanged": true,
+  "historyJsonUnchanged": true,
+  "backfilledOriginalHolidays": 8,
+  "originalAnchorPreserved": true,
+  "otherNewTablesEmpty": true,
+  "backupCreated": true,
+  "foreignKeyViolations": 0,
+  "integrityCheck": "ok",
+  "productionDeployment": false,
+  "preserved": {
+    "account": {
+      "count": 19,
+      "sha256": "88aa5a5ff494db27d8d61e91a87e20ae6bc28d53d169be672f258793d50d2ddd"
+    },
+    "admin_execution": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai_task": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apikey": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "chat": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "chat_message": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "config": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "credit": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_advance": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_attachment": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_conversation": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_proposal": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_settings": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_allocation": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_application": {
+      "count": 1,
+      "sha256": "a91360912543ce5aee4c311b8cf497aee2b95851b622086e647752f9d98fb408"
+    },
+    "hr_application_snapshot": {
+      "count": 1,
+      "sha256": "afd69b1e7feb3e76e205a62a79b0ccdf4cabe46ac789b2f8ab1201e30606afd1"
+    },
+    "hr_assignment": {
+      "count": 271,
+      "sha256": "1c7038ebb13f386384daed7fea04355d156f01e978e71c091f37a16d4b494603"
+    },
+    "hr_attendance_attachment": {
+      "count": 4,
+      "sha256": "434821d526388d642b75ec4ddb8262c3b793298109b724db2f8ab17e456de9b3"
+    },
+    "hr_attendance_calculation": {
+      "count": 15,
+      "sha256": "71aaf99136b7d001a3a4ab1b6c0bcd01aa400e546826ebab4161774793026d5b"
+    },
+    "hr_attendance_correction": {
+      "count": 17,
+      "sha256": "e6a23daa5a13f3934f1a4413939da5cf96bc7b668bcf4c82aebc743a1b7c9c6d"
+    },
+    "hr_attendance_day": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_event": {
+      "count": 69,
+      "sha256": "fcb60821cd5bb5d101f17e634cfcf23ab6968ebf5a67c192d3b891aa4b02efc4"
+    },
+    "hr_attendance_event_outcome": {
+      "count": 69,
+      "sha256": "4b4c52fe38a0c59d35242832a29ac59319df60a5be5336c73c922ab614f66b5f"
+    },
+    "hr_attendance_fence": {
+      "count": 3,
+      "sha256": "82ca5a58a2f5251402abe25ac784252ad491fb7d3a52c24242940c4b1ecfbf7a"
+    },
+    "hr_attendance_stream": {
+      "count": 7,
+      "sha256": "06fa3efd62351379a47e99d5141ec8a2a2f501a2c9974d07d29746cbcf711057"
+    },
+    "hr_attendance_timesheet_link": {
+      "count": 13,
+      "sha256": "8a6ca0d3e9ae56b1275a864ede0e2ec7b94479e589ac9739d4fab798971754ca"
+    },
+    "hr_audit_log": {
+      "count": 2206,
+      "sha256": "3d3e7e496d0d0a19dca738f9a1b9d5cfe0e3d111754fe41f5c2b553b8ddcc14b"
+    },
+    "hr_bank_beneficiary": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_export_artifact": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_profile": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_clock_session": {
+      "count": 20,
+      "sha256": "577b7623c3330cdda3b2399f9838202f187677930990605832c3ad292e53fa76"
+    },
+    "hr_company": {
+      "count": 33,
+      "sha256": "b7d4a1b9dcc45c681db7d2be04371ace1a759448c5068cdf1b61aad45e911370"
+    },
+    "hr_document": {
+      "count": 1,
+      "sha256": "be03be5488c4724e0b3a6dbfa409718b32c00e9b25abd5636186963bc69410d5"
+    },
+    "hr_employment": {
+      "count": 6,
+      "sha256": "3f83c4dbf3753fb5b6fc1ffd84dd627f2154f2ab649a0eac48d4687776ff179d"
+    },
+    "hr_face_profile": {
+      "count": 2,
+      "sha256": "7c69a7819455baaa366449cb8080fc9c7f2000d3e136da86d77225386eece98e"
+    },
+    "hr_face_punch": {
+      "count": 4,
+      "sha256": "72f21955966ca90bfd59ee10ae9adf34c6e7701180b4192bc384322b4d37f0c4"
+    },
+    "hr_face_session": {
+      "count": 11,
+      "sha256": "53d73cd606553dfef5dff9406cf6dc786727b32103e09c03a54ce8f6f3a9439e"
+    },
+    "hr_leave_approval_task": {
+      "count": 51,
+      "sha256": "95c817553248ced47bd6d65d802ab0e03d5fd155730d05622762dd010c1e1232"
+    },
+    "hr_leave_balance": {
+      "count": 6,
+      "sha256": "5a8e6069ec4202a9d1e86b4fa066c38f88083028ad5bd72679b2b062d95b5c37"
+    },
+    "hr_leave_calendar": {
+      "count": 11,
+      "sha256": "8c7ee99164a54508663d3b7e6a389b92da83230969baebb0889a48e168b45a7c"
+    },
+    "hr_leave_entitlement_account": {
+      "count": 15,
+      "sha256": "173c4ca256611e059c1abbd94e73e57128dca225f7b1af34adffe24d84bd0f1d"
+    },
+    "hr_leave_entitlement_allocation": {
+      "count": 13,
+      "sha256": "58946316765ff094dca9096a0144a552e3a0be61d5779d3f34308c7d4218b367"
+    },
+    "hr_leave_entitlement_cycle": {
+      "count": 4,
+      "sha256": "e29b9ac38353a9484680c1f062675f9972b9330cb9c224ef6d26cc66ae2de2ff"
+    },
+    "hr_leave_entitlement_event": {
+      "count": 122,
+      "sha256": "d8acea70fef5a4e014e99e0f99874107bc60bb8c91ca044d6a543fbb44b386ba"
+    },
+    "hr_leave_entitlement_lot": {
+      "count": 86,
+      "sha256": "5df381a457187e8e2e0c2a8788d37fd568a7b4ebd62527eeaaaaf209eda865cb"
+    },
+    "hr_leave_ledger": {
+      "count": 34,
+      "sha256": "b65ddad1d94bb3c1e492291db76d4ea80dc7b58ab408161a1712b93c09f6cbca"
+    },
+    "hr_leave_managed_request": {
+      "count": 25,
+      "sha256": "1192c6bf7dd831055b1a5bfc695bffdea43a9ebbfb37537cbe050719a7341f24"
+    },
+    "hr_leave_policy": {
+      "count": 22,
+      "sha256": "2faf797755b6877f66072f489eb0d9e0cd147fcbecae1f9e7aedbac97c83aaa0"
+    },
+    "hr_leave_request": {
+      "count": 37,
+      "sha256": "f7fdda82521c4a7d159efcb6d6f1a78cbfc881a6d7b1d50a23416a8583c212fe"
+    },
+    "hr_leave_revocation": {
+      "count": 9,
+      "sha256": "0ec01647b73aa8678198d690cb93c0ade9e93f7c7dcc9ba2f8fb01b6b0f3df61"
+    },
+    "hr_leave_segment": {
+      "count": 25,
+      "sha256": "a702d75b616e8ae9b1e98fb776204ffa446ff5e8169f3ee70044e9bc7c4b979f"
+    },
+    "hr_leave_workflow": {
+      "count": 7,
+      "sha256": "6b0ba23d2a9e6a1e576cba4870cc31eff7cadf0e46f9c1132ded4fdb4e1a3b37"
+    },
+    "hr_membership": {
+      "count": 156,
+      "sha256": "c1373b53675912faad44d614e9e829e3380425229f4bb5abf44d3cb91d915f15"
+    },
+    "hr_notification": {
+      "count": 2,
+      "sha256": "2a2732a55c1505a0a8b17c5e439d747e375b98158737721ef42383d18cb4f8c7"
+    },
+    "hr_notification_binding": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_delivery": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_endpoint": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_preference": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_rule": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_onboarding_draft": {
+      "count": 1,
+      "sha256": "7439603eca2f14db610cca08d4d36b1d4c2aa8a5a8f78b3425e4c2c3d083ff41"
+    },
+    "hr_onboarding_file": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_operation_receipt": {
+      "count": 1059,
+      "sha256": "fd9771de035ee8e72b38c0b77cc3f24dec9677afa11d94396e440baf5b17ef59"
+    },
+    "hr_payment": {
+      "count": 4,
+      "sha256": "bc9ae7ee96fc7b3f915c2621f391accea4e852e015ed7fdc3ef5d3e336e2e465"
+    },
+    "hr_payroll": {
+      "count": 4,
+      "sha256": "55759aa272bc7b258632466271351cf9e5d36233c75b55946e06d9bccee874f4"
+    },
+    "hr_payroll_payment_batch": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_payroll_payment_item": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_person": {
+      "count": 256,
+      "sha256": "569254c472927c98687a3d2b739a6788041a17e8d093c38d0b57aaa9004ab94c"
+    },
+    "hr_person_tag": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_profile": {
+      "count": 5,
+      "sha256": "0b9b1b805191e5f9c55d61eb1734425390dd120add2df20e0565b9ac6270c8fa"
+    },
+    "hr_planning_qualification": {
+      "count": 4,
+      "sha256": "4e15df6953a5e0b75a9bb27efabe801ea56a82317ad05c450a79ef4a4a440dc0"
+    },
+    "hr_planning_run": {
+      "count": 33,
+      "sha256": "38a3d27fae7b77b29240fb238328a5066575a4103bac11f4c380afb5c2db643d"
+    },
+    "hr_planning_skill": {
+      "count": 4,
+      "sha256": "267f4726dbfc5e750864883d6d22b607e50c9a5fd7577b5bef804cc073bea42b"
+    },
+    "hr_record": {
+      "count": 2,
+      "sha256": "72ee45ad9183953ce8d941c1ca38a2e0d7ec599e8dded6fe896684960872a59c"
+    },
+    "hr_schedule_assignment": {
+      "count": 327,
+      "sha256": "5448f98fa16e2a151f4e55854abefacafaf20101b6f3e5cdc9e82527ff658bf2"
+    },
+    "hr_schedule_day_control": {
+      "count": 331,
+      "sha256": "f7d44e0875761c355fc797eac4c803fdd55338f06b7b03cf9fd3b63318848c14"
+    },
+    "hr_schedule_plan": {
+      "count": 49,
+      "sha256": "ea65b82b3f0b9ee06664604610049c42f850078d6dcd0d2bcc0f085ce9ab2418"
+    },
+    "hr_schedule_plan_item": {
+      "count": 517,
+      "sha256": "d8dbc55ab93903bb948cb7590a2be23a4f0f647e57030086bed480a5dd93dd8d"
+    },
+    "hr_schedule_shift": {
+      "count": 34,
+      "sha256": "e64cafde7b997234b9dc2ec676e810d844fe4c2b2baefeb7e57c769de0deff30"
+    },
+    "hr_schedule_snapshot": {
+      "count": 27,
+      "sha256": "1fe4ad7e407ec184782c45f80e591951c018fa014592d3f6bb9b036564b43f0a"
+    },
+    "hr_schedule_team": {
+      "count": 2,
+      "sha256": "875a49336df67f3a6e193f5551f244635b2a75cceeb5e70fd9b46ad80932b10f"
+    },
+    "hr_schedule_team_member": {
+      "count": 2,
+      "sha256": "d46e50da84d99aed3d0daf2c8906c9f8459544b88c8e2eddaeefb013cd929ddd"
+    },
+    "hr_site": {
+      "count": 51,
+      "sha256": "b9b314d1817f5c59fa0a112e7999927c0bacfd2f70f7393ea2a4baa1953db94e"
+    },
+    "hr_tag": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_task": {
+      "count": 4,
+      "sha256": "a6db2444ebfc9fa5920896cdafa894162f38e23a803a4c904d05bcf36764bf7d"
+    },
+    "hr_time_batch": {
+      "count": 9,
+      "sha256": "f2fa475be5538fd8a9fa27948e5d49fd184da0b700fb3ae6ab43a399cf5b9243"
+    },
+    "hr_time_batch_item": {
+      "count": 170,
+      "sha256": "087f3d0a759ccac2037a55b861cda112a893fe3acd41e4a12092aedb9adc8646"
+    },
+    "hr_timeline": {
+      "count": 1059,
+      "sha256": "5ff66bcdb44e3513a910505eda72853b283316606a5415a0f90965776e0b7be6"
+    },
+    "hr_timesheet": {
+      "count": 198,
+      "sha256": "cf5d83ec9208392dd5980054e3ef5d03d52f8eb10af6af9d76df4c0181d709f7"
+    },
+    "hr_work_adjustment_policy": {
+      "count": 3,
+      "sha256": "1b1bd6a8d33caec450f56ef396da5d99f87d232c02b341808221ccbb516dc148"
+    },
+    "hr_work_allowance_policy": {
+      "count": 16,
+      "sha256": "ddd56cfb9ef48a4623c72f0e6b92740c16dcf3c82becb7f8333074461e90261f"
+    },
+    "hr_work_limit_day_revision": {
+      "count": 76,
+      "sha256": "268ac764d9507470d30208ec5b25a88ab0042ec1fec11de1672812f422ef6f16"
+    },
+    "hr_work_limit_evaluation": {
+      "count": 36,
+      "sha256": "639378bc25bac43e2cc9c91b30681fe1c52c27fdd3171fe530fdad8a32862bfe"
+    },
+    "hr_work_limit_exception": {
+      "count": 14,
+      "sha256": "599e1fcd4d885a155ca5023420ad9f2455ff928931c0b96312f48e482af3ccaa"
+    },
+    "hr_work_limit_policy": {
+      "count": 8,
+      "sha256": "8fdf9f5528b13f800ee4d9bb2031143dc0632661e6b855971c32eee197a64283"
+    },
+    "hr_work_quantity_claim": {
+      "count": 565,
+      "sha256": "014394cb51dd700aad5e6d205946121bce97d78c2166e4fa997b1bee0a538653"
+    },
+    "hr_work_quantity_line": {
+      "count": 353,
+      "sha256": "765a54ce93b3d25c51a1d051cb6e929e845c65a996942867b8ea46eece5e7589"
+    },
+    "hr_work_quantity_statement": {
+      "count": 56,
+      "sha256": "cac756138ecaa00e74dd7bac6c0f86eea217aebd2934995ba0dc2474d4f884bc"
+    },
+    "invite_code": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "order": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "permission": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role_permission": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "session": {
+      "count": 37,
+      "sha256": "10b23958a83df196d09010c09eb04db5393594e681cf2e88a8a882b76da5bcef"
+    },
+    "subscription": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "taxonomy": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ticket": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ticket_message": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user": {
+      "count": 19,
+      "sha256": "f2236def1779be21c2ac931d8b1cfb2ecc5f35bde5eb6392421d990aa550478f"
+    },
+    "user_event": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_invite": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_role": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

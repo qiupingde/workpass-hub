@@ -1,0 +1,44 @@
+"""Refresh presentation metadata after formatting; never changes raw logs or runtime."""
+from pathlib import Path
+import hashlib,json,re,datetime
+root=Path.cwd()
+out=root/'docs/hr-m2c3d-2026-10-28/backend'
+def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+def refresh(rec):
+    p=root/rec['path']
+    if not p.is_file(): raise SystemExit('Missing evidence: '+rec['path'])
+    rec.update(sha256=digest(p),bytes=p.stat().st_size)
+    return rec
+manifest_path=out/'source-review-manifest.json'
+manifest=json.loads(manifest_path.read_text('utf-8-sig'))
+for item in manifest['files']: refresh(item)
+manifest['capturedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+security=out/'backend-security-review.md'
+text=security.read_text('utf-8')
+header_pattern=r'(?m)^\s*\|\s*文件\s*\|\s*审查重点\s*\|\s*SHA256\s*\|'
+head=re.split(header_pattern,text,maxsplit=1)[0]
+tail=text.split('## 范围限制',1)
+scope=re.split(r'(?m)^\s*\||^## ',tail[1],maxsplit=1)[0].strip() if len(tail)>1 else ''
+table='| 文件 | 审查重点 | SHA256 |\n|---|---|---|\n'+'\n'.join('| `'+i['path']+'` | '+str(i['review'])+' | `'+i['sha256']+'` |' for i in manifest['files'])+'\n'
+security.write_text(head.rstrip()+'\n\n'+table+ ('\n## 范围限制\n\n'+scope+'\n' if scope else ''),encoding='utf-8')
+results_path=out/'backend-results.json'
+results=json.loads(results_path.read_text('utf-8-sig'))
+for name in results.get('webRecovery', {}).get('manifests', []):
+    path=out/name
+    if path.resolve().parent != out.resolve(): raise SystemExit('Unsafe QA manifest path')
+    qa=json.loads(path.read_text('utf-8-sig'))
+    for item in qa['files']:
+        source=out/item['path']
+        if source.resolve().parent != out.resolve(): raise SystemExit('Unsafe QA evidence path')
+        item.update(sha256=digest(source),bytes=source.stat().st_size)
+    path.write_text(json.dumps(qa,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+for item in results['evidence']: refresh(item)
+for key in ['sourceManifest','archiveScript','currentTestSource']: refresh(results[key])
+if results.get('refreshScript'): refresh(results['refreshScript'])
+if results.get('httpProjection'):
+    for item in results['httpProjection']['evidence']: refresh(item)
+    refresh(results['httpProjection']['script'])
+results['metadataRefreshedAt']=datetime.datetime.now(datetime.timezone.utc).isoformat()
+results_path.write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print(json.dumps({'files':len(manifest['files']),'evidence':len(results['evidence']),'runtimeModified':False}))

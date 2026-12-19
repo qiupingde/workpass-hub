@@ -1,0 +1,227 @@
+{
+  "basis": "ea6b37c",
+  "capturedAt": "2026-10-27T19:22:07.238482+00:00",
+  "files": [
+    {
+      "path": "migrations/d1/0011_leave_entitlements.sql",
+      "sha256": "36ae5a81ae9ef971a3b1d950a5c84e3e5e49e534a059c010d5eba1284b408f7d",
+      "bytes": 15662,
+      "review": "Six real tables, foreign keys and conservation/unique checks; legacy balance ALTER preserves references; managed XOR funding columns preserve old JSON.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/config/db/hr-leave-entitlement-schema.ts",
+      "sha256": "12824447c9070260ab5047ad20dec8965d2a7dca72ef159666d2e0ad62161ae6",
+      "bytes": 9984,
+      "review": "Six real tables, foreign keys and conservation/unique checks; legacy balance ALTER preserves references; managed XOR funding columns preserve old JSON.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/config/db/hr-leave-management-schema.ts",
+      "sha256": "392f6044b78e44f5d0b2c484d3e823e0496c51d14950f6f04182892a8fb2ab21",
+      "bytes": 8527,
+      "review": "Six real tables, foreign keys and conservation/unique checks; legacy balance ALTER preserves references; managed XOR funding columns preserve old JSON.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/config/db/schema.sqlite.ts",
+      "sha256": "345a2b9ed616e3c0b1d63ef6bad5f88c120b094f849bf70eb7f3c8494d7f2787",
+      "bytes": 27988,
+      "review": "Six real tables, foreign keys and conservation/unique checks; legacy balance ALTER preserves references; managed XOR funding columns preserve old JSON.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/accrual.ts",
+      "sha256": "28301b8eac7e8d721ff93d6712156e584d88b7757652c7f31f5f4fb71f342aa8",
+      "bytes": 8457,
+      "review": "Current identity, confirmed employment full-set/version guards, zero-period event, inactive historical due, atomic period uniqueness.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/bulk.ts",
+      "sha256": "cec1358307259efb4363e6ea607a927cfb1966b938569d0c2786d454ca52da98",
+      "bytes": 2997,
+      "review": "Parameterized JSON INSERT SELECT, 200 rows/256 KiB per value, no independent commits or ignored duplicate conflicts.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/funding.ts",
+      "sha256": "1adb12c7b9d00208ea1f40c93288ff5b51b516214495bf6dfaf3a4387028fa63",
+      "bytes": 14128,
+      "review": "Full eligible SQL aggregate, deterministic bounded FEFO prefix, due plus reserve in one transaction, frozen allocation refunds and original expiry.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/grants.ts",
+      "sha256": "dbeab386d0f1e541f26c7e78dabfebda9317b7d0b75bc113f0a8cc2802c3f16a",
+      "bytes": 7662,
+      "review": "Manager permission, active target, published policy, explicit quantity, permanent source claim, untouched/unexpired reversal.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/index.ts",
+      "sha256": "11ad24a2009ddfae79f18b9a255e33b9765469d5f593936e5d96464687c30a7d",
+      "bytes": 4233,
+      "review": "Finite view/action dispatch; leaveReceipt limited to current actor/company/employee binding and original leave readability.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/leave-projection.ts",
+      "sha256": "bfb15581adcf0a559e8439d68e8e931de69f47bba3a4044f336fba0e3eaae134",
+      "bytes": 2311,
+      "review": "One tenant-filtered bounded-page query; self/entitlement manager only; pending precedence; no reason/account/refund disclosure; payroll blocks approval not requesting.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/legacy.ts",
+      "sha256": "aeba29ff6e03f9b4bf0c8ebc0f2836c3ed53a7befeacb61665fd746c0a13983f",
+      "bytes": 12028,
+      "review": "All old-year versions and set guard, zero reservations, minute-only transfer, permanent key closure, explicit automatic-start overlap check.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/maintenance.ts",
+      "sha256": "e35a791c7e50524eac524103f6ee4f553c0a3449bd1141638ac013daded7b045",
+      "bytes": 9746,
+      "review": "Full selected annual set and frozen annual cap; source guards include employment; inactive does not skip missing earned due; no partial annual settlement.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/persistence.ts",
+      "sha256": "61983f8c6ecd53b597a320005971402949ab61df525a9f54eb0a1be1778fbf7f",
+      "bytes": 4033,
+      "review": "Atomic membership guard, receipt, mutation and sensitive audit; replay verifies actor, action and canonical payload plus current target access.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/policy-guard.ts",
+      "sha256": "6cb0d79cc8c3f02c2a2c18e56667d4a561a5b55763631d12afaa25bb762114eb",
+      "bytes": 1464,
+      "review": "Published policy key funding kind/unit/automatic mode immutable in atomic guard.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/reads.ts",
+      "sha256": "76895d5d094079c853e6b05726b5f003dda9c3c1f22b9347a65a4be2e196ea2b",
+      "bytes": 15421,
+      "review": "Company plus own/manager scope before count/page; minimal source projection; personal basis/reason withheld; due computations batched.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/revocations.ts",
+      "sha256": "554d7cff3856a56f86d5f6e275c582ad38bf9da7ea00fcf8e3a503971236b6f5",
+      "bytes": 18901,
+      "review": "Non-self reviewer and requester separation, request/revocation CAS, payroll guard, original allocation refund, closed balance refund routing; rejection remains allowed.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/shared.ts",
+      "sha256": "bd1a1a2be0d0fcac90388fb55102e425662dcbc3956d6007d3d595706283439c",
+      "bytes": 7878,
+      "review": "Bounded Zod identifiers/dates/quantities, current membership, tenant/person access, account CAS and permanent legacy closure condition.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/sources.ts",
+      "sha256": "508592529e4e07efce0e3c8852e67ff8a66c384352be8ea59751b2be7b3e9ec9",
+      "bytes": 8321,
+      "review": "Whole rich-day validation and linked approved time guards; actual chosen PH-date raw work only; source claim independent of calculation revision.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/state.ts",
+      "sha256": "c1300e87df6f6737570e764fc722cd957ad016ed1e44acd1427d274be84ab3d9",
+      "bytes": 10354,
+      "review": "Account CAS serializes lot/cycle source set; cycle updates deduplicated; settled state preserved; bulk grants retain database constraints.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-entitlements/validation.ts",
+      "sha256": "7247dd93d10ed1982e68ece16438c813d621bc9e53054d498914c0dfcd9b33d5",
+      "bytes": 1398,
+      "review": "Finite funding options and bounded integers; no executable company scripts or invented statutory threshold.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-management/balances.ts",
+      "sha256": "59486a32476634153ae2709f1dd7bf393d7680e0ede616ce6bd2b5f9515de2de",
+      "bytes": 14347,
+      "review": "Permanent legacy key closure across years; actual due guards retained. Closure marker timezone is separated from employment marker name; conditions unchanged.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-management/configuration.ts",
+      "sha256": "faf43615ba09562c12ae5bc33e3c885c5982baad57dbecef7a05a3ec54c889e5",
+      "bytes": 11650,
+      "review": "M1 integration preserves original workflow/scope and old aggregate path; new funding path explicitly selected and guarded; replay before recalculation.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-management/preview.ts",
+      "sha256": "0a8f45fb38e422821f9804a5c801d1a9433c744e4c7ca4414202e80043af7185",
+      "bytes": 10178,
+      "review": "M1 integration preserves original workflow/scope and old aggregate path; new funding path explicitly selected and guarded; replay before recalculation.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-management/requests.ts",
+      "sha256": "01c8a53771c261d25e1a1db1248b6c8b686c16bf69bfed1227f5be41c915375f",
+      "bytes": 17504,
+      "review": "M1 integration preserves original workflow/scope and old aggregate path; new funding path explicitly selected and guarded; replay before recalculation.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave-management/shared.ts",
+      "sha256": "81daf641f5d1643a9d7ee309dc7f83740d4d3fd8bbb1a69ea331c7243b9130dd",
+      "bytes": 8801,
+      "review": "M1 integration preserves original workflow/scope and old aggregate path; new funding path explicitly selected and guarded; replay before recalculation.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/modules/hr/leave.ts",
+      "sha256": "147ce5e66bd7cc4855366eb0be16de7b6afbfaa511e0641665ae032010d42cf4",
+      "bytes": 12435,
+      "review": "Original own/review SQL scope retained; extra minimal revocation capabilities only after original authorization, membership/binding revalidated before return.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/routes/api/hr/leave-entitlements.ts",
+      "sha256": "f30981f3904ad518b9782f2766c8d63879be17ad81b8c57b0d6d39c785b2a4b9",
+      "bytes": 2471,
+      "review": "Session/company lookup, CSRF-protected mutation, action allowlist, body limit, private no-store responses and localized safe blockers.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/routes/api/hr/leave-management.ts",
+      "sha256": "a36792714e470bd3e789bb291ffdebefb5f7eaceaa5ecac5b16738dfd187bf21",
+      "bytes": 2385,
+      "review": "Session/company lookup, CSRF-protected mutation, action allowlist, body limit, private no-store responses and localized safe blockers.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/server/hr/error-localization.ts",
+      "sha256": "a1795cd9f660fed6167bf6d5756e75d84ffa741f5fa17558ca8aa780a31520a8",
+      "bytes": 26246,
+      "review": "Known error/code localization and safe labels; no exception stack or management reason exposed by translation.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "src/server/hr/leave-entitlement-errors.ts",
+      "sha256": "8b7c90f8f8377368a9040ef42a6fa0e3e53961d02af5b957f9f1ef401f0ba906",
+      "bytes": 9157,
+      "review": "Known error/code localization and safe labels; no exception stack or management reason exposed by translation.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    },
+    {
+      "path": "tests/hr-leave-entitlements.test.ts",
+      "sha256": "ee1773f3379180a58302ffb2b134248ccee7a1c3f12c0309ec324983edf33368",
+      "bytes": 48275,
+      "review": "Dynamic business imports follow isolated fixture setup; synthetic SQL seeding and injected batch races are explicit; checks assert no partial mutation, safe replay and exact current authorization.",
+      "finding": "No remaining reproducible HIGH/MEDIUM found in this reviewed file."
+    }
+  ],
+  "limitations": [
+    "Manual source review is not a penetration test or proof of absence of defects.",
+    "Math and UI are independently owned; this manifest identifies backend-owned changes only."
+  ]
+}

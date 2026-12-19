@@ -1,0 +1,36 @@
+{
+  "candidate": "candidate1",
+  "companyId": "a8dbbe6b-52bf-465b-8b8f-aa41eea60b69",
+  "initialOnlyStatementId": "04cc83c1-3c11-4f0b-b066-eab67fdaf7d4",
+  "replacementOnlyStatementId": "30fb81e4-59d7-416a-9538-67fca912e7d5",
+  "firstPayrollId": "65062f65-01cd-45cb-8241-56984028cc26",
+  "secondPayrollId": "c40c091c-b7bf-4533-8aad-7bc7b6d0e48e",
+  "nativeFacts": [
+    "only create/confirm",
+    "finance policy create/publish",
+    "first preview/draft",
+    "independent admin first approve",
+    "only replacement/confirm after later HTTP source",
+    "second preview/draft",
+    "independent finance second approve",
+    "publication unknown receipt truncation real403 restore unchanged retry",
+    "employee current-only rounding + explicit ack",
+    "successor published then void in permitted order"
+  ],
+  "expected": {
+    "firstBase": 150001,
+    "firstGross": 153001,
+    "secondBase": 150000,
+    "secondGross": 153101,
+    "fixed": 101,
+    "monthlyBaseTotal": 300001
+  },
+  "recordedAt": "2026-10-28T00:23:23.990Z",
+  "crossPayrollId": "35f8bf40-65c4-457b-8648-2e64445beb62",
+  "finalState": {
+    "first": "approved,published-v1,acknowledged,unpaid",
+    "second": "void,published-v1,not-payable",
+    "cross": "draft,not-published"
+  },
+  "writesCompletedAt": "2026-10-28T00:40:43.986Z"
+}

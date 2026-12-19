@@ -1,0 +1,24 @@
+{
+  "candidate": "candidate2",
+  "port": 3218,
+  "reviewedAt": "2026-10-28T05:17:35.346Z",
+  "scope": "Root visually inspected two local emulator screenshots via view_image. Test execution remains in Android logs; this is not a physical-device or full-screen-flow test.",
+  "observations": [
+    "Published frozen difference SGD200 shown separately from current payable/available SGD100, actual paid SGD1000.",
+    "Restricted current settlement shows generic unavailable and no monetary fallback; published original difference remains visible."
+  ],
+  "limitations": [
+    "This covers two Chinese detail states only; language fixtures are synthetic user content.",
+    "Complete paragraph below the fold and action accessibility require scrolling tests, not this static image."
+  ],
+  "images": [
+    {
+      "path": "work/m3b2/android/ui-reads-zh-CN-20261028-130940-evidence/qa-m3b2-reads-zh-20261028-130940-positive-frozen-effect-and-current-state.png",
+      "sha256": "15c7da771ac90c0c85d6db2099bc06725f5e5c304bd04961d58f1315b89b4afe"
+    },
+    {
+      "path": "work/m3b2/android/ui-reads-zh-CN-20261028-130940-evidence/qa-m3b2-reads-zh-20261028-130940-generic-unavailable-without-hidden-metadata.png",
+      "sha256": "a29159c71f6ea1940039686e4faf082ff3ac4ddf076410fdb40f514ccd9cfade"
+    }
+  ]
+}

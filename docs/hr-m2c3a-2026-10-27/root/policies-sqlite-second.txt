@@ -1,0 +1,15 @@
+✔ draft edits and published copies preserve immutable published definitions with one current version (245.7952ms)
+✔ publish validates both the draft version and the explicit current policy, without partial retirement (127.4406ms)
+✔ competing publications with the same expected current policy cannot both win (166.7347ms)
+✔ deactivation needs a reason and current version, retains history and is exactly idempotent (125.9762ms)
+✔ policy IDs, writes, lists and prior receipts remain company and current-permission scoped (171.2466ms)
+✔ invalid rules, spoofed state and partial identity inputs fail before writing (55.1922ms)
+✔ version history is paginated in stable revision order and never mutates on read (143.9939ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9608.7156

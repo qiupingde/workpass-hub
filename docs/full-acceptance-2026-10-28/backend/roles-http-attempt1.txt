@@ -1,0 +1,7 @@
+PASS RH01 create isolated companies and configure all six real memberships
+PASS RH02 non-admin roles cannot elevate membership and the last administrator is protected
+PASS RH03 active employee requires unique personnel binding and unsupported HR custom role is rejected
+PASS RH04 cross-company context and foreign record identifiers cannot bypass tenant scope
+PASS RH05 person write matrix allows admin HR caseworker and rejects finance foreman employee
+PASS RH06 foreman sees assigned people only and cannot enter unassigned or out-of-date work
+FAIL RH07 source payroll requires independent approval and supports real employee publication; sanitized proof and private diagnostic retained

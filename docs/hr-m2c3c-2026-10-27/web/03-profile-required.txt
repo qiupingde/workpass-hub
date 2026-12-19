@@ -1,0 +1,85 @@
+Browser tab: 1196073707, Title: "WorkPass Hub", URL: "http://127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1".
+1 AXWebArea WorkPass Hub, URL: 127.0.0.1:3108/zh/hr-roster-planning?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1
+	83 container 请填写此字段。 
+	2 container
+		3 link Description: 返回 HR 工作台, Value: 127.0.0.1:3108/zh/hr
+		4 button English
+		5 heading 自动排班与计划工时, Value: 1
+			6 text 自动排班与计划工时
+		7 text 按技能、工地、人数和明确约束补齐空缺；保留现有人工安排。
+		10 text 公司
+		11 pop up button (collapsed, settable) 公司, Value: M2C3C web mvquay15, Secondary Actions: Expand
+			12 menu
+				13 (disabled) M1 android mvq45xet
+				14 (disabled) M1 web mvq45xet
+				15 (disabled) M1 conflict web mvq5p61t
+				16 (disabled) M1 conflict android mvq5p61t
+				17 (disabled) M2A web mvq7blvu
+				18 (disabled) M2A android mvq7blvu
+				19 (disabled) M2B web mvq9hjn4
+				20 (disabled) M2B android mvq9hjn4
+				21 (disabled) M2C1 web mvqdsouc
+				22 (disabled) M2C1 android mvqdsouc
+				23 (disabled) M2C1 http mvqdsouc
+				24 (disabled) M2C2 web mvqg0qtv
+				25 (disabled) M2C2 android mvqg0qtv
+				26 (disabled) M2C2 http mvqg0qtv
+				27 (disabled) M2C3A web mvqlcths
+				28 (disabled) M2C3A android mvqlcths
+				29 (disabled) M2C3A androidSave mvqlcths
+				30 (disabled) M2C3A http mvqlcths
+				31 (disabled) M2C3B web mvqq9a9i
+				32 (disabled) M2C3B android mvqq9a9i
+				33 (disabled) M2C3B http mvqq9a9i
+				34 (disabled) M2C3C web mvquay15
+				35 (disabled) M2C3C android mvquay15
+				36 (disabled) M2C3C http mvquay15
+		37 text 先维护技能资格和规则，再保存需求、生成建议、复核并发布。生成与复核不会创建实际考勤或工资。
+		38 container 自动排班导航
+			39 button 排班任务
+			40 button 约束规则
+			41 button 技能字典
+			42 button 人员技能资格
+			43 button 预测与已发布记录
+			44 link Description: 维护班次, Value: 127.0.0.1:3108/zh/hr-scheduling?companyId=0d4d7be1-b708-49e8-84c7-a976f61574b1
+		45 heading 约束规则, Value: 2
+			46 text 约束规则
+		47 text 这些是公司的明确选择，没有默认法规标准。最小休息和每周起始日必须填写；可选上限留空表示关闭。
+		48 button 新建约束规则
+		53 container
+			54 heading 编辑约束规则, Value: 3
+				55 text 编辑约束规则
+			56 text 名称
+			57 text field (settable) 名称, Value: QA 周排班规则, ID: name
+			58 text 最小班间休息（分钟，0表示不设间隔）
+			59 stepper (settable) 最小班间休息（分钟，0表示不设间隔） 按公司当地时钟计算完整班次外层时段的间隔；班内休息不算班间休息。, ID: base-ui-_r_a_
+			60 text 按公司当地时钟计算完整班次外层时段的间隔；班内休息不算班间休息。 每周起始日
+			61 pop up button (collapsed, settable) 每周起始日, Value: 请选择, Secondary Actions: Expand
+				62 menu
+					63 (selected) 请选择
+					64 星期日
+					65 星期一
+					66 星期二
+					67 星期三
+					68 星期四
+					69 星期五
+					70 星期六
+			71 text 最多连续工作日
+			72 stepper (settable) 最多连续工作日 按有正计划净分钟的实际日历日计数，跨夜班可能覆盖两天。留空关闭。, ID: base-ui-_r_b_
+			73 text 按有正计划净分钟的实际日历日计数，跨夜班可能覆盖两天。留空关闭。 每日计划净分钟上限
+			74 stepper (settable) 每日计划净分钟上限 留空关闭；0表示不允许该窗口有计划工作量。, ID: base-ui-_r_c_
+			75 text 留空关闭；0表示不允许该窗口有计划工作量。 每周计划净分钟上限
+			76 stepper (settable) 每周计划净分钟上限 留空关闭；0表示不允许该窗口有计划工作量。, ID: base-ui-_r_d_
+			77 text 留空关闭；0表示不允许该窗口有计划工作量。 每月计划净分钟上限
+			78 stepper (settable) 每月计划净分钟上限 留空关闭；0表示不允许该窗口有计划工作量。, ID: base-ui-_r_e_
+			79 text 留空关闭；0表示不允许该窗口有计划工作量。 适用说明
+			80 text entry area (settable) 适用说明, Value: 合成QA：计划净分钟，不是法律默认或实际工时。
+			81 button 保存规则草稿
+			82 button 关闭
+		49 text 没有符合条件的记录。
+		50 text 总计 :  0  ·  1 / 1
+		51 button (disabled) 上一页
+		52 button (disabled) 下一页
+	9 container Notifications alt+T
+
+The focused UI element is 59 stepper (settable) 最小班间休息（分钟，0表示不设间隔） 按公司当地时钟计算完整班次外层时段的间隔；班内休息不算班间休息。, ID: base-ui-_r_a_

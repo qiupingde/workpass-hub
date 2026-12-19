@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { getPlatformProxy } from 'wrangler';
+
+const migrationPath='migrations/d1/0015_payroll_adjustments.sql';
+const sha=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const scriptSha=sha('work/m3b2/migrate-d1.mjs'),migrationSha=sha(migrationPath);
+let number=1;while(fs.existsSync(`work/m3b2/d1-migration-${number}`))number++;
+const directory=path.resolve(`work/m3b2/d1-migration-${number}`);fs.mkdirSync(directory,{recursive:true});
+// Read schema only from the retained B1 service database, through a read-only connection.
+const python=path.resolve('work/face-verifier/venv/Scripts/python.exe');
+const schema=JSON.parse(execFileSync(python,['-c',"import json,sqlite3,sys; from pathlib import Path; c=sqlite3.connect(Path(sys.argv[1]).as_uri()+'?mode=ro',uri=True); c.execute('PRAGMA query_only=ON'); print(json.dumps([r[0] for r in c.execute(\"SELECT sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__drizzle%' ORDER BY type='index'\")])); c.close()",path.resolve('work/m3b1/database-candidate2.db')],{encoding:'utf8'}));
+const configPath=path.join(directory,'wrangler.json');
+fs.writeFileSync(configPath,JSON.stringify({name:'m3b2-isolated-migration',compatibility_date:'2025-01-01',d1_databases:[{binding:'DB',database_name:'m3b2-isolated-migration',database_id:'00000000-0000-0000-0000-000000000001'}]}));
+const proxy=await getPlatformProxy({configPath,persist:{path:path.join(directory,'d1')}});
+const binding=proxy.env.DB;
+const run=(sql,...args)=>binding.prepare(sql).bind(...args).run();
+const all=async(sql,...args)=>(await binding.prepare(sql).bind(...args).all()).results;
+const quote=s=>'"'+s.replaceAll('"','""')+'"';
+const normalize=rows=>rows.map(r=>JSON.stringify(r)).sort();
+const statements=fs.readFileSync(migrationPath,'utf8').split('--> statement-breakpoint').map(s=>s.replace(/^--.*$/gm,'').trim()).filter(Boolean);
+const expectedTables=['hr_payroll_adjustment','hr_payroll_adjustment_acknowledgement','hr_payroll_adjustment_calculation','hr_payroll_adjustment_publication','hr_payroll_cash_return','hr_payroll_lineage','hr_payroll_obligation','hr_payroll_obligation_event','hr_payroll_valuation_event'];
+let result;
+try{
+  for(const statement of schema)await run(statement);
+  const tables=(await all("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name")).map(r=>r.name);
+  for(const table of tables)assert.equal(Number((await all(`SELECT count(*) n FROM ${quote(table)}`))[0].n),0);
+  const now=1_793_145_600_000;
+  await run('INSERT INTO hr_company(id,name,created_at,updated_at) VALUES (?,?,?,?)','synthetic-co','Synthetic migration only',now,now);
+  await run('INSERT INTO hr_person(id,company_id,full_name,created_at,updated_at,created_by) VALUES (?,?,?,?,?,?)','synthetic-person','synthetic-co','Synthetic migration only',now,now,'synthetic-actor');
+  for(const id of ['old-original','old-duplicate'])await run('INSERT INTO hr_payroll(id,company_id,person_id,period,mode,gross_cents,other_deductions_cents,paid_cents,status,lines_json,snapshot_json,created_at,updated_at,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)',id,'synthetic-co','synthetic-person','2026-09','legacy_manual',100000,1000,40000,'approved','[{"old":true}]','{ "old" : "preserve exact whitespace" }',now,now,'synthetic-actor');
+  await run('INSERT INTO hr_payment(id,company_id,person_id,payroll_id,kind,amount_cents,paid_on,method,created_at,updated_at,created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)','old-payment','synthetic-co','synthetic-person','old-original','payroll_payment',40000,'2026-10-01','cash',now,now,'synthetic-actor');
+  const columns={};for(const table of tables)columns[table]=(await all(`PRAGMA table_info(${quote(table)})`)).map(r=>r.name);
+  const snapshot=async()=>{const out={};for(const table of tables)out[table]=normalize(await all(`SELECT ${columns[table].map(quote).join(',')} FROM ${quote(table)}`));return out;};
+  const schemaState=async()=>normalize(await all('SELECT name,type,sql FROM sqlite_master ORDER BY name,type'));
+  const before=await snapshot(),beforeSchema=await schemaState();
+  await assert.rejects(binding.batch([...statements,'INSERT INTO nonexistent_m3b2_table VALUES(1)'].map(s=>binding.prepare(s))));
+  assert.deepEqual(await snapshot(),before);assert.deepEqual(await schemaState(),beforeSchema);
+  await binding.batch(statements.map(s=>binding.prepare(s)));
+  assert.deepEqual(await snapshot(),before);
+  for(const table of expectedTables)assert.equal(Number((await all(`SELECT count(*) n FROM ${quote(table)}`))[0].n),0);
+  assert.equal(Number((await all('SELECT count(*) n FROM hr_payroll WHERE adjustment_case_id IS NOT NULL'))[0].n),0);
+  assert.equal(Number((await all('SELECT count(*) n FROM hr_payroll_month_component WHERE last_valuation_event_id IS NOT NULL'))[0].n),0);
+  const afterSchema=await schemaState();await assert.rejects(binding.batch(statements.map(s=>binding.prepare(s))));
+  assert.deepEqual(await snapshot(),before);assert.deepEqual(await schemaState(),afterSchema);
+  const insert='INSERT INTO hr_payroll_adjustment(id,company_id,person_id,original_payroll_id,posting_month,scheduled_pay_on,created_at,updated_at,created_by) VALUES (?,?,?,?,?,?,?,?,?)';
+  const valid=['synthetic-case','synthetic-co','synthetic-person','old-original','2026-10','2026-10-20',now,now,'synthetic-actor'];
+  let rejected=0;
+  for(const [at,value] of [[4,'2026-13'],[4,'badtext'],[5,'2030-02-30'],[5,'bad-date']]){const args=[...valid];args[at]=value;await assert.rejects(run(insert,...args));rejected++;}
+  await assert.rejects(binding.batch([binding.prepare(insert).bind(...valid),binding.prepare("UPDATE hr_payroll SET adjustment_case_id='nonexistent-adjustment' WHERE id='old-original'")]));
+  assert.equal(Number((await all('SELECT count(*) n FROM hr_payroll_adjustment'))[0].n),0);assert.deepEqual(await snapshot(),before);
+  assert.equal((await all('PRAGMA foreign_key_check')).length,0);
+  assert.equal(sha(migrationPath),migrationSha);assert.equal(sha('work/m3b2/migrate-d1.mjs'),scriptSha);
+  result={passed:true,mode:'Actual local workerd D1 with schema-only B1 predecessor',copiedApplicationRows:0,oldTables:tables.length,statements:statements.length,newTables:expectedTables,originalColumnsAndJsonUnchanged:true,newReferencesNull:true,tailFailureAllDdlRollback:true,repeatRefusedWithoutChange:true,invalidDateConstraintsRejected:rejected,foreignKeyFailureRollsBackPriorInsert:true,foreignKeyViolations:0,migrationSha256:migrationSha,scriptSha256:scriptSha,productionDeployment:false};
+}finally{await proxy.dispose();}
+const collect=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?collect(path.join(p,e.name)):e.name.endsWith('.sqlite')?[path.join(p,e.name)]:[]);
+const files=collect(path.join(directory,'d1'));
+const appFiles=files.filter(file=>JSON.parse(execFileSync(python,['-c',"import json,sqlite3,sys;from pathlib import Path;c=sqlite3.connect(Path(sys.argv[1]).as_uri()+'?mode=ro',uri=True);print(json.dumps(bool(c.execute(\"SELECT 1 FROM sqlite_master WHERE name='hr_payroll'\").fetchone())));c.close()",file],{encoding:'utf8'})));
+assert.equal(appFiles.length,1);const beforeHash=sha(appFiles[0]);
+const integrity=JSON.parse(execFileSync(python,['-c',"import json,sqlite3,sys;from pathlib import Path;c=sqlite3.connect(Path(sys.argv[1]).as_uri()+'?mode=ro',uri=True);print(json.dumps({'integrity':c.execute('PRAGMA integrity_check').fetchall(),'foreignKeys':c.execute('PRAGMA foreign_key_check').fetchall()}));c.close()",appFiles[0]],{encoding:'utf8'}));
+assert.deepEqual(integrity,{integrity:[['ok']],foreignKeys:[]});assert.equal(sha(appFiles[0]),beforeHash);
+result.stoppedStorageIntegrity='ok';result.readonlyIntegrityCheckLeftBytesUnchanged=true;
+fs.writeFileSync(path.join(directory,'result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

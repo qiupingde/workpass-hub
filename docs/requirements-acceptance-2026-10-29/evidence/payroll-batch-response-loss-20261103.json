@@ -1,0 +1,22 @@
+{
+  "synthetic": true,
+  "codeBase": "c6e1cf78",
+  "client": "in-app browser, Chinese desktop",
+  "service": "local production-built service, isolated SQLite and one-shot response-loss proxy",
+  "scenario": "proxy forwarded save-item and destroyed connection only after a successful service response",
+  "observedUi": [
+    "old candidate and preview disappeared on save attempt",
+    "unable to confirm outcome message shown",
+    "reloaded batch and observed existing draft"
+  ],
+  "databaseChecks": {
+    "exactlyOneDraftInWindow": true,
+    "draftBelongsToBatchItem": true,
+    "paidCents": 0
+  },
+  "limitations": [
+    "one synthetic request, tenant and loss timing",
+    "not a real network fault, browser restart, retry under concurrent changes or production data",
+    "no actual payment or bank interaction"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "trustedOrigins": "http://localhost:3178,http://127.0.0.1:3178,http://127.0.0.1:3108",
+  "started": {
+    "port": 3178,
+    "database": "work/m3a/database-candidate2.db",
+    "pid": 98232,
+    "purpose": "same C2 isolated acceptance with exact Android adb reverse origin",
+    "migrationSha256": "f369c81933fdc8fb9fbdc3605d9ee22960a74f3248daa2b9a657c16703e28ec8",
+    "candidate": "candidate2",
+    "artifactManifest": "85936ea3c0c5cc06406fec17db541a2be31a5f26295aabd30eb1b753b3aa7e83"
+  },
+  "reason": "allow exact loopback Android instrumentation Origin 3108 forwarded by adb reverse to3178",
+  "at": "2026-10-27T22:22:22.4584694Z",
+  "runtimeChanges": false,
+  "stopped": {
+    "commandLine": "\"C:\\Program Files\\nodejs\\node.exe\" --env-file=.env.development work/m3a/build-candidate2/server/index.mjs",
+    "creationDate": "2026-10-28T06:14:09.620311+08:00",
+    "pid": 89964,
+    "at": "2026-10-27T22:22:20.4575547Z"
+  },
+  "databaseMigration": false,
+  "productionDefaultsChanged": false
+}

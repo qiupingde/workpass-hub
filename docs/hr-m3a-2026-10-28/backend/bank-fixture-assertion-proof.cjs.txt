@@ -1,0 +1,10 @@
+const fs=require('node:fs'), crypto=require('node:crypto'),cp=require('node:child_process'), ts=require('typescript');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const files=['tests/hr-bank-export.test.ts','tests/hr-operations.test.ts'];
+function assertions(text,name){
+ const sf=ts.createSourceFile(name,text,ts.ScriptTarget.Latest,true,ts.ScriptKind.TS), out=[];
+ const tokens=text=>{const scan=ts.createScanner(ts.ScriptTarget.Latest,true,ts.LanguageVariant.Standard,text),rows=[];let k;while((k=scan.scan())!==ts.SyntaxKind.EndOfFileToken)rows.push([k,scan.getTokenText()]);return rows;};
+ function visit(n){if(ts.isCallExpression(n)&&n.expression.getText(sf)==='test'&&ts.isStringLiteral(n.arguments[0])){const calls=[];function a(v){if(ts.isCallExpression(v)&&/^assert(?:\.|$)/.test(v.expression.getText(sf)))calls.push(tokens(v.getText(sf)));ts.forEachChild(v,a);}a(n.arguments[n.arguments.length-1]);out.push({title:n.arguments[0].text,calls});}else ts.forEachChild(n,visit);}visit(sf);return out;
+}
+const rows=files.map(path=>{const before=cp.execFileSync('git',['show','HEAD:'+path]),after=fs.readFileSync(path),old=assertions(before.toString('utf8'),path),current=assertions(after.toString('utf8'),path);if(JSON.stringify(old)!==JSON.stringify(current))throw new Error('Changed financial test assertions: '+path);return {path,beforeGitHeadSha256:hash(before),afterSha256:hash(after),tests:current.length,assertionCalls:current.reduce((n,r)=>n+r.calls.length,0),allExistingFinancialAssertionTokenStreamsUnchanged:true};});
+const result={scope:'Test-body assertion call token streams only; not a runtime equivalence proof. Legal payroll month fixtures and isolated optional D1 setup/teardown are the intended changes.',files:rows};fs.writeFileSync('work/m3a/bank-fixture-assertion-proof.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));

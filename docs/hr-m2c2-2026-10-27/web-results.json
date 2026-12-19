@@ -1,0 +1,548 @@
+{
+  "baselineCommit": "b8eb762",
+  "method": "root used actual CUA against local service; product_audit organized root records and accessibility exports and inspected all eleven archived PNGs; no browser actions by product_audit. Viewport screenshots and full AX exports are complementary evidence.",
+  "data": "Synthetic QA companies/people only; not real employee attendance",
+  "status": "specific_actual_web_workflows_verified_including_candidate5_final_history_readback; unexecuted_ui_boundaries_explicit",
+  "builds": {
+    "candidate1": "01–04 initial workflows and UX01 discovery",
+    "candidate3": "05–15 actual status fix, withdrawal/fallback/lock/source/English/history/foreman verification",
+    "candidate4": "snapshot labels source changed; no completed final reread claimed",
+    "candidate5": "16–22 final published snapshot labels, actual day-pattern cycle copy/readback, frozen actual calculation source/currentness, and Chinese/English read-only saved simulation history"
+  },
+  "cases": [
+    {
+      "id": "WEB-C2-01",
+      "build": "candidate1",
+      "status": "passed",
+      "title": "团队与成员维护",
+      "steps": [
+        "在独立合成QA公司建立团队并添加一名成员。",
+        "返回团队列表核对成员和未来已发布人日。"
+      ],
+      "assertions": [
+        "团队显示有效、有效成员数1、未来已发布人日0。",
+        "页面明确退队/停用不会自动撤下已发布安排。"
+      ],
+      "evidence": ["01-team.png", "01-team.txt"],
+      "limits": [
+        "01-team.txt是AX无变化消息，不能单独证明表单步骤；成员维护由root实际操作记录与截图佐证。"
+      ]
+    },
+    {
+      "id": "WEB-C2-02",
+      "build": "candidate1",
+      "status": "passed_with_observation",
+      "title": "固定全匹配25人、125人日跨页预览与发布",
+      "steps": [
+        "公司/工地/2026-11-02至11-06捕获全匹配固定名单。",
+        "完成超过100项的分段预览，核对完整结果后明确确认发布。"
+      ],
+      "assertions": [
+        "固定人数25、人日125、包含125、候选及选中变化125、错误/提醒0。",
+        "发布后有效125，状态已发布；没有把页面20项当全名单。"
+      ],
+      "evidence": [
+        "02-preview-complete.txt",
+        "03-site-published.txt",
+        "03-site-published.png"
+      ],
+      "observations": ["UX-C2-01"],
+      "limits": ["不是5000人日容量验证，也不证明浏览器丢响应恢复。"]
+    },
+    {
+      "id": "WEB-C2-03",
+      "build": "candidate1_then_candidate3",
+      "status": "passed",
+      "title": "团队覆盖与发布状态文案复验",
+      "steps": [
+        "发布单成员三日团队短班，覆盖已有工地来源。",
+        "candidate3重新读取同一已发布团队计划。"
+      ],
+      "assertions": [
+        "三日有效团队来源显示工地被遮蔽。",
+        "candidate1发布已成功但进度误报检查问题；candidate3实际显示3/3·已发布，零错误。"
+      ],
+      "evidence": ["04-team-published.txt", "05-published-status-fixed.txt"],
+      "observations": ["UX-C2-01"]
+    },
+    {
+      "id": "WEB-C2-04",
+      "build": "candidate3",
+      "status": "passed_with_observation",
+      "title": "撤下草稿排除首日，另两日原子回落",
+      "steps": [
+        "从已发布团队来源建立撤下草稿。",
+        "逐人日排除首日并保存，重新完整预览三项。",
+        "明确确认发布撤下计划。"
+      ],
+      "assertions": [
+        "预览首日保持团队；另两日预览回落工地。",
+        "发布计数固定1人/3人日、包含2、排除1、变化2、已撤下2、错误0。"
+      ],
+      "evidence": [
+        "06-withdraw-preview.txt",
+        "07-withdraw-published.txt",
+        "07-withdraw-published.png"
+      ],
+      "observations": ["UX-C2-02"]
+    },
+    {
+      "id": "WEB-C2-05",
+      "build": "candidate3",
+      "status": "passed",
+      "title": "实际日来源、锁定与精确来源读取",
+      "steps": [
+        "打开撤下后2026-11-03的精确人员日期。",
+        "核对工地班次后填原因锁定日期。",
+        "打开精确来源详情。"
+      ],
+      "assertions": [
+        "实际当前来源已回到工地，09:00–18:00、固定休息12:00–13:00。",
+        "日期已锁定，页面开放解锁而非重复锁定。",
+        "精确来源保留工地来源、计划/班次发布版本。"
+      ],
+      "evidence": [
+        "08-withdraw-live-day.txt",
+        "09-locked-day.txt",
+        "09-locked-day.png",
+        "10-exact-source.txt"
+      ],
+      "limits": [
+        "本步骤实际锁定已有安排日；未安排日锁及原子失败由专项验证，不冒充此截图已验收。"
+      ]
+    },
+    {
+      "id": "WEB-C2-06",
+      "build": "candidate3",
+      "status": "passed_with_observation",
+      "title": "英文已发布计划读取",
+      "steps": ["在同一公司及计划切为英文。"],
+      "assertions": [
+        "英文Published、来源优先级、固定人数/人日及原子说明正常呈现；当前所读撤下计划为1人3人日/2撤下。",
+        "用户输入中文计划/团队名称保留原文，不误当漏译。"
+      ],
+      "evidence": ["11-en-published.txt", "11-en-published.png"],
+      "observations": ["UX-C2-02"],
+      "limits": ["仅已发布页英文读取，不等于全套英文管理流程已执行。"]
+    },
+    {
+      "id": "WEB-C2-07",
+      "build": "candidate3",
+      "status": "passed_with_observation",
+      "title": "22条真实历史分页与精确旧快照",
+      "steps": [
+        "切到另一合成QA公司相应人员日期读取历史。",
+        "从第1页继续到第3页，选择最早旧snapshot精确打开。"
+      ],
+      "assertions": [
+        "历史总计22，1/3至3/3；末页两条，下一页禁用。",
+        "精确旧快照67825691-08a4-455c-81c7-465b5de5f389返回保存时DAY班次；计划/应工作/净观察480，观察540，休息60。",
+        "历史无保存按钮，未以当前来源回填旧内容。"
+      ],
+      "evidence": [
+        "12-history-page1.txt",
+        "13-history-page3.txt",
+        "14-exact-old-snapshot.txt"
+      ],
+      "observations": ["UX-C2-03"]
+    },
+    {
+      "id": "WEB-C2-08",
+      "build": "candidate3",
+      "status": "passed_with_observation",
+      "title": "主管当前夜班拒绝但授权旧白班历史可读",
+      "steps": [
+        "以主管身份读取另一人员10/31当前跨夜排班。",
+        "当前day拒绝后，从独立历史区打开旧DAY快照。"
+      ],
+      "assertions": [
+        "当前整段缺次日范围，页面显示找不到记录，没有团队/计划管理按钮。",
+        "历史仍只有当前有权的一条337211ba-15ea-4d08-ba22-7ddf0fe867d4，精确读取旧白班480分钟。"
+      ],
+      "evidence": [
+        "15-foreman-current-denied-history-allowed.txt",
+        "15-foreman-current-denied-history-allowed.png"
+      ],
+      "observations": ["UX-C2-03"],
+      "limits": [
+        "这是授权的旧白班访问，不能推断无权旧跨夜历史可访问；站点/日期负例另有专项。"
+      ]
+    },
+    {
+      "id": "WEB-C2-09",
+      "build": "candidate3",
+      "status": "passed",
+      "title": "返回HR保留公司上下文",
+      "steps": ["root实际点击顶部返回HR工作台链接。"],
+      "assertions": [
+        "实际导航/zh/hr?companyId=2f27aef3-6c6c-4743-ad55-f7982272bf45，保留原公司。"
+      ],
+      "evidence": [],
+      "provenance": "root CUA实际点击及返回URL消息；AX的href省略query不能代表实际导航失败",
+      "limits": ["独立截图未保存，不用AX静态href作为该成功断言的证据。"]
+    },
+    {
+      "id": "WEB-C2-10",
+      "build": "candidate5",
+      "status": "passed",
+      "title": "最终已发布快照标签回读",
+      "steps": ["重新打开此前撤下计划的已发布项目列表。"],
+      "assertions": [
+        "前后对照显示发布前安排、发布后安排（发布时快照），不再将保存的团队before称当前。",
+        "首日排除仍保留团队，另两日发布后快照为工地；查看当前日仍走精确日期入口。"
+      ],
+      "evidence": ["16-final-published-snapshot-labels.txt"],
+      "observations": ["UX-C2-02"],
+      "limits": ["已取消计划标签仅静态修复，未在此步骤实际回读。"]
+    },
+    {
+      "id": "WEB-C2-11",
+      "build": "candidate5",
+      "status": "passed",
+      "title": "三日day_pattern周期复制到五日，保持工地层",
+      "steps": [
+        "选择同一合成人员，来源2026-11-02至11-04三日、目标11-16至11-20五日，以day_pattern复制。",
+        "完整预览后发布五条；打开11/20精确日核对。"
+      ],
+      "assertions": [
+        "计划53416887-d615-4c57-b191-3ccfb720fa4f发布1人/5人日，包含5/有效5、错误0。",
+        "五个目标日保持工地来源，未自动提升为日例外。",
+        "11/20实际日为工地09:00–18:00，休息12:00–13:00。"
+      ],
+      "evidence": [
+        "17-final-copy-published.txt",
+        "17-final-copy-published.png",
+        "18-final-copied-day.txt"
+      ],
+      "limits": [
+        "本Web步骤未执行weekly_rule，也未证明缺来源处理、失效班次或同层冲突的UI链路；相应后端专项单列。"
+      ]
+    },
+    {
+      "id": "WEB-C2-12",
+      "build": "candidate5",
+      "status": "passed",
+      "title": "实际考勤历史冻结来源与当前一致性分别展示",
+      "steps": [
+        "精确打开同日旧实际计算，再打开新实际计算。",
+        "核对保存时来源、sourceCurrent说明、分钟值及只读动作边界。"
+      ],
+      "assertions": [
+        "旧计算仍为保存时工地来源，正常/计划/应工作/净观察480分钟，观察540、休息60；明确当前来源已变化，需要重新计算。",
+        "新计算为保存时团队来源，480分钟及当前来源仍一致的说明；未以旧保存者权限开放操作。"
+      ],
+      "evidence": [
+        "19-final-old-actual-stale.txt",
+        "19-final-old-actual-stale.png",
+        "20-final-current-actual.txt"
+      ],
+      "limits": [
+        "20为完整AX证据，没有单独PNG。",
+        "这是授权历史正向读取；无权原生跨夜site/date负例仍依据后端专项，未在本步重复手测。"
+      ]
+    },
+    {
+      "id": "WEB-C2-13",
+      "build": "candidate5",
+      "status": "passed",
+      "title": "最终中英只读旧模拟快照及保存来源",
+      "steps": [
+        "中文精确打开旧模拟快照，读取保存时的排班来源和分钟。",
+        "切换英文读取同一路径，核对只读状态与保存来源。"
+      ],
+      "assertions": [
+        "中文显示保存时结果·只读、保存时工地来源、DAY v1；计划/应工作/净观察480，观察540、休息60。",
+        "英文显示Saved result · read-only与Schedule source at save time / Worksite schedule；无保存/锁定/批准按钮。",
+        "保存对象自身已有来源用于展示；没有把当天来源回填旧JSON。"
+      ],
+      "evidence": [
+        "21-final-snapshot-readonly-zh.txt",
+        "21-final-snapshot-readonly-zh.png",
+        "21-final-snapshot-readonly-zh-detail.png",
+        "22-final-snapshot-readonly-en.txt",
+        "22-final-snapshot-readonly-en.png"
+      ],
+      "observations": ["UX-C2-03"],
+      "limits": [
+        "21中文detail图能直接看到状态与来源；21另一视口是分钟表。22英文截图为历史列表视口，具体只读文案由完整22 AX与root实际回读证明，不宣称该PNG包含屏外文案。",
+        "未在本次UI逐个打开所有旧格式变体；缺元数据不回填的反例依据对应服务测试。"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "id": "UX-C2-01",
+      "severity": "LOW",
+      "state": "fixed_and_rechecked_candidate3",
+      "finding": "已发布计划ready=false使进度误显示预览完成请检查问题。",
+      "fix": "计划状态优先于draft preview状态；保留进度。",
+      "evidence": ["04-team-published.txt", "05-published-status-fixed.txt"]
+    },
+    {
+      "id": "UX-C2-02",
+      "severity": "LOW",
+      "state": "published_fixed_and_rechecked_candidate5; cancelled_label_static_only",
+      "finding": "已发布对照的before仍称当前安排，易与实际回落后的来源混淆。",
+      "fix": "published改发布前/发布后发布时快照；cancelled标保存预览且未生效；draft保留当前/预览。",
+      "candidate": "candidate5实际已发布快照标签回读通过；已取消标签未执行UI。",
+      "evidence": ["16-final-published-snapshot-labels.txt"]
+    },
+    {
+      "id": "UX-C2-03",
+      "severity": "LOW",
+      "state": "fixed_and_rechecked_candidate5_zh_en",
+      "finding": "旧快照无保存按钮但复用卡片仍显示可保存的模拟。",
+      "fix": "仅历史传readOnly，显示保存时结果·只读；仅展示保存对象自身已有scheduleSource，不补当日来源。",
+      "candidate": "candidate5中英文精确旧快照已实际回读；原candidate3误导文案证据保留。",
+      "evidence": [
+        "21-final-snapshot-readonly-zh.txt",
+        "21-final-snapshot-readonly-zh-detail.png",
+        "22-final-snapshot-readonly-en.txt"
+      ]
+    },
+    {
+      "id": "OBS-C2-URL",
+      "severity": "observation",
+      "state": "not_reproduced_as_navigation_defect",
+      "finding": "AX静态href显示/hr未带query；实际点击保留companyId。",
+      "fix": "不修改runtime；保留静态AX与实际点击结论差别。"
+    }
+  ],
+  "pending": [
+    "Whole-delivery source/build manifest reconciliation and submission remain owned by root; no committed/pushed status asserted here.",
+    "Unexecuted Web boundaries are listed in each case and requirements matrix; backend evidence is not relabelled as manual UI evidence."
+  ],
+  "artifacts": [
+    {
+      "path": "web/01-team.png",
+      "sha256": "e33317934fc25fcfc7498d43989bb2dc4456d71a295be0416133ba45276814a1",
+      "bytes": 59372,
+      "build": "candidate1",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/01-team.txt",
+      "sha256": "1578060c6825f48244e2bdef6cfef2b8320de476ca8189d78b193029834f80fb",
+      "bytes": 312,
+      "build": "candidate1",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/02-preview-complete.txt",
+      "sha256": "5905f1edbd875ef9febb636edcdf4aaae4c647eb0bec795b447cf5833ac88761",
+      "bytes": 16797,
+      "build": "candidate1",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/03-site-published.png",
+      "sha256": "366d86e4b3f1f08ab11a8afbf859bf05801697661cf346e23648e6bc5d3d6f50",
+      "bytes": 60631,
+      "build": "candidate1",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/03-site-published.txt",
+      "sha256": "7208d32e7474019354b70bb0fa61fad06c62f24ffb623467f87ac8899b09fbe4",
+      "bytes": 15265,
+      "build": "candidate1",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/04-team-published.txt",
+      "sha256": "54341a18832b2435732ff6837754c2d84139299e0b33cc96156b7e7f8066aff8",
+      "bytes": 3338,
+      "build": "candidate1",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/05-published-status-fixed.txt",
+      "sha256": "9844df6368c4850ab90dcb3dbfa2b033fa6a8306f8fc0e0708672c7b6156efe6",
+      "bytes": 5838,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/06-withdraw-preview.txt",
+      "sha256": "732ff1e2e48eeb93e9e0c97ac18227df0d570bcc42a50d4e1c6fc9d4dae774f0",
+      "bytes": 4121,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/07-withdraw-published.png",
+      "sha256": "9408dadbf96766329bc52a5d9bd07094d3b20a7c657cffd1c62f1b6a601793d7",
+      "bytes": 61412,
+      "build": "candidate3",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/07-withdraw-published.txt",
+      "sha256": "b578269a28acf0c902f55f4d2be1df58309a5f350fc74ba41cdad951edfe2ebc",
+      "bytes": 5862,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/08-withdraw-live-day.txt",
+      "sha256": "d471d04d4e4570c740ac2869e3a1452f1a299725a23a73755aac882003fd7c10",
+      "bytes": 4148,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/09-locked-day.png",
+      "sha256": "77a4cba1a7343572b6a985067fa15dbdd8a9e04e9ec7b0f46d943023834ea28e",
+      "bytes": 50552,
+      "build": "candidate3",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/09-locked-day.txt",
+      "sha256": "93be1bad3d414de846ccc74544b21b7a7f262e3f4b7aa286e38ae8aa72e73ca8",
+      "bytes": 4240,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/10-exact-source.txt",
+      "sha256": "adf7027f57de5ccac8ddb116ae77b475cea67d0fb5170a1cd7336f832943ec08",
+      "bytes": 4711,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/11-en-published.png",
+      "sha256": "7e5a25571b6b1d2f446629d97289368c31cdc2bf07e26a7fb85383545ed392bc",
+      "bytes": 75668,
+      "build": "candidate3",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/11-en-published.txt",
+      "sha256": "fc7ef43d23305b68e7e1f37a61b770f9bc9f92fae5927c2daae0bd27cce834f7",
+      "bytes": 6150,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/12-history-page1.txt",
+      "sha256": "1eb4df769a77ee0b0f6c9bd9c6e7b57c1eb6896af74b299c8f31d33866dd929a",
+      "bytes": 5634,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/13-history-page3.txt",
+      "sha256": "8b372911a1d047ef09440066e40308c4e8a266de8c01a7dfbb09bc1adb387655",
+      "bytes": 780,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/14-exact-old-snapshot.txt",
+      "sha256": "fba13a07342ce3f9cb8d9139d0cff5961d92154d45bf878e4d7292c4572444b4",
+      "bytes": 8395,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/15-foreman-current-denied-history-allowed.png",
+      "sha256": "0d09684ce4e38511f190d5a8154fc7caccb258f388936be7b95df8811c9a0362",
+      "bytes": 66424,
+      "build": "candidate3",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/15-foreman-current-denied-history-allowed.txt",
+      "sha256": "f53613dbe7ab13b938aedef9c6fb4f2ee6c9ef5b2a7554e9d566b5767aaabe1c",
+      "bytes": 7016,
+      "build": "candidate3",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/16-final-published-snapshot-labels.txt",
+      "sha256": "6168d1db6927970baa4f1f5017de28ce97b3677ba53e05a9db664985a17f1d7a",
+      "bytes": 5896,
+      "build": "candidate5",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/17-final-copy-published.png",
+      "sha256": "95457bae3ffa26c30306ccca5d49a746a41f17ce2c46fca976c0eb76b25c752b",
+      "bytes": 60388,
+      "build": "candidate5",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/17-final-copy-published.txt",
+      "sha256": "ee696a7676c382ffcbde81c89f1b0faa084e2a6ae41cfa62af3f444a02d27267",
+      "bytes": 7095,
+      "build": "candidate5",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/18-final-copied-day.txt",
+      "sha256": "26dfa2bfd612f3ad86ea5c7fc084686e2daf18addde598560465e231a61241d0",
+      "bytes": 4368,
+      "build": "candidate5",
+      "kind": "accessibility_export"
+    },
+    {
+      "path": "web/19-final-old-actual-stale.png",
+      "sha256": "2d100dc248eb14075c1f40693973b8897c8255e92788afdcd4d9ccf808873d7e",
+      "bytes": 65841,
+      "build": "candidate5",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/19-final-old-actual-stale.txt",
+      "sha256": "a7120e796a391f547489f49b26c5dc6b44d4effc889f1633b945392f91733e3b",
+      "bytes": 6299,
+      "build": "candidate5",
+      "kind": "accessibility"
+    },
+    {
+      "path": "web/20-final-current-actual.txt",
+      "sha256": "93832e980530b41d7fd40535de94cc34847b7736dfcdf90028d07b87a2ae59f6",
+      "bytes": 6264,
+      "build": "candidate5",
+      "kind": "accessibility"
+    },
+    {
+      "path": "web/21-final-snapshot-readonly-zh-detail.png",
+      "sha256": "1c75c266dc645b76170917ef93698ed2abd386f96028eba0d698537f27b69364",
+      "bytes": 68081,
+      "build": "candidate5",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/21-final-snapshot-readonly-zh.png",
+      "sha256": "7d1ed8606d30f4763ea03227844702d7851b84a8d1f4958b6cd81e1f33f9e349",
+      "bytes": 69923,
+      "build": "candidate5",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/21-final-snapshot-readonly-zh.txt",
+      "sha256": "0e7afa7f0651e59d03b9f7147ac0fd5de628370a7059b43bc180e6a4f1810ac0",
+      "bytes": 9982,
+      "build": "candidate5",
+      "kind": "accessibility"
+    },
+    {
+      "path": "web/22-final-snapshot-readonly-en.png",
+      "sha256": "12a655f0b531d92e7e5b23fc68c117bc7c4bbd00855a26363c4afc0da8fcd472",
+      "bytes": 60801,
+      "build": "candidate5",
+      "kind": "screenshot"
+    },
+    {
+      "path": "web/22-final-snapshot-readonly-en.txt",
+      "sha256": "10c1a29795891b28adf60302291993c3fdf20283effa98d313d9ff11bc897a39",
+      "bytes": 10314,
+      "build": "candidate5",
+      "kind": "accessibility"
+    }
+  ]
+}

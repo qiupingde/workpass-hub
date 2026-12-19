@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import ts from 'typescript';
+const [mode, label, ...roots] = process.argv.slice(2);
+assert.ok(['before','after'].includes(mode));
+assert.match(label ?? '', /^[a-z0-9-]+$/);
+const filename = `work/m3b2/${label}-test-imports-before.json`;
+const seen = new Set();
+function visit(path) {
+  path = resolve(path);
+  if (seen.has(path)) return;
+  assert.ok(existsSync(path), 'Missing test input');
+  seen.add(path);
+  const source = readFileSync(path, 'utf8');
+  for (const { fileName } of ts.preProcessFile(source, true, true).importedFiles) {
+    if (!fileName.startsWith('.')) continue;
+    const target = resolve(dirname(path), fileName);
+    const candidate = [target, target+'.ts', target+'.tsx', target+'.mjs', target+'.js', join(target,'index.ts'), join(target,'index.tsx')].find(p=>existsSync(p) && !p.endsWith('/'));
+    assert.ok(candidate, `Cannot resolve local test import ${fileName}`);
+    if (relative(process.cwd(), candidate).replaceAll('\\','/').startsWith('tests/')) visit(candidate);
+  }
+}
+roots.forEach(visit);
+const sha = path => createHash('sha256').update(readFileSync(path)).digest('hex');
+const files = [...seen].map(path=>({path:relative(process.cwd(),path).replaceAll('\\','/'),sha256:sha(path)})).sort((a,b)=>a.path.localeCompare(b.path));
+if (mode==='before') writeFileSync(filename,JSON.stringify({roots,files,note:'Transitive local test imports; all production inputs are separately frozen'},null,2),{flag:'wx'});
+else {
+  const before = JSON.parse(readFileSync(filename,'utf8'));
+  assert.deepEqual(before.roots,roots);
+  assert.deepEqual(before.files,files,'Transitive test input changed');
+  writeFileSync(`work/m3b2/${label}-test-imports-verified.json`,JSON.stringify({passed:true,fileCount:files.length,manifestSha256:sha(filename),verifiedAt:new Date().toISOString()},null,2),{flag:'wx'});
+}
+console.log(JSON.stringify({mode,label,testInputs:files.length}));

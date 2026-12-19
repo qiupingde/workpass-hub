@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {api,ensureAuth,save,state,step} from './fixture-lib.mjs';
+for(const role of ['admin','finance','hr','employee','reviewer']) await ensureAuth(role);
+const f=state.companies.android??={name:`M3B2 Android ${state.runId}`,steps:{},people:{},payrolls:{},adjustments:{}};save();
+if(!f.companyId){f.companyId=(await step(f,'company','command','company.create',{name:f.name})).id;save();}
+for(const [key,role] of [['hr','hr'],['finance','finance'],['reviewer','foreman']]) await step(f,`member-${key}`,'command','member.save',{email:state.accounts[key].email,role,personId:null,active:true});
+for(const key of ['primary','other']) {
+ if(!f.people[key]){f.people[key]={id:(await step(f,`person-${key}`,'command','person.save',{fullName:`M3B2 synthetic ${key}`,personnelCode:`M3B2-${key}`,status:'active'})).id};save();}
+ await step(f,`employment-${key}`,'command','employment.save',{personId:f.people[key].id,employerName:f.name,jobTitle:'Synthetic adjustment QA role',startOn:'2026-01-01',endOn:null,status:'active',notes:'Synthetic local acceptance, not real personnel'});
+}
+await step(f,'member-employee','command','member.save',{email:state.accounts.employee.email,role:'employee',personId:f.people.primary.id,active:true});
+await step(f,'calendar','leave-management','calendar.save',{version:0,definition:{timezone:'Asia/Singapore',holidays:[],workingDates:[]}});
+const definition={name:'M3B2 synthetic explicit monthly salary',effectiveFrom:'2026-01-01',effectiveUntil:null,applicabilityNote:'Synthetic local salary; no statutory default',currency:'SGD',timeBasis:'canonical',actualDateAllocation:'earliest_first',base:{kind:'monthly_salary',amountCents:100000,proration:'calendar_days',eligibleDays:'confirmed_employment',rounding:'half_up'},premiumRates:[],deductions:{kind:'explicit_coverage',unpaidLeave:{enabled:false,rate:null},absence:{enabled:false,rate:null},normalAdjustment:{kind:'ignore_for_monthly_salary'},unit:'minute',overlapPriority:'unpaid_leave_first'},allowances:{basis:'confirmed_statements',rounding:'half_up'}};
+for(const key of ['primary','other']) {const p=await step(f,`policy-${key}`,'payroll-settlement','policy.save',{personId:f.people[key].id,definition});await step(f,`policy-${key}-publish`,'payroll-settlement','policy.publish',{id:p.id,version:p.version,expectedLatestPublishedId:null,confirmedApplicable:true});}
+const workspace=await api(`workspace?companyId=${f.companyId}&payrollRepresentation=windows_v2&settlementRepresentation=adjustments_v3`,f.companyId);f.memberships=Object.fromEntries(['employee','hr','finance','reviewer'].map(role=>[role,workspace.members.find(m=>m.userId===state.accounts[role].userId)]));assert.equal(f.memberships.employee.personId,f.people.primary.id);f.coreReady=true;save();console.log(JSON.stringify({status:'core-seeded-by-real-http',companyId:f.companyId,nativeUiExecuted:false}));

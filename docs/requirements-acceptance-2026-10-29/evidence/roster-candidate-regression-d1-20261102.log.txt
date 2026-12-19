@@ -1,0 +1,26 @@
+✔ versioned roster tenant settings default off and reject concurrent or stale writes (6328.5938ms)
+✔ internal roster leave candidate resolves actual overnight source and fails after schedule change (1400.9399ms)
+﹣ roster policy remains tenant-scoped draft and cannot be published with the gate off (0.1754ms) # SKIP
+✔ isolated roster integration submits and approves real overnight leave exactly once (36155.4772ms)
+✔ published shifts and existing assignments freeze their exact revision; copies never overwrite history (1799.651ms)
+✔ a superseded shift revision cannot receive new or replacement assignments (1573.9133ms)
+✔ concurrent overlapping schedules and concurrent replacements have one winner and preserve reasoned history (2691.3068ms)
+✔ company, bound identity and current supervisor date ranges constrain every schedule read and write (2226.0781ms)
+✔ overnight previews and month details require supervisor coverage of both actual calendar dates (2115.9375ms)
+✔ empty or absent data is explicitly blocked, invalid definitions reject, and inactive employees cannot receive new schedules or snapshots (2020.1434ms)
+✔ saved simulation snapshots are idempotent immutable and never create attendance or expose management audit to finance (2192.0748ms)
+✔ M1 approved leave supplies only minimal intervals and blocks conflicting observed time without silently deleting work (1470.1551ms)
+✔ atomic snapshot source claims reject calendar, assignment, employee and newly approved leave changes after planning (4884.9763ms)
+✔ server pagination preserves scoped person and shift discovery rather than silently truncating candidates (1432.6178ms)
+✔ authenticated scheduling route refuses anonymous, cross-company and employee maintenance; preview remains a simulation (2025.4143ms)
+✔ a real managed hourly leave uses its frozen segment rather than blocking the whole scheduled date (4303.1415ms)
+﹣ isolated cross-year roster real request approval and refund by natural_date (0.0967ms) # SKIP
+﹣ isolated cross-year roster real request approval and refund by business_date (0.0687ms) # SKIP
+ℹ tests 18
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 3
+ℹ todo 0
+ℹ duration_ms 89216.6253

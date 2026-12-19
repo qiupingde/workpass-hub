@@ -1,0 +1,113 @@
+package com.workpasshub.android.ui.payroll
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.workpasshub.android.data.*
+import com.workpasshub.android.data.payroll.*
+import com.workpasshub.android.ui.*
+import kotlinx.serialization.json.*
+import java.math.BigDecimal
+
+@Composable internal fun PayrollLineCard(row: PayrollLine, s: PayrollSettlementState, c: PayrollSettlementController) {
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(row.label, style = MaterialTheme.typography.titleMedium); Text(payLabel(row.type)); Text(payrollMoney(row.amountCents)); Text(payLabel(row.category))
+        if (row.kind == "legacy_manual") Notice(pt("Legacy amount only; no quantity, rate, or source breakdown was recorded.", "旧人工金额未记录数量、费率或来源拆分。"))
+        else {
+            KeyValue(pt("Quantity", "数量"), row.quantity!!.exact() + " " + payLabel(row.unit!!))
+            row.rate?.let { KeyValue(pt("Explicit rate", "明确费率"), payrollMoney(it.minorUnits) + " / " + PayrollExactFraction(it.per.numerator.toString(), it.per.denominator.toString()).exact() + " " + payLabel(row.unit!!)) }
+            Text(payLabel(row.rounding!!)); KeyValue(pt("Exact amount before rounding (cents)", "取整前精确金额（分）"), row.exactMinorUnits!!.exact())
+            Text(row.actualDates.joinToString(", ")); row.policyReferences.forEach { PayrollPolicyCard(it) }
+        }
+        Text(row.employeeExplanation)
+        if (s.scope == "management") row.managementReason?.let { Text(it) }
+        if (row.sourceCount > 0 && s.detail?.canReadSources == true) TextButton(onClick = { c.lineSources(row) }, enabled = !s.loading, modifier = Modifier.testTag("payroll-line-sources-${row.id}")) { Text(pt("Read this line's sources", "读取此项来源")) }
+    } }
+}
+@Composable internal fun PayrollSourceCard(row: PayrollSource, s: PayrollSettlementState, c: PayrollSettlementController) {
+    val ref = row.reference
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(payLabel(ref.kind), style = MaterialTheme.typography.titleMedium); Text(ref.label); ref.businessDate?.let { Text(it) }; Text(ref.actualDates.joinToString(", "))
+        Text(if (row.adopted) pt("Adopted at approval", "批准时已采用") else pt("Source reference", "来源参考"))
+        row.canonicalMinutes?.let { KeyValue(pt("Approved actual normal minutes", "批准实际正常分钟"), "${it.normal}"); KeyValue(pt("Approved actual overtime minutes", "批准实际加班分钟"), "${it.overtime}") }
+        row.selectedMinutes?.let { Text(pt("Selected payable quantities", "选用计薪数量")); PayrollBucketRows(it) }
+        row.quantity?.let { Text(it.exact() + " " + payLabel(row.quantityUnit.orEmpty())) }
+        val canOpen = ref.canOpenRecord && ref.id != null && when(ref.kind) {
+            "timesheet", "quantity_statement" -> true
+            "attendance_calculation" -> ref.businessDate != null
+            "leave" -> ref.leaveDetailScope in setOf("mine", "review")
+            else -> false
+        }
+        if (canOpen) TextButton(onClick = { c.openRelated(row) }, enabled = !s.loading, modifier = Modifier.testTag("payroll-source-${ref.id}")) { Text(pt("Read authorized original", "读取有权原单")) }
+        else Text(pt("This frozen reference does not provide an original-record entry here. Contact finance if needed.", "此处保留冻结来源参考，不提供原单入口；需要核实可联系财务。"))
+        if(row.issueCodes.isNotEmpty()) Notice(pt("Additional source checks were recorded; ask finance to clarify.", "来源有额外检查说明，请财务核实。"))
+    } }
+}
+@Composable internal fun PayrollProvenanceCard(row: PayrollProvenance, s: PayrollSettlementState, c: PayrollSettlementController) {
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(row.businessDate, style = MaterialTheme.typography.titleMedium); Text(row.timezone); Text(payLabel(row.basis)); Text(payLabel(row.allocation)); Text(row.completeActualDates.joinToString(", "))
+        Notice(pt("Whole-day evidence may include the adjacent month. Only the slices marked for this month are charged here.", "整日证据可能包含相邻月份，只有标记为本月的分段在这里计薪。"))
+        Text(pt("Before rounding", "取整前")); PayrollBucketRows(row.fullDay.raw); Text(pt("After rounding", "取整后")); PayrollBucketRows(row.fullDay.counted)
+        row.fullDay.adjustmentBefore?.let { Text(pt("Quantity before adjustment", "数量调整前")); PayrollBucketRows(it) }
+        row.fullDay.adjustmentRemaining?.let { Text(pt("Quantity remaining", "调整后剩余")); PayrollBucketRows(it) }
+        Text(pt("Deducted quantities", "扣减数量")); PayrollBucketRows(row.fullDay.deduction)
+        Text(pt("Allocated before", "分配前")); PayrollBucketRows(row.fullDay.allocatedBefore); Text(pt("Allocated after", "分配后")); PayrollBucketRows(row.fullDay.allocatedAfter)
+        Text(pt("Business-date anchor policy", "业务日期锚定政策")); PayrollPolicyCard(row.anchorPolicy)
+        TextButton(onClick = { c.provenanceSlices(row) }, enabled = !s.loading, modifier = Modifier.testTag("payroll-provenance-${row.id}")) { Text(pt("Read actual-date slices", "读取实际日分段")) }
+    } }
+}
+@Composable internal fun PayrollSliceCard(row: PayrollTimeSlice) {
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(row.actualDate, style = MaterialTheme.typography.titleMedium); Text(pt("Business date: ", "业务日期：") + row.businessDate); Text(payrollClock(row.startMinute) + " → " + payrollClock(row.endMinute))
+        Notice(if (row.includedInPeriod) pt("Included in this payroll month", "计入本工资月") else pt("Adjacent-month evidence only; not charged in this month", "相邻月份证据，不在本月重复计薪"))
+        Text(pt("Before adjustment", "调整前")); PayrollBucketRows(row.before); Text(pt("Deducted quantity", "扣减数量")); PayrollBucketRows(row.deduction); Text(pt("After adjustment", "调整后")); PayrollBucketRows(row.after)
+    } }
+}
+@Composable internal fun PayrollAllocationCard(row: PayrollAllocation, zone: String) {
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(payLabel(row.currentStatus)); KeyValue(pt("Current allocated amount", "当前分配额"), payrollMoney(row.amountCents)); KeyValue(pt("Adopted amount", "冻结采用额"), row.adoptedAmountCents?.let(::payrollMoney) ?: pt("Not recorded", "未记录")); Text(payrollTime(row.observedAt, zone))
+        row.installment?.let { Text(pt("Installment ", "分期 ") + "${it.number}/${it.count}") }
+    } }
+}
+@Composable internal fun PayrollPaymentCard(row: PayrollPayment, scope: String) {
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(payLabel(row.kind)); Text(payLabel(row.status)); Text(row.paidOn); Text((if(row.kind == "payroll_reversal") "−" else "") + payrollMoney(row.amountCents)); Text(row.method)
+        if (scope == "management") { row.managementReference?.let { Text(it) }; row.managementReason?.let { Text(it) } }
+    } }
+}
+@Composable internal fun PayrollLeaveCard(row: PayrollLeaveBalance) {
+    fun amount(ticks: Long) = BigDecimal.valueOf(ticks).divide(BigDecimal.valueOf(row.ticksPerUnit.toLong())).stripTrailingZeros().toPlainString()
+    Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(row.policyName, style = MaterialTheme.typography.titleMedium); Text(payLabel(row.unit)); row.year?.let { Text("$it") }
+        KeyValue(pt("Posted available", "已入账可用"), amount(row.availableTicks)); KeyValue(pt("Reserved", "预占"), amount(row.reservedTicks)); KeyValue(pt("Used", "已用"), amount(row.usedTicks)); KeyValue(pt("Unposted accrual", "待入账授额"), row.accrualDueTicks?.let(::amount) ?: pt("Unknown at approval", "批准时无法确定"))
+        if (row.accrualDueIssueCode != null) Notice(pt("Unposted accrual requires further checking. The posted balance above remains separate.", "待入账授额需要另行核实，上方已入账余额独立保留。"))
+        row.futureTicks?.let { KeyValue(pt("Future eligibility", "未来额度"), amount(it)) }; row.dueExpiryTicks?.let { KeyValue(pt("Awaiting expiry processing", "待处理过期"), amount(it)) }; row.expiredTicks?.let { KeyValue(pt("Expired", "已过期"), amount(it)) }
+        if (!row.includedInAvailable) Notice(pt("Closed legacy history; do not add this balance to the receiving account.", "已关闭旧账户历史，不再加到接收账户的可用额。"))
+        if (!row.settlementDueYears.isNullOrEmpty()) Text(pt("Years awaiting settlement: ", "待结转年度：") + row.settlementDueYears.joinToString(", "))
+    } }
+}
+@Composable internal fun PayrollRelated(s: PayrollSettlementState) {
+    LazyColumn(Modifier.testTag("payroll-related"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item { Notice(pt("Current authorized original record, read-only. Payroll amounts and adopted evidence remain frozen in the payroll view.", "当前有权读取的原单，仅供查看；工资金额及采用证据仍保留在工资快照。")) }
+        s.time?.let { row -> item { Text(row.personName); Text(row.siteName); Text(row.date); StatusBadge(row.status); KeyValue(pt("Normal minutes", "正常分钟"), "${row.normalMinutes}"); KeyValue(pt("Overtime minutes", "加班分钟"), "${row.otMinutes}") } }
+        s.leave?.let { row -> item { Text(row.personName); Text("${row.startOn} → ${row.endOn}"); StatusBadge(row.status); row.policyName?.let { Text(it) }; row.durationMinutes?.let { KeyValue(pt("Leave coverage minutes", "休假覆盖分钟"), "$it") }; Text(row.reason) } }
+        s.calculation?.let { saved -> item {
+            saved["sourceCurrent"]?.jsonPrimitive?.booleanOrNull?.let { Notice(if(it) pt("Saved source still matches", "保存来源仍一致") else pt("Historical source changed", "历史来源已变化")) }
+            SchedulePreviewCard(attendanceSchedulePreview(saved), historical = true)
+        } }
+        s.quantity?.let { value ->
+            item { Text(value.personName); Text("${value.startOn} → ${value.endOn}"); Text(value.status); Notice(pt("Original quantity record, not another payroll amount.", "这是原计量记录，不是另一笔工资金额。")) }
+            value.preview.adjustments.forEach { row -> item { Text(row.businessDate); KeyValue(pt("Adjusted minutes deducted", "调整扣减分钟"), "${row.deductedMinutes}") } }
+            value.preview.allowances.forEach { row -> item {
+                Text(row.name); Text(row.date); Text(PayrollExactFraction(row.quantity.numerator.toString(), row.quantity.denominator.toString()).exact() + " " + payLabel(row.unit))
+                if (row.rateVisibility == "provided" && value.canReadRates && row.rate != null) {
+                    Text(payrollMoney(row.rate.minorUnits) + " / " + PayrollExactFraction(row.rate.per.numerator.toString(), row.rate.per.denominator.toString()).exact() + " " + payLabel(row.unit))
+                } else Text(if (row.rateVisibility == "withheld") pt("Rate not authorized", "费率无权读取") else pt("Rate not recorded", "未记录费率"))
+            } }
+        }
+    }
+}

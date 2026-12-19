@@ -1,0 +1,269 @@
+Browser tab: 1196073715, Title: "WorkPass Hub", URL: "http://localhost:3158/zh/hr-scheduling?companyId=cc3f5684-6a13-4184-ae6d-daecd65ff939".
+1 AXWebArea WorkPass Hub, URL: localhost:3158/zh/hr-scheduling?companyId=cc3f5684-6a13-4184-ae6d-daecd65ff939
+	2 container
+		3 link Description: 返回 HR 工作台, Value: localhost:3158/zh/hr
+		4 heading 排班与工时模拟, Value: 1
+			5 text 排班与工时模拟
+		6 text 维护班次发布版本、人员生效期安排，并按公司日历查看排班和计算解释。模拟结果不自动写入考勤、工资或审批。
+		7 text 公司
+		8 pop up button (collapsed, settable) 公司, Value: M2C3E Web synthetic fd6eb0b4, Secondary Actions: Expand
+			9 menu
+				10 M1 android mvq45xet
+				11 M1 web mvq45xet
+				12 M1 conflict web mvq5p61t
+				13 M1 conflict android mvq5p61t
+				14 M2A web mvq7blvu
+				15 M2A android mvq7blvu
+				16 M2B web mvq9hjn4
+				17 M2B android mvq9hjn4
+				18 M2C1 web mvqdsouc
+				19 M2C1 android mvqdsouc
+				20 M2C1 http mvqdsouc
+				21 M2C2 web mvqg0qtv
+				22 M2C2 android mvqg0qtv
+				23 M2C2 http mvqg0qtv
+				24 M2C3A web mvqlcths
+				25 M2C3A android mvqlcths
+				26 M2C3A androidSave mvqlcths
+				27 M2C3A http mvqlcths
+				28 M2C3B web mvqq9a9i
+				29 M2C3B android mvqq9a9i
+				30 M2C3B http mvqq9a9i
+				31 M2C3C web mvquay15
+				32 M2C3C android mvquay15
+				33 M2C3C http mvquay15
+				34 M2C3C http mvqvspk9
+				35 M2C3D android mvqzncjd
+				36 M2C3D web mvqzqcc1
+				37 M2C3D http mvqzv7zu
+				38 C3E Android mvr4a0jb
+				39 (selected) M2C3E Web synthetic fd6eb0b4
+				40 C3E HTTP mvr4cdd7
+		41 text 公司时区 :  Asia/Singapore  ·  公司日历版本 : 1
+		42 container 排班与工时模拟
+			43 button 月排班
+			44 button 人员安排
+			45 button 计算模拟
+			46 button 已保存模拟
+			47 button 班次版本
+		48 link Description: 排班计划与团队, Value: localhost:3158/zh/hr-roster?companyId=cc3f5684-6a13-4184-ae6d-daecd65ff939
+		49 link Description: 自动排班与计划工时, Value: localhost:3158/zh/hr-roster-planning?companyId=cc3f5684-6a13-4184-ae6d-daecd65ff939
+		50 text 月份
+		51 date field (settable) 月份, Value: 2027-01, ID: base-ui-_r_0_
+			52 container
+				66 stepper
+				67 stepper
+			55 pop up button 显示月份选择器 显示月份选择器
+		68 container
+			69 text 搜索授权人员（姓名或编号）
+			70 text field (settable) 搜索授权人员（姓名或编号）, ID: base-ui-_r_2_
+		71 checkbox C3E Web comparison · C3E-comparison, Value: 0
+			72 text C3E Web comparison
+			73 text  · 
+			74 text C3E-comparison
+		75 checkbox C3E Web primary · C3E-primary, Value: 1
+			76 text C3E Web primary
+			77 text  · 
+			78 text C3E-primary
+		79 text 总计 :  2  ·  1 / 1
+		80 button (disabled) 上一页
+		81 button (disabled) 下一页
+		82 container
+			83 text 输入是手工模拟，不是设备采集、真实打卡证明或已批准工时。模拟确认加班不代表业务批准，也不会自动计薪。 按公司本地时钟分钟计算；不是 UTC 实际经过时长，夏令时日期不可据此推断设备打卡持续时间。
+		84 container
+			85 text 业务日期
+			86 date field (settable) 业务日期 所有时间偏移均从该日期的本地午夜计算。, Value: 2027-01-07, ID: base-ui-_r_3_
+				87 container
+					88 stepper
+					89 stepper
+					90 stepper
+				91 pop up button 显示日期选择器 显示日期选择器
+			92 text 所有时间偏移均从该日期的本地午夜计算。
+			93 container 模拟观察时段 (1/16)
+				94 container
+					95 text 模拟观察时段  ( 1 / 16 )
+				107 container
+					108 text 开始时间 1
+					109 time field (settable) 开始时间 1 业务日当天, Value: 09:00, ID: base-ui-_r_4_
+						110 container
+							131 stepper
+							132 stepper
+						113 pop up button 显示时间选择器 显示时间选择器
+					114 pop up button (collapsed, settable) Description: 开始时间 1 · 距业务日, Value: 业务日当天, Secondary Actions: Expand
+						115 menu
+							116 (selected) 业务日当天
+							117 次日
+				118 container
+					119 text 结束时间 1
+					120 time field (settable) 结束时间 1 业务日当天, Value: 17:00, ID: base-ui-_r_5_
+						121 container
+							133 stepper
+							134 stepper
+						124 pop up button 显示时间选择器 显示时间选择器
+					125 pop up button (collapsed, settable) Description: 结束时间 1 · 距业务日, Value: 业务日当天, Secondary Actions: Expand
+						126 menu
+							127 (selected) 业务日当天
+							128 次日
+							129 后日（仅 00:00）
+				130 button 删除该段
+				96 button 添加时段
+			97 container 模拟实际休息 (0/16)
+				98 container
+					99 text 模拟实际休息  ( 0 / 16 )
+				100 button 添加时段
+			101 text 固定休息与实际休息先合并，再与观察出勤相交，只扣一次。没有观察时段时不生成零工时。
+			102 checkbox (settable, integer) Description: 模拟确认计划前加班, Value: 0
+			103 text 模拟确认计划前加班
+			104 checkbox (settable, integer) Description: 模拟确认计划后加班, Value: 0
+			105 text 模拟确认计划后加班 未确认的计划外时段单列，不自动进入确认加班桶。
+			106 button 计算并解释
+		135 container
+			136 heading C3E Web primary · 2027-01-07, Value: 3
+				137 text C3E Web primary  ·  2027-01-07
+			138 text 可保存的模拟 输入是手工模拟，不是设备采集、真实打卡证明或已批准工时。模拟确认加班不代表业务批准，也不会自动计薪。 按公司本地时钟分钟计算；不是 UTC 实际经过时长，夏令时日期不可据此推断设备打卡持续时间。
+			139 heading 逐日日型来源, Value: 4
+				140 text 逐日日型来源
+			141 container
+				142 text 2027-01-07 ·  公假日
+			143 content list
+				144 container
+					145 AXListMarker • 
+					146 text 本人在此日适用原公假
+			147 container
+				148 text 个人适用日期来源  ·  2027-01-04  → 2027-01-07
+			149 link Description: 打开精确来源, Value: localhost:3158/zh/hr-holiday-observances?companyId=cc3f5684-6a13-4184-ae6d-daecd65ff939&id=b594f2be-8d0a-4bcc-87b8-33063c0e0b55
+			150 text Asia/Singapore  ·  公司日历版本 1  · C3E Web day with Friday rest v1
+			151 definition list
+				152 container 原计划净分钟
+					153 text 原计划净分钟
+				154 text 480 分钟
+				155 container 扣已批假后的应工作分钟
+					156 text 扣已批假后的应工作分钟
+				157 text 480 分钟
+				158 container 观察时段合并分钟
+					159 text 观察时段合并分钟
+				160 text 480 分钟
+				161 container 扣休息后的观察分钟
+					162 text 扣休息后的观察分钟
+				163 text 480 分钟
+				164 container 取整差额（可正可负）
+					165 text 取整差额（可正可负）
+				166 text 0 分钟
+			167 text 下列包含计量桶、未确认时段及异常指标，不可将所有行简单相加。向上取整可使模拟量超过实际观察量；迟到/早退也不是工资扣款。
+			168 table 取整前后对照
+				169 text 取整前后对照
+				170 row
+					171 cell
+						172 text 分类
+					173 cell
+						174 text 取整前分钟
+					175 cell
+						176 text 模拟结果分钟
+				177 row
+					178 cell
+						179 text 正常工时
+					180 cell
+						181 text 0 分钟
+					182 cell
+						183 text 0 分钟
+				184 row
+					185 cell
+						186 text 确认计划前加班
+					187 cell
+						188 text 0 分钟
+					189 cell
+						190 text 0 分钟
+				191 row
+					192 cell
+						193 text 确认计划后加班
+					194 cell
+						195 text 0 分钟
+					196 cell
+						197 text 0 分钟
+				198 row
+					199 cell
+						200 text 休息日工时
+					201 cell
+						202 text 0 分钟
+					203 cell
+						204 text 0 分钟
+				205 row
+					206 cell
+						207 text 公假工时
+					208 cell
+						209 text 480 分钟
+					210 cell
+						211 text 480 分钟
+				212 row
+					213 cell
+						214 text 非工作日工时
+					215 cell
+						216 text 0 分钟
+					217 cell
+						218 text 0 分钟
+				219 row
+					220 cell
+						221 text 未确认计划前时段
+					222 cell
+						223 text 0 分钟
+					224 cell
+						225 text 0 分钟
+				226 row
+					227 cell
+						228 text 未确认计划后时段
+					229 cell
+						230 text 0 分钟
+					231 cell
+						232 text 0 分钟
+				233 row
+					234 cell
+						235 text 已扣休息
+					236 cell
+						237 text 0 分钟
+					238 cell
+						239 text 0 分钟
+				240 row
+					241 cell
+						242 text 与已批假重叠
+					243 cell
+						244 text 0 分钟
+					245 cell
+						246 text 0 分钟
+				247 row
+					248 cell
+						249 text 迟到异常分钟
+					250 cell
+						251 text 0 分钟
+					252 cell
+						253 text 0 分钟
+				254 row
+					255 cell
+						256 text 早退异常分钟
+					257 cell
+						258 text 0 分钟
+					259 cell
+						260 text 0 分钟
+			261 heading 计算解释, Value: 4
+				262 text 计算解释
+			263 content list
+				264 container
+					265 text 1 .  计算原计划净时段。 ·  480 分钟
+				266 container
+					267 text 2 .  从计划中扣除已批准假期交集。 ·  0 分钟
+				268 container
+					269 text 3 .  合并重叠观察时段。 ·  480 分钟
+				270 container
+					271 text 4 .  固定与实际休息合并后只扣一次。 ·  0 分钟
+				272 container
+					273 text 5 .  按实际日期拆分并应用公假/工作例外。  ·  2027-01-07 ·  480 分钟
+				274 container
+					275 text 6 .  公假分钟先核对原始最短门槛。 ·  0 分钟
+				276 container
+					277 text 7 .  对达标公假分钟取整。 ·  480 分钟
+				278 container
+					279 text 8 .  宽限只用于异常判断，不修改工时。
+		280 text 只有 HR/管理员可保存可用模拟。保存时重新核对安排、班次、日历和已批假版本；快照不可变，不写入工时或工资。
+		281 button 保存模拟快照
+	65 container Notifications alt+T
+
+The focused UI element is 1 AXWebArea WorkPass Hub, URL: localhost:3158/zh/hr-scheduling?companyId=cc3f5684-6a13-4184-ae6d-daecd65ff939

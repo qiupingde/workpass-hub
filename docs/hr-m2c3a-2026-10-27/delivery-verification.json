@@ -1,0 +1,1672 @@
+{
+  "batch": "M2-C3A",
+  "baselineCommit": "60f51e711a30238ed2dda8a1d866c6165e16e0d4",
+  "status": "This limited batch is implemented and locally validated; the complete HR goal remains active.",
+  "commitBoundary": "Source and evidence are archived in the same Git commit; use Git history for the resulting commit ID.",
+  "checkedAtUtc": "2026-10-27T12:40:18.696Z",
+  "webBackend": {
+    "build": "candidate4",
+    "sourceCount": 69,
+    "currentSourcesMatchBuiltSnapshot": true,
+    "artifact": {
+      "fileCount": 394,
+      "bytes": 85544395,
+      "sortedFileManifestSha256": "7ffc99210e1df1cd9c9535e49834ab6d64aadf4a90f21bf0588be370640cf1f2"
+    },
+    "deployment": "local loopback production build, not a production deployment"
+  },
+  "android": {
+    "file": "WorkPassHub-Android-0.7.0-debug.apk",
+    "sha256": "2c9120ae7a577875351cc84fddf2d5db6cf73618ac5b92abd382b093dbb7eb33",
+    "bytes": 16804959,
+    "versionName": "0.7.0",
+    "versionCode": 8,
+    "currentCompiledInputsVerified": 118,
+    "captureBoundary": "Captured after final successful build and source freeze, not a pre-build snapshot. No Kotlin, Gradle, Manifest or resource edits occurred after the successful final build. Compile-input verification log independently checks the current Gradle task inputs remain up-to-date.",
+    "uiStages": 28,
+    "finalApkUiStages": 7,
+    "note": "Prior candidates, old 0.6.0 compatibility and final APK stages are not conflated; see android/README.md."
+  },
+  "validation": {
+    "fullHrSqlite": {
+      "passed": 630,
+      "failed": 0,
+      "skipped": 0,
+      "rosterCapacityEnabled": true,
+      "workLimitCapacityEnabled": true,
+      "log": "root/hr-final-capacity-enabled.txt"
+    },
+    "affectedRealLocalD1": {
+      "passed": 120,
+      "failed": 0,
+      "skipped": 0,
+      "distinctFromSqlite": false,
+      "log": "backend/capacity-scope-d1-final.txt"
+    },
+    "finalHttp": { "assertionsPassed": 19, "report": "root/http-final.json" },
+    "androidJvm": {
+      "distinctTests": 152,
+      "executionsAcrossTwoVariants": 304,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "androidKeystore": { "passed": 4, "multiInstanceRoundsWithinOneTest": 12 },
+    "capacity": {
+      "targets": 64,
+      "rejectedTargetCount": 65,
+      "maxServiceD1Calls": 40,
+      "maxActualStatements": 384,
+      "productionCapacityVerified": false,
+      "report": "backend-capacity.md"
+    },
+    "security": {
+      "manualReview": "root-security-review.md",
+      "deterministicGate": "Worktree and exact staged scans are required immediately before commit; see the recorded commit gate."
+    }
+  },
+  "remaining": [
+    "Segmented adjustments and offsets",
+    "Roster forecasts and constraint solving",
+    "Allowance quantities",
+    "M1 extensions",
+    "M3 payroll source adoption and settlement",
+    "M4-M6",
+    "Physical device, live face/PAD attack, real GPS, bank channel and production acceptance"
+  ],
+  "evidenceHashScope": "All files under this batch evidence folder except this self-referential manifest. Hashes are local file bytes; Git line-ending conversion can change hashes on another platform.",
+  "evidence": [
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/README.md",
+      "bytes": 6283,
+      "sha256": "7245a7636c92476a1e744b083492b9e3ab534af7ce1783f3ae2516b22ea716cb"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/README.md",
+      "bytes": 11679,
+      "sha256": "a34c7382e8c2e782717e5b6ca2a45b32c8aee5227c30543befd974c31b3d34f6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/apk.json",
+      "bytes": 1255,
+      "sha256": "9cfca7105bfc4fcac27ee428b04cbc1c27c8ad0e448ad9dd7707555821e3402f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/build-results.json",
+      "bytes": 1078,
+      "sha256": "8dfc19aae978147cbd32acd836efabb1e7fc79fee3d071ab8d1c3a1fd7d16fd4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/compiled-inputs.json",
+      "bytes": 25340,
+      "sha256": "e6454a0a06e1360207c5baa3076bc811aa1875a611c388eb5303927f4a1c3cf9"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "bytes": 2027,
+      "sha256": "0d5149790d03b652bfb9e856de454393b598a65bf6bba073b81d7365a2ba3ff2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "bytes": 2437,
+      "sha256": "64e8e37a3d69b83ae4ef9596884deae7b1047ed0fcbd406e244660e9ef39b833"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "bytes": 2045,
+      "sha256": "f002ed8c0ba4b21319ce9ea2d8fde06120864c07f2c51221b1b17a58d5eff29a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "bytes": 863,
+      "sha256": "5359f6cc813490e5dbd7576bde6fa04fce27f6f25ac194501bf85e5005fda2df"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "bytes": 1779,
+      "sha256": "cf8c11922116827748cc0cfdfb1d364bfbfd0770dcc7adb3239e12316be21632"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "bytes": 853,
+      "sha256": "7e43fe8a2ffd621cd2b70ecdc5a95df1ce860ad2901a7ca50aefaf13791e339f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "bytes": 1032,
+      "sha256": "b701ceb8ce0dfaa3eaa12a79600cd71a00f9dc4c6a1d7be419ce976176f85dd4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "bytes": 3749,
+      "sha256": "aaf8f272c1ca59f7cfeefcb681d953212b2b08fd26856c6b0ff8535d9ec054b5"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "bytes": 2461,
+      "sha256": "59744e94c7a2b4b0a1a81bdf3dd6f7119ccbf3ba5f0cd94d26e36a1516fbca2b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "bytes": 700,
+      "sha256": "3f83bcc3b1a7c3d5fcfefc87f25309d5a99d82f6452564e011ba285edb3d357d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "bytes": 2877,
+      "sha256": "8cfd7d58db8ddd6c68eae4cc8af236649670915dbcdb503509b2eff84b53a9a5"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "bytes": 1290,
+      "sha256": "4ad7e4381483e70744604db1d9f597f78cf5663e7b4d7c5a33aaef8d072be037"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/debug/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "bytes": 4751,
+      "sha256": "2f11d65190f14b595845567975d00bea1fbbe4626c6122c466001d3a31d323e2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.AttendanceContractTest.xml",
+      "bytes": 2027,
+      "sha256": "e676212337df75bffc160c02bc166a4de2928b5ebac607f2efb8ef775bdc691e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.AttendanceFoundationTest.xml",
+      "bytes": 2437,
+      "sha256": "08b94eee04897cb6046040b96a5b5b297eaa23ef4a144820eb8b5f709a980ae2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.ConflictContractTest.xml",
+      "bytes": 2044,
+      "sha256": "7f53f9b75bb723586a7c29c9f394cf9db7f4a400d4e4b0abbaa2642442336e8d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.LeaveContractTest.xml",
+      "bytes": 862,
+      "sha256": "02325835a0a044986b7a4381ba3c2c0ff6c5abbc78f6cb01f591f034d03e7f6c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.LeaveManagementContractTest.xml",
+      "bytes": 1776,
+      "sha256": "b8d8a3c41a862152748db6700cd55a8edd19742ba4331f83d3afcbfd2ac607e1"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.MobileContractTest.xml",
+      "bytes": 851,
+      "sha256": "c94abd2dd212b205ebcef330fd75df1f47e997de63fa54d527099108239f5dce"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.MobileTransportTest.xml",
+      "bytes": 1032,
+      "sha256": "cdaf81e4f4e22f7da4e32a15166c4cf5cc36e4fc38d9fae5cc4469d1e7c235ff"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.RosterContractTest.xml",
+      "bytes": 3751,
+      "sha256": "b61568408edb8c9323009e2a478db272594425768eb33e33c91f324a08cdf4ff"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.SchedulingContractTest.xml",
+      "bytes": 2460,
+      "sha256": "fe4b9bca4116ca50e66353f88be7fa40e681d842bd6a98aaf32d019ef259daa1"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.ServerAddressTest.xml",
+      "bytes": 700,
+      "sha256": "f260f8e734c84e9a180c4e9393340717c692cb00cde51adae34f93be092c230b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.TimeBatchTest.xml",
+      "bytes": 2878,
+      "sha256": "9a1c58e2b4b8fd311a94206d9b1bf3d1044273005fdeb50d7351f65b95e8fc04"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.TimeValidationTest.xml",
+      "bytes": 1290,
+      "sha256": "850fd7c6d58ce6e9aeb05c899ec400bf84a76c063c32009baa0bbe7d8cc310d8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/jvm/release/TEST-com.workpasshub.android.WorkLimitContractTest.xml",
+      "bytes": 4748,
+      "sha256": "74e3b229b582dbbc3f0503e781ca85853e4fb8a4797901957aa6b1479bcb4001"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/lint/lint-results-debug.xml",
+      "bytes": 31415,
+      "sha256": "18e47d6ace3e1d37b20bd5c04830d5c866803676374197e378d87b6c5bd74164"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/lint/lint-results-release.xml",
+      "bytes": 31415,
+      "sha256": "18e47d6ace3e1d37b20bd5c04830d5c866803676374197e378d87b6c5bd74164"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/build-final.txt",
+      "bytes": 8455,
+      "sha256": "09fb82fdcae0be168f3c6e501124ad502e2a607ca9731f2f2acb082afae40527"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/compile-input-verification.txt",
+      "bytes": 2908,
+      "sha256": "3bddeeede0ef1134b8404a32b0d736917de34d98e51ffcd08890fa0e3f1c797d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/keystore-final.txt",
+      "bytes": 2901,
+      "sha256": "4a22659a5aa652f3472fda57796b6710d80c26f3f0986f93dd8a8dd95e609d3b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-attendance-attendance-request-en-US-195243.txt",
+      "bytes": 853,
+      "sha256": "5f27bd1cf1fecc2b928eec218b96a8a5e5337692911f259ddf1ab2937dcbc62e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-attendance-execute-en-US-195336.txt",
+      "bytes": 805,
+      "sha256": "9e31859eff4da2f2dd6d6706eff8d0357d40be3e84291a09252875b54d422782"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-attendance-zh-attendance-request-zh-CN-201148.txt",
+      "bytes": 852,
+      "sha256": "5c208da43d4587a3bed0480bcc1d1aaefee05dc0a3e4540e9e4fee3befa01511"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-attendance-zh-execute-zh-CN-201338.txt",
+      "bytes": 806,
+      "sha256": "1aca718381ab932f4d92e28f34391073ed5d3e561d5c35dc71b4fcdee74f8bc7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-en-execute-en-US-195121.txt",
+      "bytes": 807,
+      "sha256": "31fb94cf225ab7c3fad786468022c059a749733c91256b182127e99267ef5d08"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-en-legacy-en-US-194230.txt",
+      "bytes": 821,
+      "sha256": "ecd96e292fe49cc42ecf08c53601a79a0887fb6f0a21c430eac9fb4074f6d259"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-en-network-en-US-202747.txt",
+      "bytes": 853,
+      "sha256": "57ed100b244569db3e7deff42fd163c7d39a3e8d98618b31c41b73445c51f173"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-en-single-request-en-US-194953.txt",
+      "bytes": 817,
+      "sha256": "b4c6545a898fa46cefca6d4f9f6ba7b3949ff331d2119c58b2288c19cb792a8c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-en-usage-en-US-194507.txt",
+      "bytes": 791,
+      "sha256": "3a7fa3912c1157d963bd04420acc0a33c26413eef91879cf40d72bfbe48fc947"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-final-recover-lose-response-en-US-202534.txt",
+      "bytes": 823,
+      "sha256": "6d9c1553e2b95ed0c142eb5d2fae1a50006fe620226586944c275c1c6969f7f7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-final-recover-recover-en-US-202612.txt",
+      "bytes": 831,
+      "sha256": "d4cdd9f6d272600a223536c120f4898c2f7ef89e84ed4ae32c8e5f78ddda7f2f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-final-recover-single-request-en-US-202454.txt",
+      "bytes": 817,
+      "sha256": "930a780b77ec097c6343081c97fd79f227026217e10d56357ca645ed84724e5e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-unconfigured-usage-en-US-202824.txt",
+      "bytes": 791,
+      "sha256": "627dd54f52aaed3832d2b9c7ef1ea4293e650ce41e980709bf251a3016adc8a0"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-unconfigured-usage-zh-CN-200418.txt",
+      "bytes": 791,
+      "sha256": "0834f599dee98fc0c360433e27af976bda34c87c7a692f2b8ade64bd983aeaf3"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-unit-en-execute-en-US-195921.txt",
+      "bytes": 807,
+      "sha256": "b37aa057e9207284dba79b325f73276b54495b7cbfee7fd5f8774c34e5b7adab"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-unit-en-unit-request-en-US-195800.txt",
+      "bytes": 839,
+      "sha256": "789237d39ad41f3cca47b11d0a1825558df8512e395e5ca60be077e6b44d015b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-unit-zh-execute-zh-CN-195631.txt",
+      "bytes": 807,
+      "sha256": "0a9ada10f420f64ba673820e437eb207129f21dd45491f1c41976a36c8590ba6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-unit-zh-unit-request-zh-CN-195504.txt",
+      "bytes": 839,
+      "sha256": "9b839dbfdeaab0c8a29f16586d38b9ab2bf8ebedf9267993e41b9e78334ad664"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-warn-warning-en-US-201532.txt",
+      "bytes": 833,
+      "sha256": "be15ef3d16ee47cb8dea48e1e64f9b2315b8b5e38221baddef42f94d263ec20b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-warn-zh-warning-zh-CN-202628.txt",
+      "bytes": 833,
+      "sha256": "b19256c2a4060f0a58bfc29a1206655b2457073706393f51886319e49bebd0f4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-cancel-zh-CN-194631.txt",
+      "bytes": 827,
+      "sha256": "10ec3109a626ec72b5da18bb56b2e9357a6bd2cee78eeeb0d55663036433104b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-legacy-zh-CN-194140.txt",
+      "bytes": 821,
+      "sha256": "baa2a0dec30014666f73d9e4337a4de8009d6cff96c92890f01b36db99e1009a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-lose-response-zh-CN-194820.txt",
+      "bytes": 823,
+      "sha256": "185eb66c9aea815916b2ff82fc66333a0789b15bcfcea541f4e9a3099e30bca6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-network-zh-CN-202706.txt",
+      "bytes": 853,
+      "sha256": "c188fd722e2e7a49e81777cf6012c35d922f7e4d517cadd6fcba5b964f20dd76"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-recover-zh-CN-194910.txt",
+      "bytes": 832,
+      "sha256": "59329983790a8c85f3b002f44321081865854d8e520cdd83ab1a6b8039cd2daa"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-single-request-zh-CN-194536.txt",
+      "bytes": 817,
+      "sha256": "276ec6678775fab2d9df54203613c0613a476bab7da49e04d4900d2511f5c4b8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-single-request-zh-CN-194726.txt",
+      "bytes": 817,
+      "sha256": "4c10a068ccb513ac48c2a27d04103c3350c86b35f32ab6edb00ec20010f59aa8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/logs/ui-zh-usage-zh-CN-194416.txt",
+      "bytes": 791,
+      "sha256": "75010f5ed8f46edc3ffc2b9d9ace4da7c8f428f3367b135d7cded232f0f778b2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/manifest.json",
+      "bytes": 31001,
+      "sha256": "d21fbc2ff373bced7adc568dfc57e9990254bca0e55037371ee833c3d35405da"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-05-zh-single-request-proof.json",
+      "bytes": 516,
+      "sha256": "5e690ae8f5d7eef7f9ce60d81340d2fd97a7c076ec2bc3f37d31e56f0570eeb9"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-06-zh-cancel-proof.json",
+      "bytes": 516,
+      "sha256": "5e690ae8f5d7eef7f9ce60d81340d2fd97a7c076ec2bc3f37d31e56f0570eeb9"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-07-zh-single-request-proof.json",
+      "bytes": 516,
+      "sha256": "3b4056a8461b8ff658150e50b1dd36ff354d12f58f4eaa57855d50c984b2be30"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-08-zh-lose-response-proof.json",
+      "bytes": 725,
+      "sha256": "4bc37a1ed333d8331786428af8a5a00153b4648de5d74d1ccad980e0b9891e9b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-09-zh-recover-proof.json",
+      "bytes": 835,
+      "sha256": "3bda00e2f49ddf1d78a8d5c10df659be4740583777d18d91def384440f52a98d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-10-en-single-request-proof.json",
+      "bytes": 516,
+      "sha256": "379057f5cb6e436ecce88a39d27b967340acbf68050063212f95e8604a672fb6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-11-en-execute-proof.json",
+      "bytes": 516,
+      "sha256": "379057f5cb6e436ecce88a39d27b967340acbf68050063212f95e8604a672fb6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-12-attendance-attendance-request-proof.json",
+      "bytes": 524,
+      "sha256": "b3e0b8a05d74ed432d6d4363308f54f05a4daf689eda4c9b12c68a282e089a1d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-13-attendance-execute-proof.json",
+      "bytes": 524,
+      "sha256": "b3e0b8a05d74ed432d6d4363308f54f05a4daf689eda4c9b12c68a282e089a1d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-14-unit-zh-unit-request-proof.json",
+      "bytes": 925,
+      "sha256": "99fd33cc09684373dbf08b44e010a5b3a3d7246ed15aa2bcc659269ba00b197f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-15-unit-zh-execute-proof.json",
+      "bytes": 925,
+      "sha256": "99fd33cc09684373dbf08b44e010a5b3a3d7246ed15aa2bcc659269ba00b197f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-16-unit-en-unit-request-proof.json",
+      "bytes": 925,
+      "sha256": "5f001057534a5f9eaec066a7fdd046e052c1d65135d271656b115bce63e0def2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-17-unit-en-execute-proof.json",
+      "bytes": 925,
+      "sha256": "5f001057534a5f9eaec066a7fdd046e052c1d65135d271656b115bce63e0def2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-19-attendance-zh-attendance-request-proof.json",
+      "bytes": 527,
+      "sha256": "f543dc425944a87e8acabb4de8bae3cd06804cdc25f3b2d4f8970e3164cc71a8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-20-attendance-zh-execute-proof.json",
+      "bytes": 527,
+      "sha256": "f543dc425944a87e8acabb4de8bae3cd06804cdc25f3b2d4f8970e3164cc71a8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-22-final-recover-single-request-proof.json",
+      "bytes": 527,
+      "sha256": "268fd618ba2a0c4f14ca8e8a71542dfd26afb8bdde2ac1adeb970f2c097b2a9c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-23-final-recover-lose-response-proof.json",
+      "bytes": 736,
+      "sha256": "273a18535dea31d02ea064ddccee6dcd1c356e7adeb9a7657781993ddee7302b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/UI-24-final-recover-recover-proof.json",
+      "bytes": 846,
+      "sha256": "ef4e17ef5b4ae084d9a499c6762f628cbfe6203e97bd6ab76046ed17dda17f80"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/api-review-attendance-en.json",
+      "bytes": 611,
+      "sha256": "c9747149bb31aa220811e451f2751f62f3daab4fe40320ab24c1d3168e1e6d28"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/api-review-attendance-zh.json",
+      "bytes": 611,
+      "sha256": "9d292cda575003deb9dfcedf582988523ba33a7bd00b0b16d00dcbf9eaa739a6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/api-review-en.json",
+      "bytes": 598,
+      "sha256": "e4235b5f1ee7688a2a5dc922652eaa43429f156eead2ed5d603a54eda20ed52f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/api-review-final-recover.json",
+      "bytes": 598,
+      "sha256": "2bae16d99a49cbd791537ab4f54f96c38aec6212449f46b329d34ffb8ca74846"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/api-review-unit-en.json",
+      "bytes": 604,
+      "sha256": "dba177c3fc1efdcfb903ed522f4b5f16a7003060417d1bbb68a6079a12f2f513"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/api-review-unit-zh.json",
+      "bytes": 604,
+      "sha256": "aac59feb73df4ab54771c419a78282394406d04bcd5e99960132e19ea1f26926"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/api-review-zh.json",
+      "bytes": 598,
+      "sha256": "77b71b3361a78b4794b6dc5cf4957c0aeada4558487d7f2c9a2a1aaa70867143"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/drop-final-recover-en-US-202534.ndjson",
+      "bytes": 570,
+      "sha256": "293f4549ac7e74c96333353f09a411c9db660d826e9e8561f5676456d58a3db9"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/drop-zh-zh-CN-194820.ndjson",
+      "bytes": 570,
+      "sha256": "40af42796a0ad2a065af7aa45979401dc0caa98c9a0e93f7662f4dab3a536a9b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/final-apk-installed.json",
+      "bytes": 163,
+      "sha256": "45fa0ae53b7df90f529e436d9179848148dac01e4bd71410f9cc94b23a693c50"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/final-scope-readback.json",
+      "bytes": 1760,
+      "sha256": "cfe0845854112ef75458ec058811dddd73de136d83ec1a11ebca216d6973869a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/lost-response-proof-check-final-recover.json",
+      "bytes": 210,
+      "sha256": "76c43f4d76a64a630140ae67773cac543d128ad5e71693bdb09ec6ada6e57cfb"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/lost-response-proof-check-zh.json",
+      "bytes": 199,
+      "sha256": "47a495f48787cd0d5e6dd768aa8fffe4dc1d4f2a2aceb2a4139ca42b5893cac9"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/lost-response-proof-check.json",
+      "bytes": 124,
+      "sha256": "2603b6b1d83a96dc864b92ee422596e7e80596078f33bc557a03295de201fc41"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/network-transport-en-US-202747.ndjson",
+      "bytes": 474,
+      "sha256": "5923c3ed2c3d756995b4d169f91d319993f8b3002b70d1d1d86063f05f470f66"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/proofs/network-transport-zh-CN-202706.ndjson",
+      "bytes": 474,
+      "sha256": "1893c0142a8bbb5d49af4e06e0e6318684b39974d475f28b2e47e41e530c14ef"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-01-zh-zh-CN-legacy-server-block.png",
+      "bytes": 165507,
+      "sha256": "c5b6d2aa58311779e46b02d9c65af77ed81b0ef48b9f46e8b01649acac94c1c3"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-02-en-en-US-legacy-server-block.png",
+      "bytes": 166243,
+      "sha256": "2bea324f3442ece33e3658235017a1564422bec100891ccead4f89120d652ab1"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-03-zh-zh-CN-usage-read-only.png",
+      "bytes": 239072,
+      "sha256": "05a1fd22a9284c1f55ae0088cc9af4f117367588b86ad11003f7ff929c0471ae"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-04-en-en-US-usage-read-only.png",
+      "bytes": 226151,
+      "sha256": "98ae2c6244ab93a795fd688c69dc4c0a48ab36ff2b74a8a75ae4b756cab06b77"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-05-zh-zh-CN-blocked-evaluation.png",
+      "bytes": 264033,
+      "sha256": "6ed789e8280633e378cb47695243c50b4c666547e787f0f1e4b5be7f21eebdcd"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-05-zh-zh-CN-original-blocked.png",
+      "bytes": 80882,
+      "sha256": "09c1effe04d6aaf24f30960530919e6ff2c95253495b171b33353311f5bc8b82"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-05-zh-zh-CN-pending-independent-review.png",
+      "bytes": 281402,
+      "sha256": "cef7e940d70efae2916e7bbd3a72ab2086dd262bd2124f54d894826fa34f262f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-05-zh-zh-CN-saved-evaluation-reopened.png",
+      "bytes": 264082,
+      "sha256": "83173fa1fa2397482e9eaed0d6de1f363134f079c3adb64144a4587a444bed59"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-06-zh-zh-CN-cancelled-without-execution.png",
+      "bytes": 285598,
+      "sha256": "670c6caf2b213e7215f0d09c7749d70452def496a20592d33974f1d1e5f5fdf0"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-07-zh-zh-CN-blocked-evaluation.png",
+      "bytes": 263903,
+      "sha256": "5b06692c719afdc865fd2ee844b65ac7af92c6ce7e035c8c34713007607640ff"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-07-zh-zh-CN-original-blocked.png",
+      "bytes": 80652,
+      "sha256": "cd1acb098de27cd44b8984a80a124c79ebbaafa61fa272e9c5343dfa1f01db9b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-07-zh-zh-CN-pending-independent-review.png",
+      "bytes": 281745,
+      "sha256": "3323822ae3cf5171d56cb930f5af6428dfa2130bfbf43fb737c177ec78568f5c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-07-zh-zh-CN-saved-evaluation-reopened.png",
+      "bytes": 263903,
+      "sha256": "5b06692c719afdc865fd2ee844b65ac7af92c6ce7e035c8c34713007607640ff"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-08-zh-zh-CN-unknown-response-not-success.png",
+      "bytes": 205405,
+      "sha256": "e2977c2f1a09df3b6582f962b6becdcaee76fbf81ba5b5d3287fee22e35d3ed6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-09-zh-zh-CN-original-result-recovered.png",
+      "bytes": 301487,
+      "sha256": "536ed7c781c24c8c28b86a62ba1a221cd3d9d59fff35dc38364b4171c628362c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-09-zh-zh-CN-pending-after-process-restart.png",
+      "bytes": 194972,
+      "sha256": "ec833921dcb4a1833f3b5f90f6a0660018eeda0c7f30465641996054341eb519"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-09-zh-zh-CN-recovered-exact-record.png",
+      "bytes": 115099,
+      "sha256": "e80933f0d892f6e753a3de5bd2ebb94982710ee105e4136530abefa6fe75af4c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-10-en-en-US-blocked-evaluation.png",
+      "bytes": 229002,
+      "sha256": "be425da014b4cfc5c45d5598086783ccab1228c749090beecb860ee604fab5bc"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-10-en-en-US-original-blocked.png",
+      "bytes": 80766,
+      "sha256": "c683f6560385495ece40f6d71c96da8a7866c980b865786f62955b0c567c8405"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-10-en-en-US-pending-independent-review.png",
+      "bytes": 245194,
+      "sha256": "09ea9983e3d0b671afab44de942f4915515fdd2e87e44b48e62568299a4742e5"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-10-en-en-US-saved-evaluation-reopened.png",
+      "bytes": 229002,
+      "sha256": "be425da014b4cfc5c45d5598086783ccab1228c749090beecb860ee604fab5bc"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-11-en-en-US-approved-not-yet-executed.png",
+      "bytes": 257264,
+      "sha256": "953e40e3c2efb65c73387567464ddb676912903c0f8b06b53fca37195714bcd6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-11-en-en-US-exact-updated-record.png",
+      "bytes": 115111,
+      "sha256": "9285095656d1f3c23fff9ae5224c4adfb142c39aedece3b0c84bf2a9adbeab98"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-11-en-en-US-original-confirmed.png",
+      "bytes": 251246,
+      "sha256": "2fc86f3ace47b0d595b9677a37ef3c21d8e9c14f1be9c235027c88cd6361fb51"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-12-attendance-en-US-blocked-evaluation.png",
+      "bytes": 243761,
+      "sha256": "b4e28e92111d71a2b15cdd405cf2d8257b5902cd2ea04e72c83077b7c3d966d1"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-12-attendance-en-US-calculation-preserved-on-block.png",
+      "bytes": 82464,
+      "sha256": "dd993f2591746fc18eaafbf000be3de152241cf022366a5547a248c72db5dd17"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-12-attendance-en-US-pending-independent-review.png",
+      "bytes": 253618,
+      "sha256": "3800d514dac27ae81a4862b88d0cdc0018d2473772ef76a176c4ffb6ec3022b7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-13-attendance-en-US-approved-not-yet-executed.png",
+      "bytes": 261628,
+      "sha256": "f5a679bc40b48b023403d59fb016f0664ac991e9d203e73e57d522eeb15bc047"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-13-attendance-en-US-exact-updated-record.png",
+      "bytes": 157043,
+      "sha256": "76913483e55095e5f36577d9c1b311707570332af51480c4a8be46158c0ad37d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-13-attendance-en-US-original-confirmed.png",
+      "bytes": 252777,
+      "sha256": "8493317a5c583cd05ef1f4d2b3f5a2380846f665cf57d011d56f874da2eb4832"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-14-unit-zh-zh-CN-blocked-evaluation.png",
+      "bytes": 265099,
+      "sha256": "e8823a143ac8676df1eed4ff6f10d5d8d310a691a60346133a72440402f39bf2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-14-unit-zh-zh-CN-pending-independent-review.png",
+      "bytes": 282003,
+      "sha256": "3a71aa6c9b3edf93ba5a1877d21cfe66569c165e81f82032977aa1cd9ad980a3"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-14-unit-zh-zh-CN-whole-unit-blocked.png",
+      "bytes": 339857,
+      "sha256": "0b2ebcf7a2eb329471f708e47a0cb6f2adc6e5535ee3b3848a148f5d01e0e183"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-15-unit-zh-zh-CN-approved-not-yet-executed.png",
+      "bytes": 298102,
+      "sha256": "e8982bddec52be63a3f31004fd807162a65b59ac4dd9fd5ba0dd18d115ffa13d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-15-unit-zh-zh-CN-exact-updated-record.png",
+      "bytes": 109723,
+      "sha256": "5ade763f6761f107ffb7878693b00dd5357cee8e001891ee6aed4cbe021badd8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-15-unit-zh-zh-CN-original-confirmed.png",
+      "bytes": 202253,
+      "sha256": "fa2ae1c6ee1577d9e7a9935895b07d504638c39ca3e510e5b00fb90391d04733"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-16-unit-en-en-US-blocked-evaluation.png",
+      "bytes": 229947,
+      "sha256": "9079d2a1561fb3ef0c4bce500d3d05bd584ebffcb4c29c64bef149fd84c6cf18"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-16-unit-en-en-US-pending-independent-review.png",
+      "bytes": 246697,
+      "sha256": "1839ca7849ed0534e90cd37fd91499bc7b685c150c9fec1304a696e8e99d2722"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-16-unit-en-en-US-whole-unit-blocked.png",
+      "bytes": 293248,
+      "sha256": "90aee3e81597d559ba95efc6408318ac79d615a9b3eb2b97a02b6904d876e17d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-17-unit-en-en-US-approved-not-yet-executed.png",
+      "bytes": 258571,
+      "sha256": "8ba548af8aab1cfaa4c6d1370518bd8e1ca5735f1d9f1385c246e02ab6782c19"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-17-unit-en-en-US-exact-updated-record.png",
+      "bytes": 110553,
+      "sha256": "abf977ebe6669a099b864fc8eb819b7665737c9a4bd791068e39a2c1d02fae61"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-17-unit-en-en-US-original-confirmed.png",
+      "bytes": 211684,
+      "sha256": "3a2d864c38bff68027fecf158bf9c82605d5aa7b3a7320edc80d1fa92832ebcb"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-18-unconfigured-zh-CN-usage-read-only.png",
+      "bytes": 159343,
+      "sha256": "2eea254bb05dc888c74d457d53595acfcdad981f3884335321be13c72d149a1a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-19-attendance-zh-zh-CN-blocked-evaluation.png",
+      "bytes": 286303,
+      "sha256": "9b46009406eb17f7f10706f3aa853914802739ea5f04a37831257bb59f803e60"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-19-attendance-zh-zh-CN-calculation-preserved-on-block.png",
+      "bytes": 82151,
+      "sha256": "e604cfcf48d200f021f4ba689937c4e6315be3e9da06e050dff711a008afc67e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-19-attendance-zh-zh-CN-pending-independent-review.png",
+      "bytes": 297613,
+      "sha256": "43cf8a2ef460639a36fb9103b78056c17a1f5708bb332981daf3aa31ceae189b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-20-attendance-zh-zh-CN-approved-not-yet-executed.png",
+      "bytes": 314533,
+      "sha256": "a745661938b780c6f5d323a97a81c2b6d51670646e24e65030f0460176931038"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-20-attendance-zh-zh-CN-exact-updated-record.png",
+      "bytes": 155586,
+      "sha256": "10693f04312a651927fe895d9a4a2480a76ea50d7d2ede13a1306ca4e9df887e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-20-attendance-zh-zh-CN-original-confirmed.png",
+      "bytes": 310891,
+      "sha256": "393bff7003af2c7ebdb750f0a9a8b1b9e9332437cc9b8b669ade8dd5d6225288"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-21-warn-en-US-completed-warning-not-failure.png",
+      "bytes": 139014,
+      "sha256": "6261ae154eab34f265e6979a305e27fbffaa4968d6bc7ff1f34741c71383e53e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-21-warn-en-US-warning-result-confirmed.png",
+      "bytes": 112423,
+      "sha256": "18042647ca0df1f57d05552c1c21065a3d31e23254a4396198f25293ac645a7f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-22-final-recover-en-US-blocked-evaluation.png",
+      "bytes": 228056,
+      "sha256": "febef92af7e96f0920d0c8dd06214f16c6af1698a2fbf5823bbd251b976a773e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-22-final-recover-en-US-original-blocked.png",
+      "bytes": 80800,
+      "sha256": "dec39975773c7b2c8d8fb3b54e5d40654ea7ff29f7ebd6f2b22f73e2a449387e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-22-final-recover-en-US-pending-independent-review.png",
+      "bytes": 246121,
+      "sha256": "9c8941be1202753e85692959c580e40438ae4e9e93a3ace48471432c6ec2a37d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-22-final-recover-en-US-saved-evaluation-reopened.png",
+      "bytes": 228056,
+      "sha256": "febef92af7e96f0920d0c8dd06214f16c6af1698a2fbf5823bbd251b976a773e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-23-final-recover-en-US-unknown-response-not-success.png",
+      "bytes": 175891,
+      "sha256": "61b1599ce51d51c7c3ca573fccce5b571dc9d47244ff37e4fb51be2463ba0493"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-24-final-recover-en-US-original-result-recovered.png",
+      "bytes": 253477,
+      "sha256": "899c7b5718d58edacc9d20931c42288be11fbd77a98957665cb432c8a60c449c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-24-final-recover-en-US-pending-after-process-restart.png",
+      "bytes": 188150,
+      "sha256": "6509dfbe3cb45499cf8e4d60708d7bfd9e4cb5e4754e5e17daaf72555772e555"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-24-final-recover-en-US-recovered-exact-record.png",
+      "bytes": 111331,
+      "sha256": "2eb17e032167389f5b3422523a3f40d9c427b668758281225391e5bc673ab4c4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-25-warn-zh-zh-CN-completed-warning-not-failure.png",
+      "bytes": 139755,
+      "sha256": "a893d2dd0b29839aac7281ed70949ffd22ad72e3fe0bcd8c7a22098c1163244f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-25-warn-zh-zh-CN-warning-result-confirmed.png",
+      "bytes": 109843,
+      "sha256": "2a855b3e6f3dc1610f8c92744f37a9e790726c620b62645eb0a92291aeff2a9f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-26-zh-zh-CN-exact-usage-restored.png",
+      "bytes": 240093,
+      "sha256": "7636e2c44177b1fc0cd5141bfc46a38641a4b228767a46137c6869a8c8d9279c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-26-zh-zh-CN-read-connection-closed.png",
+      "bytes": 83789,
+      "sha256": "55057ddab0188eab592b0190c4dc3ae7b196d7b2ce3dc0d4cf5ae8ae4459720e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-27-en-en-US-exact-usage-restored.png",
+      "bytes": 226778,
+      "sha256": "2872533449f0981191144c3b8f651b0648ae2ce9e3f1a9fd55f1ebbebd499f2a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-27-en-en-US-read-connection-closed.png",
+      "bytes": 80189,
+      "sha256": "6072f311a68bb21bec1998ae28da1420733a9f45efc897eea98244b89a305d1d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/screenshots/UI-28-unconfigured-en-US-usage-read-only.png",
+      "bytes": 143609,
+      "sha256": "829545a55ef1ab5fc95828e1f9248467d77d9d804a488af2167ea6d406a1d645"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/security-review.md",
+      "bytes": 12044,
+      "sha256": "0f9ea741a96c7f5ae45441ccd36b1f0c3f868c852a8f6aeb311e7d7dc5d33459"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/source-manifest.json",
+      "bytes": 28045,
+      "sha256": "163f98bd5f6214d85cb448db7d129e05744d3fe004b0be749b0bd994fedd025b"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/ui-attempts.json",
+      "bytes": 21555,
+      "sha256": "6357f6f2bc5e750aa6d99cc763b122824cc690765635aae147354a7585654fa7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/android/ui-cases.json",
+      "bytes": 11246,
+      "sha256": "ed888339a180df5c0bd7de3ea9ff0ad5edbe311628bc0d9ad9af44e4875b47d3"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-d1-final.txt",
+      "bytes": 2246,
+      "sha256": "3d3b5d0352727328111cc740a5467752fd441d5edff62867ddea166533360284"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-d1-first.txt",
+      "bytes": 1555,
+      "sha256": "60b48680f1e55de9285df450b8f0433e5841d289db108f5f3851c017df3cd263"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-format.txt",
+      "bytes": 794,
+      "sha256": "661071991c1bd846f2e8f02887c256a492c978e8f34d4cb4328f8e8b659d0a12"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-final.txt",
+      "bytes": 2229,
+      "sha256": "f3e386df7081d1931418834c3767a28958da1382237ce4215cef00f6402669a0"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-first.txt",
+      "bytes": 45066,
+      "sha256": "f9434c69d222f2410c0b2e2742e4069e6436debe9a68695edaba5f6ba8b37f5d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-second.txt",
+      "bytes": 2074,
+      "sha256": "067087504d82dcb104668af32363494865016dcd24e020e73cb5111637ab6d1f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-sqlite-third.txt",
+      "bytes": 2658,
+      "sha256": "ec6ec74b0a9a677288dd1c7490fd3010b7aaf3d25529b0d6ff56ca3e2e58dd54"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-tsc-evidence.json",
+      "bytes": 118,
+      "sha256": "f2df7b7f62cf6bfcdaed37c0e398d093eac42b0975febdf02283348317609942"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/backend-tsc-evidence.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-final.txt",
+      "bytes": 392,
+      "sha256": "48ba471877a227281dcfd3fb65306b12fcd972d7ad203464bc125767772f37f2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-first.txt",
+      "bytes": 395,
+      "sha256": "2a769d536634216228b81438b030a44a51f265469ab5ca53380388910301adef"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-final.json",
+      "bytes": 5140,
+      "sha256": "e25ab95398bcb4d0219929c076672d99b1b2e72bc9258e61695fd898c3f81f1a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt1.json",
+      "bytes": 4213,
+      "sha256": "d16395c443f4e7abaad361e2b1703227dc07ad87d7ff449a530c6f1367dadd1a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt2.json",
+      "bytes": 835,
+      "sha256": "b8dc828dd4d7dd39f7adee44d08e7c7cf84c140dddc4b96e8d24ccb8ebda6bd2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt3.json",
+      "bytes": 4213,
+      "sha256": "f00b4db64d11cdcbc943f47fda0732b24fde95d2cb06284925ee01a1582d0595"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics-opt4.json",
+      "bytes": 4213,
+      "sha256": "71768f18da5d2eaaef13835cd97d76c5f2cf38cc4716a49ca55ee2ca168fa798"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-metrics.json",
+      "bytes": 4253,
+      "sha256": "2519e5ddea612a4fe19d8b2d9395054a779d502ded065d123db598cdd03ec33f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt1.txt",
+      "bytes": 393,
+      "sha256": "11f6ecbac26cc942f59fb06abc8a4dfdcd5ea0a3c289e96daeaa6dc2d04284ae"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt2.txt",
+      "bytes": 3328,
+      "sha256": "fd1d58faf22c83c7f4af9dc5111cbdacadcb99c7e516c41264b63dd0d3f24e04"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt3.txt",
+      "bytes": 393,
+      "sha256": "191966967a65531825f8a3538c1d6882f1108a8e74bb0d8537debe189716f940"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-d1-opt4.txt",
+      "bytes": 393,
+      "sha256": "730e95f145d5a3ccc49022cff3d8406f0d6f9625b1fd0894733c9a1ee87ff583"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-final-format.txt",
+      "bytes": 867,
+      "sha256": "8bc71f59fa6718b4a5d416f705e2f82fc7ff89cae91e9256da0990bb57fc5f4c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-scope-d1-final.json",
+      "bytes": 61,
+      "sha256": "8b66e6cacb9b11129339f6655f3c7bbacf1ae6862726252a718f1b6aa90a8f52"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-scope-d1-final.txt",
+      "bytes": 13767,
+      "sha256": "231d61db0b67c88911c1367811cb36a92e4b244ffa032ec960eceb5d9bbdfbfd"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-scope-sqlite.txt",
+      "bytes": 11475,
+      "sha256": "488647af2607632ffd467b891bd0e1346f5e4e5a3cd619f3854ddc0b95b199d0"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-sqlite-final.txt",
+      "bytes": 391,
+      "sha256": "c21a873126cee3b27dd6f19911d656990c6b41b38cea09274d42dd35be1c81d6"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-sqlite-first.txt",
+      "bytes": 2181,
+      "sha256": "750cf4a66160e929f5dc99854680cca50029a04dfaa725d352a28cfff62c0cc7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/capacity-sqlite-second.txt",
+      "bytes": 393,
+      "sha256": "eef9f5b91eb68d41aa52efe4bcf47a3b90694f0009145a2856bc6e0b8fd3f521"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/migration-generate.txt",
+      "bytes": 4415,
+      "sha256": "b53efb1260c50ac157096f08b87f91cbcdf8bbeaca7277d6dbb8ac8e4f45eb6d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend/refresh-manifest.py",
+      "bytes": 2016,
+      "sha256": "c9862b92d3ed717fe129ad236162fa3a619318033e663e63e162d0feebd85880"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend-capacity.md",
+      "bytes": 8947,
+      "sha256": "6413285939c4842915054b3ab2e9486b1e693f6ab6d5c55d3e586a2bcba6983e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend-results.json",
+      "bytes": 47300,
+      "sha256": "05c2394d17970c8c1021dcc3871627f306ed5d683ea6c1571b58235cc51d739a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend-results.md",
+      "bytes": 12449,
+      "sha256": "83ee74ce75d1732cbe125e457376d700b96db4b3ed6a51b22a84e6bfe994809e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/backend-security-review.md",
+      "bytes": 13888,
+      "sha256": "e70246f960f43f866e4eb6b9a0ce387070bd2d317a2f03e55e96c243ddf2bc52"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/requirements-scope.md",
+      "bytes": 10677,
+      "sha256": "c3102d6eca419269699e58b2906cfccbd2bffd4c3d1f09604f277d387c39c77d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/attendance-limits-d1-first.txt",
+      "bytes": 357,
+      "sha256": "e603091ba58b79eaeb496e8b015f669b10e9633ad97398839498c3d26e3cfdd2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/attendance-limits-first.txt",
+      "bytes": 12666,
+      "sha256": "e1dccef270ec691c2f82ba3ba63c665d6e6ad056d9472113f1e8ca9ec83d2e69"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/attendance-limits-second.txt",
+      "bytes": 354,
+      "sha256": "0a24df61d93ae62bea66d4484de1f9074795c65c833afd45ce44e8e49af31130"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/build-candidate4-manifest.json",
+      "bytes": 10634,
+      "sha256": "2bfd7c9397e58be250644a9bb669ee4538b24556d872b218ea707f8f28a05e5a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/build-candidate4.txt",
+      "bytes": 59370,
+      "sha256": "e8bd9a4da418b5661327e10ecccecdca8d3b8412988a7a3ebc786e85877f1b41"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/d1-migration.json",
+      "bytes": 709,
+      "sha256": "90aba538bc734e26bc7c874f9d8f513f7bdae54d9f7d4a61291dcc6a73ad8bfd"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/derived-d1-second.txt",
+      "bytes": 777,
+      "sha256": "927a49dea33ab4a464118579587b7078085eca25a5bf9dcf350ef05d725b33ff"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/derived-sqlite-first.txt",
+      "bytes": 568,
+      "sha256": "4175f2fba78d95aa68cd000ab3d618fc4f8d8dd12033e9f4e75d6a64e8c19658"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/derived-sqlite-second.txt",
+      "bytes": 774,
+      "sha256": "3a96e66cda4044e2bb5fd2880440e3af93f7f72d4ed69d7f503e53fa95340de2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/face-receipt-d1.txt",
+      "bytes": 249,
+      "sha256": "c2483debb394435d7345ab91fbaa4fb50213840a003a54e16dd343e23deb94f5"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/face-receipt-sqlite.txt",
+      "bytes": 246,
+      "sha256": "4468cc2f41eb83bc967e55b0c5ab805b1f3fc162a54e19714869d7c0a755e4d7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/hr-final-capacity-enabled.txt",
+      "bytes": 65885,
+      "sha256": "35283443b9076f14d08c877bd1722f9fa8758e2fedac05c20d86c0d065d3792e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/hr-first.txt",
+      "bytes": 65156,
+      "sha256": "b55ce371e8f623dc45f01efa8f5af6adf45d52f0e586400c2eaff51fee07d2cf"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/http-auth-d1-metrics.json",
+      "bytes": 1157,
+      "sha256": "b4a6d5f42638b56f8920dc3100f6105c748f81757a5fac8c1944604d99596f85"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/http-auth-d1.txt",
+      "bytes": 230,
+      "sha256": "0d563ec367332e740b2bc87567611ee9537959d2c775aff19056dac33de48170"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/http-candidate2-second.json",
+      "bytes": 2654,
+      "sha256": "9f3aa48bc97b367d19f51816b11b1e7556f6b49aac64c1519d94cdc014afb26a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/http-candidate2.json",
+      "bytes": 772,
+      "sha256": "429f25526424bd132cb55245de03964d8d7b9685cebe0ee65ecc426f99e08715"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/http-final.json",
+      "bytes": 2030,
+      "sha256": "0cfb6b69b74469a3cc70aa660920089d1f7716a112b9a71717534b7d68176a6d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/local-migration-summary.json",
+      "bytes": 476,
+      "sha256": "719ce3d9dd460a12e04db3cb891d2619fc6951bcb16549a4764e6f551073403c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/policies-d1-first.txt",
+      "bytes": 864,
+      "sha256": "da9c323c38406acf5833a1111811cd34a037c8250fd1702b052088fc4d752e58"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/policies-sqlite-first.txt",
+      "bytes": 2585,
+      "sha256": "69726e37da1bf907e62e3b43e3dca71b935e3909d74a1b7b9db767f3de384919"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/policies-sqlite-second.txt",
+      "bytes": 862,
+      "sha256": "5df649f596034e14386578543c57da591ba93d48c6d68f1b056a44115bb5e9c0"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root/tsc-candidate4.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root-security-review.md",
+      "bytes": 3567,
+      "sha256": "0c711246c735fb68c4b2bc06f86b150f3156b5d0ad65eab2e1e428e3c3631772"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/root-validation.md",
+      "bytes": 6358,
+      "sha256": "b5f388d5ab68a46b605458fc0b71d35f6e15c971cff70d3e3b75795e07d6cf7c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/01-not-configured-zh.png",
+      "bytes": 53919,
+      "sha256": "11875adc5dec15c65534d4c45fa867ae6e699c79ed77da0064ca1cfc106f9581"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/01-not-configured-zh.txt",
+      "bytes": 2066,
+      "sha256": "80e87de78ec0f9a54601461246c2c1e95f282f052c1676754658a46c6aafb295"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/02-candidate1-save-button-no-submit.png",
+      "bytes": 76121,
+      "sha256": "0ccf80cdd86efdc09279ee61d87a256ae7063f287580c3e511a2e36302ea6ce2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/02-candidate1-save-button-no-submit.txt",
+      "bytes": 3623,
+      "sha256": "32caa3b543f9f00050afe742754247b7a1c28c4cffaf920aad624db44db054b3"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/03-policy-published-zh.png",
+      "bytes": 79428,
+      "sha256": "74265b6977f607da972b5f16a514035a57317a76e5a12f08cce8ed6ab0b00806"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/03-policy-published-zh.txt",
+      "bytes": 2507,
+      "sha256": "2cf1db29cf9de60fa258fff5929533b9b58b2cd9d551950f6366134b6d64c7ef"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/04-foreman-blocked-420-plus60.png",
+      "bytes": 104880,
+      "sha256": "8c21abc664cd14dd8b7170536fab383294d4d4d4abd6248605ee7851e81f22c9"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/04-foreman-blocked-420-plus60.txt",
+      "bytes": 3021,
+      "sha256": "b417873823ee653980c6471bf29f891c37ad22d18c107cb8c6f0a2ad4902dce3"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/05-request-pending-no-self-review.png",
+      "bytes": 104967,
+      "sha256": "a3e7e32c5d9186836156bba27446fb237f415ed078e06f66b3d9b00f1e0673c8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/05-request-pending-no-self-review.txt",
+      "bytes": 3475,
+      "sha256": "9ff9109c853099e0d9f70adcd5f22b0803236b93530f0a1ecd6a1b974d6c767e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/06-summary-review-filter-zh.png",
+      "bytes": 71579,
+      "sha256": "797a3a6678ac99739af1a17795f88eda0999ad76508d326fced8895449b36714"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/06-summary-review-filter-zh.txt",
+      "bytes": 2520,
+      "sha256": "197b7d8e2ea9e9c17dd270c7ff2a7bc4481b53c8636bfeee7045b9e0058a2a7c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/07-hr-approved-not-executed.png",
+      "bytes": 87948,
+      "sha256": "cbd36b49a7ee099c7d4d66c1b5bad5cdee89726f62bdd1bca291be730328ee61"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/07-hr-approved-not-executed.txt",
+      "bytes": 4421,
+      "sha256": "e661dd5a4b99f16b3ad90512f65634c709d6d7a6058252e1af071a9145bbfc63"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/08-exception-consumed-zh.png",
+      "bytes": 90297,
+      "sha256": "90dd8b88a6484a1f9fda15a9329577ee43114eb90e217db13c0c3da0c783639d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/08-exception-consumed-zh.txt",
+      "bytes": 4595,
+      "sha256": "4b663eeb340976f971100dc23fe4fa2b44852062455ba9a6bafd6a0dc4a3055f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/09-exact-submitted-60-zh.png",
+      "bytes": 85528,
+      "sha256": "2d0d4946ab84bcad55862c20d181d77482392e9cba91c0f7c18a643b2e37c095"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/09-exact-submitted-60-zh.txt",
+      "bytes": 5550,
+      "sha256": "dd024eb71ce228dd2d00fc69d251e22b0bfdfa1073b3f0c4ce0cb0945bf742b7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/10-current-usage-480-zh.png",
+      "bytes": 81817,
+      "sha256": "12ff13a2ea3795309f4a6beddcce9beb81223fc1db58ad63f92e97fe8697b17c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/10-current-usage-480-zh.txt",
+      "bytes": 2944,
+      "sha256": "fc8c9329240067a844906e641df49b3083bde66c4b74ae8faf40369be26d9370"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/11-c1-blocked-closed-no-limit-action.png",
+      "bytes": 91405,
+      "sha256": "1ed478b2e78262526647a855c6081044782b7d24066d46fb4e5a749b22dd81a1"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/11-c1-blocked-closed-no-limit-action.txt",
+      "bytes": 18995,
+      "sha256": "539398cb501d04fed5e48b92fba25244283fb796eace656ec20a3685f681124e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/12-c1-refresh-restored-limit-action.png",
+      "bytes": 78316,
+      "sha256": "b765ca433bbf1cdf4fd774e423a59dfdaf51636057906c8dc63cd63d464b5deb"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/12-c1-refresh-restored-limit-action.txt",
+      "bytes": 16380,
+      "sha256": "52167c761ffe2d0e9c42d9f1b77b726ad9e0dcc2ad3829aa077797e2e7e89cf7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/13-c1-pending-full-ten-targets.png",
+      "bytes": 107383,
+      "sha256": "22fe8d228af483787ac65be5f79c08566d6227321b050639cbfbd3a9d7e61ac9"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/13-c1-pending-full-ten-targets.txt",
+      "bytes": 13968,
+      "sha256": "56b49838f9e8570b87dc7753874df8b386a7944f8d82fc64459ba14cf83fcbdd"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/14-c1-hr-approved-not-executed.png",
+      "bytes": 91283,
+      "sha256": "eb6d7f76dfe2c6dbc1212c1d351ea8d9ea52c4448f8cad451f57252e1b3421c4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/14-c1-hr-approved-not-executed.txt",
+      "bytes": 14338,
+      "sha256": "cd0240f2f1c97421a9b73769a09ba15e6237ba107894af8c661c96dbd6629b43"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/14b-c1-hr-approved-settled.png",
+      "bytes": 87410,
+      "sha256": "4aac75f393cd8328bf10765d8b7adf1cdf04e48c6f13283f8fc8ad83d09efef4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/14b-c1-hr-approved-settled.txt",
+      "bytes": 14338,
+      "sha256": "cd0240f2f1c97421a9b73769a09ba15e6237ba107894af8c661c96dbd6629b43"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/15-c1-exception-consumed.png",
+      "bytes": 112374,
+      "sha256": "6d7cc277697be950dc80df351bf42868c64cba7a9649ff3fef1880d7e41f4458"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/15-c1-exception-consumed.txt",
+      "bytes": 16299,
+      "sha256": "75386faa80ed4ec05c0a60b8d35835c84c7bcdc53c8fce46f7ac377bbfd38a39"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/16-c1-ten-submitted-not-approved.png",
+      "bytes": 67230,
+      "sha256": "15cd1d9221c79f12324dcbfe8eaac9df34e8666ffa691bfb0e7e5f58a0790a20"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/16-c1-ten-submitted-not-approved.txt",
+      "bytes": 2482,
+      "sha256": "abb607a35f9ef4d8af032034ede52968e452f13ad9c2ac738db639a1cb0e61ba"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/17-english-request-pending.png",
+      "bytes": 120213,
+      "sha256": "a109a440e47c2c42810c530e6d7fa2def317d6d00598627193ba60382eb95998"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/17-english-request-pending.txt",
+      "bytes": 3500,
+      "sha256": "92b2c0490ec68a744d176ab1290d09af08999a85bb17d7d3b821d1140fc281c3"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/18-english-approved-no-execution.png",
+      "bytes": 101250,
+      "sha256": "481e6a0958788a22d29ad435bd1872b7d891d0e68c547e88dd7a4fc5341f81ae"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/18-english-approved-no-execution.txt",
+      "bytes": 4454,
+      "sha256": "2493bc97d044507673bfe7a5447bd0c1d2f22dd94db80d8d29a5e2d8783a8c16"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/19-english-consumed-submitted.png",
+      "bytes": 98011,
+      "sha256": "8ce41f678a0909a28fa80514d7a08506e258776724c0a3fb536f794776ee797c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/19-english-consumed-submitted.txt",
+      "bytes": 5721,
+      "sha256": "065e363c50ac996a2527630b5e9d82dc0f43d4318b21ed7bb274eb8cbb1e455f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/20-english-v2-draft-v1-still-current.png",
+      "bytes": 104248,
+      "sha256": "82df054e2e7c519f3e553b6ba65317f510ede1c02e49c13813ba74b396f3b69d"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/20-english-v2-draft-v1-still-current.txt",
+      "bytes": 2843,
+      "sha256": "98381ac00f914466eacc352d54c42fe7e7adbb960322877f18582ca1fc2b1c24"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/21-english-warning-v2-published-v1-retained.png",
+      "bytes": 106931,
+      "sha256": "1509bc20c345f362d207d2a1f8276a163d05bb83d3720c3f5b137c9ebe0cf64f"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/21-english-warning-v2-published-v1-retained.txt",
+      "bytes": 2849,
+      "sha256": "b04b06712562c15533dfdcb89087c19e3eace80635f88852f611b78900e6911c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/22-english-executed-warning-540.png",
+      "bytes": 77340,
+      "sha256": "18ed32d5c769b6228f227a04775a0b76c717b1ffd171f89ef86c433bd6c8de54"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/22-english-executed-warning-540.txt",
+      "bytes": 1607,
+      "sha256": "9507ea1f3504b4d2441d5c427f472f80519aa3f7919ce8c72cb34174e17591eb"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/23-english-warn-unit-ten-submitted.png",
+      "bytes": 89569,
+      "sha256": "a54182a4085619ff60e0e0a4d689dc1a1a2e973ec65e1b3b42715be9b69760b2"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/23-english-warn-unit-ten-submitted.txt",
+      "bytes": 16826,
+      "sha256": "64399e08262d3741963465994e05fbd0639fbd216a7d778c391f70b63c5ee0dc"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/24-summary-page1-of2.png",
+      "bytes": 89587,
+      "sha256": "e829069468e0a70c0d95972d22e98a5dca076da2749031788f38e7b92f5e687a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/24-summary-page1-of2.txt",
+      "bytes": 7697,
+      "sha256": "446a6ae7d12014a0ca0e151549cd072135c5651ca334dfa731c10e72479ef096"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/25-summary-page2-of2.png",
+      "bytes": 90689,
+      "sha256": "32284efb0c9db9a3a2889b6c52eae8b887245741a622780ba67ebe48a4f316f1"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/25-summary-page2-of2.txt",
+      "bytes": 2982,
+      "sha256": "cb75c380235f6635c220df98c65a1dd448d47f3597798045ddf5d22adf0049bf"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/26-exact-old-evaluation-v1-after-v2.png",
+      "bytes": 106336,
+      "sha256": "4e600cffe513ff15f8f2d6a40b7cd47da99761ae2c9fcecede167f91e95978db"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/26-exact-old-evaluation-v1-after-v2.txt",
+      "bytes": 3960,
+      "sha256": "2e420937407d2bb0aa89de44abd5ba3f73e335b3212f467cca67fdb2d2a6125e"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/27-final-membership-revoked-cleared.png",
+      "bytes": 37872,
+      "sha256": "b92c2bde82df4cb3c85756e8387071bcd1af2d5d9c9d38d7aa4e1c925148be17"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/27-final-membership-revoked-cleared.txt",
+      "bytes": 1081,
+      "sha256": "b7073007d7ed5e0033050cd6dfc1017cc265ad4b6cab9427c8c674699e32b5ce"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/28-final-restored-old-policy-published-not-current.png",
+      "bytes": 106525,
+      "sha256": "d86727e68c8ddc6eb1ec800e205302f9e2b95fdb0db36aa5576a4e62a5d10bcb"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/28-final-restored-old-policy-published-not-current.txt",
+      "bytes": 4081,
+      "sha256": "663430852289d0433c62a7c18fb6837199ce5418f2585854134d924dd787df72"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/29-final-exact-timesheet-usage-link.png",
+      "bytes": 97533,
+      "sha256": "3728c59d515ba96c24b271e29e56823acbacd15a7392fec8a9fc8e39962013aa"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/29-final-exact-timesheet-usage-link.txt",
+      "bytes": 3343,
+      "sha256": "ca9405804b6e5f523fea23112f6f667da42726121280aa0dd1ed24c835fd1517"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/30-final-unknown-after-upstream-commit.png",
+      "bytes": 94696,
+      "sha256": "177008e726b0c674dad37ba266d7c934cdf322546d46e4f0710aa71d88e65c26"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/30-final-unknown-after-upstream-commit.txt",
+      "bytes": 4250,
+      "sha256": "b82c7e4bd0395b97c13793ff51d0e7d31a80f16d4c73509d599a0cfd963577b4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/31-final-unknown-recovered-after-reload.png",
+      "bytes": 77270,
+      "sha256": "0890bdd16760dcaa62bc639af7cd872daa9442189f2e5ae7c78a6b1e41f4fc1a"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/31-final-unknown-recovered-after-reload.txt",
+      "bytes": 2238,
+      "sha256": "6205a620b9aa9c4fa4e09ffc6fd69b3d0ebe7e4554090e12bf57eabd0dd9fcb1"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/32-final-same-request-recovered.png",
+      "bytes": 97641,
+      "sha256": "797548354bcea7428875c7220877c2e51bf40e7a913e912767ed521e22efabee"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/32-final-same-request-recovered.txt",
+      "bytes": 3903,
+      "sha256": "74c5403d0926345bf66e5893881ceaf51be5e3f754d515c7aade1accd684d825"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/drop-response-proxy.cjs.txt",
+      "bytes": 4290,
+      "sha256": "b87f8b6f29055f147f3d4514f68e372d4295773b952b21c22a2774ff8a5f42b7"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/proxy-recovery.ndjson",
+      "bytes": 1139,
+      "sha256": "24aba5a5022c448f123f4f17554f35abecc41b3d93083ebdc25bc462ccd8c188"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/recovery-forward-proxy.cjs.txt",
+      "bytes": 4853,
+      "sha256": "9cacb8b72c0f564658afc5af9197e5a5e4f5f253c5a8b1973eb6e51ec85e5e38"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/ui-attempts.ndjson",
+      "bytes": 8607,
+      "sha256": "882697cecffab8b5043306b1e6ceb1ee1c8fbc736fd8032bb04333f8111e3848"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/web-helper-tests.txt",
+      "bytes": 1065,
+      "sha256": "c9ffc46f73a695eb2c32ca834f2c2e6d35cce8bf391e98d63c4bf412af55c7d8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/web-membership-api.ndjson",
+      "bytes": 458,
+      "sha256": "4beb6933b6938230f04376817f11262a8b0dbbcd664c4ca2435cfcde708d2763"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/web-pagination-api-seed.json",
+      "bytes": 3997,
+      "sha256": "04b336fa6b80bdcb09f2ecfbe79a30a36bbf18b979e70bb07738811d09489ff8"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/web-response-tests.txt",
+      "bytes": 336,
+      "sha256": "4d87b2d0fdfbf7b87d18e65a5e37f5618d46203b006d2139210d4526612ddc99"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web/web-typecheck-final.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web-manifest.json",
+      "bytes": 14016,
+      "sha256": "93b89414c8548882ebdc67be5d646f3908400a32a89f6c1db00b0751ada5bc13"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web-recovery-proof.json",
+      "bytes": 1700,
+      "sha256": "6c5aa4446c5bcdb2813ae36b3fb953fa999894dbc5bb247371bca696d257ca3c"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web-results.json",
+      "bytes": 13137,
+      "sha256": "2b4677adc201575471dac293cf4bd3eeb9209949d3d8716f907821ca91d8b4c4"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web-results.md",
+      "bytes": 12639,
+      "sha256": "a8971193f9619c599f8383b68182e8a6b9de8f66a7dab2b551b7d5a644d303b0"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web-security-review.md",
+      "bytes": 16621,
+      "sha256": "d4fa0f4f7612c12481ee611812458c1f1cba2d389f48ec39682b1ab911ceb7fe"
+    },
+    {
+      "path": "docs/hr-m2c3a-2026-10-27/web-source-manifest.json",
+      "bytes": 7335,
+      "sha256": "0a87f133fcfc324f0831367490689e2102b333053fb1f21759c7503647bc913a"
+    }
+  ],
+  "currentDocs": [
+    {
+      "path": "docs/HR-COMPLETION-PLAN.md",
+      "bytes": 14759,
+      "sha256": "a5044c6610fca1b0b09d736c1da67ac2ca6da491c69b1c7381c850470d809102"
+    },
+    {
+      "path": "docs/HR-M2C3A-CONTRACT.md",
+      "bytes": 8528,
+      "sha256": "1b7323c4ecd499ee85faf912ff5ef73b96637a070ff87b19fd5d1885ec80a3d5"
+    },
+    {
+      "path": "docs/HR-ANDROID-GOAL.md",
+      "bytes": 6017,
+      "sha256": "9cbbf0cbb6297e195b6ba73a284abb76462d7d66115d977bdf7815974cd76d2c"
+    },
+    {
+      "path": "docs/HR-MOBILE-COMPETITOR-MAP.md",
+      "bytes": 20734,
+      "sha256": "8594107cc7000402766b0d4c62b98df7066cc214ca857b8cea9953bda32576d6"
+    },
+    {
+      "path": "docs/HR-DESKTOP-COMPETITOR-MAP.md",
+      "bytes": 8029,
+      "sha256": "2a7fb369029975a38a83bd9fbdb3dc2a21687908fbe6fc49f54ebd1542cc576c"
+    },
+    {
+      "path": "docs/HR-MOBILE-WALKTHROUGH.md",
+      "bytes": 12021,
+      "sha256": "ece8bfcc0c3d8b3cac36ea609202157cef4b25f83e0ec1174eca8f2c32161ec0"
+    },
+    {
+      "path": "docs/HR-MOBILE-API.md",
+      "bytes": 15121,
+      "sha256": "5e71d9f3d4e69982a9f64e609b6467c7c3a23a3ee49c61a9f3b9b467aa9a8624"
+    },
+    {
+      "path": "UPGRADING.md",
+      "bytes": 42030,
+      "sha256": "04f24a217e9e119bae96b75ed1217280e088a4dd4ae11877619081202d41ee1d"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "versionName": "0.12.0",
+  "versionCode": 13,
+  "mainCandidate": "04",
+  "instrumentationCandidate": "04",
+  "signing": "Debug development signing; release APK is unsigned and not publishable",
+  "files": [
+    {
+      "kind": "debug",
+      "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 17151606,
+      "sha256": "a2c52e029a23db30f15bff4307dd27cdf5f192f39d7693f2589dc4fbf3f97c50"
+    },
+    {
+      "kind": "release-unsigned",
+      "path": "mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "bytes": 3789066,
+      "sha256": "c0be12035c2870d5d297057ba5cf8454870de7a8ac52583e7e571d96592c7339"
+    },
+    {
+      "kind": "instrumentation",
+      "path": "mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1878158,
+      "sha256": "6aafdaeb0a1909e2d6b6032f2393602b72969e9894fe198b2e6a58bc14c51bf4"
+    }
+  ],
+  "delivery": {
+    "file": "WorkPassHub-Android-0.12.0-debug.apk",
+    "bytes": 17151606,
+    "sha256": "a2c52e029a23db30f15bff4307dd27cdf5f192f39d7693f2589dc4fbf3f97c50"
+  },
+  "priorCandidates": [
+    {
+      "version": "0.12.0",
+      "versionCode": 13,
+      "capturedAt": "2026-10-27T21:41:50.043319+00:00",
+      "phase": "candidate01-not-yet-live-service-accepted",
+      "artifacts": [
+        {
+          "kind": "debug",
+          "path": "mobile/android/app/build/outputs/apk/debug/app-debug.apk",
+          "bytes": 16985567,
+          "sha256": "e2425bac89dcf426648e052a922d62f555bff838f6eb3eb18589db083b427fc3",
+          "candidateArchive": "work/m3a/android/candidate01/app-debug.apk"
+        },
+        {
+          "kind": "release-unsigned",
+          "path": "mobile/android/app/build/outputs/apk/release/app-release-unsigned.apk",
+          "bytes": 3789066,
+          "sha256": "f4fe32848cf21045a6d753197635353dc6854a4909c2921630ac12ed43ffeecc",
+          "candidateArchive": "work/m3a/android/candidate01/app-release-unsigned.apk"
+        },
+        {
+          "kind": "instrumentation",
+          "path": "mobile/android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+          "bytes": 1878158,
+          "sha256": "f135276c9a7bb97ca1a77dbbb42e69449afa6bb06ebf151d875035b8fe6c2fe7",
+          "candidateArchive": "work/m3a/android/candidate01/app-debug-androidTest.apk"
+        }
+      ],
+      "jvm": {
+        "debug": {
+          "tests": 286,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "release": {
+          "tests": 286,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "lint": {
+        "debug": {
+          "severities": {
+            "Warning": 35
+          },
+          "ids": {
+            "AndroidGradlePluginVersion": 1,
+            "GradleDependency": 11,
+            "NewerVersionAvailable": 4,
+            "PluralsCandidate": 1,
+            "UnusedResources": 12,
+            "UseKtx": 6
+          }
+        },
+        "release": {
+          "severities": {
+            "Warning": 36
+          },
+          "ids": {
+            "AndroidGradlePluginVersion": 1,
+            "GradleDependency": 11,
+            "NewerVersionAvailable": 4,
+            "PluralsCandidate": 1,
+            "UnusedResources": 13,
+            "UseKtx": 6
+          }
+        }
+      },
+      "keystoreTests": {
+        "tests": 4,
+        "passed": 4,
+        "device": "Android 36 x86_64 emulator",
+        "log": "keystore.txt"
+      },
+      "lintStatus": "both completed successfully in this invocation",
+      "compiledInputsVerifiedAfterBuild": {
+        "runtime": 102,
+        "jvm": 20,
+        "instrumentation": 31
+      },
+      "completedAt": "2026-10-27T21:42:22.922584+00:00"
+    },
+    {
+      "scope": "Test-only deterministic exact provenance selection; main APK and all 102 runtime inputs unchanged",
+      "changedFiles": [
+        "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollSettlementQaTest.kt"
+      ],
+      "mainApkSha256": "e2425bac89dcf426648e052a922d62f555bff838f6eb3eb18589db083b427fc3",
+      "oldTestApkSha256": "f135276c9a7bb97ca1a77dbbb42e69449afa6bb06ebf151d875035b8fe6c2fe7",
+      "newTestApkSha256": "a9b87270105783f6a7891699e9dd9c66b5877440aaf75526f06900bf70df4cd1",
+      "testOnlyEquivalentExceptSelection": true,
+      "oldTestSourceSha256": "367efe7ea0e53264ef88c5726f8f8210f91e6d36f39cfa552f58dc38fb9bad56",
+      "newTestSourceSha256": "fdb1e38432849c14105576450a439d7a24f726699aa07e025e74527f05bd298e"
+    },
+    {
+      "scope": "Test-only month button disambiguation and real fraction card assertion; production APK remains candidate01",
+      "changedFile": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LivePayrollSettlementQaTest.kt",
+      "oldSourceSha256": "fdb1e38432849c14105576450a439d7a24f726699aa07e025e74527f05bd298e",
+      "newSourceSha256": "4e0c9d8026b15f3f2a26e3d9138f42470011269d634ce7f2ea3768a55cb9bb64",
+      "runtimeInputsUnchanged": 102,
+      "jvmInputsUnchanged": 20,
+      "mainApkSha256": "e2425bac89dcf426648e052a922d62f555bff838f6eb3eb18589db083b427fc3",
+      "testApkSha256": "ec4fa994458746bb29b9675b2c8f0e9068c043b87c9fabefeb10105a08c863ac",
+      "diffPath": "test-only-change.diff.txt",
+      "actualExecution": "C2 zh/en history PASS; new fraction assertion first executes with later candidate04 main/test"
+    }
+  ]
+}

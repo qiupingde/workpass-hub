@@ -1,0 +1,181 @@
+- complementary:
+  - paragraph: WorkPass Hub
+  - paragraph: 外来务工人员管理
+  - paragraph: 工作空间
+  - navigation:
+    - button "工作台":
+      - text: 工作台
+    - button "人员档案":
+      - text: 人员档案
+    - button "工时管理":
+      - text: 工时管理
+    - button "工资与预支":
+      - text: 工资与预支
+    - navigation "工资与预支":
+      - button "工资结算"
+      - button "工资预支"
+      - button "预支抵扣明细"
+      - button "实际收付款"
+    - button "团队与工地":
+      - text: 团队与工地
+    - button "变更日志":
+      - text: 变更日志
+    - link "考勤与补卡":
+      - /url: /zh/hr-attendance?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 考勤与补卡
+    - link "工时上限与例外":
+      - /url: /zh/hr-work-limits?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 工时上限与例外
+    - link "工资结算":
+      - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 工资结算
+    - link "工资更正":
+      - /url: /zh/hr-payroll-adjustments?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 工资更正
+    - link "排班与工时模拟":
+      - /url: /zh/hr-scheduling?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 排班与工时模拟
+    - link "请假申请与审批":
+      - /url: /zh/hr-leave?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+      - text: 请假申请与审批
+  - paragraph: 新加坡业务
+  - paragraph: 新加坡时间 SGT · 新加坡元 SGD
+  - generic: M1 finance
+  - button "退出登录":
+- banner:
+  - button "通知中心":
+  - combobox "选择公司": M3B2 Web mvrn7tiz
+  - button "创建公司工作空间":
+  - text: 财务
+  - button "EN"
+  - button "刷新":
+- main:
+  - generic: WorkPass Hub
+  - generic: 工资与预支
+  - heading "工资结算" [level=1]
+  - paragraph: 预支、抵扣、工资结算与实际付款相互关联。
+  - textbox "搜索当前列表…"
+  - generic "工资与预支":
+    - button "工资结算" [pressed]
+    - button "工资预支"
+    - button "预支抵扣明细"
+    - button "实际收付款"
+    - link "工资银行批量导出":
+      - /url: /zh/hr/bank-exports?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7
+  - button "全部" [pressed]
+  - button "草稿"
+  - button "待付款"
+  - button "已付清"
+  - button "已作废"
+  - text: 工资归属月份
+  - textbox "工资归属月份"
+  - paragraph: 已核定未付款 SGD 200.00 · 待核定工资 0
+  - heading "工资结算" [level=2]
+  - paragraph: 人工核定工资：登记收入和扣款明细，关联预支抵扣后审核。
+  - button "新增工资结算":
+    - text: 新增工资结算
+  - table:
+    - rowgroup:
+      - row "人员 工资所属月份 收入合计（S$） 扣款合计 实发应付 已实际发放 已核定未付款 银行付款在途 状态 操作":
+        - columnheader "人员"
+        - columnheader "工资所属月份"
+        - columnheader "收入合计（S$）"
+        - columnheader "扣款合计"
+        - columnheader "实发应付"
+        - columnheader "已实际发放"
+        - columnheader "已核定未付款"
+        - columnheader "银行付款在途"
+        - columnheader "状态"
+        - columnheader "操作"
+    - rowgroup:
+      - 'row "M3B2 Web employee 2026-09-01 – 2026-09-30 工资归属月份: 2026-10 S$1,000.00 S$0.00 S$1,000.00 S$1,000.00 SGD 0.00 S$0.00 已审核 查看工资与当前结算"':
+        - cell "M3B2 Web employee":
+          - button "M3B2 Web employee"
+        - 'cell "2026-09-01 – 2026-09-30 工资归属月份: 2026-10"':
+          - text: 2026-09-01 – 2026-09-30
+          - generic: "工资归属月份: 2026-10"
+        - cell "S$1,000.00"
+        - cell "S$0.00"
+        - cell "S$1,000.00"
+        - cell "S$1,000.00"
+        - cell "SGD 0.00"
+        - cell "S$0.00"
+        - cell "已审核":
+          - generic: 已审核
+        - cell "查看工资与当前结算":
+          - link "查看工资与当前结算":
+            - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&id=9e32172f-1e7d-4dd8-b1ed-e4d4a8b54ebf&scope=management
+      - 'row "M3B2 Web employee 2026-08-01 – 2026-08-31 工资归属月份: 2026-10 S$1,000.00 S$0.00 S$1,000.00 S$1,000.00 SGD 0.00 S$0.00 已审核 查看工资与当前结算"':
+        - cell "M3B2 Web employee":
+          - button "M3B2 Web employee"
+        - 'cell "2026-08-01 – 2026-08-31 工资归属月份: 2026-10"':
+          - text: 2026-08-01 – 2026-08-31
+          - generic: "工资归属月份: 2026-10"
+        - cell "S$1,000.00"
+        - cell "S$0.00"
+        - cell "S$1,000.00"
+        - cell "S$1,000.00"
+        - cell "SGD 0.00"
+        - cell "S$0.00"
+        - cell "已审核":
+          - generic: 已审核
+        - cell "查看工资与当前结算":
+          - link "查看工资与当前结算":
+            - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&id=0e703d9f-1d97-4d83-ab51-20e546b12b2b&scope=management
+      - 'row "M3B2 Web employee 2026-09-01 – 2026-09-30 工资归属月份: 2026-10 S$200.00 S$0.00 S$200.00 S$100.00 SGD 0.00 S$0.00 已审核 查看工资与当前结算"':
+        - cell "M3B2 Web employee":
+          - button "M3B2 Web employee"
+        - 'cell "2026-09-01 – 2026-09-30 工资归属月份: 2026-10"':
+          - text: 2026-09-01 – 2026-09-30
+          - generic: "工资归属月份: 2026-10"
+        - cell "S$200.00"
+        - cell "S$0.00"
+        - cell "S$200.00"
+        - cell "S$100.00"
+        - cell "SGD 0.00"
+        - cell "S$0.00"
+        - cell "已审核":
+          - generic: 已审核
+        - cell "查看工资与当前结算":
+          - link "查看工资与当前结算":
+            - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&id=78a6fa51-2f29-4216-8c43-94b429ea1bc4&scope=management
+      - 'row "M3B2 Web employee 2026-09-01 – 2026-09-30 工资归属月份: 2026-10 S$100.00 S$0.00 S$100.00 S$0.00 SGD 100.00 S$0.00 已审核 查看工资与当前结算"':
+        - cell "M3B2 Web employee":
+          - button "M3B2 Web employee"
+        - 'cell "2026-09-01 – 2026-09-30 工资归属月份: 2026-10"':
+          - text: 2026-09-01 – 2026-09-30
+          - generic: "工资归属月份: 2026-10"
+        - cell "S$100.00"
+        - cell "S$0.00"
+        - cell "S$100.00"
+        - cell "S$0.00"
+        - cell "SGD 100.00"
+        - cell "S$0.00"
+        - cell "已审核":
+          - generic: 已审核
+        - cell "查看工资与当前结算":
+          - link "查看工资与当前结算":
+            - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&id=ab50543b-bef9-4022-8d0f-1ac56852fad5&scope=management
+      - 'row "M3B2 Web employee 2026-09-01 – 2026-09-30 工资归属月份: 2026-10 S$100.00 S$0.00 S$100.00 S$0.00 SGD 100.00 S$0.00 已审核 查看工资与当前结算"':
+        - cell "M3B2 Web employee":
+          - button "M3B2 Web employee"
+        - 'cell "2026-09-01 – 2026-09-30 工资归属月份: 2026-10"':
+          - text: 2026-09-01 – 2026-09-30
+          - generic: "工资归属月份: 2026-10"
+        - cell "S$100.00"
+        - cell "S$0.00"
+        - cell "S$100.00"
+        - cell "S$0.00"
+        - cell "SGD 100.00"
+        - cell "S$0.00"
+        - cell "已审核":
+          - generic: 已审核
+        - cell "查看工资与当前结算":
+          - link "查看工资与当前结算":
+            - /url: /zh/hr-payroll-settlement?companyId=476c9f30-3478-4904-a9dd-e52d80dc55b7&id=d23f81f2-cecd-4bd5-8639-d6aedbc225d4&scope=management
+  - paragraph: 共 5 条记录
+  - generic: WorkPass Hub · 外来务工人员管理
+  - generic: 新加坡时间 SGT · 新加坡元 SGD
+- button "AI 助手":
+  - generic: AI 助手
+- region "Notifications alt+T"

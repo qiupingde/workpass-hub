@@ -1,0 +1,263 @@
+import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import {
+  appendFileSync,
+  existsSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from 'node:fs';
+
+export const directory = 'work/m3b2/android';
+const filename = `${directory}/fixture-private.json`;
+export const base = process.env.M3B2_BASE;
+assert.ok(['http://127.0.0.1:3208','http://127.0.0.1:3218'].includes(base),'Explicit root-provided M3B2 candidate required');
+assert.match(
+  process.env.M3B2_SERVER_CANDIDATE ?? '',
+  /^candidate[0-9]+$/,
+  'Wait for root readiness'
+);
+const roles = ['admin', 'hr', 'reviewer', 'employee', 'finance'];
+const old = JSON.parse(
+  readFileSync('work/m3b1/android/fixture-private.json', 'utf8')
+);
+export const state = existsSync(filename)
+  ? JSON.parse(readFileSync(filename, 'utf8'))
+  : {
+      runId: Date.now().toString(36),
+      base,
+      serverCandidate: process.env.M3B2_SERVER_CANDIDATE,
+      password: old.password,
+      accounts: structuredClone(old.accounts),
+      companies: {},
+    };
+assert.ok(['http://127.0.0.1:3208','http://127.0.0.1:3218'].includes(state.base));
+state.currentBase=base;
+state.serverCandidate = process.env.M3B2_SERVER_CANDIDATE;
+export function save() {
+  const temp = `${filename}.tmp`;
+  writeFileSync(temp, JSON.stringify(state, null, 2) + '\n', 'utf8');
+  renameSync(temp, filename);
+}
+export const hash = (value) =>
+  createHash('sha256')
+    .update(typeof value === 'string' ? value : JSON.stringify(value))
+    .digest('hex');
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+function proof(value) {
+  appendFileSync(
+    `${directory}/fixture-http-proof.ndjson`,
+    JSON.stringify({
+      at: new Date().toISOString(),
+      serverCandidate: state.serverCandidate,
+      ...value,
+    }) + '\n',
+    'utf8'
+  );
+}
+const allowed = new Set([
+  'command',
+  'mobile',
+  'mobile/timesheets',
+  'workspace',
+  'leave-management',
+  'leave-entitlements',
+  'scheduling',
+  'attendance',
+  'work-quantities',
+  'payroll-settlement',
+  'payroll-windows',
+  'payroll-adjustments',
+]);
+export async function ensureAuth(role, force = false) {
+  assert.ok(roles.includes(role));
+  const account = state.accounts[role];
+  assert.ok(account?.userId && account.email);
+  if (!force) {
+    const response = await fetch(`${base}/api/auth/get-session`, {
+      headers: { Origin: base, Cookie: account.cookie ?? '' },
+      signal: AbortSignal.timeout(30000),
+    });
+    if (response.ok && (await response.json())?.user?.id === account.userId)
+      return;
+  }
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const response = await fetch(`${base}/api/auth/sign-in/email`, {
+      method: 'POST',
+      headers: { Origin: base, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: account.email, password: state.password }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (response.status === 429 && attempt < 4) {
+      await wait(45000);
+      continue;
+    }
+    const value = await response.json();
+    assert.ok(
+      response.ok && value.user?.id === account.userId,
+      'Synthetic local session could not be renewed'
+    );
+    const cookies = response.headers.getSetCookie().map((c) => c.split(';')[0]);
+    assert.ok(cookies.length);
+    account.cookie = cookies.join('; ');
+    save();
+    proof({
+      endpoint: 'auth/sign-in/email',
+      role,
+      status: response.status,
+      result: 'synthetic_session_renewed',
+    });
+    return;
+  }
+  throw Error('Bounded synthetic authentication retries exhausted');
+}
+export async function api(
+  path,
+  companyId,
+  action,
+  data,
+  role = 'admin',
+  expectedStatus
+) {
+  assert.ok(allowed.has(path.split('?')[0]));
+  assert.ok(roles.includes(role));
+  if (companyId)
+    assert.equal(
+      companyId,
+      state.companies.android?.companyId,
+      'Only this independent Android company is allowed'
+    );
+  const body = action
+    ? JSON.stringify({ ...(companyId ? { companyId } : {}), action, data })
+    : undefined;
+  let renewed = false;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    if (action) await wait(1650);
+    let response;
+    try {
+      response = await fetch(`${base}/api/hr/${path}`, {
+        method: action ? 'POST' : 'GET',
+        headers: {
+          Origin: base,
+          'Content-Type': 'application/json',
+          'X-HR-Locale': 'en',
+          Cookie: state.accounts[role].cookie,
+        },
+        body,
+        signal: AbortSignal.timeout(45000),
+      });
+    } catch {
+      proof({
+        endpoint: path.split('?')[0],
+        action: action ?? 'read',
+        role,
+        requestHash: hash(body ?? path),
+        result: 'transport_unknown',
+      });
+      throw Error(
+        'Fixture transport unknown; original pending request preserved without a new key'
+      );
+    }
+    const text = await response.text();
+    proof({
+      endpoint: path.split('?')[0],
+      action: action ?? 'read',
+      role,
+      status: response.status,
+      requestHash: hash(body ?? path),
+      responseHash: hash(text),
+    });
+    if (response.status === 429 && attempt < 5) {
+      await wait(45000);
+      continue;
+    }
+    if (response.status === 401 && !renewed) {
+      await ensureAuth(role, true);
+      renewed = true;
+      continue;
+    }
+    if (expectedStatus !== undefined) {
+      assert.equal(response.status, expectedStatus);
+      return { status: response.status, responseHash: hash(text) };
+    }
+    const json = JSON.parse(text);
+    if (!response.ok || json.code !== 0) {
+      state.lastFailure = {
+        path,
+        action,
+        role,
+        status: response.status,
+        response: json,
+        requestHash: hash(body ?? path),
+      };
+      save();
+      throw Error(
+        `${path.split('?')[0]}/${action ?? 'read'} HTTP ${response.status}; private fixture journal retained`
+      );
+    }
+    return json.data;
+  }
+  throw Error('Bounded fixture retries exhausted');
+}
+export async function step(f, key, path, action, data, role = 'admin') {
+  const entry = (f.steps[key] ??= {
+    path,
+    action,
+    role,
+    data: { ...data, idempotencyKey: randomUUID() },
+  });
+  assert.equal(entry.path, path);
+  assert.equal(entry.action, action);
+  assert.equal(entry.role, role);
+  save();
+  if (!entry.result) {
+    if (action === 'company.create' && entry.attemptedAt) {
+      const boot = await api('mobile', undefined, undefined, undefined, role),
+        matches = boot.companies.filter((c) => c.name === entry.data.name);
+      assert.equal(
+        matches.length,
+        1,
+        'Unknown company create needs exact readback before any retry'
+      );
+      entry.result = { id: matches[0].id };
+      save();
+      return entry.result;
+    }
+    entry.attemptedAt ??= new Date().toISOString();
+    save();
+    entry.result = await api(
+      entry.path,
+      f.companyId,
+      entry.action,
+      entry.data,
+      entry.role
+    );
+    save();
+  }
+  return entry.result;
+}
+export const query = (endpoint, f, params) =>
+  `${endpoint}?${new URLSearchParams({ companyId: f.companyId, ...Object.fromEntries(Object.entries(params).map(([k, v]) => [k, String(v)])) })}`;
+export const get = (endpoint, f, params, role = 'admin') =>
+  api(query(endpoint, f, params), f.companyId, undefined, undefined, role);
+export const payroll = (
+  f,
+  id,
+  role = 'admin',
+  scope = role === 'employee' ? 'mine' : 'management'
+) => get('payroll-windows', f, { view: 'payroll', scope, id, settlementRepresentation: 'adjustments_v3' }, role);
+export async function exactGrant(f, key, input) {
+  if (f.steps[key])
+    return step(f, key, 'leave-entitlements', 'grant.confirm', input);
+  const preview = await api(
+    'leave-entitlements',
+    f.companyId,
+    'grant.preview',
+    input
+  );
+  assert.equal(preview.canConfirm, true);
+  return step(f, key, 'leave-entitlements', 'grant.confirm', {
+    ...input,
+    fingerprint: preview.fingerprint,
+  });
+}

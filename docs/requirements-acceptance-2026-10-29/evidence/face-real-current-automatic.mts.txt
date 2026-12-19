@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { randomBytes } from 'node:crypto';
+import { execFileSync, spawn } from 'node:child_process';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const dir = await mkdtemp(join(tmpdir(), 'workpass-face-real-'));
+const port = await new Promise<number>((ok, fail) => {
+  const server = createServer().listen(0, '127.0.0.1', () => {
+    const address = server.address();
+    if (!address || typeof address === 'string') return fail(Error('No port'));
+    server.close(() => ok(address.port));
+  });
+  server.on('error', fail);
+});
+const token = randomBytes(32).toString('hex');
+Object.assign(process.env, {
+  DATABASE_PROVIDER: 'sqlite', DATABASE_URL: `file:${dir}/test.db`, NODE_ENV: 'test',
+  AUTH_SECRET: randomBytes(32).toString('hex'),
+  CONFIG_ENCRYPTION_KEY: randomBytes(32).toString('hex'),
+  FACE_SERVICE_TOKEN: token, FACE_SERVICE_URL: `http://127.0.0.1:${port}`,
+  FACE_CAPTURE_FINGERPRINT_KEY: randomBytes(32).toString('hex'),
+  FACE_REQUIRE_LIVENESS: 'true', FACE_PAD_ENABLED: '1',
+});
+const python = resolve('work/face-verifier/venv/Scripts/python.exe');
+const child = spawn(python, ['-m','uvicorn','app:create_app','--factory',
+  '--app-dir',resolve('services/face-verifier'),'--host','127.0.0.1','--port',String(port),
+  '--no-access-log','--workers','1'], { env: process.env, windowsHide: true, stdio: 'ignore' });
+let db: any;
+try {
+  let ready = false;
+  for (let i=0; i<150; i++) {
+    try {
+      const h = await (await fetch(`http://127.0.0.1:${port}/health`)).json() as any;
+      if (h.ready && h.livenessAvailable) { ready=true; break; }
+    } catch {}
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  assert.ok(ready, 'Real model service did not become ready');
+  execFileSync(process.execPath, ['node_modules/drizzle-kit/bin.cjs','push','--dialect=sqlite',
+    '--schema=src/config/db/schema.sqlite.ts',`--url=${process.env.DATABASE_URL}`,'--force'],
+    {stdio:'pipe',env:process.env,windowsHide:true});
+  const database = await import('../../src/core/db'); db=database.db();
+  const {user} = await import('../../src/config/db/schema');
+  const {createCompany,getContext,coreCommand} = await import('../../src/modules/hr/core');
+  const {faceCommand,getFaceWorkspace} = await import('../../src/modules/hr/face/service');
+  await db.insert(user).values([{id:'face-synthetic-owner',name:'Synthetic HR',email:'owner@face.example.test'},
+    {id:'face-synthetic-worker',name:'Synthetic employee',email:'worker@face.example.test'}]);
+  const company = await createCompany('face-synthetic-owner',{name:'Isolated synthetic face fixture'});
+  const admin = await getContext('face-synthetic-owner',company.id);
+  const person = await coreCommand(admin,'person.save',{fullName:'Synthetic account',status:'active'});
+  await coreCommand(admin,'member.save',{email:'worker@face.example.test',role:'employee',personId:person.id,active:true});
+  const site = await coreCommand(admin,'site.save',{name:'Synthetic unfenced site'});
+  await coreCommand(admin,'assignment.save',{personId:person.id,siteId:site.id,startOn:'2020-01-01'});
+  const employee = await getContext('face-synthetic-worker',company.id);
+  const t1 = await readFile('work/face-verifier/samples/image_T1.jpg');
+  const f1 = await readFile('work/face-verifier/samples/image_F1.jpg');
+  const session = async (purpose:string) => await faceCommand(employee,'session',
+    {purpose,...(purpose==='enroll'?{}:{siteId:site.id})}) as any;
+  const enrollSession = await session('enroll');
+  const enrolled = await faceCommand(employee,'enroll',{sessionId:enrollSession.sessionId,
+    imageBase64:t1.toString('base64'),consent:true}) as any;
+  assert.equal(enrolled.profile.status,'pending'); assert.equal(enrolled.liveness.status,'passed');
+  await faceCommand(admin,'review',{id:enrolled.profile.id,version:enrolled.profile.version,
+    decision:'approve',reason:'Synthetic test using public reference sample',identityConfirmed:true});
+  const failedSession = await session('clock_in');
+  const failed = await faceCommand(employee,'verify',{sessionId:failedSession.sessionId,imageBase64:f1.toString('base64')}) as any;
+  assert.equal(failed.accepted,false); assert.equal(failed.liveness.status,'failed');
+  const exactSession = await session('clock_in');
+  await assert.rejects(faceCommand(employee,'verify',{sessionId:exactSession.sessionId,imageBase64:t1.toString('base64')}),/replay|already|previous/i);
+  // Same public static image with an innocuous trailing byte remains the same
+  // decoded pixels and must be rejected after the canonical fingerprint fix.
+  const modified = Buffer.concat([t1,Buffer.from([1])]).toString('base64');
+  const modifiedSession = await session('clock_in');
+  await assert.rejects(faceCommand(employee,'verify',{sessionId:modifiedSession.sessionId,imageBase64:modified}),/replay|already|previous/i);
+  // Re-encoding changes decoded pixels and demonstrates this guard is not
+  // trusted capture or general anti-spoof protection.
+  const changedPath = join(dir,'sample-reencoded.jpg');
+  execFileSync(python,['-c','import cv2,sys; x=cv2.imread(sys.argv[1]); assert cv2.imwrite(sys.argv[2],x,[cv2.IMWRITE_JPEG_QUALITY,80])',
+    resolve('work/face-verifier/samples/image_T1.jpg'),changedPath],{windowsHide:true,stdio:'pipe'});
+  const changed = (await readFile(changedPath)).toString('base64');
+  const defaultSession = await session('clock_in');
+  await assert.rejects(faceCommand(employee,'verify',{sessionId:defaultSession.sessionId,imageBase64:changed}),/requires review/i);
+  const { readFacePolicy, saveFacePolicy } = await import('../../src/modules/hr/attendance/face-policy');
+  const policy = await readFacePolicy(admin);
+  assert.equal(policy.mode,'review');
+  await saveFacePolicy(admin,{mode:'automatic',version:policy.version,confirmAutomaticRisk:true,automaticReason:'Isolated public sample risk regression',idempotencyKey:'synthetic-face-risk-check-20261102'});
+  const changedSession = await session('clock_in');
+  const punch = await faceCommand(employee,'verify',{sessionId:changedSession.sessionId,imageBase64:changed}) as any;
+  assert.equal(punch.accepted,true); assert.equal(punch.liveness.status,'passed');
+  const retry = await faceCommand(employee,'verify',{sessionId:changedSession.sessionId,imageBase64:changed}) as any;
+  assert.equal(retry.punch.id,punch.punch.id);
+  const view = await getFaceWorkspace(employee) as any;
+  assert.equal(view.recentPunches.length,1);
+  const report={status:'passed',date:'2026-11-02',backend:'current TypeScript business services with isolated synthetic SQLite',
+    recognizer:'actual localhost Python YuNet/SFace/MiniFASNet HTTP',fixtures:'fixed public sample images, no employee images',
+    checks:['enrollment and independent review','public F1 PAD rejection','exact byte replay rejection','same decoded T1 with appended byte rejected','default review rejects old protocol','re-encoded static T1 accepted after explicit synthetic automatic-risk decision','same completed session idempotent'],
+    limitations:['No HR HTTP or browser or Android camera','No GPS fence configured','Static test sample is not a live person','Single-frame PAD and byte hash cannot prove capture freshness or resistance to re-encoded images','Not an accuracy or anti-spoof benchmark']};
+  await writeFile('work/business-journey-20261029/face-real-current-risk-result.json',JSON.stringify(report,null,2)+'\n');
+  console.log(JSON.stringify(report));
+} finally {
+  child.kill();
+  const {cleanupHrTest} = await import('../../tests/helpers/hr-test-cleanup');
+  await cleanupHrTest(dir,db);
+}

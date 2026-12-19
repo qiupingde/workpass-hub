@@ -1,0 +1,25 @@
+✖ staged payroll batch preserves per-person idempotency and tenant authorization (953.3707ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10158.5844
+
+✖ failing tests:
+
+test at tests\hr-payroll-windows.test.ts:1:12055
+✖ staged payroll batch preserves per-person idempotency and tenant authorization (953.3707ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at async TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-windows.test.ts:552:5)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /receipt requires review/i,
+    operator: 'rejects',
+    diff: 'simple'
+  }

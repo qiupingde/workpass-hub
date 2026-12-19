@@ -1,0 +1,6 @@
+2026-11-03, isolated SQLite synthetic tenant, NODE_ENV=test and roster integration gate.
+Reproduced: web notifications GET returned HTTP 409 for an employee with a roster leave result because the web notification projection always requested fixed format. Mobile negotiated roster-v2 successfully.
+After change: old-format web request still returned 409; negotiated web list, refresh, acknowledge, source lookup, read and leave deep link succeeded using real browser and HTTP. A different admin did not receive the approved item as a mobile review candidate; employee received approved result.
+Browser test used synthetic service, already-configured workflow and test-only gate. Web capability discovery scopes result to session/user/company; roster marker in a fixed-format response or unknown mode is rejected. Production NODE_ENV gate remains disabled; older clients still fail closed for roster data.
+Existing mobile-inbox and notification suites: 46 passed (SQLite). Client format test: 1 passed. Isolated roster integration: SQLite and local D1, one case each; checks old format, negotiated response, source, read, different user, different company, and production gate.
+Not a production rollout, real payroll, provider delivery, notification sweep, all languages, or real device test.

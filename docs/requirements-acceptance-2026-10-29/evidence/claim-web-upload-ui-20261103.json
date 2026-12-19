@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "productCodeBase": "eb6978c9",
+  "database": "isolated SQLite; fresh synthetic company",
+  "client": "in-app browser, Chinese desktop",
+  "setup": "policy and draft prepared by service; synthetic email credentials used",
+  "observedUi": [
+    "employee selected local PNG",
+    "uploaded receipt",
+    "submission disabled until file added and linked",
+    "linked to receipt",
+    "reloaded and reopened draft",
+    "submitted",
+    "independent supervisor opened and approved"
+  ],
+  "databaseChecks": {
+    "status": "approved",
+    "differentApplicantAndReviewer": true,
+    "amountCents": 1000,
+    "paidCents": 0,
+    "attachmentHashMatchesSyntheticFile": true,
+    "attachmentLinked": true,
+    "auditActions": [
+      "draft.create",
+      "attachment.add",
+      "draft.edit",
+      "claim.submit",
+      "claim.approve"
+    ]
+  },
+  "limitations": [
+    "single synthetic company, one PNG and one receipt",
+    "no real employees, payment, bank or production storage",
+    "no other languages, mobile browsers, multiple receipts or physical device",
+    "actual operating-system picker dialog not verified; browser file chooser API used"
+  ]
+}

@@ -1,0 +1,1391 @@
+{
+  "scope": "C3D backend; no production deployment, legal compliance, UI or device claim",
+  "baseCommit": "ea6b37c",
+  "capturedAt": "2026-10-27T18:22:22.323331+00:00",
+  "tests": {
+    "service-sqlite-sixth.txt": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly",
+          "milliseconds": 581.3353,
+          "status": "passed"
+        },
+        {
+          "title": "ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available",
+          "milliseconds": 340.3481,
+          "status": "passed"
+        },
+        {
+          "title": "ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts",
+          "milliseconds": 368.238,
+          "status": "passed"
+        },
+        {
+          "title": "ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable",
+          "milliseconds": 281.5223,
+          "status": "passed"
+        },
+        {
+          "title": "ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period",
+          "milliseconds": 279.0081,
+          "status": "passed"
+        },
+        {
+          "title": "ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired",
+          "milliseconds": 401.2266,
+          "status": "passed"
+        },
+        {
+          "title": "ED10 more than 250 fully settled historical lots do not block a small current grant or leave request",
+          "milliseconds": 305.4044,
+          "status": "passed"
+        },
+        {
+          "title": "ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle",
+          "milliseconds": 276.251,
+          "status": "passed"
+        },
+        {
+          "title": "ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday",
+          "milliseconds": 1111.4657,
+          "status": "passed"
+        },
+        {
+          "title": "ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance",
+          "milliseconds": 320.7106,
+          "status": "passed"
+        },
+        {
+          "title": "ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice",
+          "milliseconds": 317.8734,
+          "status": "passed"
+        },
+        {
+          "title": "ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate",
+          "milliseconds": 399.9125,
+          "status": "passed"
+        },
+        {
+          "title": "ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once",
+          "milliseconds": 364.71,
+          "status": "passed"
+        },
+        {
+          "title": "ED05 annual carry freezes one account-year cap across policy revisions and settles only once",
+          "milliseconds": 341.2035,
+          "status": "passed"
+        },
+        {
+          "title": "ED06 configured annual period posts once and a funded submit posts due and reserves atomically",
+          "milliseconds": 248.1732,
+          "status": "passed"
+        },
+        {
+          "title": "ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance",
+          "milliseconds": 418.8767,
+          "status": "passed"
+        },
+        {
+          "title": "ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status",
+          "milliseconds": 465.0495,
+          "status": "passed"
+        },
+        {
+          "title": "ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement",
+          "milliseconds": 290.0385,
+          "status": "passed"
+        },
+        {
+          "title": "ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version",
+          "milliseconds": 289.6349,
+          "status": "passed"
+        }
+      ]
+    },
+    "service-d1-final.txt": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly",
+          "milliseconds": 8659.1707,
+          "status": "passed"
+        },
+        {
+          "title": "ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available",
+          "milliseconds": 2765.4031,
+          "status": "passed"
+        },
+        {
+          "title": "ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts",
+          "milliseconds": 2168.9337,
+          "status": "passed"
+        },
+        {
+          "title": "ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable",
+          "milliseconds": 1827.6794,
+          "status": "passed"
+        },
+        {
+          "title": "ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period",
+          "milliseconds": 1541.1989,
+          "status": "passed"
+        },
+        {
+          "title": "ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired",
+          "milliseconds": 2998.045,
+          "status": "passed"
+        },
+        {
+          "title": "ED10 more than 250 fully settled historical lots do not block a small current grant or leave request",
+          "milliseconds": 2044.369,
+          "status": "passed"
+        },
+        {
+          "title": "ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle",
+          "milliseconds": 2111.8082,
+          "status": "passed"
+        },
+        {
+          "title": "ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday",
+          "milliseconds": 5409.8988,
+          "status": "passed"
+        },
+        {
+          "title": "ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance",
+          "milliseconds": 2053.4019,
+          "status": "passed"
+        },
+        {
+          "title": "ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice",
+          "milliseconds": 1975.6795,
+          "status": "passed"
+        },
+        {
+          "title": "ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate",
+          "milliseconds": 2222.8658,
+          "status": "passed"
+        },
+        {
+          "title": "ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once",
+          "milliseconds": 2721.4841,
+          "status": "passed"
+        },
+        {
+          "title": "ED05 annual carry freezes one account-year cap across policy revisions and settles only once",
+          "milliseconds": 2046.768,
+          "status": "passed"
+        },
+        {
+          "title": "ED06 configured annual period posts once and a funded submit posts due and reserves atomically",
+          "milliseconds": 1436.0008,
+          "status": "passed"
+        },
+        {
+          "title": "ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance",
+          "milliseconds": 2620.5134,
+          "status": "passed"
+        },
+        {
+          "title": "ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status",
+          "milliseconds": 3549.7215,
+          "status": "passed"
+        },
+        {
+          "title": "ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement",
+          "milliseconds": 1517.5831,
+          "status": "passed"
+        },
+        {
+          "title": "ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version",
+          "milliseconds": 1342.2639,
+          "status": "passed"
+        }
+      ]
+    },
+    "service-d1-projection-final.txt": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly",
+          "milliseconds": 12365.0942,
+          "status": "passed"
+        },
+        {
+          "title": "ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available",
+          "milliseconds": 3369.8962,
+          "status": "passed"
+        },
+        {
+          "title": "ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts",
+          "milliseconds": 2549.0613,
+          "status": "passed"
+        },
+        {
+          "title": "ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable",
+          "milliseconds": 1955.8685,
+          "status": "passed"
+        },
+        {
+          "title": "ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period",
+          "milliseconds": 1563.9129,
+          "status": "passed"
+        },
+        {
+          "title": "ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired",
+          "milliseconds": 2925.6353,
+          "status": "passed"
+        },
+        {
+          "title": "ED10 more than 250 fully settled historical lots do not block a small current grant or leave request",
+          "milliseconds": 2281.3822,
+          "status": "passed"
+        },
+        {
+          "title": "ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle",
+          "milliseconds": 2576.5529,
+          "status": "passed"
+        },
+        {
+          "title": "ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday",
+          "milliseconds": 6664.0468,
+          "status": "passed"
+        },
+        {
+          "title": "ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance",
+          "milliseconds": 2513.7132,
+          "status": "passed"
+        },
+        {
+          "title": "ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice",
+          "milliseconds": 2334.0715,
+          "status": "passed"
+        },
+        {
+          "title": "ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate",
+          "milliseconds": 2673.9232,
+          "status": "passed"
+        },
+        {
+          "title": "ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once",
+          "milliseconds": 2872.0319,
+          "status": "passed"
+        },
+        {
+          "title": "ED05 annual carry freezes one account-year cap across policy revisions and settles only once",
+          "milliseconds": 2351.7792,
+          "status": "passed"
+        },
+        {
+          "title": "ED06 configured annual period posts once and a funded submit posts due and reserves atomically",
+          "milliseconds": 1665.1684,
+          "status": "passed"
+        },
+        {
+          "title": "ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance",
+          "milliseconds": 2714.4747,
+          "status": "passed"
+        },
+        {
+          "title": "ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status",
+          "milliseconds": 3905.4991,
+          "status": "passed"
+        },
+        {
+          "title": "ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement",
+          "milliseconds": 1829.5053,
+          "status": "passed"
+        },
+        {
+          "title": "ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version",
+          "milliseconds": 1431.3835,
+          "status": "passed"
+        },
+        {
+          "title": "ED20 exact and paginated M1 rows expose authorized revocation entry and minimal history for funded and legacy leave",
+          "milliseconds": 5547.9739,
+          "status": "passed"
+        }
+      ]
+    },
+    "projection-sqlite-first.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED20 exact and paginated M1 rows expose authorized revocation entry and minimal history for funded and legacy leave",
+          "milliseconds": 919.9817,
+          "status": "passed"
+        }
+      ]
+    },
+    "projection-d1-first.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED20 exact and paginated M1 rows expose authorized revocation entry and minimal history for funded and legacy leave",
+          "milliseconds": 8841.716,
+          "status": "passed"
+        }
+      ]
+    },
+    "backend-tsc-projection.txt": {
+      "cases": []
+    },
+    "service-d1-second.txt": {
+      "tests": 19,
+      "pass": 19,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly",
+          "milliseconds": 9475.8495,
+          "status": "passed"
+        },
+        {
+          "title": "ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available",
+          "milliseconds": 3450.8672,
+          "status": "passed"
+        },
+        {
+          "title": "ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts",
+          "milliseconds": 3433.1725,
+          "status": "passed"
+        },
+        {
+          "title": "ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable",
+          "milliseconds": 2805.7134,
+          "status": "passed"
+        },
+        {
+          "title": "ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period",
+          "milliseconds": 2344.5207,
+          "status": "passed"
+        },
+        {
+          "title": "ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired",
+          "milliseconds": 4506.5758,
+          "status": "passed"
+        },
+        {
+          "title": "ED10 more than 250 fully settled historical lots do not block a small current grant or leave request",
+          "milliseconds": 3041.014,
+          "status": "passed"
+        },
+        {
+          "title": "ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle",
+          "milliseconds": 2995.1219,
+          "status": "passed"
+        },
+        {
+          "title": "ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday",
+          "milliseconds": 9151.2384,
+          "status": "passed"
+        },
+        {
+          "title": "ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance",
+          "milliseconds": 3343.5646,
+          "status": "passed"
+        },
+        {
+          "title": "ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice",
+          "milliseconds": 3085.9698,
+          "status": "passed"
+        },
+        {
+          "title": "ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate",
+          "milliseconds": 3546.1062,
+          "status": "passed"
+        },
+        {
+          "title": "ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once",
+          "milliseconds": 4167.4812,
+          "status": "passed"
+        },
+        {
+          "title": "ED05 annual carry freezes one account-year cap across policy revisions and settles only once",
+          "milliseconds": 3485.0418,
+          "status": "passed"
+        },
+        {
+          "title": "ED06 configured annual period posts once and a funded submit posts due and reserves atomically",
+          "milliseconds": 2622.8126,
+          "status": "passed"
+        },
+        {
+          "title": "ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance",
+          "milliseconds": 4300.8003,
+          "status": "passed"
+        },
+        {
+          "title": "ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status",
+          "milliseconds": 5720.4545,
+          "status": "passed"
+        },
+        {
+          "title": "ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement",
+          "milliseconds": 2879.0523,
+          "status": "passed"
+        },
+        {
+          "title": "ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version",
+          "milliseconds": 2275.8674,
+          "status": "passed"
+        }
+      ]
+    },
+    "affected-leave-d1-first.txt": {
+      "tests": 38,
+      "pass": 37,
+      "fail": 1,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "legacy whole-day leave blocks attendance approval while preserving the submitted source",
+          "milliseconds": 1785.1518,
+          "status": "passed"
+        },
+        {
+          "title": "approved attendance blocks leave until the conflicting entry is explicitly voided",
+          "milliseconds": 2049.3697,
+          "status": "passed"
+        },
+        {
+          "title": "racing leave and attendance approvals cannot both commit",
+          "milliseconds": 1554.3957,
+          "status": "passed"
+        },
+        {
+          "title": "hour and half-day leave use real segments; exact adjacent intervals are allowed",
+          "milliseconds": 1664.2816,
+          "status": "passed"
+        },
+        {
+          "title": "minute overlap and unknown positive attendance intervals block managed leave",
+          "milliseconds": 3469.9198,
+          "status": "passed"
+        },
+        {
+          "title": "zero attendance and another tenant do not consume a leave interval",
+          "milliseconds": 2807.2504,
+          "status": "passed"
+        },
+        {
+          "title": "published conditional routes freeze revisions and explicit employee approvers can review only their stage",
+          "milliseconds": 4583.7014,
+          "status": "passed"
+        },
+        {
+          "title": "any concurrent reviewers advance exactly once; all approvals require both decisions and do not use balance early",
+          "milliseconds": 3808.9354,
+          "status": "passed"
+        },
+        {
+          "title": "server day, half-day and hours previews match charged segments and exclude holidays",
+          "milliseconds": 4345.5182,
+          "status": "passed"
+        },
+        {
+          "title": "concurrent distinct applications cannot spend the same balance and retry cannot reserve twice",
+          "milliseconds": 3098.5926,
+          "status": "passed"
+        },
+        {
+          "title": "approval versus withdrawal and repeated rejection release or consume one reservation only",
+          "milliseconds": 3933.1626,
+          "status": "passed"
+        },
+        {
+          "title": "self approval, cross-company access, changed binding and revoked stage member are rejected",
+          "milliseconds": 5182.7018,
+          "status": "passed"
+        },
+        {
+          "title": "foreman nodes require every requested calendar date again at decision, including non-working gaps",
+          "milliseconds": 2666.1337,
+          "status": "passed"
+        },
+        {
+          "title": "configuration and calendar obey private projections; inbox follows the current workflow stage",
+          "milliseconds": 3014.4387,
+          "status": "passed"
+        },
+        {
+          "title": "monthly accrual needs confirmed employment and excludes partial, ended and interrupted months",
+          "milliseconds": 2866.9849,
+          "status": "passed"
+        },
+        {
+          "title": "annual zero grant is recorded once and policy publication cannot retroactively regrant",
+          "milliseconds": 2052.7038,
+          "status": "passed"
+        },
+        {
+          "title": "pending request survives later policy publication and applies its frozen duration and unit",
+          "milliseconds": 2300.9085,
+          "status": "passed"
+        },
+        {
+          "title": "negative-balance policy is explicit; ordinary adjustment cannot consume reserved leave",
+          "milliseconds": 3431.5906,
+          "status": "passed"
+        },
+        {
+          "title": "explicit any/all approver lists cannot silently shrink after revocation or include the applicant",
+          "milliseconds": 5159.8852,
+          "status": "passed"
+        },
+        {
+          "title": "old companies accept explicit day units and old requests stay legacy after policy publication",
+          "milliseconds": 1725.97,
+          "status": "passed"
+        },
+        {
+          "title": "24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits",
+          "milliseconds": 2274.9668,
+          "status": "passed"
+        },
+        {
+          "title": "completed reviewer history stays readable and the same reviewer receives a fresh next-stage inbox item",
+          "milliseconds": 2844.0639,
+          "status": "passed"
+        },
+        {
+          "title": "management HTTP enforces session/CSRF/company boundaries and localizes preview blockers",
+          "milliseconds": 9872.3967,
+          "status": "passed"
+        },
+        {
+          "title": "finance cannot bypass private leave balances or reasons through workspace audit and timeline",
+          "milliseconds": 2308.1488,
+          "status": "passed"
+        },
+        {
+          "title": "annual accrual follows the company year at the UTC year boundary",
+          "milliseconds": 1664.8218,
+          "status": "passed"
+        },
+        {
+          "title": "submit binds the caller, paginates and handles concurrent retries with one audit",
+          "milliseconds": 762.0762,
+          "status": "passed"
+        },
+        {
+          "title": "overlap races, inclusive endpoints, invalid dates and date-range limit are enforced",
+          "milliseconds": 646.3411,
+          "status": "passed"
+        },
+        {
+          "title": "withdrawal and rejection release dates; approval is final and creates no payroll or time",
+          "milliseconds": 1196.1699,
+          "status": "passed"
+        },
+        {
+          "title": "review requires every assignment date, rejects gaps and foreign IDs, and forbids self approval",
+          "milliseconds": 1046.3233,
+          "status": "passed"
+        },
+        {
+          "title": "competing review and withdrawal commit one final state and transition audit",
+          "milliseconds": 455.0033,
+          "status": "passed"
+        },
+        {
+          "title": "revoked membership and changed employee binding cannot commit a request or receipt",
+          "milliseconds": 112.71,
+          "status": "passed"
+        },
+        {
+          "title": "HTTP routes reject anonymous, CSRF and actor injection and localize a real overlap conflict",
+          "milliseconds": 8846.3327,
+          "status": "passed"
+        },
+        {
+          "title": "adjacent assignments cover every leave date, and withdrawing coverage removes review authority",
+          "milliseconds": 1107.7803,
+          "status": "passed"
+        },
+        {
+          "title": "two reviewers cannot approve and reject the same version or repeat a terminal transition",
+          "milliseconds": 460.9781,
+          "status": "passed"
+        },
+        {
+          "title": "revoked reviewer role blocks a stale context without a transition or audit",
+          "milliseconds": 371.684,
+          "status": "passed"
+        },
+        {
+          "title": "rebinding and promoting an applicant does not allow self approval or idempotency key reuse",
+          "milliseconds": 964.9186,
+          "status": "passed"
+        },
+        {
+          "title": "HTTP refreshes company access and employee binding on an existing authenticated session",
+          "milliseconds": 896.9201,
+          "status": "passed"
+        }
+      ]
+    },
+    "affected-managed-leave-d1-final.txt": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "published conditional routes freeze revisions and explicit employee approvers can review only their stage",
+          "milliseconds": 2885.465,
+          "status": "passed"
+        },
+        {
+          "title": "any concurrent reviewers advance exactly once; all approvals require both decisions and do not use balance early",
+          "milliseconds": 2456.9487,
+          "status": "passed"
+        },
+        {
+          "title": "server day, half-day and hours previews match charged segments and exclude holidays",
+          "milliseconds": 2762.2874,
+          "status": "passed"
+        },
+        {
+          "title": "concurrent distinct applications cannot spend the same balance and retry cannot reserve twice",
+          "milliseconds": 1927.3545,
+          "status": "passed"
+        },
+        {
+          "title": "approval versus withdrawal and repeated rejection release or consume one reservation only",
+          "milliseconds": 2478.0665,
+          "status": "passed"
+        },
+        {
+          "title": "self approval, cross-company access, changed binding and revoked stage member are rejected",
+          "milliseconds": 3023.557,
+          "status": "passed"
+        },
+        {
+          "title": "foreman nodes require every requested calendar date again at decision, including non-working gaps",
+          "milliseconds": 1733.5935,
+          "status": "passed"
+        },
+        {
+          "title": "configuration and calendar obey private projections; inbox follows the current workflow stage",
+          "milliseconds": 1953.9784,
+          "status": "passed"
+        },
+        {
+          "title": "monthly accrual needs confirmed employment and excludes partial, ended and interrupted months",
+          "milliseconds": 1990.5115,
+          "status": "passed"
+        },
+        {
+          "title": "annual zero grant is recorded once and policy publication cannot retroactively regrant",
+          "milliseconds": 1643.9303,
+          "status": "passed"
+        },
+        {
+          "title": "pending request survives later policy publication and applies its frozen duration and unit",
+          "milliseconds": 1799.6841,
+          "status": "passed"
+        },
+        {
+          "title": "negative-balance policy is explicit; ordinary adjustment cannot consume reserved leave",
+          "milliseconds": 2951.9044,
+          "status": "passed"
+        },
+        {
+          "title": "explicit any/all approver lists cannot silently shrink after revocation or include the applicant",
+          "milliseconds": 3728.5415,
+          "status": "passed"
+        },
+        {
+          "title": "old companies accept explicit day units and old requests stay legacy after policy publication",
+          "milliseconds": 1527.8276,
+          "status": "passed"
+        },
+        {
+          "title": "24:00 ends a same-day interval and a 31-day request stays inside D1 parameter limits",
+          "milliseconds": 1976.5843,
+          "status": "passed"
+        },
+        {
+          "title": "completed reviewer history stays readable and the same reviewer receives a fresh next-stage inbox item",
+          "milliseconds": 2591.6104,
+          "status": "passed"
+        },
+        {
+          "title": "management HTTP enforces session/CSRF/company boundaries and localizes preview blockers",
+          "milliseconds": 7375.4665,
+          "status": "passed"
+        },
+        {
+          "title": "finance cannot bypass private leave balances or reasons through workspace audit and timeline",
+          "milliseconds": 2199.8098,
+          "status": "passed"
+        },
+        {
+          "title": "an employment change between monthly planning and atomic application cannot over-accrue",
+          "milliseconds": 1184.8888,
+          "status": "passed"
+        },
+        {
+          "title": "annual accrual follows the company year at the UTC year boundary",
+          "milliseconds": 1262.8552,
+          "status": "passed"
+        }
+      ]
+    },
+    "legacy-marker-sqlite.txt": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance",
+          "milliseconds": 663.1005,
+          "status": "passed"
+        },
+        {
+          "title": "an employment change between monthly planning and atomic application cannot over-accrue",
+          "milliseconds": 313.7136,
+          "status": "passed"
+        }
+      ]
+    },
+    "legacy-marker-d1.txt": {
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance",
+          "milliseconds": 3683.0993,
+          "status": "passed"
+        },
+        {
+          "title": "an employment change between monthly planning and atomic application cannot over-accrue",
+          "milliseconds": 1678.2083,
+          "status": "passed"
+        }
+      ]
+    },
+    "legacy-closed-atomic-d1.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance",
+          "milliseconds": 2621.4497,
+          "status": "passed"
+        }
+      ]
+    },
+    "service-sqlite-first.txt": {
+      "tests": 7,
+      "pass": 0,
+      "fail": 7,
+      "skipped": 0,
+      "cases": []
+    },
+    "service-sqlite-ed01.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance",
+          "milliseconds": 403.4364,
+          "status": "passed"
+        }
+      ]
+    },
+    "isolation-guard-probe.txt": {
+      "cases": []
+    },
+    "automatic-capacity-d1-first.txt": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "cases": []
+    },
+    "automatic-capacity-d1-second.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "EDCAP01 real service posts all 2,399 complete monthly periods atomically and replays without extra grants",
+          "milliseconds": 3115.2411,
+          "status": "passed"
+        }
+      ]
+    },
+    "automatic-capacity-sqlite-second.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "EDCAP01 real service posts all 2,399 complete monthly periods atomically and replays without extra grants",
+          "milliseconds": 3755.1774,
+          "status": "passed"
+        }
+      ]
+    },
+    "invariants-second.txt": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "EDI01 separate preview fingerprints competing for the same remaining funding commit one reservation with replayable ledger",
+          "milliseconds": 369.8244,
+          "status": "passed"
+        },
+        {
+          "title": "EDI02 unknown-response replay preserves original result after full use while altered payload cannot write another event",
+          "milliseconds": 303.5004,
+          "status": "passed"
+        },
+        {
+          "title": "EDI03 passed expiry refunds to original lot expired bucket and inactive employee retains approved-leave history",
+          "milliseconds": 324.8264,
+          "status": "passed"
+        },
+        {
+          "title": "EDI04 existing annual cycle retains its original cap when another policy revision grants more",
+          "milliseconds": 340.0129,
+          "status": "passed"
+        },
+        {
+          "title": "EDI05 permanent legacy closure removes phantom next-year accrual in read projections and retains old used values",
+          "milliseconds": 262.8787,
+          "status": "passed"
+        },
+        {
+          "title": "EDI06 a policy cannot swap annual and monthly claim namespaces on the same key",
+          "milliseconds": 204.2344,
+          "status": "passed"
+        }
+      ]
+    },
+    "invariants-d1-first.txt": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "EDI01 separate preview fingerprints competing for the same remaining funding commit one reservation with replayable ledger",
+          "milliseconds": 2598.5938,
+          "status": "passed"
+        },
+        {
+          "title": "EDI02 unknown-response replay preserves original result after full use while altered payload cannot write another event",
+          "milliseconds": 1986.8704,
+          "status": "passed"
+        },
+        {
+          "title": "EDI03 passed expiry refunds to original lot expired bucket and inactive employee retains approved-leave history",
+          "milliseconds": 2122.3141,
+          "status": "passed"
+        },
+        {
+          "title": "EDI04 existing annual cycle retains its original cap when another policy revision grants more",
+          "milliseconds": 2184.3344,
+          "status": "passed"
+        },
+        {
+          "title": "EDI05 permanent legacy closure removes phantom next-year accrual in read projections and retains old used values",
+          "milliseconds": 1537.2737,
+          "status": "passed"
+        },
+        {
+          "title": "EDI06 a policy cannot swap annual and monthly claim namespaces on the same key",
+          "milliseconds": 830.5139,
+          "status": "passed"
+        }
+      ]
+    },
+    "migration-sqlite-second.txt": {
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "skipped": 0,
+      "cases": []
+    },
+    "migration-sqlite-third.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "C3D migration preserves all legacy columns and FK history, rolls back on failure, and enforces funding invariants",
+          "milliseconds": 2544.8427,
+          "status": "passed"
+        }
+      ]
+    },
+    "migration-d1-first.txt": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "title": "C3D migration preserves all legacy columns and FK history, rolls back on failure, and enforces funding invariants",
+          "milliseconds": 20399.8395,
+          "status": "passed"
+        }
+      ]
+    },
+    "backend-tsc-seventh.txt": {
+      "cases": []
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-sqlite-sixth.txt",
+      "sha256": "dd1a68fbec5c481ee0970c7692a6f033962262256537ddb758b2fa5560bf6f53",
+      "bytes": 2559
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-d1-final.txt",
+      "sha256": "c351f9e77280327579c2aa4f6c39c5158d89b8fa14f22a01da48dd5e9d108da5",
+      "bytes": 2578
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-d1-final-metrics.json",
+      "sha256": "44c91e7a2813d27c20a3037f308b020163fbe9f44a60f3ba50eb15cb958cebf7",
+      "bytes": 1421
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-d1-projection-final.txt",
+      "sha256": "67c9d49602fcdcb0a282243c91bdd54a93b2bafab5ea286ba2f4c3931d31c958",
+      "bytes": 2717
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-d1-projection-final-metrics.json",
+      "sha256": "44c91e7a2813d27c20a3037f308b020163fbe9f44a60f3ba50eb15cb958cebf7",
+      "bytes": 1421
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/projection-sqlite-first.txt",
+      "sha256": "eec2c992dd6c18cfde7295ce3c2d959a48993ffcd6777a57412ab6934dfe7415",
+      "bytes": 256
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/projection-d1-first.txt",
+      "sha256": "94ca34dfa042e9a53a198aa7a1f781b8a23fbfbb72fcad72f3947f00df122d17",
+      "bytes": 257
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/backend-tsc-projection.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-d1-second.txt",
+      "sha256": "45068307298c368ab616a69f2f40cc5465de734fd29d59886d543e5289af36d7",
+      "bytes": 2580
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/affected-leave-d1-first.txt",
+      "sha256": "f29177001fb6747f847a2359562178a44b6c2ef3217f6a8744ce9215a82863a3",
+      "bytes": 5829
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/affected-managed-leave-d1-final.txt",
+      "sha256": "40ae1a5b9656ad50d4216cc881e771eca29c94c13f18e1f2498cb229fddcc58e",
+      "bytes": 2345
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/legacy-marker-sqlite.txt",
+      "sha256": "fd73e28938d032c96ec28d76259c959768953340e9bfe184a4a1cc3a6b6a8aa1",
+      "bytes": 369
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/legacy-marker-d1.txt",
+      "sha256": "21f738973d2d465c4cd45dc3f4ea5c91233e33e66062893b554a905c946d0255",
+      "bytes": 371
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/legacy-closed-atomic-d1.txt",
+      "sha256": "2c53c34ecadb24aa810ce6e03964f223495b80f27af372b05cb5b110a290df86",
+      "bytes": 264
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-sqlite-first.txt",
+      "sha256": "04e6030255f270aec98f2b1465a8c24df1d198709fa7c67a5b263d2f6e50da4b",
+      "bytes": 38260
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/service-sqlite-ed01.txt",
+      "sha256": "294b061477990dfb0e2f31e0b9ac7cee8e195913997125ea23633be9af6f6276",
+      "bytes": 251
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/isolation-guard-probe.txt",
+      "sha256": "40168be6dc5530d95f8dd6ebf59eebf81305fc99483da35a615629726146cf66",
+      "bytes": 253
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/automatic-capacity-d1-first.txt",
+      "sha256": "cdd5b253b34d1445b8d4f46c81a51950a2eed52c290cb86e40bcc071a980a032",
+      "bytes": 3103
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/automatic-capacity-d1-first-metrics.json",
+      "sha256": "f67558a8e7038454f289d877f1d758eacd8b363bafad0f758043f538c55aca59",
+      "bytes": 453
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/automatic-capacity-d1-second.txt",
+      "sha256": "f3e9b4cdd0a38504f807c2b1d914a136017c90a9421f77ca0434aa572e3bf1e5",
+      "bytes": 755
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/automatic-capacity-d1-second.json",
+      "sha256": "4c34945c72c7b71e0187f00c10396bb157cc5e15d5ea0745e0fc6de80ba16aca",
+      "bytes": 605
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/automatic-capacity-d1-second-metrics.json",
+      "sha256": "e04617fb5112b93c64cc112ccfeee8c3ddc970854cf46995a9271b529e7c3c09",
+      "bytes": 1632
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/automatic-capacity-sqlite-second.txt",
+      "sha256": "241e8476da6876413727a858c646883d97a78c399f54003fc1d4fc9ac8c18ac0",
+      "bytes": 751
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/automatic-capacity-sqlite-second.json",
+      "sha256": "ec4479e6a052295deb33c7613216fd89c93ed07bb21fbe03247aee9f9481592b",
+      "bytes": 601
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/invariants-second.txt",
+      "sha256": "172467ff53f1b50c669e275299f436936ae6dee17dc7d259680b7b87d7245772",
+      "bytes": 871
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/invariants-d1-first.txt",
+      "sha256": "beae274b3e8eb28ea2932e7f8336537d1f5964b5201cb10d9d1a299af138735f",
+      "bytes": 877
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/migration-sqlite-second.txt",
+      "sha256": "e3c3405e5e3b752f8c5a723699ab1f5299068119abbd2a602f602e2481ce0885",
+      "bytes": 3285
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/migration-sqlite-third.txt",
+      "sha256": "ddc600dc20126b923696b88bc35b3c36ab6c5701bd258c8af5d169cae4e714fc",
+      "bytes": 1701
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/migration-d1-first.txt",
+      "sha256": "9031576292ec896cdda5a44839dcd353c92f7d9fe97b4a371049d395eb61cfc6",
+      "bytes": 1706
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/migration-sqlite-third.json",
+      "sha256": "b0589399223da50f1f82515dfc8eeae78e0dbeb14c4653cbe20f2912f1bd474a",
+      "bytes": 1633
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/migration-d1-first.json",
+      "sha256": "cbe4baaf2e09dd4f4b74a9b18722a54830250b10f5119272f77b9aa6672d3269",
+      "bytes": 1636
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/backend-tsc-seventh.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-sqlite-first.txt",
+      "sha256": "f6a15a76d7d90354e69ad1b2caf5bba0f8a547e344e9cd273959a59a223262a3",
+      "bytes": 1101
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-sqlite-first.json",
+      "sha256": "0f32740a3addb9479e087433cca7ea31f9c1402a6aadc066dc90d5e2a63c8534",
+      "bytes": 990
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-sqlite-first-metrics.json",
+      "sha256": "abc81fa8d37f3cc6d79bc1be59da9c90bb841d755710d94fe4eb067df677a685",
+      "bytes": 152
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-d1-first.txt",
+      "sha256": "34f0288b2850153556241f43f3440d52fad6373d5c46c322bf0a1c6bbeb6fa03",
+      "bytes": 1110
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-d1-first.json",
+      "sha256": "c559dcef664d792a8be6f1032e856425e1756266dc56135a2996d81c825854b3",
+      "bytes": 997
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-d1-first-metrics.json",
+      "sha256": "d6f526c454ae548e246166ff62d47ff75345144356df520c902b82cb2541a983",
+      "bytes": 1346
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-probe.ts.txt",
+      "sha256": "723189a14edd8a8641b936a2621ffdb9bc6541428180189773e935259c532dd1",
+      "bytes": 9824
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-sqlite-second.txt",
+      "sha256": "9d149ba64e7f912347fe3aef49d83e7657c7fbc432544f625b555d6b17d3928c",
+      "bytes": 1101
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-sqlite-second.json",
+      "sha256": "0ca61537f9ce2566904669d0f99a2a2743024f42e8f0491cd25548182250aa97",
+      "bytes": 990
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-sqlite-second-metrics.json",
+      "sha256": "abc81fa8d37f3cc6d79bc1be59da9c90bb841d755710d94fe4eb067df677a685",
+      "bytes": 152
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-d1-second.txt",
+      "sha256": "afb19683d5251fd2d5db21fdce584428b9c65f55ddb8b805b8af6dc9d6390554",
+      "bytes": 1110
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-d1-second.json",
+      "sha256": "c7cb42d11bc5e7e2f8c97ff323f4bca07a4cdb16a8498789b35de427e720b2e3",
+      "bytes": 997
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-d1-second-metrics.json",
+      "sha256": "d6f526c454ae548e246166ff62d47ff75345144356df520c902b82cb2541a983",
+      "bytes": 1346
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/backend-tsc-capacity-probe.txt",
+      "sha256": "a0d30ecd7f4c0e713bfe1aaa0297e04408fc4253dbddc76d8471c2ad850f40b8",
+      "bytes": 236
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/backend-tsc-capacity-probe-final.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-probe-second.ts.txt",
+      "sha256": "2ce275effd08265e5c66fede975aaf2bc90438d83370f92ccce47b92fe2ad444",
+      "bytes": 9998
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-proxy-c5.cjs.txt",
+      "sha256": "4ce86e80c8d4b2469a5296fea5c9d693179a087f1127d70064599ad750bff154",
+      "bytes": 8198
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-proxy-c5.ndjson",
+      "sha256": "69625cbe449f1086cead2e97db03c0947af374828d059550c75b4116d1f2519a",
+      "bytes": 2307
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/verify-web-entitlement-recovery-c5.py.txt",
+      "sha256": "8a695af18f9873ef3f8ec3b8f1c99b162384a175b1c8fedda9d296130599dbed",
+      "bytes": 6033
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-proof-c5-final.json",
+      "sha256": "e3fc6fb832c193d6b225c63b70d59b7b79c446f800736102911ff7c99b6b0db6",
+      "bytes": 1826
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-c5-results.json",
+      "sha256": "990ed959612cd24ed608bef772666ed6c477d323c9260245267d297e2c094b8f",
+      "bytes": 2028
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-proxy-c4.cjs.txt",
+      "sha256": "3cc51dd76803c0b255a97b92184daba0b93b2a07a1fac27a26aa7a04f51ae187",
+      "bytes": 8339
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-proxy-c4.ndjson",
+      "sha256": "d09a3378a9e14c3413b64e7d9318733093491efa6d6d3ae48dd14bf7e8f269c3",
+      "bytes": 1751
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/verify-web-entitlement-recovery-c4.py.txt",
+      "sha256": "9fc33ca7f3689b9c83deb5e209a6f3ece84824fe4a21c8c6ebf4f69c83cb2856",
+      "bytes": 5888
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-proof-c4-final-failed-recovery.json",
+      "sha256": "e980b81774bfbd8041c6dc22a92b07270de16d5a36466195196d5c2b6559ae58",
+      "bytes": 1708
+    },
+    {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/web-entitlement-recovery-c4-results.json",
+      "sha256": "425106aa25eaa8066eed2abd4c025ee173e509e2cf1df23b16bf31c9bfcdaaf4",
+      "bytes": 1910
+    }
+  ],
+  "sourceManifest": {
+    "path": "docs/hr-m2c3d-2026-10-28/backend/source-review-manifest.json",
+    "sha256": "fb29dfc1100c0a4066bff68b17f53deac100bf41bcf6e4cf8b3f273db9a3cd3f",
+    "bytes": 13712
+  },
+  "archiveScript": {
+    "path": "docs/hr-m2c3d-2026-10-28/backend/archive-backend.py.txt",
+    "sha256": "614c3bd795fa59e60e3c97eeee2822f63658be243314cb0cf44d50bf3a795711",
+    "bytes": 10564
+  },
+  "currentTestSource": {
+    "path": "tests/hr-leave-entitlements.test.ts",
+    "sha256": "ee1773f3379180a58302ffb2b134248ccee7a1c3f12c0309ec324983edf33368",
+    "bytes": 48275
+  },
+  "executedSourceBoundary": "Final service-d1-projection-final runs ED01-ED20 after the actual Android UI exposed a missing M1 revocation projection. Its service checks are not HTTP or device evidence. Earlier service-d1-final is pre-projection 19/19; SQLite ED20 passes separately, full final SQLite belongs to root validation.",
+  "commands": {
+    "mainSQLite": "npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-entitlements.test.ts",
+    "mainD1": "HR_ROSTER_INTEGRATION_D1=1 HR_ROSTER_METRICS_PATH=work/m2c3d/service-d1-projection-final-metrics.json npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-entitlements.test.ts",
+    "affectedD1": "HR_LEAVE_MANAGEMENT_D1=1 HR_LEAVE_D1=1 HR_CONFLICT_D1=1 npx --yes pnpm@10.20.0 exec tsx --test --test-concurrency=1 tests/hr-leave-management.test.ts tests/hr-leave.test.ts tests/hr-leave-attendance.test.ts",
+    "managedD1Final": "HR_LEAVE_MANAGEMENT_D1=1 npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-management.test.ts",
+    "maximumD1": "HR_ROSTER_INTEGRATION_D1=1 HR_ENTITLEMENT_CAPACITY=1 npx --yes pnpm@10.20.0 exec tsx --test tests/hr-leave-entitlements-capacity.test.ts",
+    "typecheck": "npx --yes pnpm@10.20.0 exec tsc --noEmit"
+  },
+  "isolationIncident": {
+    "description": "Initial static imports loaded the development database before fixture isolation. Seven synthetic companies, 28 synthetic users and 14 people were created. The first seven tests failed; these are not passing isolated evidence.",
+    "repair": "Business imports moved after isolated fixture; shared fixture now checks exact temporary database URL and provider before any database/write access. Root handled backup and exact synthetic cleanup.",
+    "rootCleanupEvidence": {
+      "path": "work/m2c3d/cleanup-test-isolation-result.json",
+      "sha256": "081f086455c77229795aaf21d598ba23f11021acb97586419d3988339b9141f2",
+      "bytes": 22066
+    },
+    "noPrivateIdsPublished": true
+  },
+  "limits": [
+    "250 relevant lots and 500 allocation entries are operation budgets, not lifetime account limits.",
+    "Maintenance requires the whole selected annual set and blocks an oversized annual set; it does not reset the cap in chunks.",
+    "PH Observance/personal substituted holiday dates and payroll adoption remain distinct future work.",
+    "Local D1 metrics exclude HTTP authentication and are not production CPU or deployment evidence."
+  ],
+  "metadataRefreshedAt": "2026-10-27T19:22:07.310148+00:00",
+  "refreshScript": {
+    "path": "docs/hr-m2c3d-2026-10-28/backend/refresh-backend-hashes.py.txt",
+    "sha256": "10385ce2d1e868c5e51559852298c71c749e88e49f406861253f6c792d5bf103",
+    "bytes": 2726
+  },
+  "httpProjection": {
+    "candidate": "candidate4",
+    "artifactManifest": "c5cf286664144a3343ae149f46a4cc359767e58b8b70cf80e2e77e4ba701b26b",
+    "passed": 5,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "P01 actual Android exact M1 row exposes the current revocation entry",
+        "passed": true
+      },
+      {
+        "name": "P02 actual paginated exact query preserves the same flags and minimal summary",
+        "passed": true
+      },
+      {
+        "name": "P03 HTTP company boundary does not disclose the foreign leave or its revocation",
+        "passed": true
+      },
+      {
+        "name": "P04 unauthenticated and unbound finance reads are rejected",
+        "passed": true
+      },
+      {
+        "name": "P05 prior HTTP-revoked original retains a readable minimal history link and no request entry",
+        "passed": true
+      }
+    ],
+    "evidence": [
+      {
+        "path": "docs/hr-m2c3d-2026-10-28/backend/http-revocation-projection-candidate4-approved.txt",
+        "sha256": "9e694e0773a843ee290ea0e8db3fd72c6515df77d56134fbc70c297d522a5500",
+        "bytes": 508
+      },
+      {
+        "path": "docs/hr-m2c3d-2026-10-28/backend/http-revocation-projection-candidate4-approved.json",
+        "sha256": "ed8b9853272fa0f1f33707e8fd521be2c4d1002c037ab870ec4249ca9a904619",
+        "bytes": 2186
+      }
+    ],
+    "script": {
+      "path": "docs/hr-m2c3d-2026-10-28/backend/http-revocation-projection.mjs.txt",
+      "sha256": "47ac6251d935852ab67ab00c267cf404c11d85160b2678f75826e65be6c24d26",
+      "bytes": 5793
+    },
+    "command": "node work/m2c3d/http-revocation-projection.mjs candidate4 approved",
+    "limitations": "Actual authenticated HTTP GET only on existing synthetic fixtures. No fixture writes; no claim that these GETs prove Android UI or pending-state interaction. Android separately verifies pending immediately after its native request."
+  },
+  "maintenanceCapacity": {
+    "case": "EDCAP02",
+    "independentWorkProbe": true,
+    "sqlite": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "localD1": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "notAddedToFrozenSuiteCount": true,
+    "source": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-probe-second.ts.txt",
+    "commands": {
+      "sqlite": "HR_MAINTENANCE_REPORT=work/m2c3d/maintenance-capacity-sqlite-second.json HR_ROSTER_METRICS_PATH=work/m2c3d/maintenance-capacity-sqlite-second-metrics.json npx --yes pnpm@10.20.0 exec tsx --test work/m2c3d/maintenance-capacity-probe.ts",
+      "d1": "HR_ROSTER_INTEGRATION_D1=1 HR_MAINTENANCE_REPORT=work/m2c3d/maintenance-capacity-d1-second.json HR_ROSTER_METRICS_PATH=work/m2c3d/maintenance-capacity-d1-second-metrics.json npx --yes pnpm@10.20.0 exec tsx --test work/m2c3d/maintenance-capacity-probe.ts"
+    },
+    "scope": "One real grant then explicit SQL expansion of 249 valid lots and corresponding grant events. Date fixed to 2027-01-15. Actual maintenance preview/apply/replay. No production/HTTP performance claim.",
+    "firstSource": "docs/hr-m2c3d-2026-10-28/backend/maintenance-capacity-probe.ts.txt",
+    "finalRound": "second",
+    "scriptCorrection": "First business probe passed both databases, but full tsc found work-script reportPath string|undefined. Second script adds explicit pre-write reportPath check, reruns both unchanged business paths and tsc exit0. First script bytes and successful results are preserved."
+  },
+  "webRecovery": {
+    "nodeTestCountAdded": 0,
+    "method": "Actual UI through exact one-shot loopback proxy and query-only SQLite proof; no synthetic HTTP403",
+    "c4": "failed client recovery after actual403/restoration; single-credit proof passed but no unchanged POST replay",
+    "c5": "passed actual UI combined recovery; two POSTs same key/body/result and single grant/claim/event/receipt/audit",
+    "manifests": [
+      "web-entitlement-recovery-c4-results.json",
+      "web-entitlement-recovery-c5-results.json"
+    ],
+    "rawExecutedScriptsArchivedAsText": true
+  }
+}

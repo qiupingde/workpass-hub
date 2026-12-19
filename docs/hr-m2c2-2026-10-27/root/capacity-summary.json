@@ -1,0 +1,58 @@
+{
+  "provider": "local-workerd-d1",
+  "scope": "Actual service calls; excludes HTTP authentication and production latency/CPU guarantees.",
+  "scenarios": [
+    {
+      "label": "create-5000-person-days",
+      "calls": 10,
+      "batches": 1,
+      "statements": 113,
+      "maxStatementsPerBatch": 104,
+      "maxSqlBytes": 3091,
+      "maxBindingsPerStatement": 27,
+      "maxBoundValueBytes": 59501,
+      "totalBoundBytes": 3534583,
+      "failedCalls": 0
+    },
+    {
+      "label": "publish-5c496b3c-0f4e-4b49-9122-66c9bfc99999",
+      "calls": 16,
+      "batches": 1,
+      "statements": 225,
+      "maxStatementsPerBatch": 210,
+      "maxSqlBytes": 3091,
+      "maxBindingsPerStatement": 12,
+      "maxBoundValueBytes": 310001,
+      "totalBoundBytes": 2415703,
+      "failedCalls": 0
+    },
+    {
+      "label": "withdraw-draft-5000-person-days",
+      "calls": 14,
+      "batches": 1,
+      "statements": 117,
+      "maxStatementsPerBatch": 104,
+      "maxSqlBytes": 3091,
+      "maxBindingsPerStatement": 27,
+      "maxBoundValueBytes": 61801,
+      "totalBoundBytes": 4092511,
+      "failedCalls": 0
+    },
+    {
+      "label": "withdraw-publish-5000-concurrent-last-lock",
+      "calls": 32,
+      "batches": 2,
+      "statements": 293,
+      "maxStatementsPerBatch": 258,
+      "maxSqlBytes": 3091,
+      "maxBindingsPerStatement": 12,
+      "maxBoundValueBytes": 310001,
+      "totalBoundBytes": 4057900,
+      "failedCalls": 1
+    }
+  ],
+  "maxCalls": 32,
+  "maxSqlBytes": 3091,
+  "maxBindingsPerStatement": 27,
+  "maxBoundValueBytes": 310001
+}

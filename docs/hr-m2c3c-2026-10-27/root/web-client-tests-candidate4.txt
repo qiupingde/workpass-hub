@@ -1,0 +1,15 @@
+✔ published choice exact reads use the authorized plan item or frozen source without inventing a version (0.9225ms)
+✔ planning writes capture one immutable full JSON payload and allow only dedicated persistent actions (0.2007ms)
+✔ malformed 409/200/503 write responses retain unknown result while a valid business rejection is definitive (14.0501ms)
+✔ only a complete id/version receipt is treated as a committed planning mutation (0.11ms)
+✔ pending planning recovery isolates origin/user/company and expires or rejects oversized inputs (1.4573ms)
+✔ 31-day supervisor selection includes every month including the middle month and rejects invalid dates (0.8195ms)
+✔ fixed selection accepts explicit cross-page IDs or all matching, never duplicate, over-limit, empty explicit or arbitrary modes (0.1766ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.4123

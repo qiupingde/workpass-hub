@@ -1,0 +1,2995 @@
+{
+  "passed": true,
+  "provider": "isolated-local-workerd-d1",
+  "startedAt": "2026-10-27T21:49:22.503Z",
+  "completedAt": "2026-10-27T21:49:32.408Z",
+  "migration": "migrations/d1/0013_payroll_settlement.sql",
+  "migrationSha256": "f369c81933fdc8fb9fbdc3605d9ee22960a74f3248daa2b9a657c16703e28ec8",
+  "statementCount": 26,
+  "scriptSha256": "ca2bda6e93ca098da39aa43a5a85425cf68ad0e4a096d0742177f6f1ee4b4109",
+  "sourceSchema": {
+    "source": "work/m3a/backups/pre0013-candidate1.db",
+    "sourceSha256": "d71863298ec260b4e3600854ba1d5d8b7d1cc00a52ec17c5a524f6bd7eea80e8",
+    "sourceSha256After": "d71863298ec260b4e3600854ba1d5d8b7d1cc00a52ec17c5a524f6bd7eea80e8",
+    "sourceAccess": "SQLite mode=ro + query_only; sqlite_master metadata only",
+    "applicationRowsCopied": 0,
+    "tableCount": 117,
+    "schemaObjects": 313,
+    "schemaMetadataSha256": "5da425911cbc6d146965ee44171546db46ec701caa6f85591efa38a5b6f4d2f1",
+    "schemaOnlySha256": "07356aa2dd9c04d85c99c915140fb9969a040518913091b2064a95fc45f514a9",
+    "extractScriptSha256": "64f053a7d73081aadf3ba9bcaebbfe8e090e0b347c5d424c4ee9835abc9a2810",
+    "schemaOnlyIntegrity": "ok"
+  },
+  "seed": {
+    "kind": "synthetic direct structural fixture, not business-service/API acceptance",
+    "statements": 13,
+    "rows": 13,
+    "realApplicationRowsCopied": 0
+  },
+  "oldTableCount": 117,
+  "oldColumns": {
+    "account": [
+      "id",
+      "account_id",
+      "provider_id",
+      "user_id",
+      "access_token",
+      "refresh_token",
+      "id_token",
+      "access_token_expires_at",
+      "refresh_token_expires_at",
+      "scope",
+      "password",
+      "created_at",
+      "updated_at"
+    ],
+    "admin_execution": [
+      "id",
+      "user_id",
+      "token_id",
+      "operation",
+      "input_hash",
+      "target_id",
+      "status",
+      "response",
+      "created_at",
+      "completed_at"
+    ],
+    "ai_task": [
+      "id",
+      "user_id",
+      "media_type",
+      "provider",
+      "model",
+      "prompt",
+      "options",
+      "status",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "task_id",
+      "task_info",
+      "task_result",
+      "cost_credits",
+      "scene",
+      "credit_id"
+    ],
+    "apikey": [
+      "id",
+      "user_id",
+      "key_hash",
+      "key_prefix",
+      "key",
+      "title",
+      "status",
+      "last_used_at",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "type",
+      "expires_at"
+    ],
+    "chat": [
+      "id",
+      "user_id",
+      "status",
+      "created_at",
+      "updated_at",
+      "model",
+      "provider",
+      "title",
+      "parts",
+      "metadata",
+      "content"
+    ],
+    "chat_message": [
+      "id",
+      "user_id",
+      "chat_id",
+      "status",
+      "created_at",
+      "updated_at",
+      "role",
+      "parts",
+      "metadata",
+      "model",
+      "provider"
+    ],
+    "config": [
+      "name",
+      "value"
+    ],
+    "credit": [
+      "id",
+      "user_id",
+      "user_email",
+      "order_no",
+      "subscription_no",
+      "transaction_no",
+      "transaction_type",
+      "transaction_scene",
+      "credits",
+      "remaining_credits",
+      "description",
+      "expires_at",
+      "status",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "consumed_detail",
+      "metadata"
+    ],
+    "hr_advance": [
+      "id",
+      "company_id",
+      "person_id",
+      "amount_cents",
+      "allocated_cents",
+      "refunded_cents",
+      "occurred_on",
+      "disbursed_on",
+      "reason",
+      "status",
+      "currency",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_agent_attachment": [
+      "id",
+      "company_id",
+      "conversation_id",
+      "user_id",
+      "permission_key",
+      "filename",
+      "storage_key",
+      "size",
+      "kind",
+      "text",
+      "fields_json",
+      "created_at",
+      "expires_at"
+    ],
+    "hr_agent_conversation": [
+      "id",
+      "company_id",
+      "user_id",
+      "permission_key",
+      "title",
+      "messages_json",
+      "status",
+      "last_request_key",
+      "last_request_hash",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_agent_proposal": [
+      "id",
+      "company_id",
+      "conversation_id",
+      "user_id",
+      "permission_key",
+      "action",
+      "data_json",
+      "preview_json",
+      "status",
+      "result_json",
+      "error",
+      "version",
+      "created_at",
+      "expires_at",
+      "executed_at"
+    ],
+    "hr_agent_settings": [
+      "company_id",
+      "enabled",
+      "source",
+      "protocol",
+      "base_url",
+      "model",
+      "encrypted_key",
+      "version",
+      "updated_by",
+      "updated_at"
+    ],
+    "hr_allocation": [
+      "id",
+      "company_id",
+      "person_id",
+      "advance_id",
+      "payroll_id",
+      "amount_cents",
+      "status",
+      "reversed_at",
+      "reversed_by",
+      "reversal_reason",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_application": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "person_id",
+      "type",
+      "origin",
+      "status",
+      "employer_name",
+      "employer_uen",
+      "reference",
+      "assignee_user_id",
+      "submitted_on",
+      "issued_on",
+      "ipa_expiry",
+      "permit_expiry",
+      "card_received_on",
+      "official_status",
+      "official_checked_at",
+      "notes",
+      "snapshot_json",
+      "created_by"
+    ],
+    "hr_application_snapshot": [
+      "id",
+      "company_id",
+      "application_id",
+      "person_id",
+      "snapshot_json",
+      "created_by",
+      "created_at"
+    ],
+    "hr_assignment": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "person_id",
+      "site_id",
+      "foreman_user_id",
+      "start_on",
+      "end_on",
+      "notes"
+    ],
+    "hr_attendance_attachment": [
+      "id",
+      "company_id",
+      "person_id",
+      "business_date",
+      "uploaded_by",
+      "client_upload_id",
+      "purpose",
+      "filename",
+      "mime",
+      "size",
+      "sha256",
+      "storage_key",
+      "event_id",
+      "correction_id",
+      "version",
+      "created_at"
+    ],
+    "hr_attendance_calculation": [
+      "id",
+      "company_id",
+      "person_id",
+      "business_date",
+      "timezone",
+      "stream_version",
+      "fingerprint",
+      "result_json",
+      "source_json",
+      "created_by",
+      "created_at"
+    ],
+    "hr_attendance_correction": [
+      "id",
+      "company_id",
+      "person_id",
+      "business_date",
+      "timezone",
+      "requested_by",
+      "status",
+      "source_fingerprint",
+      "stream_version",
+      "before_json",
+      "operations_json",
+      "scope_json",
+      "reason",
+      "supersedes_id",
+      "reviewed_by",
+      "reviewed_at",
+      "review_reason",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_attendance_day": [
+      "id",
+      "company_id",
+      "person_id",
+      "business_date",
+      "timezone",
+      "status",
+      "reason",
+      "created_by",
+      "resolution_correction_id",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_attendance_event": [
+      "id",
+      "company_id",
+      "person_id",
+      "actor_id",
+      "installation_id",
+      "client_event_id",
+      "client_session_id",
+      "server_clock_id",
+      "expected_person_id",
+      "kind",
+      "site_id",
+      "source",
+      "device_captured_at",
+      "received_at",
+      "business_date",
+      "timezone",
+      "device_json",
+      "location_json",
+      "evidence_json",
+      "payload_hash",
+      "face_session_id",
+      "legacy_face_punch_id",
+      "correction_id"
+    ],
+    "hr_attendance_event_outcome": [
+      "id",
+      "event_id",
+      "company_id",
+      "person_id",
+      "disposition",
+      "effective_at",
+      "effective_kind",
+      "effective_site_id",
+      "time_authority",
+      "excluded",
+      "clock_session_id",
+      "correction_id",
+      "location_result_json",
+      "reason_codes_json",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_attendance_fence": [
+      "id",
+      "company_id",
+      "site_id",
+      "key",
+      "revision",
+      "status",
+      "is_current",
+      "definition_json",
+      "created_by",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_attendance_stream": [
+      "id",
+      "company_id",
+      "person_id",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_attendance_timesheet_link": [
+      "id",
+      "company_id",
+      "person_id",
+      "calculation_id",
+      "clock_session_id",
+      "source_key",
+      "timesheet_id",
+      "timesheet_version",
+      "created_at"
+    ],
+    "hr_audit_log": [
+      "id",
+      "company_id",
+      "person_id",
+      "entity_type",
+      "entity_id",
+      "action",
+      "actor_user_id",
+      "recorded_at",
+      "before_json",
+      "after_json",
+      "reason",
+      "sensitivity"
+    ],
+    "hr_bank_beneficiary": [
+      "id",
+      "company_id",
+      "person_id",
+      "bank_bic",
+      "account_masked",
+      "details_encrypted",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_bank_export_artifact": [
+      "id",
+      "company_id",
+      "batch_id",
+      "file_name",
+      "mime_type",
+      "format_id",
+      "format_version",
+      "record_count",
+      "total_amount_cents",
+      "checksum",
+      "content_encrypted",
+      "created_at",
+      "created_by",
+      "file_reservation_key"
+    ],
+    "hr_bank_profile": [
+      "id",
+      "company_id",
+      "profile_key",
+      "revision",
+      "is_current",
+      "bank_id",
+      "label",
+      "debit_account_masked",
+      "details_encrypted",
+      "enabled",
+      "company_confirmed",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_clock_session": [
+      "id",
+      "company_id",
+      "person_id",
+      "user_id",
+      "site_id",
+      "started_at",
+      "ended_at",
+      "status",
+      "version"
+    ],
+    "hr_company": [
+      "id",
+      "name",
+      "uen",
+      "cpf_number",
+      "timezone",
+      "currency",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_document": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "person_id",
+      "application_id",
+      "kind",
+      "supersedes_id",
+      "source_type",
+      "source_id",
+      "filename",
+      "mime",
+      "size",
+      "sha256",
+      "storage_key",
+      "expires_on",
+      "created_by"
+    ],
+    "hr_employment": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "person_id",
+      "application_id",
+      "employer_name",
+      "job_title",
+      "start_on",
+      "end_on",
+      "status",
+      "notes"
+    ],
+    "hr_face_profile": [
+      "id",
+      "company_id",
+      "person_id",
+      "user_id",
+      "status",
+      "template_cipher",
+      "review_image_cipher",
+      "model_version",
+      "consent_version",
+      "enrolled_at",
+      "reviewed_by",
+      "reviewed_at",
+      "review_reason",
+      "version"
+    ],
+    "hr_face_punch": [
+      "id",
+      "company_id",
+      "person_id",
+      "user_id",
+      "site_id",
+      "clock_session_id",
+      "verification_session_id",
+      "action",
+      "occurred_at",
+      "score",
+      "liveness_status",
+      "model_version"
+    ],
+    "hr_face_session": [
+      "id",
+      "company_id",
+      "person_id",
+      "user_id",
+      "purpose",
+      "site_id",
+      "profile_version",
+      "status",
+      "created_at",
+      "expires_at",
+      "result_json"
+    ],
+    "hr_holiday_component_election": [
+      "company_id",
+      "person_id",
+      "occurrence_id",
+      "component_key",
+      "version",
+      "kind",
+      "lot_id",
+      "observance_id",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_holiday_occurrence": [
+      "id",
+      "company_id",
+      "original_on",
+      "legacy_anchor_on",
+      "version",
+      "status",
+      "first_calendar_version",
+      "last_calendar_version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_leave_approval_task": [
+      "id",
+      "company_id",
+      "request_id",
+      "step_index",
+      "user_id",
+      "user_name",
+      "selector_kind",
+      "decision",
+      "reason",
+      "decided_at"
+    ],
+    "hr_leave_balance": [
+      "id",
+      "company_id",
+      "person_id",
+      "policy_key",
+      "year",
+      "granted_minutes",
+      "accrued_minutes",
+      "adjusted_minutes",
+      "reserved_minutes",
+      "used_minutes",
+      "accrued_through",
+      "annual_granted",
+      "version",
+      "updated_at",
+      "closed_at",
+      "closed_to_account_id",
+      "closure_snapshot_json"
+    ],
+    "hr_leave_calendar": [
+      "company_id",
+      "definition_json",
+      "version",
+      "updated_at"
+    ],
+    "hr_leave_entitlement_account": [
+      "id",
+      "company_id",
+      "person_id",
+      "policy_key",
+      "unit",
+      "ticks_per_unit",
+      "version",
+      "automatic_grant_start_on",
+      "legacy_policy_key",
+      "legacy_coverage_json",
+      "closure_json",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_leave_entitlement_allocation": [
+      "id",
+      "company_id",
+      "account_id",
+      "lot_id",
+      "request_id",
+      "date",
+      "ticks",
+      "status",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_leave_entitlement_cycle": [
+      "id",
+      "company_id",
+      "account_id",
+      "year",
+      "policy_id",
+      "policy_revision",
+      "carry_rule_json",
+      "version",
+      "status",
+      "eligible_ticks",
+      "carried_ticks",
+      "expired_ticks",
+      "settled_at",
+      "settlement_event_key"
+    ],
+    "hr_leave_entitlement_event": [
+      "id",
+      "company_id",
+      "account_id",
+      "lot_id",
+      "event_key",
+      "kind",
+      "granted_delta",
+      "reserved_delta",
+      "used_delta",
+      "expired_delta",
+      "revoked_delta",
+      "transferred_out_delta",
+      "request_id",
+      "related_event_id",
+      "transfer_id",
+      "description",
+      "reason",
+      "snapshot_json",
+      "actor_id",
+      "created_at"
+    ],
+    "hr_leave_entitlement_lot": [
+      "id",
+      "company_id",
+      "account_id",
+      "person_id",
+      "version",
+      "valid_from",
+      "expires_on",
+      "granted_ticks",
+      "reserved_ticks",
+      "used_ticks",
+      "expired_ticks",
+      "revoked_ticks",
+      "transferred_out_ticks",
+      "status",
+      "parent_lot_id",
+      "carry_generation",
+      "cycle_id",
+      "policy_id",
+      "policy_revision",
+      "source_kind",
+      "source_claim_key",
+      "source_json",
+      "policy_snapshot_json",
+      "applicability_basis",
+      "reason",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_leave_ledger": [
+      "id",
+      "company_id",
+      "balance_id",
+      "event_key",
+      "kind",
+      "minutes",
+      "reason",
+      "request_id",
+      "actor_id",
+      "created_at"
+    ],
+    "hr_leave_managed_request": [
+      "request_id",
+      "company_id",
+      "policy_id",
+      "policy_key",
+      "policy_name",
+      "workflow_id",
+      "balance_id",
+      "funding_kind",
+      "entitlement_account_id",
+      "funding_quantity_ticks",
+      "funding_unit",
+      "funding_scale",
+      "current_step",
+      "step_count",
+      "duration_minutes",
+      "unit",
+      "year",
+      "snapshot_json"
+    ],
+    "hr_leave_policy": [
+      "id",
+      "company_id",
+      "key",
+      "revision",
+      "version",
+      "status",
+      "is_current",
+      "definition_json",
+      "created_at",
+      "updated_at",
+      "created_by",
+      "code"
+    ],
+    "hr_leave_request": [
+      "id",
+      "company_id",
+      "person_id",
+      "user_id",
+      "leave_type",
+      "start_on",
+      "end_on",
+      "reason",
+      "status",
+      "review_reason",
+      "reviewed_by",
+      "reviewed_at",
+      "version",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_leave_revocation": [
+      "id",
+      "company_id",
+      "request_id",
+      "person_id",
+      "request_version",
+      "version",
+      "status",
+      "requested_by",
+      "requested_at",
+      "reason",
+      "reviewed_by",
+      "reviewed_at",
+      "review_reason",
+      "snapshot_json",
+      "refund_json",
+      "updated_at"
+    ],
+    "hr_leave_segment": [
+      "id",
+      "request_id",
+      "company_id",
+      "date",
+      "start_minute",
+      "end_minute",
+      "charge_minutes"
+    ],
+    "hr_leave_workflow": [
+      "id",
+      "company_id",
+      "key",
+      "revision",
+      "version",
+      "status",
+      "is_current",
+      "definition_json",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_membership": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "user_id",
+      "person_id",
+      "role",
+      "active"
+    ],
+    "hr_notification": [
+      "id",
+      "company_id",
+      "user_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "event_key",
+      "permission_key",
+      "kind",
+      "severity",
+      "person_id",
+      "source_type",
+      "source_id",
+      "data_json",
+      "active",
+      "read_at",
+      "acknowledged_at"
+    ],
+    "hr_notification_binding": [
+      "id",
+      "company_id",
+      "user_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "endpoint_id",
+      "channel",
+      "token_hash",
+      "permission_key",
+      "expires_at",
+      "status",
+      "pending_address",
+      "masked"
+    ],
+    "hr_notification_delivery": [
+      "id",
+      "company_id",
+      "user_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "event_key",
+      "endpoint_id",
+      "permission_key",
+      "channel",
+      "kind",
+      "data_json",
+      "status",
+      "reason",
+      "provider_id",
+      "attempts",
+      "next_attempt_at",
+      "lease_until"
+    ],
+    "hr_notification_endpoint": [
+      "id",
+      "company_id",
+      "user_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "channel",
+      "address",
+      "address_hash",
+      "masked",
+      "status",
+      "verified_at",
+      "consent_at"
+    ],
+    "hr_notification_preference": [
+      "id",
+      "company_id",
+      "user_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "data_json"
+    ],
+    "hr_notification_rule": [
+      "id",
+      "company_id",
+      "kind",
+      "data_json",
+      "version",
+      "updated_at"
+    ],
+    "hr_onboarding_draft": [
+      "id",
+      "company_id",
+      "origin",
+      "step",
+      "status",
+      "data_json",
+      "source_file_id",
+      "document_id",
+      "version",
+      "person_id",
+      "application_id",
+      "committed_at",
+      "created_by",
+      "updated_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_onboarding_file": [
+      "id",
+      "company_id",
+      "draft_id",
+      "filename",
+      "mime",
+      "size",
+      "sha256",
+      "storage_key",
+      "kind",
+      "created_by",
+      "created_at"
+    ],
+    "hr_operation_receipt": [
+      "id",
+      "company_id",
+      "actor_id",
+      "request_key",
+      "action",
+      "fingerprint",
+      "result_json",
+      "created_at"
+    ],
+    "hr_payment": [
+      "id",
+      "company_id",
+      "person_id",
+      "advance_id",
+      "payroll_id",
+      "kind",
+      "amount_cents",
+      "currency",
+      "paid_on",
+      "method",
+      "reference",
+      "reason",
+      "status",
+      "reverses_payment_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_payroll": [
+      "id",
+      "company_id",
+      "person_id",
+      "period",
+      "gross_cents",
+      "other_deductions_cents",
+      "allocated_cents",
+      "paid_cents",
+      "currency",
+      "status",
+      "notes",
+      "lines_json",
+      "snapshot_json",
+      "reviewed_by",
+      "reviewed_at",
+      "rule_review_note",
+      "void_reason",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by",
+      "bank_reserved_cents"
+    ],
+    "hr_payroll_payment_batch": [
+      "id",
+      "company_id",
+      "profile_id",
+      "bank_id",
+      "status",
+      "payment_date",
+      "reference",
+      "item_count",
+      "total_amount_cents",
+      "snapshot_encrypted",
+      "submitted_reference",
+      "submission_evidence",
+      "submitted_at",
+      "submitted_by",
+      "cancellation_reason",
+      "cancellation_disposition",
+      "cancellation_evidence",
+      "cancelled_at",
+      "cancelled_by",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_payroll_payment_item": [
+      "id",
+      "company_id",
+      "batch_id",
+      "payroll_id",
+      "person_id",
+      "beneficiary_id",
+      "employee_name",
+      "bank_bic",
+      "account_masked",
+      "amount_cents",
+      "status",
+      "payment_id",
+      "paid_on",
+      "bank_reference",
+      "result_evidence",
+      "reconciled_at",
+      "reconciled_by",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_person": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "personnel_code",
+      "full_name",
+      "nationality",
+      "gender",
+      "dob",
+      "passport_number",
+      "passport_expiry",
+      "fin",
+      "wp_number",
+      "phone",
+      "status",
+      "origin",
+      "occupation",
+      "details_json",
+      "created_by"
+    ],
+    "hr_person_tag": [
+      "id",
+      "company_id",
+      "person_id",
+      "tag_id",
+      "active",
+      "created_at",
+      "updated_at",
+      "created_by",
+      "updated_by"
+    ],
+    "hr_personal_calendar_day_revision": [
+      "company_id",
+      "person_id",
+      "date",
+      "version",
+      "updated_at"
+    ],
+    "hr_personal_holiday_observance": [
+      "id",
+      "company_id",
+      "person_id",
+      "occurrence_id",
+      "original_on",
+      "observed_on",
+      "version",
+      "status",
+      "replaces_id",
+      "replaces_version",
+      "replaced_by_id",
+      "occurrence_version",
+      "calendar_version",
+      "component_key",
+      "component_rule_snapshot_json",
+      "applicability_basis",
+      "management_reason",
+      "employee_note",
+      "confirmed_by",
+      "confirmed_at",
+      "cancelled_by",
+      "cancelled_at",
+      "cancellation_reason",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_planning_profile": [
+      "id",
+      "company_id",
+      "key",
+      "revision",
+      "version",
+      "name",
+      "status",
+      "definition_json",
+      "created_by",
+      "published_by",
+      "created_at",
+      "updated_at",
+      "published_at"
+    ],
+    "hr_planning_qualification": [
+      "id",
+      "company_id",
+      "person_id",
+      "skill_id",
+      "start_on",
+      "end_on",
+      "status",
+      "reason",
+      "version",
+      "confirmed_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_planning_run": [
+      "id",
+      "company_id",
+      "name",
+      "start_on",
+      "end_on",
+      "profile_id",
+      "status",
+      "outcome",
+      "version",
+      "input_revision",
+      "selection_json",
+      "selection_hash",
+      "input_json",
+      "source_json",
+      "result_json",
+      "source_fingerprint",
+      "manifest_hash",
+      "reason",
+      "review_reason",
+      "plan_id",
+      "reviewed_by",
+      "published_by",
+      "created_by",
+      "captured_at",
+      "created_at",
+      "updated_at",
+      "generated_at",
+      "reviewed_at",
+      "published_at"
+    ],
+    "hr_planning_skill": [
+      "id",
+      "company_id",
+      "code",
+      "name",
+      "status",
+      "version",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_record": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "person_id",
+      "application_id",
+      "kind",
+      "title",
+      "reference",
+      "issuer",
+      "start_on",
+      "end_on",
+      "amount_cents",
+      "details_json"
+    ],
+    "hr_schedule_assignment": [
+      "id",
+      "company_id",
+      "person_id",
+      "shift_id",
+      "start_on",
+      "end_on",
+      "status",
+      "version",
+      "replaces_id",
+      "reason",
+      "created_by",
+      "created_at",
+      "updated_at",
+      "origin_plan_item_id"
+    ],
+    "hr_schedule_day_control": [
+      "id",
+      "company_id",
+      "person_id",
+      "business_date",
+      "version",
+      "locked",
+      "reason",
+      "updated_by",
+      "updated_at"
+    ],
+    "hr_schedule_plan": [
+      "id",
+      "company_id",
+      "key",
+      "revision",
+      "version",
+      "input_revision",
+      "kind",
+      "status",
+      "name",
+      "source_kind",
+      "source_id",
+      "source_label",
+      "source_plan_id",
+      "start_on",
+      "end_on",
+      "capture_json",
+      "selection_hash",
+      "captured_at",
+      "template_json",
+      "exclusions_json",
+      "copy_json",
+      "reason",
+      "item_count",
+      "preview_cursor",
+      "manifest_hash",
+      "published_at",
+      "published_by",
+      "created_by",
+      "created_at",
+      "updated_at",
+      "origin_planning_run_id"
+    ],
+    "hr_schedule_plan_item": [
+      "id",
+      "company_id",
+      "plan_id",
+      "person_id",
+      "business_date",
+      "ordinal",
+      "version",
+      "target_json",
+      "override_json",
+      "eligibility_json",
+      "replacements_json",
+      "excluded",
+      "exclusion_reason",
+      "is_day_override",
+      "reason",
+      "lifecycle",
+      "planned_assignment_id",
+      "assignment_id",
+      "replaced_by_item_id",
+      "preview_json",
+      "validation_revision",
+      "updated_at",
+      "planned_site_id",
+      "planning_provenance_json"
+    ],
+    "hr_schedule_shift": [
+      "id",
+      "company_id",
+      "key",
+      "code",
+      "revision",
+      "version",
+      "status",
+      "is_current",
+      "definition_json",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_schedule_snapshot": [
+      "id",
+      "company_id",
+      "person_id",
+      "business_date",
+      "last_date",
+      "assignment_id",
+      "shift_id",
+      "fingerprint",
+      "preview_json",
+      "status",
+      "created_by",
+      "created_at"
+    ],
+    "hr_schedule_team": [
+      "id",
+      "company_id",
+      "code",
+      "name",
+      "status",
+      "version",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_schedule_team_member": [
+      "id",
+      "company_id",
+      "team_id",
+      "person_id",
+      "start_on",
+      "end_on",
+      "status",
+      "version",
+      "reason",
+      "created_by",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_site": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "name",
+      "address",
+      "foreman_user_id",
+      "status"
+    ],
+    "hr_tag": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "name",
+      "name_key",
+      "color",
+      "description",
+      "archived"
+    ],
+    "hr_task": [
+      "id",
+      "company_id",
+      "version",
+      "created_at",
+      "updated_at",
+      "person_id",
+      "application_id",
+      "title",
+      "status",
+      "due_on",
+      "assignee_user_id",
+      "notes",
+      "completed_on"
+    ],
+    "hr_time_batch": [
+      "id",
+      "company_id",
+      "site_id",
+      "date",
+      "created_by",
+      "version",
+      "input_revision",
+      "template_json",
+      "selection_json",
+      "selection_hash",
+      "selected_count",
+      "preview_cursor",
+      "status",
+      "cancel_reason",
+      "created_at",
+      "updated_at"
+    ],
+    "hr_time_batch_item": [
+      "id",
+      "company_id",
+      "batch_id",
+      "person_id",
+      "ordinal",
+      "version",
+      "planned_timesheet_id",
+      "override_json",
+      "excluded",
+      "issues_json",
+      "validation_revision",
+      "target_timesheet_id",
+      "target_timesheet_version",
+      "stage",
+      "updated_at"
+    ],
+    "hr_timeline": [
+      "id",
+      "company_id",
+      "person_id",
+      "category",
+      "event_type",
+      "title",
+      "occurred_on",
+      "source_type",
+      "source_id",
+      "details_json",
+      "sensitivity",
+      "actor_user_id",
+      "created_at"
+    ],
+    "hr_timesheet": [
+      "id",
+      "company_id",
+      "person_id",
+      "site_id",
+      "date",
+      "start_time",
+      "end_time",
+      "break_minutes",
+      "normal_minutes",
+      "ot_minutes",
+      "remark",
+      "source",
+      "status",
+      "submitted_by",
+      "submitted_at",
+      "reviewed_by",
+      "reviewed_at",
+      "review_reason",
+      "version",
+      "created_at",
+      "updated_at",
+      "created_by"
+    ],
+    "hr_work_adjustment_policy": [
+      "id",
+      "company_id",
+      "policy_key",
+      "revision",
+      "version",
+      "status",
+      "effective_from",
+      "effective_until",
+      "deactivated_from",
+      "definition_json",
+      "created_by",
+      "created_at",
+      "published_by",
+      "published_at",
+      "retired_at"
+    ],
+    "hr_work_allowance_policy": [
+      "id",
+      "company_id",
+      "policy_key",
+      "revision",
+      "version",
+      "status",
+      "effective_from",
+      "effective_until",
+      "deactivated_from",
+      "definition_json",
+      "created_by",
+      "created_at",
+      "published_by",
+      "published_at",
+      "retired_at"
+    ],
+    "hr_work_limit_day_revision": [
+      "company_id",
+      "person_id",
+      "date",
+      "revision"
+    ],
+    "hr_work_limit_evaluation": [
+      "id",
+      "company_id",
+      "actor_id",
+      "action",
+      "operation_json",
+      "input_fingerprint",
+      "targets_json",
+      "policy_id",
+      "result_json",
+      "source_json",
+      "source_fingerprint",
+      "created_at"
+    ],
+    "hr_work_limit_exception": [
+      "id",
+      "company_id",
+      "evaluation_id",
+      "version",
+      "status",
+      "requested_by",
+      "reason",
+      "review_reason",
+      "reviewed_by",
+      "created_at",
+      "reviewed_at",
+      "consumed_at",
+      "consumed_request_key"
+    ],
+    "hr_work_limit_policy": [
+      "id",
+      "company_id",
+      "revision",
+      "version",
+      "name",
+      "status",
+      "is_current",
+      "definition_json",
+      "created_by",
+      "created_at",
+      "published_by",
+      "published_at"
+    ],
+    "hr_work_quantity_claim": [
+      "id",
+      "company_id",
+      "person_id",
+      "statement_id",
+      "claim_key",
+      "active",
+      "source_json",
+      "created_at"
+    ],
+    "hr_work_quantity_line": [
+      "id",
+      "company_id",
+      "statement_id",
+      "line_index",
+      "kind",
+      "date",
+      "adjustment_policy_id",
+      "allowance_policy_id",
+      "content_json"
+    ],
+    "hr_work_quantity_statement": [
+      "id",
+      "company_id",
+      "person_id",
+      "start_on",
+      "end_on",
+      "version",
+      "status",
+      "source_fingerprint",
+      "source_json",
+      "result_json",
+      "scope_json",
+      "replaces_id",
+      "replaced_by_id",
+      "reason",
+      "created_by",
+      "created_at",
+      "confirmed_by",
+      "confirmed_at",
+      "updated_at"
+    ],
+    "invite_code": [
+      "id",
+      "code",
+      "max_uses",
+      "used_count",
+      "trial_days",
+      "note",
+      "created_by",
+      "expires_at",
+      "created_at"
+    ],
+    "order": [
+      "id",
+      "order_no",
+      "user_id",
+      "user_email",
+      "status",
+      "amount",
+      "currency",
+      "product_id",
+      "payment_type",
+      "payment_interval",
+      "payment_provider",
+      "payment_session_id",
+      "checkout_info",
+      "checkout_result",
+      "payment_result",
+      "discount_code",
+      "discount_amount",
+      "discount_currency",
+      "payment_email",
+      "payment_amount",
+      "payment_currency",
+      "paid_at",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "description",
+      "product_name",
+      "subscription_id",
+      "subscription_result",
+      "checkout_url",
+      "callback_url",
+      "credits_amount",
+      "credits_valid_days",
+      "plan_name",
+      "payment_product_id",
+      "invoice_id",
+      "invoice_url",
+      "subscription_no",
+      "transaction_id",
+      "payment_user_name",
+      "payment_user_id",
+      "refund_amount",
+      "refunded_at",
+      "refund_result"
+    ],
+    "permission": [
+      "id",
+      "code",
+      "resource",
+      "action",
+      "title",
+      "description",
+      "created_at",
+      "updated_at"
+    ],
+    "post": [
+      "id",
+      "user_id",
+      "parent_id",
+      "slug",
+      "type",
+      "title",
+      "description",
+      "image",
+      "content",
+      "categories",
+      "tags",
+      "author_name",
+      "author_image",
+      "status",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "sort"
+    ],
+    "role": [
+      "id",
+      "name",
+      "title",
+      "description",
+      "status",
+      "created_at",
+      "updated_at",
+      "sort"
+    ],
+    "role_permission": [
+      "id",
+      "role_id",
+      "permission_id",
+      "created_at",
+      "updated_at",
+      "deleted_at"
+    ],
+    "session": [
+      "id",
+      "expires_at",
+      "token",
+      "created_at",
+      "updated_at",
+      "ip_address",
+      "user_agent",
+      "user_id"
+    ],
+    "subscription": [
+      "id",
+      "subscription_no",
+      "user_id",
+      "user_email",
+      "status",
+      "payment_provider",
+      "subscription_id",
+      "subscription_result",
+      "product_id",
+      "description",
+      "amount",
+      "currency",
+      "interval",
+      "interval_count",
+      "trial_period_days",
+      "current_period_start",
+      "current_period_end",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "plan_name",
+      "billing_url",
+      "product_name",
+      "credits_amount",
+      "credits_valid_days",
+      "payment_product_id",
+      "payment_user_id",
+      "canceled_at",
+      "canceled_end_at",
+      "canceled_reason",
+      "canceled_reason_type"
+    ],
+    "taxonomy": [
+      "id",
+      "user_id",
+      "parent_id",
+      "slug",
+      "type",
+      "title",
+      "description",
+      "image",
+      "icon",
+      "status",
+      "created_at",
+      "updated_at",
+      "deleted_at",
+      "sort"
+    ],
+    "ticket": [
+      "id",
+      "user_id",
+      "title",
+      "status",
+      "created_at",
+      "updated_at"
+    ],
+    "ticket_message": [
+      "id",
+      "ticket_id",
+      "user_id",
+      "role",
+      "content",
+      "attachments",
+      "created_at"
+    ],
+    "user": [
+      "id",
+      "name",
+      "email",
+      "email_verified",
+      "image",
+      "created_at",
+      "updated_at",
+      "utm_source",
+      "ip",
+      "locale",
+      "utm_campaign",
+      "utm_term",
+      "utm_medium",
+      "utm_content",
+      "referrer",
+      "country",
+      "type"
+    ],
+    "user_event": [
+      "id",
+      "user_id",
+      "kind",
+      "detail",
+      "source",
+      "created_at"
+    ],
+    "user_invite": [
+      "id",
+      "user_id",
+      "invite_code_id",
+      "activated_at",
+      "trial_ends_at"
+    ],
+    "user_role": [
+      "id",
+      "user_id",
+      "role_id",
+      "created_at",
+      "updated_at",
+      "expires_at"
+    ],
+    "verification": [
+      "id",
+      "identifier",
+      "value",
+      "expires_at",
+      "created_at",
+      "updated_at"
+    ]
+  },
+  "oldColumnsBefore": {
+    "account": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "admin_execution": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai_task": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apikey": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "chat": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "chat_message": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "config": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "credit": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_advance": {
+      "rows": 1,
+      "sha256": "017c6d0c657818445b318a01b51e04acf712a27979d3775747fb99d6e784afac"
+    },
+    "hr_agent_attachment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_conversation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_proposal": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_settings": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_allocation": {
+      "rows": 1,
+      "sha256": "b27b9ae635fd80846440fce456ce41351343ee05a18397c32e4885371ee26e99"
+    },
+    "hr_application": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_application_snapshot": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_assignment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_attachment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_calculation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_correction": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_day": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_event": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_event_outcome": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_fence": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_stream": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_timesheet_link": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_audit_log": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_beneficiary": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_export_artifact": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_profile": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_clock_session": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_company": {
+      "rows": 1,
+      "sha256": "25ac8f070b2bf673cf6b4036eff722d8f71eb5714186bce771196ca7d4d56f67"
+    },
+    "hr_document": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_employment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_face_profile": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_face_punch": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_face_session": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_holiday_component_election": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_holiday_occurrence": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_approval_task": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_balance": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_calendar": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_account": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_allocation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_cycle": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_event": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_lot": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_ledger": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_managed_request": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_request": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_revocation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_segment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_workflow": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_membership": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_binding": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_delivery": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_endpoint": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_preference": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_rule": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_onboarding_draft": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_onboarding_file": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_operation_receipt": {
+      "rows": 1,
+      "sha256": "e6be15344f24ac88c9d2cf6e042c8cb5d7b727770d465adbb9c979450d43e257"
+    },
+    "hr_payment": {
+      "rows": 4,
+      "sha256": "e0fe06ad6f36e87c477ab453fd63a695e42b9311c06d8b378f2728432ccb1286"
+    },
+    "hr_payroll": {
+      "rows": 4,
+      "sha256": "f033e4f7647071e2b60d248b364f4372ad5e197b082717235bbbe1c0b0fe39e0"
+    },
+    "hr_payroll_payment_batch": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_payroll_payment_item": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_person": {
+      "rows": 1,
+      "sha256": "f909279b179e19070cb20b010453b41da5ba1c1a74573b17d4e5f71a396930de"
+    },
+    "hr_person_tag": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_personal_calendar_day_revision": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_personal_holiday_observance": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_profile": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_qualification": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_run": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_skill": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_record": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_assignment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_day_control": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_plan": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_plan_item": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_shift": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_snapshot": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_team": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_team_member": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_site": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_tag": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_task": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_time_batch": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_time_batch_item": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_timeline": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_timesheet": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_adjustment_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_allowance_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_day_revision": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_evaluation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_exception": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_quantity_claim": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_quantity_line": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_quantity_statement": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invite_code": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "order": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "permission": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role_permission": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "session": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "subscription": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "taxonomy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ticket": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ticket_message": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_event": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_invite": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_role": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "oldColumnsAfter": {
+    "account": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "admin_execution": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ai_task": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apikey": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "chat": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "chat_message": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "config": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "credit": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_advance": {
+      "rows": 1,
+      "sha256": "017c6d0c657818445b318a01b51e04acf712a27979d3775747fb99d6e784afac"
+    },
+    "hr_agent_attachment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_conversation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_proposal": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_agent_settings": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_allocation": {
+      "rows": 1,
+      "sha256": "b27b9ae635fd80846440fce456ce41351343ee05a18397c32e4885371ee26e99"
+    },
+    "hr_application": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_application_snapshot": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_assignment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_attachment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_calculation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_correction": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_day": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_event": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_event_outcome": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_fence": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_stream": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_attendance_timesheet_link": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_audit_log": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_beneficiary": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_export_artifact": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_bank_profile": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_clock_session": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_company": {
+      "rows": 1,
+      "sha256": "25ac8f070b2bf673cf6b4036eff722d8f71eb5714186bce771196ca7d4d56f67"
+    },
+    "hr_document": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_employment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_face_profile": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_face_punch": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_face_session": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_holiday_component_election": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_holiday_occurrence": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_approval_task": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_balance": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_calendar": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_account": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_allocation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_cycle": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_event": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_entitlement_lot": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_ledger": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_managed_request": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_request": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_revocation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_segment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_leave_workflow": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_membership": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_binding": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_delivery": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_endpoint": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_preference": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_notification_rule": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_onboarding_draft": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_onboarding_file": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_operation_receipt": {
+      "rows": 1,
+      "sha256": "e6be15344f24ac88c9d2cf6e042c8cb5d7b727770d465adbb9c979450d43e257"
+    },
+    "hr_payment": {
+      "rows": 4,
+      "sha256": "e0fe06ad6f36e87c477ab453fd63a695e42b9311c06d8b378f2728432ccb1286"
+    },
+    "hr_payroll": {
+      "rows": 4,
+      "sha256": "f033e4f7647071e2b60d248b364f4372ad5e197b082717235bbbe1c0b0fe39e0"
+    },
+    "hr_payroll_payment_batch": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_payroll_payment_item": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_person": {
+      "rows": 1,
+      "sha256": "f909279b179e19070cb20b010453b41da5ba1c1a74573b17d4e5f71a396930de"
+    },
+    "hr_person_tag": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_personal_calendar_day_revision": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_personal_holiday_observance": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_profile": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_qualification": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_run": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_planning_skill": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_record": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_assignment": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_day_control": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_plan": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_plan_item": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_shift": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_snapshot": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_team": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_schedule_team_member": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_site": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_tag": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_task": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_time_batch": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_time_batch_item": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_timeline": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_timesheet": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_adjustment_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_allowance_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_day_revision": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_evaluation": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_exception": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_limit_policy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_quantity_claim": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_quantity_line": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hr_work_quantity_statement": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invite_code": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "order": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "permission": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "post": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "role_permission": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "session": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "subscription": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "taxonomy": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ticket": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ticket_message": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_event": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_invite": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "user_role": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "originalColumnValuesUnchanged": true,
+  "failedTailRestoredExactSchemaAndData": true,
+  "repeatRejectedSchemaAndDataUnchanged": true,
+  "oldDuplicatePersonPeriodRowsPreserved": 3,
+  "legacyDefaultRows": [
+    {
+      "id": "payroll-approved-one",
+      "mode": "legacy_manual",
+      "current_calculation_id": null,
+      "period_control_id": null,
+      "replaces_payroll_id": null
+    },
+    {
+      "id": "payroll-approved-two",
+      "mode": "legacy_manual",
+      "current_calculation_id": null,
+      "period_control_id": null,
+      "replaces_payroll_id": null
+    },
+    {
+      "id": "payroll-draft",
+      "mode": "legacy_manual",
+      "current_calculation_id": null,
+      "period_control_id": null,
+      "replaces_payroll_id": null
+    },
+    {
+      "id": "payroll-void",
+      "mode": "legacy_manual",
+      "current_calculation_id": null,
+      "period_control_id": null,
+      "replaces_payroll_id": null
+    }
+  ],
+  "newTables": [
+    "hr_payroll_acknowledgement",
+    "hr_payroll_calculation",
+    "hr_payroll_calculation_line",
+    "hr_payroll_period",
+    "hr_payroll_policy",
+    "hr_payroll_publication",
+    "hr_payroll_source_claim"
+  ],
+  "newTablesAllEmpty": true,
+  "jsonByteChecks": [
+    {
+      "column": "lines_json",
+      "table": "hr_payroll",
+      "id": "payroll-approved-one",
+      "sha256": "f99f0e0ea629f0d0c0d87e8038d140d8a14e35b3e1ada4c06298008d9fefa82e",
+      "bytes": 98
+    },
+    {
+      "column": "snapshot_json",
+      "table": "hr_payroll",
+      "id": "payroll-approved-one",
+      "sha256": "a219a3e9a89f82840c4b8a358d7e1f10a65880bc9e27b431c697d8a287fdce6a",
+      "bytes": 140
+    },
+    {
+      "column": "result_json",
+      "table": "hr_operation_receipt",
+      "id": "receipt",
+      "sha256": "ec7af756180cf9887d8b80955f4ee4dcb3d9f761e2244be56eff482fc5bdec84",
+      "bytes": 95
+    }
+  ],
+  "paymentAndAllocationForeignKeysPreserved": true,
+  "constraintChecks": [
+    {
+      "name": "old-payment-fk",
+      "passed": true
+    },
+    {
+      "name": "old-allocation-fk",
+      "passed": true
+    },
+    {
+      "name": "new-calculation-ref-fk",
+      "passed": true
+    },
+    {
+      "name": "new-period-ref-fk",
+      "passed": true
+    },
+    {
+      "name": "new-mode-check",
+      "passed": true
+    }
+  ],
+  "foreignKeyViolations": 0,
+  "integrity": {
+    "status": "unsupported_by_local_d1_api",
+    "error": "Error: D1_ERROR: not authorized: SQLITE_AUTH",
+    "companion": "After disposing workerd, verify-storage.py checks the isolated persisted SQLite file read-only."
+  },
+  "maxBindingsPerStatement": 19,
+  "metrics": [
+    {
+      "label": "synthetic-seed",
+      "calls": 1,
+      "batches": 1,
+      "statements": 13,
+      "maxStatementsPerBatch": 13,
+      "maxSqlBytes": 338,
+      "maxBindingsPerStatement": 19,
+      "maxBoundValueBytes": 140,
+      "totalBoundBytes": 1542,
+      "failedCalls": 0,
+      "elapsedMs": 51.00240000000031
+    },
+    {
+      "label": "failed-tail-ddl-atomic-rollback",
+      "calls": 1,
+      "batches": 1,
+      "statements": 27,
+      "maxStatementsPerBatch": 27,
+      "maxSqlBytes": 2053,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 1,
+      "elapsedMs": 68.11269999999968
+    },
+    {
+      "label": "successful-26-statement-migration",
+      "calls": 1,
+      "batches": 1,
+      "statements": 26,
+      "maxStatementsPerBatch": 26,
+      "maxSqlBytes": 2053,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 0,
+      "elapsedMs": 55.61880000000019
+    },
+    {
+      "label": "old-payment-fk",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 69,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 1,
+      "elapsedMs": 11.168099999998958
+    },
+    {
+      "label": "old-allocation-fk",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 67,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 1,
+      "elapsedMs": 11.432600000000093
+    },
+    {
+      "label": "new-calculation-ref-fk",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 86,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 1,
+      "elapsedMs": 12.106499999999869
+    },
+    {
+      "label": "new-period-ref-fk",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 81,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 1,
+      "elapsedMs": 9.76260000000002
+    },
+    {
+      "label": "new-mode-check",
+      "calls": 1,
+      "batches": 0,
+      "statements": 1,
+      "maxStatementsPerBatch": 0,
+      "maxSqlBytes": 68,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 1,
+      "elapsedMs": 9.33430000000044
+    },
+    {
+      "label": "repeat-migration-rejected-unchanged",
+      "calls": 1,
+      "batches": 1,
+      "statements": 26,
+      "maxStatementsPerBatch": 26,
+      "maxSqlBytes": 2053,
+      "maxBindingsPerStatement": 0,
+      "maxBoundValueBytes": 0,
+      "totalBoundBytes": 0,
+      "failedCalls": 1,
+      "elapsedMs": 39.38040000000001
+    }
+  ],
+  "counting": "One standalone D1 migration probe; not an additional test in the frozen whole-HR suite."
+}

@@ -1,0 +1,210 @@
+{
+  "capturedAt": "2026-10-27T19:46:44.621186+00:00",
+  "status": "Manual diff and scoped QA review complete; no reachable HIGH/MEDIUM found. Root owns final staged scanner.",
+  "basis": [
+    ".claude/skills/security-scan/SKILL.md",
+    ".claude/skills/security-scan/references/checklist.md"
+  ],
+  "files": [
+    {
+      "path": "mobile/android/README.md",
+      "sha256": "2847e98371c3d16dba5bebed170fd73e196b0d9744dcc9f30c6e43e472caf299",
+      "review": "Documentation describes implemented vs not-yet-live-verified scope and preserves old delivery/evidence.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/build.gradle.kts",
+      "sha256": "e3e17a56f63c16f219aead50a335e9b7bcabedd3b5da1140656c1896b9589c42",
+      "review": "Only application version 0.11.0/code12 changes; no new dependency, signing secret, permission or backup change.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/androidTest/java/com/workpasshub/android/LiveHolidayQaTest.kt",
+      "sha256": "28e43a6cc2467c3435212f08ef1a2d560aef8d9991ebd8e74621926ea3681bf5",
+      "review": "Explicit synthetic local fixture; native UI actions and independent authorized HTTP readback; credentials supplied via ignored host args, never embedded in APK; captures only synthetic business screens and hashes, not credentials. Final click-helper change only scrolls explicitly requested LazyColumn content; fixed-toolbar controls are asserted visible and clicked.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Leave.kt",
+      "sha256": "2c49383a3611cd778967a3ad06a88f9efb76e0c00896b6167fc9a3854de965b5",
+      "review": "Optional new history metadata remains absent for old JSON. Fingerprints transmitted only when seen; requested-day explanation coverage verified. Funding remains independent and no local day/minute conversion added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/LeaveManagement.kt",
+      "sha256": "402fd422ffcd79eb76e2ef42c51a3114f8dc65868b78461a24622cb5875da316",
+      "review": "Optional new history metadata remains absent for old JSON. Fingerprints transmitted only when seen; requested-day explanation coverage verified. Funding remains independent and no local day/minute conversion added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Roster.kt",
+      "sha256": "85867324c43a9060f1ccf350ddb03d0d064c3b1d6b4ce342adf1d556c131a323",
+      "review": "Only optional safe calendar/source metadata added to existing schedule/roster/planning DTOs. No backfill, mutation, permission inference, or change to actual/planned minute totals.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/Scheduling.kt",
+      "sha256": "735d062320b88711fdaa29cdc570bf8d487b09c9d903ef19b4ec547d43bc005c",
+      "review": "Only optional safe calendar/source metadata added to existing schedule/roster/planning DTOs. No backfill, mutation, permission inference, or change to actual/planned minute totals.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/holiday/Holidays.kt",
+      "sha256": "f93a10be3fb71860e3f7cdeabf82f304ec081a6f71c683591aba509874611be5",
+      "review": "Typed own read projections and strict nullable classifications; unknown amounts are never zero. Fixed relative endpoints and encoded query. No management write definitions, arbitrary URL or cross-person list.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/data/planning/Planning.kt",
+      "sha256": "22023575f7d84d5aae4380dbebe4972934cd896a2c6cd9ba2710eeb9734c8707",
+      "review": "Only optional safe calendar/source metadata added to existing schedule/roster/planning DTOs. No backfill, mutation, permission inference, or change to actual/planned minute totals.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveDetails.kt",
+      "sha256": "ab8c6793e34763121ae4e0989f71f93e7b02a501738c3dc8043ed0392d873a17",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveEditor.kt",
+      "sha256": "6eaefccd6f1bad981845a88fd74896b01ea3faae819d805b0550d8433f0294ba",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/LeaveScreen.kt",
+      "sha256": "bebd3c53b94756b098a0ce9413654e646574ebb0f7d9bdf7250b7092909e3e8e",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/ScheduleScreen.kt",
+      "sha256": "97e3a465165da359b302d439d2c8318b011d7e6d0934ff9eff05051c658b06c0",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassApp.kt",
+      "sha256": "6e45e6aa113f8343d5b88f04c30e83fec09ca25af0929257398197018287b900",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/WorkPassViewModel.kt",
+      "sha256": "1b31fc242a6f688459aa165984ddbda306a134936ca64145854f9e96eadb4ce6",
+      "review": "Registers controller in login/company/bootstrap/navigation invalidation. Validates seen preview and exact draft before durable managed submit. No new privileges or client quantity decisions.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/EntitlementController.kt",
+      "sha256": "16d6e34ed688332e2b068c66024c183c33525d5198f874e25b54e6205c361b3a",
+      "review": "All managed leave now uses existing encrypted identity journal with optional funding. Payload carries original previewFingerprint and optional fundingFingerprint exactly once. Original unknown payload is never edited; first known rejection can clear, later replay rejection preserves original; receipt first before retry.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/entitlement/EntitlementScreen.kt",
+      "sha256": "05b70b0e599641b334d1361a80a4393026911efbf657fd406c869f922e685462",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/holiday/HolidayController.kt",
+      "sha256": "15a79ac4fc41ceb96ffe9cb43de4624b1c9cf9ebb8dc53a072beca1592edd3dc",
+      "review": "Personal GET-only current/history/detail. Current server/user/company/member/person/permissions and generation match before updates; every failure clears data, 401 retires session; history does not depend on current days; exact ID is reauthorized. No management query or write.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/holiday/HolidayScreen.kt",
+      "sha256": "3c2aa5a64a2738b906d42455ed64a06d417d5b0740d39fa5798436ccf10ce703",
+      "review": "Plain Compose text; no management reasons/capabilities/actor identities rendered. Own read entry, safe coded errors, current source separate from frozen facts. Component IDs do not turn into navigation or entitlement amount. Main04 changes exactly four Chinese observed-date labels; byte-for-byte replacement proof verifies no English or behavior changes.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/planning/PlanningScreen.kt",
+      "sha256": "b779c1b20bf674a9aa3d2c04c05cf578dfd2c1c4919b50245e8c5ac817a21aff",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/main/java/com/workpasshub/android/ui/roster/RosterScreen.kt",
+      "sha256": "870b074c1979daf73b6daeb28385a25412befabfc1a4135f8fa9633dc54c081d",
+      "review": "Render optional date explanations/source with shared safe labels; source link guarded by own person plus current canOpen then exact GET. Existing approval/entitlement behavior retained; no management write added.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/EntitlementContractTest.kt",
+      "sha256": "cdc5a7cd73191bf9670a193e46bbf52b1560adbd287be8f762400216afc40173",
+      "review": "Synthetic loopback, no external identity or private fixture. Checks nullable conflicts, exact own IDs, server paging, private data removal, identity races, immutable payload/replay and old optional fields.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/app/src/test/java/com/workpasshub/android/HolidayContractTest.kt",
+      "sha256": "dae61191a5ed45b32b0421d20fcc8940ab4584b1ef4698551ebca9e18db09491",
+      "review": "Synthetic loopback, no external identity or private fixture. Checks nullable conflicts, exact own IDs, server paging, private data removal, identity races, immutable payload/replay and old optional fields.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/qa/c3e-drop-response-proxy.cjs",
+      "sha256": "320f1d7b6dd1622524609533fe736061118e152b37b1c23c4e885639b83306f5",
+      "review": "Local QA only: loopback host and bounded ports; original body/key/result hashes only, no payload/Cookie logging; bounded transfer/decompression; script only stops owned proxy/process and finally restores the selected local reverse. No production app import.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/qa/c3e-read-network-proxy.cjs",
+      "sha256": "deb387730ec96f9ec906870fe2176de301d0cb8709e6d420d031a927a7118887",
+      "review": "Local QA only: loopback host and bounded ports; original body/key/result hashes only, no payload/Cookie logging; bounded transfer/decompression; script only stops owned proxy/process and finally restores the selected local reverse. No production app import.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "mobile/android/qa/run-c3e-local.ps1",
+      "sha256": "2ef81f91f0766aafd06cc7dc4108360c97c70cd8975aa3ddfc7b4e38f17f4ed9",
+      "review": "Local QA only: loopback host and bounded ports; original body/key/result hashes only, no payload/Cookie logging; bounded transfer/decompression; script only stops owned proxy/process and finally restores the selected local reverse. No production app import.",
+      "reachableHighMedium": []
+    }
+  ],
+  "scanner": "work/m2c3e/security-worktree-utf8.txt; 101 changed files clean at that scan. Initial system-default GBK scanner run failed to decode a UTF-8 diff; no files/scanner changed; rerun with PYTHONUTF8=1 passed.",
+  "hostHelperFiles": [
+    {
+      "path": "work/m2c3e/android/fixture-lib.mjs",
+      "sha256": "c63e874cc5ccc6c93ee69e8740c060336fc8905ec34f22e7a2c89fb42df2e3ec",
+      "executedArchive": "executed-qa/fixture-lib.mjs.txt",
+      "review": "Fixed loopback3158 and new synthetic company only; exact identity/versions, saved original payloads; no credentials or raw bodies in public logs; restoration only after initially active member and attempted pause.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "work/m2c3e/android/fixture-core.mjs",
+      "sha256": "b31169405ef39f4d723b6d3050979aa81726a30f91a254cd019ee549ec827c03",
+      "executedArchive": "executed-qa/fixture-core.mjs.txt",
+      "review": "Fixed loopback3158 and new synthetic company only; exact identity/versions, saved original payloads; no credentials or raw bodies in public logs; restoration only after initially active member and attempted pause.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "work/m2c3e/android/revoke-control.mjs",
+      "sha256": "40a29a6580946954df210ec19ed7722fda7fed0cde2820733c674466df8ecb08",
+      "executedArchive": "executed-qa/revoke-control.mjs.txt",
+      "review": "Fixed loopback3158 and new synthetic company only; exact identity/versions, saved original payloads; no credentials or raw bodies in public logs; restoration only after initially active member and attempted pause.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "work/m2c3e/android/run-revoke-local.ps1",
+      "sha256": "8eaac0480aec85de099cf94339a9e288259c327e15218f16440f28f68922a5ca",
+      "executedArchive": "executed-qa/run-revoke-local.ps1.txt",
+      "review": "Fixed loopback3158 and new synthetic company only; exact identity/versions, saved original payloads; no credentials or raw bodies in public logs; restoration only after initially active member and attempted pause.",
+      "reachableHighMedium": []
+    },
+    {
+      "path": "work/m2c3e/android/verify-final-readback.mjs",
+      "sha256": "3771388b968136f66f9730b22dd9eb0d71723d84e1aaf3c8928b4337d1eb8f03",
+      "executedArchive": "executed-qa/verify-final-readback.mjs.txt",
+      "review": "Fixed loopback3158 and new synthetic company only; exact identity/versions, saved original payloads; no credentials or raw bodies in public logs; restoration only after initially active member and attempted pause.",
+      "reachableHighMedium": []
+    }
+  ],
+  "finalWordingReview": {
+    "proof": "wording-only-proof.json",
+    "changedRuntimeFiles": 1,
+    "literalReplacements": 4,
+    "newHighMedium": []
+  }
+}

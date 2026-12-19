@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "scannedFiles": 122,
+  "method": [
+    "Exact known private fixture password/email/cookie/token values checked without exporting them",
+    "Configured secret-like local environment values checked without exporting them",
+    "Private-key/API-secret/AWS-key/JWT/literal-bearer patterns checked",
+    "DB/private fixture/environment/private key files excluded"
+  ],
+  "knownPrivateSourcesExamined": 4,
+  "patterns": [
+    "private-key",
+    "api-secret",
+    "aws-access-key",
+    "jwt",
+    "literal-bearer"
+  ],
+  "findings": [],
+  "syntheticFixtures": "Test AUTH_SECRET strings explicitly marked synthetic; SQL-approved time rows are artificial fixtures. No real employee/bank data is included.",
+  "notAClaim": "This scan is scoped to these exported evidence files, not an audit of every repository secret.",
+  "verifiedAt": "2026-10-28T05:30:44.140727+00:00",
+  "includesReportAndFinalFileList": true,
+  "evidenceCopiesHashVerified": 117,
+  "markdownLinksChecked": true,
+  "contentBytesExcludingScanReportAndFileList": 1558709
+}

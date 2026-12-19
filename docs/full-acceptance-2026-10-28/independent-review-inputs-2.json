@@ -1,0 +1,39 @@
+{
+  "reviewedAt": "2026-10-28T08:45:54.289658+00:00",
+  "baseline": "535b65fbfa83ae889a7c6e087ceb1014551af150",
+  "scope": "Additional three-file navigation fix after the first 36-input review; does not replace that manifest.",
+  "method": "Read-only diff/source review and exact static set comparison of eight direct routes plus unchanged WorkLimitLink. No runtime test rerun.",
+  "routeVerification": {
+    "eightDirectRoutes": [
+      "/hr-attendance",
+      "/hr-holiday-observances",
+      "/hr-leave",
+      "/hr-leave-entitlements",
+      "/hr-roster-planning",
+      "/hr-scheduling",
+      "/hr-time-batches",
+      "/hr-work-quantities"
+    ],
+    "sameAsOriginal": true,
+    "ninthEntry": "unchanged WorkLimitLink",
+    "companyIdEncodingPreserved": true,
+    "apiAuthorizationChanged": false
+  },
+  "files": [
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "bytes": 18629,
+      "sha256": "b4618d411a853ceade4151bf8f4f7de0d4953d4cf84b46a13c471e83d3cfd8ca"
+    },
+    {
+      "path": "src/blocks/hr/foreman-navigation.tsx",
+      "bytes": 1687,
+      "sha256": "4e19896a918e82e630749f208d0ecb3dd21b63b0d416f00c508c2adcc572bcc8"
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "bytes": 15173,
+      "sha256": "8e253ee20b4db86c64009f33aa1418c5e3571c287bb69da0b129ccfee4b43f07"
+    }
+  ]
+}

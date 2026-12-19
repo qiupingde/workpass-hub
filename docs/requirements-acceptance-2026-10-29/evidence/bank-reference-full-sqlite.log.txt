@@ -1,0 +1,35 @@
+✔ normalized comparison is tenant scoped, detects mismatches and never changes payment state (7147.7728ms)
+✔ normalized comparison rejects malformed CSV, embedded newlines and excessive rows (2.217ms)
+✔ normalized comparison rejects a damaged snapshot that aliases two instructions to one item (297.7615ms)
+✔ bank exports require explicit authority and encryption without plaintext fallback (83.5517ms)
+✔ profiles and beneficiaries are company scoped, versioned, encrypted and masked; idempotency never leaks account text (249.421ms)
+✔ revoking membership during an encrypted write rolls back the profile, receipt and audit together (45.1628ms)
+✔ only approved SGD payroll and current confirmed profiles are accepted; client cannot pick amounts (357.2874ms)
+✔ freezing reserves exact server remainder and blocks manual payment and payroll void (282.5764ms)
+✔ concurrent batch creation and actual manual payments never overreserve or overpay (348.8227ms)
+✔ concurrent exports create one immutable artifact; re-download uses frozen accounts and never records payment (278.3963ms)
+✔ exported cancellation requires evidence; submitted status is not payment and needs bank cancellation (275.7943ms)
+✔ evidenced item reconciliation posts exactly once, consumes reservations and resists concurrent manual payment (217.7864ms)
+✔ partial reconciliation retains posted ledger items when cancelling only unpaid remainder (281.8227ms)
+✔ correcting an erroneous reconciliation restores in-flight pay and keeps reversal history without permitting another payment (263.5786ms)
+✔ UOB multi-item references are unique and payer file sequence is claimed atomically across batches (313.9283ms)
+✔ a partially cancelled batch can correct and recheck an item while the old file remains quarantined (350.6199ms)
+✔ competing cancellation and first export cannot release payroll and leave an active bank file together (158.7247ms)
+✔ revocation while downloading an encrypted export prevents release of the file (166.9583ms)
+✔ different idempotency keys racing to reconcile one item create exactly one ledger payment (186.4043ms)
+✔ a changed beneficiary account cannot be paid until a different user confirms it (221.2636ms)
+✔ one bank-rejected item is released alone; the paid items and submitted batch stay intact (280.1775ms)
+✔ a bank return reverses only that posted payment and leaves a distinct returned state (220.261ms)
+✔ one bank transaction reference cannot settle items in two different batches (346.6792ms)
+✔ a file downloaded by someone else cannot be self-attested as never submitted (194.0938ms)
+✔ only the downloader may attest that an exported file was never submitted (179.7796ms)
+✔ payroll carrying reimbursement source cannot enter bank or manual payment while allocation is disabled (136.9912ms)
+✔ bank read exposes only the tenant approved payables without any bank configuration or write (172.7472ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25066.4142

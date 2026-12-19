@@ -1,0 +1,5 @@
+2026-11-03 — isolated synthetic SQLite, NODE_ENV=test, roster integration, tenant setting and year candidate test flags enabled.
+HR browser: enable tenant setting, save roster policy draft, publish policy: passed (HTTP 200 each).
+Prerequisites: schedule and published approval workflow created through service; 2026 and 2027 balances of 900 minutes each granted through service.
+Employee and independent HR browser: cross-year preview, submission, approval, revocation request and approval: passed. Preview checks 90 and 360 minutes with 900 available in each year and year-breakdown format header.
+Synthetic loopback environment only. This is one natural-date case, not production readiness or coverage of all setup screens.

@@ -1,0 +1,46 @@
+✔ Singapore business date changes at 16:00 UTC (14.5473ms)
+✔ payment civil date handles DST transitions and a 45-minute time-zone offset (1.8668ms)
+✔ tenant local date controls payment and reversal; invalid zones fail closed but old receipts replay (533.5215ms)
+✔ payment rejects a tenant timezone change between preflight and atomic write (303.9521ms)
+✔ manual payroll payment and reversal reject future business dates while historical receipts still replay (266.5731ms)
+✔ payment creation cannot update a payroll moved to another company after its read (275.9754ms)
+✔ manual payroll payment rejects unsupported or concurrently changed currency without changing cash (244.5699ms)
+✔ manual reversal rejects mismatched or concurrently changed currencies (314.7937ms)
+✔ advance reversal does not silently convert unsupported historic cash (209.1948ms)
+✔ payment reversal rejects wrong beneficiary, parent kind and original pointer, including a concurrent parent change (356.8704ms)
+✔ payment reversal cannot modify a deleted or transferred original after its read (702.6742ms)
+✔ payment reversal rechecks the original date inside the transaction (323.8583ms)
+✔ an advance status cannot fund allocations or refunds without posted cash (258.3814ms)
+✔ concurrent allocation and advance-disbursement reversal cannot both succeed (226.0245ms)
+✔ mismatched cash amount or beneficiary cannot fund an advance (254.4914ms)
+✔ historical advance cash dates must match the full disbursement record (355.1729ms)
+✔ many advances across many payrolls retain reversals and actual partial payments (461.7095ms)
+✔ concurrent allocation, payment retries and reversals cannot overspend (302.1722ms)
+✔ competing payments with different request keys cannot overpay a settlement (178.1034ms)
+✔ advance drafts can be corrected and disbursement reversal blocks settled money (265.3918ms)
+✔ refund, release and void restore balances without deleting history (408.8913ms)
+✔ refunds and reversals cannot precede the cash movement they correct (241.1222ms)
+✔ concurrent refund and disbursement reversal cannot both change the same advance (212.6989ms)
+✔ company, person, role and revoked membership boundaries are enforced (351.9028ms)
+✔ foreman date/site scope, audit history, HR review and daily cap are enforced (322.1319ms)
+✔ concurrent cross-site time entries cannot exceed one day (158.7992ms)
+✔ one worker can move between sites and return the same day; overlapping slots are rejected (249.4178ms)
+✔ manual mobile forms may leave both clock times empty, but cannot save a half-filled interval (152.3966ms)
+✔ concurrent overlapping slots at different sites cannot both commit (131.7013ms)
+✔ only reviewers can void submitted or approved time, and corrections retain audit (184.9584ms)
+✔ salary lines derive totals, edits are draft-only and approval snapshots remain immutable (218.5703ms)
+✔ advance disbursement rejects a partial amount instead of silently posting the whole advance (172.9817ms)
+✔ legacy manual payroll approval is maker-checker: creator, editor, allocator and beneficiary cannot approve (327.6863ms)
+✔ advance approval is independent, frozen, idempotent and required for cash (226.9505ms)
+✔ advance review rejects editors, recipients, unprivileged and cross-tenant users and serializes approvals (487.526ms)
+✔ advance approval rechecks frozen facts and revoked reviewers (265.9396ms)
+✔ reversing a legacy disbursement returns to draft and requires a new review (171.0699ms)
+✔ approved advance cannot be disbursed before its advance date; same day and retry work (200.7673ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23870.667

@@ -1,0 +1,32 @@
+✔ C3D quantities preserve independent minute/day scales and explicit coverage (3.9402ms)
+✔ C3D rejects duplicate dates, fractional half coverage, invalid interval, and excessive spans (14.8718ms)
+✔ C3D FEFO is deterministic, freezes per-date allocations, and never mutates source lots (1.443ms)
+✔ C3D validity is inclusive, expired credits cannot fund a backdated request, and future credits need covered dates (0.6288ms)
+✔ C3D aggregate availability does not erase restrictions on individual request dates (0.3668ms)
+✔ C3D rejects corrupt buckets, mixed units, duplicate keys, and forged charge totals (0.7107ms)
+✔ C3D allocation agrees with independent exhaustive token oracle for 1,458 constrained inventories (73.9273ms)
+✔ C3D original allocation refunds conserve quantity and expire instead of reviving old credits (0.8561ms)
+✔ C3D pending release uses only reserved bucket and inclusive expiry boundary (0.4128ms)
+✔ C3D ordinary expiry preserves reservations and never consumes pending annual settlement (0.97ms)
+✔ C3D annual carry rounds once then caps, preserves reserved rights, and respects generations (0.6556ms)
+✔ C3D carry null/zero cap and disabled policy have distinct explicit meaning (0.4081ms)
+✔ C3D carry agrees with independent integer accumulator oracle for 1,372 split/cap cases (68.3491ms)
+✔ C3D late carry expires in its fixed period without granting a new window (0.4542ms)
+✔ C3D missing/finalized cycles and premature annual settlement are rejected (0.5484ms)
+✔ C3D explicit month expiry handles month end and leap day without timezone arithmetic (0.5837ms)
+✔ C3D annual accrual uses first eligible employment date and no hidden prorating (0.8274ms)
+✔ C3D automatic periods are never repeated after expiry/reversal or policy amount change (0.7693ms)
+✔ C3D zero automatic period is an explicit durable claim without a fake zero lot (0.291ms)
+✔ C3D monthly accrual requires complete ended months and continuous confirmed employment (0.6772ms)
+✔ C3D past-due automatic credits distinguish midyear expiry and year-end cycle (0.4923ms)
+✔ C3D automatic invalid period keys, impossible employment dates, and manual amounts are rejected (0.5669ms)
+✔ C3D bounded operations reject overflow and excess inventory without silent truncation (3.4388ms)
+✔ C3D 200-year monthly boundary remains finite and preserves exact period ordering (36.8648ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 702.9141

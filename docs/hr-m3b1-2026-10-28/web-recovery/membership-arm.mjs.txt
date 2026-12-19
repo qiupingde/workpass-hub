@@ -1,0 +1,14 @@
+// Explicit local stage signal. No HTTP or credentials.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url));
+const mode=process.argv[2];assert.ok(['pause','restore'].includes(mode));
+const records=fs.readFileSync(path.join(dir,'membership.ndjson'),'utf8').trim().split('\n').map(line=>JSON.parse(line));
+assert.ok(records.some(row=>row.event==='membership_session_ready'));
+assert.ok(!records.some(row=>row.event==='membership_session_complete'));
+if(mode==='pause')assert.ok(!records.some(row=>row.event==='membership_change_verified' && row.kind==='pause'));
+else assert.ok(records.some(row=>row.event==='membership_change_verified' && row.kind==='pause'));
+fs.writeFileSync(path.join(dir,`membership-${mode}.arm`),JSON.stringify({companyId:'a8dbbe6b-52bf-465b-8b8f-aa41eea60b69',armedAt:new Date().toISOString()})+'\n',{flag:'wx'});
+console.log(JSON.stringify({mode,stageSignalled:true}));

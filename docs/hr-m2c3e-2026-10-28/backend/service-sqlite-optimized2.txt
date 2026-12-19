@@ -1,0 +1,22 @@
+✔ HE01 legacy dates remain read-only and semantic identity survives occurrence materialization (279.7711ms)
+✔ HE02 missing personal day revision zero is guarded against a concurrent first change (222.3209ms)
+✔ HE03 calendar removal and re-addition retain the original occurrence identity (263.8096ms)
+✔ HE04 confirmation, replacement, cancellation and replay preserve independent authorized history (392.5574ms)
+✔ HE05 all managed leave requires the seen preview after personal changes, even after cancellation (483.5197ms)
+✔ HE06 competing confirmations cannot double select a personal holiday and stale preparation rolls back (313.311ms)
+✔ HE07 tenant, person, manager and current receipt privileges are independently enforced (449.9386ms)
+✔ HE08 impacts count all pages and final guards reject changed or newly added nonblocking drafts (345.4779ms)
+✔ HE09 same-component PH lot and observance are mutually exclusive in both directions (534.9235ms)
+✔ HE10 unconfigured relationship retains the original-date PH claim through move and return (321.6451ms)
+✔ HE11 real overnight approved work uses the personal observed date and whole unchanged rich source (1087.8479ms)
+✔ HE12 source conflicts block confirmation while ordinary unassigned dates remain explicit (255.6622ms)
+✔ HE13 database constraints reject malformed dates and nullable lifecycle bypasses (214.8099ms)
+✔ HE14 legacy calendar omission preserves component while explicit null is deliberate (241.0345ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14879.2258

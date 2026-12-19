@@ -1,0 +1,147 @@
+/** Exact, independently reviewed test-fixture cleanup. Default/--plan is read-only.
+ * --execute requires the SHA256 of the reviewed plan. No ID discovery by name or domain.
+ * Node 24 node:sqlite; no application imports, environment files, or network access.
+ */
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
+import { dirname, isAbsolute, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DatabaseSync } from 'node:sqlite';
+
+const ownFile=fileURLToPath(import.meta.url), workspace=resolve(dirname(ownFile),'../..');
+const dbPath=resolve(workspace,'data/local.db');
+const sourcePath=resolve(workspace,'work/m2c3d/isolation-leak-ids.json');
+const planPath=resolve(workspace,'work/m2c3d/cleanup-test-isolation-plan.json');
+const reportPath=resolve(workspace,'work/m2c3d/cleanup-test-isolation-result.json');
+const backupRoot=resolve(workspace,'work/m2c3d/backups');
+const digest=v=>createHash('sha256').update(v).digest('hex');
+const json=v=>JSON.stringify(v,null,2)+'\n';
+const quote=s=>'"'+String(s).replaceAll('"','""')+'"';
+const sourceBytes=readFileSync(sourcePath), input=JSON.parse(sourceBytes);
+const companyIds=input.companies.map(c=>c.companyId);
+const userIds=input.companies.flatMap(c=>c.members.map(m=>m.user_id));
+const personIds=input.companies.flatMap(c=>c.people.map(p=>p.id));
+for(const [ids,count] of [[companyIds,7],[userIds,28],[personIds,14]]){
+ assert.equal(ids.length,count);assert.equal(new Set(ids).size,count);
+ assert.ok(ids.every(id=>/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(id)));
+}
+const fromMs=Date.parse(input.testApproximateStartUtc),toMs=Date.parse(input.testLogEndUtc);
+assert.ok(Number.isFinite(fromMs)&&Number.isFinite(toMs)&&toMs>fromMs);
+assert.equal(realpathSync(dbPath),dbPath,'Only this exact local database is allowed');
+const args=process.argv.slice(2),execute=args.includes('--execute');
+assert.ok(args.every(a=>a==='--execute'||a==='--plan'||a.startsWith('--approved-plan-sha256=')),'Unknown argument');
+assert.ok(!(execute&&args.includes('--plan')),'Choose plan or execute, not both');
+const approved=args.find(a=>a.startsWith('--approved-plan-sha256='))?.split('=')[1];
+assert.ok(!execute||/^[a-f0-9]{64}$/.test(approved??''),'Execute requires the reviewed plan SHA256');
+assert.ok(execute||!approved,'Approval hash is only accepted with execute');
+
+function openDatabase(readOnly){
+ const db=new DatabaseSync(dbPath,{readOnly,enableForeignKeyConstraints:true,allowExtension:false,timeout:5000});
+ assert.equal(Number(db.prepare('PRAGMA foreign_keys').get().foreign_keys),1);
+ if(readOnly)db.exec('PRAGMA query_only=ON');
+ return db;
+}
+function typed(v){
+ if(v===null)return ['null'];if(typeof v==='bigint')return ['integer',v.toString()];
+ if(typeof v==='number'){const b=Buffer.alloc(8);b.writeDoubleBE(v);return ['real',b.toString('hex')];}
+ if(typeof v==='string')return ['text',v];
+ if(ArrayBuffer.isView(v))return ['blob',Buffer.from(v.buffer,v.byteOffset,v.byteLength).toString('base64')];
+ throw Error('Unexpected SQLite value type');
+}
+function hashRows(rows){return digest(rows.map(r=>JSON.stringify(r.map(typed))).sort().join('\n'));}
+function all(db,sql,args=[]){const s=db.prepare(sql);s.setReadBigInts(true);s.setReturnArrays(true);return s.all(...args);}
+function checkedHealth(db){
+ const fk=db.prepare('PRAGMA foreign_key_check').all();assert.equal(fk.length,0,'Preexisting or new foreign-key violation');
+ const integrity=db.prepare('PRAGMA integrity_check').all();assert.deepEqual(integrity.map(x=>x.integrity_check),['ok']);
+ return {foreignKeyViolations:0,integrity:'ok'};
+}
+function inspect(db){
+ const metadata=db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name").all();
+ const schemaSha256=digest(JSON.stringify(metadata));
+ const tables=metadata.filter(x=>x.type==='table').map(x=>({name:x.name,sql:x.sql??''}));
+ assert.ok(tables.some(t=>t.name==='hr_company')&&tables.some(t=>t.name==='user'));
+ assert.ok(tables.every(t=>!/^CREATE VIRTUAL TABLE/i.test(t.sql)),'Virtual tables require independent cleanup review');
+ const data=new Map(),selected=new Map();
+ for(const table of tables){
+  const info=db.prepare(`PRAGMA table_xinfo(${quote(table.name)})`).all();
+  const columns=info.filter(c=>Number(c.hidden)!==1).map(c=>c.name);
+  const rows=all(db,`SELECT ${columns.map(quote).join(',')} FROM ${quote(table.name)}`);
+  const index=Object.fromEntries(columns.map((c,i)=>[c,i]));
+  const match=row=>table.name==='hr_company'?companyIds.includes(row[index.id]):table.name==='user'?userIds.includes(row[index.id]):index.company_id!==undefined&&companyIds.includes(row[index.company_id]);
+  const targets=rows.filter(match);selected.set(table.name,new Set(targets));
+  data.set(table.name,{...table,columns,index,rows,targets,match,info});
+ }
+ function exact(table,id){const t=data.get(table);assert.ok(t,`Missing ${table}`);const rows=t.rows.filter(r=>r[t.index.id]===id);assert.equal(rows.length,1,`Exact target missing or duplicated in ${table}`);return Object.fromEntries(t.columns.map((c,i)=>[c,rows[0][i]]));}
+ const membersTable=[...data.values()].find(t=>t.columns.includes('company_id')&&t.columns.includes('user_id')&&t.columns.includes('person_id')&&t.columns.includes('role')&&t.name==='hr_membership');
+ assert.ok(membersTable,'Expected exact membership table must be reviewed');
+ for(const record of input.companies){
+  const c=exact('hr_company',record.companyId);assert.equal(c.name,'Synthetic roster integration');assert.equal(Number(c.created_at),record.company[0].created_at);
+  const actualPeople=data.get('hr_person').targets.filter(r=>r[data.get('hr_person').index.company_id]===record.companyId).map(r=>r[data.get('hr_person').index.id]).sort();
+  assert.deepEqual(actualPeople,record.people.map(p=>p.id).sort(),'Target company has different people');
+  const actualMembers=membersTable.targets.filter(r=>r[membersTable.index.company_id]===record.companyId).map(r=>({user_id:r[membersTable.index.user_id],role:r[membersTable.index.role],person_id:r[membersTable.index.person_id]})).sort((a,b)=>a.user_id.localeCompare(b.user_id));
+  assert.deepEqual(actualMembers,[...record.members].sort((a,b)=>a.user_id.localeCompare(b.user_id)),'Membership bindings changed');
+  for(const m of record.members){const u=exact('user',m.user_id);assert.equal(u.email,`${m.user_id}@roster-integration.example.test`);assert.ok(['Synthetic HR','Synthetic Employee','Synthetic Foreman','Synthetic Finance'].includes(u.name));}
+  for(const p of record.people){const person=exact('hr_person',p.id);assert.equal(person.company_id,record.companyId);assert.equal(Number(person.created_at),p.created_at);assert.match(person.full_name,/^Synthetic worker \d{4}$/);}
+ }
+ const targetEntityIds=new Set([...companyIds,...userIds,...personIds]);
+ for(const t of data.values())for(const row of t.targets){
+  if(t.index.id!==undefined&&typeof row[t.index.id]==='string')targetEntityIds.add(row[t.index.id]);
+  for(const col of ['created_at','updated_at'])if(t.index[col]!==undefined&&row[t.index[col]]!==null){const n=Number(row[t.index[col]]);assert.ok(n>=fromMs&&n<=toMs,`Target ${t.name}.${col} is outside the exact failed test interval`);}
+ }
+ const external=[];
+ // Check every text column, including non-FK IDs and embedded JSON, against the
+ // exact IDs of all selected entities. Never print the actual external value.
+ const ids=[...targetEntityIds];
+ for(const t of data.values())for(const row of t.rows){if(selected.get(t.name).has(row))continue;
+  row.forEach((v,i)=>{if(typeof v==='string'&&ids.some(id=>v.includes(id)))external.push({table:t.name,column:t.columns[i],rowSha256:hashRows([row]),kind:'text-or-json-reference'});});
+ }
+ const dependencies=new Map([...data].filter(([,t])=>t.targets.length).map(([n])=>[n,new Set()]));
+ const foreignKeys=[];
+ for(const child of data.values()){
+  const fks=db.prepare(`PRAGMA foreign_key_list(${quote(child.name)})`).all();
+  const groups=new Map();for(const fk of fks){const group=groups.get(fk.id)??[];group.push(fk);groups.set(fk.id,group);}
+  for(const group of groups.values()){
+   group.sort((a,b)=>a.seq-b.seq);const parent=data.get(group[0].table);assert.ok(parent,'Foreign-key parent missing');
+   if(!parent.targets.length)continue;
+   const primary=parent.info.filter(x=>Number(x.pk)>0).sort((a,b)=>a.pk-b.pk).map(x=>x.name);
+   const pairs=group.map((fk,i)=>({from:fk.from,to:fk.to??primary[i]}));
+   assert.ok(pairs.every(p=>child.index[p.from]!==undefined&&parent.index[p.to]!==undefined),'Unknown composite foreign-key mapping');
+   let count=0;for(const row of child.rows){if(pairs.some(p=>row[child.index[p.from]]===null))continue;const refers=parent.targets.some(p=>pairs.every(pair=>row[child.index[pair.from]]===p[parent.index[pair.to]]));if(!refers)continue;count++;if(!selected.get(child.name).has(row))external.push({table:child.name,parent:parent.name,rowSha256:hashRows([row]),kind:'foreign-key-reference'});}
+   if(count){foreignKeys.push({child:child.name,parent:parent.name,count,onDelete:group[0].on_delete});if(child.name!==parent.name&&dependencies.has(child.name))dependencies.get(parent.name).add(child.name);}
+  }
+ }
+ const remaining=new Map([...dependencies].map(([k,v])=>[k,new Set(v)])),order=[];
+ while(remaining.size){const next=[...remaining].filter(([,v])=>!v.size).map(([k])=>k).sort();assert.ok(next.length,'Cross-table target FK cycle needs independent review');for(const k of next){order.push(k);remaining.delete(k);for(const v of remaining.values())v.delete(k);}}
+ const tablePlan=[...data.values()].map(t=>({table:t.name,columns:t.columns,totalRows:t.rows.length,targetRows:t.targets.length,totalSha256:hashRows(t.rows),targetSha256:hashRows(t.targets),preservedRows:t.rows.length-t.targets.length,preservedSha256:hashRows(t.rows.filter(r=>!selected.get(t.name).has(r)))}));
+ return {data,report:{schemaSha256,tableCount:tables.length,targetCompanyCount:companyIds.length,targetUserCount:userIds.length,targetPersonCount:personIds.length,sourceManifestSha256:digest(sourceBytes),testInterval:{from:new Date(fromMs).toISOString(),to:new Date(toMs).toISOString()},identityChecks:{exactCompanies:true,companyName:'Synthetic roster integration',exactUsers:true,emailDomain:'roster-integration.example.test',exactMemberships:true,exactPeople:true,createdAndUpdatedWithinTestInterval:true},externalReferences:external,foreignKeyEdges:foreignKeys,deleteOrder:order,tables:tablePlan,health:checkedHealth(db)}};
+}
+function sameSnapshot(a,b){assert.equal(a.schemaSha256,b.schemaSha256,'Schema changed since reviewed plan/backup');assert.deepEqual(a.tables,b.tables,'Database contents changed since reviewed plan/backup');assert.equal(a.sourceManifestSha256,b.sourceManifestSha256);assert.deepEqual(a.externalReferences,b.externalReferences);assert.deepEqual(a.deleteOrder,b.deleteOrder);}
+function plan(){
+ const db=openDatabase(true);try{db.exec('BEGIN');const {report}=inspect(db);db.exec('ROLLBACK');const output={mode:'read-only-plan',createdAt:new Date().toISOString(),database:'data/local.db',scriptSha256:digest(readFileSync(ownFile)),readOnlyOpen:true,queryOnly:true,scope:'Only exact source manifest identities; no deletion performed',ready:report.externalReferences.length===0,...report};writeFileSync(planPath,json(output));console.log(JSON.stringify({mode:output.mode,ready:output.ready,tableCount:output.tableCount,targets:output.tables.filter(t=>t.targetRows).map(t=>({table:t.table,rows:t.targetRows})),externalReferenceCount:output.externalReferences.length,plan:'work/m2c3d/cleanup-test-isolation-plan.json',planSha256:digest(readFileSync(planPath))}));}finally{db.close();}
+}
+function run(){
+ const reviewedBytes=readFileSync(planPath);assert.equal(digest(reviewedBytes),approved,'Reviewed plan hash does not match');const reviewed=JSON.parse(reviewedBytes);assert.equal(reviewed.scriptSha256,digest(readFileSync(ownFile)),'Script changed after reviewed plan');assert.equal(reviewed.ready,true);assert.equal(reviewed.mode,'read-only-plan');assert.equal(reviewed.externalReferences.length,0);
+ mkdirSync(backupRoot,{recursive:true});const backup=resolve(backupRoot,`pre-test-isolation-cleanup-${Date.now()}.db`);const rel=relative(backupRoot,backup);assert.ok(rel&&!rel.startsWith('..')&&!isAbsolute(rel)&&!existsSync(backup));
+ const db=openDatabase(false);let inTransaction=false,committed=false;
+ try{
+  // Required independent, complete backup before any deletion. This statement
+  // does not alter the source. If concurrent traffic changes it afterwards,
+  // the immediate-transaction snapshot comparison below fails closed.
+  db.prepare('VACUUM INTO ?').run(backup);
+  const backupDb=new DatabaseSync(backup,{readOnly:true,enableForeignKeyConstraints:true});let backupReport;
+  try{backupDb.exec('PRAGMA query_only=ON');backupReport=inspect(backupDb).report;}finally{backupDb.close();}
+  sameSnapshot(reviewed,backupReport);
+  db.exec('BEGIN IMMEDIATE');inTransaction=true;db.exec('PRAGMA defer_foreign_keys=ON');assert.equal(Number(db.prepare('PRAGMA foreign_keys').get().foreign_keys),1);
+  const before=inspect(db);sameSnapshot(reviewed,before.report);sameSnapshot(backupReport,before.report);assert.equal(before.report.externalReferences.length,0);
+  const deleted=[];
+  for(const table of before.report.deleteOrder){const t=before.data.get(table);const column=table==='hr_company'||table==='user'?'id':'company_id';const ids=table==='hr_company'?companyIds:table==='user'?userIds:companyIds;assert.ok(t.index[column]!==undefined);const result=db.prepare(`DELETE FROM ${quote(table)} WHERE ${quote(column)} IN (${ids.map(()=>'?').join(',')})`).run(...ids);assert.equal(Number(result.changes),t.targets.length,`Unexpected direct deletion count for ${table}`);deleted.push({table,rows:Number(result.changes)});}
+  const after=[];
+  for(const t of before.data.values()){const rows=all(db,`SELECT ${t.columns.map(quote).join(',')} FROM ${quote(t.name)}`);const expected=before.report.tables.find(x=>x.table===t.name);assert.equal(rows.length,expected.preservedRows,`Unrelated row count changed: ${t.name}`);const sha256=hashRows(rows);assert.equal(sha256,expected.preservedSha256,`Unrelated original column content changed: ${t.name}`);after.push({table:t.name,rows:rows.length,sha256,allOriginalColumnsPreserved:true});}
+  assert.equal(digest(JSON.stringify(db.prepare("SELECT type,name,tbl_name,sql FROM sqlite_master ORDER BY type,name").all())),before.report.schemaSha256);
+  const health=checkedHealth(db);
+  db.exec('COMMIT');inTransaction=false;committed=true;
+  const output={status:'committed',completedAt:new Date().toISOString(),database:'data/local.db',approvedPlanSha256:approved,scriptSha256:digest(readFileSync(ownFile)),sourceManifestSha256:digest(sourceBytes),backup:relative(workspace,backup).replaceAll('\\','/'),backupSha256:digest(readFileSync(backup)),foreignKeysEnabled:true,atomicTransaction:true,externalReferences:0,deleted,preserved:after,health,validationPoint:'After all deletes and before atomic COMMIT, while BEGIN IMMEDIATE excludes concurrent writers.'};writeFileSync(reportPath,json(output));console.log(JSON.stringify({status:output.status,deletedRows:deleted.reduce((n,t)=>n+t.rows,0),preservedTables:after.length,backup:output.backup,report:'work/m2c3d/cleanup-test-isolation-result.json'}));
+ }catch(error){if(inTransaction){db.exec('ROLLBACK');inTransaction=false;}writeFileSync(resolve(workspace,`work/m2c3d/cleanup-test-isolation-failed-${Date.now()}.json`),json({status:committed?'committed-report-write-failed':'rolled-back-or-not-started',reason:error instanceof Error?error.message:String(error),backupCreated:existsSync(backup),backup:relative(workspace,backup).replaceAll('\\','/'),deletionCommitted:committed}));throw error;}finally{db.close();}
+}
+if(execute)run();else plan();

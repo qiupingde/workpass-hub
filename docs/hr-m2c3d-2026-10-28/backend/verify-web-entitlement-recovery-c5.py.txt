@@ -1,0 +1,102 @@
+"""Read-only exact synthetic Web grant proof. Never prints credentials or raw keys."""
+import argparse
+import hashlib
+import json
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--phase', required=True)
+parser.add_argument('--require-replay', action='store_true')
+args = parser.parse_args()
+assert args.phase.replace('-', '').isalnum()
+root = Path(__file__).resolve().parents[2]
+work = root / 'work/m2c3d'
+sha = lambda value: hashlib.sha256(value if isinstance(value, bytes) else value.encode()).hexdigest()
+cases = json.loads((work / 'web-cases.json').read_text(encoding='utf-8-sig'))
+log_path = work / 'web-entitlement-recovery-proxy-c5.ndjson'
+records = [json.loads(line) for line in log_path.read_text(encoding='utf-8').splitlines() if line]
+commits = [r for r in records if r['event'] == 'response_truncated_after_upstream_commit']
+assert len(commits) == 1
+commit = commits[0]
+replays = [r for r in records if r['event'] == 'matching_response_forwarded_after_drop']
+for replay in replays:
+    assert replay['sameRequestKey'] and replay['sameBody'] and replay['sameResult']
+if args.require_replay:
+    assert replays, 'No observed unchanged successful POST replay yet'
+db_path = (root / 'data/local.db').resolve(strict=True)
+assert db_path.parent == root / 'data'
+con = sqlite3.connect(db_path.as_uri() + '?mode=ro', uri=True)
+con.row_factory = sqlite3.Row
+con.execute('PRAGMA query_only=ON')
+assert con.execute('PRAGMA query_only').fetchone()[0] == 1
+con.execute('BEGIN')
+rows = con.execute('''SELECT * FROM hr_leave_entitlement_lot
+  WHERE company_id=? AND person_id=? AND policy_id=?''',
+  (cases['companyId'], cases['personId'], cases['dayPolicyId'])).fetchall()
+matches = [r for r in rows if sha(r['id']) == commit['targetIdHash']]
+assert len(matches) == 1
+lot = matches[0]
+source = json.loads(lot['source_json'])
+assert lot['source_kind'] == 'manual_confirmation'
+assert 'C3D-WEB-UNKNOWN-GRANT-C5' in json.dumps(source, ensure_ascii=False)
+assert lot['granted_ticks'] == 2
+assert all(lot[k] == 0 for k in ('reserved_ticks', 'used_ticks', 'expired_ticks', 'revoked_ticks', 'transferred_out_ticks'))
+receipts = con.execute('''SELECT request_key,result_json,actor_id FROM hr_operation_receipt
+  WHERE company_id=? AND action=? AND json_extract(result_json,'$.id')=?''',
+  (cases['companyId'], 'leave_entitlement.grant.confirm', lot['id'])).fetchall()
+assert len(receipts) == 1
+receipt = receipts[0]
+result = json.loads(receipt['result_json'])
+assert sha(receipt['request_key']) == commit['requestKeyHash']
+assert sha(json.dumps(result, separators=(',', ':'), ensure_ascii=False)) == commit['resultHash']
+assert result == {'id': lot['id'], 'version': 1}
+assert receipt['actor_id'] == lot['created_by']
+audit_count = con.execute('''SELECT count(*) FROM hr_audit_log
+  WHERE company_id=? AND entity_id=? AND action=? AND actor_user_id=?''',
+  (cases['companyId'], lot['id'], 'leave_entitlement.grant.confirm', receipt['actor_id'])).fetchone()[0]
+assert audit_count == 1
+events = con.execute('''SELECT kind,granted_delta,reserved_delta,used_delta,expired_delta,revoked_delta,transferred_out_delta
+  FROM hr_leave_entitlement_event WHERE company_id=? AND lot_id=?''',
+  (cases['companyId'], lot['id'])).fetchall()
+assert len(events) == 1
+event = events[0]
+assert event['granted_delta'] == 2
+assert all(event[k] == 0 for k in ('reserved_delta','used_delta','expired_delta','revoked_delta','transferred_out_delta'))
+claim_count = con.execute('''SELECT count(*) FROM hr_leave_entitlement_lot
+  WHERE company_id=? AND person_id=? AND source_claim_key=?''',
+  (cases['companyId'], cases['personId'], lot['source_claim_key'])).fetchone()[0]
+assert claim_count == 1
+account = con.execute('SELECT unit,ticks_per_unit FROM hr_leave_entitlement_account WHERE company_id=? AND id=?',
+  (cases['companyId'], lot['account_id'])).fetchone()
+assert account['unit'] == 'day' and account['ticks_per_unit'] == 2
+con.rollback()
+con.close()
+proof = {
+  'status': 'passed', 'phase': args.phase,
+  'at': datetime.now(timezone.utc).isoformat(),
+  'candidate': 'C5', 'upstreamPort': 3148,
+  'artifactManifest': '2aad212c787bc3d0f629aa1c585bbd370e6e5a45378ea957021fcb9357c97c3c',
+  'scope': 'Exact synthetic Web company/person/day policy and proxy-captured grant target',
+  'method': 'sqlite URI mode=ro, PRAGMA query_only=ON, one read transaction; no application imports or business writes',
+  'scriptSha256': sha(Path(__file__).read_bytes()),
+  'proxyScriptSha256': sha((work / 'web-entitlement-recovery-proxy-c5.cjs').read_bytes()),
+  'proxyLogSha256': sha(log_path.read_bytes()),
+  'companyHash': sha(cases['companyId']), 'personHash': sha(cases['personId']),
+  'targetIdHash': commit['targetIdHash'],
+  'requestKeyHash': commit['requestKeyHash'], 'forwardedBodyHash': commit['forwardedBodyHash'],
+  'resultHash': commit['resultHash'],
+  'counts': {'grantLots': 1, 'sourceClaims': claim_count, 'grantEvents': len(events),
+    'operationReceipts': len(receipts), 'grantAudits': audit_count,
+    'observedSuccessfulPostReplays': len(replays),
+    'observedReceiptBodyTruncations': sum(r['event']=='receipt_body_truncated_once' for r in records),
+    'observedRealReceipt403': sum(r['event']=='receipt_response_forwarded' and r.get('upstreamStatus')==403 for r in records)},
+  'unit': account['unit'], 'ticksPerUnit': account['ticks_per_unit'], 'grantedTicks': lot['granted_ticks'],
+  'remainingTicks': lot['granted_ticks'], 'grantEventKind': event['kind'],
+  'businessWrites': False, 'unchangedPostReplayRequired': args.require_replay,
+  'limitation': 'Database single-credit proof and transport hashes; visible UI behavior is separately recorded by the Web agent.'
+}
+output = work / f'web-entitlement-recovery-proof-c5-{args.phase}.json'
+output.write_text(json.dumps(proof, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+print(json.dumps({'status': proof['status'], 'phase': args.phase, 'counts': proof['counts'], 'output': str(output.relative_to(root))}))

@@ -1,0 +1,33 @@
+AR01 observed [{"path":"operations","rejected":true},{"path":"bank","rejected":true}]
+AR03 observed {"rejected":false,"businessFactsChanged":true}
+AR02 observed {"withdrawn":true,"currentPayment":"unavailable","settlement":"unavailable","recoverableCents":null}
+✔ AR01 original payroll with missing obligation cannot resurrect frozen-net money in operations or bank candidates (1395.4406ms)
+✖ AR03 cash-return reversal rejects a same-person cross-lineage case link without changing either chain (1050.4559ms)
+✔ AR02 original V3 payroll rechecks employee settlement disclosure after a concurrent adjustment withdrawal (702.526ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10742.6845
+
+✖ failing tests:
+
+test at tests\hr-payroll-adjustment-read-review.test.ts:1:3706
+✖ AR03 cash-return reversal rejects a same-person cross-lineage case link without changing either chain (1050.4559ms)
+  AssertionError [ERR_ASSERTION]: A return must belong to the selected approved case lineage
+  
+  false !== true
+  
+      at TestContext.<anonymous> (C:\Users\Administrator\Documents\Codex\2026-10-26\new-chat\outputs\workpass-hub\tests\hr-payroll-adjustment-read-review.test.ts:238:10)
+      at async Test.run (node:internal/test_runner/test:1113:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

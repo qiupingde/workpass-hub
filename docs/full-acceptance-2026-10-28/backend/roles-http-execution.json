@@ -1,0 +1,53 @@
+{
+  "requests": 126,
+  "methodCounts": {
+    "POST": 63,
+    "GET": 63
+  },
+  "statusCounts": {
+    "200": 82,
+    "403": 28,
+    "409": 3,
+    "400": 4,
+    "404": 9
+  },
+  "roleCounts": {
+    "admin": 53,
+    "hr": 5,
+    "caseworker": 6,
+    "finance": 26,
+    "foreman": 9,
+    "employee": 27
+  },
+  "testInputsUnchanged": true,
+  "verifiedTestFiles": 114,
+  "executedHarnesses": [
+    {
+      "attempt": 1,
+      "path": "roles-http-attempt1.mjs.txt",
+      "sha256": "acfe77301ac024c117929c23161b7a1095f33dd6b6f92bf463f515b3b409f845"
+    },
+    {
+      "attempt": 2,
+      "path": "roles-http-attempt2.mjs.txt",
+      "sha256": "ca1e772a97184480d31f4cae0c88e2d5d2ad26763c5c92000ebced8a8fdf3936"
+    },
+    {
+      "attempt": 3,
+      "path": "roles-http-attempt3.mjs.txt",
+      "sha256": "a24b4e6a9dcc27238d3c333c93ef9c18d5a0bdc3d966b6c0ecb7527eb68cdfae"
+    },
+    {
+      "attempt": 4,
+      "path": "roles-http-attempt4.mjs.txt",
+      "sha256": "425dbfcf1e4c339e57a1b958f322d6ef8d4dc75a78caf4fabe444c151be88ad6"
+    }
+  ],
+  "runtime": "Immutable candidate C3 port3228; earlier C3 build manifest identifies all445 artifacts; this run used HTTP rather than importing working-tree source",
+  "freshWholeWorkspacePreRunManifestCaptured": false,
+  "failureHistory": [
+    "attempt1 RH07: fixture incorrectly added idempotencyKey to strict preview, server rejected400; corrected new preview request retained original failed envelope",
+    "attempt2 RH08: fixture sent ordinary payroll publication fields to adjustment publication, server rejected400; corrected new publication envelope retained original failed envelope",
+    "attempt3 RH10: expected403 for rebound employee receipt but correct privacy response was404; assertion corrected, original denial retained"
+  ]
+}

@@ -1,0 +1,31 @@
+✔ employee access directory respects per-tenant HR permission and stale contexts (2243.8296ms)
+✔ issued employee login cannot be rebound while unrelated company access remains independent (1774.5753ms)
+✔ concurrent issued-login creation blocks an already prepared membership rebind (487.5525ms)
+✔ company directory is explicitly opted in, bounded and exposes only public labels (158.7569ms)
+✔ HR issues one number and new employee credentials atomically, no email is needed (476.5595ms)
+✔ employee access people search is bounded, tenant scoped and permission checked (1513.1685ms)
+✔ unbound payslip policy HTTP is tenant scoped and ready before issuance (1472.1518ms)
+✔ payslip switch HTTP requires company administrator and does not disable employee sign-in (1419.1348ms)
+✔ first sign-in returns standard cookie but all HR business access is blocked until password change (2317.102ms)
+✔ wrong company, unknown code, disabled identity and cross-origin login fail without account disclosure (445.7543ms)
+✔ issuing an existing linked account retains its password and personnel code (619.9208ms)
+✔ HR can reset a lost password on a company-issued login; own accounts are never reset (1209.2129ms)
+✔ a company cannot reset a shared employee account linked to another tenant (438.5548ms)
+✔ reset rechecks another tenant membership atomically after the initial read (565.5276ms)
+✔ same employee number in another company maps only to its own identity and password (686.0548ms)
+✔ concurrent issue for one person cannot produce duplicate/orphan login accounts (369.0471ms)
+✔ duplicate unissued personnel codes and foreign personnel IDs cannot be issued (306.9617ms)
+✔ DB throttles are atomic across concurrent callers and reset only after the window (400.5811ms)
+✔ both direct auth and mobile wrapper share IP throttling; company search is rate limited (170.2995ms)
+✔ HR-managed credentials do not claim email verification or bypass verification of existing human accounts (453.8986ms)
+✔ password change during a paused sign-in cannot leave a new session authenticated with the old password (1326.8137ms)
+✔ password change cannot commit after its authenticated session is revoked, expires or changes owner (3403.7638ms)
+✔ employment ending is tenant scoped, inclusive of the final day, and rechecked after session creation (1501.9276ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50821.6396

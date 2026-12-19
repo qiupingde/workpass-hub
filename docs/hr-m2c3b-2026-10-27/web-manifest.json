@@ -1,0 +1,502 @@
+{
+  "baselineCommit": "f175c4aa6750908ebab65557c9cc67b5fdb9b1db",
+  "finalCandidate": "candidate2",
+  "runtimeCount": 28,
+  "runtime": [
+    {
+      "path": "messages/en.json",
+      "sha256": "1d78e66f5579e0e1bb8f6f13190ec17c19e277b4e45571e4a14c4c4803686c14",
+      "review": "仅新增hr.workQuantities命名空间；无实际人员、凭据、照片或金额fixture。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "messages/zh.json",
+      "sha256": "915ea07360e4c288edde89bae7e242280aeb946e1d2d4253cea409a2616068c5",
+      "review": "与英语同键完整；区分单位、未计算金额、费率隐藏、冻结历史及未配置。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/employee-workspace.tsx",
+      "sha256": "cd455541b93913ac77efadddc4a53d8ceb7e8b964ca1b331bc0ade669a7db9d6",
+      "review": "增加保留company的本人工作台链接，不带可选他人参数。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/foreman-workspace.tsx",
+      "sha256": "95ccebd1332e2e0c6893366ace9ae580b43d917993f27c772ebf17cd2d3a3eea",
+      "review": "增加保留company链接，不复制敏感数据到URL。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities-workspace.tsx",
+      "sha256": "cc6bc6cd8d6feb654561388fc1a08b6818dce12af864b073d6cbae7946dd67b6",
+      "review": "URL公司优先；认证公司列表验证，不静默回退；user/company键隔离；语言/返回保留公司，迟到选择回调校验身份。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/adjustment-fields.tsx",
+      "sha256": "af8d244103ca9b218dc1bf838bdfb4b2efb9f0538776f5bde9e8c35988c2585c",
+      "review": "有序步骤和桶；offset 固定一比一；null 上限与 0 区分；无任意代码/JSON执行。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/allowance-examples.tsx",
+      "sha256": "4c5e805a0f931d9a935cd7ebcf296a46dd3f80a0596f8b87c09d1520c223bafb",
+      "review": "仅合成来源与显式预期；不请求真实人员或资料；合成工地和来源 ID 使用 UUID。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/allowance-fields.tsx",
+      "sha256": "3cb0cbfcfd3a1bd3c81dafc88f39af4dcbbc8adba4d74eb0cdc25109ffe04da7",
+      "review": "单位、资格、月分摊、费率原生编辑；限制 fixed/perSite 与 adjusted/session 等不支持组合。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/common.tsx",
+      "sha256": "07798b7fbe357206d7e0c3b132a81a1b2c9af7a9786abcbcd591f70400ebbf03",
+      "review": "普通 React 文本与枚举标签；未知值安全回退；整数输入不执行公式。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/company.tsx",
+      "sha256": "c265b37e8856150a7c1f7d417516e07e9fa9997a458078b43eeba6c6570a03f0",
+      "review": "配置 canManage 控制写入口；员工/主管仅授权列表与精确记录；恢复动作只按固定 action 路由。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/editor-fields.tsx",
+      "sha256": "1b90a7a0e8702c1ef52d3e2db6c0d320dc40be0b7e3ca906182accad617d4595",
+      "review": "原生日期/整数/分数字段；名称说明均 React 转义；不接收 HTML。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/editor-model.ts",
+      "sha256": "9ecdacff07f3093aa7cddab950105fdd4421c088ac8743b3ebca2035ef3e1eec",
+      "review": "无服务端导入；精确整数/空值保持；不计算金额；不可靠工地/会话组合显式清除。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/person-picker.tsx",
+      "sha256": "1fdb53bd822c8550dfe4c51e3ffc8c29b874e66207652e08ef528404e402f5a7",
+      "review": "授权服务器分页/有界搜索，不扫描第一页或缓存其他公司候选；AbortSignal。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policies.tsx",
+      "sha256": "f2ad05080084f92c08fba6338348c17a05d4e3cdde4db55b98dc24795c6beb86",
+      "review": "按精确 id/version 打开与修改；发布使用服务器同链 latestPublishedId；理由/确认框独立。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policy-editor.tsx",
+      "sha256": "6e7b4eb28119685c289eb9af727eb4b17ef3222b44f14a4d8527dfe803296fa2",
+      "review": "TanStack Form+有限数值验证；policy.test 非持久；修改后旧算例状态失效；卸载中止测试。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/policy-test.tsx",
+      "sha256": "312a0bf6722338e3a16d0eb0241f8478b01ddc14fe28a073c216af387df84f03",
+      "review": "逐项期望/实际原值比较；原因码固定文案，不接受执行指令或 HTML。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/preview.tsx",
+      "sha256": "6e7f1b3741a7205bee4230f28ad13776cfac52f131606749d71e76cadb0b9ccd",
+      "review": "非持久 POST；人员/日期变更清预览并中止；generation 拦迟到响应；创建仅提交源指纹。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/recovery-cleanup.tsx",
+      "sha256": "7fb4ffe30960b3bf238795efc0057e10f5a233b89f87932f38aba28fd549e8f9",
+      "review": "登出/身份失效/换账号清旧会话载荷；普通网络故障不误删未知写。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/recovery.ts",
+      "sha256": "695de47dcc63eb0547e08c95036a5f900dd29e4a88a02be92c8ecfe558c92a4e",
+      "review": "固定专用动作；JSON深快照保持完整载荷及原键；只有合法应用4xx可判确定拒绝。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/result.tsx",
+      "sha256": "46e2553d7e51e9ed59babdadb1efcddde8f992c171c0bc1d20d60576cf4afbf0",
+      "review": "历史只用冻结 policyReferences；事实与计量分层；费率仅provided展示；不乘金额；不把旧ready说成当前可保存。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/sources.tsx",
+      "sha256": "000731712e639b36245ea3e727e064c6b8f55d787d5a3f42cb5f07717ef3d341",
+      "review": "canOpen前置 + company/id精确原权限 GET；错误/进行中隐藏详情；只读来源不借权写入。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/statements.tsx",
+      "sha256": "b01c944c1665442ec35ee8eec491c4219b37e1db28868542bb68d6ef68c5a242",
+      "review": "服务器 scope/status/confirmedOnly及真实分页；sourceCurrent列表null不推过期；confirm/cancel/replace服从can*，替代前先预览。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/work-quantities/use-quantities.tsx",
+      "sha256": "92962382ee93b9a3d5248f5b382687b225b5be3e8445a10670d44fd9abf12308",
+      "review": "当前组件身份分区、同步写锁、原键回执/重试；TTL24h/512KiB复用已验证封套；不持久化响应或凭据；权限失败重新校验配置。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/blocks/hr/workspace/navigation.tsx",
+      "sha256": "d6640f69f7cafdf2946967a51ef8337a797b4e80953e52f9cc594d2480c95581",
+      "review": "入口按manage/employee/foreman展示；不因finance.time.read误给管理入口；最终权限仍服务端配置。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/lib/api-client.ts",
+      "sha256": "e0155e8171e0fb88809fd590b8a789529762245d59778d4a22d9c4ead07e87b5",
+      "review": "本次仅为apiPost加可选signal；原两参数调用、C3A捕获与错误包验证不变，已跑旧响应回归。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/lib/hr-work-quantities-client.ts",
+      "sha256": "4b45081b245a3382ea795781fc343212cb45e97e4f40200507754a6b06c8765b",
+      "review": "固定同源端点和URLSearchParams，typed API，非持久预览允许取消。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "sha256": "d33561169a0bc2f605518871e499392a7745d11b57812ad7df9227242912ab1b",
+      "review": "只加入全局quantity recovery cleanup，避免离开页面后注销残留载荷。",
+      "matchesCandidate2": true
+    },
+    {
+      "path": "src/routes/hr-work-quantities.tsx",
+      "sha256": "bc0e72230bf7f3a386c53d76391bd132ccd057060fcace106157426412ee69b0",
+      "review": "仅页面挂载，不实现服务端鉴权或绕过API。",
+      "matchesCandidate2": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "web-results.md",
+      "sha256": "3e826f4848a78b54e4a04995d787d933697a4c15baa0ea89604afd00e14194b5",
+      "bytes": 25861
+    },
+    {
+      "path": "web-results.json",
+      "sha256": "533b6c5ef235373d6b850b8ba368735646b225c6b28fb78687be787d871f37ac",
+      "bytes": 15927
+    },
+    {
+      "path": "web-security-review.md",
+      "sha256": "c86baa7ec00e7c72150c84119edfc61d3460a9a1561f30b1c06ed749627ae8bc",
+      "bytes": 8651
+    },
+    {
+      "path": "requirements-scope.md",
+      "sha256": "ba7f27d34fbc42c1188a57d5195ae64558419f7ab359287950be118ad588d2d1",
+      "bytes": 16469
+    },
+    {
+      "path": "requirement-sources.json",
+      "sha256": "ab6b6e415a37f0ffa0785a5139b40fbad6c9572087b97d330a6256a0911f1991",
+      "bytes": 3748
+    },
+    {
+      "path": "web/01-unconfigured-readonly.txt",
+      "sha256": "0f2941ca8f8f7c1d09a912f78048beeb10ef940c63920c328b79de78af145fa2",
+      "bytes": 339
+    },
+    {
+      "path": "web/02-unconfigured-hr.jpg",
+      "sha256": "c71c980ae9c04cba8447dd8f3c09b0c5e5ebed04d560049e08b574990ff234be",
+      "bytes": 60969
+    },
+    {
+      "path": "web/02-unconfigured-hr.txt",
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "bytes": 339
+    },
+    {
+      "path": "web/03-incomplete-publication-blocked.txt",
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "bytes": 451
+    },
+    {
+      "path": "web/04-example-mismatch.jpg",
+      "sha256": "51d45f640f8c56b037a4c61615b4f52ec9926491c3f96418f2b9f493e930465f",
+      "bytes": 81040
+    },
+    {
+      "path": "web/04-example-mismatch.txt",
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "bytes": 451
+    },
+    {
+      "path": "web/05-example-pass.txt",
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "bytes": 451
+    },
+    {
+      "path": "web/06-real-source-segment-preview.jpg",
+      "sha256": "56273341d616c273d7cee5c2e18ccbc2ff34eb2fa7d13fa785067546c3ffbc28",
+      "bytes": 79926
+    },
+    {
+      "path": "web/06-real-source-segment-preview.txt",
+      "sha256": "d336adb7c74a02f6bded76c9afa64c5ec1509866d23290ad61c96ffd64b5577b",
+      "bytes": 3085
+    },
+    {
+      "path": "web/07-hour-example.txt",
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "bytes": 339
+    },
+    {
+      "path": "web/08-day-example.txt",
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "bytes": 339
+    },
+    {
+      "path": "web/09-three-units-preview.jpg",
+      "sha256": "221c4c519af055534d040eb1940819fb85e9a3763b9efb6bf4ea171b81d860ac",
+      "bytes": 82990
+    },
+    {
+      "path": "web/09-three-units-preview.txt",
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "bytes": 339
+    },
+    {
+      "path": "web/10-partial-month-blocked.txt",
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "bytes": 339
+    },
+    {
+      "path": "web/11-fixed-month-split.jpg",
+      "sha256": "c2270611087240f2de4fec0e3de373b4f51892c0d12ca1a9cec1459fc254057d",
+      "bytes": 75157
+    },
+    {
+      "path": "web/11-fixed-month-split.txt",
+      "sha256": "f06f315ea69a132bac343bfd3ac17fd1a2b656f99bd6346e9e6c412fcdf01ef8",
+      "bytes": 339
+    },
+    {
+      "path": "web/12-fixed-confirmed.txt",
+      "sha256": "03975c5b331d3aa075c9b0be0f3e150d60ae3a48c5aec0cd7662c398fe30b3dc",
+      "bytes": 437
+    },
+    {
+      "path": "web/13-unrelated-future-policy-still-current.txt",
+      "sha256": "03975c5b331d3aa075c9b0be0f3e150d60ae3a48c5aec0cd7662c398fe30b3dc",
+      "bytes": 437
+    },
+    {
+      "path": "web/14-unknown-confirm-response.txt",
+      "sha256": "5764f1ecf2294a867f98e3ffb457df4aa1a6a9bd242cea5169faef24fe80c454",
+      "bytes": 437
+    },
+    {
+      "path": "web/15-refresh-preserves-original-request.jpg",
+      "sha256": "4f38bedfd5c84305ad9e5df8e926337ed9ec56c58e3bcfab56f0a1628d5016bf",
+      "bytes": 85214
+    },
+    {
+      "path": "web/15-refresh-preserves-original-request.txt",
+      "sha256": "5764f1ecf2294a867f98e3ffb457df4aa1a6a9bd242cea5169faef24fe80c454",
+      "bytes": 437
+    },
+    {
+      "path": "web/16-recovered-confirm-same-record.txt",
+      "sha256": "003bc7262e149172cec5bdd59df112fb0cb71d60a28d923eee18d35ba651cae5",
+      "bytes": 7701
+    },
+    {
+      "path": "web/17-offset-policy-test.txt",
+      "sha256": "e01813bbc6f92293ab7d7e7517c8769bc98a3f3f2b365132c8e29ee1e278ee79",
+      "bytes": 451
+    },
+    {
+      "path": "web/18-old-confirmed-stale.txt",
+      "sha256": "0a2fb5c5c37ea50d6864652cc44f8efc1215989faac080df83bcc1087561429a",
+      "bytes": 437
+    },
+    {
+      "path": "web/19-replacement-draft.txt",
+      "sha256": "c93fa38e383a2cb751290ddb7f481de8cc8d6a52cdde1eb3a1706afd4f6a5aa9",
+      "bytes": 437
+    },
+    {
+      "path": "web/20-old-still-confirmed-before-replacement.txt",
+      "sha256": "0a2fb5c5c37ea50d6864652cc44f8efc1215989faac080df83bcc1087561429a",
+      "bytes": 437
+    },
+    {
+      "path": "web/21-replacement-confirmed.txt",
+      "sha256": "a5ef9a58c6fd86fbc280580bff1b246a7958580dd8d67780a561104d5df7f118",
+      "bytes": 7665
+    },
+    {
+      "path": "web/22-old-superseded-after-confirmation.jpg",
+      "sha256": "4e8c96f7b32a51baf782373ddd7b94097c8a1247375995e4d0107528224de3f3",
+      "bytes": 88045
+    },
+    {
+      "path": "web/22-old-superseded-after-confirmation.txt",
+      "sha256": "0a2fb5c5c37ea50d6864652cc44f8efc1215989faac080df83bcc1087561429a",
+      "bytes": 437
+    },
+    {
+      "path": "web/23-english-effective-date-preview.txt",
+      "sha256": "1e6eabab81fbd0a2f6ec068f077b25fc9dd8a3cf60323e0174857086f15f222b",
+      "bytes": 333
+    },
+    {
+      "path": "web/24-english-confirmed.jpg",
+      "sha256": "671bacb0505e328ed82552ee3d25d75514c2feaef3a3c29504e674fea0e60f1e",
+      "bytes": 101651
+    },
+    {
+      "path": "web/24-english-confirmed.txt",
+      "sha256": "44c72746313684fc57e7246061322a518b70bec1596583e0d309144d6d91f5d7",
+      "bytes": 7994
+    },
+    {
+      "path": "web/25-english-cancelled-history.txt",
+      "sha256": "83a94212ac7dd84f35144c5593e9f71daec7ba85022c0ce6f08803c6acb6ef7a",
+      "bytes": 7899
+    },
+    {
+      "path": "web/26-employee-history-states.txt",
+      "sha256": "ecd7efc49b9e786f08d472d80f026867095d5bf9e3ddb20dbbfee63655662f8d",
+      "bytes": 3531
+    },
+    {
+      "path": "web/27-employee-rate-visible-no-actions.jpg",
+      "sha256": "f010d72a09b73c57f916ccd8ba37b8fc4e83244a41adc8ed44475f3386bd7bca",
+      "bytes": 88845
+    },
+    {
+      "path": "web/27-employee-rate-visible-no-actions.txt",
+      "sha256": "fdf845e2bfcc92007a53afe7f8f51a57050c7e96dc10c04b3d0ea207308a060d",
+      "bytes": 7762
+    },
+    {
+      "path": "web/28-employee-exact-source.txt",
+      "sha256": "d8cd578f89ee238f9353575fdf21a125184fc660e528ce970ca8b93144fd12a4",
+      "bytes": 8452
+    },
+    {
+      "path": "web/29-foreman-rate-withheld.txt",
+      "sha256": "ea5dd79b11b636577bece486f0c69eb34a2bab38b67940718d33cb886962d5cb",
+      "bytes": 7648
+    },
+    {
+      "path": "web/30-foreman-partial-scope-denied.jpg",
+      "sha256": "33272ef340a9d48be08c0548e24babbda0499732cda5f55ccdd98e0bd779fbe0",
+      "bytes": 50725
+    },
+    {
+      "path": "web/30-foreman-partial-scope-denied.txt",
+      "sha256": "be75be69907cbf0c73d85b4ee257666d8079b00976114921e56818a507ebdc9f",
+      "bytes": 2022
+    },
+    {
+      "path": "web/31-foreman-before-revoke.txt",
+      "sha256": "ea5dd79b11b636577bece486f0c69eb34a2bab38b67940718d33cb886962d5cb",
+      "bytes": 7648
+    },
+    {
+      "path": "web/32-revoked-company-clears-detail.jpg",
+      "sha256": "90d45582ccdf2717ed794988f96bccb776b2d9c2d9c48c85dbf0bbee0dadf50e",
+      "bytes": 35019
+    },
+    {
+      "path": "web/32-revoked-company-clears-detail.txt",
+      "sha256": "84de66484e6f7b18b757e2069e63c5dc6c5375c9ca47de734ddd69ce34e8d2db",
+      "bytes": 1139
+    },
+    {
+      "path": "web/33-restored-same-history.txt",
+      "sha256": "e6fc35832f174fcc28b876fb24e1c2b4b033ad99b7bae68a1f6e2e36d23240c1",
+      "bytes": 7093
+    },
+    {
+      "path": "web/34-hr-self-no-confirm.jpg",
+      "sha256": "da900eb3a054d716e3ef7937a0b953025bf6d1a981209d633cbfebd2088162df",
+      "bytes": 76416
+    },
+    {
+      "path": "web/34-hr-self-no-confirm.txt",
+      "sha256": "ad6a89ab90afa737a14c52ef670c203d9a0fca69e0251c653df139da9fed94d6",
+      "bytes": 5133
+    },
+    {
+      "path": "web/35-missing-rich-source-not-zero.jpg",
+      "sha256": "bf66e99d4b0d476d14c393666bf8c696236c8114e215648d45ad4f81d6963229",
+      "bytes": 83511
+    },
+    {
+      "path": "web/35-missing-rich-source-not-zero.txt",
+      "sha256": "cca279e489a71eb397a2a44f9850484cf1e3d69a134ea9bca89b88a2127e0838",
+      "bytes": 6064
+    },
+    {
+      "path": "web/36-paging-first-20-of-21.txt",
+      "sha256": "3e2b9b8c914061b4e3378ad7b717c32cb91fc0ea9ed14ae2b95eaa58a496dcaa",
+      "bytes": 7562
+    },
+    {
+      "path": "web/37-paging-second-exact-one.jpg",
+      "sha256": "341024c41d2bdbd6773d1ef58c67ae39a40be308ce6cfff850d1d92ae7a9a2b3",
+      "bytes": 71214
+    },
+    {
+      "path": "web/37-paging-second-exact-one.txt",
+      "sha256": "044be5117d2ad0c40fcb70ec83f25c8810e8d8a37dee6527f83033634c613dd8",
+      "bytes": 2812
+    },
+    {
+      "path": "web/38-second-page-exact-draft.txt",
+      "sha256": "b57595faeec38eaf05b02f158d62e091cfcea380d3327f3e5f0a3189fa497ba3",
+      "bytes": 5218
+    },
+    {
+      "path": "web/39-list-return-resets-filters-observation.txt",
+      "sha256": "2f2eb4b1a0b580ff37e945d710fa6decfd446fbcf7d9351f92c5bf1897f18cb5",
+      "bytes": 7380
+    },
+    {
+      "path": "web/40-return-preserves-company.txt",
+      "sha256": "f209175943f1094028e02b0dc5926ae12c8f77f1dd7c30eac5b18954873d1d7a",
+      "bytes": 3507
+    },
+    {
+      "path": "web/41-final-old-month-current.txt",
+      "sha256": "2b5d67a1ea2fdd68e4d97786bdc63a0706739e5148b8bf02ec6ad204d42e5e3e",
+      "bytes": 5542
+    },
+    {
+      "path": "web/42-final-published-rate-versions.txt",
+      "sha256": "362a129727f297a67969c549ad5314f14f04542b1437e0e226f96c954671876a",
+      "bytes": 3761
+    },
+    {
+      "path": "web/client-tests.txt",
+      "sha256": "c0338cb5fe8658c245b46ee1cce2577cc45b45115689e0358cd485c5fcfded3a",
+      "bytes": 1233
+    },
+    {
+      "path": "web/membership-control.json",
+      "sha256": "6e24d274b3f9f10dee75451302e03e76d5de0d2d80cf00a24f18b392a444afea",
+      "bytes": 773
+    }
+  ],
+  "verification": {
+    "runtimeMismatches": [],
+    "missingLinks": [],
+    "exactPrivateCredentialMatches": [],
+    "rawAxCount": 42,
+    "jpegCount": 14,
+    "originalCaptureLimitation": "Early no-change AX files retained unmodified; web-results.json enumerates them. No complete tree is inferred from those markers."
+  },
+  "refreshCommand": "python work/m2c3b/verify-web-evidence.py",
+  "note": "This manifest verifies current files and artifact links, not rerunning business tests; it intentionally excludes its own hash. Root owns overall delivery manifest."
+}

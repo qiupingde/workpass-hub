@@ -1,0 +1,291 @@
+{
+  "date": "2026-10-27",
+  "generatedAt": "2026-10-27T04:18:04.499337+00:00",
+  "baseline": "63cecdd88708d505572c758badf97f2d7affa228",
+  "scope": "M1 leave/attendance conflict link API, minimal authorized projections and exact-ID detail filters",
+  "status": "passed_with_explicit_scope_limits",
+  "environment": {
+    "os": "Windows",
+    "node": "v24.13.0",
+    "packageManager": "pnpm@10.20.0",
+    "isolatedDatabases": true,
+    "realLocalD1": true,
+    "externalServicesUsed": false,
+    "productionDatabaseTouched": false,
+    "restarted3108": false
+  },
+  "counts": {
+    "distinctTestCases": 12,
+    "executions": 26,
+    "passedExecutions": 26,
+    "failedExecutions": 0,
+    "skippedExecutions": 0
+  },
+  "runs": [
+    {
+      "id": "sqlite-initial",
+      "engine": "sqlite/libsql",
+      "command": "node --import tsx --test tests/hr-leave-conflicts.test.ts",
+      "log": "backend/backend-sqlite-initial.txt",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 17464.2812
+    },
+    {
+      "id": "d1-initial",
+      "engine": "real local workerd/D1",
+      "command": "$env:HR_CONFLICT_LINKS_D1='1'; node --import tsx --test tests/hr-leave-conflicts.test.ts",
+      "log": "backend/backend-d1.txt",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 46338.1507
+    },
+    {
+      "id": "sqlite-final-source-refresh",
+      "engine": "sqlite/libsql",
+      "command": "node --import tsx --test --test-name-pattern='target approval and source revision' tests/hr-leave-conflicts.test.ts",
+      "log": "backend/backend-sqlite-source-refresh.txt",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 10624.9336
+    },
+    {
+      "id": "d1-final-source-refresh",
+      "engine": "real local workerd/D1",
+      "command": "$env:HR_CONFLICT_LINKS_D1='1'; node --import tsx --test --test-name-pattern='target approval and source revision' tests/hr-leave-conflicts.test.ts",
+      "log": "backend/backend-d1-source-refresh.txt",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "durationMs": 18521.9186
+    }
+  ],
+  "checks": [
+    {
+      "command": "npx --yes pnpm@10.20.0 exec tsc --noEmit",
+      "exitCode": 0,
+      "log": "backend/backend-typecheck.txt",
+      "note": "Empty log on success; process completion exit code observed."
+    },
+    {
+      "command": "npx --yes pnpm@10.20.0 exec prettier --check src/config/hr/leave-management.ts src/modules/hr/leave-attendance.ts src/modules/hr/leave-management/index.ts src/modules/hr/leave-management/scope.ts src/modules/hr/leave-management/conflicts.ts src/modules/hr/leave.ts src/modules/hr/mobile.ts src/modules/hr/time-access.ts tests/hr-leave-conflicts.test.ts",
+      "exitCode": 0,
+      "log": "backend/backend-format.txt"
+    }
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "title": "authorized own source reuses approval predicate and returns exact conflict links without private fields",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 260,
+      "verified": "Own authorized source, exact conflict IDs, same approval predicate, private fields omitted and historical exact time ID.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C02",
+      "title": "an explicit employee or caseworker leave approver only receives a narrow unreadable time target",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 287,
+      "verified": "Explicit employee/caseworker reviewer narrow time summary, no direct target access, original precise leave/time scopes retained.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C03",
+      "title": "finance cannot infer a medical category or the rest of a long leave period from a readable time source",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 319,
+      "verified": "Finance time source, long medical leave redacted to one date, no leave type/policy/full period, no full leave access.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C04",
+      "title": "a finance member explicitly assigned to this leave retains existing time rights without gaining unrelated leave rights",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 355,
+      "verified": "Explicit finance approver retains prior time reads but no approve/void powers or unrelated leave access.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C05",
+      "title": "source authorization rejects other companies, unassigned leave, stale memberships and changed employee bindings",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 373,
+      "verified": "Cross-company, unassigned leave, inactive membership, stale context and rebinding deny original source.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C06",
+      "title": "foreman source and target visibility obey full dated leave scope and exact site/date time scope",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 405,
+      "verified": "Foreman full-date leave assignment and exact site/date time scope, cross-site summary only, scope revoked after assignment ends.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C07",
+      "title": "half-open segments exclude adjacent time and include overlapping or unknown positive work in both directions",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 428,
+      "verified": "Half-open adjacency, real overlap, unknown-time positive minutes, both query directions.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C08",
+      "title": "zero-minute entries do not conflict and legacy leave uses the full calendar date",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 471,
+      "verified": "Zero-minute exclusion, legacy full-day semantics, late-day OT conflict.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C09",
+      "title": "pagination reaches every related record and exact-id endpoints bypass implicit month or first-page scans",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 499,
+      "verified": "23 records across 20+3 pages, uniqueness/completeness, older precise ID, explicit month filter, absent ID, empty page and size validation.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C10",
+      "title": "time action flags mirror existing command permission, state and assignment checks; void then refresh removes conflict",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 547,
+      "verified": "Action flags match permissions/status/dated assignment, actual unauthorized void rejects, valid void removes conflict, expired assignment blocks write.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    },
+    {
+      "id": "C11",
+      "title": "target approval and source revision changes are visible on a fresh query, without cached conflict rows",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 597,
+      "verified": "Target pending-to-approved refresh; final focused reruns also assert source time.reject changes status and version while approved leave conflict remains.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": [
+        "sqlite-initial",
+        "d1-initial",
+        "sqlite-final-source-refresh",
+        "d1-final-source-refresh"
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "HTTP conflict and exact-id reads require real sessions and preserve private responses",
+      "source": "tests/hr-leave-conflicts.test.ts",
+      "line": 619,
+      "verified": "Real BetterAuth signed session against actual route handlers: anonymous 401, private authorized 200, redacted leave, exact time read, forbidden leave and revoked membership 403; no TCP/browser claim.",
+      "sqlite": "pass",
+      "d1": "pass",
+      "evidenceRuns": ["sqlite-initial", "d1-initial"]
+    }
+  ],
+  "sourceRevisionsDuringTesting": "The full 12-case runs predate a type-only mobile row annotation and additional source status/version assertions in C11. Final tsc and both one-case reruns validate the final revision; no other behavior changed afterward.",
+  "notClaimed": [
+    "No deterministic mid-query source version or target authorization mutation fault injection. Between-request revocation/status changes are tested; in-query end checks were reviewed statically.",
+    "Counts and paginated rows are separate reads; checkedAt is not a database snapshot identifier.",
+    "Route-handler tests use real signed auth sessions but are not TCP, browser or Android end-to-end tests.",
+    "No proof of all HR requirements, no new approved-leave cancellation or automatic conflict repair, no M2 implementation.",
+    "No final production-build or repository-wide regression claim from this subagent; root performs integration checks."
+  ],
+  "independentReview": {
+    "reviewer": "product_audit",
+    "mode": "read-only",
+    "result": "No reachable HIGH/MEDIUM found within examined source/target scopes, redaction, exact-ID filtering and write capability projections. Not a penetration test."
+  },
+  "sourceHashes": [
+    {
+      "path": "src/config/hr/leave-management.ts",
+      "sha256": "1ef71a2c498c76643807aca3c17be0a6ffa74ddf4b783e06a526b476239b24d4"
+    },
+    {
+      "path": "src/modules/hr/leave-attendance.ts",
+      "sha256": "c37beb96957b6bf20ad45e6eb25ab76113604a8d090af302f35e064f1963e703"
+    },
+    {
+      "path": "src/modules/hr/leave-management/index.ts",
+      "sha256": "81207c92f250cdff53fd4649da2a4a126a7949d628e62121bd28ae5ad34241de"
+    },
+    {
+      "path": "src/modules/hr/leave-management/scope.ts",
+      "sha256": "4cd6cc24368b9b2e93a4d67abb78a576ca2ee52db038c7e173a7d3108f3cc3fe"
+    },
+    {
+      "path": "src/modules/hr/leave-management/conflicts.ts",
+      "sha256": "6b4c8d2e6a9a4e3a7deb46e4f09d48248c1e36df10f2136c297f35768150cf34"
+    },
+    {
+      "path": "src/modules/hr/leave.ts",
+      "sha256": "dfda54ae647267ad430f66788693f6892de1f99b998786a4ec284fc026f7a715"
+    },
+    {
+      "path": "src/modules/hr/mobile.ts",
+      "sha256": "bffc4aa11977a675d4531e64df66ff6304426b25c3fbaaad792502f6309954cc"
+    },
+    {
+      "path": "src/modules/hr/time-access.ts",
+      "sha256": "d21b71d40429a72f5e95f69ba73b8a460108ceec27eebdfc72ae3457b551bd04"
+    },
+    {
+      "path": "tests/hr-leave-conflicts.test.ts",
+      "sha256": "4ada2450f695010c9a76d1b9b802fb2125b2beecb649d9e05103c0249ce1e582"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "path": "backend/backend-sqlite-initial.txt",
+      "sha256": "095582c8926347b788f85a52b835e6f1bf77c440edd4b6b1e254dcd6a2640049"
+    },
+    {
+      "path": "backend/backend-d1.txt",
+      "sha256": "7261a529b2d60f9614e44e48edde871ffb4b13afec6b73ebbc225ca46e507da7"
+    },
+    {
+      "path": "backend/backend-sqlite-source-refresh.txt",
+      "sha256": "7c2c50f5770cb1ec21bdf51bf9f32c518b9fdd9d5598fd0f34ef7cbc777d74c9"
+    },
+    {
+      "path": "backend/backend-d1-source-refresh.txt",
+      "sha256": "6a983cc8e8124a477d6de91a39ac248b6e142a08114cd5fb0f3e2dcfa2a8cb0d"
+    },
+    {
+      "path": "backend/backend-typecheck.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "backend/backend-format.txt",
+      "sha256": "f20510a9da4717c51c4cffee6d0dd88d6c9a723d0a83711d01216f5b48961283"
+    }
+  ]
+}

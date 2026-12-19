@@ -1,0 +1,17 @@
+✔ tenant opt-in, separate role permissions and encrypted idempotent family records (3435.8744ms)
+✔ family read rechecks session, tenant setting and membership after decryption (1447.2404ms)
+✔ family writes fail atomically when the tenant turns off the feature (1194.96ms)
+✔ family ciphertext cannot be swapped across people or accepted as plaintext (1543.3386ms)
+✔ family HTTP enforces sessions, tenant isolation and origin before writes (16192.2549ms)
+✔ family idempotency and optimistic version prevent duplicate and conflicting writes (1822.0141ms)
+✔ family read refuses records changed or disabled after decryption (1915.4584ms)
+✔ family secret loss and role permission revocation fail closed (1298.6859ms)
+✔ family listing paginates stable same-timestamp records without crossing person or tenant (1680.2003ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63862.1206

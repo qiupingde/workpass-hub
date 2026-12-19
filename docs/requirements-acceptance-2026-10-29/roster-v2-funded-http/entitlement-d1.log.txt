@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: roster entitlement reads, grant replay and receipt require negotiated capability
+ok 1 - roster entitlement reads, grant replay and receipt require negotiated capability
+  ---
+  duration_ms: 1902.8406
+  type: 'test'
+  ...
+# Subtest: a funded account prevents policy calculation basis changes even without a leave request
+ok 2 - a funded account prevents policy calculation basis changes even without a leave request
+  ---
+  duration_ms: 1527.1299
+  type: 'test'
+  ...
+# Subtest: retired roster funded accounts remain readable without enabling new grants or accrual
+ok 3 - retired roster funded accounts remain readable without enabling new grants or accrual
+  ---
+  duration_ms: 2252.4483
+  type: 'test'
+  ...
+# Subtest: internal roster minute funding uses real FEFO lots and frozen allocation transitions
+ok 4 - internal roster minute funding uses real FEFO lots and frozen allocation transitions
+  ---
+  duration_ms: 3298.403
+  type: 'test'
+  ...
+# Subtest: funded account includes only its own policy name translations
+ok 5 - funded account includes only its own policy name translations
+  ---
+  duration_ms: 2240.9304
+  type: 'test'
+  ...
+# Subtest: ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly
+ok 6 - ED13 bounded FEFO uses a sufficient prefix in a 300-live-lot account and reports complete aggregate or capacity honestly
+  ---
+  duration_ms: 7433.9217
+  type: 'test'
+  ...
+# Subtest: ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available
+ok 7 - ED14 a payroll approval committed after refund preflight rolls back revocation and funding, while rejection remains available
+  ---
+  duration_ms: 2897.1176
+  type: 'test'
+  ...
+# Subtest: ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts
+ok 8 - ED15 current binding and manager withdrawal invalidate personal reads and prior grant receipts
+  ---
+  duration_ms: 2399.555
+  type: 'test'
+  ...
+# Subtest: ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable
+ok 9 - ED16 employment added after annual settlement preflight aborts the whole cycle so missing automatic periods remain postable
+  ---
+  duration_ms: 1694.1455
+  type: 'test'
+  ...
+# Subtest: ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period
+ok 10 - ED08 a zero annual period is recorded without a fake lot and a new rate cannot regrant the same period
+  ---
+  duration_ms: 1693.3449
+  type: 'test'
+  ...
+# Subtest: ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired
+ok 11 - ED09 expiry after reservation preserves final use, while rejection and approved revocation refund to expired
+  ---
+  duration_ms: 4223.4868
+  type: 'test'
+  ...
+# Subtest: ED10 more than 250 fully settled historical lots do not block a small current grant or leave request
+ok 12 - ED10 more than 250 fully settled historical lots do not block a small current grant or leave request
+  ---
+  duration_ms: 3108.7467
+  type: 'test'
+  ...
+# Subtest: ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle
+ok 13 - ED11 an expired but unprocessed year-end grant cannot be reversed and inactive manual accounts can still settle
+  ---
+  duration_ms: 2825.2921
+  type: 'test'
+  ...
+# Subtest: ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday
+ok 14 - ED12 public-holiday entitlement verifies the whole approved overnight group but counts only the chosen actual holiday
+  ---
+  duration_ms: 7078.4961
+  type: 'test'
+  ...
+# Subtest: ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance
+ok 15 - ED01 minute lots fund real M1 submit, frozen allocation, final use and same-key receipt without legacy balance
+  ---
+  duration_ms: 2956.9527
+  type: 'test'
+  ...
+# Subtest: ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice
+ok 16 - ED02 day ticks remain independent of coverage minutes and stale preview cannot consume twice
+  ---
+  duration_ms: 2722.5776
+  type: 'test'
+  ...
+# Subtest: ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate
+ok 17 - ED03 concurrent grants from same PH component are unique across keys and tenants/roles cannot read or mutate
+  ---
+  duration_ms: 2372.0952
+  type: 'test'
+  ...
+# Subtest: ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once
+ok 18 - ED04 approved whole-leave revocation forbids self review, preserves approval metadata and returns original lots once
+  ---
+  duration_ms: 2801.9275
+  type: 'test'
+  ...
+# Subtest: revocation inbox is private, exact, current and tracks withdrawal and both decisions
+ok 19 - revocation inbox is private, exact, current and tracks withdrawal and both decisions
+  ---
+  duration_ms: 8934.313
+  type: 'test'
+  ...
+# Subtest: ED05 annual carry freezes one account-year cap across policy revisions and settles only once
+ok 20 - ED05 annual carry freezes one account-year cap across policy revisions and settles only once
+  ---
+  duration_ms: 2281.1583
+  type: 'test'
+  ...
+# Subtest: ED06 configured annual period posts once and a funded submit posts due and reserves atomically
+ok 21 - ED06 configured annual period posts once and a funded submit posts due and reserves atomically
+  ---
+  duration_ms: 1835.4903
+  type: 'test'
+  ...
+# Subtest: ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance
+ok 22 - ED07 legacy close captures old years permanently and approved old leave refunds to successor without reviving old balance
+  ---
+  duration_ms: 2509.7211
+  type: 'test'
+  ...
+# Subtest: ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status
+ok 23 - ED17 each affected annual cycle advances once for multi-lot funding transitions and a late refund preserves settled status
+  ---
+  duration_ms: 3758.0406
+  type: 'test'
+  ...
+# Subtest: ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement
+ok 24 - ED18 inactive employees cannot apply new automatic grants and missing earned periods still block annual settlement
+  ---
+  duration_ms: 1630.5836
+  type: 'test'
+  ...
+# Subtest: ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version
+ok 25 - ED19 a last-chunk automatic-period collision rolls back all bulk lots, grant events and the account version
+  ---
+  duration_ms: 1245.143
+  type: 'test'
+  ...
+# Subtest: ED20 exact and paginated M1 rows expose authorized revocation entry and minimal history for funded and legacy leave
+ok 26 - ED20 exact and paginated M1 rows expose authorized revocation entry and minimal history for funded and legacy leave
+  ---
+  duration_ms: 4817.962
+  type: 'test'
+  ...
+# Subtest: ED21 a January refund into an unsettled year-end lot reaches that cycle carry instead of expiring
+ok 27 - ED21 a January refund into an unsettled year-end lot reaches that cycle carry instead of expiring
+  ---
+  duration_ms: 2273.43
+  type: 'test'
+  ...
+# Subtest: ED22 annual settlement must run oldest due year first so no year is locked behind its carry destination
+ok 28 - ED22 annual settlement must run oldest due year first so no year is locked behind its carry destination
+  ---
+  duration_ms: 2293.6014
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105044.116

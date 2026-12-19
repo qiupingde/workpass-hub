@@ -1,0 +1,6 @@
+{
+  "environment": "Chinese in-app browser, local reverse proxy and isolated cloned SQLite service; all company, account and contact values synthetic.",
+  "fault": "The proxy forwarded the first profile-change POST to the real local service and discarded its successful response only after the upstream response ended. This explicitly injected a lost response; it was not a naturally observed outage.",
+  "journey": "Employee signed in by employee number and submitted a synthetic phone change. The page displayed the uncertain-result message and offered retry while preventing edits. Before retry, a read-only query found exactly one pending request and unchanged current phone. Clicking retry on the same form showed the recorded request; another read-only query still found exactly one pending request and unchanged current phone.",
+  "limitations": "One employee, company, phone field and response-loss timing were exercised. The test did not cover a response lost before server commit, process restart, concurrent retry, independent approval, other languages, production infrastructure or external notification delivery."
+}

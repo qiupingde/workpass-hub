@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "mode": "isolated-copy-only",
+  "sourceDatabaseModified": false,
+  "migrationSha256": "f369c81933fdc8fb9fbdc3605d9ee22960a74f3248daa2b9a657c16703e28ec8",
+  "scriptSha256": "073a196ee1ef2d2f63a113291177c7ff2967b62543758424580f63703472d119",
+  "statements": 26,
+  "existingTables": 117,
+  "newTables": [
+    "hr_payroll_acknowledgement",
+    "hr_payroll_calculation",
+    "hr_payroll_calculation_line",
+    "hr_payroll_period",
+    "hr_payroll_policy",
+    "hr_payroll_publication",
+    "hr_payroll_source_claim"
+  ],
+  "oldColumnValuesUnchanged": true,
+  "historyJsonUnchanged": true,
+  "failedLastStepDdlRollback": true,
+  "duplicateMigrationRejectedWithoutChanges": true,
+  "oldPayrollsRemainLegacy": true,
+  "oldPayrollCount": 4,
+  "newTablesEmpty": true,
+  "foreignKeyViolations": 0,
+  "integrityCheck": "ok",
+  "baselineDatabase": "work/m3a/backups/pre0013-candidate1.db",
+  "candidateDatabase": "work/m3a/database-candidate1.db",
+  "productionDeployment": false,
+  "rawLocalReportSha256": "bdb9f68acd18b345fb0296346ba8d114726031dac27697227fdfe22b4193cb97",
+  "preservedTableCount": 117,
+  "omitted": "Per-table counts and hashes of the local source database remain in ignored work/. This summary does not contain application rows or credentials."
+}

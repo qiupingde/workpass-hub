@@ -1,0 +1,118 @@
+package com.workpasshub.android.ui.payroll
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.workpasshub.android.data.payroll.*
+import com.workpasshub.android.ui.KeyValue
+import java.math.BigDecimal
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+@Composable internal fun pt(en: String, zh: String) = if (LocalConfiguration.current.locales[0].language == "zh") zh else en
+internal fun payrollMoney(cents: Long) = "SGD " + BigDecimal.valueOf(cents, 2).toPlainString()
+internal fun payrollClock(minutes: Int) = "${minutes / 60}:" + (minutes % 60).toString().padStart(2, '0')
+internal fun payrollTime(value: Long?, zone: String) = value?.takeIf { it > 0 }?.let { runCatching { DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm:ss").format(Instant.ofEpochMilli(it).atZone(ZoneId.of(zone))) }.getOrNull() } ?: "—"
+@Composable internal fun payLabel(value: String): String = when (value) {
+    "mine" -> pt("Mine", "本人")
+    "management" -> pt("Authorized finance scope", "授权财务范围")
+    "draft" -> pt("Draft", "草稿")
+    "approved" -> pt("Approved", "已批准")
+    "void" -> pt("Voided history", "已作废历史")
+    "source" -> pt("Source-based payroll", "来源计薪工资")
+    "legacy_manual", "legacy_visible" -> pt("Legacy manual payroll", "旧人工工资")
+    "published" -> pt("Published", "已发布")
+    "unpublished" -> pt("Not published", "尚未发布")
+    "withdrawn" -> pt("Publication withdrawn", "已撤回发布")
+    "unpaid" -> pt("Unpaid", "未付")
+    "partially_paid" -> pt("Partially paid", "部分已付")
+    "paid" -> pt("Paid", "已付清")
+    "not_payable" -> pt("Not currently payable", "当前不应付")
+    "minute" -> pt("minutes", "分钟")
+    "hour" -> pt("hours", "小时")
+    "day" -> pt("days", "天")
+    "occurrence" -> pt("occurrences", "次")
+    "period" -> pt("periods", "期")
+    "earning" -> pt("Earning", "收入")
+    "deduction" -> pt("Deduction", "扣款")
+    "half_up" -> pt("Round half up", "四舍五入")
+    "down" -> pt("Round down", "向下取整")
+    "up" -> pt("Round up", "向上取整")
+    "monthly_salary" -> pt("Monthly salary", "固定月薪")
+    "normal_time" -> pt("Normal time", "正常工时")
+    "premium_time" -> pt("Premium time", "另计费率工时")
+    "allowance" -> pt("Allowance", "津贴")
+    "unpaid_leave" -> pt("Unpaid leave", "无薪假")
+    "absence" -> pt("Absence", "缺勤")
+    "normal_adjustment" -> pt("Normal-time adjustment", "正常计薪量调整")
+    "timesheet" -> pt("Timesheet", "工时单")
+    "attendance_calculation" -> pt("Saved attendance calculation", "已保存考勤计算")
+    "quantity_statement" -> pt("Confirmed work quantities", "已确认计量单")
+    "leave" -> pt("Leave request", "请假单")
+    "advance" -> pt("Advance", "预支")
+    "allocation" -> pt("Advance allocation", "预支分配")
+    "payroll_policy" -> pt("Frozen payroll policy", "冻结工资政策")
+    "manual_coverage" -> pt("Confirmed coverage declaration", "确认的覆盖声明")
+    "canonical" -> pt("Approved actual minutes", "批准的实际分钟")
+    "rich_counted" -> pt("Verified detailed minutes", "已核对明细分钟")
+    "confirmed_adjusted" -> pt("Confirmed adjusted minutes", "已确认调整后分钟")
+    "earliest_first" -> pt("Allocate from earliest interval", "从最早时段分配")
+    "latest_first" -> pt("Allocate from latest interval", "从最晚时段分配")
+    "reserved" -> pt("Reserved", "已预留")
+    "settled" -> pt("Settled", "已结算")
+    "posted" -> pt("Posted", "已入账")
+    "reversed" -> pt("Reversed", "已冲正")
+    "payroll_payment" -> pt("Payroll payment", "工资付款")
+    "payroll_reversal" -> pt("Payment reversal", "付款冲正")
+    "payroll_ack_committed" -> pt("Read acknowledgement confirmed by the server. A later detail error does not undo this acknowledgement.", "服务器已确认已阅记录。后续明细读取失败不会撤销这次确认。")
+    "payroll_unknown_outcome" -> pt("The previous acknowledgement is not yet confirmed. The original request is retained; a missing receipt does not prove failure.", "上次已阅操作结果尚未确定，原请求已保留。暂未查到回执不代表操作失败。")
+    "payroll_recovery_unreadable", "payroll_request_changed" -> pt("The saved acknowledgement cannot be safely recovered. Do not create another request; contact support.", "无法安全读取原已阅请求。请勿重复创建请求，请联系管理员。")
+    "payroll_unavailable" -> pt("Payroll information is unavailable or access changed. Refresh to check current access.", "工资资料不可读或权限已变化，请刷新核对当前权限。")
+    "payroll_changed" -> pt("The publication or request changed. Refresh and review it before taking another action.", "发布版本或请求已变化，请刷新核对后再操作。")
+    "network_error", "request_failed" -> pt("Unable to reach the service. Sensitive details were cleared; refresh when connected.", "暂时无法读取服务，页面敏感明细已清空。恢复连接后请刷新。")
+    "invalid_response" -> pt("The service response could not be verified. No amounts or success are assumed.", "无法验证服务响应，不推定金额或操作成功。")
+    else -> pt("Additional information — contact finance for clarification", "其他说明，请向财务核实")
+}
+@Composable internal fun payTab(tab: PayrollTab) = when(tab) {
+    PayrollTab.SUMMARY -> pt("Summary", "总览")
+    PayrollTab.LINES -> pt("Pay lines", "工资明细")
+    PayrollTab.SOURCES -> pt("Sources", "采用来源")
+    PayrollTab.PROVENANCE -> pt("Whole-day minutes", "整日分钟")
+    PayrollTab.SLICES -> pt("Actual-date slices", "实际日分段")
+    PayrollTab.ALLOCATIONS -> pt("Advance allocations", "预支分配")
+    PayrollTab.PAYMENTS -> pt("Payments", "付款记录")
+    PayrollTab.LEAVE -> pt("Leave balances at approval", "批准时假额")
+}
+@Composable internal fun PayrollTotalsCard(value: PayrollTotals) {
+    KeyValue(pt("Gross", "应发"), payrollMoney(value.grossCents))
+    KeyValue(pt("Other deductions", "其他扣款"), payrollMoney(value.otherDeductionsCents))
+    KeyValue(pt("Advance allocations", "预支抵扣"), payrollMoney(value.allocatedCents))
+    HorizontalDivider()
+    KeyValue(pt("Net pay", "净工资"), payrollMoney(value.netCents), strong = true)
+}
+@Composable internal fun PayrollBucketRows(value: PayrollBuckets) {
+    KeyValue(pt("Normal minutes", "正常分钟"), "${value.normal}")
+    KeyValue(pt("Early overtime minutes", "班前加班分钟"), "${value.early_ot}")
+    KeyValue(pt("Late overtime minutes", "班后加班分钟"), "${value.late_ot}")
+    KeyValue(pt("Rest-day minutes", "休息日分钟"), "${value.rest_day}")
+    KeyValue(pt("Public-holiday minutes", "公假分钟"), "${value.public_holiday}")
+}
+@Composable internal fun PayrollPolicyCard(value: PayrollPolicyReference) {
+    Text("${value.name} · v${value.revision}")
+    Text("${value.effectiveFrom} → ${value.effectiveUntil ?: pt("No end date", "无截止日期")}")
+    Text(payLabel(value.timeBasis)); Text(payLabel(value.actualDateAllocation))
+    Text(pt("Applied dates: ", "采用日期：") + value.appliedDates.joinToString(", "))
+}
+@Composable internal fun <T> PayrollPager(page: PayrollPage<T>?, loading: Boolean, prefix: String, action: (Int) -> Unit) {
+    page ?: return
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        TextButton(onClick = { action(page.page - 1) }, enabled = !loading && page.page > 1, modifier = Modifier.testTag("$prefix-previous")) { Text(pt("Previous", "上一页")) }
+        Text("${page.page} · ${page.total}", Modifier.padding(top = 12.dp))
+        TextButton(onClick = { action(page.page + 1) }, enabled = !loading && page.page.toLong() * page.pageSize < page.total, modifier = Modifier.testTag("$prefix-next")) { Text(pt("Next", "下一页")) }
+    }
+}

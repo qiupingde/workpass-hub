@@ -1,0 +1,22 @@
+"""Read-only schema/integrity verification for the UI candidate; no migration."""
+import datetime, hashlib, json, pathlib, sqlite3, sys
+root = pathlib.Path.cwd().resolve()
+candidate = sys.argv[1]
+assert candidate.startswith('candidate') and candidate[9:].isdigit()
+report = root / 'work/ui-polish/web' / candidate / 'database-reuse.json'
+assert not report.exists()
+target = (root / 'work/m3b2/database-candidate1.db').resolve()
+expected = root / 'work/m3b2/migration-attempt-03/database.db'
+assert target.is_relative_to(root / 'work/m3b2') and target.is_file()
+schema_sql = 'SELECT type,name,tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY type,name'
+with sqlite3.connect(expected.as_uri()+'?mode=ro',uri=True) as reference, sqlite3.connect(target.as_uri()+'?mode=ro',uri=True) as live:
+    live.execute('PRAGMA query_only=ON')
+    live.execute('BEGIN')
+    schema = list(live.execute(schema_sql))
+    assert schema == list(reference.execute(schema_sql))
+    assert list(live.execute('PRAGMA foreign_key_check')) == []
+    assert live.execute('PRAGMA integrity_check').fetchone() == ('ok',)
+    live.rollback()
+proof = {'status':'passed','candidate':candidate,'database':'work/m3b2/database-candidate1.db','sharedWith':'C1/C2/C3 existing isolated acceptance data','schemaSha256':hashlib.sha256(json.dumps(schema,separators=(',',':')).encode()).hexdigest(),'schemaMatchesVerifiedMigratedSnapshot':True,'foreignKeyViolations':0,'integrity':'ok','rowsReset':False,'migrationsApplied':False,'verifiedAt':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+report.write_text(json.dumps(proof,indent=2)+'\n',encoding='utf-8')
+print(json.dumps(proof))

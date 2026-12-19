@@ -1,0 +1,5 @@
+2026-11-02 local face service regression
+Source baseline: 7c66f84
+Command: work/face-verifier/venv/Scripts/python.exe -m pytest services/face-verifier/tests -q
+Result: 24 passed, 1 Starlette TestClient dependency deprecation warning, 3.00 seconds.
+Fixed local models and publicly sourced samples were used. No real employee, camera, field site or attack-population assessment was performed. This summary omits local absolute paths.

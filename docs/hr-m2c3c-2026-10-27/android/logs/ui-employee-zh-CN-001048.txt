@@ -1,0 +1,71 @@
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LivePlanningQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.workpasshub.android.LivePlanningQaTest:
+INSTRUMENTATION_STATUS: test=employeePlansActualReferencePublishedHistoryAndExactSource
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.workpasshub.android.LivePlanningQaTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains '120' (ignoreCase: false))
+Semantics of the node:
+Node #1106 at (l=853.0, t=2263.0, r=1027.0, b=2326.0)px, Tag: 'planning-day-2026-12-15'
+Text = '[120 分钟]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 14 siblings
+Selector used: (TestTag = 'planning-day-2026-12-15')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:208)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:204)
+	at com.workpasshub.android.LivePlanningQaTest.checkForecast(LivePlanningQaTest.kt:85)
+	at com.workpasshub.android.LivePlanningQaTest.employeePlansActualReferencePublishedHistoryAndExactSource(LivePlanningQaTest.kt:92)
+
+INSTRUMENTATION_STATUS: stream=
+Error in employeePlansActualReferencePublishedHistoryAndExactSource(com.workpasshub.android.LivePlanningQaTest):
+java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains '120' (ignoreCase: false))
+Semantics of the node:
+Node #1106 at (l=853.0, t=2263.0, r=1027.0, b=2326.0)px, Tag: 'planning-day-2026-12-15'
+Text = '[120 分钟]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 14 siblings
+Selector used: (TestTag = 'planning-day-2026-12-15')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:208)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:204)
+	at com.workpasshub.android.LivePlanningQaTest.checkForecast(LivePlanningQaTest.kt:85)
+	at com.workpasshub.android.LivePlanningQaTest.employeePlansActualReferencePublishedHistoryAndExactSource(LivePlanningQaTest.kt:92)
+
+INSTRUMENTATION_STATUS: test=employeePlansActualReferencePublishedHistoryAndExactSource
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 29.11
+There was 1 failure:
+1) employeePlansActualReferencePublishedHistoryAndExactSource(com.workpasshub.android.LivePlanningQaTest)
+java.lang.AssertionError: Failed to assert the following: (Text + InputText + EditableText contains '120' (ignoreCase: false))
+Semantics of the node:
+Node #1106 at (l=853.0, t=2263.0, r=1027.0, b=2326.0)px, Tag: 'planning-day-2026-12-15'
+Text = '[120 分钟]'
+Actions = [ClearTextSubstitution, GetTextLayoutResult, SetTextSubstitution, ShowTextSubstitution]
+Has 14 siblings
+Selector used: (TestTag = 'planning-day-2026-12-15')
+
+	at androidx.compose.ui.test.AssertionsKt.assert(Assertions.kt:264)
+	at androidx.compose.ui.test.AssertionsKt.assert$default(Assertions.kt:254)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains(Assertions.kt:208)
+	at androidx.compose.ui.test.AssertionsKt.assertTextContains$default(Assertions.kt:204)
+	at com.workpasshub.android.LivePlanningQaTest.checkForecast(LivePlanningQaTest.kt:85)
+	at com.workpasshub.android.LivePlanningQaTest.employeePlansActualReferencePublishedHistoryAndExactSource(LivePlanningQaTest.kt:92)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

@@ -1,0 +1,32 @@
+{
+  "scope": "Synthetic Web company only; real browser request forwarded to local candidate4 service. evaluation.create does not create a timesheet.",
+  "first": {
+    "event": "response_truncated_after_upstream_commit",
+    "action": "evaluation.create",
+    "requestKeyHash": "16be6f68414dc4f27e8b9dc013ed7c733b820847e73f68844dd820414e6e4998",
+    "forwardedBodyHash": "b7798ad0d9edda9e00b7bbb16ae88e6c34a2ddf601f576cbe195e63f3b2318d2",
+    "confirmedResultHash": "b99b4a16a8c037cba48ab500f56b26cb347a1a4d49b61e4743e7a43c4d43c7b1",
+    "targetIdHash": "c7a6f82200cb45c19073fa58c81461cdd48cfc7730de637cfe09613c3de7e177",
+    "upstreamStatus": 200,
+    "at": "2026-10-27T12:14:59.151Z"
+  },
+  "replay": {
+    "event": "replayed_response_forwarded",
+    "action": "evaluation.create",
+    "requestKeyHash": "16be6f68414dc4f27e8b9dc013ed7c733b820847e73f68844dd820414e6e4998",
+    "forwardedBodyHash": "b7798ad0d9edda9e00b7bbb16ae88e6c34a2ddf601f576cbe195e63f3b2318d2",
+    "confirmedResultHash": "b99b4a16a8c037cba48ab500f56b26cb347a1a4d49b61e4743e7a43c4d43c7b1",
+    "targetIdHash": "c7a6f82200cb45c19073fa58c81461cdd48cfc7730de637cfe09613c3de7e177",
+    "upstreamStatus": 200,
+    "at": "2026-10-27T12:15:57.858Z"
+  },
+  "hashMatches": {
+    "requestKeyHash": true,
+    "forwardedBodyHash": true,
+    "confirmedResultHash": true,
+    "targetIdHash": true
+  },
+  "recoveredEvaluationId": "c5189a67-8930-47ea-a142-84196ac6803b",
+  "browserStorageInspected": false,
+  "mechanism": "First local proxy dropped a valid upstream success after commit. A forwarding-only copy replaced the same isolated3139 proxy to capture the explicit unchanged replay hashes. Both processes were stopped after the test."
+}

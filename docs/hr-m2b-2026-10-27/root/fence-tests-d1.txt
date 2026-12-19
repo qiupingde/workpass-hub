@@ -1,0 +1,20 @@
+✔ drafts stay private to management and only an explicitly published version becomes current (1313.5914ms)
+✔ editing a published version creates a separate revision and publishing preserves old definition (1206.1661ms)
+✔ fence chain cannot change site or create competing independent chains for the same site (1006.1482ms)
+✔ same request replays once and a reused key with different payload or action conflicts (893.3026ms)
+✔ concurrent first creates serialize a single site chain (862.0341ms)
+✔ concurrent draft updates and publications each accept only one claimed version (1143.216ms)
+✔ concurrent identical keys return the same result without duplicate revisions (790.5342ms)
+✔ publishing an older draft cannot roll back a newer published fence (1309.6721ms)
+✔ all management reads and writes are current-role and company scoped (1573.0973ms)
+✔ list pagination and status filters have tenant-local totals and stable pages (1864.6874ms)
+✔ coordinate, accuracy, freshness and version boundaries are explicit and finite (937.4239ms)
+✔ general personnel audit access cannot expose attendance reasons or timeline evidence (1113.4827ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27175.9631

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-04",
+  "codeBaseline": "dfe174fe",
+  "environment": "Android 8 emulator; isolated synthetic SQLite fixture copied from local journey fixture; current local production server build",
+  "scenarios": [
+    "Employee submits explicitly unlimited unpaid leave; separate supervisor approves; employee reads unlimited balance.",
+    "Employee requests whole-leave revocation; separate HR approves; employee reads cancelled request and zero used/reserved minutes."
+  ],
+  "instrumentation": [
+    {
+      "class": "LiveUnlimitedLeaveQaTest",
+      "tests": 1,
+      "passed": 1
+    },
+    {
+      "class": "LiveUnlimitedRevocationQaTest",
+      "tests": 1,
+      "passed": 1
+    }
+  ],
+  "database": {
+    "applicant": "synthetic worker",
+    "requestReviewer": "separate synthetic supervisor",
+    "revocationReviewer": "separate synthetic HR",
+    "durationMinutes": 480,
+    "status": "cancelled",
+    "revocationStatus": "approved",
+    "quotaRefund": "none",
+    "ledger": ["reserve 480", "use 480", "reverse_used 480"],
+    "reservedMinutes": 0,
+    "usedMinutes": 0
+  },
+  "appSha256": "0516c220b78eb5e3ea89cbc152375cc7ceb8968c9891ebe89b6a16ed8d415f68",
+  "testApkSha256": "e305ddbf14b186020fd83db475847c6655e5f3fc431ae680e0126774d4306f62",
+  "serverEntrySha256": "28fda82195759a029bd22698d8c20ead9244ba380f4e5f61bdbb008fcc814984",
+  "screenshot": "unlimited-current-revocation-20261104.png",
+  "limitations": [
+    "One synthetic tenant and full-day request; this is not a physical device or production deployment.",
+    "No rejection, partial revocation, paid-payroll lock, cross-tenant or role-revocation race in this run.",
+    "English interface used synthetic Chinese company and employee names; other languages were not reviewed.",
+    "Fixture was copied from an existing synthetic database; this does not validate production migration."
+  ]
+}
